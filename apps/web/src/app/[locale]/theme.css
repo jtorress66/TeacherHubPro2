@@ -2326,6 +2326,24 @@ progress {
   box-shadow: var(--shadow-lg);
 }
 
+.demo-tour-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 1rem 0 1.5rem;
+  background: #0e131d;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.demo-tour-overview {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
 .demo-tour-note {
   max-width: 76rem;
   margin: 0 auto;

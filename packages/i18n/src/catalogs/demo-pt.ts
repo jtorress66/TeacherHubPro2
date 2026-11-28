@@ -12,6 +12,10 @@ export const demoPt: DemoMessages = {
     contents: 'Capítulos',
     chapterNumber: 'Capítulo {n}',
     enlarge: 'Abrir a captura de tela em tamanho real: {title}',
+    player: {
+      label: 'Vídeo: {title}',
+      fallback: 'Este navegador não consegue reproduzir o vídeo.',
+    },
     madeUp:
       'Todos os nomes, turmas e notas destas capturas são fictícios. Os rascunhos de IA foram escritos pela IA do aplicativo e aparecem exatamente como ela os escreveu.',
     video: {

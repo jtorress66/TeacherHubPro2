@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "make": "tsx --env-file-if-exists=../../.env src/main.ts"
+    "make": "tsx --env-file-if-exists=../../.env src/main.ts",
+    "publish-videos": "tsx --env-file-if-exists=../../.env src/publish-main.ts"
   },
   "dependencies": {
     "@thp/adapters": "workspace:*",

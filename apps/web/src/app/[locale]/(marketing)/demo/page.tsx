@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
 import { TrialCta } from '../../../../components/marketing-sections.tsx';
+import { DemoVideoPlayer } from '../../../../components/demo-video.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { tourChapters, tourImage, tourScreens, tourSteps } from '../../../../server/demo-tour.ts';
+import { demoVideo } from '../../../../server/demo-videos.ts';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 
@@ -20,6 +22,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 export default async function DemoPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
+  const overview = demoVideo(locale, 'overview');
   return (
     <MarketingShell locale={locale} path="/demo">
       <section className="m-section m-intro">
@@ -31,6 +34,17 @@ export default async function DemoPage(props: LocaleParams) {
           </Link>
         </p>
       </section>
+      {overview && (
+        <section className="demo-tour-overview" aria-labelledby="demo-tour-overview">
+          <h2 id="demo-tour-overview">{t('demo.video.introTitle')}</h2>
+          <DemoVideoPlayer
+            video={overview}
+            locale={locale}
+            label={t('demo.player.label', { title: t('demo.video.introTitle') })}
+            fallback={t('demo.player.fallback')}
+          />
+        </section>
+      )}
       <div className="demo-tour">
         <nav aria-labelledby="demo-tour-contents" className="demo-tour-contents card">
           <h2 id="demo-tour-contents">{t('demo.contents')}</h2>
@@ -43,52 +57,64 @@ export default async function DemoPage(props: LocaleParams) {
           </ol>
         </nav>
         <div className="demo-tour-chapters">
-          {tourChapters.map((chapter, index) => (
-            <section key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-heading`}>
-              <p className="demo-tour-kicker">{t('demo.chapterNumber', { n: index + 1 })}</p>
-              <h2 id={`${chapter.id}-heading`}>{t(`demo.chapters.${chapter.id}.title`)}</h2>
-              <p className="tagline">{t(`demo.chapters.${chapter.id}.intro`)}</p>
-              <ol className="demo-tour-steps">
-                {tourSteps
-                  .filter((step) => step.chapter === chapter.id)
-                  .map((step) => {
-                    const src = tourImage(locale, step.id);
-                    const screen = tourScreens[step.device];
-                    return (
-                      <li
-                        key={step.id}
-                        className={`demo-tour-step demo-tour-step-${step.device}`}
-                        id={`step-${step.id}`}
-                      >
-                        <h3>
-                          <span className="demo-tour-number" aria-hidden="true">
-                            {step.number}
-                          </span>
-                          {t(`demo.steps.${step.id}.title`)}
-                        </h3>
-                        <p>{t(`demo.steps.${step.id}.text`)}</p>
-                        <a
-                          href={src}
-                          className="demo-tour-shot"
-                          aria-label={t('demo.enlarge', {
-                            title: t(`demo.steps.${step.id}.title`),
-                          })}
+          {tourChapters.map((chapter, index) => {
+            const title = t(`demo.chapters.${chapter.id}.title`);
+            const video = demoVideo(locale, `chapter-${chapter.id}`);
+            return (
+              <section key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-heading`}>
+                <p className="demo-tour-kicker">{t('demo.chapterNumber', { n: index + 1 })}</p>
+                <h2 id={`${chapter.id}-heading`}>{title}</h2>
+                <p className="tagline">{t(`demo.chapters.${chapter.id}.intro`)}</p>
+                {video && (
+                  <DemoVideoPlayer
+                    video={video}
+                    locale={locale}
+                    label={t('demo.player.label', { title })}
+                    fallback={t('demo.player.fallback')}
+                  />
+                )}
+                <ol className="demo-tour-steps">
+                  {tourSteps
+                    .filter((step) => step.chapter === chapter.id)
+                    .map((step) => {
+                      const src = tourImage(locale, step.id);
+                      const screen = tourScreens[step.device];
+                      return (
+                        <li
+                          key={step.id}
+                          className={`demo-tour-step demo-tour-step-${step.device}`}
+                          id={`step-${step.id}`}
                         >
-                          <img
-                            src={src}
-                            alt={t(`demo.steps.${step.id}.alt`)}
-                            width={screen.width}
-                            height={screen.height}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </a>
-                      </li>
-                    );
-                  })}
-              </ol>
-            </section>
-          ))}
+                          <h3>
+                            <span className="demo-tour-number" aria-hidden="true">
+                              {step.number}
+                            </span>
+                            {t(`demo.steps.${step.id}.title`)}
+                          </h3>
+                          <p>{t(`demo.steps.${step.id}.text`)}</p>
+                          <a
+                            href={src}
+                            className="demo-tour-shot"
+                            aria-label={t('demo.enlarge', {
+                              title: t(`demo.steps.${step.id}.title`),
+                            })}
+                          >
+                            <img
+                              src={src}
+                              alt={t(`demo.steps.${step.id}.alt`)}
+                              width={screen.width}
+                              height={screen.height}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </a>
+                        </li>
+                      );
+                    })}
+                </ol>
+              </section>
+            );
+          })}
         </div>
       </div>
       <p className="hint demo-tour-note">{t('demo.madeUp')}</p>
