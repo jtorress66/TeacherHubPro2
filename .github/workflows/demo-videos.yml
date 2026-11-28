@@ -1,7 +1,9 @@
 name: Make demo videos
 
 # Records the app with real Claude for the AI screens, narrates each screen with OpenAI's voice,
-# and offers two downloads: "demo-videos" (an overview and one video per chapter per language,
+# publishes the videos to the Bunny.net storage behind the /demo page (with the
+# BUNNY_STORAGE_PASSWORD secret; the run's log prints the folders to list in
+# apps/web/src/server/demo-videos.ts), and offers two downloads: "demo-videos" (an overview and one video per chapter per language,
 # with .srt captions and YouTube titles and descriptions in videos.json) and
 # "tour-screenshots" (the /demo page's screenshots from the same run). Costs money: Claude for
 # the AI screens and OpenAI for the voice. It runs only when started by hand.
@@ -38,6 +40,7 @@ jobs:
       TTS_PROVIDER: openai
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
     services:
       postgres:
         image: postgres:16-alpine
@@ -83,6 +86,12 @@ jobs:
       - name: Make the videos for every language that captured
         if: always()
         run: pnpm --filter @thp/tour-video make
+      - name: Publish the finished videos to Bunny
+        if: always() && env.BUNNY_STORAGE_PASSWORD != ''
+        env:
+          TOUR_PUBLISH_FOLDER: ${{ github.run_id }}
+          TOUR_VIDEOS_OUT: ${{ github.workspace }}/tour-work/videos
+        run: pnpm --filter @thp/tour-video publish-videos
       - uses: actions/upload-artifact@v4
         if: always()
         with:

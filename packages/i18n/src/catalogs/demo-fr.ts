@@ -12,6 +12,10 @@ export const demoFr: DemoMessages = {
     contents: 'Chapitres',
     chapterNumber: 'Chapitre {n}',
     enlarge: 'Ouvrir la capture d’écran en taille réelle : {title}',
+    player: {
+      label: 'Vidéo : {title}',
+      fallback: 'Ce navigateur ne peut pas lire la vidéo.',
+    },
     madeUp:
       'Les noms, classes et notes de ces captures d’écran sont fictifs. Les brouillons IA ont été rédigés par l’IA de l’application et sont montrés tels quels.',
     video: {

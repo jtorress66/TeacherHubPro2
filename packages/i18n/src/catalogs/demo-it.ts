@@ -12,6 +12,10 @@ export const demoIt: DemoMessages = {
     contents: 'Capitoli',
     chapterNumber: 'Capitolo {n}',
     enlarge: 'Apri la schermata a dimensione intera: {title}',
+    player: {
+      label: 'Video: {title}',
+      fallback: 'Questo browser non può riprodurre il video.',
+    },
     madeUp:
       'Tutti i nomi, le classi e i voti in queste schermate sono inventati. Le bozze IA sono state scritte dall’IA dell’app e sono mostrate così come le ha scritte.',
     video: {

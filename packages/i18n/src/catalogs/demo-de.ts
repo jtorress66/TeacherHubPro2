@@ -12,6 +12,10 @@ export const demoDe: DemoMessages = {
     contents: 'Kapitel',
     chapterNumber: 'Kapitel {n}',
     enlarge: 'Screenshot in voller Größe öffnen: {title}',
+    player: {
+      label: 'Video: {title}',
+      fallback: 'Dieser Browser kann das Video nicht abspielen.',
+    },
     madeUp:
       'Alle Namen, Klassen und Noten auf diesen Screenshots sind erfunden. Die KI-Entwürfe hat die KI der App geschrieben, und sie werden so gezeigt, wie sie entstanden sind.',
     video: {

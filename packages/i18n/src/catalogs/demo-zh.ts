@@ -11,6 +11,10 @@ export const demoZh: DemoMessages = {
     contents: '章节',
     chapterNumber: '第 {n} 章',
     enlarge: '打开原尺寸截图：{title}',
+    player: {
+      label: '视频：{title}',
+      fallback: '此浏览器无法播放该视频。',
+    },
     madeUp: '这些截图中的姓名、班级和成绩均为虚构。AI 草稿由应用内的 AI 撰写，并按原样展示。',
     video: {
       introTitle: '两分钟了解 TeacherHubPro',

@@ -12,6 +12,10 @@ export const demoEn = {
     contents: 'Chapters',
     chapterNumber: 'Chapter {n}',
     enlarge: 'Open the full-size screenshot: {title}',
+    player: {
+      label: 'Video: {title}',
+      fallback: 'This browser can’t play the video.',
+    },
     madeUp:
       'All names, classes and grades in these screenshots are made up. The AI drafts were written by the app’s AI and are shown as it wrote them.',
     video: {

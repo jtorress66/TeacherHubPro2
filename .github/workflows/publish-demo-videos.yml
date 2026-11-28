@@ -1,0 +1,51 @@
+name: Publish demo videos
+
+# Uploads the videos of an earlier "Make demo videos" run (its "demo-videos" download) to the
+# Bunny.net storage behind the /demo page, with captions and posters. Free: nothing is remade.
+# The log's last line names the folders to list in apps/web/src/server/demo-videos.ts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'The number of the "Make demo videos" run (from its address)'
+        required: true
+      locales:
+        description: 'Only these languages (e.g. "en es"); empty publishes every one in that run'
+        required: false
+        default: ''
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  publish:
+    name: Publish the videos
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
+      TOUR_PUBLISH_FOLDER: ${{ inputs.run_id }}
+      TOUR_LOCALES: ${{ inputs.locales }}
+      TOUR_VIDEOS_OUT: ${{ github.workspace }}/tour-work/videos
+    steps:
+      - name: Require the Bunny password
+        if: env.BUNNY_STORAGE_PASSWORD == ''
+        run: |
+          echo "::error::Add the BUNNY_STORAGE_PASSWORD repository secret to publish the videos."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: demo-videos
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: tour-work/videos
+      - run: pnpm --filter @thp/tour-video publish-videos

@@ -12,6 +12,10 @@ export const demoEs: DemoMessages = {
     contents: 'Capítulos',
     chapterNumber: 'Capítulo {n}',
     enlarge: 'Abrir la captura de pantalla en tamaño completo: {title}',
+    player: {
+      label: 'Video: {title}',
+      fallback: 'Este navegador no puede reproducir el video.',
+    },
     madeUp:
       'Todos los nombres, clases y notas de estas capturas son inventados. Los borradores de IA los escribió la IA de la aplicación y se muestran tal como los escribió.',
     video: {
