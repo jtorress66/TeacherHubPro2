@@ -24,8 +24,10 @@ import type {
   TokenHasher,
   UserDirectory,
   UserRepository,
+  SampleSchoolReader,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 import { findManagedUser } from './admin-access.ts';
 
 export interface PasswordLinkDeps {
@@ -99,7 +101,12 @@ export class RequestPasswordReset {
 export class SendPasswordLink {
   private readonly links: PasswordLinks;
 
-  constructor(private readonly deps: PasswordLinkDeps & { readonly users: UserRepository }) {
+  constructor(
+    private readonly deps: PasswordLinkDeps & {
+      readonly users: UserRepository;
+      readonly sampleSchools: SampleSchoolReader;
+    },
+  ) {
     this.links = new PasswordLinks(deps);
   }
 
@@ -108,6 +115,11 @@ export class SendPasswordLink {
     userId: UserId;
     schoolId?: User['schoolId'];
   }): Promise<Result<true, UseCaseError>> {
+    const open = await refuseInSampleSchool(
+      this.deps.sampleSchools,
+      input.schoolId ?? input.actor.schoolId,
+    );
+    if (!open.ok) return open;
     const user = await findManagedUser(this.deps.users, input.actor, input.userId, input.schoolId);
     if (!user.ok) return user;
     return this.links.send(user.value, 'reset');

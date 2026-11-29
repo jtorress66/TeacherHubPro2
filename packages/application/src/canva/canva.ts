@@ -21,9 +21,11 @@ import type {
   PresentationFileWriter,
   PresentationRepository,
   SecretCipher,
+  SampleSchoolReader,
 } from '@thp/ports';
 import { findOwned } from '../assistant/owned.ts';
 import { fail, type UseCaseError } from '../errors.ts';
+import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 
 const pptxType = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const docxType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -79,7 +81,12 @@ export class StartCanvaConnect {
 
 /** Keeps the granted access, encrypted. */
 export class FinishCanvaConnect {
-  constructor(private readonly deps: CanvaConnectionDeps & { readonly clock: Clock }) {}
+  constructor(
+    private readonly deps: CanvaConnectionDeps & {
+      readonly clock: Clock;
+      readonly sampleSchools: SampleSchoolReader;
+    },
+  ) {}
 
   async execute(input: {
     readonly actor: User;
@@ -87,6 +94,8 @@ export class FinishCanvaConnect {
     readonly codeVerifier: string;
     readonly redirectUri: string;
   }): Promise<Result<true, UseCaseError>> {
+    const open = await refuseInSampleSchool(this.deps.sampleSchools, input.actor.schoolId);
+    if (!open.ok) return open;
     const granted = await this.deps.canvaAuth.exchangeCode(input);
     if (!granted.ok) return fail('canva_failed');
     await this.deps.canvaConnections.save(

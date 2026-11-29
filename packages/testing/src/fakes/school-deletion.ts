@@ -1,5 +1,5 @@
 import type { SchoolDeletionRequest, SchoolId } from '@thp/domain';
-import type { SchoolDeletionRepository, SchoolEraser } from '@thp/ports';
+import type { SampleSchoolEraser, SchoolDeletionRepository, SchoolEraser } from '@thp/ports';
 
 export class InMemorySchoolDeletionRepository implements SchoolDeletionRepository {
   private readonly requests = new Map<SchoolId, SchoolDeletionRequest>();
@@ -35,10 +35,13 @@ export interface ErasedSchool {
 
 /**
  * Stands in for the database's deletion: drops the school's request, calls `onErase` (tests use it
- * to clear their in-memory repositories) and keeps the ID-only proof in `erased`.
+ * to clear their in-memory repositories) and keeps the ID-only proof in `erased`; a sample
+ * school keeps none.
  */
-export class FakeSchoolEraser implements SchoolEraser {
+export class FakeSchoolEraser implements SchoolEraser, SampleSchoolEraser {
   readonly erased: ErasedSchool[] = [];
+  /** Sample schools erased, which keep no proof. */
+  readonly erasedSamples: SchoolId[] = [];
 
   constructor(
     private readonly deletions: SchoolDeletionRepository,
@@ -54,5 +57,10 @@ export class FakeSchoolEraser implements SchoolEraser {
       requestedAt: request.requestedAt,
       deletedAt,
     });
+  }
+
+  async eraseSample(schoolId: SchoolId): Promise<void> {
+    await this.onErase(schoolId);
+    this.erasedSamples.push(schoolId);
   }
 }

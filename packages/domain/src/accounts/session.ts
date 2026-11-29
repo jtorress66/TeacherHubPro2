@@ -39,13 +39,15 @@ export function startSession(input: {
   readonly schoolId: SchoolId;
   readonly device: DeviceKeys | null;
   readonly now: Date;
+  /** When it ends instead of after the usual 30 days, such as with a sample school. */
+  readonly expiresAt?: Date;
 }): Session {
   return {
     tokenHash: input.tokenHash,
     userId: input.userId,
     schoolId: input.schoolId,
     createdAt: input.now,
-    expiresAt: new Date(input.now.getTime() + lifetimeMs),
+    expiresAt: input.expiresAt ?? new Date(input.now.getTime() + lifetimeMs),
     lastSeenAt: input.now,
     device: input.device,
     endedAt: null,

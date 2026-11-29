@@ -83,3 +83,19 @@ describe('otherActiveSession', () => {
     expect(otherActiveSession([ended, lateTouch], null, minutes(2))).toBeNull();
   });
 });
+
+describe('a session with its own end', () => {
+  it('expires when given instead of after 30 days', () => {
+    const expiresAt = new Date('2026-09-02T08:00:00Z');
+    const session = startSession({
+      tokenHash: 'hash-1',
+      userId: 'teacher-1' as UserId,
+      schoolId: 'school-1' as SchoolId,
+      device: null,
+      now,
+      expiresAt,
+    });
+
+    expect(session.expiresAt).toEqual(expiresAt);
+  });
+});

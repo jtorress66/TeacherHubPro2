@@ -339,6 +339,8 @@ import {
   LogOut,
   SignInWithGoogle,
   SignUp,
+  SkipUndeliverableMail,
+  StartSampleSchool,
   StartCheckout,
   UpdateProfile,
   UpdateSchoolDetails,
@@ -630,6 +632,8 @@ export interface AppContainer {
   readonly archiveClass: ArchiveClass;
   readonly restoreClass: RestoreClass;
   readonly createSampleClass: CreateSampleClass;
+  /** A visitor’s made-up school to try the app in, without signing up. */
+  readonly startSampleSchool: StartSampleSchool;
   readonly removeSampleClass: RemoveSampleClass;
   readonly getClass: GetClass;
   readonly listClasses: ListClasses;
@@ -900,7 +904,8 @@ export function createAppContainer(
     appUrl: config.appUrl,
     setupKey: config.superAdminSetupKey,
     leadsNotifyEmail: config.leadsNotifyEmail,
-    mailer:
+    // Nothing is sent to addresses that can never receive mail, such as a sample school's teacher.
+    mailer: new SkipUndeliverableMail(
       config.mail.provider === 'resend'
         ? loggedMailer(
             new ResendMailer({
@@ -911,6 +916,7 @@ export function createAppContainer(
             (line) => process.stdout.write(line),
           )
         : localMailer,
+    ),
     mailTemplates: emailTemplates(config.appUrl),
     presentationFiles: new PptxPresentationWriter(),
     documentFiles: new DocxDocumentWriter(),
@@ -1185,6 +1191,7 @@ export function createAppContainer(
     archiveClass: new ArchiveClass(deps),
     restoreClass: new RestoreClass(deps),
     createSampleClass: new CreateSampleClass(deps),
+    startSampleSchool: new StartSampleSchool(deps),
     removeSampleClass: new RemoveSampleClass(deps),
     getClass: new GetClass(deps),
     listClasses: new ListClasses(deps),

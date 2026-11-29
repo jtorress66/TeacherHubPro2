@@ -28,9 +28,11 @@ import type {
   SemesterRepository,
   StudentRepository,
   TokenHasher,
+  SampleSchoolReader,
 } from '@thp/ports';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
+import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 import { byName } from '../students/roster-order.ts';
 
 interface PortalDeps {
@@ -120,12 +122,15 @@ export class EmailPortalLink {
       readonly schools: SchoolRepository;
       readonly mailer: Mailer;
       readonly mailTemplates: MailTemplates;
+      readonly sampleSchools: SampleSchoolReader;
     },
   ) {}
 
   async execute(
     input: StudentRef & { readonly to?: string; readonly language?: string },
   ): Promise<Result<IssuedPortalLink, UseCaseError>> {
+    const open = await refuseInSampleSchool(this.deps.sampleSchools, input.actor.schoolId);
+    if (!open.ok) return open;
     const found = await classStudent(this.deps, input);
     if (!found.ok) return found;
     const { cls, student } = found.value;

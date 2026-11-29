@@ -21,6 +21,7 @@ import type {
   SchoolRepository,
   StudentRepository,
   SubscriptionRepository,
+  SampleSchoolRepository,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import type { UseCaseError } from '../errors.ts';
@@ -46,6 +47,7 @@ export class RequestEmailTranslations {
       readonly jobs: JobQueue;
       readonly subscriptions: SubscriptionRepository;
       readonly schools: SchoolRepository;
+      readonly sampleSchools: SampleSchoolRepository;
       readonly clock: Clock;
     },
   ) {}

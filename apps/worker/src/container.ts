@@ -62,6 +62,8 @@ import {
   RunNextChatTurn,
   SweepOldChats,
   DeleteDueSchools,
+  EraseEndedSampleSchools,
+  SkipUndeliverableMail,
   SendTrialReminders,
   SweepStaleJobs,
   LtiGradeSendHandler,
@@ -121,7 +123,12 @@ function textToSpeech(config: TtsConfig): TextToSpeech {
 /** Email wording, from the translations, branded for the site; the same templates the web app uses. */
 export const mailTemplatesFor = (appUrl: string): MailTemplates => emailTemplates(appUrl);
 
+/** The configured mailer; nothing is sent to addresses that can never receive mail. */
 function mailerFor(config: MailConfig, db: ReturnType<typeof createDatabase>): Mailer {
+  return new SkipUndeliverableMail(deliveringMailer(config, db));
+}
+
+function deliveringMailer(config: MailConfig, db: ReturnType<typeof createDatabase>): Mailer {
   return config.provider === 'resend'
     ? loggedMailer(
         new ResendMailer({
@@ -247,6 +254,7 @@ export function createJobRunner(
   const runChat = new RunNextChatTurn({ ...repos, chatbot: new ChatbotAgent(model) });
   const sweepChats = new SweepOldChats({ chatSessions: repos.chatSessions, clock });
   const deleteSchools = new DeleteDueSchools({ ...repos, clock });
+  const eraseSamples = new EraseEndedSampleSchools({ ...repos, clock });
   const runJobs = new RunNextJob({ jobs, handlers });
   return {
     runNext: {
@@ -256,13 +264,14 @@ export function createJobRunner(
       ),
     },
     /**
-     * Once a minute: stale jobs, old chats, schools whose deletion hold is over, then trial
-     * reminders (each goes out once, when mail reaches people).
+     * Once a minute: stale jobs, old chats, schools whose deletion hold is over, sample schools
+     * that have ended, then trial reminders (each goes out once, when mail reaches people).
      */
     housekeeping: async () => {
       const swept = await sweep.execute();
       await sweepChats.execute();
       await deleteSchools.execute();
+      await eraseSamples.execute();
       if (mail.delivers) await reminders.execute();
       return swept;
     },

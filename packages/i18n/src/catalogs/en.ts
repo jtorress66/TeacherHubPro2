@@ -2038,12 +2038,15 @@ export const en = {
   },
   games: {
     explainTitle: 'Explanations by AI',
-    explainIntro: 'Cards without a “Why”: {count}. The AI drafts one for each; you review and edit them before saving. Your own explanations are kept.',
+    explainIntro:
+      'Cards without a “Why”: {count}. The AI drafts one for each; you review and edit them before saving. Your own explanations are kept.',
     explainButton: 'Ask AI to write explanations',
     explainWorking: 'Writing explanations…',
-    explainReview: 'The AI added a “Why” to the cards that had none. Read each one, edit or delete it, then save.',
+    explainReview:
+      'The AI added a “Why” to the cards that had none. Read each one, edit or delete it, then save.',
     builderExplanation: 'Why this is the answer (optional)',
-    builderExplanationHint: 'One sentence. Students see it after they answer, and at the reveal in a live game.',
+    builderExplanationHint:
+      'One sentence. Students see it after they answer, and at the reveal in a live game.',
     builderStandards: 'Standards',
     builderStandardsHint: 'Codes this card practises, separated by commas.',
     builderAllStandards: 'Standards for every card',
@@ -2214,7 +2217,8 @@ export const en = {
   },
   gamePlay: {
     reviewTitle: 'Review your answers',
-    reviewHidden: 'This game counts toward your grade, so the right answers stay hidden. Ask your teacher about the ones you missed.',
+    reviewHidden:
+      'This game counts toward your grade, so the right answers stay hidden. Ask your teacher about the ones you missed.',
     reviewNoAnswer: 'You did not answer this one.',
     reviewYours: 'Your answer: {answer}',
     reviewRight: 'Right answer: {answer}',
@@ -2613,6 +2617,12 @@ export const en = {
   },
   errors: {
     nothing_to_explain: 'Every card already has an explanation.',
+    sample_school:
+      'Available in your free trial. A sample school does not send email, take payments or connect other apps.',
+    sample_ai_used_up:
+      'This sample school has used its AI tries. You can keep using AI in your free trial.',
+    sample_schools_full:
+      'Today’s sample schools are all in use. Please try again tomorrow, or start your free trial.',
     school_is_paying: 'This school has or had a paid plan, so it has no trial to extend.',
     translations_outdated:
       'You changed the email after it was translated. Press Translate for families again so every family gets the new text.',

@@ -1,5 +1,17 @@
-import { accessFor, hasConfirmedEmail, ok, type Result, type User } from '@thp/domain';
-import type { Clock, SchoolRepository, SubscriptionRepository } from '@thp/ports';
+import {
+  accessFor,
+  hasConfirmedEmail,
+  ok,
+  sampleAiTries,
+  type Result,
+  type User,
+} from '@thp/domain';
+import type {
+  Clock,
+  SampleSchoolRepository,
+  SchoolRepository,
+  SubscriptionRepository,
+} from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { findSchoolSubscription } from './school-subscription.ts';
 
@@ -25,18 +37,26 @@ export async function checkPaidAccess(
 
 /**
  * AI drafting: paid access, and the school has not turned AI off. The switch applies to everyone in
- * the school, super admins included, as the School overview promises.
+ * the school, super admins included, as the School overview promises. A sample school also spends
+ * `tries` of its few AI tries, and is refused once they would run out.
  */
 export async function checkAiAccess(
   deps: {
     readonly subscriptions: SubscriptionRepository;
     readonly schools: SchoolRepository;
     readonly clock: Clock;
+    readonly sampleSchools: SampleSchoolRepository;
   },
   actor: Actor,
+  tries = 1,
 ): Promise<Result<true, UseCaseError>> {
   const paid = await checkPaidAccess(deps, actor);
   if (!paid.ok) return paid;
   const school = await deps.schools.findById(actor.schoolId);
-  return school === null || school.features.ai ? paid : fail('ai_off_for_school');
+  if (school !== null && !school.features.ai) return fail('ai_off_for_school');
+  const sample = await deps.sampleSchools.find(actor.schoolId);
+  if (sample === null) return paid;
+  return (await deps.sampleSchools.useAiTries(actor.schoolId, tries, sampleAiTries))
+    ? paid
+    : fail('sample_ai_used_up');
 }

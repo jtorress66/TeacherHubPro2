@@ -1,5 +1,6 @@
 import {
   createPrepRequest,
+  prepWeekAiTries,
   editEmail,
   editTranslations,
   err,
@@ -38,6 +39,7 @@ import type {
   StudentRepository,
   SubscriptionRepository,
   SchoolRepository,
+  SampleSchoolRepository,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { fail, type UseCaseError } from '../errors.ts';
@@ -88,6 +90,7 @@ export class StartPrepBatch {
       readonly jobs: JobQueue;
       readonly subscriptions: SubscriptionRepository;
       readonly schools: SchoolRepository;
+      readonly sampleSchools: SampleSchoolRepository;
       readonly classes: ClassRepository;
       readonly gradeCategories: GradeCategoryRepository;
       readonly ids: IdGenerator;
@@ -100,10 +103,10 @@ export class StartPrepBatch {
     request: PrepRequestInput;
   }): Promise<Result<PrepBatch, UseCaseError>> {
     const { actor } = input;
-    const access = await checkAiAccess(this.deps, actor);
-    if (!access.ok) return access;
     const request = createPrepRequest(input.request);
     if (!request.ok) return request;
+    const access = await checkAiAccess(this.deps, actor, prepWeekAiTries);
+    if (!access.ok) return access;
     const cls = await findEditableClass(this.deps.classes, actor, request.value.classId);
     if (!cls.ok) return cls;
     const categoryId = request.value.quizCategoryId;

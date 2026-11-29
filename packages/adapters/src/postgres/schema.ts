@@ -734,6 +734,13 @@ export interface SchoolDeletionsTable {
   deleted_at: Date;
 }
 
+export interface SampleSchoolsTable {
+  school_id: string;
+  started_at: Date;
+  ends_at: Date;
+  ai_tries_used: ColumnType<number, number | undefined, number>;
+}
+
 export interface Database {
   schools: SchoolsTable;
   users: UsersTable;
@@ -800,4 +807,5 @@ export interface Database {
   password_credentials: PasswordCredentialsTable;
   school_deletion_requests: SchoolDeletionRequestsTable;
   school_deletions: SchoolDeletionsTable;
+  sample_schools: SampleSchoolsTable;
 }

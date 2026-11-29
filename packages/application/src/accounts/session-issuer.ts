@@ -15,12 +15,20 @@ export interface SessionIssuerDeps {
 export class SessionIssuer {
   constructor(private readonly deps: SessionIssuerDeps) {}
 
-  async issue(user: User, device: DeviceKeys | null): Promise<string> {
+  /** `expiresAt` ends it sooner than usual, such as with a sample school. */
+  async issue(user: User, device: DeviceKeys | null, expiresAt?: Date): Promise<string> {
     const token = this.deps.tokens.generate();
     const tokenHash = await this.deps.tokenHasher.hash(token);
     const now = this.deps.clock.now();
     await this.deps.sessions.save(
-      startSession({ tokenHash, userId: user.id, schoolId: user.schoolId, device, now }),
+      startSession({
+        tokenHash,
+        userId: user.id,
+        schoolId: user.schoolId,
+        device,
+        now,
+        ...(expiresAt === undefined ? {} : { expiresAt }),
+      }),
     );
     await this.deps.sessions.endAllForUserExcept(user.id, tokenHash, 'replaced', now);
     return token;
