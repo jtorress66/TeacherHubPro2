@@ -2,7 +2,8 @@ import { localeInfo, type Locale } from '@thp/i18n';
 import type { DemoVideo } from '../server/demo-videos.ts';
 
 /**
- * A narrated demo video with captions in the page's language. Nothing downloads until the
+ * A narrated demo video with captions in the page's language, off until the visitor turns them on
+ * (CC). Nothing downloads until the
  * visitor presses play; the poster shows meanwhile.
  */
 export function DemoVideoPlayer(props: {
@@ -30,7 +31,6 @@ export function DemoVideoPlayer(props: {
         src={video.captions}
         srcLang={locale}
         label={localeInfo[locale].nativeName}
-        default
       />
       {props.fallback}
     </video>
