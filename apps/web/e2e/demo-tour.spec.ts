@@ -57,6 +57,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const captions = player.locator('track');
     await expect(captions).toHaveAttribute('src', overview.captions);
     await expect(captions).toHaveAttribute('srclang', locale);
+    // Captions are there for whoever turns them on (CC), but start off.
+    await expect(captions).not.toHaveAttribute('default');
     const live = page.getByRole('region', { name: t('demo.chapters.live.title') });
     await expect(
       live.getByLabel(t('demo.player.label', { title: t('demo.chapters.live.title') })),
