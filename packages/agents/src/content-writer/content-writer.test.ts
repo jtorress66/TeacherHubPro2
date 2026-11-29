@@ -38,6 +38,16 @@ describe('ContentWriter', () => {
     expect(prompt).not.toContain('CCSS.Math.Content.7.');
   });
 
+  it('asks for the worksheet’s name and date line in the worksheet’s own language', async () => {
+    const llm = new FakeLlmClient().replyWith(worksheet);
+    await new ContentWriter(llm).write(request({ language: 'es' }));
+
+    const prompt = llm.requests[0]?.messages[0]?.content ?? '';
+    // An English "Name: ___" in the instructions was copied as-is into Spanish worksheets.
+    expect(prompt).not.toContain('Name: ___');
+    expect(prompt).toMatch(/name and the date, labelled in the language you write in/u);
+  });
+
   it('puts what repeats for a subject and grade first, as a cacheable prefix, and the topic after', async () => {
     const llm = new FakeLlmClient().replyWith(worksheet).replyWith(worksheet);
     const writer = new ContentWriter(llm);

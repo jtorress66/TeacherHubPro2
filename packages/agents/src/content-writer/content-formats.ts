@@ -31,7 +31,8 @@ export const contentFormats: Readonly<Record<ContentType, (request: ContentReque
   worksheet: () =>
     [
       'Write a printable worksheet for students.',
-      'Start with the title and a line for Name: ___ and Date: ___, then short instructions.',
+      'Start with the title and a line for the student’s name and the date, labelled in the language you write in, each followed by ___.',
+      'Then short instructions.',
       'Give three or four sections of exercises from easy to harder, using ___ for blanks.',
       'End with ## Answer key for the teacher.',
     ].join('\n'),

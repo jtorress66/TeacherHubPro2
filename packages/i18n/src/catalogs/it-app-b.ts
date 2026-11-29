@@ -1221,7 +1221,7 @@ export const itAppB = {
     progressLabel: '{done} di {total} lezioni completate',
   },
   live: {
-    title: 'Play to Learn',
+    title: 'Imparare giocando',
     intro:
       'Avvii uno dei Suoi giochi dal vivo con tutta la classe, oppure lasci che gli studenti giochino al proprio ritmo. Gli studenti entrano con un PIN e toccano il proprio nome.',
     startTitle: 'Avvia una sessione',

@@ -56,6 +56,10 @@ describe('catalogs', () => {
     },
   );
 
+  it.each(completeLocales)('names the live games page in the language itself (%s)', (locale) => {
+    expect(catalogs[locale].live.title).not.toBe(catalogs.en.live.title);
+  });
+
   it('has no empty translations', () => {
     for (const locale of locales) {
       for (const [key, value] of leafEntries(catalogs[locale])) {

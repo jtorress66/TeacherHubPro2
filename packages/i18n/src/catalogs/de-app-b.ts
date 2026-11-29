@@ -1233,7 +1233,7 @@ export const deAppB = {
     progressLabel: '{done} von {total} Lektionen geschafft',
   },
   live: {
-    title: 'Play to Learn',
+    title: 'Spielend lernen',
     intro:
       'Spielen Sie eines Ihrer Spiele live mit der ganzen Klasse oder lassen Sie die Schülerinnen und Schüler im eigenen Tempo spielen. Sie treten mit einer PIN bei und tippen auf ihren Namen.',
     startTitle: 'Sitzung starten',
