@@ -81,6 +81,7 @@ describe('migrations', () => {
       'referrals',
       'report_card_comments',
       'rubrics',
+      'sample_schools',
       'school_deletion_requests',
       'school_deletions',
       'schools',
@@ -107,6 +108,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0043_sample_schools',
           '0042_assignment_standards',
           '0041_curriculum_guides',
           '0040_family_languages',
@@ -200,10 +202,11 @@ describe('migrations', () => {
           '0040_family_languages',
           '0041_curriculum_guides',
           '0042_assignment_standards',
+          '0043_sample_schools',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(65);
+    expect(await tableNames()).toHaveLength(66);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {
