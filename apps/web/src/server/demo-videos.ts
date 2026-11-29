@@ -7,7 +7,9 @@ import type { Locale } from '@thp/i18n';
 export const demoVideosHost = 'https://teacherhubpro-videos.b-cdn.net';
 
 /** Each language's published set, as `{locale}/{run number}`. */
-export const publishedDemoVideos: Partial<Record<Locale, string>> = {};
+export const publishedDemoVideos: Partial<Record<Locale, string>> = {
+  en: 'en/46103536948',
+};
 
 export interface DemoVideo {
   readonly src: string;

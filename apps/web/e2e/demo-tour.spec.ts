@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { tourChapters, tourSteps } from '../src/server/demo-tour.ts';
+import { demoVideo } from '../src/server/demo-videos.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -34,6 +35,32 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze()
     ).violations;
     expect(violations).toEqual([]);
+  });
+
+  test(`the narrated videos play with captions where the language has them (${locale})`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/demo`);
+    const overview = demoVideo(locale, 'overview');
+    const players = page.locator('video');
+    if (overview === null) {
+      // Until a language's videos are published, its tour shows the screenshots only.
+      await expect(players).toHaveCount(0);
+      return;
+    }
+    await expect(players).toHaveCount(tourChapters.length + 1);
+    const label = t('demo.player.label', { title: t('demo.video.introTitle') });
+    const player = page.getByLabel(label);
+    await expect(player).toHaveAttribute('poster', overview.poster);
+    await expect(player).toHaveAttribute('preload', 'none');
+    await expect(player.locator('source')).toHaveAttribute('src', overview.src);
+    const captions = player.locator('track');
+    await expect(captions).toHaveAttribute('src', overview.captions);
+    await expect(captions).toHaveAttribute('srclang', locale);
+    const live = page.getByRole('region', { name: t('demo.chapters.live.title') });
+    await expect(
+      live.getByLabel(t('demo.player.label', { title: t('demo.chapters.live.title') })),
+    ).toHaveCount(1);
   });
 
   test(`the site menu leads to the tour (${locale})`, async ({ page }) => {
