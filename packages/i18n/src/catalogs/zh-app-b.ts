@@ -1152,7 +1152,7 @@ export const zhAppB = {
     progressLabel: '已完成 {done} / {total} 节课',
   },
   live: {
-    title: 'Play to Learn',
+    title: '边玩边学',
     intro:
       '与全班一起实时进行您的某个游戏，或让学生按自己的节奏玩。学生通过 PIN 码加入，然后点击自己的名字。',
     startTitle: '开始一个场次',

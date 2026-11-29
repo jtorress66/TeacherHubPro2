@@ -1230,7 +1230,7 @@ export const frAppB = {
     progressLabel: '{done} leçons sur {total} terminées',
   },
   live: {
-    title: 'Play to Learn',
+    title: 'Apprendre en jouant',
     intro:
       "Lancez l'un de vos jeux en direct avec toute la classe, ou laissez les élèves y jouer à leur rythme. Les élèves rejoignent la partie avec un code PIN et touchent leur nom.",
     startTitle: 'Lancer une session',

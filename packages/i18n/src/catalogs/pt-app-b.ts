@@ -1217,7 +1217,7 @@ export const ptAppB = {
     progressLabel: '{done} de {total} lições concluídas',
   },
   live: {
-    title: 'Play to Learn',
+    title: 'Aprender jogando',
     intro:
       'Jogue um dos seus jogos ao vivo com a turma toda ou deixe os alunos jogarem no próprio ritmo. Os alunos entram com um PIN e tocam no próprio nome.',
     startTitle: 'Iniciar uma sessão',
