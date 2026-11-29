@@ -3,6 +3,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   pictureKeyFor,
   requestSchoolDeletion,
+  startSampleSchool,
   type AssignmentId,
   type AttendanceSessionId,
   type AuditEventId,
@@ -49,6 +50,9 @@ async function seed(schoolId: SchoolId): Promise<void> {
   const assignmentId = id('assignment') as AssignmentId;
   const categoryId = id('category') as GradeCategoryId;
   await repos.schools.save(aSchool({ id: schoolId }));
+  await repos.sampleSchools.save(
+    startSampleSchool({ schoolId, now: new Date('2026-11-01T00:00:00Z') }),
+  );
   await repos.users.save(aUser({ id: teacherId, schoolId, email: `t@${schoolId}.edu` }));
   await repos.subscriptions.save(
     aSubscription({ id: id('sub') as SubscriptionId, schoolId, ownerId: teacherId }),
@@ -124,6 +128,7 @@ describe('erasing a school', () => {
       deletions: repos.schoolDeletions,
       seed,
       hasData,
+      hasProof: async (schoolId) => (await count('school_deletions', 'school_id', schoolId)) > 0,
     }),
   );
 

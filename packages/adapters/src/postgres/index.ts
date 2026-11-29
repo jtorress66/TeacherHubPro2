@@ -11,6 +11,8 @@ import type {
   CurriculumGuideRepository,
   SchoolDeletionRepository,
   SchoolEraser,
+  SampleSchoolEraser,
+  SampleSchoolRepository,
   SchoolUsageReport,
   AttachmentRepository,
   CanvaConnectionRepository,
@@ -79,6 +81,7 @@ import {
   PostgresSchoolEraser,
 } from './repositories/postgres-school-deletions.ts';
 import { PostgresSchoolUsageReport } from './repositories/postgres-school-usage.ts';
+import { PostgresSampleSchoolRepository } from './repositories/postgres-sample-schools.ts';
 import { PostgresAssignmentRepository } from './repositories/postgres-assignment-repository.ts';
 import { PostgresAttendanceSessionRepository } from './repositories/postgres-attendance-session-repository.ts';
 import { PostgresClassRepository } from './repositories/postgres-class-repository.ts';
@@ -169,7 +172,8 @@ export interface PostgresRepositories {
   readonly referrals: ReferralRepository;
   readonly curriculumGuides: CurriculumGuideRepository;
   readonly schoolDeletions: SchoolDeletionRepository;
-  readonly schoolEraser: SchoolEraser;
+  readonly schoolEraser: SchoolEraser & SampleSchoolEraser;
+  readonly sampleSchools: SampleSchoolRepository;
   readonly schoolUsage: SchoolUsageReport;
   readonly auditLog: AuditLog & ApprovalLogReader;
   readonly schools: SchoolRepository;
@@ -240,6 +244,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     curriculumGuides: new PostgresCurriculumGuideRepository(db),
     schoolDeletions: new PostgresSchoolDeletionRepository(db),
     schoolEraser: new PostgresSchoolEraser(db),
+    sampleSchools: new PostgresSampleSchoolRepository(db),
     schoolUsage: new PostgresSchoolUsageReport(db),
     auditLog: new PostgresAuditLog(db),
     schools: new PostgresSchoolRepository(db),

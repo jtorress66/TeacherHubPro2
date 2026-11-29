@@ -66,6 +66,7 @@ import {
   FakeSubscriptionRenewal,
   FakeSchoolEraser,
   InMemorySchoolDeletionRepository,
+  InMemorySampleSchoolRepository,
   InMemorySchoolUsageReport,
   InMemoryUsedTicketRepository,
   InMemoryAuditLog,
@@ -88,6 +89,7 @@ export const makeWorld = () => {
   const users = new InMemoryUserRepository();
   const jobs = new InMemoryJobQueue(clock, new SequentialIdGenerator('job'));
   const schoolDeletions = new InMemorySchoolDeletionRepository();
+  const sampleSchools = new InMemorySampleSchoolRepository();
   return {
     clock,
     ids: new SequentialIdGenerator(),
@@ -101,7 +103,12 @@ export const makeWorld = () => {
     billingRewards: new FakeBillingRewards(),
     subscriptionRenewal: new FakeSubscriptionRenewal(),
     schoolDeletions,
-    schoolEraser: new FakeSchoolEraser(schoolDeletions),
+    sampleSchools,
+    // The database drops a sample school’s row with its school.
+    schoolEraser: new FakeSchoolEraser(schoolDeletions, (schoolId) => {
+      sampleSchools.remove(schoolId);
+      return Promise.resolve();
+    }),
     schoolUsage: new InMemorySchoolUsageReport(),
     usedTickets: new InMemoryUsedTicketRepository(),
     auditLog: new InMemoryAuditLog(),

@@ -20,6 +20,10 @@ export const rateRules = {
   linkSubmit: { limit: 30, windowMs: hour },
   /** A whole class joins from one school network, so this is generous. */
   liveJoin: { limit: 300, windowMs: 15 * minute },
+  /** Sample schools started across the whole site each day: each can spend a few AI tries. */
+  sampleSchool: { limit: 40, windowMs: 24 * hour },
+  /** Sample schools started from one address each day. */
+  sampleSchoolAddress: { limit: 3, windowMs: 24 * hour },
 } as const satisfies Record<string, RateRule>;
 
 export type RateRuleName = keyof typeof rateRules;

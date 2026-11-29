@@ -804,12 +804,15 @@ export const ptAppB = {
   },
   games: {
     explainTitle: 'Explicações com IA',
-    explainIntro: 'Cartões sem “Por quê”: {count}. A IA escreve uma para cada um; você as revisa e edita antes de salvar. Suas próprias explicações são mantidas.',
+    explainIntro:
+      'Cartões sem “Por quê”: {count}. A IA escreve uma para cada um; você as revisa e edita antes de salvar. Suas próprias explicações são mantidas.',
     explainButton: 'Pedir à IA para escrever explicações',
     explainWorking: 'Escrevendo explicações…',
-    explainReview: 'A IA adicionou um “Por quê” aos cartões que não tinham. Leia cada um, edite ou apague e depois salve.',
+    explainReview:
+      'A IA adicionou um “Por quê” aos cartões que não tinham. Leia cada um, edite ou apague e depois salve.',
     builderExplanation: 'Por que esta é a resposta (opcional)',
-    builderExplanationHint: 'Uma frase. Os alunos a veem depois de responder e na revelação de um jogo ao vivo.',
+    builderExplanationHint:
+      'Uma frase. Os alunos a veem depois de responder e na revelação de um jogo ao vivo.',
     builderStandards: 'Padrões',
     builderStandardsHint: 'Códigos que este cartão pratica, separados por vírgulas.',
     builderAllStandards: 'Padrões para todos os cartões',
@@ -981,7 +984,8 @@ export const ptAppB = {
   },
   gamePlay: {
     reviewTitle: 'Revise suas respostas',
-    reviewHidden: 'Este jogo conta para sua nota, então as respostas certas ficam ocultas. Pergunte ao seu professor sobre as que você errou.',
+    reviewHidden:
+      'Este jogo conta para sua nota, então as respostas certas ficam ocultas. Pergunte ao seu professor sobre as que você errou.',
     reviewNoAnswer: 'Você não respondeu esta.',
     reviewYours: 'Sua resposta: {answer}',
     reviewRight: 'Resposta certa: {answer}',
@@ -1379,6 +1383,12 @@ export const ptAppB = {
   },
   errors: {
     nothing_to_explain: 'Todos os cartões já têm uma explicação.',
+    sample_school:
+      'Disponível no seu teste grátis. Uma escola de exemplo não envia e-mails, não recebe pagamentos nem se conecta a outros aplicativos.',
+    sample_ai_used_up:
+      'Esta escola de exemplo já usou suas tentativas de IA. Você pode continuar usando a IA no seu teste grátis.',
+    sample_schools_full:
+      'As escolas de exemplo de hoje já estão em uso. Tente de novo amanhã ou comece seu teste grátis.',
     school_is_paying: 'Esta escola tem ou teve um plano pago, então não tem teste para estender.',
     translations_outdated:
       'Você alterou o e-mail depois da tradução. Clique em Traduzir para as famílias de novo para que cada família receba o novo texto.',

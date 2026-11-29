@@ -18,6 +18,7 @@ import type {
   JobQueue,
   SubscriptionRepository,
   SchoolRepository,
+  SampleSchoolRepository,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { fail, type UseCaseError } from '../errors.ts';
@@ -61,6 +62,7 @@ export class RequestGameDraft {
       readonly jobs: JobQueue;
       readonly subscriptions: SubscriptionRepository;
       readonly schools: SchoolRepository;
+      readonly sampleSchools: SampleSchoolRepository;
       readonly clock: Clock;
     },
   ) {}

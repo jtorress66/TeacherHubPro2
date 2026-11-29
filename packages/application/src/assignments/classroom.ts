@@ -18,8 +18,10 @@ import type {
   IdGenerator,
   SecretCipher,
   StudentRepository,
+  SampleSchoolReader,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 import { findEditableClass } from '../gradebook/gradebook-access.ts';
 import { addToRoster } from './roster-import.ts';
 import {
@@ -68,13 +70,20 @@ export class StartClassroomConnect {
 
 /** Keeps the granted access, encrypted. */
 export class FinishClassroomConnect {
-  constructor(private readonly deps: ConnectionDeps & { readonly clock: Clock }) {}
+  constructor(
+    private readonly deps: ConnectionDeps & {
+      readonly clock: Clock;
+      readonly sampleSchools: SampleSchoolReader;
+    },
+  ) {}
 
   async execute(input: {
     readonly actor: User;
     readonly code: string;
     readonly redirectUri: string;
   }): Promise<Result<ClassroomConnection, UseCaseError>> {
+    const open = await refuseInSampleSchool(this.deps.sampleSchools, input.actor.schoolId);
+    if (!open.ok) return open;
     const granted = await this.deps.classroomAuth.exchangeCode(input.code, input.redirectUri);
     if (!granted.ok) return fail('classroom_failed');
     const connection = connectClassroom({

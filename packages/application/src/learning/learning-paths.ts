@@ -33,6 +33,7 @@ import type {
   StudentRepository,
   SubscriptionRepository,
   SchoolRepository,
+  SampleSchoolRepository,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
@@ -105,6 +106,7 @@ export class RequestLearningPath {
       readonly jobs: JobQueue;
       readonly subscriptions: SubscriptionRepository;
       readonly schools: SchoolRepository;
+      readonly sampleSchools: SampleSchoolRepository;
       readonly clock: Clock;
     },
   ) {}

@@ -813,12 +813,15 @@ export const frAppB = {
   },
   games: {
     explainTitle: 'Explications par l’IA',
-    explainIntro: 'Cartes sans « Pourquoi » : {count}. L’IA en rédige une pour chacune ; vous les relisez et les modifiez avant d’enregistrer. Vos propres explications sont conservées.',
+    explainIntro:
+      'Cartes sans « Pourquoi » : {count}. L’IA en rédige une pour chacune ; vous les relisez et les modifiez avant d’enregistrer. Vos propres explications sont conservées.',
     explainButton: 'Demander à l’IA d’écrire les explications',
     explainWorking: 'Rédaction des explications…',
-    explainReview: 'L’IA a ajouté un « Pourquoi » aux cartes qui n’en avaient pas. Lisez chacun, modifiez-le ou supprimez-le, puis enregistrez.',
+    explainReview:
+      'L’IA a ajouté un « Pourquoi » aux cartes qui n’en avaient pas. Lisez chacun, modifiez-le ou supprimez-le, puis enregistrez.',
     builderExplanation: 'Pourquoi c’est la bonne réponse (facultatif)',
-    builderExplanationHint: 'Une phrase. Les élèves la voient après avoir répondu, et lors de la révélation dans un jeu en direct.',
+    builderExplanationHint:
+      'Une phrase. Les élèves la voient après avoir répondu, et lors de la révélation dans un jeu en direct.',
     builderStandards: 'Normes',
     builderStandardsHint: 'Codes travaillés par cette carte, séparés par des virgules.',
     builderAllStandards: 'Normes pour toutes les cartes',
@@ -991,7 +994,8 @@ export const frAppB = {
   },
   gamePlay: {
     reviewTitle: 'Revois tes réponses',
-    reviewHidden: 'Ce jeu compte dans ta note, donc les bonnes réponses restent cachées. Demande à ton enseignant pour celles que tu as manquées.',
+    reviewHidden:
+      'Ce jeu compte dans ta note, donc les bonnes réponses restent cachées. Demande à ton enseignant pour celles que tu as manquées.',
     reviewNoAnswer: 'Tu n’as pas répondu à celle-ci.',
     reviewYours: 'Ta réponse : {answer}',
     reviewRight: 'Bonne réponse : {answer}',
@@ -1398,6 +1402,12 @@ export const frAppB = {
   },
   errors: {
     nothing_to_explain: 'Toutes les cartes ont déjà une explication.',
+    sample_school:
+      'Disponible dans votre essai gratuit. Une école d’exemple n’envoie pas d’e-mails, ne prend pas de paiements et ne se connecte pas à d’autres applications.',
+    sample_ai_used_up:
+      'Cette école d’exemple a utilisé ses essais d’IA. Vous pouvez continuer à utiliser l’IA dans votre essai gratuit.',
+    sample_schools_full:
+      'Les écoles d’exemple du jour sont toutes utilisées. Réessayez demain, ou commencez votre essai gratuit.',
     school_is_paying: "Cette école a ou a eu un forfait payant : elle n'a pas d'essai à prolonger.",
     translations_outdated:
       'Vous avez modifié l’e-mail après sa traduction. Appuyez de nouveau sur Traduire pour les familles pour que chaque famille reçoive le nouveau texte.',

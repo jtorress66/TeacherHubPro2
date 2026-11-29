@@ -24,6 +24,7 @@ export * from './schools/school.ts';
 export * from './schools/school-logo.ts';
 export * from './schools/school-export.ts';
 export * from './schools/school-deletion.ts';
+export * from './schools/sample-school.ts';
 export * from './schools/school-overview.ts';
 export * from './curriculum/curriculum-guide.ts';
 export * from './users/user.ts';

@@ -1,13 +1,20 @@
 import { isAdminOf, isValidQuantity, ok, type PlanId, type Result, type User } from '@thp/domain';
-import type { CheckoutSessions, Clock, SubscriptionRepository } from '@thp/ports';
+import type {
+  CheckoutSessions,
+  Clock,
+  SampleSchoolReader,
+  SubscriptionRepository,
+} from '@thp/ports';
 import { findSchoolSubscription } from '../accounts/school-subscription.ts';
 import { fail, type UseCaseError } from '../errors.ts';
+import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 
 export interface StartCheckoutDeps {
   readonly checkout: CheckoutSessions;
   readonly subscriptions: SubscriptionRepository;
   readonly clock: Clock;
   readonly appUrl: string;
+  readonly sampleSchools: SampleSchoolReader;
 }
 
 export interface CheckoutInput {
@@ -27,6 +34,8 @@ export class StartCheckout {
 
   async execute(input: CheckoutInput): Promise<Result<{ url: string }, UseCaseError>> {
     const { actor } = input;
+    const open = await refuseInSampleSchool(this.deps.sampleSchools, actor.schoolId);
+    if (!open.ok) return open;
     const subscription = await findSchoolSubscription(this.deps.subscriptions, actor.schoolId);
     if (!subscription) return fail('not_found');
     if (subscription.ownerId !== actor.id && !isAdminOf(actor, actor.schoolId)) {

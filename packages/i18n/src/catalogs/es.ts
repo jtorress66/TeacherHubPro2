@@ -2066,12 +2066,15 @@ export const es: Messages = {
   },
   games: {
     explainTitle: 'Explicaciones con IA',
-    explainIntro: 'Tarjetas sin «Por qué»: {count}. La IA redacta una para cada una; usted las revisa y edita antes de guardar. Sus propias explicaciones se conservan.',
+    explainIntro:
+      'Tarjetas sin «Por qué»: {count}. La IA redacta una para cada una; usted las revisa y edita antes de guardar. Sus propias explicaciones se conservan.',
     explainButton: 'Pedir a la IA que escriba explicaciones',
     explainWorking: 'Escribiendo explicaciones…',
-    explainReview: 'La IA añadió un «Por qué» a las tarjetas que no lo tenían. Lea cada uno, edítelo o bórrelo y luego guarde.',
+    explainReview:
+      'La IA añadió un «Por qué» a las tarjetas que no lo tenían. Lea cada uno, edítelo o bórrelo y luego guarde.',
     builderExplanation: 'Por qué esta es la respuesta (opcional)',
-    builderExplanationHint: 'Una oración. Los estudiantes la ven después de responder y al mostrar la respuesta en un juego en vivo.',
+    builderExplanationHint:
+      'Una oración. Los estudiantes la ven después de responder y al mostrar la respuesta en un juego en vivo.',
     builderStandards: 'Estándares',
     builderStandardsHint: 'Códigos que practica esta tarjeta, separados por comas.',
     builderAllStandards: 'Estándares para todas las tarjetas',
@@ -2244,7 +2247,8 @@ export const es: Messages = {
   },
   gamePlay: {
     reviewTitle: 'Repasa tus respuestas',
-    reviewHidden: 'Este juego cuenta para tu nota, así que las respuestas correctas no se muestran. Pregúntale a tu maestro por las que fallaste.',
+    reviewHidden:
+      'Este juego cuenta para tu nota, así que las respuestas correctas no se muestran. Pregúntale a tu maestro por las que fallaste.',
     reviewNoAnswer: 'No respondiste esta.',
     reviewYours: 'Tu respuesta: {answer}',
     reviewRight: 'Respuesta correcta: {answer}',
@@ -2645,6 +2649,12 @@ export const es: Messages = {
   },
   errors: {
     nothing_to_explain: 'Todas las tarjetas ya tienen una explicación.',
+    sample_school:
+      'Disponible en tu prueba gratis. Una escuela de muestra no envía correos, no cobra pagos ni se conecta con otras aplicaciones.',
+    sample_ai_used_up:
+      'Esta escuela de muestra ya usó sus intentos de IA. Puedes seguir usando la IA en tu prueba gratis.',
+    sample_schools_full:
+      'Las escuelas de muestra de hoy ya están en uso. Vuelve a intentarlo mañana o empieza tu prueba gratis.',
     school_is_paying:
       'Esta escuela tiene o tuvo un plan pagado, así que no tiene prueba que extender.',
     translations_outdated:

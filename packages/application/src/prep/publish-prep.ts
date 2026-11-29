@@ -41,6 +41,7 @@ import type {
   PresentationRepository,
   SchoolRepository,
   StudentRepository,
+  SampleSchoolReader,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { findEditableClass } from '../gradebook/gradebook-access.ts';
@@ -66,6 +67,7 @@ interface PublishDeps extends ApprovalLogDeps {
   readonly schools: SchoolRepository;
   readonly mailer: Mailer;
   readonly mailTemplates: MailTemplates;
+  readonly sampleSchools: SampleSchoolReader;
   readonly ids: IdGenerator;
   readonly clock: Clock;
 }
@@ -222,6 +224,10 @@ export class PublishPrepBatch {
     batch: PrepBatch,
   ): Promise<{ emailsSent: number; emailsFailed: number }> {
     if (batch.parentEmail === null) return { emailsSent: 0, emailsFailed: 0 };
+    // A sample school sends no email: its families are made up, or typed in by a visitor.
+    if ((await this.deps.sampleSchools.find(batch.schoolId)) !== null) {
+      return { emailsSent: 0, emailsFailed: 0 };
+    }
     const school = await this.deps.schools.findById(batch.schoolId);
     let emailsSent = 0;
     let emailsFailed = 0;

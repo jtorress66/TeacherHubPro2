@@ -753,7 +753,8 @@ export const zhAppB = {
   },
   games: {
     explainTitle: 'AI 撰写解释',
-    explainIntro: '没有“原因”的卡片：{count} 张。AI 为每张卡片起草一条解释；保存前由你审阅和修改。你自己写的解释会保留。',
+    explainIntro:
+      '没有“原因”的卡片：{count} 张。AI 为每张卡片起草一条解释；保存前由你审阅和修改。你自己写的解释会保留。',
     explainButton: '让 AI 撰写解释',
     explainWorking: '正在撰写解释…',
     explainReview: 'AI 已为没有“原因”的卡片添加了解释。请逐条阅读、修改或删除，然后保存。',
@@ -1310,6 +1311,9 @@ export const zhAppB = {
   },
   errors: {
     nothing_to_explain: '每张卡片都已有解释。',
+    sample_school: '免费试用中可用。示例学校不会发送邮件、不收取付款，也不连接其他应用。',
+    sample_ai_used_up: '这所示例学校的 AI 次数已用完。在免费试用中可以继续使用 AI。',
+    sample_schools_full: '今天的示例学校已全部在使用中。请明天再试，或开始免费试用。',
     school_is_paying: '这所学校已有或曾有付费方案，因此没有可延长的试用。',
     translations_outdated:
       '邮件翻译后你又修改了它。请再次点击“为家庭翻译”，让每个家庭都收到新的内容。',

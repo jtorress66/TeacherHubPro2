@@ -804,12 +804,15 @@ export const itAppB = {
   },
   games: {
     explainTitle: 'Spiegazioni con l’IA',
-    explainIntro: 'Schede senza “Perché”: {count}. L’IA ne scrive una per ciascuna; tu le controlli e modifichi prima di salvare. Le tue spiegazioni restano.',
+    explainIntro:
+      'Schede senza “Perché”: {count}. L’IA ne scrive una per ciascuna; tu le controlli e modifichi prima di salvare. Le tue spiegazioni restano.',
     explainButton: 'Chiedi all’IA di scrivere le spiegazioni',
     explainWorking: 'Scrittura delle spiegazioni…',
-    explainReview: 'L’IA ha aggiunto un “Perché” alle schede che non l’avevano. Leggi ciascuno, modificalo o eliminalo, poi salva.',
+    explainReview:
+      'L’IA ha aggiunto un “Perché” alle schede che non l’avevano. Leggi ciascuno, modificalo o eliminalo, poi salva.',
     builderExplanation: 'Perché questa è la risposta (facoltativo)',
-    builderExplanationHint: 'Una frase. Gli studenti la vedono dopo aver risposto e alla rivelazione in un gioco dal vivo.',
+    builderExplanationHint:
+      'Una frase. Gli studenti la vedono dopo aver risposto e alla rivelazione in un gioco dal vivo.',
     builderStandards: 'Standard',
     builderStandardsHint: 'Codici che questa scheda esercita, separati da virgole.',
     builderAllStandards: 'Standard per tutte le schede',
@@ -983,7 +986,8 @@ export const itAppB = {
   },
   gamePlay: {
     reviewTitle: 'Rivedi le tue risposte',
-    reviewHidden: 'Questo gioco conta per il tuo voto, quindi le risposte giuste restano nascoste. Chiedi al tuo insegnante di quelle che hai sbagliato.',
+    reviewHidden:
+      'Questo gioco conta per il tuo voto, quindi le risposte giuste restano nascoste. Chiedi al tuo insegnante di quelle che hai sbagliato.',
     reviewNoAnswer: 'Non hai risposto a questa.',
     reviewYours: 'La tua risposta: {answer}',
     reviewRight: 'Risposta giusta: {answer}',
@@ -1385,6 +1389,12 @@ export const itAppB = {
   },
   errors: {
     nothing_to_explain: 'Ogni scheda ha già una spiegazione.',
+    sample_school:
+      'Disponibile nella tua prova gratuita. Una scuola di esempio non invia e-mail, non accetta pagamenti e non si collega ad altre app.',
+    sample_ai_used_up:
+      'Questa scuola di esempio ha usato i suoi tentativi di IA. Puoi continuare a usare l’IA nella tua prova gratuita.',
+    sample_schools_full:
+      'Le scuole di esempio di oggi sono tutte in uso. Riprova domani o inizia la tua prova gratuita.',
     school_is_paying:
       'Questa scuola ha o ha avuto un piano a pagamento, quindi non ha una prova da estendere.',
     translations_outdated:

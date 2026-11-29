@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { requestSchoolDeletion, type SchoolId, type UserId } from '@thp/domain';
-import type { SchoolDeletionRepository, SchoolEraser } from '@thp/ports';
+import type { SampleSchoolEraser, SchoolDeletionRepository, SchoolEraser } from '@thp/ports';
 
 /** Uses the shared fixtures: teacher-1 at school-a, and school-b as another school. */
 const schoolA = 'school-a' as SchoolId;
@@ -56,11 +56,13 @@ export function schoolDeletionRepositoryContract(
 
 /** An eraser, with the request store it clears and test hooks to give a school data and look. */
 export interface SchoolEraserSetup {
-  readonly eraser: SchoolEraser;
+  readonly eraser: SchoolEraser & SampleSchoolEraser;
   readonly deletions: SchoolDeletionRepository;
   /** Gives the school a person, a class, a student and their work. */
   readonly seed: (schoolId: SchoolId) => Promise<void>;
   readonly hasData: (schoolId: SchoolId) => Promise<boolean>;
+  /** Whether the ID-only proof of the school’s deletion was kept. */
+  readonly hasProof: (schoolId: SchoolId) => Promise<boolean>;
 }
 
 export function schoolEraserContract(name: string, make: () => Promise<SchoolEraserSetup>): void {
@@ -75,6 +77,19 @@ export function schoolEraserContract(name: string, make: () => Promise<SchoolEra
 
       expect(await setup.hasData(schoolA)).toBe(false);
       expect(await setup.deletions.findBySchool(schoolA)).toBeNull();
+      expect(await setup.hasProof(schoolA)).toBe(true);
+      expect(await setup.hasData(schoolB)).toBe(true);
+    });
+
+    it('deletes a sample school without keeping a proof, and leaves other schools alone', async () => {
+      const setup = await make();
+      await setup.seed(schoolA);
+      await setup.seed(schoolB);
+
+      await setup.eraser.eraseSample(schoolA);
+
+      expect(await setup.hasData(schoolA)).toBe(false);
+      expect(await setup.hasProof(schoolA)).toBe(false);
       expect(await setup.hasData(schoolB)).toBe(true);
     });
 

@@ -21,9 +21,11 @@ import type {
   PresentationFileWriter,
   PresentationRepository,
   SecretCipher,
+  SampleSchoolReader,
 } from '@thp/ports';
 import { findOwned } from '../assistant/owned.ts';
 import { fail, type ApplicationErrorCode, type UseCaseError } from '../errors.ts';
+import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 
 const pptxType = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const docxType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -95,7 +97,12 @@ export class StartMicrosoftConnect {
  * without it (a personal account) still keeps OneDrive, and says Teams needs a school account.
  */
 export class FinishMicrosoftConnect {
-  constructor(private readonly deps: MicrosoftConnectionDeps & { readonly clock: Clock }) {}
+  constructor(
+    private readonly deps: MicrosoftConnectionDeps & {
+      readonly clock: Clock;
+      readonly sampleSchools: SampleSchoolReader;
+    },
+  ) {}
 
   async execute(input: {
     readonly actor: User;
@@ -104,6 +111,8 @@ export class FinishMicrosoftConnect {
     readonly redirectUri: string;
     readonly teams?: boolean;
   }): Promise<Result<{ readonly teams: boolean }, UseCaseError>> {
+    const open = await refuseInSampleSchool(this.deps.sampleSchools, input.actor.schoolId);
+    if (!open.ok) return open;
     const asked = input.teams ?? false;
     const granted = await this.deps.microsoftAuth.exchangeCode({ ...input, teams: asked });
     if (!granted.ok) return fail('microsoft_failed');

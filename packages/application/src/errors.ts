@@ -66,7 +66,10 @@ export type ApplicationErrorCode =
   | 'ai_off_for_school'
   | 'student_flags_off'
   | 'translations_outdated'
-  | 'school_is_paying';
+  | 'school_is_paying'
+  | 'sample_school'
+  | 'sample_ai_used_up'
+  | 'sample_schools_full';
 
 /**
  * What a use case can report: a broken validation rule (with its field) or an application-level

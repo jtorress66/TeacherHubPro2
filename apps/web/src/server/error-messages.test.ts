@@ -28,6 +28,9 @@ const applicationCodes: ApplicationErrorCode[] = [
   'email_unconfirmed',
   'resend_limit',
   'account_suspended',
+  'sample_school',
+  'sample_ai_used_up',
+  'sample_schools_full',
 ];
 
 const validationCodes: ValidationCode[] = [

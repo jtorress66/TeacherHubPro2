@@ -1,6 +1,6 @@
-import { sql, type Kysely } from 'kysely';
+import { sql, type Kysely, type Transaction } from 'kysely';
 import type { SchoolDeletionRequest, SchoolId, UserId } from '@thp/domain';
-import type { SchoolDeletionRepository, SchoolEraser } from '@thp/ports';
+import type { SampleSchoolEraser, SchoolDeletionRepository, SchoolEraser } from '@thp/ports';
 import type { Database, SchoolDeletionRequestsTable } from '../schema.ts';
 
 const toRequest = (row: SchoolDeletionRequestsTable): SchoolDeletionRequest => ({
@@ -106,34 +106,23 @@ export const schoolTables = [
   'referral_codes',
   'audit_events',
   'school_deletion_requests',
+  'sample_schools',
   'users',
 ] as const satisfies readonly (keyof Database)[];
 
 /**
  * Deletes a school in one transaction: the rows above (rows that hang off them, like attendance
  * entries and passwords, go with them), its stored files, whose keys all read
- * `<kind>/<schoolId>/...`, its invites, and the school itself. Only the ID-only proof stays.
+ * `<kind>/<schoolId>/...`, its invites, and the school itself. Only the ID-only proof stays; a
+ * visitor's sample school keeps none, since it never held anyone's real data.
  */
-export class PostgresSchoolEraser implements SchoolEraser {
+export class PostgresSchoolEraser implements SchoolEraser, SampleSchoolEraser {
   constructor(private readonly db: Kysely<Database>) {}
 
   async erase(request: SchoolDeletionRequest, deletedAt: Date): Promise<void> {
     const { schoolId } = request;
     await this.db.transaction().execute(async (trx) => {
-      for (const table of schoolTables) {
-        await sql`DELETE FROM ${sql.table(table)} WHERE school_id = ${schoolId}`.execute(trx);
-      }
-      await trx
-        .deleteFrom('referrals')
-        .where((eb) =>
-          eb.or([eb('referrer_school_id', '=', schoolId), eb('invited_school_id', '=', schoolId)]),
-        )
-        .execute();
-      await trx
-        .deleteFrom('stored_files')
-        .where(sql<string>`split_part(key, '/', 2)`, '=', schoolId)
-        .execute();
-      await trx.deleteFrom('schools').where('id', '=', schoolId).execute();
+      await deleteSchool(trx, schoolId);
       await trx
         .insertInto('school_deletions')
         .values({
@@ -146,4 +135,25 @@ export class PostgresSchoolEraser implements SchoolEraser {
         .execute();
     });
   }
+
+  async eraseSample(schoolId: SchoolId): Promise<void> {
+    await this.db.transaction().execute((trx) => deleteSchool(trx, schoolId));
+  }
+}
+
+async function deleteSchool(trx: Transaction<Database>, schoolId: SchoolId): Promise<void> {
+  for (const table of schoolTables) {
+    await sql`DELETE FROM ${sql.table(table)} WHERE school_id = ${schoolId}`.execute(trx);
+  }
+  await trx
+    .deleteFrom('referrals')
+    .where((eb) =>
+      eb.or([eb('referrer_school_id', '=', schoolId), eb('invited_school_id', '=', schoolId)]),
+    )
+    .execute();
+  await trx
+    .deleteFrom('stored_files')
+    .where(sql<string>`split_part(key, '/', 2)`, '=', schoolId)
+    .execute();
+  await trx.deleteFrom('schools').where('id', '=', schoolId).execute();
 }

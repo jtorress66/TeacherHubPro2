@@ -815,12 +815,15 @@ export const deAppB = {
   },
   games: {
     explainTitle: 'Erklärungen per KI',
-    explainIntro: 'Karten ohne „Warum“: {count}. Die KI entwirft für jede eine; Sie prüfen und bearbeiten sie vor dem Speichern. Ihre eigenen Erklärungen bleiben erhalten.',
+    explainIntro:
+      'Karten ohne „Warum“: {count}. Die KI entwirft für jede eine; Sie prüfen und bearbeiten sie vor dem Speichern. Ihre eigenen Erklärungen bleiben erhalten.',
     explainButton: 'KI Erklärungen schreiben lassen',
     explainWorking: 'Erklärungen werden geschrieben…',
-    explainReview: 'Die KI hat den Karten ohne „Warum“ eines hinzugefügt. Lesen Sie jedes, bearbeiten oder löschen Sie es und speichern Sie dann.',
+    explainReview:
+      'Die KI hat den Karten ohne „Warum“ eines hinzugefügt. Lesen Sie jedes, bearbeiten oder löschen Sie es und speichern Sie dann.',
     builderExplanation: 'Warum das die Antwort ist (optional)',
-    builderExplanationHint: 'Ein Satz. Schüler sehen ihn nach ihrer Antwort und bei der Auflösung im Live-Spiel.',
+    builderExplanationHint:
+      'Ein Satz. Schüler sehen ihn nach ihrer Antwort und bei der Auflösung im Live-Spiel.',
     builderStandards: 'Standards',
     builderStandardsHint: 'Codes, die diese Karte übt, durch Kommas getrennt.',
     builderAllStandards: 'Standards für alle Karten',
@@ -995,7 +998,8 @@ export const deAppB = {
   },
   gamePlay: {
     reviewTitle: 'Deine Antworten im Rückblick',
-    reviewHidden: 'Dieses Spiel zählt für deine Note, deshalb bleiben die richtigen Antworten verborgen. Frag deine Lehrkraft nach denen, die du verpasst hast.',
+    reviewHidden:
+      'Dieses Spiel zählt für deine Note, deshalb bleiben die richtigen Antworten verborgen. Frag deine Lehrkraft nach denen, die du verpasst hast.',
     reviewNoAnswer: 'Diese hast du nicht beantwortet.',
     reviewYours: 'Deine Antwort: {answer}',
     reviewRight: 'Richtige Antwort: {answer}',
@@ -1397,6 +1401,12 @@ export const deAppB = {
   },
   errors: {
     nothing_to_explain: 'Jede Karte hat bereits eine Erklärung.',
+    sample_school:
+      'In Ihrer kostenlosen Testphase verfügbar. Eine Beispielschule sendet keine E-Mails, nimmt keine Zahlungen an und verbindet keine anderen Apps.',
+    sample_ai_used_up:
+      'Diese Beispielschule hat ihre KI-Versuche aufgebraucht. In Ihrer kostenlosen Testphase können Sie die KI weiter nutzen.',
+    sample_schools_full:
+      'Die Beispielschulen für heute sind alle vergeben. Bitte versuchen Sie es morgen wieder oder starten Sie Ihre kostenlose Testphase.',
     school_is_paying:
       'Diese Schule hat oder hatte einen bezahlten Tarif und daher keine Testphase zum Verlängern.',
     translations_outdated:
