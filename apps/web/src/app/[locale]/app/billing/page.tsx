@@ -3,6 +3,8 @@ import { planCatalog, planIds } from '@thp/domain';
 import { createTranslator, type MessageKey } from '@thp/i18n';
 import { UpgradeForm } from '../../../../components/forms.tsx';
 import { planBadge, planName, planPrice } from '../../../../server/plan-display.ts';
+import { SampleLocked } from '../../../../components/sample-bar.tsx';
+import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 
@@ -21,10 +23,18 @@ export default async function BillingPage(
 ) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { subscription, access } = await requireUser(locale, { needsAccess: false });
+  const { user, subscription, access } = await requireUser(locale, { needsAccess: false });
   const { checkout } = await props.searchParams;
   const message = checkout === undefined ? undefined : checkoutMessages[checkout];
   const trialing = subscription?.status === 'trialing';
+  if ((await getAppContainer().getSampleSchool.execute({ actor: user })) !== null) {
+    return (
+      <section className="stack">
+        <h1>{t('billing.title')}</h1>
+        <SampleLocked locale={locale} />
+      </section>
+    );
+  }
 
   return (
     <section className="stack">

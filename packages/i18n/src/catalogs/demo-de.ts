@@ -113,6 +113,11 @@ export const demoDe: DemoMessages = {
         text: 'Ein Klick fügt eine Beispielklasse mit erfundenen Schülern, Noten und Anwesenheiten hinzu, damit Sie alles ausprobieren können, bevor Sie Ihre eigenen anlegen. Entfernen Sie sie, wann Sie möchten.',
         alt: 'Die Seite der Beispielklasse mit sechs erfundenen Schülern.',
       },
+      trySample: {
+        title: 'Ohne Anmeldung ausprobieren',
+        text: 'Besucher öffnen mit einem Klick eine Beispielschule, ganz ohne Konto. Eine Leiste zeigt die verbleibende Zeit und die KI-Versuche; E-Mail, Zahlungen und Verbindungen bleiben aus, und nach 24 Stunden wird sie gelöscht.',
+        alt: 'Die Startseite einer Beispielschule mit der Leiste für die verbleibende Zeit und die KI-Versuche.',
+      },
       rosterImport: {
         title: 'Klassenliste importieren',
         text: 'Laden Sie eine Tabelle mit Vor- und Nachnamen hoch. Schülernummern, Eltern-E-Mails, Fördermaßnahmen und die Sprache der Familie sind optionale Spalten.',

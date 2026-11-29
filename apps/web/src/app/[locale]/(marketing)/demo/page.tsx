@@ -31,6 +31,9 @@ export default async function DemoPage(props: LocaleParams) {
         <p>
           <Link href={`/${locale}/signup`} className="button accent large">
             {t('marketing.nav.startTrial')}
+          </Link>{' '}
+          <Link href={`/${locale}/try`} className="button large secondary">
+            {t('sampleSchool.navLink')}
           </Link>
         </p>
       </section>

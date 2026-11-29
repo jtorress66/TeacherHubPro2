@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { routeLocale } from './i18n/route-locale.ts';
 import { signedOutRedirect } from './server/app-guard.ts';
-import { LANGUAGE_COOKIE, SESSION_COOKIE } from './server/cookies.ts';
+import { LANGUAGE_COOKIE, SAMPLE_COOKIE, SESSION_COOKIE } from './server/cookies.ts';
 import { REFERRAL_COOKIE, referralCookieOptions, referralFromSearch } from './server/referral.ts';
 
 const oneYear = 60 * 60 * 24 * 365;
@@ -14,7 +14,13 @@ export function middleware(request: NextRequest): NextResponse {
     saved: request.cookies.get(LANGUAGE_COOKIE)?.value,
   });
   const loginPath =
-    route.kind === 'next' ? signedOutRedirect(pathname, request.cookies.has(SESSION_COOKIE)) : null;
+    route.kind === 'next'
+      ? signedOutRedirect(
+          pathname,
+          request.cookies.has(SESSION_COOKIE),
+          request.cookies.has(SAMPLE_COOKIE),
+        )
+      : null;
 
   const response =
     route.kind === 'redirect'

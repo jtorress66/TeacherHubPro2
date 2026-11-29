@@ -115,6 +115,11 @@ export const demoFr: DemoMessages = {
         text: 'En un clic, ajoutez une classe exemple avec des élèves, des notes et des présences fictifs, pour tout essayer avant d’ajouter vos propres classes. Supprimez-la quand vous voulez.',
         alt: 'La page de la classe exemple avec six élèves fictifs.',
       },
+      trySample: {
+        title: 'Essayer sans inscription',
+        text: 'Un visiteur peut ouvrir une école d’exemple en un clic, sans compte. Une barre indique le temps et les essais d’IA restants ; les e-mails, les paiements et les connexions restent désactivés, et elle est supprimée après 24 heures.',
+        alt: 'Le tableau de bord d’une école d’exemple, avec la barre du temps et des essais d’IA restants.',
+      },
       rosterImport: {
         title: 'Importez votre liste d’élèves',
         text: 'Téléversez un tableur avec les prénoms et les noms. Numéros d’élève, e-mails des parents, aménagements et langue de la famille sont des colonnes facultatives.',

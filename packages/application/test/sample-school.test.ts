@@ -24,6 +24,7 @@ import {
   FinishClassroomConnect,
   FinishMicrosoftConnect,
   GetClass,
+  GetSampleSchool,
   ListClasses,
   PublishPrepBatch,
   SendPasswordLink,
@@ -43,10 +44,10 @@ const visitor = {
   teacherName: 'Maestra de muestra',
   text: sampleText,
   timeZone: 'America/Puerto_Rico',
-  device: null,
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0',
 };
 
-const start = (world: World, address = visitor.address) =>
+const start = (world: World, address: string | null = visitor.address) =>
   new StartSampleSchool(world).execute({ ...visitor, address });
 
 const sampleFailure = { ok: false, error: { code: 'sample_school' } };
@@ -113,6 +114,25 @@ describe('StartSampleSchool', () => {
     expect((await start(world, '198.51.100.7')).ok).toBe(true);
   });
 
+  it('counts an unknown address only toward the day’s total', async () => {
+    const world = makeWorld();
+    for (let i = 0; i < rateRules.sampleSchoolAddress.limit; i += 1) {
+      valueOf(await start(world, null));
+    }
+
+    expect((await start(world, null)).ok).toBe(true);
+  });
+
+  it('remembers the visitor’s browser on the session', async () => {
+    const world = makeWorld();
+    const started = valueOf(await start(world));
+
+    const session = await world.sessions.findByTokenHash(
+      await world.tokenHasher.hash(started.token),
+    );
+    expect(session?.device).toEqual({ browser: 'chrome', os: 'windows' });
+  });
+
   it('allows 40 a day across the site, and a refused address does not use one up', async () => {
     const world = makeWorld();
     await start(world, 'busy');
@@ -148,6 +168,17 @@ describe('StartSampleSchool', () => {
     expect(
       (await new ListClasses(world).execute({ actor: started.user })).map((c) => c.id),
     ).not.toContain(otherClass.id);
+  });
+});
+
+describe('GetSampleSchool', () => {
+  it('tells the app a sample school’s end and tries, and nothing for a real school', async () => {
+    const world = makeWorld();
+    const { user, sample } = valueOf(await start(world));
+    const { user: real } = await signedUp(world);
+
+    expect(await new GetSampleSchool(world).execute({ actor: user })).toEqual(sample);
+    expect(await new GetSampleSchool(world).execute({ actor: real })).toBeNull();
   });
 });
 

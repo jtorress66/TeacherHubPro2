@@ -108,6 +108,11 @@ export const demoEn = {
         text: 'One click adds a sample class with made-up students, grades and attendance, so you can try everything before adding your own. Remove it whenever you like.',
         alt: 'The sample class page with six made-up students.',
       },
+      trySample: {
+        title: 'Try it without signing up',
+        text: 'Visitors can open a sample school with one click, no account needed. A bar shows the time and AI tries left; email, payments and connections stay off, and it is deleted after 24 hours.',
+        alt: 'The dashboard of a sample school, with the bar showing the time and AI tries left.',
+      },
       rosterImport: {
         title: 'Import your roster',
         text: 'Upload a spreadsheet with first and last names. Student numbers, parent emails, accommodations and the family’s language are optional columns.',

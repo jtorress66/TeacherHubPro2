@@ -116,6 +116,11 @@ export const demoEs: DemoMessages = {
         text: 'Con un clic se añade una clase de muestra con estudiantes, notas y asistencia inventados, para que lo pruebe todo antes de añadir los suyos. Quítela cuando quiera.',
         alt: 'La página de la clase de muestra con seis estudiantes inventados.',
       },
+      trySample: {
+        title: 'Pruébelo sin registrarse',
+        text: 'Cualquier visitante puede abrir una escuela de muestra con un clic, sin crear una cuenta. Una barra muestra el tiempo y los intentos de IA que quedan; el correo, los pagos y las conexiones quedan desactivados, y se borra después de 24 horas.',
+        alt: 'El panel de una escuela de muestra, con la barra que muestra el tiempo y los intentos de IA que quedan.',
+      },
       rosterImport: {
         title: 'Importe su lista de estudiantes',
         text: 'Suba una hoja de cálculo con nombres y apellidos. El número de estudiante, el correo de los padres, los acomodos y el idioma de la familia son columnas opcionales.',

@@ -36,6 +36,21 @@ export function decodeOAuthState(
   return { state: value.slice(0, separator), locale: isLocale(locale) ? locale : defaultLocale };
 }
 
+/**
+ * Set while a visitor uses a sample school, so once it has ended (and been erased) the app says so
+ * instead of asking them to log in. Any real sign-in or log-out clears it.
+ */
+export const SAMPLE_COOKIE = 'thp_sample';
+
+/** Kept a week after the sample school ends, long enough to come back and be told. */
+export const sampleCookieOptions = (appUrl: string, endsAt: Date) => ({
+  httpOnly: true,
+  sameSite: 'lax' as const,
+  secure: secureFor(appUrl),
+  path: '/',
+  expires: new Date(endsAt.getTime() + 7 * 24 * 60 * 60 * 1000),
+});
+
 export const CANVA_OAUTH_COOKIE = 'thp_canva_oauth';
 export const MICROSOFT_OAUTH_COOKIE = 'thp_microsoft_oauth';
 

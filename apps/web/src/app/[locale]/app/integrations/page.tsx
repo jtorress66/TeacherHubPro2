@@ -8,6 +8,7 @@ import {
   MicrosoftCard,
   TeamsCard,
 } from '../../../../components/connection-cards.tsx';
+import { SampleLocked } from '../../../../components/sample-bar.tsx';
 import { ToolCard, ToolFilter, ToolRequest, ToolText } from '../../../../components/tool-card.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { isAdminOf } from '@thp/domain';
@@ -52,6 +53,7 @@ export default async function ConnectedToolsPage(
   const teamsAllowed = (await app.teams?.allowed.execute({ actor: user })) ?? null;
   const calendarLink = await app.getCalendarLinkStatus.execute({ actor: user });
   const ltiSetUp = (await app.lti?.setUpForSchool.execute({ actor: user })) ?? null;
+  const sample = await app.getSampleSchool.execute({ actor: user });
 
   const plain = (tool: Tool, body: ReactNode) => (
     <ToolCard
@@ -149,6 +151,7 @@ export default async function ConnectedToolsPage(
     <section className="stack">
       <h1>{t('connectedTools.title')}</h1>
       <p className="muted">{t('connectedTools.intro')}</p>
+      {sample === null ? null : <SampleLocked locale={locale} />}
       <ToolFilter locale={locale} path={`/${locale}/app/integrations`} current={group} />
       <div className="settings-grid">
         {toolsIn(group).map((tool) => (cards[tool.id] ?? onRequest)(tool))}

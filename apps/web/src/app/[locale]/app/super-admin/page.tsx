@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createTranslator } from '@thp/i18n';
 import { SuperAdminNav } from '../../../../components/super-admin-nav.tsx';
+import { superAdminSampleLabel } from '../../../../server/sample-school.ts';
+import { teacherTimeZone } from '../../../_lib/time-zone.ts';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -14,6 +16,7 @@ export default async function SuperAdminPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { user } = await requireUser(locale, { needsAccess: false });
+  const timeZone = await teacherTimeZone();
   const overview = await getAppContainer().getPlatformOverview.execute({ actor: user });
   if (!overview.ok) notFound();
   const { counts, recentUsers, schools } = overview.value;
@@ -57,7 +60,7 @@ export default async function SuperAdminPage(props: LocaleParams) {
       <section className="card stack" aria-labelledby="schools-heading">
         <h2 id="schools-heading">{t('superAdmin.schools')}</h2>
         <ul className="list">
-          {schools.map(({ school, counts: c }) => (
+          {schools.map(({ school, counts: c, sample }) => (
             <li key={school.id}>
               <Link href={`${base}/schools/${school.id}`}>{school.name}</Link>{' '}
               <span className="hint">
@@ -67,6 +70,11 @@ export default async function SuperAdminPage(props: LocaleParams) {
                   students: c.students,
                 })}
               </span>
+              {sample === null ? null : (
+                <span className="badge sample-label" data-testid="sample-label">
+                  {superAdminSampleLabel(sample, locale, timeZone)}
+                </span>
+              )}
             </li>
           ))}
         </ul>

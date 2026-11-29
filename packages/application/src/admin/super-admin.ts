@@ -14,6 +14,7 @@ import {
   type Class,
   type Result,
   type Role,
+  type SampleSchool,
   type School,
   type SchoolDetails,
   type SchoolId,
@@ -29,6 +30,7 @@ import type {
   IdGenerator,
   PlatformCounts,
   PlatformStats,
+  SampleSchoolRepository,
   SchoolCounts,
   SchoolDirectory,
   SchoolRepository,
@@ -52,11 +54,18 @@ export interface PlatformOverview {
 export interface SchoolRow {
   readonly school: School;
   readonly counts: SchoolCounts;
+  /** Set for a visitor's sample school, so the super admin can tell it apart. */
+  readonly sample: SampleSchool | null;
 }
 
-const rowsOf = (schools: readonly School[], counts: PlatformCounts): SchoolRow[] =>
+const rowsOf = (
+  schools: readonly School[],
+  counts: PlatformCounts,
+  samples: readonly SampleSchool[],
+): SchoolRow[] =>
   schools.map((school) => ({
     school,
+    sample: samples.find((s) => s.schoolId === school.id) ?? null,
     counts: counts.perSchool.find((c) => c.schoolId === school.id) ?? {
       schoolId: school.id,
       users: 0,
@@ -66,6 +75,7 @@ const rowsOf = (schools: readonly School[], counts: PlatformCounts): SchoolRow[]
   }));
 
 interface Directory {
+  readonly sampleSchools: SampleSchoolRepository;
   readonly schoolDirectory: SchoolDirectory;
   readonly userDirectory: UserDirectory;
   readonly platformStats: PlatformStats;
@@ -77,12 +87,13 @@ export class GetPlatformOverview {
   async execute(input: { actor: User }): Promise<Result<PlatformOverview, UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
-    const [counts, recentUsers, schools] = await Promise.all([
+    const [counts, recentUsers, schools, samples] = await Promise.all([
       this.deps.platformStats.counts(),
       this.deps.userDirectory.search({ limit: recentUserCount }),
       this.deps.schoolDirectory.listAll(),
+      this.deps.sampleSchools.list(),
     ]);
-    return ok({ counts, recentUsers, schools: rowsOf(schools, counts) });
+    return ok({ counts, recentUsers, schools: rowsOf(schools, counts, samples) });
   }
 }
 
@@ -92,11 +103,12 @@ export class ListSchools {
   async execute(input: { actor: User }): Promise<Result<readonly SchoolRow[], UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
-    const [schools, counts] = await Promise.all([
+    const [schools, counts, samples] = await Promise.all([
       this.deps.schoolDirectory.listAll(),
       this.deps.platformStats.counts(),
+      this.deps.sampleSchools.list(),
     ]);
-    return ok(rowsOf(schools, counts));
+    return ok(rowsOf(schools, counts, samples));
   }
 }
 

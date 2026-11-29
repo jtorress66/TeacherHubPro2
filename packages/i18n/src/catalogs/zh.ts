@@ -1,5 +1,6 @@
 import type { Messages } from '../messages.ts';
 import { demoZh } from './demo-zh.ts';
+import { sampleSchoolZh } from './sample-school-zh.ts';
 import { marketingZh } from './marketing-zh.ts';
 import { zhAppA } from './zh-app-a.ts';
 import { zhAppB } from './zh-app-b.ts';
@@ -7,6 +8,7 @@ import { zhAppB } from './zh-app-b.ts';
 export const zh: Messages = {
   ...marketingZh,
   ...demoZh,
+  ...sampleSchoolZh,
   ...zhAppA,
   ...zhAppB,
 };

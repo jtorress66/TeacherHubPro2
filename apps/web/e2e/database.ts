@@ -89,3 +89,16 @@ export async function endTrialOf(email: string): Promise<string> {
     await db.destroy();
   }
 }
+
+/**
+ * Test-only: forgets today's count of sample schools started, so local E2E runs against the
+ * shared test database never reach the daily limit.
+ */
+export async function resetSampleSchoolLimit(): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    await db.deleteFrom('rate_limits').where('key', 'like', 'sample-school%').execute();
+  } finally {
+    await db.destroy();
+  }
+}

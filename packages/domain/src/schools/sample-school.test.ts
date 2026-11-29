@@ -7,6 +7,7 @@ import {
   prepWeekAiTries,
   sampleAiTries,
   sampleAiTriesLeft,
+  sampleHoursLeft,
   sampleSchoolHours,
   sampleTeacherEmail,
   startSampleSchool,
@@ -70,5 +71,19 @@ describe('sample school limits', () => {
 
     expect(rateRules.sampleSchool).toEqual({ limit: 40, windowMs: day });
     expect(rateRules.sampleSchoolAddress).toEqual({ limit: 3, windowMs: day });
+  });
+});
+
+describe('sampleHoursLeft', () => {
+  it('rounds up to whole hours and is zero once the sample school ends', () => {
+    const sample = startSampleSchool({ schoolId, now });
+    const at = (ms: number) => new Date(now.getTime() + ms);
+    const hour = 60 * 60 * 1000;
+
+    expect(sampleHoursLeft(sample, now)).toBe(24);
+    expect(sampleHoursLeft(sample, at(hour + 1))).toBe(23);
+    expect(sampleHoursLeft(sample, at(23 * hour + 1))).toBe(1);
+    expect(sampleHoursLeft(sample, at(24 * hour))).toBe(0);
+    expect(sampleHoursLeft(sample, at(30 * hour))).toBe(0);
   });
 });

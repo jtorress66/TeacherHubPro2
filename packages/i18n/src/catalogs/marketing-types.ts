@@ -1,5 +1,6 @@
 import type { demoEn } from './demo-en.ts';
 import type { marketingEn } from './marketing-en.ts';
+import type { sampleSchoolEn } from './sample-school-en.ts';
 
 type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Strings<T[K]> };
 
@@ -8,3 +9,6 @@ export type MarketingMessages = Strings<typeof marketingEn>;
 
 /** The product tour's shape; English defines it, every language must match. */
 export type DemoMessages = Strings<typeof demoEn>;
+
+/** The sample school's page, bar and notices; English defines it, every language must match. */
+export type SampleSchoolMessages = Strings<typeof sampleSchoolEn>;

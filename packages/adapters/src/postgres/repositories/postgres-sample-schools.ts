@@ -1,7 +1,14 @@
-import { sql, type Kysely } from 'kysely';
+import { sql, type Kysely, type Selectable } from 'kysely';
 import type { SampleSchool, SchoolId } from '@thp/domain';
 import type { SampleSchoolRepository } from '@thp/ports';
-import type { Database } from '../schema.ts';
+import type { Database, SampleSchoolsTable } from '../schema.ts';
+
+const toSample = (row: Selectable<SampleSchoolsTable>): SampleSchool => ({
+  schoolId: row.school_id as SchoolId,
+  startedAt: row.started_at,
+  endsAt: row.ends_at,
+  aiTriesUsed: row.ai_tries_used,
+});
 
 export class PostgresSampleSchoolRepository implements SampleSchoolRepository {
   constructor(private readonly db: Kysely<Database>) {}
@@ -12,14 +19,16 @@ export class PostgresSampleSchoolRepository implements SampleSchoolRepository {
       .selectAll()
       .where('school_id', '=', schoolId)
       .executeTakeFirst();
-    return row === undefined
-      ? null
-      : {
-          schoolId: row.school_id as SchoolId,
-          startedAt: row.started_at,
-          endsAt: row.ends_at,
-          aiTriesUsed: row.ai_tries_used,
-        };
+    return row === undefined ? null : toSample(row);
+  }
+
+  async list(): Promise<readonly SampleSchool[]> {
+    const rows = await this.db
+      .selectFrom('sample_schools')
+      .selectAll()
+      .orderBy('started_at')
+      .execute();
+    return rows.map(toSample);
   }
 
   async save(sample: SampleSchool): Promise<void> {

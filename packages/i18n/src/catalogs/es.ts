@@ -1,10 +1,12 @@
 import type { Messages } from '../messages.ts';
 import { demoEs } from './demo-es.ts';
+import { sampleSchoolEs } from './sample-school-es.ts';
 import { marketingEs } from './marketing-es.ts';
 
 export const es: Messages = {
   ...marketingEs,
   ...demoEs,
+  ...sampleSchoolEs,
   app: {
     name: 'TeacherHubPro',
   },

@@ -6,7 +6,12 @@ import type { Authenticated, SignInBrowser, SignInStep } from '@thp/application'
 import { sessionLifetimeDays } from '@thp/domain';
 import type { Locale } from '@thp/i18n';
 import { getAppContainer } from '../../container.ts';
-import { SESSION_COOKIE, sessionCookieOptions } from '../../server/cookies.ts';
+import {
+  SAMPLE_COOKIE,
+  sampleCookieOptions,
+  SESSION_COOKIE,
+  sessionCookieOptions,
+} from '../../server/cookies.ts';
 import {
   confirmSignInPath,
   SIGN_IN_CONFIRM_COOKIE,
@@ -44,6 +49,10 @@ export async function requireUser(
   { needsAccess = true }: { readonly needsAccess?: boolean } = {},
 ): Promise<Authenticated> {
   const auth = await authenticate();
+  // A sample school that has ended (or been erased) says so, instead of asking to log in.
+  if ((auth === null || auth === 'expired') && (await cookies()).has(SAMPLE_COOKIE)) {
+    redirect(`/${locale}/try?ended=1`);
+  }
   if (auth === null) redirect(`/${locale}/login`);
   if (auth === 'expired') redirect(`/${locale}/login?expired=1`);
   if (auth === 'suspended') redirect(`/${locale}/login?error=account_suspended`);
@@ -53,19 +62,28 @@ export async function requireUser(
   return auth;
 }
 
+/** A real sign-in: a 30-day session, and any sample school this browser had is forgotten. */
 export async function setSessionCookie(token: string): Promise<void> {
   const expires = new Date(Date.now() + sessionLifetimeDays * 24 * 60 * 60 * 1000);
-  (await cookies()).set(
-    SESSION_COOKIE,
-    token,
-    sessionCookieOptions(getAppContainer().appUrl, expires),
-  );
+  const store = await cookies();
+  store.set(SESSION_COOKIE, token, sessionCookieOptions(getAppContainer().appUrl, expires));
+  store.delete(SAMPLE_COOKIE);
 }
 
+/** A visitor's sample school: the session ends with it, and the browser remembers it had one. */
+export async function setSampleSessionCookie(token: string, endsAt: Date): Promise<void> {
+  const { appUrl } = getAppContainer();
+  const store = await cookies();
+  store.set(SESSION_COOKIE, token, sessionCookieOptions(appUrl, endsAt));
+  store.set(SAMPLE_COOKIE, '1', sampleCookieOptions(appUrl, endsAt));
+}
+
+/** Signing out: the session cookie goes, and so does a sample school's. */
 export async function takeSessionCookie(): Promise<string | undefined> {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   store.delete(SESSION_COOKIE);
+  store.delete(SAMPLE_COOKIE);
   return token;
 }
 

@@ -52,6 +52,17 @@ export function sampleSchoolRepositoryContract(
       expect(await samples.useAiTries(schoolB, 1, 5)).toBe(false);
     });
 
+    it('lists every sample school, for the super admin', async () => {
+      const samples = make();
+      const a = startSampleSchool({ schoolId: schoolA, now });
+      const b = startSampleSchool({ schoolId: schoolB, now: new Date(now.getTime() + hour) });
+      await samples.save(a);
+      await samples.save(b);
+      await samples.useAiTries(schoolB, 2, 5);
+
+      expect(await samples.list()).toEqual([a, { ...b, aiTriesUsed: 2 }]);
+    });
+
     it('lists the sample schools that have ended', async () => {
       const samples = make();
       await samples.save(startSampleSchool({ schoolId: schoolA, now }));

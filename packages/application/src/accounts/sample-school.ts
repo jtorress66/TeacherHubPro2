@@ -1,9 +1,9 @@
 import {
+  deviceFromUserAgent,
   ok,
   rateRules,
   sampleTeacherEmail,
   startSampleSchool,
-  type DeviceKeys,
   type Email,
   type Result,
   type SampleSchool,
@@ -39,15 +39,18 @@ type StartDeps = AccountCreatorDeps &
   };
 
 export interface SampleSchoolVisitor {
-  /** The visitor's network address, so one visitor cannot use up the day's sample schools. */
-  readonly address: string;
+  /**
+   * The visitor's network address, so one visitor cannot use up the day's sample schools; null
+   * when unknown (local runs), which counts only toward the day's total.
+   */
+  readonly address: string | null;
   /** The language of the page the visitor started from. */
   readonly language: string;
   readonly schoolName: string;
   readonly teacherName: string;
   readonly text: SampleText;
   readonly timeZone: string;
-  readonly device: DeviceKeys | null;
+  readonly userAgent: string | null;
 }
 
 export interface StartedSampleSchool {
@@ -69,9 +72,11 @@ export class StartSampleSchool {
   async execute(input: SampleSchoolVisitor): Promise<Result<StartedSampleSchool, UseCaseError>> {
     const at = this.deps.clock.now();
     const { sampleSchoolAddress, sampleSchool } = rateRules;
-    const key = `sample-school:${input.address}`;
-    if (!(await this.deps.rateLimiter.hit({ key, ...sampleSchoolAddress, at }))) {
-      return fail('rate_limited');
+    if (input.address !== null) {
+      const key = `sample-school:${input.address}`;
+      if (!(await this.deps.rateLimiter.hit({ key, ...sampleSchoolAddress, at }))) {
+        return fail('rate_limited');
+      }
     }
     if (!(await this.deps.rateLimiter.hit({ key: 'sample-school', ...sampleSchool, at }))) {
       return fail('sample_schools_full');
@@ -95,8 +100,21 @@ export class StartSampleSchool {
       text: input.text,
       timeZone: input.timeZone,
     });
-    const token = await new SessionIssuer(this.deps).issue(user, input.device, sample.endsAt);
+    const token = await new SessionIssuer(this.deps).issue(
+      user,
+      deviceFromUserAgent(input.userAgent),
+      sample.endsAt,
+    );
     return ok({ token, user, school, sample });
+  }
+}
+
+/** The signed-in person’s sample school, for the sample bar; null in a real school. */
+export class GetSampleSchool {
+  constructor(private readonly deps: { readonly sampleSchools: SampleSchoolReader }) {}
+
+  execute(input: { readonly actor: User }): Promise<SampleSchool | null> {
+    return this.deps.sampleSchools.find(input.actor.schoolId);
   }
 }
 

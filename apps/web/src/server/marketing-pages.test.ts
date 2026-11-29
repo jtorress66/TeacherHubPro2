@@ -43,6 +43,7 @@ describe('the marketing pages', () => {
     expect(paths).toContain('');
     expect(paths).toContain('/pricing');
     expect(paths).toContain('/demo');
+    expect(paths).toContain('/try');
     expect(paths).toContain('/features/attendance');
     expect(paths).toEqual(
       expect.arrayContaining([

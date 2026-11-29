@@ -44,3 +44,7 @@ export const sampleTeacherEmail = (token: string): string =>
   `teacher-${token.toLowerCase()}@${undeliverableDomain}`;
 
 export const isUndeliverableEmail = (email: string): boolean => /\.invalid$/iu.test(email.trim());
+
+/** Whole hours until the sample school ends, rounded up; 0 once it has ended. */
+export const sampleHoursLeft = (sample: SampleSchool, now: Date): number =>
+  Math.max(0, Math.ceil((sample.endsAt.getTime() - now.getTime()) / hourMs));

@@ -13,6 +13,8 @@ export interface SampleSchoolRepository extends SampleSchoolReader {
    * changes, otherwise. Two tries at once can never both take the last one.
    */
   useAiTries(schoolId: SchoolId, count: number, limit: number): Promise<boolean>;
+  /** Unscoped on purpose: every sample school, oldest first, for the super admin. */
+  list(): Promise<readonly SampleSchool[]>;
   /** Unscoped on purpose: the worker erases every sample school that has ended. */
   listOver(now: Date): Promise<readonly SchoolId[]>;
 }
