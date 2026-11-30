@@ -98,6 +98,35 @@ const data: SchoolExport = {
       emailed: false,
     },
   ],
+  documents: [
+    {
+      title: 'Field trip',
+      audience: null,
+      postedBy: 'Ana López',
+      fileName: 'slip.pdf',
+      mustReturn: true,
+      postedAt: new Date('2026-09-02T14:05:00Z'),
+    },
+  ],
+  returns: [
+    {
+      document: 'Field trip',
+      className: 'Ciencias 5',
+      student: 'Ben Acosta',
+      fileName: 'signed.jpg',
+      status: 'changes_requested',
+      note: 'Sign page 2',
+      uploadedAt: new Date('2026-09-03T14:05:00Z'),
+    },
+  ],
+  files: [
+    { kind: 'document', parts: ['Field trip (doc-1)', 'slip.pdf'], bytes: new Uint8Array([37]) },
+    {
+      kind: 'return',
+      parts: ['Ciencias 5', 'Ben Acosta', 'Field trip (ret-1) signed.jpg'],
+      bytes: new Uint8Array([255]),
+    },
+  ],
   lunch: [{ date: '2026-09-01' as LocalDate, menu: 'Tacos', allergyNotes: 'Contains milk' }],
   calendar: [
     {
@@ -115,7 +144,10 @@ const lines = (text: string | undefined) => (text ?? '').replace(/^\uFEFF/u, '')
 describe('schoolExportFiles', () => {
   it('writes one spreadsheet per table, headers and values in the person’s language', () => {
     const files = schoolExportFiles(data, createTranslator('en'), 'America/Puerto_Rico');
-    const file = (name: string) => files.find((f) => f.name === name)?.text;
+    const file = (name: string) => {
+      const found = files.find((f) => f.name === name);
+      return found !== undefined && 'text' in found ? found.text : undefined;
+    };
 
     expect(files.map((f) => f.name)).toEqual([
       'teachers.csv',
@@ -129,7 +161,25 @@ describe('schoolExportFiles', () => {
       'announcements.csv',
       'school-calendar.csv',
       'lunch-menu.csv',
+      'documents.csv',
+      'returned-forms.csv',
+      'documents/Field trip (doc-1)/slip.pdf',
+      'returned-forms/Ciencias 5/Ben Acosta/Field trip (ret-1) signed.jpg',
     ]);
+    expect(lines(file('documents.csv'))).toEqual([
+      'Title,For,Posted by,File,Families must return it,Posted',
+      'Field trip,Whole school,Ana López,slip.pdf,Yes,2026-09-02 10:05',
+      '',
+    ]);
+    expect(lines(file('returned-forms.csv'))).toEqual([
+      'Document,Class,Student,File,Status,Note to the family,Sent',
+      'Field trip,Ciencias 5,Ben Acosta,signed.jpg,Changes requested,Sign page 2,2026-09-03 10:05',
+      '',
+    ]);
+    expect(files.find((f) => f.name.endsWith('signed.jpg'))).toEqual({
+      name: 'returned-forms/Ciencias 5/Ben Acosta/Field trip (ret-1) signed.jpg',
+      bytes: new Uint8Array([255]),
+    });
     expect(lines(file('teachers.csv'))).toEqual([
       'Name,Email,Role',
       'Ana López,ana@school.edu,School admin',
@@ -172,9 +222,10 @@ describe('schoolExportFiles', () => {
   it('translates the headers and labels, and starts every file with the UTF-8 mark', () => {
     const files = schoolExportFiles(data, createTranslator('es'), 'UTC');
 
-    expect(files.every((f) => f.text.startsWith('\uFEFF'))).toBe(true);
-    expect(files.find((f) => f.name === 'calificaciones.csv')?.text).toContain('Calificado');
-    expect(files.find((f) => f.name === 'asistencia.csv')?.text).toContain('Tardanza');
+    const texts = files.flatMap((f) => ('text' in f ? [f] : []));
+    expect(texts.every((f) => f.text.startsWith('\uFEFF'))).toBe(true);
+    expect(texts.find((f) => f.name === 'calificaciones.csv')?.text).toContain('Calificado');
+    expect(texts.find((f) => f.name === 'asistencia.csv')?.text).toContain('Tardanza');
   });
 });
 

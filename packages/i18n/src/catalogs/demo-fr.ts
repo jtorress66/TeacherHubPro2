@@ -290,6 +290,11 @@ export const demoFr: DemoMessages = {
         text: 'Saisissez le repas de chaque jour avec ses notes sur les allergies, copiez la semaine dernière pour gagner du temps ou ajoutez le menu du mois en PDF. Les familles voient cette semaine et la suivante dans leur portail.',
         alt: 'La page du menu de la cantine avec une semaine de repas et des notes sur les allergies.',
       },
+      familyForms: {
+        title: 'Les formulaires que les familles renvoient',
+        text: 'Publiez le règlement, les formulaires et les autorisations. Les familles les téléchargent et renvoient des copies signées depuis leur téléphone ; vous approuvez chacune ou demandez des modifications, et chaque ouverture est enregistrée.',
+        alt: 'La liste des retours avec le statut de chaque élève pour une autorisation.',
+      },
       parentPortal: {
         title: 'Tenez les familles informées',
         text: 'Les familles ouvrent un lien privé pour voir les notes confirmées et les présences. Les mots hebdomadaires de l’Agent de préparation peuvent être envoyés à chaque famille dans sa langue.',

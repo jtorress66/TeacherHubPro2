@@ -284,6 +284,11 @@ export const demoEn = {
         text: 'Type each day’s lunch with its allergy notes, copy last week to save time, or upload the month’s menu as a PDF. Families see this week and next in their portal.',
         alt: 'The lunch menu page with a week of school lunches and allergy notes.',
       },
+      familyForms: {
+        title: 'Forms families send back',
+        text: 'Post the handbook, forms and permission slips. Families download them and send back signed copies from their phone; you approve each one or ask for changes, and every opening is logged.',
+        alt: 'The returns checklist with each student’s status for a permission slip.',
+      },
       parentPortal: {
         title: 'Keep families in the loop',
         text: 'Families open a private link to see confirmed grades and attendance. Weekly notes from the Prep Agent can go to each family in their own language.',

@@ -291,6 +291,7 @@ export const ptAppA = {
     action_school_deletion_requested: 'Pediu para excluir todos os dados da escola',
     action_school_deletion_canceled: 'Cancelou a exclusão de todos os dados da escola',
     action_school_ai_turned_off: 'Desligou as funções de IA da escola',
+    action_returned_form_opened: 'Abriu um formulário enviado por uma família',
     action_school_ai_turned_on: 'Ligou as funções de IA da escola',
     action_school_student_flags_turned_off: 'Desligou os alertas e análises dos alunos',
     action_school_trial_extended: 'Estendeu o teste grátis da escola',

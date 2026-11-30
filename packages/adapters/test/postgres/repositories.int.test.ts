@@ -61,6 +61,9 @@ import {
   announcementRepositoryContract,
   schoolEventRepositoryContract,
   lunchMenuRepositoryContract,
+  schoolDocumentRepositoryContract,
+  returnedFormRepositoryContract,
+  returnedFormsParentDocument,
   approvalLogReaderContract,
   auditLogContract,
   gamePlayRepositoryContract,
@@ -148,6 +151,17 @@ withParents(parentsFor.school, () => {
 
 withParents(parentsFor.school, () => {
   lunchMenuRepositoryContract('PostgresLunchMenuRepository', () => repos.lunchMenus);
+});
+
+withParents(parentsFor.class, () => {
+  schoolDocumentRepositoryContract('PostgresSchoolDocumentRepository', () => repos.schoolDocuments);
+});
+
+withParents(['schools', 'teacher', 'class', 'students'], () => {
+  returnedFormRepositoryContract('PostgresReturnedFormRepository', async () => {
+    await repos.schoolDocuments.save(returnedFormsParentDocument());
+    return repos.returnedForms;
+  });
 });
 
 withParents(parentsFor.accounts, () => {

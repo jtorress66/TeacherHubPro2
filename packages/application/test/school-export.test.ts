@@ -6,7 +6,10 @@ import {
   CreateSampleClass,
   ExportSchoolData,
   IssueLinks,
+  IssuePortalLink,
   PostAnnouncement,
+  PostSchoolDocument,
+  UploadReturnedForm,
   SaveLunchWeek,
   SaveQuestions,
   SubmitAnswers,
@@ -275,6 +278,71 @@ describe('ExportSchoolData', () => {
     ]);
   });
 
+  it('includes the school’s documents and the forms families sent back, with their files', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    const pdf = new TextEncoder().encode('%PDF-1.7 slip');
+    const photo = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 9]);
+    const slip = valueOf(
+      await new PostSchoolDocument(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        title: 'Trip/slip',
+        fileName: 'slip.pdf',
+        bytes: pdf,
+        mustReturn: true,
+      }),
+    );
+    const { url } = valueOf(
+      await new IssuePortalLink(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        studentId: room.ana.id,
+      }),
+    );
+    const sent = valueOf(
+      await new UploadReturnedForm(world).execute({
+        token: url.split('/p/')[1] ?? '',
+        documentId: slip.id,
+        fileName: 'signed.jpg',
+        bytes: photo,
+      }),
+    );
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.documents).toEqual([
+      {
+        title: 'Trip/slip',
+        audience: 'Ciencias 5',
+        postedBy: 'Ana López',
+        fileName: 'slip.pdf',
+        mustReturn: true,
+        postedAt: world.clock.now(),
+      },
+    ]);
+    expect(data.returns).toEqual([
+      {
+        document: 'Trip/slip',
+        className: 'Ciencias 5',
+        student: 'Ana Zayas',
+        fileName: 'signed.jpg',
+        status: 'received',
+        note: null,
+        uploadedAt: world.clock.now(),
+      },
+    ]);
+    const id = (value: string) => value.slice(0, 8);
+    expect(data.files).toEqual([
+      { kind: 'document', parts: [`Trip-slip (${id(slip.id)})`, 'slip.pdf'], bytes: pdf },
+      {
+        kind: 'return',
+        parts: ['Ciencias 5', 'Ana Zayas', `Trip-slip (${id(sent.id)}) signed.jpg`],
+        bytes: photo,
+      },
+    ]);
+  });
+
   it('never includes another school’s data', async () => {
     const world = makeWorld();
     const mine = await gradedClass(world);
@@ -294,6 +362,9 @@ describe('ExportSchoolData', () => {
     expect(data.announcements).toEqual([]);
     expect(data.calendar).toEqual([]);
     expect(data.lunch).toEqual([]);
+    expect(data.documents).toEqual([]);
+    expect(data.returns).toEqual([]);
+    expect(data.files).toEqual([]);
   });
 
   it('is open to the school’s admins and refused to its other teachers', async () => {

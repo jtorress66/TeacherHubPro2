@@ -67,6 +67,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
           icon: 'schoolCalendar',
         },
         { href: `${base}/lunch-menu`, label: t('lunchMenu.navLink'), icon: 'lunchMenu' },
+        { href: `${base}/documents`, label: t('documents.navLink'), icon: 'documents' },
       ],
     },
     {

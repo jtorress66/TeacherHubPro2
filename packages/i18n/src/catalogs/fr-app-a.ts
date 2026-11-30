@@ -293,6 +293,7 @@ export const frAppA = {
     action_school_deletion_requested: 'A demandé la suppression de toutes les données de l’école',
     action_school_deletion_canceled: 'A annulé la suppression de toutes les données de l’école',
     action_school_ai_turned_off: 'A désactivé les fonctions d’IA pour l’école',
+    action_returned_form_opened: 'A ouvert un formulaire renvoyé par une famille',
     action_school_ai_turned_on: 'A activé les fonctions d’IA pour l’école',
     action_school_student_flags_turned_off: 'A désactivé les alertes et analyses sur les élèves',
     action_school_trial_extended: "A prolongé l'essai gratuit de l'école",

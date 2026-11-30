@@ -294,6 +294,7 @@ export const itAppA = {
     action_school_deletion_requested: 'Ha chiesto di eliminare tutti i dati della scuola',
     action_school_deletion_canceled: 'Ha annullato l’eliminazione di tutti i dati della scuola',
     action_school_ai_turned_off: 'Ha spento le funzioni dell’IA per la scuola',
+    action_returned_form_opened: 'Ha aperto un modulo inviato da una famiglia',
     action_school_ai_turned_on: 'Ha acceso le funzioni dell’IA per la scuola',
     action_school_student_flags_turned_off: 'Ha spento avvisi e analisi sugli studenti',
     action_school_trial_extended: 'Ha esteso la prova gratuita della scuola',

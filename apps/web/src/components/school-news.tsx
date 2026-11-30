@@ -18,7 +18,7 @@ export function eventDates(event: SchoolEvent, locale: Locale): string {
 }
 
 /** When a post went up, as a date in the reader's language. */
-export const postedOn = (post: Announcement, locale: Locale): string =>
+export const postedOn = (post: { readonly postedAt: Date }, locale: Locale): string =>
   new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(post.postedAt);
 
 /** Posts as families read them: title, date and the message with its line breaks. */

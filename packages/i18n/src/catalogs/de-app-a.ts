@@ -293,6 +293,7 @@ export const deAppA = {
     action_school_deletion_requested: 'Hat die Löschung aller Schuldaten beantragt',
     action_school_deletion_canceled: 'Hat die Löschung aller Schuldaten abgebrochen',
     action_school_ai_turned_off: 'Hat die KI-Funktionen für die Schule ausgeschaltet',
+    action_returned_form_opened: 'Hat ein von einer Familie zurückgeschicktes Formular geöffnet',
     action_school_ai_turned_on: 'Hat die KI-Funktionen für die Schule eingeschaltet',
     action_school_student_flags_turned_off:
       'Hat Hinweise und Einschätzungen zu Schülern ausgeschaltet',

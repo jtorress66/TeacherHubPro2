@@ -5,6 +5,7 @@ import { tourChapters, tourSteps, type TourStepId } from '../../src/server/demo-
 import { makeSchoolAdmin, resetSampleSchoolLimit } from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
 import { confirmEmail, password } from '../helpers.ts';
+import { postDocument, sendBack } from '../document-helpers.ts';
 import { fillLunchWeek, lunchWeek } from '../lunch-helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
 import { drawCards } from './tour-cards.ts';
@@ -545,6 +546,12 @@ async function families(tour: Tour) {
   await scrollTo(page, '#lunch-week-heading');
   await take(tour, 'lunchMenu', { focus: page.getByRole('form', { name: t('lunchMenu.save') }) });
 
+  await postDocument(page, locale, {
+    title: tour.words.slipTitle,
+    audience: t('sample.className'),
+    mustReturn: true,
+  });
+
   await page.goto(`${tour.sampleClass}/portal-links`);
   await page
     .getByRole('button', { name: t('portalLinks.showLink') })
@@ -556,6 +563,12 @@ async function families(tour: Tour) {
   await parent.goto(url);
   await expect(parent.getByRole('table', { name: t('family.grades') })).toBeVisible();
   await take(tour, 'parentPortal', { page: parent });
+  await sendBack(parent, locale, tour.words.slipTitle);
+  await page.goto(`/${locale}/app/documents`);
+  await page
+    .getByRole('link', { name: t('documents.checkReturnsLabel', { title: tour.words.slipTitle }) })
+    .click();
+  await take(tour, 'familyForms', { focus: page.getByRole('table') });
   await phone.close();
 }
 

@@ -2,6 +2,8 @@ import { sql } from 'kysely';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   createLunchDay,
+  createReturnedForm,
+  createSchoolDocument,
   createLunchMenuPdf,
   lunchPdfKey,
   pictureKeyFor,
@@ -16,6 +18,8 @@ import {
   type GradeId,
   type LessonPlanId,
   type LocalDate,
+  type ReturnedFormId,
+  type SchoolDocumentId,
   type SchoolEventId,
   type SchoolId,
   type StudentId,
@@ -112,6 +116,33 @@ async function seed(schoolId: SchoolId): Promise<void> {
     await repos.lunchMenus.savePdf(pdf.value);
     await files.put(pdf.value.key, { bytes: menuPdf, contentType: 'application/pdf' });
   }
+  const form = createSchoolDocument({
+    id: id('document') as SchoolDocumentId,
+    schoolId,
+    classId,
+    authorId: teacherId,
+    title: 'Permission slip',
+    fileName: 'slip.pdf',
+    bytes: menuPdf,
+    mustReturn: true,
+    postedAt: new Date('2026-11-30T00:00:00Z'),
+  });
+  const signed = createReturnedForm({
+    id: id('returned') as ReturnedFormId,
+    schoolId,
+    documentId: id('document') as SchoolDocumentId,
+    studentId,
+    fileName: 'signed.pdf',
+    bytes: menuPdf,
+    uploadedAt: new Date('2026-11-30T00:00:00Z'),
+  });
+  if (form.ok && signed.ok) {
+    await repos.schoolDocuments.save(form.value);
+    await repos.returnedForms.save(signed.value);
+    for (const key of [form.value.key, signed.value.key]) {
+      await files.put(key, { bytes: menuPdf, contentType: 'application/pdf' });
+    }
+  }
   await repos.auditLog.record({
     id: id('event') as AuditEventId,
     schoolId,
@@ -145,6 +176,8 @@ async function hasData(schoolId: SchoolId): Promise<boolean> {
     count('stored_files', 'key', `attachments/${schoolId}/assignment-${schoolId}/a1`),
     count('stored_files', 'key', pictureKeyFor(schoolId, 'pic-1')),
     count('stored_files', 'key', lunchPdfKey(schoolId)),
+    count('stored_files', 'key', `documents/${schoolId}/document-${schoolId}`),
+    count('stored_files', 'key', `returns/${schoolId}/returned-${schoolId}`),
   ]);
   return counts.some((n) => n > 0);
 }

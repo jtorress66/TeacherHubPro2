@@ -12,6 +12,7 @@ import {
   type Language,
   type LocalDate,
   type SchoolEventKind,
+  type ReturnStatus,
   type Result,
   type Role,
   type Student,
@@ -27,6 +28,9 @@ import type {
   CurriculumGuideRepository,
   SchoolEventRepository,
   LunchMenuRepository,
+  SchoolDocumentRepository,
+  ReturnedFormRepository,
+  FileStore,
   GradeCategoryRepository,
   GradeRepository,
   IdGenerator,
@@ -103,6 +107,34 @@ export interface SchoolExport {
     body: string;
     emailed: boolean;
   }[];
+  /** The documents the school posted, oldest first; audience null is the whole school. */
+  readonly documents: readonly {
+    title: string;
+    audience: string | null;
+    postedBy: string;
+    fileName: string;
+    mustReturn: boolean;
+    postedAt: Date;
+  }[];
+  /** The forms families sent back, oldest first. */
+  readonly returns: readonly {
+    document: string;
+    className: string;
+    student: string;
+    fileName: string;
+    status: ReturnStatus;
+    note: string | null;
+    uploadedAt: Date;
+  }[];
+  /**
+   * The files themselves: each document in its own folder, each returned form under its class
+   * and student. `parts` are folder and file names, safe to use as paths.
+   */
+  readonly files: readonly {
+    kind: 'document' | 'return';
+    parts: readonly string[];
+    bytes: Uint8Array;
+  }[];
   /** The school's lunch menu, day by day. */
   readonly lunch: readonly {
     date: LocalDate;
@@ -143,10 +175,16 @@ export interface ExportSchoolDataDeps {
   readonly announcements: AnnouncementRepository;
   readonly schoolEvents: SchoolEventRepository;
   readonly lunchMenus: LunchMenuRepository;
+  readonly schoolDocuments: SchoolDocumentRepository;
+  readonly returnedForms: ReturnedFormRepository;
+  readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
   readonly clock: Clock;
 }
+
+/** A name safe as a folder or file name in a ZIP: no slashes or characters Windows refuses. */
+const safeName = (name: string): string => name.replace(/[\\/:*?"<>|]/gu, '-').trim() || '-';
 
 const fullName = (student: Student) => `${student.firstName} ${student.lastName}`;
 const byName = (a: Student, b: Student) =>
@@ -155,7 +193,8 @@ const byName = (a: Student, b: Student) =>
 /**
  * All of a school's data for its admins or account owner to keep or take elsewhere: teachers,
  * classes (archived too), students, assignments, grades, attendance, handed-in answers, the
- * school's curriculum guides, its announcements, its calendar and its lunch menu. The
+ * school's curriculum guides, its announcements, its calendar, its lunch menu, and its documents
+ * and the forms families sent back (with their files). The
  * made-up sample class and teachers' private notes are left out. Each download is logged.
  */
 export class ExportSchoolData {
@@ -190,6 +229,9 @@ export class ExportSchoolData {
       announcements: [],
       calendar: [],
       lunch: [],
+      documents: [],
+      returns: [],
+      files: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
         .map(({ subject, grade, title, sourceName, text }) => ({
@@ -202,6 +244,7 @@ export class ExportSchoolData {
     };
     const teacherName = new Map(users.map((user) => [user.id, user.name]));
     await this.addNews(tables, actor, teacherName);
+    await this.addDocuments(tables, actor, teacherName);
     for (const cls of classes) {
       tables.classes.push({
         name: cls.name,
@@ -256,6 +299,75 @@ export class ExportSchoolData {
     tables.lunch = (await this.deps.lunchMenus.listBySchool(schoolId)).map(
       ({ date, menu, allergyNotes }) => ({ date, menu, allergyNotes }),
     );
+  }
+
+  /** The documents and returned forms, as tables and as files under readable folders. */
+  private async addDocuments(
+    tables: Tables,
+    actor: User,
+    teacherName: ReadonlyMap<string, string>,
+  ): Promise<void> {
+    const { schoolId } = actor;
+    const { deps } = this;
+    const classes = await deps.classes.listBySchool(schoolId, { includeArchived: true });
+    const className = new Map(classes.map((cls) => [cls.id as string, cls.name]));
+    const documents = [...(await deps.schoolDocuments.listBySchool(schoolId))].reverse();
+    const titles = new Map(documents.map((d) => [d.id as string, d.title]));
+    const students = new Map<string, Student>();
+    for (const cls of classes) {
+      for (const student of await deps.students.listByClass(schoolId, cls.id)) {
+        students.set(student.id, student);
+      }
+    }
+    const short = (id: string) => id.slice(0, 8);
+    for (const document of documents) {
+      tables.documents.push({
+        title: document.title,
+        audience: document.classId === null ? null : (className.get(document.classId) ?? ''),
+        postedBy: teacherName.get(document.authorId) ?? '',
+        fileName: document.fileName,
+        mustReturn: document.mustReturn,
+        postedAt: document.postedAt,
+      });
+      const file = await deps.files.get(document.key);
+      if (file.ok) {
+        tables.files.push({
+          kind: 'document',
+          parts: [
+            safeName(`${document.title} (${short(document.id)})`),
+            safeName(document.fileName),
+          ],
+          bytes: file.value.bytes,
+        });
+      }
+    }
+    for (const form of await deps.returnedForms.listBySchool(schoolId)) {
+      const student = students.get(form.studentId);
+      const classOf = student === undefined ? '' : (className.get(student.classId) ?? '');
+      const name = student === undefined ? '' : fullName(student);
+      const title = titles.get(form.documentId) ?? '';
+      tables.returns.push({
+        document: title,
+        className: classOf,
+        student: name,
+        fileName: form.fileName,
+        status: form.status,
+        note: form.note,
+        uploadedAt: form.uploadedAt,
+      });
+      const file = await deps.files.get(form.key);
+      if (file.ok) {
+        tables.files.push({
+          kind: 'return',
+          parts: [
+            safeName(classOf),
+            safeName(name),
+            safeName(`${title} (${short(form.id)}) ${form.fileName}`),
+          ],
+          bytes: file.value.bytes,
+        });
+      }
+    }
   }
 
   private async addClass(tables: Tables, cls: Class): Promise<void> {

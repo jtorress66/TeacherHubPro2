@@ -14,6 +14,9 @@ const config: NextConfig = {
   // content, so screen readers and search engines always see them.
   htmlLimitedBots: /.*/,
   headers: () => Promise.resolve([{ source: '/:path*', headers: [...securityHeaders] }]),
+  // Forms send files of up to 10 MB (assignment files, menus, a family's photo of a signed
+  // form); Next.js would refuse anything over 1 MB. The use cases still check every file's size.
+  experimental: { serverActions: { bodySizeLimit: '11mb' } },
 };
 
 export default config;

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../components/browser-helpers.tsx';
+import { ReturnUploadForm } from '../../../../components/document-forms.tsx';
 import { LunchDayItems } from '../../../../components/lunch-menu.tsx';
 import { AnnouncementItems, SchoolEventItems } from '../../../../components/school-news.tsx';
 import { getAppContainer } from '../../../../container.ts';
@@ -37,8 +38,17 @@ export default async function FamilyPortalPage(props: Props) {
       </main>
     );
   }
-  const { firstName, lastName, className, schoolName, report, announcements, events, lunch } =
-    found.value;
+  const {
+    firstName,
+    lastName,
+    className,
+    schoolName,
+    report,
+    announcements,
+    events,
+    lunch,
+    documents,
+  } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
   const { attendance, games } = report;
@@ -100,6 +110,58 @@ export default async function FamilyPortalPage(props: Props) {
               {t('lunchMenu.portalPdf')}
             </a>
           </p>
+        )}
+      </section>
+
+      <section className="stack" aria-labelledby="family-documents-heading">
+        <h2 id="family-documents-heading">{t('documents.portalHeading')}</h2>
+        {documents.length === 0 ? (
+          <p>{t('documents.portalNone')}</p>
+        ) : (
+          <ul className="list" aria-label={t('documents.portalHeading')}>
+            {documents.map(({ document, latest }) => (
+              <li key={document.id} data-testid="family-document" className="stack">
+                <p>
+                  <strong>{document.title}</strong>{' '}
+                  {document.mustReturn ? (
+                    <span className="badge priority-high">{t('documents.returnBadge')}</span>
+                  ) : null}
+                </p>
+                <p className="no-print">
+                  <a
+                    className="button secondary"
+                    href={`/api/documents/family/${encodeURIComponent(token)}/${document.id}`}
+                    aria-label={t('documents.portalDownloadLabel', { title: document.title })}
+                  >
+                    {t('documents.portalDownload')}
+                  </a>
+                </p>
+                {document.mustReturn ? (
+                  <>
+                    {latest === null ? null : (
+                      <p data-testid="family-document-status">
+                        {t('documents.portalStatus', {
+                          status: t(`documents.status_${latest.status}`),
+                        })}
+                        {latest.note === null ? null : (
+                          <>
+                            <br />
+                            {t('documents.portalNote', { note: latest.note })}
+                          </>
+                        )}
+                      </p>
+                    )}
+                    <ReturnUploadForm
+                      locale={locale}
+                      token={token}
+                      documentId={document.id}
+                      title={document.title}
+                    />
+                  </>
+                ) : null}
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 

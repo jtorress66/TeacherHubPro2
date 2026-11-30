@@ -201,6 +201,51 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
       [t('lunchMenu.col_day'), t('lunchMenu.menu'), t('lunchMenu.allergyNotes')],
       ...data.lunch.map((row) => [row.date, row.menu, text(row.allergyNotes)]),
     ]),
+    file(t('documents.fileDocuments'), [
+      [
+        t('documents.title'),
+        t('schoolNews.col_audience'),
+        t('schoolNews.col_author'),
+        t('documents.col_file'),
+        t('documents.mustReturn'),
+        t('schoolNews.col_posted'),
+      ],
+      ...data.documents.map((row) => [
+        row.title,
+        row.audience ?? t('schoolNews.forSchool'),
+        row.postedBy,
+        row.fileName,
+        yesNo(row.mustReturn),
+        localDateTime(row.postedAt, timeZone),
+      ]),
+    ]),
+    file(t('documents.fileReturns'), [
+      [
+        t('documents.col_document'),
+        t('schoolExport.col_class'),
+        t('documents.col_student'),
+        t('documents.col_file'),
+        t('documents.col_status'),
+        t('documents.col_note'),
+        t('documents.col_sent'),
+      ],
+      ...data.returns.map((row) => [
+        row.document,
+        row.className,
+        row.student,
+        row.fileName,
+        t(`documents.status_${row.status}`),
+        text(row.note),
+        localDateTime(row.uploadedAt, timeZone),
+      ]),
+    ]),
+    ...data.files.map((item) => ({
+      name: [
+        t(item.kind === 'document' ? 'documents.fileDocuments' : 'documents.fileReturns'),
+        ...item.parts,
+      ].join('/'),
+      bytes: item.bytes,
+    })),
   ];
 }
 
