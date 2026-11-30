@@ -284,6 +284,11 @@ export const demoDe: DemoMessages = {
         text: 'Tragen Sie schulfreie Tage und Veranstaltungen ein. Familien sehen die nächsten 90 Tage in ihrem Portal und können den Kalender zu ihrem Handy hinzufügen.',
         alt: 'Der Schulkalender mit einem schulfreien Tag und einem Familienabend.',
       },
+      lunchMenu: {
+        title: 'Der Speiseplan der Woche',
+        text: 'Tragen Sie das Essen jedes Tages mit Hinweisen zu Allergien ein, kopieren Sie die letzte Woche, um Zeit zu sparen, oder laden Sie den Monatsplan als PDF hoch. Familien sehen diese und die nächste Woche in ihrem Portal.',
+        alt: 'Der Speiseplan mit einer Woche Mittagessen und Hinweisen zu Allergien.',
+      },
       parentPortal: {
         title: 'Familien auf dem Laufenden halten',
         text: 'Familien öffnen einen privaten Link und sehen bestätigte Noten und die Anwesenheit. Wöchentliche Nachrichten vom Prep-Agent können jede Familie in ihrer eigenen Sprache erreichen.',

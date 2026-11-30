@@ -52,6 +52,8 @@ const tables = [
   'curriculum_guides',
   'announcements',
   'school_events',
+  'lunch_days',
+  'lunch_menu_pdfs',
   'rate_limits',
   'audit_events',
   'chat_turns',

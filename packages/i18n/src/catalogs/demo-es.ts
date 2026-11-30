@@ -286,6 +286,11 @@ export const demoEs: DemoMessages = {
         text: 'Añade los días sin clases y las actividades de la escuela. Las familias ven los próximos 90 días en su portal y pueden añadir el calendario a su teléfono.',
         alt: 'El calendario escolar con un día sin clases y una actividad para las familias.',
       },
+      lunchMenu: {
+        title: 'El menú de almuerzo de la semana',
+        text: 'Escribe el almuerzo de cada día con sus notas sobre alergias, copia la semana pasada para ahorrar tiempo o sube el menú del mes en PDF. Las familias ven esta semana y la próxima en su portal.',
+        alt: 'La página del menú de almuerzo con una semana de almuerzos y notas sobre alergias.',
+      },
       parentPortal: {
         title: 'Mantenga informadas a las familias',
         text: 'Las familias abren un enlace privado para ver las notas confirmadas y la asistencia. Las notas semanales del Agente de preparación pueden llegar a cada familia en su propio idioma.',

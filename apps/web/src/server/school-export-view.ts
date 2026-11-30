@@ -197,6 +197,10 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         text(row.notes),
       ]),
     ]),
+    file(t('lunchMenu.file'), [
+      [t('lunchMenu.col_day'), t('lunchMenu.menu'), t('lunchMenu.allergyNotes')],
+      ...data.lunch.map((row) => [row.date, row.menu, text(row.allergyNotes)]),
+    ]),
   ];
 }
 

@@ -644,3 +644,16 @@ export {
   type FamilyCalendarLabels,
   type SchoolEventDetails,
 } from './school-news/school-news.ts';
+export {
+  CopyLastLunchWeek,
+  GetLunchWeek,
+  ReadFamilyLunchPdf,
+  ReadLunchMenuPdf,
+  RemoveLunchMenuPdf,
+  SaveLunchWeek,
+  UploadLunchMenuPdf,
+  type FamilyLunch,
+  type LunchDayForm,
+  type LunchPdfFile,
+  type LunchWeek,
+} from './lunch/lunch-menu.ts';

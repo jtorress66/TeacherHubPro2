@@ -45,6 +45,11 @@ export default async function DashboardPage(props: LocaleParams) {
       .events,
     localDateIn(new Date(), timeZone),
   ).slice(0, 5);
+  const today = localDateIn(new Date(), timeZone);
+  const lunchWeek = await app.getLunchWeek.execute({ actor: user, week: today });
+  const todaysLunch = lunchWeek.ok
+    ? (lunchWeek.value.days.find((day) => day.date === today) ?? null)
+    : null;
   const ownClasses = (await app.listClasses.execute({ actor: user })).filter(
     (cls) => cls.teacherId === user.id,
   );
@@ -80,6 +85,18 @@ export default async function DashboardPage(props: LocaleParams) {
       <OnboardingChecklist locale={locale} state={onboarding} />
       {ownClasses.length === 0 ? <SampleClassOffer locale={locale} /> : null}
       <WelcomeTour locale={locale} />
+      {todaysLunch === null ? null : (
+        <p className="card" data-testid="today-lunch">
+          <strong>{t('lunchMenu.dashboardToday')}:</strong> {todaysLunch.menu}
+          {todaysLunch.allergyNotes === null ? null : (
+            <span className="hint">
+              {' '}
+              · {t('lunchMenu.allergyLabel', { notes: todaysLunch.allergyNotes })}
+            </span>
+          )}{' '}
+          <Link href={`${base}/app/lunch-menu`}>{t('lunchMenu.navLink')}</Link>
+        </p>
+      )}
       {news.length === 0 && coming.length === 0 ? null : (
         <section className="card stack" aria-labelledby="school-news-heading">
           <h2 id="school-news-heading">{t('schoolNews.dashboardHeading')}</h2>

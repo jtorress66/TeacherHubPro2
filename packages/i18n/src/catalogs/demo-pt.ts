@@ -283,6 +283,11 @@ export const demoPt: DemoMessages = {
         text: 'Adicione os dias sem aula e os eventos da escola. As famílias veem os próximos 90 dias no portal e podem adicionar o calendário ao celular.',
         alt: 'O calendário escolar com um dia sem aula e um evento para as famílias.',
       },
+      lunchMenu: {
+        title: 'O cardápio do almoço da semana',
+        text: 'Digite o almoço de cada dia com as observações sobre alergias, copie a semana passada para ganhar tempo ou envie o cardápio do mês em PDF. As famílias veem esta semana e a próxima no portal.',
+        alt: 'A página do cardápio do almoço com uma semana de almoços e observações sobre alergias.',
+      },
       parentPortal: {
         title: 'Mantenha as famílias informadas',
         text: 'As famílias abrem um link privado para ver as notas confirmadas e a frequência. Os recados semanais do Agente de preparação podem chegar a cada família no próprio idioma.',

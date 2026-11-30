@@ -763,6 +763,21 @@ export interface SchoolEventsTable {
   created_by: string;
 }
 
+export interface LunchDaysTable {
+  school_id: string;
+  date: DateText;
+  menu: string;
+  allergy_notes: string | null;
+}
+
+export interface LunchMenuPdfsTable {
+  school_id: string;
+  file_name: string;
+  size: number;
+  uploaded_at: Date;
+  key: string;
+}
+
 export interface Database {
   schools: SchoolsTable;
   users: UsersTable;
@@ -832,4 +847,6 @@ export interface Database {
   sample_schools: SampleSchoolsTable;
   announcements: AnnouncementsTable;
   school_events: SchoolEventsTable;
+  lunch_days: LunchDaysTable;
+  lunch_menu_pdfs: LunchMenuPdfsTable;
 }

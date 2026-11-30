@@ -2,6 +2,9 @@ import {
   addDays,
   createAnnouncement,
   createSchoolEvent,
+  createLunchDay,
+  mondayOf,
+  schoolWeek,
   deviceFromUserAgent,
   localDateIn,
   ok,
@@ -11,6 +14,7 @@ import {
   type AnnouncementId,
   type Email,
   type LocalDate,
+  type LunchDay,
   type Result,
   type SampleSchool,
   type School,
@@ -27,6 +31,7 @@ import type {
   SampleSchoolReader,
   SampleSchoolRepository,
   SchoolEventRepository,
+  LunchMenuRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { CreateSampleClass, type SampleText } from '../onboarding/sample-class.ts';
@@ -48,6 +53,7 @@ type StartDeps = AccountCreatorDeps &
     readonly sampleSchools: SampleSchoolRepository;
     readonly announcements: AnnouncementRepository;
     readonly schoolEvents: SchoolEventRepository;
+    readonly lunchMenus: LunchMenuRepository;
   };
 
 export interface SampleSchoolVisitor {
@@ -75,6 +81,8 @@ export interface SampleNews {
   readonly noSchool: string;
   /** An event, two weeks from today. */
   readonly event: string;
+  /** Monday to Friday's lunches for this school week (next week's on a weekend). */
+  readonly lunch: readonly string[];
 }
 
 export interface StartedSampleSchool {
@@ -161,6 +169,18 @@ export class StartSampleSchool {
       });
       if (event.ok) await deps.schoolEvents.save(event.value);
     }
+    // A school week with lunches: this one, or next week's when today is a weekend.
+    const thisMonday = mondayOf(today);
+    const monday = today > addDays(thisMonday, 4) ? addDays(thisMonday, 7) : thisMonday;
+    const lunches = schoolWeek(monday).flatMap((date, index): LunchDay[] => {
+      const lunch = createLunchDay({
+        schoolId: user.schoolId,
+        date,
+        menu: news.lunch[index] ?? '',
+      });
+      return lunch.ok && lunch.value !== null ? [lunch.value] : [];
+    });
+    await deps.lunchMenus.saveWeek(user.schoolId, monday, lunches);
   }
 }
 

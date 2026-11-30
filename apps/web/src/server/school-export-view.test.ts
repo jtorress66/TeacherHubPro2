@@ -98,6 +98,7 @@ const data: SchoolExport = {
       emailed: false,
     },
   ],
+  lunch: [{ date: '2026-09-01' as LocalDate, menu: 'Tacos', allergyNotes: 'Contains milk' }],
   calendar: [
     {
       kind: 'no_school',
@@ -127,6 +128,7 @@ describe('schoolExportFiles', () => {
       'curriculum.csv',
       'announcements.csv',
       'school-calendar.csv',
+      'lunch-menu.csv',
     ]);
     expect(lines(file('teachers.csv'))).toEqual([
       'Name,Email,Role',
@@ -155,6 +157,11 @@ describe('schoolExportFiles', () => {
     expect(lines(file('school-calendar.csv'))).toEqual([
       'Type,Name,First day,Last day,Notes (optional)',
       'No school,Labor Day,2026-09-07,2026-09-07,',
+      '',
+    ]);
+    expect(lines(file('lunch-menu.csv'))).toEqual([
+      'Day,Menu,Allergy notes',
+      '2026-09-01,Tacos,Contains milk',
       '',
     ]);
     expect(file('student-answers.csv')).toContain(

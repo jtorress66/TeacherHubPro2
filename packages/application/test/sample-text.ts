@@ -46,4 +46,5 @@ export const sampleNews: SampleNews = {
   body: 'This is a sample announcement.',
   noSchool: 'Teacher training day',
   event: 'Science fair',
+  lunch: ['Rice and beans', 'Pasta', 'Tacos', 'Chicken soup', 'Pizza'],
 };

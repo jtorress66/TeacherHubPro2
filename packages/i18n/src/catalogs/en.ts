@@ -1,6 +1,7 @@
 import { demoEn } from './demo-en.ts';
 import { sampleSchoolEn } from './sample-school-en.ts';
 import { schoolNewsEn } from './school-news-en.ts';
+import { lunchMenuEn } from './lunch-menu-en.ts';
 import { marketingEn } from './marketing-en.ts';
 
 export const en = {
@@ -8,6 +9,7 @@ export const en = {
   ...demoEn,
   ...sampleSchoolEn,
   ...schoolNewsEn,
+  ...lunchMenuEn,
   app: {
     name: 'TeacherHubPro',
   },
