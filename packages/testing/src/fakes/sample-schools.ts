@@ -20,6 +20,12 @@ export class InMemorySampleSchoolRepository implements SampleSchoolRepository {
     return Promise.resolve(true);
   }
 
+  list(): Promise<readonly SampleSchool[]> {
+    return Promise.resolve(
+      [...this.samples.values()].sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime()),
+    );
+  }
+
   listOver(now: Date): Promise<readonly SchoolId[]> {
     return Promise.resolve(
       [...this.samples.values()]

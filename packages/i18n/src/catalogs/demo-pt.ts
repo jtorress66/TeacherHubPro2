@@ -112,6 +112,11 @@ export const demoPt: DemoMessages = {
         text: 'Com um clique, é adicionada uma turma de exemplo com alunos, notas e frequência fictícios, para você experimentar tudo antes de adicionar os seus. Remova-a quando quiser.',
         alt: 'A página da turma de exemplo com seis alunos fictícios.',
       },
+      trySample: {
+        title: 'Experimente sem cadastro',
+        text: 'Qualquer visitante pode abrir uma escola de exemplo com um clique, sem criar conta. Uma barra mostra o tempo e as tentativas de IA restantes; e-mail, pagamentos e conexões ficam desligados, e ela é apagada depois de 24 horas.',
+        alt: 'O painel de uma escola de exemplo, com a barra de tempo e tentativas de IA restantes.',
+      },
       rosterImport: {
         title: 'Importe sua lista de alunos',
         text: 'Envie uma planilha com nomes e sobrenomes. Número do aluno, e-mail dos responsáveis, adaptações e idioma da família são colunas opcionais.',

@@ -14,3 +14,11 @@ describe('signedOutRedirect', () => {
     expect(signedOutRedirect('/en', false)).toBeNull();
   });
 });
+
+describe('signedOutRedirect after a sample school', () => {
+  it('tells a visitor whose sample school has ended, instead of asking them to log in', () => {
+    expect(signedOutRedirect('/es/app', false, true)).toBe('/es/try?ended=1');
+    expect(signedOutRedirect('/es/app', true, true)).toBeNull();
+    expect(signedOutRedirect('/es/pricing', false, true)).toBeNull();
+  });
+});

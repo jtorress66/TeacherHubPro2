@@ -19,6 +19,7 @@ import {
   ListAllUsers,
   ListSchoolClasses,
   ListSchools,
+  StartSampleSchool,
   ListSchoolUsers,
   LogIn,
   RequestPasswordReset,
@@ -30,6 +31,7 @@ import {
   UpdateUser,
 } from '../src/index.ts';
 import { valueOf } from './classroom.ts';
+import { sampleText } from './sample-text.ts';
 import { makeWorld, signedUp, type World, noBrowser } from './world.ts';
 
 /** The world with the admin ports, and a setup key. */
@@ -165,6 +167,30 @@ describe('Super admin: schools and users', () => {
     ]) {
       expect(await run()).toEqual(forbidden);
     }
+  });
+
+  it('shows the super admin every sample school, labelled with its end and AI tries', async () => {
+    const world = adminWorld();
+    const { root, school } = await schoolWithStaff(world);
+    const started = valueOf(
+      await new StartSampleSchool(world).execute({
+        address: null,
+        userAgent: null,
+        language: 'en',
+        schoolName: 'Riverside Elementary',
+        teacherName: 'Sample Teacher',
+        text: sampleText,
+        timeZone: 'UTC',
+      }),
+    );
+
+    const rows = valueOf(await new ListSchools(world).execute({ actor: root }));
+    expect(rows.find((r) => r.school.id === started.school.id)?.sample).toEqual(started.sample);
+    expect(rows.find((r) => r.school.id === school.id)?.sample).toBeNull();
+    const overview = valueOf(await new GetPlatformOverview(world).execute({ actor: root }));
+    expect(overview.schools.find((r) => r.school.id === started.school.id)?.sample).toEqual(
+      started.sample,
+    );
   });
 
   it('lists schools with counts, the overview, users across schools, and a school’s classes', async () => {

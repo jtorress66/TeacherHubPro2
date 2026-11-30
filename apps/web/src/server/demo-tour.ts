@@ -18,7 +18,11 @@ interface ChapterDefinition {
 const phone = <const I extends string>(id: I) => ({ id, device: 'phone' as const });
 
 const chapters = [
-  { id: 'start', steps: ['signup', 'commandCenter', 'sampleClass'], hero: 'commandCenter' },
+  {
+    id: 'start',
+    steps: ['signup', 'commandCenter', 'sampleClass', 'trySample'],
+    hero: 'commandCenter',
+  },
   {
     id: 'classes',
     steps: ['rosterImport', 'accommodations', 'attendance', 'attendanceReport'],

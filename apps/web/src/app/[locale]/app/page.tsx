@@ -43,6 +43,8 @@ export default async function DashboardPage(props: LocaleParams) {
     (cls) => cls.teacherId === user.id,
   );
   const base = `/${locale}`;
+  // A sample school's bar says how long it has; its trial is not one the visitor can use.
+  const inSample = (await app.getSampleSchool.execute({ actor: user })) !== null;
 
   return (
     <section className="stack">
@@ -59,14 +61,16 @@ export default async function DashboardPage(props: LocaleParams) {
         )}
         {school.name}
       </p>
-      <p>
-        <span className="badge" data-testid="plan-badge">
-          {planBadge(subscription, access, locale)}
-        </span>{' '}
-        {subscription?.status === 'trialing' && !access.owner ? (
-          <Link href={`/${locale}/app/billing`}>{t('dashboard.seePlans')}</Link>
-        ) : null}
-      </p>
+      {inSample ? null : (
+        <p>
+          <span className="badge" data-testid="plan-badge">
+            {planBadge(subscription, access, locale)}
+          </span>{' '}
+          {subscription?.status === 'trialing' && !access.owner ? (
+            <Link href={`/${locale}/app/billing`}>{t('dashboard.seePlans')}</Link>
+          ) : null}
+        </p>
+      )}
       <OnboardingChecklist locale={locale} state={onboarding} />
       {ownClasses.length === 0 ? <SampleClassOffer locale={locale} /> : null}
       <WelcomeTour locale={locale} />

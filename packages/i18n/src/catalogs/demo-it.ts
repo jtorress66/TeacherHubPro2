@@ -113,6 +113,11 @@ export const demoIt: DemoMessages = {
         text: 'Con un clic si aggiunge una classe di esempio con studenti, voti e presenze inventati, così può provare tutto prima di aggiungere le Sue classi. La rimuova quando vuole.',
         alt: 'La pagina della classe di esempio con sei studenti inventati.',
       },
+      trySample: {
+        title: 'Prova senza registrarti',
+        text: 'Chi visita il sito può aprire una scuola di esempio con un clic, senza account. Una barra mostra il tempo e i tentativi di IA rimasti; e-mail, pagamenti e collegamenti restano disattivati, e viene cancellata dopo 24 ore.',
+        alt: 'La dashboard di una scuola di esempio, con la barra del tempo e dei tentativi di IA rimasti.',
+      },
       rosterImport: {
         title: 'Importi l’elenco della classe',
         text: 'Carichi un foglio di calcolo con nomi e cognomi. Numero dello studente, email dei genitori, adattamenti e lingua della famiglia sono colonne facoltative.',

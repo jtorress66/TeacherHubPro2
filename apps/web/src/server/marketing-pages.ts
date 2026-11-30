@@ -61,6 +61,7 @@ const staticPaths = [
   '',
   '/features',
   '/demo',
+  '/try',
   '/ai',
   '/use-cases',
   '/pricing',

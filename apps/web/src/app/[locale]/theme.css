@@ -2368,3 +2368,21 @@ progress {
   border-width: 6px;
   border-color: var(--heading);
 }
+
+/* A visitor's sample school: time and AI tries left, above every app page. */
+.sample-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.sample-bar p {
+  margin: 0;
+}
+
+.badge.sample-label {
+  margin-left: 0.4rem;
+}

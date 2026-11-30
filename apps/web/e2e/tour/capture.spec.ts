@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 import { createTranslator, locales, type Locale, type Translate } from '@thp/i18n';
 import { tourChapters, tourSteps, type TourStepId } from '../../src/server/demo-tour.ts';
-import { makeSchoolAdmin } from '../database.ts';
+import { makeSchoolAdmin, resetSampleSchoolLimit } from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
 import { confirmEmail, password } from '../helpers.ts';
 import { drawCards } from './tour-cards.ts';
@@ -101,6 +101,20 @@ for (const locale of tourLocales) {
   });
 }
 
+/** A visitor's sample school, in its own window so the tour's teacher stays signed in. */
+async function trySample(tour: Tour) {
+  const { t, locale } = tour;
+  const context = await windowFor(tour.browser, locale, 'desktop');
+  const page = await context.newPage();
+  await resetSampleSchoolLimit();
+  await page.goto(`/${locale}/try`);
+  await page.getByRole('button', { name: t('sampleSchool.start') }).click();
+  const bar = page.getByTestId('sample-bar');
+  await expect(bar).toBeVisible();
+  await take(tour, 'trySample', { page, focus: bar });
+  await context.close();
+}
+
 async function gettingStarted(tour: Tour) {
   const { page, t, locale } = tour;
   const email = `maria.rivera+${randomUUID().slice(0, 8)}@school.edu`;
@@ -128,6 +142,7 @@ async function gettingStarted(tour: Tour) {
   await expect(page.getByTestId('sample-notice')).toBeVisible();
   tour.sampleClass = new URL(page.url()).pathname;
   await take(tour, 'sampleClass');
+  await trySample(tour);
 
   await page.goto(`/${locale}/app`);
   await expect(page.getByRole('list', { name: t('commandCenter.atRisk') })).toBeVisible();

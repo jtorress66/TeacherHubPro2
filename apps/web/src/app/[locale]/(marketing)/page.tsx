@@ -136,6 +136,9 @@ export default async function HomePage({
               <Link href={`/${locale}/signup`} className="button accent large">
                 {t('home.getStarted')}
               </Link>
+              <Link href={`/${locale}/try`} className="button large secondary">
+                {t('sampleSchool.navLink')}
+              </Link>
               <a href="#demo" className="button large ghost">
                 {t('marketing.home.seeItWork')}
               </a>

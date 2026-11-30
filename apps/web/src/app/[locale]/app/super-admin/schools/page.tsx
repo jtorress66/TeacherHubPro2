@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { createTranslator } from '@thp/i18n';
 import { SchoolDetailsForm } from '../../../../../components/admin-forms.tsx';
 import { SuperAdminNav } from '../../../../../components/super-admin-nav.tsx';
+import { superAdminSampleLabel } from '../../../../../server/sample-school.ts';
+import { teacherTimeZone } from '../../../../_lib/time-zone.ts';
 import { getAppContainer } from '../../../../../container.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
@@ -15,6 +17,7 @@ export default async function SchoolsPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { user } = await requireUser(locale, { needsAccess: false });
+  const timeZone = await teacherTimeZone();
   const schools = await getAppContainer().listSchools.execute({ actor: user });
   if (!schools.ok) notFound();
   const base = `/${locale}/app/super-admin/schools`;
@@ -24,7 +27,7 @@ export default async function SchoolsPage(props: LocaleParams) {
       <h1>{t('superAdmin.schools')}</h1>
       <SuperAdminNav locale={locale} />
       <ul className="list" aria-label={t('superAdmin.schools')}>
-        {schools.value.map(({ school, counts }) => (
+        {schools.value.map(({ school, counts, sample }) => (
           <li key={school.id}>
             <Link href={`${base}/${school.id}`}>{school.name}</Link>{' '}
             <span className="hint">
@@ -34,6 +37,11 @@ export default async function SchoolsPage(props: LocaleParams) {
                 students: counts.students,
               })}
             </span>
+            {sample === null ? null : (
+              <span className="badge sample-label" data-testid="sample-label">
+                {superAdminSampleLabel(sample, locale, timeZone)}
+              </span>
+            )}
           </li>
         ))}
       </ul>

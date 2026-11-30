@@ -6,6 +6,7 @@ import { AppNav, type NavGroup } from '../../../components/app-nav.tsx';
 import { TimeZoneCookie } from '../../../components/browser-helpers.tsx';
 import { ConfirmEmailBanner } from '../../../components/confirm-email-forms.tsx';
 import { Logo } from '../../../components/logo.tsx';
+import { SampleBar } from '../../../components/sample-bar.tsx';
 import { getAppContainer } from '../../../container.ts';
 import { requireUser } from '../../_lib/auth.ts';
 import { teacherTimeZone } from '../../_lib/time-zone.ts';
@@ -30,6 +31,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
           timeZone: await teacherTimeZone(),
         }).format(deletion.deleteAfter);
   const managesDeletion = deletion !== null && (await app.requestSchoolDeletion.isOpenTo(user));
+  const sample = await app.getSampleSchool.execute({ actor: user });
   const base = `/${locale}/app`;
   const groups: NavGroup[] = [
     {
@@ -108,6 +110,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
         />
       </aside>
       <main className="app-main">
+        {sample === null ? null : <SampleBar locale={locale} sample={sample} now={new Date()} />}
         {deletionDate === null ? null : (
           <section className="alert deletion-banner no-print" role="status">
             <p>{t('schoolDeletion.notice', { date: deletionDate })}</p>

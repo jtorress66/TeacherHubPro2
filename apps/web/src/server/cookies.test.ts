@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  sampleCookieOptions,
   CANVA_OAUTH_COOKIE,
   MICROSOFT_OAUTH_COOKIE,
   decodePkceOAuth,
@@ -87,6 +88,19 @@ describe('Canva and Microsoft connect cookies', () => {
       verifier: 'v',
       locale: 'en',
       teams: false,
+    });
+  });
+});
+
+describe('sample school cookie', () => {
+  it('is httpOnly and lasts a week after the sample school ends', () => {
+    const endsAt = new Date('2026-11-30T15:00:00Z');
+    expect(sampleCookieOptions('https://teacherhubpro.com', endsAt)).toEqual({
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: true,
+      path: '/',
+      expires: new Date('2026-12-07T15:00:00Z'),
     });
   });
 });

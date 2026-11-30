@@ -341,6 +341,7 @@ import {
   SignUp,
   SkipUndeliverableMail,
   StartSampleSchool,
+  GetSampleSchool,
   StartCheckout,
   UpdateProfile,
   UpdateSchoolDetails,
@@ -634,6 +635,7 @@ export interface AppContainer {
   readonly createSampleClass: CreateSampleClass;
   /** A visitor’s made-up school to try the app in, without signing up. */
   readonly startSampleSchool: StartSampleSchool;
+  readonly getSampleSchool: GetSampleSchool;
   readonly removeSampleClass: RemoveSampleClass;
   readonly getClass: GetClass;
   readonly listClasses: ListClasses;
@@ -1192,6 +1194,7 @@ export function createAppContainer(
     restoreClass: new RestoreClass(deps),
     createSampleClass: new CreateSampleClass(deps),
     startSampleSchool: new StartSampleSchool(deps),
+    getSampleSchool: new GetSampleSchool(deps),
     removeSampleClass: new RemoveSampleClass(deps),
     getClass: new GetClass(deps),
     listClasses: new ListClasses(deps),

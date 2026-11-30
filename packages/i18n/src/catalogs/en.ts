@@ -1,9 +1,11 @@
 import { demoEn } from './demo-en.ts';
+import { sampleSchoolEn } from './sample-school-en.ts';
 import { marketingEn } from './marketing-en.ts';
 
 export const en = {
   ...marketingEn,
   ...demoEn,
+  ...sampleSchoolEn,
   app: {
     name: 'TeacherHubPro',
   },

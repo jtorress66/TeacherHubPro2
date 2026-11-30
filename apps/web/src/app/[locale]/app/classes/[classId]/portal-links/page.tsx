@@ -7,6 +7,7 @@ import {
   EmailPortalLinkForm,
   NewPortalLinkForm,
 } from '../../../../../../components/portal-link-tools.tsx';
+import { SampleLocked } from '../../../../../../components/sample-bar.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { revokePortalLinkAction } from '../../../../../_lib/portal-actions.ts';
@@ -26,6 +27,7 @@ export default async function PortalLinksPage(props: Props) {
   const listed = await app.listPortalLinks.execute({ actor: user, classId: classId as ClassId });
   if (!listed.ok) notFound();
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const sample = await app.getSampleSchool.execute({ actor: user });
 
   return (
     <section className="stack">
@@ -59,9 +61,11 @@ export default async function PortalLinksPage(props: Props) {
                   </span>
                 ) : null}
               </p>
-              {app.mailDelivers ? (
+              {!app.mailDelivers ? null : sample === null ? (
                 <EmailPortalLinkForm {...refs} parentEmail={student.parentEmail ?? ''} />
-              ) : null}
+              ) : (
+                <SampleLocked locale={locale} />
+              )}
               <div className="button-row">
                 <NewPortalLinkForm {...refs} />
                 {link !== null && usable ? (

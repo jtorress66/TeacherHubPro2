@@ -14,8 +14,12 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const requested = request.nextUrl.searchParams.get('locale');
   const locale = isLocale(requested) ? requested : defaultLocale;
-  await requireUser(locale);
+  const { user } = await requireUser(locale);
   const app = getAppContainer();
+  // A sample school connects nothing: Connected tools says why.
+  if ((await app.getSampleSchool.execute({ actor: user })) !== null) {
+    return NextResponse.redirect(`${app.appUrl}/${locale}/app/integrations`);
+  }
   const state = app.tokens.generate();
   const response = NextResponse.redirect(
     app.startClassroomConnect.execute({
