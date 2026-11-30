@@ -163,6 +163,40 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         row.text,
       ]),
     ]),
+    file(t('schoolNews.file_announcements'), [
+      [
+        t('schoolNews.col_posted'),
+        t('schoolNews.col_audience'),
+        t('schoolNews.col_author'),
+        t('schoolNews.title'),
+        t('schoolNews.message'),
+        t('schoolNews.col_emailed'),
+      ],
+      ...data.announcements.map((row) => [
+        localDateTime(row.postedAt, timeZone),
+        row.audience ?? t('schoolNews.forSchool'),
+        row.author,
+        row.title,
+        row.body,
+        yesNo(row.emailed),
+      ]),
+    ]),
+    file(t('schoolNews.file_calendar'), [
+      [
+        t('schoolNews.kind'),
+        t('schoolNews.eventTitle'),
+        t('schoolNews.startDate'),
+        t('schoolNews.col_lastDay'),
+        t('schoolNews.notes'),
+      ],
+      ...data.calendar.map((row) => [
+        t(`schoolNews.kind_${row.kind}`),
+        row.title,
+        row.startDate,
+        row.endDate,
+        text(row.notes),
+      ]),
+    ]),
   ];
 }
 

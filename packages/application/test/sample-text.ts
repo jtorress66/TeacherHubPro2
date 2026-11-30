@@ -1,4 +1,4 @@
-import type { SampleText } from '../src/index.ts';
+import type { SampleNews, SampleText } from '../src/index.ts';
 
 /** The sample class's words as the web app passes them in English. */
 export const sampleText: SampleText = {
@@ -38,4 +38,12 @@ export const sampleText: SampleText = {
       'A pizza has 8 equal slices. You eat 3. What fraction did you eat?',
     ],
   },
+};
+
+/** The sample school's announcement and calendar days, for tests. */
+export const sampleNews: SampleNews = {
+  title: 'Welcome, families',
+  body: 'This is a sample announcement.',
+  noSchool: 'Teacher training day',
+  event: 'Science fair',
 };

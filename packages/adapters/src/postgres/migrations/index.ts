@@ -42,6 +42,7 @@ import * as familyLanguages from './0040_family_languages.ts';
 import * as curriculumGuides from './0041_curriculum_guides.ts';
 import * as assignmentStandards from './0042_assignment_standards.ts';
 import * as sampleSchools from './0043_sample_schools.ts';
+import * as schoolNews from './0044_school_news.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -88,6 +89,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0041_curriculum_guides': curriculumGuides,
   '0042_assignment_standards': assignmentStandards,
   '0043_sample_schools': sampleSchools,
+  '0044_school_news': schoolNews,
 };
 
 export const migrationProvider: MigrationProvider = {

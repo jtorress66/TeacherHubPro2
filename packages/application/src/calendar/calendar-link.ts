@@ -5,9 +5,11 @@ import {
   localDateIn,
   ok,
   planEvents,
+  schoolCalendarEvent,
   toICalendar,
   type CalendarEvent,
   type CalendarLabels,
+  type SchoolEventLabels,
   type Language,
   type Result,
   type User,
@@ -19,6 +21,7 @@ import type {
   Clock,
   LessonPlanRepository,
   RandomTokenGenerator,
+  SchoolEventRepository,
   TokenHasher,
   UserRepository,
 } from '@thp/ports';
@@ -39,7 +42,7 @@ interface LinkDeps {
 }
 
 /** The calendar's own name and entries, in the teacher's language. */
-export interface CalendarFeedLabels extends CalendarLabels {
+export interface CalendarFeedLabels extends CalendarLabels, SchoolEventLabels {
   readonly calendarName: string;
 }
 
@@ -107,12 +110,13 @@ interface ReadDeps {
   readonly classes: ClassRepository;
   readonly lessonPlans: LessonPlanRepository;
   readonly assignments: AssignmentRepository;
+  readonly schoolEvents: SchoolEventRepository;
   readonly clock: Clock;
 }
 
 /**
- * The calendar behind a link: the teacher's lesson plans and the due dates of the classes they
- * teach, within their school only. Titles and class names only, never student information.
+ * The calendar behind a link: the teacher's lesson plans, the due dates of the classes they
+ * teach and the school calendar, within their school only. Titles and class names only, never student information.
  * An unknown or turned-off link, or a suspended account, has no calendar.
  */
 export class ReadCalendarFeed {
@@ -157,7 +161,13 @@ export class ReadCalendarFeed {
     const now = this.deps.clock.now();
     const today = localDateIn(now, 'UTC');
     const events = eventsBetween(
-      [...planned, ...due],
+      [
+        ...planned,
+        ...due,
+        ...(await this.deps.schoolEvents.listBySchool(schoolId)).map((event) =>
+          schoolCalendarEvent(event, labels),
+        ),
+      ],
       addDays(today, -calendarDaysBack),
       addDays(today, calendarDaysAhead),
     ).sort((a, b) => a.date.localeCompare(b.date) || a.uid.localeCompare(b.uid));

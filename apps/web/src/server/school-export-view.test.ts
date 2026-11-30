@@ -80,6 +80,33 @@ const data: SchoolExport = {
     },
     { subject: 'math', grade: '5', title: 'Math 5', sourceName: null, text: 'Unit 1: Fractions' },
   ],
+  announcements: [
+    {
+      postedAt: new Date('2026-09-02T14:05:00Z'),
+      audience: null,
+      author: 'Ana López',
+      title: 'Picture day',
+      body: 'Wear a smile.',
+      emailed: true,
+    },
+    {
+      postedAt: new Date('2026-09-03T14:05:00Z'),
+      audience: 'Ciencias 5',
+      author: 'Ana López',
+      title: 'Field trip',
+      body: 'Bring lunch.',
+      emailed: false,
+    },
+  ],
+  calendar: [
+    {
+      kind: 'no_school',
+      title: 'Labor Day',
+      startDate: '2026-09-07' as LocalDate,
+      endDate: '2026-09-07' as LocalDate,
+      notes: null,
+    },
+  ],
 };
 
 const lines = (text: string | undefined) => (text ?? '').replace(/^\uFEFF/u, '').split('\r\n');
@@ -98,6 +125,8 @@ describe('schoolExportFiles', () => {
       'attendance.csv',
       'student-answers.csv',
       'curriculum.csv',
+      'announcements.csv',
+      'school-calendar.csv',
     ]);
     expect(lines(file('teachers.csv'))).toEqual([
       'Name,Email,Role',
@@ -115,6 +144,17 @@ describe('schoolExportFiles', () => {
       'Subject,Grade level,Title,File,Text',
       'Science,Kindergarten,Science K,Guide.docx,Unit 1: Weather',
       'Mathematics,5,Math 5,,Unit 1: Fractions',
+      '',
+    ]);
+    expect(lines(file('announcements.csv'))).toEqual([
+      'Posted,For,Posted by,Title,Message,Emailed to families',
+      '2026-09-02 10:05,Whole school,Ana López,Picture day,Wear a smile.,Yes',
+      '2026-09-03 10:05,Ciencias 5,Ana López,Field trip,Bring lunch.,No',
+      '',
+    ]);
+    expect(lines(file('school-calendar.csv'))).toEqual([
+      'Type,Name,First day,Last day,Notes (optional)',
+      'No school,Labor Day,2026-09-07,2026-09-07,',
       '',
     ]);
     expect(file('student-answers.csv')).toContain(

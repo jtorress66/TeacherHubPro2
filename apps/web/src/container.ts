@@ -316,6 +316,13 @@ import {
   ExportSchoolData,
   GetSchoolOverview,
   ListCurriculumGuides,
+  PostAnnouncement,
+  DeleteAnnouncement,
+  ListAnnouncements,
+  AddSchoolEvent,
+  DeleteSchoolEvent,
+  ListSchoolEvents,
+  ReadFamilyCalendar,
   RemoveCurriculumGuide,
   UploadCurriculumGuide,
   SetSchoolFeatures,
@@ -624,6 +631,13 @@ export interface AppContainer {
   readonly getSchoolOverview: GetSchoolOverview;
   readonly setSchoolFeatures: SetSchoolFeatures;
   readonly listCurriculumGuides: ListCurriculumGuides;
+  readonly postAnnouncement: PostAnnouncement;
+  readonly deleteAnnouncement: DeleteAnnouncement;
+  readonly listAnnouncements: ListAnnouncements;
+  readonly addSchoolEvent: AddSchoolEvent;
+  readonly deleteSchoolEvent: DeleteSchoolEvent;
+  readonly listSchoolEvents: ListSchoolEvents;
+  readonly readFamilyCalendar: ReadFamilyCalendar;
   readonly uploadCurriculumGuide: UploadCurriculumGuide;
   readonly removeCurriculumGuide: RemoveCurriculumGuide;
   /** Packs the school data download into one ZIP file. */
@@ -1185,6 +1199,13 @@ export function createAppContainer(
     getSchoolOverview: new GetSchoolOverview(deps),
     setSchoolFeatures: new SetSchoolFeatures(deps),
     listCurriculumGuides: new ListCurriculumGuides(deps),
+    postAnnouncement: new PostAnnouncement(deps),
+    deleteAnnouncement: new DeleteAnnouncement(deps),
+    listAnnouncements: new ListAnnouncements(deps),
+    addSchoolEvent: new AddSchoolEvent(deps),
+    deleteSchoolEvent: new DeleteSchoolEvent(deps),
+    listSchoolEvents: new ListSchoolEvents(deps),
+    readFamilyCalendar: new ReadFamilyCalendar(deps),
     uploadCurriculumGuide: new UploadCurriculumGuide(deps),
     removeCurriculumGuide: new RemoveCurriculumGuide(deps),
     zipFiles: new JsZipWriter(),

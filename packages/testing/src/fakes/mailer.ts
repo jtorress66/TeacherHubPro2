@@ -46,6 +46,12 @@ export const fakeMailTemplates: MailTemplates = {
     html: `<a href="${input.settingsUrl}">${input.name}</a>`,
     text: `${input.name}: ${input.settingsUrl}`,
   }),
+  announcement: (input): MailContent => ({
+    subject: `[${input.language}] ${input.title}`,
+    html: `<p>${input.body}</p>`,
+    text: `${input.body}
+${input.className ?? ''} ${input.schoolName}`,
+  }),
   weeklyUpdate: (input): MailContent => ({
     subject: `[${input.language}] ${input.subject}`,
     html: `<p>${input.body}</p>`,

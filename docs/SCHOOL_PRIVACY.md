@@ -34,6 +34,8 @@ Students have no accounts, so there is no student email address or password.
 
 **School material (not student data):** a school's admins or account owner can upload the school's own curriculum guides (pacing guides, scope and sequence, unit plans) as PDF or Word files or pasted text. The upload page asks them not to include student information. The text is kept until they remove the guide, it is in the school data download, and it is deleted with the school.
 
+**Announcements and the school calendar:** teachers post news for their own classes, and a school's admins or account owner post for the whole school and keep its calendar (days with no school and events). Families see them through their existing portal link, with no account; they see only the whole school's posts and their child's class's posts from the last 30 days, and the next 90 days of the calendar. A post can also be emailed to the parent addresses on the roster, one email per address. A family can add the school calendar to their phone through their portal link; it contains only the school's calendar days, never student information. Posts and calendar days are in the school data download and are deleted with the school.
+
 **Where the data is stored:** one Postgres database in Virginia, USA, on Render. Uploaded files are stored in the same database. Uploaded PDFs and curriculum files are deleted once their text is read.
 
 **Service providers (subprocessors):**
@@ -53,7 +55,7 @@ Students have no accounts, so there is no student email address or password.
 
 **Breach notice:** within 72 hours of discovering a breach that affects the school's data.
 
-**End of contract:** on request, return the school's data as files, then delete it from the service and confirm in writing. A school's admins (or the account owner) can also download everything themselves: Settings → **Download all school data** gives one ZIP of spreadsheets (teachers, classes, students, assignments, grades, attendance, student answers and curriculum guides). Each download is recorded in the activity log. To delete, they use Settings → **Delete all school data** and type the school's name to confirm. A paid plan stops renewing straight away, everyone in the school sees the date the data will be deleted, and they can cancel during the 30-day hold. On that date everything is deleted (accounts, classes, students, work and files), and the only thing kept is a record of IDs and dates, so you can confirm the deletion in writing.
+**End of contract:** on request, return the school's data as files, then delete it from the service and confirm in writing. A school's admins (or the account owner) can also download everything themselves: Settings → **Download all school data** gives one ZIP of spreadsheets (teachers, classes, students, assignments, grades, attendance, student answers, curriculum guides, announcements and the school calendar). Each download is recorded in the activity log. To delete, they use Settings → **Delete all school data** and type the school's name to confirm. A paid plan stops renewing straight away, everyone in the school sees the date the data will be deleted, and they can cancel during the 30-day hold. On that date everything is deleted (accounts, classes, students, work and files), and the only thing kept is a record of IDs and dates, so you can confirm the deletion in writing.
 
 ## Questions for the lawyer
 

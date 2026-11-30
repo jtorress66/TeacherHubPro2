@@ -1,6 +1,7 @@
 import type { Messages } from '../messages.ts';
 import { demoPt } from './demo-pt.ts';
 import { sampleSchoolPt } from './sample-school-pt.ts';
+import { schoolNewsPt } from './school-news-pt.ts';
 import { marketingPt } from './marketing-pt.ts';
 import { ptAppA } from './pt-app-a.ts';
 import { ptAppB } from './pt-app-b.ts';
@@ -9,6 +10,7 @@ export const pt: Messages = {
   ...marketingPt,
   ...demoPt,
   ...sampleSchoolPt,
+  ...schoolNewsPt,
   ...ptAppA,
   ...ptAppB,
 };

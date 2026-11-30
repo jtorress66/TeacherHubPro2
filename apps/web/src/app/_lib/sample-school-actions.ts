@@ -28,6 +28,12 @@ export async function startSampleSchoolAction(data: FormData): Promise<void> {
     schoolName: t('sampleSchool.schoolName'),
     teacherName: t('sampleSchool.teacherName'),
     text: sampleText(locale),
+    news: {
+      title: t('schoolNews.sampleTitle'),
+      body: t('schoolNews.sampleBody'),
+      noSchool: t('schoolNews.sampleNoSchool'),
+      event: t('schoolNews.sampleEvent'),
+    },
     timeZone: await teacherTimeZone(),
   });
   if (!started.ok) {

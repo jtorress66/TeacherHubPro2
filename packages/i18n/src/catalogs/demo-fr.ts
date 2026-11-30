@@ -82,7 +82,7 @@ export const demoFr: DemoMessages = {
       families: {
         title: 'Portail des familles',
         intro:
-          'Les familles consultent notes et présences grâce à un lien privé, sans créer de compte.',
+          'Les familles consultent notes, présences et nouvelles de l’école grâce à un lien privé, sans créer de compte.',
       },
       substitutes: {
         title: 'Dossiers pour remplaçants',
@@ -274,6 +274,16 @@ export const demoFr: DemoMessages = {
         title: 'Repérez qui pourrait avoir besoin d’aide',
         text: 'La page de chaque élève réunit notes, présences et observations. Un résumé de l’IA propose des pistes que vous pouvez envisager.',
         alt: 'La page d’un élève avec ses notes, ses présences et un résumé de l’IA.',
+      },
+      announcements: {
+        title: 'Publiez des nouvelles pour les familles',
+        text: 'Publiez une annonce pour toute l’école ou pour une classe. Les familles la lisent dans leur portail, et vous pouvez aussi envoyer un seul e-mail à chaque famille, dans sa langue.',
+        alt: 'La page des annonces avec une sortie scolaire publiée pour toute l’école.',
+      },
+      schoolCalendar: {
+        title: 'Un calendrier scolaire que les familles peuvent suivre',
+        text: 'Ajoutez les jours sans école et les événements de l’école. Les familles voient les 90 prochains jours dans leur portail et peuvent ajouter le calendrier à leur téléphone.',
+        alt: 'Le calendrier scolaire avec un jour sans école et une soirée pour les familles.',
       },
       parentPortal: {
         title: 'Tenez les familles informées',

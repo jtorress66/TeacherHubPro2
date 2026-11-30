@@ -35,6 +35,7 @@ describe('migrations', () => {
   it('creates every table', async () => {
     expect(await tableNames()).toEqual([
       'ai_generations',
+      'announcements',
       'assignment_attachments',
       'assignments',
       'attendance_entries',
@@ -84,6 +85,7 @@ describe('migrations', () => {
       'sample_schools',
       'school_deletion_requests',
       'school_deletions',
+      'school_events',
       'schools',
       'semesters',
       'sent_mail',
@@ -108,6 +110,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0044_school_news',
           '0043_sample_schools',
           '0042_assignment_standards',
           '0041_curriculum_guides',
@@ -203,10 +206,11 @@ describe('migrations', () => {
           '0041_curriculum_guides',
           '0042_assignment_standards',
           '0043_sample_schools',
+          '0044_school_news',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(66);
+    expect(await tableNames()).toHaveLength(68);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { calendarHeaders, calendarLabels, calendarToken } from './calendar-feed.ts';
+import {
+  calendarHeaders,
+  calendarLabels,
+  calendarToken,
+  familyCalendarLabels,
+  familyCalendarUrl,
+} from './calendar-feed.ts';
 
 describe('calendarToken', () => {
   const token = 'Ab9_-'.repeat(9);
@@ -28,6 +34,27 @@ describe('calendarLabels', () => {
     expect(english.untitledPlan).toBe('Lesson plan');
     expect(english.due('Quiz', 'Science 5')).toBe('Due: Quiz (Science 5)');
     expect(spanish.due('Prueba', 'Ciencias 5')).toBe('Entrega: Prueba (Ciencias 5)');
+    expect(spanish.noSchool('Día del Trabajo')).toBe('No hay clases: Día del Trabajo');
+  });
+});
+
+describe('familyCalendarUrl', () => {
+  it('is a webcal address, so a phone subscribes and keeps it up to date', () => {
+    expect(familyCalendarUrl('https://teacherhubpro.com', 'tok_en', 'es')).toBe(
+      'webcal://teacherhubpro.com/api/calendar/family/tok_en.ics?lang=es',
+    );
+    expect(familyCalendarUrl('http://localhost:3000', 'abc', 'en')).toBe(
+      'webcal://localhost:3000/api/calendar/family/abc.ics?lang=en',
+    );
+  });
+});
+
+describe('familyCalendarLabels', () => {
+  it('names a family’s school calendar after the school, in the link’s language', () => {
+    expect(familyCalendarLabels('en').calendarName('Escuela Luna')).toBe(
+      'Escuela Luna: school calendar',
+    );
+    expect(familyCalendarLabels('es').noSchool('Feriado')).toBe('No hay clases: Feriado');
   });
 });
 

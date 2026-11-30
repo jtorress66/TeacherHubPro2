@@ -25,6 +25,7 @@ export type * from './files/pdf-text-extractor.ts';
 export type * from './files/document-text-extractor.ts';
 export type * from './files/picture-cleaner.ts';
 export type * from './curriculum/curriculum-guides.ts';
+export type * from './school-news/school-news.ts';
 export type * from './documents/report-card-renderer.ts';
 export type * from './documents/office-files.ts';
 export type * from './documents/zip-writer.ts';

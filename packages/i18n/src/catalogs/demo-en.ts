@@ -77,7 +77,8 @@ export const demoEn = {
       },
       families: {
         title: 'Parent portal',
-        intro: 'Families see grades and attendance through a private link, no account needed.',
+        intro:
+          'Families see grades, attendance and school news through a private link, no account needed.',
       },
       substitutes: {
         title: 'Substitute packets',
@@ -267,6 +268,16 @@ export const demoEn = {
         title: 'Know who may need help',
         text: 'Each student’s page brings together grades, attendance and notes. An AI summary suggests next steps for you to consider.',
         alt: 'A student’s page with grades, attendance and an AI summary.',
+      },
+      announcements: {
+        title: 'Post news for families',
+        text: 'Post an announcement to the whole school or to one class. Families read it in their portal, and you can also email each family once, in their language.',
+        alt: 'The announcements page with a field trip post for the whole school.',
+      },
+      schoolCalendar: {
+        title: 'A school calendar families can follow',
+        text: 'Add days with no school and school events. Families see the next 90 days in their portal and can add the calendar to their phone.',
+        alt: 'The school calendar with a day with no school and a family event.',
       },
       parentPortal: {
         title: 'Keep families in the loop',

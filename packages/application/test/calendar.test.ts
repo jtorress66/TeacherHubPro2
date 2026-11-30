@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { Language, LessonPlanId, SchoolId } from '@thp/domain';
-import { aLessonPlan, anAssignment, InMemoryCalendarFeedRepository } from '@thp/testing';
+import type { Language, LessonPlanId, SchoolEventId, SchoolId } from '@thp/domain';
+import {
+  aLessonPlan,
+  anAssignment,
+  aSchoolEvent,
+  InMemoryCalendarFeedRepository,
+} from '@thp/testing';
 import {
   CreateAssignment,
   CreatePlan,
@@ -17,6 +22,7 @@ const labels = (language: Language): CalendarFeedLabels => ({
   calendarName: `TeacherHubPro (${language})`,
   untitledPlan: 'Lesson plan',
   due: (title, className) => `Due: ${title} (${className})`,
+  noSchool: (title) => `No school: ${title}`,
 });
 
 const withFeeds = (world: World) => ({
@@ -130,6 +136,29 @@ describe('ReadCalendarFeed', () => {
       ['2026-09-10', 'Due: Volcano quiz (Ciencias 5)'],
     ]);
     expect(feed.events[0]?.description).toBe('Ciencias 5');
+  });
+
+  it('adds the school calendar’s days and events, of the teacher’s school only', async () => {
+    const world = withFeeds(makeWorld());
+    const { actor } = await planned(world);
+    await world.schoolEvents.save(
+      aSchoolEvent({ schoolId: actor.schoolId, title: 'Labor Day', startDate: '2026-09-07' }),
+    );
+    await world.schoolEvents.save(
+      aSchoolEvent({
+        id: 'other-event' as SchoolEventId,
+        schoolId: 'other-school' as SchoolId,
+        title: 'Elsewhere',
+      }),
+    );
+    const made = valueOf(await new MakeCalendarLink(world).execute({ actor }));
+
+    const feed = valueOf(
+      await new ReadCalendarFeed(world).execute({ token: tokenOf(made.url), labelsFor: labels }),
+    );
+
+    expect(feed.text).toContain('SUMMARY:No school: Labor Day');
+    expect(feed.text).not.toContain('Elsewhere');
   });
 
   it('writes the calendar in the teacher’s saved language', async () => {

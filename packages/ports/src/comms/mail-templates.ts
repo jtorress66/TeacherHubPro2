@@ -44,6 +44,15 @@ export interface MailTemplates {
   }): MailContent;
   /** Tells the team about a high-priority lead from the website. */
   leadNotice(input: { readonly lead: Lead }): MailContent;
+  /** A school or class announcement, as it was posted. */
+  announcement(input: {
+    readonly language: Language;
+    readonly title: string;
+    readonly body: string;
+    readonly schoolName: string;
+    /** Null for a whole-school post. */
+    readonly className: string | null;
+  }): MailContent;
   /** The teacher's approved weekly update, as they wrote it. */
   weeklyUpdate(input: {
     readonly language: Language;

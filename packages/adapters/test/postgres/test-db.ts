@@ -50,6 +50,8 @@ const tables = [
   'canva_connections',
   'rubrics',
   'curriculum_guides',
+  'announcements',
+  'school_events',
   'rate_limits',
   'audit_events',
   'chat_turns',
