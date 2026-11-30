@@ -80,7 +80,8 @@ export const demoPt: DemoMessages = {
       },
       families: {
         title: 'Portal da família',
-        intro: 'As famílias veem notas e frequência por um link privado, sem precisar de conta.',
+        intro:
+          'As famílias veem notas, frequência e notícias da escola por um link privado, sem precisar de conta.',
       },
       substitutes: {
         title: 'Pacotes para substituto',
@@ -271,6 +272,16 @@ export const demoPt: DemoMessages = {
         title: 'Saiba quem pode precisar de ajuda',
         text: 'A página de cada aluno reúne notas, frequência e anotações. Um resumo da IA sugere próximos passos para você avaliar.',
         alt: 'A página de um aluno com notas, frequência e um resumo da IA.',
+      },
+      announcements: {
+        title: 'Publique novidades para as famílias',
+        text: 'Publique um aviso para a escola toda ou para uma turma. As famílias o leem no portal, e você também pode enviar um só e-mail a cada família, no idioma dela.',
+        alt: 'A página de avisos com um passeio publicado para a escola toda.',
+      },
+      schoolCalendar: {
+        title: 'Um calendário escolar que as famílias podem acompanhar',
+        text: 'Adicione os dias sem aula e os eventos da escola. As famílias veem os próximos 90 dias no portal e podem adicionar o calendário ao celular.',
+        alt: 'O calendário escolar com um dia sem aula e um evento para as famílias.',
       },
       parentPortal: {
         title: 'Mantenha as famílias informadas',

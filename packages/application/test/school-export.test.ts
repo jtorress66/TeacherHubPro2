@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { QuestionId } from '@thp/domain';
 import {
+  AddSchoolEvent,
   ArchiveClass,
   CreateSampleClass,
   ExportSchoolData,
   IssueLinks,
+  PostAnnouncement,
   SaveQuestions,
   SubmitAnswers,
   SubmitAttendance,
@@ -194,6 +196,66 @@ describe('ExportSchoolData', () => {
     ]);
   });
 
+  it('includes the school’s announcements and calendar, with who posted and for whom', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    valueOf(
+      await new PostAnnouncement(world).execute({
+        actor: room.actor,
+        classId: null,
+        title: 'Picture day',
+        body: 'Wear a smile.',
+        emailFamilies: true,
+      }),
+    );
+    world.clock.advanceBy(60_000);
+    valueOf(
+      await new PostAnnouncement(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        title: 'Field trip',
+        body: 'Bring lunch.',
+        emailFamilies: false,
+      }),
+    );
+    valueOf(
+      await new AddSchoolEvent(world).execute({
+        actor: room.actor,
+        details: { kind: 'no_school', title: 'Labor Day', startDate: '2026-09-07' },
+      }),
+    );
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.announcements).toEqual([
+      {
+        postedAt: new Date('2026-09-01T08:00:00.000Z'),
+        audience: null,
+        author: 'Ana López',
+        title: 'Picture day',
+        body: 'Wear a smile.',
+        emailed: true,
+      },
+      {
+        postedAt: new Date('2026-09-01T08:01:00.000Z'),
+        audience: 'Ciencias 5',
+        author: 'Ana López',
+        title: 'Field trip',
+        body: 'Bring lunch.',
+        emailed: false,
+      },
+    ]);
+    expect(data.calendar).toEqual([
+      {
+        kind: 'no_school',
+        title: 'Labor Day',
+        startDate: '2026-09-07',
+        endDate: '2026-09-07',
+        notes: null,
+      },
+    ]);
+  });
+
   it('never includes another school’s data', async () => {
     const world = makeWorld();
     const mine = await gradedClass(world);
@@ -210,6 +272,8 @@ describe('ExportSchoolData', () => {
     expect(data.attendance).toEqual([]);
     expect(data.answers).toEqual([]);
     expect(data.curriculum).toEqual([]);
+    expect(data.announcements).toEqual([]);
+    expect(data.calendar).toEqual([]);
   });
 
   it('is open to the school’s admins and refused to its other teachers', async () => {

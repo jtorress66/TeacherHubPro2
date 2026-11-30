@@ -9,6 +9,8 @@ import type {
   UsedTicketRepository,
   ReferralRepository,
   CurriculumGuideRepository,
+  AnnouncementRepository,
+  SchoolEventRepository,
   SchoolDeletionRepository,
   SchoolEraser,
   SampleSchoolEraser,
@@ -76,6 +78,10 @@ import {
 } from './repositories/postgres-hardening.ts';
 import { PostgresReferralRepository } from './repositories/postgres-referrals.ts';
 import { PostgresCurriculumGuideRepository } from './repositories/postgres-curriculum-guides.ts';
+import {
+  PostgresAnnouncementRepository,
+  PostgresSchoolEventRepository,
+} from './repositories/postgres-school-news.ts';
 import {
   PostgresSchoolDeletionRepository,
   PostgresSchoolEraser,
@@ -171,6 +177,8 @@ export interface PostgresRepositories {
   readonly usedTickets: UsedTicketRepository;
   readonly referrals: ReferralRepository;
   readonly curriculumGuides: CurriculumGuideRepository;
+  readonly announcements: AnnouncementRepository;
+  readonly schoolEvents: SchoolEventRepository;
   readonly schoolDeletions: SchoolDeletionRepository;
   readonly schoolEraser: SchoolEraser & SampleSchoolEraser;
   readonly sampleSchools: SampleSchoolRepository;
@@ -242,6 +250,8 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     usedTickets: new PostgresUsedTicketRepository(db),
     referrals: new PostgresReferralRepository(db),
     curriculumGuides: new PostgresCurriculumGuideRepository(db),
+    announcements: new PostgresAnnouncementRepository(db),
+    schoolEvents: new PostgresSchoolEventRepository(db),
     schoolDeletions: new PostgresSchoolDeletionRepository(db),
     schoolEraser: new PostgresSchoolEraser(db),
     sampleSchools: new PostgresSampleSchoolRepository(db),

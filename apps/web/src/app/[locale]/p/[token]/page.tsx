@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../components/browser-helpers.tsx';
+import { AnnouncementItems, SchoolEventItems } from '../../../../components/school-news.tsx';
 import { getAppContainer } from '../../../../container.ts';
+import { familyCalendarUrl } from '../../../../server/calendar-feed.ts';
 import { teacherTimeZone } from '../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 import { TableScroll } from '../../../../components/table-scroll.tsx';
@@ -20,7 +22,8 @@ export default async function FamilyPortalPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { token } = await props.params;
-  const found = await getAppContainer().openFamilyPortal.execute({
+  const app = getAppContainer();
+  const found = await app.openFamilyPortal.execute({
     token,
     timeZone: await teacherTimeZone(),
   });
@@ -33,7 +36,7 @@ export default async function FamilyPortalPage(props: Props) {
       </main>
     );
   }
-  const { firstName, lastName, className, schoolName, report } = found.value;
+  const { firstName, lastName, className, schoolName, report, announcements, events } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
   const { attendance, games } = report;
@@ -48,6 +51,34 @@ export default async function FamilyPortalPage(props: Props) {
       <p className="no-print">
         <PrintButton locale={locale} label={t('family.print')} />
       </p>
+
+      <section className="stack" aria-labelledby="family-news-heading">
+        <h2 id="family-news-heading">{t('schoolNews.portalAnnouncements')}</h2>
+        {announcements.length === 0 ? (
+          <p>{t('schoolNews.portalNoAnnouncements')}</p>
+        ) : (
+          <AnnouncementItems announcements={announcements} locale={locale} />
+        )}
+      </section>
+
+      <section className="stack" aria-labelledby="family-calendar-heading">
+        <h2 id="family-calendar-heading">{t('schoolNews.portalCalendar')}</h2>
+        {events.length === 0 ? (
+          <p>{t('schoolNews.portalNoEvents')}</p>
+        ) : (
+          <SchoolEventItems
+            events={events}
+            locale={locale}
+            label={t('schoolNews.portalCalendar')}
+          />
+        )}
+        <p className="no-print">
+          <a className="button secondary" href={familyCalendarUrl(app.appUrl, token, locale)}>
+            {t('schoolNews.portalAddCalendar')}
+          </a>
+        </p>
+        <p className="hint no-print">{t('schoolNews.portalAddCalendarHint')}</p>
+      </section>
 
       <h2>{t('family.grades')}</h2>
       <p className="live-standing">

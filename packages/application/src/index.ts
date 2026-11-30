@@ -628,3 +628,19 @@ export {
   type CurriculumSource,
   type UploadCurriculumGuideDeps,
 } from './curriculum/curriculum-guides.ts';
+export {
+  AddSchoolEvent,
+  AnnouncementEmailHandler,
+  DeleteAnnouncement,
+  DeleteSchoolEvent,
+  ListAnnouncements,
+  ListSchoolEvents,
+  PostAnnouncement,
+  ReadFamilyCalendar,
+  announcementEmailJobKind,
+  upcomingSchoolEvents,
+  type AnnouncementList,
+  type AnnouncementRow,
+  type FamilyCalendarLabels,
+  type SchoolEventDetails,
+} from './school-news/school-news.ts';

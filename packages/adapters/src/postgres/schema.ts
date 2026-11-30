@@ -741,6 +741,28 @@ export interface SampleSchoolsTable {
   ai_tries_used: ColumnType<number, number | undefined, number>;
 }
 
+export interface AnnouncementsTable {
+  id: string;
+  school_id: string;
+  class_id: string | null;
+  author_id: string;
+  title: string;
+  body: string;
+  email_families: boolean;
+  posted_at: Date;
+}
+
+export interface SchoolEventsTable {
+  id: string;
+  school_id: string;
+  kind: string;
+  title: string;
+  start_date: DateText;
+  end_date: DateText;
+  notes: string | null;
+  created_by: string;
+}
+
 export interface Database {
   schools: SchoolsTable;
   users: UsersTable;
@@ -808,4 +830,6 @@ export interface Database {
   school_deletion_requests: SchoolDeletionRequestsTable;
   school_deletions: SchoolDeletionsTable;
   sample_schools: SampleSchoolsTable;
+  announcements: AnnouncementsTable;
+  school_events: SchoolEventsTable;
 }

@@ -4,6 +4,7 @@ import {
   pictureKeyFor,
   requestSchoolDeletion,
   startSampleSchool,
+  type AnnouncementId,
   type AssignmentId,
   type AttendanceSessionId,
   type AuditEventId,
@@ -11,6 +12,7 @@ import {
   type GradeCategoryId,
   type GradeId,
   type LessonPlanId,
+  type SchoolEventId,
   type SchoolId,
   type StudentId,
   type SubmissionId,
@@ -22,9 +24,11 @@ import {
   aGrade,
   aGradeCategory,
   aLessonPlan,
+  anAnnouncement,
   anAssignment,
   anAttendanceSession,
   aSchool,
+  aSchoolEvent,
   aStudent,
   aSubmission,
   aSubscription,
@@ -77,6 +81,17 @@ async function seed(schoolId: SchoolId): Promise<void> {
   );
   await repos.lessonPlans.save(
     aLessonPlan({ id: id('plan') as LessonPlanId, schoolId, teacherId }),
+  );
+  await repos.announcements.save(
+    anAnnouncement({
+      id: id('announcement') as AnnouncementId,
+      schoolId,
+      classId,
+      authorId: teacherId,
+    }),
+  );
+  await repos.schoolEvents.save(
+    aSchoolEvent({ id: id('school-event') as SchoolEventId, schoolId, createdBy: teacherId }),
   );
   await repos.auditLog.record({
     id: id('event') as AuditEventId,

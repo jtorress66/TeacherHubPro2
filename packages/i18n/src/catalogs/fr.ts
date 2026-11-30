@@ -3,12 +3,14 @@ import { frAppA } from './fr-app-a.ts';
 import { frAppB } from './fr-app-b.ts';
 import { demoFr } from './demo-fr.ts';
 import { sampleSchoolFr } from './sample-school-fr.ts';
+import { schoolNewsFr } from './school-news-fr.ts';
 import { marketingFr } from './marketing-fr.ts';
 
 export const fr: Messages = {
   ...marketingFr,
   ...demoFr,
   ...sampleSchoolFr,
+  ...schoolNewsFr,
   ...frAppA,
   ...frAppB,
 };

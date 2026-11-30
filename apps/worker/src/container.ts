@@ -49,6 +49,7 @@ import {
   GradingHandler,
   PdfImportHandler,
   CurriculumReadHandler,
+  AnnouncementEmailHandler,
   StudentInsightHandler,
   JobHandlerRegistry,
   makePrepRunners,
@@ -238,6 +239,11 @@ export function createJobRunner(
         lessonPlans: repos.lessonPlans,
         curriculumGuides: repos.curriculumGuides,
       }),
+    }),
+    new AnnouncementEmailHandler({
+      ...repos,
+      mailer: mailerFor(mail, db),
+      mailTemplates: mailTemplatesFor(mail.appUrl),
     }),
     ...ltiHandlers(lti, db, { ...repos, ids, clock }),
   ]);

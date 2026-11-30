@@ -31,7 +31,7 @@ import {
   UpdateUser,
 } from '../src/index.ts';
 import { valueOf } from './classroom.ts';
-import { sampleText } from './sample-text.ts';
+import { sampleNews, sampleText } from './sample-text.ts';
 import { makeWorld, signedUp, type World, noBrowser } from './world.ts';
 
 /** The world with the admin ports, and a setup key. */
@@ -180,6 +180,7 @@ describe('Super admin: schools and users', () => {
         schoolName: 'Riverside Elementary',
         teacherName: 'Sample Teacher',
         text: sampleText,
+        news: sampleNews,
         timeZone: 'UTC',
       }),
     );

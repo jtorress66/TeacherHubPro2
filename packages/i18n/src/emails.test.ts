@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  announcementEmail,
   confirmEmailEmail,
   emailTemplates,
   portalLinkEmail,
@@ -62,6 +63,32 @@ describe('trialReminderEmail', () => {
       trialReminderEmail({ language: 'es', name: 'Juan', daysLeft: 1, billingUrl: 'https://x' })
         .subject,
     ).toBe('Su prueba de TeacherHubPro termina hoy');
+  });
+});
+
+describe('announcementEmail', () => {
+  const input = {
+    language: 'es' as const,
+    title: 'No hay clases el <lunes>',
+    body: 'Queridas familias:\n\nEl lunes es feriado.',
+    schoolName: 'Escuela Luna',
+    className: null,
+  };
+
+  it('sends the post as written: its title as the subject, one paragraph per block', () => {
+    const mail = announcementEmail(input);
+    expect(mail.subject).toBe('No hay clases el <lunes>');
+    expect(mail.text).toContain('El lunes es feriado.');
+    expect(mail.html).toContain('No hay clases el &lt;lunes&gt;');
+    expect(mail.html).not.toContain('<lunes>');
+    expect(mail.html).toContain('lang="es"');
+  });
+
+  it('says who sent it, in the family’s language: the school, or a class’s teacher', () => {
+    expect(announcementEmail(input).text).toMatch(/Enviado por Escuela Luna/u);
+    expect(announcementEmail({ ...input, language: 'en', className: 'Art 3' }).text).toMatch(
+      /Sent by the teacher of Art 3 at Escuela Luna/u,
+    );
   });
 });
 

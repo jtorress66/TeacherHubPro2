@@ -5,6 +5,7 @@ import { tourChapters, tourSteps, type TourStepId } from '../../src/server/demo-
 import { makeSchoolAdmin, resetSampleSchoolLimit } from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
 import { confirmEmail, password } from '../helpers.ts';
+import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
 import { drawCards } from './tour-cards.ts';
 import { scrollTo, shot, windowFor, writeManifest, type FrameEntry } from './tour-kit.ts';
 import { tourWords, type TourWords } from './tour-words.ts';
@@ -520,7 +521,25 @@ async function learning(tour: Tour) {
 }
 
 async function families(tour: Tour) {
-  const { page, t, browser, locale } = tour;
+  const { page, t, browser, locale, words } = tour;
+  await postAnnouncement(page, locale, { title: words.newsTitle, body: words.newsBody });
+  await scrollTo(page, '#announcements-heading');
+  await take(tour, 'announcements', { focus: page.getByTestId('announcement').first() });
+  await addSchoolDay(page, locale, {
+    kind: 'no_school',
+    title: words.noSchoolDay,
+    date: daysFromToday(10),
+  });
+  await addSchoolDay(page, locale, {
+    kind: 'event',
+    title: words.familyEvent,
+    date: daysFromToday(17),
+  });
+  await scrollTo(page, '#events-heading');
+  await take(tour, 'schoolCalendar', {
+    focus: page.getByRole('list', { name: t('schoolNews.upcoming') }),
+  });
+
   await page.goto(`${tour.sampleClass}/portal-links`);
   await page
     .getByRole('button', { name: t('portalLinks.showLink') })

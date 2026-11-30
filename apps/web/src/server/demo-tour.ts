@@ -49,7 +49,11 @@ const chapters = [
   },
   { id: 'live', steps: ['liveLobby', phone('livePlayer'), 'liveReveal'], hero: 'liveReveal' },
   { id: 'learning', steps: ['learningPath', phone('studentLesson'), 'insights'], hero: 'insights' },
-  { id: 'families', steps: [phone('parentPortal')], hero: 'parentPortal' },
+  {
+    id: 'families',
+    steps: ['announcements', 'schoolCalendar', phone('parentPortal')],
+    hero: 'parentPortal',
+  },
   { id: 'substitutes', steps: ['subPacket'], hero: 'subPacket' },
   { id: 'connections', steps: ['integrations', 'schoolSystems'], hero: 'integrations' },
   {

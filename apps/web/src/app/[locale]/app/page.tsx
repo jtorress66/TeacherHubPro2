@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { RecommendationKind } from '@thp/domain';
+import { localDateIn, type RecommendationKind } from '@thp/domain';
+import { upcomingSchoolEvents } from '@thp/application';
 import { createTranslator } from '@thp/i18n';
 import { OnboardingChecklist } from '../../../components/onboarding-checklist.tsx';
 import { SampleClassOffer } from '../../../components/sample-class-offer.tsx';
+import { SchoolEventItems, postedOn } from '../../../components/school-news.tsx';
 import { WelcomeTour } from '../../../components/welcome-tour.tsx';
 import { getAppContainer } from '../../../container.ts';
 import { formatDate, planName } from '../../../server/lesson-plan-display.ts';
@@ -35,10 +37,14 @@ export default async function DashboardPage(props: LocaleParams) {
   const app = getAppContainer();
   const onboarding = await app.getOnboarding.execute({ actor: user, school });
   const readyPrep = await app.countReadyPrepBatches.execute({ actor: user });
-  const center = await app.getCommandCenter.execute({
-    actor: user,
-    timeZone: await teacherTimeZone(),
-  });
+  const timeZone = await teacherTimeZone();
+  const center = await app.getCommandCenter.execute({ actor: user, timeZone });
+  const news = (await app.listAnnouncements.execute({ actor: user })).announcements.slice(0, 3);
+  const coming = upcomingSchoolEvents(
+    (await app.listSchoolEvents.execute({ actor: user, today: localDateIn(new Date(), timeZone) }))
+      .events,
+    localDateIn(new Date(), timeZone),
+  ).slice(0, 5);
   const ownClasses = (await app.listClasses.execute({ actor: user })).filter(
     (cls) => cls.teacherId === user.id,
   );
@@ -74,6 +80,37 @@ export default async function DashboardPage(props: LocaleParams) {
       <OnboardingChecklist locale={locale} state={onboarding} />
       {ownClasses.length === 0 ? <SampleClassOffer locale={locale} /> : null}
       <WelcomeTour locale={locale} />
+      {news.length === 0 && coming.length === 0 ? null : (
+        <section className="card stack" aria-labelledby="school-news-heading">
+          <h2 id="school-news-heading">{t('schoolNews.dashboardHeading')}</h2>
+          {news.length === 0 ? null : (
+            <ul className="list" aria-label={t('schoolNews.navAnnouncements')}>
+              {news.map(({ announcement, className }) => (
+                <li key={announcement.id}>
+                  <strong>{announcement.title}</strong>{' '}
+                  <span className="hint">
+                    {className ?? t('schoolNews.forSchool')} · {postedOn(announcement, locale)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {coming.length === 0 ? null : (
+            <>
+              <h3>{t('schoolNews.dashboardEvents')}</h3>
+              <SchoolEventItems
+                events={coming}
+                locale={locale}
+                label={t('schoolNews.dashboardEvents')}
+              />
+            </>
+          )}
+          <p>
+            <Link href={`${base}/app/announcements`}>{t('schoolNews.seeAnnouncements')}</Link> ·{' '}
+            <Link href={`${base}/app/school-calendar`}>{t('schoolNews.seeCalendar')}</Link>
+          </p>
+        </section>
+      )}
       {readyPrep === 0 ? null : (
         <p className="card prep-ready" data-testid="prep-ready">
           {t('commandCenter.prepReady', { count: readyPrep })}{' '}

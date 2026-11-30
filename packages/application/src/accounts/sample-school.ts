@@ -1,22 +1,32 @@
 import {
+  addDays,
+  createAnnouncement,
+  createSchoolEvent,
   deviceFromUserAgent,
+  localDateIn,
   ok,
   rateRules,
   sampleTeacherEmail,
   startSampleSchool,
+  type AnnouncementId,
   type Email,
+  type LocalDate,
   type Result,
   type SampleSchool,
   type School,
+  type SchoolEventId,
+  type SchoolEventKind,
   type SchoolId,
   type User,
 } from '@thp/domain';
 import type {
+  AnnouncementRepository,
   Clock,
   RateLimiter,
   SampleSchoolEraser,
   SampleSchoolReader,
   SampleSchoolRepository,
+  SchoolEventRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { CreateSampleClass, type SampleText } from '../onboarding/sample-class.ts';
@@ -36,6 +46,8 @@ type StartDeps = AccountCreatorDeps &
   ConstructorParameters<typeof CreateSampleClass>[0] & {
     readonly rateLimiter: RateLimiter;
     readonly sampleSchools: SampleSchoolRepository;
+    readonly announcements: AnnouncementRepository;
+    readonly schoolEvents: SchoolEventRepository;
   };
 
 export interface SampleSchoolVisitor {
@@ -49,8 +61,20 @@ export interface SampleSchoolVisitor {
   readonly schoolName: string;
   readonly teacherName: string;
   readonly text: SampleText;
+  /** The sample announcement and calendar days, in the visitor's language. */
+  readonly news: SampleNews;
   readonly timeZone: string;
   readonly userAgent: string | null;
+}
+
+/** The words of the sample school's announcement and calendar days. */
+export interface SampleNews {
+  readonly title: string;
+  readonly body: string;
+  /** A day with no school, ten days from today. */
+  readonly noSchool: string;
+  /** An event, two weeks from today. */
+  readonly event: string;
 }
 
 export interface StartedSampleSchool {
@@ -100,12 +124,43 @@ export class StartSampleSchool {
       text: input.text,
       timeZone: input.timeZone,
     });
+    await this.addNews(user, input.news, localDateIn(at, input.timeZone));
     const token = await new SessionIssuer(this.deps).issue(
       user,
       deviceFromUserAgent(input.userAgent),
       sample.endsAt,
     );
     return ok({ token, user, school, sample });
+  }
+
+  /** A welcome post and two days on the calendar, so the visitor sees what families see. */
+  private async addNews(user: User, news: SampleNews, today: LocalDate): Promise<void> {
+    const { deps } = this;
+    const post = createAnnouncement({
+      id: deps.ids.next() as AnnouncementId,
+      schoolId: user.schoolId,
+      classId: null,
+      authorId: user.id,
+      title: news.title,
+      body: news.body,
+      postedAt: deps.clock.now(),
+    });
+    if (post.ok) await deps.announcements.save(post.value);
+    const days: readonly [SchoolEventKind, string, number][] = [
+      ['no_school', news.noSchool, 10],
+      ['event', news.event, 14],
+    ];
+    for (const [kind, title, inDays] of days) {
+      const event = createSchoolEvent({
+        id: deps.ids.next() as SchoolEventId,
+        schoolId: user.schoolId,
+        kind,
+        title,
+        startDate: addDays(today, inDays),
+        createdBy: user.id,
+      });
+      if (event.ok) await deps.schoolEvents.save(event.value);
+    }
   }
 }
 

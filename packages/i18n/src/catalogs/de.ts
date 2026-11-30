@@ -3,12 +3,14 @@ import { deAppA } from './de-app-a.ts';
 import { deAppB } from './de-app-b.ts';
 import { demoDe } from './demo-de.ts';
 import { sampleSchoolDe } from './sample-school-de.ts';
+import { schoolNewsDe } from './school-news-de.ts';
 import { marketingDe } from './marketing-de.ts';
 
 export const de: Messages = {
   ...marketingDe,
   ...demoDe,
   ...sampleSchoolDe,
+  ...schoolNewsDe,
   ...deAppA,
   ...deAppB,
 };

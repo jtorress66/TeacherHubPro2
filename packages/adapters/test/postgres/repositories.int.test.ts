@@ -58,6 +58,8 @@ import {
   usedTicketRepositoryContract,
   referralRepositoryContract,
   curriculumGuideRepositoryContract,
+  announcementRepositoryContract,
+  schoolEventRepositoryContract,
   approvalLogReaderContract,
   auditLogContract,
   gamePlayRepositoryContract,
@@ -133,6 +135,14 @@ withParents(parentsFor.teacher, () => {
     'PostgresCurriculumGuideRepository',
     () => repos.curriculumGuides,
   );
+});
+
+withParents(parentsFor.rosters, () => {
+  announcementRepositoryContract('PostgresAnnouncementRepository', () => repos.announcements);
+});
+
+withParents(parentsFor.school, () => {
+  schoolEventRepositoryContract('PostgresSchoolEventRepository', () => repos.schoolEvents);
 });
 
 withParents(parentsFor.accounts, () => {

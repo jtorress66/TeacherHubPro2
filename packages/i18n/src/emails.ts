@@ -168,6 +168,35 @@ export function weeklyUpdateEmail(input: WeeklyUpdateEmailInput, site = ''): Ema
   });
 }
 
+export interface AnnouncementEmailInput {
+  readonly language: Locale;
+  readonly title: string;
+  /** The post as written; blank lines separate paragraphs. */
+  readonly body: string;
+  readonly schoolName: string;
+  /** Null for a whole-school post. */
+  readonly className: string | null;
+}
+
+/** A school or class announcement to families, as it was posted. */
+export function announcementEmail(input: AnnouncementEmailInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  const school = input.schoolName;
+  return render({
+    locale: input.language,
+    subject: input.title,
+    paragraphs: [input.title, ...input.body.split(/\n\s*\n/u).map((block) => block.trim())],
+    button: null,
+    footer: [
+      input.className === null
+        ? t('schoolNews.emailSchoolFooter', { school })
+        : t('schoolNews.emailClassFooter', { school, className: input.className }),
+    ],
+    signed: false,
+    site,
+  });
+}
+
 export interface SetPasswordEmailInput {
   readonly language: Locale;
   readonly name: string;
@@ -292,6 +321,7 @@ export function emailTemplates(site: string) {
     portalLink: (input: PortalLinkEmailInput) => portalLinkEmail(input, site),
     trialReminder: (input: TrialReminderEmailInput) => trialReminderEmail(input, site),
     weeklyUpdate: (input: WeeklyUpdateEmailInput) => weeklyUpdateEmail(input, site),
+    announcement: (input: AnnouncementEmailInput) => announcementEmail(input, site),
     setPassword: (input: SetPasswordEmailInput) => setPasswordEmail(input, site),
     confirmEmail: (input: ConfirmEmailInput) => confirmEmailEmail(input, site),
     schoolDeletionRequested: (input: SchoolDeletionEmailInput) => schoolDeletionEmail(input, site),

@@ -1,4 +1,10 @@
 import {
+  createAnnouncement,
+  createSchoolEvent,
+  type AnnouncementId,
+  type AnnouncementInput,
+  type SchoolEventId,
+  type SchoolEventInput,
   type LtiPlatform,
   type LtiPlatformId,
   connectCanva,
@@ -592,3 +598,33 @@ export const anLtiPlatform = (overrides: Partial<LtiPlatform> = {}): LtiPlatform
   createdAt: new Date('2026-11-01T12:00:00Z'),
   ...overrides,
 });
+
+export const anAnnouncement = (overrides: Partial<AnnouncementInput> = {}) =>
+  unwrap(
+    createAnnouncement({
+      id: 'announcement-1' as AnnouncementId,
+      schoolId,
+      classId: null,
+      authorId: teacherId,
+      title: 'Picture day',
+      body: 'Wear your best smile.',
+      emailFamilies: false,
+      postedAt: new Date('2026-11-30T14:00:00Z'),
+      ...overrides,
+    }),
+  );
+
+export const aSchoolEvent = (overrides: Partial<SchoolEventInput> = {}) =>
+  unwrap(
+    createSchoolEvent({
+      id: 'event-1' as SchoolEventId,
+      schoolId,
+      kind: 'no_school',
+      title: 'Thanksgiving',
+      startDate: '2026-11-26',
+      endDate: '2026-11-27',
+      notes: null,
+      createdBy: teacherId,
+      ...overrides,
+    }),
+  );

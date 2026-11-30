@@ -2386,3 +2386,14 @@ progress {
 .badge.sample-label {
   margin-left: 0.4rem;
 }
+
+/* Announcements keep the line breaks they were typed with. */
+.announcement-body {
+  white-space: pre-line;
+  margin: 0.25rem 0 0;
+}
+
+.announcements h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}

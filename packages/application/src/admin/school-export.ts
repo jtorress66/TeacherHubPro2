@@ -11,6 +11,7 @@ import {
   type GradeStatus,
   type Language,
   type LocalDate,
+  type SchoolEventKind,
   type Result,
   type Role,
   type Student,
@@ -22,7 +23,9 @@ import type {
   AuditLog,
   ClassRepository,
   Clock,
+  AnnouncementRepository,
   CurriculumGuideRepository,
+  SchoolEventRepository,
   GradeCategoryRepository,
   GradeRepository,
   IdGenerator,
@@ -90,6 +93,23 @@ export interface SchoolExport {
     submittedAt: Date;
     late: boolean;
   }[];
+  /** The school's announcements, oldest first; audience null is the whole school. */
+  readonly announcements: readonly {
+    postedAt: Date;
+    audience: string | null;
+    author: string;
+    title: string;
+    body: string;
+    emailed: boolean;
+  }[];
+  /** The school calendar's days with no school and events, earliest first. */
+  readonly calendar: readonly {
+    kind: SchoolEventKind;
+    title: string;
+    startDate: LocalDate;
+    endDate: LocalDate;
+    notes: string | null;
+  }[];
   /** The school's own curriculum guides, as the AI reads them. */
   readonly curriculum: readonly {
     subject: AssistantSubject;
@@ -113,6 +133,8 @@ export interface ExportSchoolDataDeps {
   readonly attendanceSessions: AttendanceSessionRepository;
   readonly submissions: SubmissionRepository;
   readonly curriculumGuides: CurriculumGuideRepository;
+  readonly announcements: AnnouncementRepository;
+  readonly schoolEvents: SchoolEventRepository;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
   readonly clock: Clock;
@@ -124,8 +146,8 @@ const byName = (a: Student, b: Student) =>
 
 /**
  * All of a school's data for its admins or account owner to keep or take elsewhere: teachers,
- * classes (archived too), students, assignments, grades, attendance, handed-in answers and the
- * school's curriculum guides. The
+ * classes (archived too), students, assignments, grades, attendance, handed-in answers, the
+ * school's curriculum guides, its announcements and its calendar. The
  * made-up sample class and teachers' private notes are left out. Each download is logged.
  */
 export class ExportSchoolData {
@@ -157,6 +179,8 @@ export class ExportSchoolData {
       grades: [],
       attendance: [],
       answers: [],
+      announcements: [],
+      calendar: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
         .map(({ subject, grade, title, sourceName, text }) => ({
@@ -168,6 +192,7 @@ export class ExportSchoolData {
         })),
     };
     const teacherName = new Map(users.map((user) => [user.id, user.name]));
+    await this.addNews(tables, actor, teacherName);
     for (const cls of classes) {
       tables.classes.push({
         name: cls.name,
@@ -192,6 +217,33 @@ export class ExportSchoolData {
       classId: null,
     });
     return ok(tables);
+  }
+
+  /** The announcements (oldest first) and the calendar, with names in place of IDs. */
+  private async addNews(
+    tables: Tables,
+    actor: User,
+    teacherName: ReadonlyMap<string, string>,
+  ): Promise<void> {
+    const { schoolId } = actor;
+    const allClasses = await this.deps.classes.listBySchool(schoolId, { includeArchived: true });
+    const className = new Map(allClasses.map((cls) => [cls.id, cls.name]));
+    const posts = [...(await this.deps.announcements.listBySchool(schoolId))].reverse();
+    tables.announcements = posts.map((post) => ({
+      postedAt: post.postedAt,
+      audience: post.classId === null ? null : (className.get(post.classId) ?? ''),
+      author: teacherName.get(post.authorId) ?? '',
+      title: post.title,
+      body: post.body,
+      emailed: post.emailFamilies,
+    }));
+    tables.calendar = (await this.deps.schoolEvents.listBySchool(schoolId)).map((event) => ({
+      kind: event.kind,
+      title: event.title,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      notes: event.notes,
+    }));
   }
 
   private async addClass(tables: Tables, cls: Class): Promise<void> {

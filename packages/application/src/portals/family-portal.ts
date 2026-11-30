@@ -1,12 +1,17 @@
 import {
   buildFamilyReport,
+  familyAnnouncements,
+  familyAnnouncementDays,
   isUsable,
   localDateIn,
   ok,
+  type Announcement,
   type FamilyReport,
   type Result,
+  type SchoolEvent,
 } from '@thp/domain';
 import type {
+  AnnouncementRepository,
   AssignmentRepository,
   AttendanceSessionRepository,
   ClassRepository,
@@ -19,11 +24,13 @@ import type {
   LessonAttemptRepository,
   PortalLinkRepository,
   SchoolRepository,
+  SchoolEventRepository,
   SemesterRepository,
   StudentRepository,
   TokenHasher,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { upcomingSchoolEvents } from '../school-news/school-news.ts';
 
 export interface FamilyPortal {
   readonly firstName: string;
@@ -31,6 +38,10 @@ export interface FamilyPortal {
   readonly className: string;
   readonly schoolName: string;
   readonly report: FamilyReport;
+  /** The school's and the class's recent posts, newest first. */
+  readonly announcements: readonly Announcement[];
+  /** School days and events coming up, earliest first. */
+  readonly events: readonly SchoolEvent[];
 }
 
 /**
@@ -55,6 +66,8 @@ export class OpenFamilyPortal {
       readonly lessonAttempts: LessonAttemptRepository;
       readonly games: GameRepository;
       readonly gamePlays: GamePlayRepository;
+      readonly announcements: AnnouncementRepository;
+      readonly schoolEvents: SchoolEventRepository;
     },
   ) {}
 
@@ -82,9 +95,10 @@ export class OpenFamilyPortal {
     const plays = (
       await Promise.all(games.map((game) => deps.gamePlays.listByGame(schoolId, game.id)))
     ).flat();
+    const today = localDateIn(now, input.timeZone);
     const report = buildFamilyReport({
       studentId,
-      today: localDateIn(now, input.timeZone),
+      today,
       categories: await deps.gradeCategories.listByClass(schoolId, cls.id),
       assignments: await deps.assignments.listByClass(schoolId, cls.id),
       grades: await deps.grades.listByStudent(schoolId, studentId),
@@ -102,6 +116,15 @@ export class OpenFamilyPortal {
       className: cls.name,
       schoolName: school?.name ?? '',
       report,
+      announcements: familyAnnouncements(
+        await deps.announcements.listBySchool(
+          schoolId,
+          new Date(now.getTime() - familyAnnouncementDays * 86_400_000),
+        ),
+        cls.id,
+        now,
+      ),
+      events: upcomingSchoolEvents(await deps.schoolEvents.listBySchool(schoolId), today),
     });
   }
 }

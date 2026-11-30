@@ -43,6 +43,12 @@ const visitor = {
   schoolName: 'Escuela Riverside',
   teacherName: 'Maestra de muestra',
   text: sampleText,
+  news: {
+    title: 'Bienvenidas, familias',
+    body: 'Este es un anuncio de muestra.',
+    noSchool: 'Día de capacitación',
+    event: 'Feria de ciencias',
+  },
   timeZone: 'America/Puerto_Rico',
   userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0',
 };
@@ -62,6 +68,23 @@ async function teacherInSample(world: World): Promise<User> {
 }
 
 describe('StartSampleSchool', () => {
+  it('adds a school announcement and two school calendar days for the visitor to see', async () => {
+    const world = makeWorld();
+
+    const { school, user } = valueOf(await start(world));
+
+    const posts = await world.announcements.listBySchool(school.id);
+    expect(posts.map((p) => [p.title, p.body, p.classId, p.authorId, p.emailFamilies])).toEqual([
+      ['Bienvenidas, familias', 'Este es un anuncio de muestra.', null, user.id, false],
+    ]);
+    // Today is 2026-09-01 in Puerto Rico.
+    const events = await world.schoolEvents.listBySchool(school.id);
+    expect(events.map((e) => [e.kind, e.title, e.startDate, e.endDate])).toEqual([
+      ['no_school', 'Día de capacitación', '2026-09-11', '2026-09-11'],
+      ['event', 'Feria de ciencias', '2026-09-15', '2026-09-15'],
+    ]);
+  });
+
   it('opens a made-up school for 24 hours, in the visitor’s language, with the sample class', async () => {
     const world = makeWorld();
 

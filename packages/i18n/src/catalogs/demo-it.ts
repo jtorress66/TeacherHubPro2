@@ -81,7 +81,7 @@ export const demoIt: DemoMessages = {
       families: {
         title: 'Portale per le famiglie',
         intro:
-          'Le famiglie vedono voti e presenze tramite un link privato, senza bisogno di un account.',
+          'Le famiglie vedono voti, presenze e notizie della scuola tramite un link privato, senza bisogno di un account.',
       },
       substitutes: {
         title: 'Pacchetti per i supplenti',
@@ -272,6 +272,16 @@ export const demoIt: DemoMessages = {
         title: 'Sappia chi potrebbe aver bisogno di aiuto',
         text: 'La pagina di ogni studente riunisce voti, presenze e note. Un riepilogo dell’IA suggerisce i prossimi passi da valutare.',
         alt: 'La pagina di uno studente con voti, presenze e un riepilogo dell’IA.',
+      },
+      announcements: {
+        title: 'Pubblica notizie per le famiglie',
+        text: 'Pubblica un avviso per tutta la scuola o per una classe. Le famiglie lo leggono nel loro portale, e puoi anche inviare una sola e-mail a ogni famiglia, nella sua lingua.',
+        alt: 'La pagina degli avvisi con una gita pubblicata per tutta la scuola.',
+      },
+      schoolCalendar: {
+        title: 'Un calendario scolastico che le famiglie possono seguire',
+        text: 'Aggiungi i giorni senza scuola e gli eventi della scuola. Le famiglie vedono i prossimi 90 giorni nel portale e possono aggiungere il calendario al telefono.',
+        alt: 'Il calendario scolastico con un giorno senza scuola e una serata per le famiglie.',
       },
       parentPortal: {
         title: 'Tenga informate le famiglie',

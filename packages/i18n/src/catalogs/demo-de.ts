@@ -81,7 +81,8 @@ export const demoDe: DemoMessages = {
       },
       families: {
         title: 'Elternportal',
-        intro: 'Familien sehen Noten und Anwesenheit über einen privaten Link, ganz ohne Konto.',
+        intro:
+          'Familien sehen Noten, Anwesenheit und Neues aus der Schule über einen privaten Link, ganz ohne Konto.',
       },
       substitutes: {
         title: 'Vertretungsmappen',
@@ -272,6 +273,16 @@ export const demoDe: DemoMessages = {
         title: 'Wissen, wer Hilfe brauchen könnte',
         text: 'Die Seite jedes Schülers bündelt Noten, Anwesenheit und Notizen. Eine KI-Zusammenfassung schlägt nächste Schritte vor, die Sie abwägen können.',
         alt: 'Die Seite eines Schülers mit Noten, Anwesenheit und einer KI-Zusammenfassung.',
+      },
+      announcements: {
+        title: 'Neuigkeiten für Familien veröffentlichen',
+        text: 'Veröffentlichen Sie eine Ankündigung für die ganze Schule oder für eine Klasse. Familien lesen sie in ihrem Portal, und Sie können jeder Familie auch eine einzige E-Mail in ihrer Sprache senden.',
+        alt: 'Die Seite mit Ankündigungen und einem Ausflug für die ganze Schule.',
+      },
+      schoolCalendar: {
+        title: 'Ein Schulkalender für Familien',
+        text: 'Tragen Sie schulfreie Tage und Veranstaltungen ein. Familien sehen die nächsten 90 Tage in ihrem Portal und können den Kalender zu ihrem Handy hinzufügen.',
+        alt: 'Der Schulkalender mit einem schulfreien Tag und einem Familienabend.',
       },
       parentPortal: {
         title: 'Familien auf dem Laufenden halten',

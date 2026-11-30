@@ -71,7 +71,7 @@ export const demoZh: DemoMessages = {
       },
       families: {
         title: '家长门户',
-        intro: '家长通过私密链接查看成绩和出勤，无需注册账户。',
+        intro: '家长通过私密链接查看成绩、出勤和学校消息，无需注册账户。',
       },
       substitutes: {
         title: '代课资料包',
@@ -261,6 +261,16 @@ export const demoZh: DemoMessages = {
         title: '了解谁可能需要帮助',
         text: '每位学生的页面汇集了成绩、出勤和备注。AI 摘要会建议下一步，供您参考。',
         alt: '一名学生的页面，显示成绩、出勤和 AI 摘要。',
+      },
+      announcements: {
+        title: '为家长发布消息',
+        text: '可以发给全校，也可以只发给一个班级。家长在门户中阅读，你也可以用每个家庭的语言给他们各发一封邮件。',
+        alt: '公告页面，显示一条发给全校的参观活动公告。',
+      },
+      schoolCalendar: {
+        title: '家长可以关注的校历',
+        text: '添加停课日和学校活动。家长可以在门户中查看未来 90 天的安排，并把校历添加到手机上。',
+        alt: '校历，显示一个停课日和一个家庭活动。',
       },
       parentPortal: {
         title: '让家长随时了解情况',
