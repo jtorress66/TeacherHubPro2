@@ -778,6 +778,36 @@ export interface LunchMenuPdfsTable {
   key: string;
 }
 
+export interface SchoolDocumentsTable {
+  id: string;
+  school_id: string;
+  class_id: string | null;
+  author_id: string;
+  title: string;
+  file_name: string;
+  content_type: string;
+  size: number;
+  key: string;
+  must_return: boolean;
+  posted_at: Date;
+}
+
+export interface ReturnedFormsTable {
+  id: string;
+  school_id: string;
+  document_id: string;
+  student_id: string;
+  file_name: string;
+  content_type: string;
+  size: number;
+  key: string;
+  status: string;
+  note: string | null;
+  uploaded_at: Date;
+  reviewed_at: Date | null;
+  reviewed_by: string | null;
+}
+
 export interface Database {
   schools: SchoolsTable;
   users: UsersTable;
@@ -849,4 +879,6 @@ export interface Database {
   school_events: SchoolEventsTable;
   lunch_days: LunchDaysTable;
   lunch_menu_pdfs: LunchMenuPdfsTable;
+  school_documents: SchoolDocumentsTable;
+  returned_forms: ReturnedFormsTable;
 }

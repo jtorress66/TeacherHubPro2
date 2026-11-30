@@ -330,6 +330,16 @@ import {
   RemoveLunchMenuPdf,
   ReadLunchMenuPdf,
   ReadFamilyLunchPdf,
+  PostSchoolDocument,
+  DeleteSchoolDocument,
+  ListSchoolDocuments,
+  OpenSchoolDocument,
+  GetDocumentReturns,
+  ReviewReturnedForm,
+  OpenReturnedForm,
+  CountReturnsToReview,
+  ReadFamilyDocument,
+  UploadReturnedForm,
   RemoveCurriculumGuide,
   UploadCurriculumGuide,
   SetSchoolFeatures,
@@ -652,6 +662,16 @@ export interface AppContainer {
   readonly removeLunchMenuPdf: RemoveLunchMenuPdf;
   readonly readLunchMenuPdf: ReadLunchMenuPdf;
   readonly readFamilyLunchPdf: ReadFamilyLunchPdf;
+  readonly postSchoolDocument: PostSchoolDocument;
+  readonly deleteSchoolDocument: DeleteSchoolDocument;
+  readonly listSchoolDocuments: ListSchoolDocuments;
+  readonly openSchoolDocument: OpenSchoolDocument;
+  readonly getDocumentReturns: GetDocumentReturns;
+  readonly reviewReturnedForm: ReviewReturnedForm;
+  readonly openReturnedForm: OpenReturnedForm;
+  readonly countReturnsToReview: CountReturnsToReview;
+  readonly readFamilyDocument: ReadFamilyDocument;
+  readonly uploadReturnedForm: UploadReturnedForm;
   readonly uploadCurriculumGuide: UploadCurriculumGuide;
   readonly removeCurriculumGuide: RemoveCurriculumGuide;
   /** Packs the school data download into one ZIP file. */
@@ -1227,6 +1247,16 @@ export function createAppContainer(
     removeLunchMenuPdf: new RemoveLunchMenuPdf(deps),
     readLunchMenuPdf: new ReadLunchMenuPdf(deps),
     readFamilyLunchPdf: new ReadFamilyLunchPdf(deps),
+    postSchoolDocument: new PostSchoolDocument(deps),
+    deleteSchoolDocument: new DeleteSchoolDocument(deps),
+    listSchoolDocuments: new ListSchoolDocuments(deps),
+    openSchoolDocument: new OpenSchoolDocument(deps),
+    getDocumentReturns: new GetDocumentReturns(deps),
+    reviewReturnedForm: new ReviewReturnedForm(deps),
+    openReturnedForm: new OpenReturnedForm(deps),
+    countReturnsToReview: new CountReturnsToReview(deps),
+    readFamilyDocument: new ReadFamilyDocument(deps),
+    uploadReturnedForm: new UploadReturnedForm(deps),
     uploadCurriculumGuide: new UploadCurriculumGuide(deps),
     removeCurriculumGuide: new RemoveCurriculumGuide(deps),
     zipFiles: new JsZipWriter(),

@@ -62,6 +62,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         '/es/app/announcements',
         '/es/app/school-calendar',
         '/es/app/lunch-menu',
+        '/es/app/documents',
         '/es/app/settings',
         `${classPath}/gradebook`,
         `${classPath}/standards`,

@@ -83,10 +83,12 @@ describe('migrations', () => {
       'referral_codes',
       'referrals',
       'report_card_comments',
+      'returned_forms',
       'rubrics',
       'sample_schools',
       'school_deletion_requests',
       'school_deletions',
+      'school_documents',
       'school_events',
       'schools',
       'semesters',
@@ -112,6 +114,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0046_school_documents',
           '0045_lunch_menus',
           '0044_school_news',
           '0043_sample_schools',
@@ -211,10 +214,11 @@ describe('migrations', () => {
           '0043_sample_schools',
           '0044_school_news',
           '0045_lunch_menus',
+          '0046_school_documents',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(70);
+    expect(await tableNames()).toHaveLength(72);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

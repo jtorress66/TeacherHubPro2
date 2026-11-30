@@ -288,6 +288,11 @@ export const demoPt: DemoMessages = {
         text: 'Digite o almoço de cada dia com as observações sobre alergias, copie a semana passada para ganhar tempo ou envie o cardápio do mês em PDF. As famílias veem esta semana e a próxima no portal.',
         alt: 'A página do cardápio do almoço com uma semana de almoços e observações sobre alergias.',
       },
+      familyForms: {
+        title: 'Formulários que as famílias devolvem',
+        text: 'Publique o regulamento, os formulários e as autorizações. As famílias baixam e devolvem cópias assinadas pelo celular; você aprova cada uma ou pede alterações, e cada abertura fica registrada.',
+        alt: 'A lista de devoluções com a situação de cada aluno para uma autorização.',
+      },
       parentPortal: {
         title: 'Mantenha as famílias informadas',
         text: 'As famílias abrem um link privado para ver as notas confirmadas e a frequência. Os recados semanais do Agente de preparação podem chegar a cada família no próprio idioma.',

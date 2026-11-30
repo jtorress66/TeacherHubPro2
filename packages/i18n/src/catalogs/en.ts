@@ -2,6 +2,7 @@ import { demoEn } from './demo-en.ts';
 import { sampleSchoolEn } from './sample-school-en.ts';
 import { schoolNewsEn } from './school-news-en.ts';
 import { lunchMenuEn } from './lunch-menu-en.ts';
+import { documentsEn } from './documents-en.ts';
 import { marketingEn } from './marketing-en.ts';
 
 export const en = {
@@ -9,6 +10,7 @@ export const en = {
   ...demoEn,
   ...sampleSchoolEn,
   ...schoolNewsEn,
+  ...documentsEn,
   ...lunchMenuEn,
   app: {
     name: 'TeacherHubPro',
@@ -296,6 +298,7 @@ export const en = {
     action_school_deletion_requested: 'Asked to delete all school data',
     action_school_deletion_canceled: 'Canceled the deletion of all school data',
     action_school_ai_turned_off: 'Turned AI features off for the school',
+    action_returned_form_opened: 'Opened a form a family sent back',
     action_school_ai_turned_on: 'Turned AI features on for the school',
     action_school_student_flags_turned_off: 'Turned off student flags and insights',
     action_school_trial_extended: "Extended the school's free trial",

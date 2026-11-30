@@ -657,3 +657,20 @@ export {
   type LunchPdfFile,
   type LunchWeek,
 } from './lunch/lunch-menu.ts';
+export {
+  CountReturnsToReview,
+  DeleteSchoolDocument,
+  GetDocumentReturns,
+  ListSchoolDocuments,
+  OpenReturnedForm,
+  OpenSchoolDocument,
+  PostSchoolDocument,
+  ReadFamilyDocument,
+  ReviewReturnedForm,
+  UploadReturnedForm,
+  type DocumentFile,
+  type DocumentList,
+  type DocumentRow,
+  type FamilyDocument,
+  type ReturnRow,
+} from './school-documents/school-documents.ts';

@@ -3,6 +3,7 @@ import { demoEs } from './demo-es.ts';
 import { sampleSchoolEs } from './sample-school-es.ts';
 import { schoolNewsEs } from './school-news-es.ts';
 import { lunchMenuEs } from './lunch-menu-es.ts';
+import { documentsEs } from './documents-es.ts';
 import { marketingEs } from './marketing-es.ts';
 
 export const es: Messages = {
@@ -10,6 +11,7 @@ export const es: Messages = {
   ...demoEs,
   ...sampleSchoolEs,
   ...schoolNewsEs,
+  ...documentsEs,
   ...lunchMenuEs,
   app: {
     name: 'TeacherHubPro',
@@ -301,6 +303,7 @@ export const es: Messages = {
     action_school_deletion_requested: 'Solicitó eliminar todos los datos de la escuela',
     action_school_deletion_canceled: 'Canceló la eliminación de todos los datos de la escuela',
     action_school_ai_turned_off: 'Apagó las funciones de IA para la escuela',
+    action_returned_form_opened: 'Abrió un formulario que envió una familia',
     action_school_ai_turned_on: 'Encendió las funciones de IA para la escuela',
     action_school_student_flags_turned_off: 'Apagó los avisos y la información sobre estudiantes',
     action_school_trial_extended: 'Extendió la prueba gratis de la escuela',

@@ -285,6 +285,7 @@ export const zhAppA = {
     action_school_deletion_requested: '申请删除学校的全部数据',
     action_school_deletion_canceled: '取消了删除学校全部数据的申请',
     action_school_ai_turned_off: '关闭了学校的 AI 功能',
+    action_returned_form_opened: '打开了家长交回的表格',
     action_school_ai_turned_on: '开启了学校的 AI 功能',
     action_school_student_flags_turned_off: '关闭了学生提醒和分析',
     action_school_trial_extended: '延长了学校的免费试用',

@@ -24,6 +24,8 @@ export const rateRules = {
   sampleSchool: { limit: 40, windowMs: 24 * hour },
   /** Sample schools started from one address each day. */
   sampleSchoolAddress: { limit: 3, windowMs: 24 * hour },
+  /** Files one family link may send back each day. */
+  familyUpload: { limit: 20, windowMs: 24 * hour },
 } as const satisfies Record<string, RateRule>;
 
 export type RateRuleName = keyof typeof rateRules;

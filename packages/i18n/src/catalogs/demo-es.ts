@@ -291,6 +291,11 @@ export const demoEs: DemoMessages = {
         text: 'Escribe el almuerzo de cada día con sus notas sobre alergias, copia la semana pasada para ahorrar tiempo o sube el menú del mes en PDF. Las familias ven esta semana y la próxima en su portal.',
         alt: 'La página del menú de almuerzo con una semana de almuerzos y notas sobre alergias.',
       },
+      familyForms: {
+        title: 'Formularios que las familias devuelven',
+        text: 'Publica el manual, los formularios y los permisos. Las familias los descargan y devuelven copias firmadas desde su teléfono; tú apruebas cada una o pides cambios, y cada apertura queda registrada.',
+        alt: 'La lista de devoluciones con el estado de cada estudiante para un permiso.',
+      },
       parentPortal: {
         title: 'Mantenga informadas a las familias',
         text: 'Las familias abren un enlace privado para ver las notas confirmadas y la asistencia. Las notas semanales del Agente de preparación pueden llegar a cada familia en su propio idioma.',

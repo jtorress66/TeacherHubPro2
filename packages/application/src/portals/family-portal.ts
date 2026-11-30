@@ -13,6 +13,8 @@ import {
 import type {
   AnnouncementRepository,
   LunchMenuRepository,
+  ReturnedFormRepository,
+  SchoolDocumentRepository,
   AssignmentRepository,
   AttendanceSessionRepository,
   ClassRepository,
@@ -32,6 +34,7 @@ import type {
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { familyLunch, type FamilyLunch } from '../lunch/lunch-menu.ts';
+import { familyDocuments, type FamilyDocument } from '../school-documents/school-documents.ts';
 import { upcomingSchoolEvents } from '../school-news/school-news.ts';
 
 export interface FamilyPortal {
@@ -46,6 +49,8 @@ export interface FamilyPortal {
   readonly events: readonly SchoolEvent[];
   /** This week's and next week's lunches, and the school's menu PDF if any. */
   readonly lunch: FamilyLunch;
+  /** The school's and the class's documents, newest first, with the family's newest return. */
+  readonly documents: readonly FamilyDocument[];
 }
 
 /**
@@ -73,6 +78,8 @@ export class OpenFamilyPortal {
       readonly announcements: AnnouncementRepository;
       readonly schoolEvents: SchoolEventRepository;
       readonly lunchMenus: LunchMenuRepository;
+      readonly schoolDocuments: SchoolDocumentRepository;
+      readonly returnedForms: ReturnedFormRepository;
     },
   ) {}
 
@@ -131,6 +138,7 @@ export class OpenFamilyPortal {
       ),
       events: upcomingSchoolEvents(await deps.schoolEvents.listBySchool(schoolId), today),
       lunch: await familyLunch(deps.lunchMenus, schoolId, today),
+      documents: await familyDocuments(deps, schoolId, { classId: cls.id, studentId }),
     });
   }
 }

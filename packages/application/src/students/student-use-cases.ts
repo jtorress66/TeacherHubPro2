@@ -9,9 +9,16 @@ import {
   type StudentId,
   type User,
 } from '@thp/domain';
-import type { ClassRepository, IdGenerator, StudentRepository } from '@thp/ports';
+import type {
+  ClassRepository,
+  FileStore,
+  IdGenerator,
+  ReturnedFormRepository,
+  StudentRepository,
+} from '@thp/ports';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
+import { removeStudentReturns } from '../school-documents/school-documents.ts';
 import { byName } from './roster-order.ts';
 
 interface RosterDeps {
@@ -84,12 +91,19 @@ export class UpdateStudent {
   }
 }
 
+/** Deletes a student, and the forms their family sent back with their files. */
 export class DeleteStudent {
-  constructor(private readonly deps: RosterDeps) {}
+  constructor(
+    private readonly deps: RosterDeps & {
+      readonly returnedForms: ReturnedFormRepository;
+      readonly files: FileStore;
+    },
+  ) {}
 
   async execute(input: { actor: User; studentId: StudentId }): Promise<Result<true, UseCaseError>> {
     const found = await findManagedStudent(this.deps, input.actor, input.studentId);
     if (!found.ok) return found;
+    await removeStudentReturns(this.deps, found.value);
     await this.deps.students.delete(found.value.schoolId, found.value.id);
     return ok(true);
   }

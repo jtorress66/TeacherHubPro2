@@ -14,6 +14,8 @@ export interface TourWords {
   readonly newsBody: string;
   readonly noSchoolDay: string;
   readonly familyEvent: string;
+  /** A permission slip posted to the sample class. */
+  readonly slipTitle: string;
   /** Three students' accommodations, for the imported roster. */
   readonly needs: readonly [string, string, string];
 }
@@ -34,6 +36,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Our grade 4 classes visit the science museum next Friday. Please send a packed lunch and a signed permission slip.',
     noSchoolDay: 'Teacher training day',
     familyEvent: 'Family science night',
+    slipTitle: 'Science museum permission slip',
     needs: [
       'Extra time on tests; questions read aloud',
       'Preferential seating',
@@ -55,6 +58,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Las clases de 4.º grado visitarán el museo de ciencias el próximo viernes. Por favor, envíen un almuerzo y el permiso firmado.',
     noSchoolDay: 'Día de capacitación docente',
     familyEvent: 'Noche de ciencias en familia',
+    slipTitle: 'Permiso para el museo de ciencias',
     needs: [
       'Tiempo adicional en pruebas; lectura en voz alta de las preguntas',
       'Ubicación preferencial en el salón',
@@ -76,6 +80,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Les classes de CM1 visitent le musée des sciences vendredi prochain. Merci de prévoir un pique-nique et l’autorisation signée.',
     noSchoolDay: 'Journée pédagogique',
     familyEvent: 'Soirée des sciences en famille',
+    slipTitle: 'Autorisation pour le musée des sciences',
     needs: [
       'Temps supplémentaire aux évaluations ; lecture des questions à voix haute',
       'Place près du tableau',
@@ -97,6 +102,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'As turmas do 4.º ano visitam o museu de ciências na próxima sexta-feira. Enviem um lanche e a autorização assinada.',
     noSchoolDay: 'Dia de formação de professores',
     familyEvent: 'Noite de ciências em família',
+    slipTitle: 'Autorização para o museu de ciências',
     needs: [
       'Tempo extra nas provas; leitura das perguntas em voz alta',
       'Lugar preferencial na sala',
@@ -118,6 +124,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Die 4. Klassen besuchen nächsten Freitag das Wissenschaftsmuseum. Bitte geben Sie ein Lunchpaket und die unterschriebene Einverständniserklärung mit.',
     noSchoolDay: 'Fortbildungstag',
     familyEvent: 'Familien-Wissenschaftsabend',
+    slipTitle: 'Einverständniserklärung Wissenschaftsmuseum',
     needs: [
       'Mehr Zeit bei Tests; Fragen werden vorgelesen',
       'Sitzplatz vorne',
@@ -139,6 +146,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Le classi quarte visitano il museo della scienza venerdì prossimo. Vi chiediamo un pranzo al sacco e l’autorizzazione firmata.',
     noSchoolDay: 'Giornata di formazione docenti',
     familyEvent: 'Serata della scienza in famiglia',
+    slipTitle: 'Autorizzazione per il museo della scienza',
     needs: [
       'Tempo aggiuntivo nelle verifiche; domande lette ad alta voce',
       'Posto in prima fila',
@@ -158,6 +166,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     newsBody: '四年级的班级将在下周五参观科学博物馆。请为孩子准备午餐，并交回签好字的家长同意书。',
     noSchoolDay: '教师培训日',
     familyEvent: '家庭科学之夜',
+    slipTitle: '科学博物馆参观同意书',
     needs: ['考试延长时间；题目朗读', '优先座位', '每 20 分钟短暂休息'],
   },
 };

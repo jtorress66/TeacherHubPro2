@@ -288,6 +288,11 @@ export const demoIt: DemoMessages = {
         text: 'Scrivi il pranzo di ogni giorno con le note sulle allergie, copia la settimana scorsa per risparmiare tempo o carica il menù del mese in PDF. Le famiglie vedono questa settimana e la prossima nel portale.',
         alt: 'La pagina del menù della mensa con una settimana di pranzi e note sulle allergie.',
       },
+      familyForms: {
+        title: 'I moduli che le famiglie restituiscono',
+        text: 'Pubblica il regolamento, i moduli e le autorizzazioni. Le famiglie li scaricano e rimandano copie firmate dal telefono; tu approvi ognuna o chiedi modifiche, e ogni apertura viene registrata.',
+        alt: 'L’elenco delle restituzioni con lo stato di ogni studente per un’autorizzazione.',
+      },
       parentPortal: {
         title: 'Tenga informate le famiglie',
         text: 'Le famiglie aprono un link privato per vedere i voti confermati e le presenze. Le note settimanali dell’Agente di preparazione possono arrivare a ogni famiglia nella sua lingua.',
