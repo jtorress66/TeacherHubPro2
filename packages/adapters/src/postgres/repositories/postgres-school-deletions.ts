@@ -93,6 +93,8 @@ export const schoolTables = [
   'curriculum_guides',
   'announcements',
   'school_events',
+  'lunch_days',
+  'lunch_menu_pdfs',
   'students',
   'classes',
   'semesters',

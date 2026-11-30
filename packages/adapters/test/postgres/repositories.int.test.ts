@@ -60,6 +60,7 @@ import {
   curriculumGuideRepositoryContract,
   announcementRepositoryContract,
   schoolEventRepositoryContract,
+  lunchMenuRepositoryContract,
   approvalLogReaderContract,
   auditLogContract,
   gamePlayRepositoryContract,
@@ -143,6 +144,10 @@ withParents(parentsFor.rosters, () => {
 
 withParents(parentsFor.school, () => {
   schoolEventRepositoryContract('PostgresSchoolEventRepository', () => repos.schoolEvents);
+});
+
+withParents(parentsFor.school, () => {
+  lunchMenuRepositoryContract('PostgresLunchMenuRepository', () => repos.lunchMenus);
 });
 
 withParents(parentsFor.accounts, () => {

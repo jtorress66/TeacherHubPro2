@@ -33,6 +33,7 @@ export async function startSampleSchoolAction(data: FormData): Promise<void> {
       body: t('schoolNews.sampleBody'),
       noSchool: t('schoolNews.sampleNoSchool'),
       event: t('schoolNews.sampleEvent'),
+      lunch: (['1', '2', '3', '4', '5'] as const).map((n) => t(`lunchMenu.sample${n}`)),
     },
     timeZone: await teacherTimeZone(),
   });

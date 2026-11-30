@@ -11,6 +11,7 @@ import type {
   CurriculumGuideRepository,
   AnnouncementRepository,
   SchoolEventRepository,
+  LunchMenuRepository,
   SchoolDeletionRepository,
   SchoolEraser,
   SampleSchoolEraser,
@@ -82,6 +83,7 @@ import {
   PostgresAnnouncementRepository,
   PostgresSchoolEventRepository,
 } from './repositories/postgres-school-news.ts';
+import { PostgresLunchMenuRepository } from './repositories/postgres-lunch-menu.ts';
 import {
   PostgresSchoolDeletionRepository,
   PostgresSchoolEraser,
@@ -179,6 +181,7 @@ export interface PostgresRepositories {
   readonly curriculumGuides: CurriculumGuideRepository;
   readonly announcements: AnnouncementRepository;
   readonly schoolEvents: SchoolEventRepository;
+  readonly lunchMenus: LunchMenuRepository;
   readonly schoolDeletions: SchoolDeletionRepository;
   readonly schoolEraser: SchoolEraser & SampleSchoolEraser;
   readonly sampleSchools: SampleSchoolRepository;
@@ -252,6 +255,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     curriculumGuides: new PostgresCurriculumGuideRepository(db),
     announcements: new PostgresAnnouncementRepository(db),
     schoolEvents: new PostgresSchoolEventRepository(db),
+    lunchMenus: new PostgresLunchMenuRepository(db),
     schoolDeletions: new PostgresSchoolDeletionRepository(db),
     schoolEraser: new PostgresSchoolEraser(db),
     sampleSchools: new PostgresSampleSchoolRepository(db),

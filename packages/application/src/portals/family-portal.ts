@@ -12,6 +12,7 @@ import {
 } from '@thp/domain';
 import type {
   AnnouncementRepository,
+  LunchMenuRepository,
   AssignmentRepository,
   AttendanceSessionRepository,
   ClassRepository,
@@ -30,6 +31,7 @@ import type {
   TokenHasher,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { familyLunch, type FamilyLunch } from '../lunch/lunch-menu.ts';
 import { upcomingSchoolEvents } from '../school-news/school-news.ts';
 
 export interface FamilyPortal {
@@ -42,6 +44,8 @@ export interface FamilyPortal {
   readonly announcements: readonly Announcement[];
   /** School days and events coming up, earliest first. */
   readonly events: readonly SchoolEvent[];
+  /** This week's and next week's lunches, and the school's menu PDF if any. */
+  readonly lunch: FamilyLunch;
 }
 
 /**
@@ -68,6 +72,7 @@ export class OpenFamilyPortal {
       readonly gamePlays: GamePlayRepository;
       readonly announcements: AnnouncementRepository;
       readonly schoolEvents: SchoolEventRepository;
+      readonly lunchMenus: LunchMenuRepository;
     },
   ) {}
 
@@ -125,6 +130,7 @@ export class OpenFamilyPortal {
         now,
       ),
       events: upcomingSchoolEvents(await deps.schoolEvents.listBySchool(schoolId), today),
+      lunch: await familyLunch(deps.lunchMenus, schoolId, today),
     });
   }
 }

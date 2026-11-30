@@ -1,6 +1,9 @@
 import { sql } from 'kysely';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import {
+  createLunchDay,
+  createLunchMenuPdf,
+  lunchPdfKey,
   pictureKeyFor,
   requestSchoolDeletion,
   startSampleSchool,
@@ -12,6 +15,7 @@ import {
   type GradeCategoryId,
   type GradeId,
   type LessonPlanId,
+  type LocalDate,
   type SchoolEventId,
   type SchoolId,
   type StudentId,
@@ -93,6 +97,21 @@ async function seed(schoolId: SchoolId): Promise<void> {
   await repos.schoolEvents.save(
     aSchoolEvent({ id: id('school-event') as SchoolEventId, schoolId, createdBy: teacherId }),
   );
+  const lunch = createLunchDay({ schoolId, date: '2026-11-30', menu: 'Soup' });
+  if (lunch.ok && lunch.value !== null) {
+    await repos.lunchMenus.saveWeek(schoolId, '2026-11-30' as LocalDate, [lunch.value]);
+  }
+  const menuPdf = new TextEncoder().encode('%PDF-1.7');
+  const pdf = createLunchMenuPdf({
+    schoolId,
+    fileName: 'menu.pdf',
+    bytes: menuPdf,
+    uploadedAt: new Date('2026-11-30T00:00:00Z'),
+  });
+  if (pdf.ok) {
+    await repos.lunchMenus.savePdf(pdf.value);
+    await files.put(pdf.value.key, { bytes: menuPdf, contentType: 'application/pdf' });
+  }
   await repos.auditLog.record({
     id: id('event') as AuditEventId,
     schoolId,
@@ -125,6 +144,7 @@ async function hasData(schoolId: SchoolId): Promise<boolean> {
     count('stored_files', 'key', `schools/${schoolId}/logo`),
     count('stored_files', 'key', `attachments/${schoolId}/assignment-${schoolId}/a1`),
     count('stored_files', 'key', pictureKeyFor(schoolId, 'pic-1')),
+    count('stored_files', 'key', lunchPdfKey(schoolId)),
   ]);
   return counts.some((n) => n > 0);
 }

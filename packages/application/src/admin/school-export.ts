@@ -26,6 +26,7 @@ import type {
   AnnouncementRepository,
   CurriculumGuideRepository,
   SchoolEventRepository,
+  LunchMenuRepository,
   GradeCategoryRepository,
   GradeRepository,
   IdGenerator,
@@ -102,6 +103,12 @@ export interface SchoolExport {
     body: string;
     emailed: boolean;
   }[];
+  /** The school's lunch menu, day by day. */
+  readonly lunch: readonly {
+    date: LocalDate;
+    menu: string;
+    allergyNotes: string | null;
+  }[];
   /** The school calendar's days with no school and events, earliest first. */
   readonly calendar: readonly {
     kind: SchoolEventKind;
@@ -135,6 +142,7 @@ export interface ExportSchoolDataDeps {
   readonly curriculumGuides: CurriculumGuideRepository;
   readonly announcements: AnnouncementRepository;
   readonly schoolEvents: SchoolEventRepository;
+  readonly lunchMenus: LunchMenuRepository;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
   readonly clock: Clock;
@@ -147,7 +155,7 @@ const byName = (a: Student, b: Student) =>
 /**
  * All of a school's data for its admins or account owner to keep or take elsewhere: teachers,
  * classes (archived too), students, assignments, grades, attendance, handed-in answers, the
- * school's curriculum guides, its announcements and its calendar. The
+ * school's curriculum guides, its announcements, its calendar and its lunch menu. The
  * made-up sample class and teachers' private notes are left out. Each download is logged.
  */
 export class ExportSchoolData {
@@ -181,6 +189,7 @@ export class ExportSchoolData {
       answers: [],
       announcements: [],
       calendar: [],
+      lunch: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
         .map(({ subject, grade, title, sourceName, text }) => ({
@@ -244,6 +253,9 @@ export class ExportSchoolData {
       endDate: event.endDate,
       notes: event.notes,
     }));
+    tables.lunch = (await this.deps.lunchMenus.listBySchool(schoolId)).map(
+      ({ date, menu, allergyNotes }) => ({ date, menu, allergyNotes }),
+    );
   }
 
   private async addClass(tables: Tables, cls: Class): Promise<void> {

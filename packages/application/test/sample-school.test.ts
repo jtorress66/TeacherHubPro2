@@ -48,6 +48,7 @@ const visitor = {
     body: 'Este es un anuncio de muestra.',
     noSchool: 'Día de capacitación',
     event: 'Feria de ciencias',
+    lunch: ['Arroz con habichuelas', 'Pasta', 'Tacos', 'Sopa de pollo', 'Pizza'],
   },
   timeZone: 'America/Puerto_Rico',
   userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0',
@@ -82,6 +83,14 @@ describe('StartSampleSchool', () => {
     expect(events.map((e) => [e.kind, e.title, e.startDate, e.endDate])).toEqual([
       ['no_school', 'Día de capacitación', '2026-09-11', '2026-09-11'],
       ['event', 'Feria de ciencias', '2026-09-15', '2026-09-15'],
+    ]);
+    const lunch = await world.lunchMenus.listBySchool(school.id);
+    expect(lunch.map((day) => [day.date, day.menu])).toEqual([
+      ['2026-08-31', 'Arroz con habichuelas'],
+      ['2026-09-01', 'Pasta'],
+      ['2026-09-02', 'Tacos'],
+      ['2026-09-03', 'Sopa de pollo'],
+      ['2026-09-04', 'Pizza'],
     ]);
   });
 

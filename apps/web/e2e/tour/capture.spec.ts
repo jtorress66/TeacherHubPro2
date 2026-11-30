@@ -5,6 +5,7 @@ import { tourChapters, tourSteps, type TourStepId } from '../../src/server/demo-
 import { makeSchoolAdmin, resetSampleSchoolLimit } from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
 import { confirmEmail, password } from '../helpers.ts';
+import { fillLunchWeek, lunchWeek } from '../lunch-helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
 import { drawCards } from './tour-cards.ts';
 import { scrollTo, shot, windowFor, writeManifest, type FrameEntry } from './tour-kit.ts';
@@ -539,6 +540,10 @@ async function families(tour: Tour) {
   await take(tour, 'schoolCalendar', {
     focus: page.getByRole('list', { name: t('schoolNews.upcoming') }),
   });
+
+  await fillLunchWeek(page, locale, lunchWeek(t));
+  await scrollTo(page, '#lunch-week-heading');
+  await take(tour, 'lunchMenu', { focus: page.getByRole('form', { name: t('lunchMenu.save') }) });
 
   await page.goto(`${tour.sampleClass}/portal-links`);
   await page

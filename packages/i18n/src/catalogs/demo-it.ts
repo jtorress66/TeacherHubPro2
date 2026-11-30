@@ -283,6 +283,11 @@ export const demoIt: DemoMessages = {
         text: 'Aggiungi i giorni senza scuola e gli eventi della scuola. Le famiglie vedono i prossimi 90 giorni nel portale e possono aggiungere il calendario al telefono.',
         alt: 'Il calendario scolastico con un giorno senza scuola e una serata per le famiglie.',
       },
+      lunchMenu: {
+        title: 'Il menù della mensa della settimana',
+        text: 'Scrivi il pranzo di ogni giorno con le note sulle allergie, copia la settimana scorsa per risparmiare tempo o carica il menù del mese in PDF. Le famiglie vedono questa settimana e la prossima nel portale.',
+        alt: 'La pagina del menù della mensa con una settimana di pranzi e note sulle allergie.',
+      },
       parentPortal: {
         title: 'Tenga informate le famiglie',
         text: 'Le famiglie aprono un link privato per vedere i voti confermati e le presenze. Le note settimanali dell’Agente di preparazione possono arrivare a ogni famiglia nella sua lingua.',

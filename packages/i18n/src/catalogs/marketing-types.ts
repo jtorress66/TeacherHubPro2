@@ -2,6 +2,7 @@ import type { demoEn } from './demo-en.ts';
 import type { marketingEn } from './marketing-en.ts';
 import type { sampleSchoolEn } from './sample-school-en.ts';
 import type { schoolNewsEn } from './school-news-en.ts';
+import type { lunchMenuEn } from './lunch-menu-en.ts';
 
 type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Strings<T[K]> };
 
@@ -16,3 +17,6 @@ export type SampleSchoolMessages = Strings<typeof sampleSchoolEn>;
 
 /** Announcements and the school calendar; English defines it, every language must match. */
 export type SchoolNewsMessages = Strings<typeof schoolNewsEn>;
+
+/** The lunch menu; English defines it, every language must match. */
+export type LunchMenuMessages = Strings<typeof lunchMenuEn>;

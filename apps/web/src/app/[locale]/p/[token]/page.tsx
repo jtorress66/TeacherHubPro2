@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../components/browser-helpers.tsx';
+import { LunchDayItems } from '../../../../components/lunch-menu.tsx';
 import { AnnouncementItems, SchoolEventItems } from '../../../../components/school-news.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { familyCalendarUrl } from '../../../../server/calendar-feed.ts';
@@ -36,7 +37,8 @@ export default async function FamilyPortalPage(props: Props) {
       </main>
     );
   }
-  const { firstName, lastName, className, schoolName, report, announcements, events } = found.value;
+  const { firstName, lastName, className, schoolName, report, announcements, events, lunch } =
+    found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
   const { attendance, games } = report;
@@ -78,6 +80,27 @@ export default async function FamilyPortalPage(props: Props) {
           </a>
         </p>
         <p className="hint no-print">{t('schoolNews.portalAddCalendarHint')}</p>
+      </section>
+
+      <section className="stack" aria-labelledby="family-lunch-heading">
+        <h2 id="family-lunch-heading">{t('lunchMenu.portalHeading')}</h2>
+        {lunch.days.length === 0 ? (
+          <p>{t('lunchMenu.portalNone')}</p>
+        ) : (
+          <LunchDayItems days={lunch.days} locale={locale} label={t('lunchMenu.portalHeading')} />
+        )}
+        {lunch.pdf === null ? null : (
+          <p className="no-print">
+            <a
+              className="button secondary"
+              href={`/api/lunch-menu/family/${encodeURIComponent(token)}`}
+              target="_blank"
+              rel="noopener"
+            >
+              {t('lunchMenu.portalPdf')}
+            </a>
+          </p>
+        )}
       </section>
 
       <h2>{t('family.grades')}</h2>

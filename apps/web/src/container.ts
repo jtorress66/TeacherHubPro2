@@ -323,6 +323,13 @@ import {
   DeleteSchoolEvent,
   ListSchoolEvents,
   ReadFamilyCalendar,
+  GetLunchWeek,
+  SaveLunchWeek,
+  CopyLastLunchWeek,
+  UploadLunchMenuPdf,
+  RemoveLunchMenuPdf,
+  ReadLunchMenuPdf,
+  ReadFamilyLunchPdf,
   RemoveCurriculumGuide,
   UploadCurriculumGuide,
   SetSchoolFeatures,
@@ -638,6 +645,13 @@ export interface AppContainer {
   readonly deleteSchoolEvent: DeleteSchoolEvent;
   readonly listSchoolEvents: ListSchoolEvents;
   readonly readFamilyCalendar: ReadFamilyCalendar;
+  readonly getLunchWeek: GetLunchWeek;
+  readonly saveLunchWeek: SaveLunchWeek;
+  readonly copyLastLunchWeek: CopyLastLunchWeek;
+  readonly uploadLunchMenuPdf: UploadLunchMenuPdf;
+  readonly removeLunchMenuPdf: RemoveLunchMenuPdf;
+  readonly readLunchMenuPdf: ReadLunchMenuPdf;
+  readonly readFamilyLunchPdf: ReadFamilyLunchPdf;
   readonly uploadCurriculumGuide: UploadCurriculumGuide;
   readonly removeCurriculumGuide: RemoveCurriculumGuide;
   /** Packs the school data download into one ZIP file. */
@@ -1206,6 +1220,13 @@ export function createAppContainer(
     deleteSchoolEvent: new DeleteSchoolEvent(deps),
     listSchoolEvents: new ListSchoolEvents(deps),
     readFamilyCalendar: new ReadFamilyCalendar(deps),
+    getLunchWeek: new GetLunchWeek(deps),
+    saveLunchWeek: new SaveLunchWeek(deps),
+    copyLastLunchWeek: new CopyLastLunchWeek(deps),
+    uploadLunchMenuPdf: new UploadLunchMenuPdf(deps),
+    removeLunchMenuPdf: new RemoveLunchMenuPdf(deps),
+    readLunchMenuPdf: new ReadLunchMenuPdf(deps),
+    readFamilyLunchPdf: new ReadFamilyLunchPdf(deps),
     uploadCurriculumGuide: new UploadCurriculumGuide(deps),
     removeCurriculumGuide: new RemoveCurriculumGuide(deps),
     zipFiles: new JsZipWriter(),

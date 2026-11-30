@@ -69,6 +69,8 @@ describe('migrations', () => {
       'lti_platforms',
       'lti_student_links',
       'lti_user_links',
+      'lunch_days',
+      'lunch_menu_pdfs',
       'microsoft_connections',
       'password_credentials',
       'password_tokens',
@@ -110,6 +112,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0045_lunch_menus',
           '0044_school_news',
           '0043_sample_schools',
           '0042_assignment_standards',
@@ -207,10 +210,11 @@ describe('migrations', () => {
           '0042_assignment_standards',
           '0043_sample_schools',
           '0044_school_news',
+          '0045_lunch_menus',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(68);
+    expect(await tableNames()).toHaveLength(70);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

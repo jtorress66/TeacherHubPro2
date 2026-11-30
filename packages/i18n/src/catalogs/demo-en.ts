@@ -279,6 +279,11 @@ export const demoEn = {
         text: 'Add days with no school and school events. Families see the next 90 days in their portal and can add the calendar to their phone.',
         alt: 'The school calendar with a day with no school and a family event.',
       },
+      lunchMenu: {
+        title: 'The week’s lunch menu',
+        text: 'Type each day’s lunch with its allergy notes, copy last week to save time, or upload the month’s menu as a PDF. Families see this week and next in their portal.',
+        alt: 'The lunch menu page with a week of school lunches and allergy notes.',
+      },
       parentPortal: {
         title: 'Keep families in the loop',
         text: 'Families open a private link to see confirmed grades and attendance. Weekly notes from the Prep Agent can go to each family in their own language.',

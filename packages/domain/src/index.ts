@@ -29,6 +29,7 @@ export * from './schools/school-overview.ts';
 export * from './curriculum/curriculum-guide.ts';
 export * from './school-news/announcement.ts';
 export * from './school-news/school-event.ts';
+export * from './lunch/lunch-menu.ts';
 export * from './users/user.ts';
 export * from './users/roles.ts';
 export * from './onboarding/onboarding.ts';

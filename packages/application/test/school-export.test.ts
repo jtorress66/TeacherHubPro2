@@ -7,6 +7,7 @@ import {
   ExportSchoolData,
   IssueLinks,
   PostAnnouncement,
+  SaveLunchWeek,
   SaveQuestions,
   SubmitAnswers,
   SubmitAttendance,
@@ -256,6 +257,24 @@ describe('ExportSchoolData', () => {
     ]);
   });
 
+  it('includes the school’s lunch menu', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    valueOf(
+      await new SaveLunchWeek(world).execute({
+        actor: room.actor,
+        monday: '2026-08-31',
+        days: [{ date: '2026-09-01', menu: 'Tacos', allergyNotes: 'Contains milk' }],
+      }),
+    );
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.lunch).toEqual([
+      { date: '2026-09-01', menu: 'Tacos', allergyNotes: 'Contains milk' },
+    ]);
+  });
+
   it('never includes another school’s data', async () => {
     const world = makeWorld();
     const mine = await gradedClass(world);
@@ -274,6 +293,7 @@ describe('ExportSchoolData', () => {
     expect(data.curriculum).toEqual([]);
     expect(data.announcements).toEqual([]);
     expect(data.calendar).toEqual([]);
+    expect(data.lunch).toEqual([]);
   });
 
   it('is open to the school’s admins and refused to its other teachers', async () => {

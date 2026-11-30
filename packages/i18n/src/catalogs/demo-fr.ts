@@ -285,6 +285,11 @@ export const demoFr: DemoMessages = {
         text: 'Ajoutez les jours sans école et les événements de l’école. Les familles voient les 90 prochains jours dans leur portail et peuvent ajouter le calendrier à leur téléphone.',
         alt: 'Le calendrier scolaire avec un jour sans école et une soirée pour les familles.',
       },
+      lunchMenu: {
+        title: 'Le menu de la cantine de la semaine',
+        text: 'Saisissez le repas de chaque jour avec ses notes sur les allergies, copiez la semaine dernière pour gagner du temps ou ajoutez le menu du mois en PDF. Les familles voient cette semaine et la suivante dans leur portail.',
+        alt: 'La page du menu de la cantine avec une semaine de repas et des notes sur les allergies.',
+      },
       parentPortal: {
         title: 'Tenez les familles informées',
         text: 'Les familles ouvrent un lien privé pour voir les notes confirmées et les présences. Les mots hebdomadaires de l’Agent de préparation peuvent être envoyés à chaque famille dans sa langue.',
