@@ -11,14 +11,14 @@ export const marketingPt: MarketingMessages = {
     },
     nav: {
       label: 'Principal',
-      demo: 'Demonstração',
+      demo: 'Demo',
       features: 'Recursos',
       useCases: 'Casos de uso',
       pricing: 'Preços',
       freeTools: 'Ferramentas grátis',
       contact: 'Contato',
       logIn: 'Entrar',
-      startTrial: 'Começar teste grátis',
+      startTrial: 'Teste grátis',
     },
     footer: {
       tagline:

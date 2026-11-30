@@ -662,7 +662,7 @@ input[type='radio'] {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 3.5rem;
   align-items: center;
   max-width: 76rem;
@@ -1681,15 +1681,65 @@ progress {
 
 /* Marketing site: header, sections, cards, footer and the website chat. */
 
+/* One header layout in every language: logo, menu and buttons on one row on a laptop; the logo
+   and buttons above the menu on a tablet; logo, buttons and menu in rows on a phone. */
 .m-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'brand nav actions';
+  align-items: center;
   gap: 1rem;
-  flex-wrap: wrap;
+  max-width: 76rem;
+}
+
+.m-header .brand {
+  grid-area: brand;
 }
 
 .m-nav {
+  grid-area: nav;
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: clamp(0.6rem, 0.85vw, 1rem);
+  font-size: 0.93rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 75rem) {
+  .m-header {
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      'brand actions'
+      'nav nav';
+  }
+
+  .m-nav {
+    justify-content: flex-start;
+  }
+
+  .m-header-actions {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 40rem) {
+  .m-header {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'brand'
+      'actions'
+      'nav';
+  }
+
+  .m-nav {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .m-header-actions {
+    justify-self: start;
+  }
 }
 
 .m-nav a {
@@ -1703,9 +1753,12 @@ progress {
 }
 
 .m-header-actions {
+  grid-area: actions;
   display: flex;
+  flex-wrap: nowrap;
   gap: 0.5rem;
   margin: 0;
+  white-space: nowrap;
 }
 
 .m-section {
