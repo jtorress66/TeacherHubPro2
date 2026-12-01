@@ -98,6 +98,7 @@ describe('migrations', () => {
       'sent_mail',
       'sessions',
       'stored_files',
+      'student_contacts',
       'student_insights',
       'student_links',
       'student_notes',
