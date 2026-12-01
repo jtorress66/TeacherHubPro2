@@ -24,6 +24,7 @@ function settings(schoolId: SchoolId, code: string): AdmissionSettings {
     grades: ['PK', 'K'],
     schoolYears: ['2027-2028'],
     welcome: 'Welcome',
+    welcomeEs: 'Bienvenidos',
     updatedAt: day(1),
   });
   if (!made.ok) throw new Error('bad fixture');

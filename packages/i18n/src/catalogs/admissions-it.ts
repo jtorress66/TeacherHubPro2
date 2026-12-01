@@ -12,7 +12,11 @@ export const admissionsIt: AdmissionsMessages = {
     grades: 'Classi accettate',
     schoolYears: 'Anni scolastici',
     schoolYearsHint: 'Uno per riga, come 2027-2028.',
-    welcome: 'Messaggio di benvenuto (facoltativo)',
+    welcome: 'Messaggio aggiuntivo in inglese (facoltativo)',
+    welcomeEs: 'Messaggio aggiuntivo in spagnolo (facoltativo)',
+    welcomeHint:
+      'Le famiglie vedono già «Grazie per l’interesse verso la vostra scuola!» nella propria lingua. Chi legge il modulo in spagnolo vede il messaggio in spagnolo; tutti gli altri quello in inglese.',
+    thanks: 'Grazie per l’interesse verso {school}!',
     save: 'Salva',
     saved: 'Salvato.',
     linkLabel: 'Il tuo link per le domande',

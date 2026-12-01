@@ -11,7 +11,11 @@ export const admissionsZh: AdmissionsMessages = {
     grades: '招收的年级',
     schoolYears: '学年',
     schoolYearsHint: '每行一个，例如 2027-2028。',
-    welcome: '欢迎语（可选）',
+    welcome: '英文附加信息（可选）',
+    welcomeEs: '西班牙文附加信息（可选）',
+    welcomeHint:
+      '家长已经会以自己的语言看到“感谢您对贵校的关注！”。用西班牙语阅读申请表的家长会看到西班牙文信息，其他家长则看到英文信息。',
+    thanks: '感谢您对 {school} 的关注！',
     save: '保存',
     saved: '已保存。',
     linkLabel: '你的申请链接',

@@ -118,6 +118,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0051_admission_welcome_es',
           '0050_student_contacts',
           '0049_application_enrollment',
           '0048_admissions',
@@ -227,6 +228,7 @@ describe('migrations', () => {
           '0048_admissions',
           '0049_application_enrollment',
           '0050_student_contacts',
+          '0051_admission_welcome_es',
         ],
       },
     });

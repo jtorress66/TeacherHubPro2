@@ -2571,7 +2571,7 @@ progress {
   margin: 0;
   min-width: 0;
   font-family: var(--font-display, inherit);
-  font-size: clamp(1.25rem, 3.2vw, 2.25rem);
+  font-size: clamp(1.25rem, 2.6vw, 1.85rem);
   font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;

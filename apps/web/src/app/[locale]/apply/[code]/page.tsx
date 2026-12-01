@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { welcomeFor } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PublicApplicationForm } from '../../../../components/admission-forms.tsx';
 import { getAppContainer } from '../../../../container.ts';
@@ -25,6 +26,7 @@ export default async function ApplyPage(props: Props) {
   const { sent } = await props.searchParams;
   const form = await getAppContainer().openApplicationForm.execute({ code });
   const path = `/apply/${encodeURIComponent(code)}`;
+  const welcome = form.ok ? welcomeFor(form.value, locale) : null;
   // The school's letterhead: its logo (when it has one) with its name beside it.
   const letterhead = !form.ok ? null : (
     <header className="application-school">
@@ -62,8 +64,13 @@ export default async function ApplyPage(props: Props) {
         <>
           {letterhead}
           <h1>{t('admissions.formTitle')}</h1>
-          {form.value.welcome === null ? null : (
-            <p className="announcement-body">{form.value.welcome}</p>
+          <p data-testid="application-thanks">
+            {t('admissions.thanks', { school: form.value.schoolName })}
+          </p>
+          {welcome === null ? null : (
+            <p className="announcement-body" data-testid="application-welcome">
+              {welcome}
+            </p>
           )}
           <p>{t('admissions.formIntro')}</p>
           <PublicApplicationForm

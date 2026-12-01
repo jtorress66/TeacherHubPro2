@@ -10,6 +10,7 @@ import {
   createAdmissionSettings,
   createApplication,
   maxApplicants,
+  welcomeFor,
   type AdmissionSettings,
   type ApplicationForm,
   type ApplicationId,
@@ -26,6 +27,7 @@ const settings: AdmissionSettings = valueOf(
     grades: ['PK', 'K', '1'],
     schoolYears: ['2027-2028'],
     welcome: '  Thank you for your interest! ',
+    welcomeEs: ' ¡Gracias por su interés! ',
     updatedAt: at,
   }),
 );
@@ -87,7 +89,7 @@ const apply = (overrides: Partial<ApplicationForm> = {}) =>
   });
 
 describe('admission settings', () => {
-  it('keeps the grades and school years offered, and a trimmed welcome', () => {
+  it('keeps the grades and school years offered, and trimmed welcomes in English and Spanish', () => {
     expect(settings).toEqual({
       schoolId,
       enabled: true,
@@ -95,8 +97,29 @@ describe('admission settings', () => {
       grades: ['PK', 'K', '1'],
       schoolYears: ['2027-2028'],
       welcome: 'Thank you for your interest!',
+      welcomeEs: '¡Gracias por su interés!',
       updatedAt: at,
     });
+  });
+
+  it('leaves out a blank Spanish welcome, and limits its length', () => {
+    const base = { ...settings, grades: ['K'], welcome: '' };
+    expect(valueOf(createAdmissionSettings({ ...base, welcomeEs: '  ' })).welcomeEs).toBeNull();
+    expect(createAdmissionSettings({ ...base, welcomeEs: 'x'.repeat(501) })).toEqual({
+      ok: false,
+      error: { field: 'welcomeEs', code: 'too_long' },
+    });
+  });
+
+  it('shows Spanish readers the Spanish welcome, and everyone else the English one', () => {
+    const both = { welcome: 'Welcome!', welcomeEs: '¡Bienvenidos!' };
+    expect(welcomeFor(both, 'es')).toBe('¡Bienvenidos!');
+    expect(welcomeFor(both, 'en')).toBe('Welcome!');
+    expect(welcomeFor(both, 'fr')).toBe('Welcome!');
+    // With only one written, every family sees that one.
+    expect(welcomeFor({ welcome: 'Welcome!', welcomeEs: null }, 'es')).toBe('Welcome!');
+    expect(welcomeFor({ welcome: null, welcomeEs: '¡Bienvenidos!' }, 'de')).toBe('¡Bienvenidos!');
+    expect(welcomeFor({ welcome: null, welcomeEs: null }, 'en')).toBeNull();
   });
 
   it('needs at least one grade and one school year like 2027-2028', () => {

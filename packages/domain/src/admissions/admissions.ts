@@ -45,7 +45,10 @@ export interface AdmissionSettings {
   readonly grades: readonly AdmissionGrade[];
   /** Like "2027-2028". */
   readonly schoolYears: readonly string[];
+  /** The school's own message on the form, in English (shown to families in every language but Spanish). */
   readonly welcome: string | null;
+  /** The same message in Spanish, for families reading the form in Spanish. */
+  readonly welcomeEs: string | null;
   readonly updatedAt: Date;
 }
 
@@ -62,6 +65,7 @@ export function createAdmissionSettings(input: {
   readonly grades: readonly string[];
   readonly schoolYears: readonly string[];
   readonly welcome: string | null;
+  readonly welcomeEs?: string | null;
   readonly updatedAt: Date;
 }): Result<AdmissionSettings, ValidationError> {
   if (input.grades.length === 0) return invalid('grades', 'required');
@@ -73,6 +77,8 @@ export function createAdmissionSettings(input: {
   if (!years.every(isSchoolYear)) return invalid('schoolYears', 'invalid_format');
   const welcome = optionalText('welcome', input.welcome, maxWelcomeLength);
   if (!welcome.ok) return welcome;
+  const welcomeEs = optionalText('welcomeEs', input.welcomeEs ?? null, maxWelcomeLength);
+  if (!welcomeEs.ok) return welcomeEs;
   return ok({
     schoolId: input.schoolId,
     enabled: input.enabled,
@@ -80,8 +86,22 @@ export function createAdmissionSettings(input: {
     grades,
     schoolYears: years.sort(),
     welcome: welcome.value,
+    welcomeEs: welcomeEs.value,
     updatedAt: input.updatedAt,
   });
+}
+
+/**
+ * The school's message for a family reading the form in `language`: Spanish readers get the
+ * Spanish one, everyone else the English one; when only one is written, everyone sees it.
+ */
+export function welcomeFor(
+  messages: Pick<AdmissionSettings, 'welcome' | 'welcomeEs'>,
+  language: string,
+): string | null {
+  return language === 'es'
+    ? (messages.welcomeEs ?? messages.welcome)
+    : (messages.welcome ?? messages.welcomeEs);
 }
 
 export interface Guardian {

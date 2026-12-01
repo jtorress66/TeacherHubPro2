@@ -83,6 +83,7 @@ export class SaveAdmissionSettings {
     readonly grades: readonly string[];
     readonly schoolYears: readonly string[];
     readonly welcome: string;
+    readonly welcomeEs?: string;
   }): Promise<Result<AdmissionSettings, UseCaseError>> {
     const { actor } = input;
     const { deps } = this;
@@ -95,6 +96,7 @@ export class SaveAdmissionSettings {
       grades: input.grades,
       schoolYears: input.schoolYears,
       welcome: input.welcome,
+      welcomeEs: input.welcomeEs ?? null,
       updatedAt: deps.clock.now(),
     });
     if (!made.ok) return made;
@@ -122,7 +124,9 @@ export class NewApplicationLink {
 /** What the public form shows; an unknown or closed link has none. */
 export interface ApplicationFormView {
   readonly schoolName: string;
+  /** The school's message in English and in Spanish; the page picks one with `welcomeFor`. */
   readonly welcome: string | null;
+  readonly welcomeEs: string | null;
   readonly grades: readonly AdmissionGrade[];
   readonly schoolYears: readonly string[];
   /** The school's logo, shown at the top of the form; null when it has none. */
@@ -154,6 +158,7 @@ export class OpenApplicationForm {
     return ok({
       schoolName: school?.name ?? '',
       welcome: settings.welcome,
+      welcomeEs: settings.welcomeEs,
       grades: settings.grades,
       schoolYears: settings.schoolYears,
       logoKey: school?.logoKey ?? null,
