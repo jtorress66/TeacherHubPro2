@@ -2545,3 +2545,17 @@ progress {
   font-weight: 600;
   color: var(--muted);
 }
+
+/* The school's logo above the online application's title. */
+.application-school-logo {
+  display: block;
+  max-width: min(100%, 28rem);
+  max-height: 9rem;
+  width: auto;
+  height: auto;
+  margin: 0.5rem auto 0;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0.75rem 1rem;
+}

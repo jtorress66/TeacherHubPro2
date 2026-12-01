@@ -28,6 +28,7 @@ import type {
   ApplicationRepository,
   ClassRepository,
   Clock,
+  FileStore,
   IdGenerator,
   Mailer,
   MailTemplates,
@@ -35,6 +36,7 @@ import type {
   RateLimiter,
   SampleSchoolReader,
   SchoolRepository,
+  StoredFile,
   StudentContactsRepository,
   StudentRepository,
   SubscriptionRepository,
@@ -123,6 +125,8 @@ export interface ApplicationFormView {
   readonly welcome: string | null;
   readonly grades: readonly AdmissionGrade[];
   readonly schoolYears: readonly string[];
+  /** The school's logo, shown at the top of the form; null when it has none. */
+  readonly logoKey: string | null;
 }
 
 async function openSettings(
@@ -152,7 +156,30 @@ export class OpenApplicationForm {
       welcome: settings.welcome,
       grades: settings.grades,
       schoolYears: settings.schoolYears,
+      logoKey: school?.logoKey ?? null,
     });
+  }
+}
+
+/** The logo of the school behind an open application link; none for a closed or unknown link. */
+export class ReadApplicationSchoolLogo {
+  constructor(
+    private readonly deps: {
+      readonly admissionSettings: AdmissionSettingsRepository;
+      readonly schools: SchoolRepository;
+      readonly files: FileStore;
+    },
+  ) {}
+
+  async execute(input: {
+    readonly code: string;
+  }): Promise<Result<StoredFile | null, UseCaseError>> {
+    const settings = await openSettings(this.deps, input.code);
+    if (settings === null) return fail('not_found');
+    const school = await this.deps.schools.findById(settings.schoolId);
+    if (school?.logoKey == null) return ok(null);
+    const file = await this.deps.files.get(school.logoKey);
+    return ok(file.ok ? file.value : null);
   }
 }
 

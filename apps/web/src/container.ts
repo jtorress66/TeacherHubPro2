@@ -354,6 +354,7 @@ import {
   SaveAdmissionSettings,
   NewApplicationLink,
   OpenApplicationForm,
+  ReadApplicationSchoolLogo,
   SubmitApplication,
   ListApplications,
   GetApplication,
@@ -707,6 +708,7 @@ export interface AppContainer {
   readonly saveAdmissionSettings: SaveAdmissionSettings;
   readonly newApplicationLink: NewApplicationLink;
   readonly openApplicationForm: OpenApplicationForm;
+  readonly readApplicationSchoolLogo: ReadApplicationSchoolLogo;
   readonly submitApplication: SubmitApplication;
   readonly listApplications: ListApplications;
   readonly getApplication: GetApplication;
@@ -1314,6 +1316,7 @@ export function createAppContainer(
     saveAdmissionSettings: new SaveAdmissionSettings(deps),
     newApplicationLink: new NewApplicationLink(deps),
     openApplicationForm: new OpenApplicationForm(deps),
+    readApplicationSchoolLogo: new ReadApplicationSchoolLogo(deps),
     submitApplication: new SubmitApplication(deps),
     listApplications: new ListApplications(deps),
     getApplication: new GetApplication(deps),
