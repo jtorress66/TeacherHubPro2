@@ -53,7 +53,7 @@ export const admissionsFr: AdmissionsMessages = {
     deleted: 'Demande supprimée.',
     retention:
       'Les demandes non acceptées sont supprimées 180 jours après la décision de l’école ; une fois les élèves inscrits, la demande est supprimée un an plus tard.',
-    formTitle: 'Demande d’inscription à {school}',
+    formTitle: 'Demande d’inscription en ligne',
     formIntro:
       'Merci de remplir tous les champs marqués d’un *. Votre demande est envoyée uniquement à l’école, qui l’utilise pour l’examiner.',
     requiredMark: '*',

@@ -36,9 +36,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     // A family opens the link in another browser. A form with gaps says what to fix.
     const visitor = await (await browser.newContext()).newPage();
     await visitor.goto(link);
-    await expect(visitor.getByRole('heading', { level: 1 })).toHaveText(
-      t('admissions.formTitle', { school }),
-    );
+    await expect(visitor.getByRole('heading', { level: 1 })).toHaveText(t('admissions.formTitle'));
+    await expect(visitor.getByTestId('application-school')).toHaveText(school);
     expect(
       await new AxeBuilder({ page: visitor }).withTags(['wcag2a', 'wcag2aa']).analyze(),
     ).toMatchObject({ violations: [] });

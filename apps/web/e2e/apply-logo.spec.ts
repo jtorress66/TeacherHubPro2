@@ -7,11 +7,24 @@ import { signUp } from './helpers.ts';
 const onePixelPng =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
+/** The logo with the school's name beside it, on one line, like a letterhead. */
 async function expectLogo(page: Page, school: string): Promise<void> {
   const logo = page.getByTestId('application-school-logo');
+  const name = page.getByTestId('application-school');
   await expect(logo).toBeVisible();
-  await expect(logo).toHaveAttribute('alt', school);
+  await expect(name).toHaveText(school);
+  // Decorative: the school's name is right beside it.
+  await expect(logo).toHaveAttribute('alt', '');
   expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const logoBox = await logo.boundingBox();
+  const nameBox = await name.boundingBox();
+  if (logoBox === null || nameBox === null) throw new Error('the header is not shown');
+  expect(nameBox.x).toBeGreaterThan(logoBox.x + logoBox.width - 1);
+  const nameMiddle = nameBox.y + nameBox.height / 2;
+  expect(nameMiddle).toBeGreaterThan(logoBox.y);
+  expect(nameMiddle).toBeLessThan(logoBox.y + logoBox.height);
+  const lineHeight = await name.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight));
+  expect(nameBox.height).toBeLessThan(lineHeight * 1.5);
 }
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
@@ -27,6 +40,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await family.goto(link);
     await expect(family.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(family.getByTestId('application-school-logo')).toHaveCount(0);
+    await expect(family.getByTestId('application-school')).toBeVisible();
 
     await page.goto(`/${locale}/app/settings`);
     await page.getByLabel(t('settings.logoFile')).setInputFiles({

@@ -25,16 +25,23 @@ export default async function ApplyPage(props: Props) {
   const { sent } = await props.searchParams;
   const form = await getAppContainer().openApplicationForm.execute({ code });
   const path = `/apply/${encodeURIComponent(code)}`;
-  const logo =
-    !form.ok || form.value.logoKey === null ? null : (
-      // A plain <img>: the logo comes from our own route, sized by CSS.
-      <img
-        src={`/api/school-logo/apply/${encodeURIComponent(code)}?v=${encodeURIComponent(form.value.logoKey)}`}
-        alt={form.value.schoolName}
-        className="application-school-logo"
-        data-testid="application-school-logo"
-      />
-    );
+  // The school's letterhead: its logo (when it has one) with its name beside it.
+  const letterhead = !form.ok ? null : (
+    <header className="application-school">
+      {form.value.logoKey === null ? null : (
+        // Decorative: the school's name is right beside it. The key changes with each upload.
+        <img
+          src={`/api/school-logo/apply/${encodeURIComponent(code)}?v=${encodeURIComponent(form.value.logoKey)}`}
+          alt=""
+          className="application-school-logo"
+          data-testid="application-school-logo"
+        />
+      )}
+      <p className="application-school-name" data-testid="application-school">
+        {form.value.schoolName}
+      </p>
+    </header>
+  );
 
   return (
     <main className="student-page stack application-page">
@@ -45,7 +52,7 @@ export default async function ApplyPage(props: Props) {
         </p>
       ) : sent === '1' ? (
         <section className="stack" aria-labelledby="sent-heading">
-          {logo}
+          {letterhead}
           <h1 id="sent-heading">{t('admissions.sentTitle')}</h1>
           <p className="notice" role="status">
             {t('admissions.sentText', { school: form.value.schoolName })}
@@ -53,8 +60,8 @@ export default async function ApplyPage(props: Props) {
         </section>
       ) : (
         <>
-          {logo}
-          <h1>{t('admissions.formTitle', { school: form.value.schoolName })}</h1>
+          {letterhead}
+          <h1>{t('admissions.formTitle')}</h1>
           {form.value.welcome === null ? null : (
             <p className="announcement-body">{form.value.welcome}</p>
           )}

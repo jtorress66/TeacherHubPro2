@@ -51,7 +51,7 @@ export const admissionsZh: AdmissionsMessages = {
     deleteLabel: '删除 {name} 的申请',
     deleted: '申请已删除。',
     retention: '未录取的申请会在学校作出决定 180 天后删除；学生注册入学后，申请会在一年后删除。',
-    formTitle: '申请就读 {school}',
+    formTitle: '在线申请',
     formIntro: '请填写所有标有 * 的项目。你的申请只会发送给学校，学校仅用它来审核申请。',
     requiredMark: '*',
     guardian1Heading: '家长或监护人',

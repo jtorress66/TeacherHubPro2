@@ -53,7 +53,7 @@ export const admissionsEs: AdmissionsMessages = {
     deleted: 'Solicitud eliminada.',
     retention:
       'Las solicitudes no aceptadas se eliminan 180 días después de la decisión de la escuela; cuando los estudiantes se matriculan, la solicitud se elimina al cabo de un año.',
-    formTitle: 'Solicitud para {school}',
+    formTitle: 'Solicitud en línea',
     formIntro:
       'Por favor, completa todos los campos marcados con *. Tu solicitud llega solo a la escuela, que la usa para revisarla.',
     requiredMark: '*',
