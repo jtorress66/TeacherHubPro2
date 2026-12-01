@@ -326,6 +326,11 @@ export const demoEs: DemoMessages = {
         text: 'Los directivos ven cómo usa la aplicación cada maestro y pueden activar o desactivar las funciones de IA y los avisos sobre estudiantes para toda la escuela.',
         alt: 'El resumen de la escuela con el uso por maestro y los interruptores para toda la escuela.',
       },
+      admissions: {
+        title: 'Solicitudes en línea',
+        text: 'Comparte un enlace y las familias solicitan en línea en su idioma: padres, dirección y cada hijo. Revisas cada solicitud, guardas notas que la familia nunca ve, y la aceptas o no.',
+        alt: 'Una solicitud con el estudiante, los padres y el estado y las notas de la escuela.',
+      },
       schoolUsers: {
         title: 'Administre los usuarios de su escuela',
         text: 'Asigne a maestros y administradores el rol adecuado, y pase una clase a otro maestro cuando alguien se va.',

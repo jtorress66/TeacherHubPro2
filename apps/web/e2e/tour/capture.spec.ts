@@ -7,6 +7,7 @@ import { quizPdf } from '../grading-helpers.ts';
 import { confirmEmail, password } from '../helpers.ts';
 import { postDocument, sendBack } from '../document-helpers.ts';
 import { replyToFamily, writeToTeacher } from '../message-helpers.ts';
+import { fillApplication, openApplications, setApplicationStatus } from '../admission-helpers.ts';
 import { fillLunchWeek, lunchWeek } from '../lunch-helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
 import { drawCards } from './tour-cards.ts';
@@ -597,10 +598,26 @@ async function connections(tour: Tour) {
   await take(tour, 'schoolSystems');
 }
 
+/** A family applies from the school's link; the school opens the application and notes it. */
+async function applyOnline(tour: Tour) {
+  const { page, locale, browser } = tour;
+  const link = await openApplications(page, locale);
+  const family = await windowFor(browser, locale, 'desktop');
+  const visitor = await family.newPage();
+  await fillApplication(visitor, locale, link, tour.words.applicant);
+  await family.close();
+  await page.goto(`/${locale}/app/applications`);
+  await page.getByTestId('application').first().getByRole('link').click();
+  await setApplicationStatus(page, locale, 'in_review', tour.words.applicant.staffNote);
+  await scrollTo(page, '#status-heading');
+  await take(tour, 'admissions', { focus: page.getByTestId('applicant').first() });
+}
+
 async function schools(tour: Tour) {
   const { page, t, locale } = tour;
   await page.goto(`/${locale}/app/school`);
   await take(tour, 'schoolOverview');
+  await applyOnline(tour);
   await page.goto(`/${locale}/app/admin`);
   await take(tour, 'schoolUsers');
   await page.goto(`/${locale}/app/approvals`);

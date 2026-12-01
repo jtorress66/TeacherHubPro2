@@ -324,6 +324,11 @@ export const demoDe: DemoMessages = {
         text: 'Die Schulleitung sieht, wie jede Lehrkraft die App nutzt, und kann KI-Funktionen und Schülerhinweise für die ganze Schule ein- oder ausschalten.',
         alt: 'Die Schulübersicht mit der Nutzung je Lehrkraft und schulweiten Schaltern.',
       },
+      admissions: {
+        title: 'Online-Anmeldungen',
+        text: 'Teilen Sie einen Link, und Familien melden sich online in ihrer Sprache an: Eltern, Adresse und jedes Kind. Sie prüfen jede Anmeldung, machen Notizen, die die Familie nie sieht, und nehmen an oder lehnen ab.',
+        alt: 'Eine Anmeldung mit dem Kind, den Eltern sowie Status und Notizen der Schule.',
+      },
       schoolUsers: {
         title: 'Die Nutzer Ihrer Schule verwalten',
         text: 'Geben Sie Lehrkräften und Administratoren die passende Rolle und übertragen Sie eine Klasse an eine andere Lehrkraft, wenn jemand die Schule verlässt.',

@@ -34,8 +34,10 @@ describe('migrations', () => {
 
   it('creates every table', async () => {
     expect(await tableNames()).toEqual([
+      'admission_settings',
       'ai_generations',
       'announcements',
+      'applications',
       'assignment_attachments',
       'assignments',
       'attendance_entries',
@@ -115,6 +117,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0048_admissions',
           '0047_family_messages',
           '0046_school_documents',
           '0045_lunch_menus',
@@ -218,10 +221,11 @@ describe('migrations', () => {
           '0045_lunch_menus',
           '0046_school_documents',
           '0047_family_messages',
+          '0048_admissions',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(73);
+    expect(await tableNames()).toHaveLength(75);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

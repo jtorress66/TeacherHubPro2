@@ -7,6 +7,7 @@ import { schoolNewsFr } from './school-news-fr.ts';
 import { lunchMenuFr } from './lunch-menu-fr.ts';
 import { documentsFr } from './documents-fr.ts';
 import { familyMessagesFr } from './family-messages-fr.ts';
+import { admissionsFr } from './admissions-fr.ts';
 import { marketingFr } from './marketing-fr.ts';
 
 export const fr: Messages = {
@@ -16,6 +17,7 @@ export const fr: Messages = {
   ...schoolNewsFr,
   ...documentsFr,
   ...familyMessagesFr,
+  ...admissionsFr,
   ...lunchMenuFr,
   ...frAppA,
   ...frAppB,

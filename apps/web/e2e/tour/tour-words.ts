@@ -1,4 +1,5 @@
 import type { Locale } from '@thp/i18n';
+import type { Applicant } from '../admission-helpers.ts';
 
 /** What the tour's teacher types, in each language, so every screenshot reads naturally. */
 export interface TourWords {
@@ -19,6 +20,8 @@ export interface TourWords {
   /** A family's message to the teacher, and the teacher's reply. */
   readonly familyQuestion: string;
   readonly teacherReply: string;
+  /** A made-up family applying online. */
+  readonly applicant: Applicant;
   /** Three students' accommodations, for the imported roster. */
   readonly needs: readonly [string, string, string];
 }
@@ -44,6 +47,19 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Hello! We have a dentist appointment on Thursday at 10. Can the morning work be done at home?',
     teacherReply:
       'Thanks for letting me know. I will send the worksheet home on Wednesday; it can come back on Friday.',
+    applicant: {
+      guardianFirst: 'Laura',
+      guardianLast: 'Bennett',
+      email: 'laura.bennett@example.com',
+      street: '42 Maple Street',
+      city: 'Springfield',
+      region: 'IL',
+      postalCode: '62704',
+      country: 'United States',
+      childFirst: 'Emma',
+      childLast: 'Bennett',
+      staffNote: 'Visit scheduled for Tuesday at 9.',
+    },
     needs: [
       'Extra time on tests; questions read aloud',
       'Preferential seating',
@@ -70,6 +86,19 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       '¡Hola! Tenemos cita con el dentista el jueves a las 10. ¿Se puede hacer en casa el trabajo de la mañana?',
     teacherReply:
       'Gracias por avisarme. Enviaré la hoja de trabajo a casa el miércoles; pueden devolverla el viernes.',
+    applicant: {
+      guardianFirst: 'María',
+      guardianLast: 'Rivera',
+      email: 'maria.rivera@example.com',
+      street: 'Calle Luna 12',
+      city: 'San Juan',
+      region: 'PR',
+      postalCode: '00901',
+      country: 'Puerto Rico',
+      childFirst: 'Luna',
+      childLast: 'Rivera',
+      staffNote: 'Visita programada para el martes a las 9.',
+    },
     needs: [
       'Tiempo adicional en pruebas; lectura en voz alta de las preguntas',
       'Ubicación preferencial en el salón',
@@ -96,6 +125,19 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Bonjour ! Nous avons rendez-vous chez le dentiste jeudi à 10 h. Le travail du matin peut-il être fait à la maison ?',
     teacherReply:
       'Merci de me prévenir. J’enverrai la fiche à la maison mercredi ; elle pourra revenir vendredi.',
+    applicant: {
+      guardianFirst: 'Claire',
+      guardianLast: 'Martin',
+      email: 'claire.martin@example.com',
+      street: '12 rue des Lilas',
+      city: 'Lyon',
+      region: 'Rhône',
+      postalCode: '69003',
+      country: 'France',
+      childFirst: 'Léa',
+      childLast: 'Martin',
+      staffNote: 'Visite prévue mardi à 9 h.',
+    },
     needs: [
       'Temps supplémentaire aux évaluations ; lecture des questions à voix haute',
       'Place près du tableau',
@@ -122,6 +164,19 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Olá! Temos dentista na quinta às 10h. As atividades da manhã podem ser feitas em casa?',
     teacherReply:
       'Obrigado por avisar. Vou mandar a folha de atividades para casa na quarta; ela pode voltar na sexta.',
+    applicant: {
+      guardianFirst: 'Ana',
+      guardianLast: 'Souza',
+      email: 'ana.souza@example.com',
+      street: 'Rua das Flores, 12',
+      city: 'Lisboa',
+      region: 'Lisboa',
+      postalCode: '1100-148',
+      country: 'Portugal',
+      childFirst: 'Beatriz',
+      childLast: 'Souza',
+      staffNote: 'Visita marcada para terça às 9h.',
+    },
     needs: [
       'Tempo extra nas provas; leitura das perguntas em voz alta',
       'Lugar preferencial na sala',
@@ -148,6 +203,19 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Hallo! Wir haben am Donnerstag um 10 Uhr einen Zahnarzttermin. Können die Aufgaben vom Vormittag zu Hause erledigt werden?',
     teacherReply:
       'Danke für die Nachricht. Ich gebe das Arbeitsblatt am Mittwoch mit; es kann am Freitag zurückkommen.',
+    applicant: {
+      guardianFirst: 'Julia',
+      guardianLast: 'Schneider',
+      email: 'julia.schneider@example.com',
+      street: 'Lindenstraße 12',
+      city: 'München',
+      region: 'Bayern',
+      postalCode: '80331',
+      country: 'Deutschland',
+      childFirst: 'Mia',
+      childLast: 'Schneider',
+      staffNote: 'Besuch am Dienstag um 9 Uhr vereinbart.',
+    },
     needs: [
       'Mehr Zeit bei Tests; Fragen werden vorgelesen',
       'Sitzplatz vorne',
@@ -174,6 +242,19 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       'Buongiorno! Abbiamo il dentista giovedì alle 10. Il lavoro della mattina si può fare a casa?',
     teacherReply:
       'Grazie per avermi avvisato. Manderò la scheda a casa mercoledì; potrà tornare venerdì.',
+    applicant: {
+      guardianFirst: 'Giulia',
+      guardianLast: 'Rossi',
+      email: 'giulia.rossi@example.com',
+      street: 'Via Roma 12',
+      city: 'Milano',
+      region: 'Lombardia',
+      postalCode: '20121',
+      country: 'Italia',
+      childFirst: 'Sofia',
+      childLast: 'Rossi',
+      staffNote: 'Visita fissata per martedì alle 9.',
+    },
     needs: [
       'Tempo aggiuntivo nelle verifiche; domande lette ad alta voce',
       'Posto in prima fila',
@@ -196,6 +277,19 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     slipTitle: '科学博物馆参观同意书',
     familyQuestion: '您好！我们星期四上午 10 点要去看牙医。上午的功课可以在家完成吗？',
     teacherReply: '谢谢告知。我星期三会把练习单带回家，星期五交回来就可以。',
+    applicant: {
+      guardianFirst: '丽',
+      guardianLast: '王',
+      email: 'wang.li@example.com',
+      street: '人民路 12 号',
+      city: '上海',
+      region: '上海',
+      postalCode: '200000',
+      country: '中国',
+      childFirst: '小雨',
+      childLast: '王',
+      staffNote: '已约好星期二上午 9 点参观。',
+    },
     needs: ['考试延长时间；题目朗读', '优先座位', '每 20 分钟短暂休息'],
   },
 };

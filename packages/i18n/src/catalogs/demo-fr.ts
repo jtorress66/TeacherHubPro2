@@ -325,6 +325,11 @@ export const demoFr: DemoMessages = {
         text: 'Les chefs d’établissement voient comment chaque enseignant utilise l’application et peuvent activer ou désactiver les fonctions IA et les signalements d’élèves pour toute l’école.',
         alt: 'La vue d’ensemble de l’école avec l’utilisation par enseignant et les réglages pour toute l’école.',
       },
+      admissions: {
+        title: 'Demandes d’inscription en ligne',
+        text: 'Partagez un lien, et les familles font leur demande en ligne dans leur langue : parents, adresse et chaque enfant. Vous examinez chaque demande, gardez des notes que la famille ne voit jamais, et l’acceptez ou la refusez.',
+        alt: 'Une demande avec l’élève, les parents, le statut et les notes de l’école.',
+      },
       schoolUsers: {
         title: 'Gérez les utilisateurs de l’école',
         text: 'Attribuez le bon rôle aux enseignants et aux administrateurs, et confiez une classe à un autre enseignant quand quelqu’un part.',

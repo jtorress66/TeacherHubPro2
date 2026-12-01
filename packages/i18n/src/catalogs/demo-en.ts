@@ -319,6 +319,11 @@ export const demoEn = {
         text: 'School leaders see how each teacher uses the app and can turn AI features and student flags on or off for the school.',
         alt: 'The school overview with usage by teacher and school-wide switches.',
       },
+      admissions: {
+        title: 'Online applications',
+        text: 'Share one link, and families apply online in their language: parents, home address and each child. You review each application, keep notes the family never sees, and accept or decline.',
+        alt: 'An application with the student, the parents and the school’s status and notes.',
+      },
       schoolUsers: {
         title: 'Manage your school’s users',
         text: 'Give teachers and administrators the right role, and move a class to another teacher when someone leaves.',

@@ -60,6 +60,8 @@ export class PostgresSchoolDeletionRepository implements SchoolDeletionRepositor
  * missing, so a new table cannot keep a deleted school's data.
  */
 export const schoolTables = [
+  'applications',
+  'admission_settings',
   'family_messages',
   'returned_forms',
   'school_documents',

@@ -323,6 +323,11 @@ export const demoIt: DemoMessages = {
         text: 'I dirigenti scolastici vedono come ogni insegnante usa l’app e possono attivare o disattivare per la scuola le funzioni IA e le segnalazioni sugli studenti.',
         alt: 'La panoramica della scuola con l’utilizzo per insegnante e le impostazioni per tutta la scuola.',
       },
+      admissions: {
+        title: 'Iscrizioni online',
+        text: 'Condividi un link e le famiglie fanno domanda online nella loro lingua: genitori, indirizzo e ogni figlio. Esamini ogni domanda, prendi note che la famiglia non vede mai, e la accetti o no.',
+        alt: 'Una domanda con lo studente, i genitori e lo stato e le note della scuola.',
+      },
       schoolUsers: {
         title: 'Gestisca gli utenti della scuola',
         text: 'Assegni a insegnanti e amministratori il ruolo giusto e passi una classe a un altro insegnante quando qualcuno lascia la scuola.',

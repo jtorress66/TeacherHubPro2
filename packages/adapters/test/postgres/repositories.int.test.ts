@@ -65,6 +65,8 @@ import {
   returnedFormRepositoryContract,
   returnedFormsParentDocument,
   familyMessageRepositoryContract,
+  admissionSettingsRepositoryContract,
+  applicationRepositoryContract,
   approvalLogReaderContract,
   auditLogContract,
   gamePlayRepositoryContract,
@@ -148,6 +150,14 @@ withParents(parentsFor.rosters, () => {
 
 withParents(parentsFor.school, () => {
   schoolEventRepositoryContract('PostgresSchoolEventRepository', () => repos.schoolEvents);
+});
+
+withParents(parentsFor.school, () => {
+  admissionSettingsRepositoryContract(
+    'PostgresAdmissionSettingsRepository',
+    () => repos.admissionSettings,
+  );
+  applicationRepositoryContract('PostgresApplicationRepository', () => repos.applications);
 });
 
 withParents(parentsFor.school, () => {
