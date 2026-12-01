@@ -197,6 +197,45 @@ export function announcementEmail(input: AnnouncementEmailInput, site = ''): Ema
   });
 }
 
+export interface ApplicationReceivedInput {
+  readonly language: Locale;
+  readonly schoolName: string;
+}
+
+/** Tells a family the school received their application; never what it says. */
+export function applicationReceivedEmail(input: ApplicationReceivedInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  return render({
+    locale: input.language,
+    subject: t('admissions.emailReceivedSubject', { school: input.schoolName }),
+    paragraphs: [t('admissions.emailReceivedBody', { school: input.schoolName })],
+    button: null,
+    footer: [],
+    signed: false,
+    site,
+  });
+}
+
+export interface ApplicationNoticeInput {
+  readonly language: Locale;
+  readonly schoolName: string;
+  readonly url: string;
+}
+
+/** Tells whoever runs the school a new application arrived, with where to read it. */
+export function applicationNoticeEmail(input: ApplicationNoticeInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  return render({
+    locale: input.language,
+    subject: t('admissions.emailNoticeSubject', { school: input.schoolName }),
+    paragraphs: [t('admissions.emailNoticeBody')],
+    button: { label: t('admissions.emailNoticeButton'), url: input.url },
+    footer: [],
+    signed: false,
+    site,
+  });
+}
+
 export interface FamilyMessageNoticeInput {
   readonly language: Locale;
   readonly className: string;
@@ -363,6 +402,8 @@ export function emailTemplates(site: string) {
     trialReminder: (input: TrialReminderEmailInput) => trialReminderEmail(input, site),
     weeklyUpdate: (input: WeeklyUpdateEmailInput) => weeklyUpdateEmail(input, site),
     announcement: (input: AnnouncementEmailInput) => announcementEmail(input, site),
+    applicationReceived: (input: ApplicationReceivedInput) => applicationReceivedEmail(input, site),
+    applicationNotice: (input: ApplicationNoticeInput) => applicationNoticeEmail(input, site),
     familyMessageNotice: (input: FamilyMessageNoticeInput) => familyMessageNoticeEmail(input, site),
     familyReplyNotice: (input: FamilyReplyNoticeInput) => familyReplyNoticeEmail(input, site),
     setPassword: (input: SetPasswordEmailInput) => setPasswordEmail(input, site),

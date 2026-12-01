@@ -21,6 +21,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
   const app = getAppContainer();
   const readyPrep = await app.countReadyPrepBatches.execute({ actor: user });
   const unreadMessages = await app.countUnreadFamilyMessages.execute({ actor: user });
+  const newApplications = await app.countNewApplications.execute({ actor: user });
   const canInvite = await app.getInvitePage.isOpenTo(user);
   const managesSchool = await app.getSchoolOverview.isOpenTo(user);
   const deletion = await app.getSchoolDeletion.execute({ actor: user });
@@ -87,6 +88,12 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
           : []),
         ...(managesSchool
           ? [
+              {
+                href: `${base}/applications`,
+                label: t('admissions.navLink'),
+                icon: 'applications' as const,
+                badge: newApplications,
+              },
               {
                 href: `${base}/school`,
                 label: t('nav.schoolOverview'),

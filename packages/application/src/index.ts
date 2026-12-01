@@ -685,3 +685,15 @@ export {
   type ConversationRow,
   type FamilyViewMessage,
 } from './messages/family-messages.ts';
+export {
+  CountNewApplications,
+  GetAdmissionSetup,
+  GetApplication,
+  ListApplications,
+  NewApplicationLink,
+  OpenApplicationForm,
+  SaveAdmissionSettings,
+  SubmitApplication,
+  UpdateApplication,
+  type ApplicationFormView,
+} from './admissions/admissions.ts';

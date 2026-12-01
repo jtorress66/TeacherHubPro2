@@ -10,6 +10,8 @@ import {
   PostAnnouncement,
   PostSchoolDocument,
   ReplyToFamily,
+  SaveAdmissionSettings,
+  SubmitApplication,
   SendFamilyMessage,
   UploadReturnedForm,
   SaveLunchWeek,
@@ -389,6 +391,93 @@ describe('ExportSchoolData', () => {
     ]);
   });
 
+  it('includes applications, one row per child applying', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    const { code } = valueOf(
+      await new SaveAdmissionSettings(world).execute({
+        actor: room.actor,
+        enabled: true,
+        grades: ['K'],
+        schoolYears: ['2027-2028'],
+        welcome: '',
+      }),
+    );
+    const guardian = {
+      firstName: 'María',
+      middleName: '',
+      lastName: 'Rivera',
+      email: 'maria@example.com',
+      emailConfirm: 'maria@example.com',
+      cellPhone: '787-555-0100',
+      workPhone: '',
+    };
+    const child = {
+      firstName: 'Luna',
+      middleName: '',
+      lastName: 'Rivera',
+      birthdate: '2021-05-04',
+      gender: '',
+      grade: 'K',
+      schoolYear: '2027-2028',
+      currentSchool: '',
+      interests: '',
+    };
+    valueOf(
+      await new SubmitApplication(world).execute({
+        code,
+        address: null,
+        language: 'es',
+        trap: '',
+        form: {
+          guardian1: guardian,
+          guardian2: {
+            ...guardian,
+            firstName: '',
+            lastName: '',
+            email: '',
+            emailConfirm: '',
+            cellPhone: '',
+          },
+          address: {
+            street: 'Calle Luna 12',
+            city: 'San Juan',
+            region: 'PR',
+            postalCode: '00901',
+            country: 'Puerto Rico',
+            homePhone: '787-555-0101',
+          },
+          students: [child, { ...child, firstName: 'Sol', birthdate: '2022-02-02' }],
+          heardFrom: 'friend',
+          heardDetails: '',
+          notes: 'Two siblings',
+          consent: true,
+        },
+      }),
+    );
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.applications).toEqual([
+      {
+        submittedAt: world.clock.now(),
+        status: 'new',
+        guardian: 'María Rivera',
+        email: 'maria@example.com',
+        phone: '787-555-0100',
+        secondGuardian: null,
+        address: 'Calle Luna 12, San Juan, PR 00901, Puerto Rico',
+        student: 'Luna Rivera',
+        birthdate: '2021-05-04',
+        grade: 'K',
+        schoolYear: '2027-2028',
+        notes: 'Two siblings',
+        staffNotes: null,
+      },
+      expect.objectContaining({ student: 'Sol Rivera', birthdate: '2022-02-02' }),
+    ]);
+  });
+
   it('never includes another school’s data', async () => {
     const world = makeWorld();
     const mine = await gradedClass(world);
@@ -412,6 +501,7 @@ describe('ExportSchoolData', () => {
     expect(data.returns).toEqual([]);
     expect(data.files).toEqual([]);
     expect(data.messages).toEqual([]);
+    expect(data.applications).toEqual([]);
   });
 
   it('is open to the school’s admins and refused to its other teachers', async () => {

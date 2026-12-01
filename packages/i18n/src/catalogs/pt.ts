@@ -5,6 +5,7 @@ import { schoolNewsPt } from './school-news-pt.ts';
 import { lunchMenuPt } from './lunch-menu-pt.ts';
 import { documentsPt } from './documents-pt.ts';
 import { familyMessagesPt } from './family-messages-pt.ts';
+import { admissionsPt } from './admissions-pt.ts';
 import { marketingPt } from './marketing-pt.ts';
 import { ptAppA } from './pt-app-a.ts';
 import { ptAppB } from './pt-app-b.ts';
@@ -16,6 +17,7 @@ export const pt: Messages = {
   ...schoolNewsPt,
   ...documentsPt,
   ...familyMessagesPt,
+  ...admissionsPt,
   ...lunchMenuPt,
   ...ptAppA,
   ...ptAppB,

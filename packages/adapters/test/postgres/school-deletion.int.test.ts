@@ -1,6 +1,8 @@
 import { sql } from 'kysely';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import {
+  createAdmissionSettings,
+  createApplication,
   createFamilyMessage,
   createLunchDay,
   createReturnedForm,
@@ -18,6 +20,7 @@ import {
   type GradeCategoryId,
   type GradeId,
   type LessonPlanId,
+  type ApplicationId,
   type FamilyMessageId,
   type LocalDate,
   type ReturnedFormId,
@@ -149,6 +152,63 @@ async function seed(schoolId: SchoolId): Promise<void> {
     sentAt: new Date('2026-11-30T00:00:00Z'),
   });
   if (note.ok) await repos.familyMessages.save(note.value);
+  const admission = createAdmissionSettings({
+    schoolId,
+    enabled: true,
+    code: id('apply'),
+    grades: ['K'],
+    schoolYears: ['2027-2028'],
+    welcome: null,
+    updatedAt: new Date('2026-11-30T00:00:00Z'),
+  });
+  if (admission.ok) {
+    await repos.admissionSettings.save(admission.value);
+    const guardian = {
+      firstName: 'Ana',
+      middleName: '',
+      lastName: 'Ruiz',
+      email: 'ana@example.com',
+      emailConfirm: 'ana@example.com',
+      cellPhone: '',
+      workPhone: '',
+    };
+    const applied = createApplication({
+      id: id('application') as ApplicationId,
+      settings: admission.value,
+      form: {
+        guardian1: guardian,
+        guardian2: { ...guardian, firstName: '', lastName: '', email: '', emailConfirm: '' },
+        address: {
+          street: 'Calle 1',
+          city: 'Ponce',
+          region: 'PR',
+          postalCode: '00716',
+          country: 'Puerto Rico',
+          homePhone: '787-555-0102',
+        },
+        students: [
+          {
+            firstName: 'Leo',
+            middleName: '',
+            lastName: 'Ruiz',
+            birthdate: '2021-01-01',
+            gender: '',
+            grade: 'K',
+            schoolYear: '2027-2028',
+            currentSchool: '',
+            interests: '',
+          },
+        ],
+        heardFrom: '',
+        heardDetails: '',
+        notes: '',
+        consent: true,
+      },
+      language: 'es',
+      submittedAt: new Date('2026-11-30T00:00:00Z'),
+    });
+    if (applied.ok) await repos.applications.save(applied.value);
+  }
   if (form.ok && signed.ok) {
     await repos.schoolDocuments.save(form.value);
     await repos.returnedForms.save(signed.value);

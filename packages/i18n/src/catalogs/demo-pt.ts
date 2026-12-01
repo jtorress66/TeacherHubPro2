@@ -323,6 +323,11 @@ export const demoPt: DemoMessages = {
         text: 'Os gestores escolares veem como cada professor usa o aplicativo e podem ligar ou desligar as funções de IA e os alertas sobre alunos para toda a escola.',
         alt: 'A visão geral da escola com o uso por professor e as opções para toda a escola.',
       },
+      admissions: {
+        title: 'Inscrições online',
+        text: 'Compartilhe um link e as famílias se inscrevem online no seu idioma: pais, endereço e cada filho. Você analisa cada pedido, guarda observações que a família nunca vê, e aceita ou não.',
+        alt: 'Um pedido com o aluno, os pais e a situação e as observações da escola.',
+      },
       schoolUsers: {
         title: 'Gerencie os usuários da sua escola',
         text: 'Dê a professores e administradores o papel certo e passe uma turma para outro professor quando alguém sai.',

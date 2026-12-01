@@ -2473,3 +2473,44 @@ progress {
   margin-left: auto;
   border-left: 3px solid var(--accent);
 }
+
+/* Online applications: each part of the form in its own box, details as label and value. */
+.application-part {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.application-part legend {
+  padding: 0 0.35rem;
+  font-weight: 700;
+}
+
+.application-link code {
+  word-break: break-all;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+}
+
+/* The robots' trap: off screen for people, still in the page for robots. */
+.trap-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -346,6 +346,15 @@ import {
   GetFamilyConversation,
   ReplyToFamily,
   CountUnreadFamilyMessages,
+  GetAdmissionSetup,
+  SaveAdmissionSettings,
+  NewApplicationLink,
+  OpenApplicationForm,
+  SubmitApplication,
+  ListApplications,
+  GetApplication,
+  UpdateApplication,
+  CountNewApplications,
   RemoveCurriculumGuide,
   UploadCurriculumGuide,
   SetSchoolFeatures,
@@ -684,6 +693,15 @@ export interface AppContainer {
   readonly getFamilyConversation: GetFamilyConversation;
   readonly replyToFamily: ReplyToFamily;
   readonly countUnreadFamilyMessages: CountUnreadFamilyMessages;
+  readonly getAdmissionSetup: GetAdmissionSetup;
+  readonly saveAdmissionSettings: SaveAdmissionSettings;
+  readonly newApplicationLink: NewApplicationLink;
+  readonly openApplicationForm: OpenApplicationForm;
+  readonly submitApplication: SubmitApplication;
+  readonly listApplications: ListApplications;
+  readonly getApplication: GetApplication;
+  readonly updateApplication: UpdateApplication;
+  readonly countNewApplications: CountNewApplications;
   readonly uploadCurriculumGuide: UploadCurriculumGuide;
   readonly removeCurriculumGuide: RemoveCurriculumGuide;
   /** Packs the school data download into one ZIP file. */
@@ -1275,6 +1293,15 @@ export function createAppContainer(
     getFamilyConversation: new GetFamilyConversation(deps),
     replyToFamily: new ReplyToFamily(deps),
     countUnreadFamilyMessages: new CountUnreadFamilyMessages(deps),
+    getAdmissionSetup: new GetAdmissionSetup(deps),
+    saveAdmissionSettings: new SaveAdmissionSettings(deps),
+    newApplicationLink: new NewApplicationLink(deps),
+    openApplicationForm: new OpenApplicationForm(deps),
+    submitApplication: new SubmitApplication(deps),
+    listApplications: new ListApplications(deps),
+    getApplication: new GetApplication(deps),
+    updateApplication: new UpdateApplication(deps),
+    countNewApplications: new CountNewApplications(deps),
     uploadCurriculumGuide: new UploadCurriculumGuide(deps),
     removeCurriculumGuide: new RemoveCurriculumGuide(deps),
     zipFiles: new JsZipWriter(),

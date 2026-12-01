@@ -48,6 +48,7 @@ export default async function DashboardPage(props: LocaleParams) {
   const today = localDateIn(new Date(), timeZone);
   const lunchWeek = await app.getLunchWeek.execute({ actor: user, week: today });
   const toReview = await app.countReturnsToReview.execute({ actor: user });
+  const newApplications = await app.countNewApplications.execute({ actor: user });
   const todaysLunch = lunchWeek.ok
     ? (lunchWeek.value.days.find((day) => day.date === today) ?? null)
     : null;
@@ -86,6 +87,14 @@ export default async function DashboardPage(props: LocaleParams) {
       <OnboardingChecklist locale={locale} state={onboarding} />
       {ownClasses.length === 0 ? <SampleClassOffer locale={locale} /> : null}
       <WelcomeTour locale={locale} />
+      {newApplications === 0 ? null : (
+        <p className="card prep-ready" data-testid="new-applications">
+          {t('admissions.newCount', { count: newApplications })}{' '}
+          <Link className="button" href={`${base}/app/applications`}>
+            {t('admissions.navLink')}
+          </Link>
+        </p>
+      )}
       {toReview === 0 ? null : (
         <p className="card prep-ready" data-testid="returns-to-review">
           {t('documents.toReview', { count: toReview })}{' '}

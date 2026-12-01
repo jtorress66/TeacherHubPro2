@@ -820,6 +820,27 @@ export interface FamilyMessagesTable {
   read_at: Date | null;
 }
 
+export interface AdmissionSettingsTable {
+  school_id: string;
+  enabled: boolean;
+  code: string;
+  grades: Json;
+  school_years: Json;
+  welcome: string | null;
+  updated_at: Date;
+}
+
+export interface ApplicationsTable {
+  id: string;
+  school_id: string;
+  status: string;
+  answers: Json;
+  language: string;
+  submitted_at: Date;
+  decided_at: Date | null;
+  staff_notes: string | null;
+}
+
 export interface Database {
   schools: SchoolsTable;
   users: UsersTable;
@@ -894,4 +915,6 @@ export interface Database {
   school_documents: SchoolDocumentsTable;
   returned_forms: ReturnedFormsTable;
   family_messages: FamilyMessagesTable;
+  admission_settings: AdmissionSettingsTable;
+  applications: ApplicationsTable;
 }

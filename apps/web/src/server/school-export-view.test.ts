@@ -98,6 +98,23 @@ const data: SchoolExport = {
       emailed: false,
     },
   ],
+  applications: [
+    {
+      submittedAt: new Date('2026-09-05T14:05:00Z'),
+      status: 'in_review',
+      guardian: 'María Rivera',
+      email: 'maria@example.com',
+      phone: '787-555-0100',
+      secondGuardian: null,
+      address: 'Calle Luna 12, San Juan, PR 00901, Puerto Rico',
+      student: 'Luna Rivera',
+      birthdate: '2021-05-04' as LocalDate,
+      grade: 'PK',
+      schoolYear: '2027-2028',
+      notes: null,
+      staffNotes: 'Tour on Monday',
+    },
+  ],
   messages: [
     {
       className: 'Ciencias 5',
@@ -182,6 +199,7 @@ describe('schoolExportFiles', () => {
       'documents.csv',
       'returned-forms.csv',
       'messages.csv',
+      'applications.csv',
       'documents/Field trip (doc-1)/slip.pdf',
       'returned-forms/Ciencias 5/Ben Acosta/Field trip (ret-1) signed.jpg',
     ]);
@@ -199,6 +217,11 @@ describe('schoolExportFiles', () => {
       'Class,Student,From,Sent by,Message,Sent',
       'Ciencias 5,Ben Acosta,Family,,Ben is sick.,2026-09-04 10:05',
       'Ciencias 5,Ben Acosta,School,Ana López,Get well soon!,2026-09-04 11:05',
+      '',
+    ]);
+    expect(lines(file('applications.csv'))).toEqual([
+      'Sent,Status,Parent or guardian,Email,Phone,Second parent or guardian,Home address,Student,Birthdate,Grade,School year,Family notes,School notes',
+      '2026-09-05 10:05,In review,María Rivera,maria@example.com,787-555-0100,,"Calle Luna 12, San Juan, PR 00901, Puerto Rico",Luna Rivera,2021-05-04,Pre-K,2027-2028,,Tour on Monday',
       '',
     ]);
     expect(files.find((f) => f.name.endsWith('signed.jpg'))).toEqual({

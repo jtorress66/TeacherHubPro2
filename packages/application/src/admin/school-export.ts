@@ -14,6 +14,8 @@ import {
   type SchoolEventKind,
   type ReturnStatus,
   type MessageSide,
+  type AdmissionGrade,
+  type ApplicationStatus,
   type Result,
   type Role,
   type Student,
@@ -32,6 +34,7 @@ import type {
   SchoolDocumentRepository,
   ReturnedFormRepository,
   FamilyMessageRepository,
+  ApplicationRepository,
   FileStore,
   GradeCategoryRepository,
   GradeRepository,
@@ -108,6 +111,22 @@ export interface SchoolExport {
     title: string;
     body: string;
     emailed: boolean;
+  }[];
+  /** Applications from families, oldest first, one row per child applying. */
+  readonly applications: readonly {
+    submittedAt: Date;
+    status: ApplicationStatus;
+    guardian: string;
+    email: string;
+    phone: string | null;
+    secondGuardian: string | null;
+    address: string;
+    student: string;
+    birthdate: LocalDate;
+    grade: AdmissionGrade;
+    schoolYear: string;
+    notes: string | null;
+    staffNotes: string | null;
   }[];
   /** The messages between families and teachers, oldest first; author null is the family. */
   readonly messages: readonly {
@@ -189,6 +208,7 @@ export interface ExportSchoolDataDeps {
   readonly schoolDocuments: SchoolDocumentRepository;
   readonly returnedForms: ReturnedFormRepository;
   readonly familyMessages: FamilyMessageRepository;
+  readonly applications: ApplicationRepository;
   readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
@@ -245,6 +265,7 @@ export class ExportSchoolData {
       returns: [],
       files: [],
       messages: [],
+      applications: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
         .map(({ subject, grade, title, sourceName, text }) => ({
@@ -258,6 +279,31 @@ export class ExportSchoolData {
     const teacherName = new Map(users.map((user) => [user.id, user.name]));
     await this.addNews(tables, actor, teacherName);
     await this.addDocuments(tables, actor, teacherName);
+    for (const application of [
+      ...(await this.deps.applications.listBySchool(actor.schoolId)),
+    ].reverse()) {
+      const [first, second] = application.guardians;
+      const name = (person: { firstName: string; lastName: string }) =>
+        `${person.firstName} ${person.lastName}`;
+      const home = application.address;
+      for (const student of application.students) {
+        tables.applications.push({
+          submittedAt: application.submittedAt,
+          status: application.status,
+          guardian: first === undefined ? '' : name(first),
+          email: first?.email ?? '',
+          phone: first?.cellPhone ?? first?.workPhone ?? null,
+          secondGuardian: second === undefined ? null : `${name(second)} (${second.email})`,
+          address: `${home.street}, ${home.city}, ${home.region} ${home.postalCode}, ${home.country}`,
+          student: name(student),
+          birthdate: student.birthdate,
+          grade: student.grade,
+          schoolYear: student.schoolYear,
+          notes: application.notes,
+          staffNotes: application.staffNotes,
+        });
+      }
+    }
     for (const cls of classes) {
       tables.classes.push({
         name: cls.name,

@@ -1,0 +1,248 @@
+import { describe, expect, it } from 'vitest';
+import type { SchoolId } from '../shared/ids.ts';
+import { valueOf } from '../test-support.ts';
+import {
+  changeApplicationStatus,
+  createAdmissionSettings,
+  createApplication,
+  maxApplicants,
+  type AdmissionSettings,
+  type ApplicationForm,
+  type ApplicationId,
+} from './admissions.ts';
+
+const schoolId = 'school-1' as SchoolId;
+const at = new Date('2026-12-01T15:00:00Z');
+
+const settings: AdmissionSettings = valueOf(
+  createAdmissionSettings({
+    schoolId,
+    enabled: true,
+    code: 'k7f3abc',
+    grades: ['PK', 'K', '1'],
+    schoolYears: ['2027-2028'],
+    welcome: '  Thank you for your interest! ',
+    updatedAt: at,
+  }),
+);
+
+const student = {
+  firstName: 'Luna',
+  middleName: '',
+  lastName: 'Rivera',
+  birthdate: '2021-05-04',
+  gender: 'female',
+  grade: 'PK',
+  schoolYear: '2027-2028',
+  currentSchool: '',
+  interests: 'Drawing',
+};
+
+const form = (overrides: Partial<ApplicationForm> = {}): ApplicationForm => ({
+  guardian1: {
+    firstName: ' María ',
+    middleName: '',
+    lastName: 'Rivera',
+    email: 'maria@example.com',
+    emailConfirm: 'maria@example.com',
+    cellPhone: '787-555-0100',
+    workPhone: '',
+  },
+  guardian2: {
+    firstName: '',
+    middleName: '',
+    lastName: '',
+    email: '',
+    emailConfirm: '',
+    cellPhone: '',
+    workPhone: '',
+  },
+  address: {
+    street: 'Calle Luna 12',
+    city: 'San Juan',
+    region: 'PR',
+    postalCode: '00901',
+    country: 'Puerto Rico',
+    homePhone: '787-555-0101',
+  },
+  students: [student],
+  heardFrom: 'friend',
+  heardDetails: 'The Ortiz family',
+  notes: '',
+  consent: true,
+  ...overrides,
+});
+
+const apply = (overrides: Partial<ApplicationForm> = {}) =>
+  createApplication({
+    id: 'app-1' as ApplicationId,
+    settings,
+    form: form(overrides),
+    language: 'es',
+    submittedAt: at,
+  });
+
+describe('admission settings', () => {
+  it('keeps the grades and school years offered, and a trimmed welcome', () => {
+    expect(settings).toEqual({
+      schoolId,
+      enabled: true,
+      code: 'k7f3abc',
+      grades: ['PK', 'K', '1'],
+      schoolYears: ['2027-2028'],
+      welcome: 'Thank you for your interest!',
+      updatedAt: at,
+    });
+  });
+
+  it('needs at least one grade and one school year like 2027-2028', () => {
+    const base = { schoolId, enabled: true, code: 'c', welcome: '', updatedAt: at };
+    expect(createAdmissionSettings({ ...base, grades: [], schoolYears: ['2027-2028'] })).toEqual({
+      ok: false,
+      error: { field: 'grades', code: 'required' },
+    });
+    expect(
+      createAdmissionSettings({ ...base, grades: ['13'], schoolYears: ['2027-2028'] }),
+    ).toEqual({ ok: false, error: { field: 'grades', code: 'invalid_format' } });
+    expect(createAdmissionSettings({ ...base, grades: ['K'], schoolYears: ['2027-2029'] })).toEqual(
+      {
+        ok: false,
+        error: { field: 'schoolYears', code: 'invalid_format' },
+      },
+    );
+    expect(createAdmissionSettings({ ...base, grades: ['K'], schoolYears: [] })).toEqual({
+      ok: false,
+      error: { field: 'schoolYears', code: 'required' },
+    });
+  });
+});
+
+describe('createApplication', () => {
+  it('keeps a new application with trimmed fields; a blank second guardian is none', () => {
+    const made = valueOf(apply());
+    expect(made).toMatchObject({
+      id: 'app-1',
+      schoolId,
+      status: 'new',
+      language: 'es',
+      submittedAt: at,
+      decidedAt: null,
+      staffNotes: null,
+      heardFrom: 'friend',
+      heardDetails: 'The Ortiz family',
+      notes: null,
+    });
+    expect(made.guardians).toEqual([
+      {
+        firstName: 'María',
+        middleName: null,
+        lastName: 'Rivera',
+        email: 'maria@example.com',
+        cellPhone: '787-555-0100',
+        workPhone: null,
+      },
+    ]);
+    expect(made.students).toEqual([
+      {
+        firstName: 'Luna',
+        middleName: null,
+        lastName: 'Rivera',
+        birthdate: '2021-05-04',
+        gender: 'female',
+        grade: 'PK',
+        schoolYear: '2027-2028',
+        currentSchool: null,
+        interests: 'Drawing',
+      },
+    ]);
+  });
+
+  it('names the field that needs fixing', () => {
+    const g1 = form().guardian1;
+    expect(apply({ guardian1: { ...g1, firstName: '' } })).toEqual({
+      ok: false,
+      error: { field: 'guardian1.firstName', code: 'required' },
+    });
+    expect(apply({ guardian1: { ...g1, emailConfirm: 'maria@exampel.com' } })).toEqual({
+      ok: false,
+      error: { field: 'guardian1.emailConfirm', code: 'not_allowed' },
+    });
+    expect(apply({ guardian2: { ...form().guardian2, firstName: 'José' } })).toEqual({
+      ok: false,
+      error: { field: 'guardian2.lastName', code: 'required' },
+    });
+    expect(apply({ address: { ...form().address, homePhone: 'call me' } })).toEqual({
+      ok: false,
+      error: { field: 'address.homePhone', code: 'invalid_format' },
+    });
+    expect(apply({ consent: false })).toEqual({
+      ok: false,
+      error: { field: 'consent', code: 'required' },
+    });
+  });
+
+  it('takes only the grades and school years the school offers, and real birthdates', () => {
+    expect(apply({ students: [{ ...student, grade: '5' }] })).toEqual({
+      ok: false,
+      error: { field: 'students.0.grade', code: 'not_allowed' },
+    });
+    expect(apply({ students: [student, { ...student, schoolYear: '2026-2027' }] })).toEqual({
+      ok: false,
+      error: { field: 'students.1.schoolYear', code: 'not_allowed' },
+    });
+    expect(apply({ students: [{ ...student, birthdate: '2027-01-01' }] })).toEqual({
+      ok: false,
+      error: { field: 'students.0.birthdate', code: 'out_of_range' },
+    });
+    expect(apply({ students: [{ ...student, gender: 'robot' }] })).toEqual({
+      ok: false,
+      error: { field: 'students.0.gender', code: 'invalid_format' },
+    });
+  });
+
+  it('takes one to five students', () => {
+    expect(apply({ students: [] })).toEqual({
+      ok: false,
+      error: { field: 'students', code: 'required' },
+    });
+    expect(apply({ students: Array.from({ length: maxApplicants + 1 }, () => student) })).toEqual({
+      ok: false,
+      error: { field: 'students', code: 'too_long' },
+    });
+  });
+
+  it('refuses a school that is not taking applications', () => {
+    expect(
+      createApplication({
+        id: 'app-1' as ApplicationId,
+        settings: { ...settings, enabled: false },
+        form: form(),
+        language: 'en',
+        submittedAt: at,
+      }),
+    ).toEqual({ ok: false, error: { field: 'school', code: 'not_allowed' } });
+  });
+});
+
+describe('changeApplicationStatus', () => {
+  it('records when an application is decided, and keeps staff notes', () => {
+    const later = new Date('2026-12-05T10:00:00Z');
+    const made = valueOf(apply());
+    expect(
+      valueOf(changeApplicationStatus(made, 'in_review', '  Call on Monday ', later)),
+    ).toMatchObject({
+      status: 'in_review',
+      decidedAt: null,
+      staffNotes: 'Call on Monday',
+    });
+    expect(valueOf(changeApplicationStatus(made, 'declined', '', later))).toMatchObject({
+      status: 'declined',
+      decidedAt: later,
+      staffNotes: null,
+    });
+    expect(changeApplicationStatus(made, 'lost', '', later)).toEqual({
+      ok: false,
+      error: { field: 'status', code: 'invalid_format' },
+    });
+  });
+});

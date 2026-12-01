@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   announcementEmail,
+  applicationNoticeEmail,
+  applicationReceivedEmail,
   familyMessageNoticeEmail,
   familyReplyNoticeEmail,
   confirmEmailEmail,
@@ -65,6 +67,24 @@ describe('trialReminderEmail', () => {
       trialReminderEmail({ language: 'es', name: 'Juan', daysLeft: 1, billingUrl: 'https://x' })
         .subject,
     ).toBe('Su prueba de TeacherHubPro termina hoy');
+  });
+});
+
+describe('application emails', () => {
+  it('tells the family, in their language, that the school received the application', () => {
+    const mail = applicationReceivedEmail({ language: 'es', schoolName: 'Escuela Luna' });
+    expect(mail.subject).toContain('Escuela Luna');
+    expect(mail.html).toContain('lang="es"');
+  });
+
+  it('tells the school a new application arrived, with a link to read it', () => {
+    const mail = applicationNoticeEmail({
+      language: 'en',
+      schoolName: 'Escuela Luna',
+      url: 'https://teacherhubpro.com/en/app/applications/a1',
+    });
+    expect(mail.subject).toContain('Escuela Luna');
+    expect(mail.html).toContain('https://teacherhubpro.com/en/app/applications/a1');
   });
 });
 
