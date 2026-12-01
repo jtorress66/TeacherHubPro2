@@ -17,4 +17,9 @@ export interface ApplicationRepository {
   /** Newest first. */
   listBySchool(schoolId: SchoolId): Promise<readonly Application[]>;
   remove(schoolId: SchoolId, id: ApplicationId): Promise<void>;
+  /**
+   * Every school's applications that are due to be deleted: declined before `declinedBefore`, or
+   * enrolled before `enrolledBefore`.
+   */
+  listExpired(declinedBefore: Date, enrolledBefore: Date): Promise<readonly Application[]>;
 }

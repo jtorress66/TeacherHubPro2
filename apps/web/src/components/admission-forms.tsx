@@ -11,6 +11,7 @@ import {
 } from '@thp/domain';
 import { createTranslator, type Locale, type Translate } from '@thp/i18n';
 import {
+  enrollApplicantAction,
   saveAdmissionSettingsAction,
   submitApplicationAction,
   updateApplicationAction,
@@ -435,6 +436,7 @@ export function PublicApplicationForm({
         <label htmlFor="website">{t('admissions.trap')}</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
+      <p className="hint">{t('admissions.retention')}</p>
       <div className="field">
         <label className="checkbox">
           <input
@@ -504,6 +506,50 @@ export function ApplicationStatusForm({
       />
       <div>
         <Submit label={t('admissions.update')} />
+      </div>
+    </form>
+  );
+}
+
+/** Chooses a class for each child of an accepted application, then adds them to the rosters. */
+export function EnrollForm({
+  locale,
+  applicationId,
+  applicants,
+  classes,
+}: {
+  readonly locale: Locale;
+  readonly applicationId: string;
+  /** The children's names, in the application's order. */
+  readonly applicants: readonly string[];
+  readonly classes: readonly Option[];
+}) {
+  const t = createTranslator(locale);
+  const [state, action] = useActionState(enrollApplicantAction, initial);
+  const sent = prefill(state.values);
+  return (
+    <form
+      action={action}
+      className="stack"
+      noValidate
+      aria-label={t('admissions.enrollHeading')}
+      key={`${String(state.version ?? 0)}-${sent.key}`}
+    >
+      <Hidden values={{ locale, applicationId }} />
+      <FormAlert message={state.errors?.form} />
+      <p className="hint">{t('admissions.enrollHint')}</p>
+      {applicants.map((name, index) => (
+        <Select
+          key={index}
+          id={`placement-${String(index)}`}
+          name="placement"
+          label={t('admissions.enrollClass', { name })}
+          empty={t('admissions.dontEnroll')}
+          options={classes}
+        />
+      ))}
+      <div>
+        <Submit label={t('admissions.enroll')} />
       </div>
     </form>
   );

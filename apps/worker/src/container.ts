@@ -64,6 +64,7 @@ import {
   SweepOldChats,
   DeleteDueSchools,
   EraseEndedSampleSchools,
+  EraseExpiredApplications,
   SkipUndeliverableMail,
   SendTrialReminders,
   SweepStaleJobs,
@@ -261,6 +262,7 @@ export function createJobRunner(
   const sweepChats = new SweepOldChats({ chatSessions: repos.chatSessions, clock });
   const deleteSchools = new DeleteDueSchools({ ...repos, clock });
   const eraseSamples = new EraseEndedSampleSchools({ ...repos, clock });
+  const eraseApplications = new EraseExpiredApplications({ ...repos, clock });
   const runJobs = new RunNextJob({ jobs, handlers });
   return {
     runNext: {
@@ -271,13 +273,14 @@ export function createJobRunner(
     },
     /**
      * Once a minute: stale jobs, old chats, schools whose deletion hold is over, sample schools
-     * that have ended, then trial reminders (each goes out once, when mail reaches people).
+     * that have ended, applications past their keeping time, then trial reminders (each goes out once, when mail reaches people).
      */
     housekeeping: async () => {
       const swept = await sweep.execute();
       await sweepChats.execute();
       await deleteSchools.execute();
       await eraseSamples.execute();
+      await eraseApplications.execute();
       if (mail.delivers) await reminders.execute();
       return swept;
     },

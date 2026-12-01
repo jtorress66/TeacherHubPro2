@@ -16,6 +16,10 @@ export const maxApplicants = 5;
 export const maxSchoolYears = 5;
 export const maxWelcomeLength = 500;
 export const maxApplicationNoteLength = 2000;
+/** A declined application is deleted this many days after the decision. */
+export const declinedRetentionDays = 180;
+/** An enrolled application is deleted this many days after enrolling (the roster has the child). */
+export const enrolledRetentionDays = 365;
 
 /** How a family heard about the school. */
 export const heardFromOptions = ['friend', 'social', 'search', 'event', 'school', 'other'] as const;
@@ -129,6 +133,8 @@ export interface Application {
   readonly decidedAt: Date | null;
   /** The school's own notes; never shown to the family. */
   readonly staffNotes: string | null;
+  /** When its children were added to class rosters. */
+  readonly enrolledAt: Date | null;
 }
 
 /** The form as typed, every field a string. */
@@ -332,6 +338,7 @@ export function createApplication(input: {
     submittedAt: input.submittedAt,
     decidedAt: null,
     staffNotes: null,
+    enrolledAt: null,
   });
 }
 
@@ -343,6 +350,9 @@ export function changeApplicationStatus(
   at: Date,
 ): Result<Application, ValidationError> {
   if (!isOneOf(applicationStatuses, status)) return invalid('status', 'invalid_format');
+  // Its children are on rosters now: it stays accepted.
+  if (application.enrolledAt !== null && status !== 'accepted')
+    return invalid('status', 'not_allowed');
   const notes = optionalText('staffNotes', staffNotes, maxApplicationNoteLength);
   if (!notes.ok) return notes;
   const decided = status === 'accepted' || status === 'declined';
@@ -352,4 +362,31 @@ export function changeApplicationStatus(
     staffNotes: notes.value,
     decidedAt: decided ? (application.decidedAt ?? at) : null,
   });
+}
+
+/** Records that an accepted application's children were added to class rosters. */
+export function markEnrolled(
+  application: Application,
+  at: Date,
+): Result<Application, ValidationError> {
+  if (application.status !== 'accepted' || application.enrolledAt !== null) {
+    return invalid('status', 'not_allowed');
+  }
+  return ok({ ...application, enrolledAt: at });
+}
+
+const dayMs = 86_400_000;
+
+/**
+ * When an application is deleted, to keep minors' details no longer than needed: 180 days after
+ * it is declined, a year after its children are enrolled. Null while it is still open.
+ */
+export function applicationExpiresAt(application: Application): Date | null {
+  if (application.enrolledAt !== null) {
+    return new Date(application.enrolledAt.getTime() + enrolledRetentionDays * dayMs);
+  }
+  if (application.status === 'declined' && application.decidedAt !== null) {
+    return new Date(application.decidedAt.getTime() + declinedRetentionDays * dayMs);
+  }
+  return null;
 }

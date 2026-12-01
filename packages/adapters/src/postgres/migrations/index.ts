@@ -47,6 +47,7 @@ import * as lunchMenus from './0045_lunch_menus.ts';
 import * as schoolDocuments from './0046_school_documents.ts';
 import * as familyMessages from './0047_family_messages.ts';
 import * as admissions from './0048_admissions.ts';
+import * as applicationEnrollment from './0049_application_enrollment.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -98,6 +99,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0046_school_documents': schoolDocuments,
   '0047_family_messages': familyMessages,
   '0048_admissions': admissions,
+  '0049_application_enrollment': applicationEnrollment,
 };
 
 export const migrationProvider: MigrationProvider = {

@@ -3,6 +3,7 @@ import {
   changeApplicationStatus,
   createAdmissionSettings,
   createApplication,
+  markEnrolled,
   type AdmissionSettings,
   type ApplicationForm,
   type ApplicationId,
@@ -131,6 +132,28 @@ export function applicationRepositoryContract(
       expect(await repo.find(schoolA, older.id)).toEqual(older);
       expect(await repo.find(schoolB, older.id)).toBeNull();
       expect(await repo.listBySchool(schoolB)).toEqual([]);
+    });
+
+    it('finds the applications due to be deleted, in every school', async () => {
+      const repo = make();
+      const decide = (id: string, status: 'declined' | 'accepted', n: number) => {
+        const changed = changeApplicationStatus(application(id, 1), status, '', day(n));
+        if (!changed.ok) throw new Error('bad change');
+        return changed.value;
+      };
+      const oldDecline = decide('app-old-decline', 'declined', 2);
+      const newDecline = decide('app-new-decline', 'declined', 20);
+      const accepted = decide('app-accepted', 'accepted', 2);
+      const enrolled = markEnrolled(decide('app-enrolled', 'accepted', 2), day(3));
+      if (!enrolled.ok) throw new Error('bad enrol');
+      const open = application('app-open', 1);
+      for (const a of [oldDecline, newDecline, accepted, enrolled.value, open]) await repo.save(a);
+
+      const due = await repo.listExpired(day(10), day(4));
+      expect(due.map((a) => a.id).sort()).toEqual(['app-enrolled', 'app-old-decline']);
+      expect((await repo.listExpired(day(10), day(1))).map((a) => a.id)).toEqual([
+        'app-old-decline',
+      ]);
     });
 
     it('keeps a status change, and removes an application only in its school', async () => {

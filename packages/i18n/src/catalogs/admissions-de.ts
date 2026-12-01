@@ -38,6 +38,21 @@ export const admissionsDe: AdmissionsMessages = {
     status_in_review: 'In Prüfung',
     status_accepted: 'Angenommen',
     status_declined: 'Abgelehnt',
+    enrollHeading: 'Aufnehmen',
+    enrollHint:
+      'Wählen Sie für jedes Kind eine Klasse. Es kommt mit der E-Mail-Adresse der Eltern und der Sprache der Familie auf die Klassenliste, sodass das Familienportal sofort funktioniert.',
+    enrollClass: 'Klasse für {name}',
+    dontEnroll: 'Nicht aufnehmen',
+    enroll: 'Aufnehmen',
+    enrolledOn: 'Aufgenommen am {date}. Die Kinder stehen auf ihren Klassenlisten.',
+    enrollNeedsAccepted: 'Setzen Sie den Status auf Angenommen und speichern Sie, um aufzunehmen.',
+    enrollNone: 'Wählen Sie für mindestens ein Kind eine Klasse.',
+    enrolledBadge: 'Aufgenommen',
+    deleteApplication: 'Anmeldung löschen',
+    deleteLabel: 'Anmeldung von {name} löschen',
+    deleted: 'Anmeldung gelöscht.',
+    retention:
+      'Nicht angenommene Anmeldungen werden 180 Tage nach der Entscheidung der Schule gelöscht; nach der Aufnahme wird die Anmeldung ein Jahr später gelöscht.',
     formTitle: 'Anmeldung bei {school}',
     formIntro:
       'Bitte füllen Sie alle mit * markierten Felder aus. Ihre Anmeldung geht nur an die Schule, die sie damit prüft.',

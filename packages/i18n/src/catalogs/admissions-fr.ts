@@ -38,6 +38,21 @@ export const admissionsFr: AdmissionsMessages = {
     status_in_review: 'En cours d’examen',
     status_accepted: 'Acceptée',
     status_declined: 'Refusée',
+    enrollHeading: 'Inscrire',
+    enrollHint:
+      'Choisissez une classe pour chaque élève. Il rejoint la liste de la classe avec l’e-mail du parent et la langue de la famille, et le portail famille fonctionne aussitôt.',
+    enrollClass: 'Classe pour {name}',
+    dontEnroll: 'Ne pas inscrire',
+    enroll: 'Inscrire',
+    enrolledOn: 'Inscrits le {date}. Les élèves figurent sur les listes de leur classe.',
+    enrollNeedsAccepted: 'Passez le statut à Acceptée et enregistrez pour pouvoir inscrire.',
+    enrollNone: 'Choisissez une classe pour au moins un élève.',
+    enrolledBadge: 'Inscrite',
+    deleteApplication: 'Supprimer la demande',
+    deleteLabel: 'Supprimer la demande de {name}',
+    deleted: 'Demande supprimée.',
+    retention:
+      'Les demandes non acceptées sont supprimées 180 jours après la décision de l’école ; une fois les élèves inscrits, la demande est supprimée un an plus tard.',
     formTitle: 'Demande d’inscription à {school}',
     formIntro:
       'Merci de remplir tous les champs marqués d’un *. Votre demande est envoyée uniquement à l’école, qui l’utilise pour l’examiner.',

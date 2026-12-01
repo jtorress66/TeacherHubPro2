@@ -38,6 +38,21 @@ export const admissionsIt: AdmissionsMessages = {
     status_in_review: 'In esame',
     status_accepted: 'Accettata',
     status_declined: 'Non accettata',
+    enrollHeading: 'Iscrivi',
+    enrollHint:
+      'Scegli una classe per ogni studente. Entra nell’elenco della classe con l’e-mail del genitore e la lingua della famiglia, così il portale famiglia funziona subito.',
+    enrollClass: 'Classe per {name}',
+    dontEnroll: 'Non iscrivere',
+    enroll: 'Iscrivi',
+    enrolledOn: 'Iscritti il {date}. Gli studenti sono negli elenchi delle loro classi.',
+    enrollNeedsAccepted: 'Imposta lo stato su Accettata e salva per poter iscrivere.',
+    enrollNone: 'Scegli una classe per almeno uno studente.',
+    enrolledBadge: 'Iscritta',
+    deleteApplication: 'Elimina la domanda',
+    deleteLabel: 'Elimina la domanda di {name}',
+    deleted: 'Domanda eliminata.',
+    retention:
+      'Le domande non accettate vengono eliminate 180 giorni dopo la decisione della scuola; dopo l’iscrizione, la domanda viene eliminata un anno più tardi.',
     formTitle: 'Domanda di iscrizione a {school}',
     formIntro:
       'Compila tutti i campi segnati con *. La tua domanda arriva solo alla scuola, che la usa per esaminarla.',

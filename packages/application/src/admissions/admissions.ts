@@ -1,5 +1,14 @@
 import {
   changeApplicationStatus,
+  createStudent,
+  declinedRetentionDays,
+  enrolledRetentionDays,
+  err,
+  markEnrolled,
+  type Class,
+  type ClassId,
+  type Student,
+  type StudentId,
   createAdmissionSettings,
   createApplication,
   ok,
@@ -16,6 +25,7 @@ import {
 import type {
   AdmissionSettingsRepository,
   ApplicationRepository,
+  ClassRepository,
   Clock,
   IdGenerator,
   Mailer,
@@ -24,6 +34,7 @@ import type {
   RateLimiter,
   SampleSchoolReader,
   SchoolRepository,
+  StudentRepository,
   SubscriptionRepository,
   UserRepository,
 } from '@thp/ports';
@@ -302,5 +313,112 @@ export class CountNewApplications {
     if (!(await manages(this.deps, actor))) return 0;
     const applications = await this.deps.applications.listBySchool(actor.schoolId);
     return applications.filter((a) => a.status === 'new').length;
+  }
+}
+
+/**
+ * Adds an accepted application's children to class rosters, each to the class chosen for them
+ * (null leaves that child out). They get the first guardian's email and the family's language,
+ * so the family's portal, documents and messages work at once. An application enrolls once.
+ */
+export class EnrollApplicant {
+  constructor(
+    private readonly deps: ReviewDeps & {
+      readonly classes: ClassRepository;
+      readonly students: StudentRepository;
+      readonly ids: IdGenerator;
+      readonly clock: Clock;
+    },
+  ) {}
+
+  async execute(input: {
+    readonly actor: User;
+    readonly applicationId: ApplicationId;
+    /** One per child, in the application's order: the class to join, or null. */
+    readonly placements: readonly (ClassId | null)[];
+  }): Promise<Result<readonly Student[], UseCaseError>> {
+    const { actor } = input;
+    const { deps } = this;
+    const found = await findApplication(deps, actor, input.applicationId);
+    if (!found.ok) return found;
+    const application = found.value;
+    const enrolled = markEnrolled(application, deps.clock.now());
+    if (!enrolled.ok) return enrolled;
+    if (!input.placements.some((classId) => classId !== null)) {
+      return err({ field: 'placements', code: 'required' });
+    }
+    const guardian = application.guardians[0];
+    const students: Student[] = [];
+    for (const [index, child] of application.students.entries()) {
+      const classId = input.placements[index] ?? null;
+      if (classId === null) continue;
+      const cls = await deps.classes.findById(actor.schoolId, classId);
+      if (cls === null) return fail('not_found');
+      if (cls.archivedAt !== null) return fail('class_archived');
+      const made = createStudent({
+        id: deps.ids.next() as StudentId,
+        schoolId: actor.schoolId,
+        classId: cls.id,
+        firstName: child.firstName,
+        lastName: child.lastName,
+        parentEmail: guardian?.email ?? null,
+        familyLanguage: application.language,
+      });
+      if (!made.ok) return made;
+      students.push(made.value);
+    }
+    for (const student of students) await deps.students.save(student);
+    await deps.applications.save(enrolled.value);
+    return ok(students);
+  }
+}
+
+/** The school's open classes, for whoever runs it to place accepted children in. */
+export class ListEnrollmentClasses {
+  constructor(private readonly deps: ReviewDeps & { readonly classes: ClassRepository }) {}
+
+  async execute(input: { readonly actor: User }): Promise<Result<readonly Class[], UseCaseError>> {
+    const { actor } = input;
+    if (!(await manages(this.deps, actor))) return fail('forbidden');
+    return ok(await this.deps.classes.listBySchool(actor.schoolId, { includeArchived: false }));
+  }
+}
+
+/** Deletes an application now, for whoever runs the school. */
+export class DeleteApplication {
+  constructor(private readonly deps: ReviewDeps) {}
+
+  async execute(input: {
+    readonly actor: User;
+    readonly applicationId: ApplicationId;
+  }): Promise<Result<true, UseCaseError>> {
+    const found = await findApplication(this.deps, input.actor, input.applicationId);
+    if (!found.ok) return found;
+    await this.deps.applications.remove(found.value.schoolId, found.value.id);
+    return ok(true);
+  }
+}
+
+const dayMs = 86_400_000;
+
+/**
+ * The worker's daily clean-up: deletes every school's applications declined more than 180 days
+ * ago, or enrolled more than a year ago. Returns how many it deleted.
+ */
+export class EraseExpiredApplications {
+  constructor(
+    private readonly deps: { readonly applications: ApplicationRepository; readonly clock: Clock },
+  ) {}
+
+  async execute(): Promise<number> {
+    const now = this.deps.clock.now().getTime();
+    const expired = await this.deps.applications.listExpired(
+      new Date(now - declinedRetentionDays * dayMs),
+      new Date(now - enrolledRetentionDays * dayMs),
+    );
+    for (const application of expired) {
+      await this.deps.applications.remove(application.schoolId, application.id);
+    }
+    return expired.length;
   }
 }

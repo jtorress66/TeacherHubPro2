@@ -2,8 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import type { ApplicationId } from '@thp/domain';
-import { isLocale, type Locale } from '@thp/i18n';
+import type { ApplicationId, ClassId } from '@thp/domain';
+import { createTranslator, isLocale, type Locale } from '@thp/i18n';
 import { getAppContainer } from '../../container.ts';
 import { applicationErrors, applicationFormFrom } from '../../server/application-form.ts';
 import { rejectedForm } from '../../server/error-messages.ts';
@@ -93,4 +93,48 @@ export async function updateApplicationAction(
   if (!updated.ok) return rejectedForm(updated.error, locale, data);
   revalidatePath(`/${locale}/app/applications/${id}`);
   return { saved: true, values: submittedValues(data), version: (state.version ?? 0) + 1 };
+}
+
+/** Adds an accepted application's children to the classes chosen for them. */
+export async function enrollApplicantAction(
+  _state: AdmissionFormState,
+  data: FormData,
+): Promise<AdmissionFormState> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale);
+  const id = text(data, 'applicationId') as ApplicationId;
+  const enrolled = await getAppContainer().enrollApplicant.execute({
+    actor: user,
+    applicationId: id,
+    placements: data
+      .getAll('placement')
+      .map((value) => (typeof value === 'string' && value !== '' ? (value as ClassId) : null)),
+  });
+  if (!enrolled.ok) {
+    const t = createTranslator(locale);
+    if ('field' in enrolled.error && enrolled.error.field === 'placements') {
+      return { errors: { form: t('admissions.enrollNone') }, values: submittedValues(data) };
+    }
+    if ('field' in enrolled.error && enrolled.error.field === 'status') {
+      return {
+        errors: { form: t('admissions.enrollNeedsAccepted') },
+        values: submittedValues(data),
+      };
+    }
+    return rejectedForm(enrolled.error, locale, data);
+  }
+  revalidatePath(`/${locale}/app/applications`);
+  redirect(`/${locale}/app/applications/${encodeURIComponent(id)}?enrolled=1`);
+}
+
+/** Deletes an application, then shows the list with a note. */
+export async function deleteApplicationAction(data: FormData): Promise<void> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale);
+  const deleted = await getAppContainer().deleteApplication.execute({
+    actor: user,
+    applicationId: text(data, 'applicationId') as ApplicationId,
+  });
+  revalidatePath(`/${locale}/app/applications`);
+  redirect(`/${locale}/app/applications${deleted.ok ? '?deleted=1' : ''}`);
 }
