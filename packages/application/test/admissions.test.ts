@@ -92,6 +92,7 @@ async function school() {
       grades: ['PK', 'K'],
       schoolYears: ['2027-2028'],
       welcome: 'Welcome, families!',
+      welcomeEs: '¡Bienvenidas, familias!',
     }),
   );
   return { world, owner, admin, teacher: colleagueOf(owner), code: settings.code };
@@ -121,12 +122,14 @@ describe('setting up online applications', () => {
       grades: ['PK', 'K'],
       schoolYears: ['2027-2028'],
       welcome: 'Welcome, families!',
+      welcomeEs: '¡Bienvenidas, familias!',
     });
     expect(s.code.length).toBeGreaterThanOrEqual(16);
 
     expect(valueOf(await new OpenApplicationForm(s.world).execute({ code: s.code }))).toEqual({
       schoolName: 'Mi escuela',
       welcome: 'Welcome, families!',
+      welcomeEs: '¡Bienvenidas, familias!',
       grades: ['PK', 'K'],
       schoolYears: ['2027-2028'],
       logoKey: null,

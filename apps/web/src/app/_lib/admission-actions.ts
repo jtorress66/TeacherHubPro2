@@ -41,6 +41,7 @@ export async function saveAdmissionSettingsAction(
     grades: data.getAll('grades').filter((g): g is string => typeof g === 'string'),
     schoolYears: text(data, 'schoolYears').split(/\r?\n/u),
     welcome: text(data, 'welcome'),
+    welcomeEs: text(data, 'welcomeEs'),
   });
   if (!saved.ok) return rejectedForm(saved.error, locale, data);
   revalidatePath(`/${locale}/app/applications`);

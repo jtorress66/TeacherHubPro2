@@ -12,7 +12,11 @@ export const admissionsEs: AdmissionsMessages = {
     grades: 'Grados que aceptas',
     schoolYears: 'Años escolares',
     schoolYearsHint: 'Uno por línea, como 2027-2028.',
-    welcome: 'Mensaje de bienvenida (opcional)',
+    welcome: 'Mensaje adicional en inglés (opcional)',
+    welcomeEs: 'Mensaje adicional en español (opcional)',
+    welcomeHint:
+      'Las familias ya ven «¡Gracias por su interés en su escuela!» en su propio idioma. Quienes leen la solicitud en español ven el mensaje en español; los demás ven el de inglés.',
+    thanks: '¡Gracias por su interés en {school}!',
     save: 'Guardar',
     saved: 'Guardado.',
     linkLabel: 'Tu enlace de solicitud',

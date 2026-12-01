@@ -835,6 +835,7 @@ export interface AdmissionSettingsTable {
   grades: Json;
   school_years: Json;
   welcome: string | null;
+  welcome_es: string | null;
   updated_at: Date;
 }
 

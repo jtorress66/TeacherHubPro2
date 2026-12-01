@@ -12,7 +12,11 @@ export const admissionsDe: AdmissionsMessages = {
     grades: 'Angebotene Klassenstufen',
     schoolYears: 'Schuljahre',
     schoolYearsHint: 'Eines pro Zeile, etwa 2027-2028.',
-    welcome: 'Begrüßungstext (optional)',
+    welcome: 'Zusätzlicher Text auf Englisch (optional)',
+    welcomeEs: 'Zusätzlicher Text auf Spanisch (optional)',
+    welcomeHint:
+      'Familien sehen bereits „Vielen Dank für Ihr Interesse an Ihrer Schule!“ in ihrer eigenen Sprache. Wer das Formular auf Spanisch liest, sieht den spanischen Text; alle anderen den englischen.',
+    thanks: 'Vielen Dank für Ihr Interesse an {school}!',
     save: 'Speichern',
     saved: 'Gespeichert.',
     linkLabel: 'Ihr Anmeldelink',

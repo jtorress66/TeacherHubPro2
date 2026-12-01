@@ -80,9 +80,18 @@ export function AdmissionSettingsForm({
         id="admission-welcome"
         name="welcome"
         label={t('admissions.welcome')}
+        hint={t('admissions.welcomeHint')}
         rows={3}
         defaultValue={sent.text('welcome', settings?.welcome ?? '')}
         error={errors?.welcome}
+      />
+      <TextArea
+        id="admission-welcome-es"
+        name="welcomeEs"
+        label={t('admissions.welcomeEs')}
+        rows={3}
+        defaultValue={sent.text('welcomeEs', settings?.welcomeEs ?? '')}
+        error={errors?.welcomeEs}
       />
       <div>
         <Submit label={t('admissions.save')} />

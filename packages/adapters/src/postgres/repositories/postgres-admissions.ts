@@ -27,6 +27,7 @@ const toSettings = (row: SettingsRow): AdmissionSettings => ({
   ),
   schoolYears: readJson(row.school_years) as string[],
   welcome: row.welcome,
+  welcomeEs: row.welcome_es,
   updatedAt: row.updated_at,
 });
 
@@ -59,6 +60,7 @@ export class PostgresAdmissionSettingsRepository implements AdmissionSettingsRep
       grades: toJson(settings.grades),
       school_years: toJson(settings.schoolYears),
       welcome: settings.welcome,
+      welcome_es: settings.welcomeEs,
       updated_at: settings.updatedAt,
     };
     await this.db
