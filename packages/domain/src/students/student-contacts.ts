@@ -168,8 +168,8 @@ export function createStudentContacts(input: {
 }
 
 /**
- * The guardians an application named, as a newly enrolled child's contacts. They declared
- * they are the child's parent or legal guardian, so they may pick the child up.
+ * The guardians an application named, as a newly enrolled child's contacts. None may pick the
+ * child up until the office confirms it, since an application can't show a custody order.
  */
 export function contactsFromGuardians(input: {
   readonly schoolId: SchoolId;
@@ -186,7 +186,8 @@ export function contactsFromGuardians(input: {
       email: g.email as Email,
       cellPhone: g.cellPhone,
       workPhone: g.workPhone,
-      canPickUp: true,
+      // The office confirms who may pick the child up (an application can't show a court order).
+      canPickUp: false,
     })),
     emergency: [],
     updatedAt: input.updatedAt,

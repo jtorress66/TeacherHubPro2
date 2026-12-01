@@ -45,6 +45,8 @@ export const admissionsIt: AdmissionsMessages = {
     dontEnroll: 'Non iscrivere',
     enroll: 'Iscrivi',
     enrolledOn: 'Iscritti il {date}. Gli studenti sono negli elenchi delle loro classi.',
+    enrolledPickup:
+      'I genitori della domanda ora sono contatti di ogni bambino. Non sono ancora nell’elenco per l’uscita: apri i Contatti di ogni bambino e spunta «Può ritirare il bambino» dopo averlo verificato.',
     enrollNeedsAccepted: 'Imposta lo stato su Accettata e salva per poter iscrivere.',
     enrollNone: 'Scegli una classe per almeno uno studente.',
     enrolledBadge: 'Iscritta',

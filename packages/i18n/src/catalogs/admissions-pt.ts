@@ -45,6 +45,8 @@ export const admissionsPt: AdmissionsMessages = {
     dontEnroll: 'Não matricular',
     enroll: 'Matricular',
     enrolledOn: 'Matriculados em {date}. Os alunos estão nas listas das suas turmas.',
+    enrolledPickup:
+      'Os pais da inscrição agora são contatos de cada criança. Ainda não estão na lista de saída: abra os Contatos de cada criança e marque “Pode buscar a criança” depois de confirmar.',
     enrollNeedsAccepted: 'Mude a situação para Aceito e salve para poder matricular.',
     enrollNone: 'Escolha uma turma para pelo menos um aluno.',
     enrolledBadge: 'Matriculado',

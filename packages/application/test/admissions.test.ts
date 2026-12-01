@@ -330,13 +330,13 @@ describe('enrolling and clean-up', () => {
       ['Luna', s.prek.id, 'maria@example.com', 'es'],
       ['Sol', s.kinder.id, 'maria@example.com', 'es'],
     ]);
-    // The family's guardians become each child's contacts, allowed to pick them up.
+    // The family's guardians become each child's contacts; the office confirms who may pick up.
     const contacts = await s.world.studentContacts.find(
       s.owner.schoolId,
       added[0]?.id ?? ('' as StudentId),
     );
     expect(contacts?.guardians.map((g) => [g.email, g.canPickUp])).toEqual([
-      ['maria@example.com', true],
+      ['maria@example.com', false],
     ]);
     const roster = await s.world.students.listByClass(s.owner.schoolId, s.kinder.id);
     expect(roster.map((st) => st.lastName)).toEqual(['Rivera']);

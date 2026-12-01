@@ -114,7 +114,7 @@ describe('createStudentContacts', () => {
 });
 
 describe('contactsFromGuardians', () => {
-  it('copies the guardians an application named, allowed to pick up', () => {
+  it('copies the guardians an application named, not yet allowed to pick up until the office confirms', () => {
     const parents: Guardian[] = [
       {
         firstName: 'María',
@@ -137,7 +137,7 @@ describe('contactsFromGuardians', () => {
           email: 'maria@example.com',
           cellPhone: null,
           workPhone: '787-555-0102',
-          canPickUp: true,
+          canPickUp: false,
         },
       ],
       emergency: [],
