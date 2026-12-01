@@ -154,7 +154,12 @@ export {
   type ReportCard,
   type ReportCards,
 } from './gradebook/report-cards.ts';
-export { GetSchoolLogo, RemoveSchoolLogo, UploadSchoolLogo } from './settings/school-logo.ts';
+export {
+  GetSchoolLogo,
+  ReadFamilySchoolLogo,
+  RemoveSchoolLogo,
+  UploadSchoolLogo,
+} from './settings/school-logo.ts';
 export {
   GetJob,
   JobHandlerRegistry,

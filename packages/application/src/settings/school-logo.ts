@@ -1,4 +1,5 @@
 import {
+  isUsable,
   logoKeyFor,
   ok,
   setSchoolLogo,
@@ -7,7 +8,15 @@ import {
   type School,
   type User,
 } from '@thp/domain';
-import type { FileStore, SchoolRepository, StoredFile, SubscriptionRepository } from '@thp/ports';
+import type {
+  Clock,
+  FileStore,
+  PortalLinkRepository,
+  SchoolRepository,
+  StoredFile,
+  SubscriptionRepository,
+  TokenHasher,
+} from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 
@@ -64,6 +73,29 @@ export class RemoveSchoolLogo {
 }
 
 /** The logo of the actor's own school, for anyone in that school; null when there is none. */
+/** The logo of the school behind a family's portal link, so the portal shows it; none for an unusable link. */
+export class ReadFamilySchoolLogo {
+  constructor(
+    private readonly deps: Pick<SchoolLogoDeps, 'schools' | 'files'> & {
+      readonly portalLinks: PortalLinkRepository;
+      readonly tokenHasher: TokenHasher;
+      readonly clock: Clock;
+    },
+  ) {}
+
+  async execute(input: {
+    readonly token: string;
+  }): Promise<Result<StoredFile | null, UseCaseError>> {
+    const { deps } = this;
+    const link = await deps.portalLinks.findByTokenHash(await deps.tokenHasher.hash(input.token));
+    if (link === null || !isUsable(link, deps.clock.now())) return fail('not_found');
+    const school = await deps.schools.findById(link.schoolId);
+    if (school?.logoKey == null) return ok(null);
+    const file = await deps.files.get(school.logoKey);
+    return ok(file.ok ? file.value : null);
+  }
+}
+
 export class GetSchoolLogo {
   constructor(private readonly deps: Pick<SchoolLogoDeps, 'schools' | 'files'>) {}
 
