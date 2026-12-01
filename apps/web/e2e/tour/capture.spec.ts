@@ -11,6 +11,7 @@ import { fillApplication, openApplications, setApplicationStatus } from '../admi
 import { fillLunchWeek, lunchWeek } from '../lunch-helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
 import { drawCards } from './tour-cards.ts';
+import { riversideCrest } from './tour-logo.ts';
 import { scrollTo, shot, windowFor, writeManifest, type FrameEntry } from './tour-kit.ts';
 import { tourWords, type TourWords } from './tour-words.ts';
 
@@ -546,8 +547,22 @@ async function keepContacts(tour: Tour) {
   await take(tour, 'pickupList', { focus: page.getByTestId('pickup-list') });
 }
 
+/** The made-up school's crest, so the family portal and the application show a school logo. */
+async function uploadLogo(tour: Tour) {
+  const { page, t, browser, locale } = tour;
+  await page.goto(`/${locale}/app/settings`);
+  await page.getByLabel(t('settings.logoFile')).setInputFiles({
+    name: 'riverside.png',
+    mimeType: 'image/png',
+    buffer: await riversideCrest(browser),
+  });
+  await page.getByRole('button', { name: t('settings.uploadLogo') }).click();
+  await expect(page.getByRole('status')).toHaveText(t('settings.logoSaved'));
+}
+
 async function families(tour: Tour) {
   const { page, t, browser, locale, words } = tour;
+  await uploadLogo(tour);
   await postAnnouncement(page, locale, { title: words.newsTitle, body: words.newsBody });
   await scrollTo(page, '#announcements-heading');
   await take(tour, 'announcements', { focus: page.getByTestId('announcement').first() });
@@ -625,8 +640,11 @@ async function connections(tour: Tour) {
 async function applyOnline(tour: Tour) {
   const { page, locale, browser } = tour;
   const link = await openApplications(page, locale);
-  const family = await windowFor(browser, locale, 'desktop');
+  const family = await windowFor(browser, locale, 'phone');
   const visitor = await family.newPage();
+  await visitor.goto(link);
+  await expect(visitor.getByTestId('application-school-logo')).toBeVisible();
+  await take(tour, 'applyForm', { page: visitor, focus: visitor.locator('.application-school') });
   await fillApplication(visitor, locale, link, tour.words.applicant);
   await family.close();
   await page.goto(`/${locale}/app/applications`);

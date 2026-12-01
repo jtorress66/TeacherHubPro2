@@ -329,6 +329,11 @@ export const demoDe: DemoMessages = {
         text: 'Die Schulleitung sieht, wie jede Lehrkraft die App nutzt, und kann KI-Funktionen und Schülerhinweise für die ganze Schule ein- oder ausschalten.',
         alt: 'Die Schulübersicht mit der Nutzung je Lehrkraft und schulweiten Schaltern.',
       },
+      applyForm: {
+        title: 'Die Online-Anmeldung',
+        text: 'Familien melden sich über einen Link auf Ihrer Website an. Das Formular zeigt oben Logo und Namen Ihrer Schule, bedankt sich in der Sprache der Familie und funktioniert auf jedem Handy.',
+        alt: 'Die Online-Anmeldung auf einem Handy, mit Logo und Namen der Schule oben.',
+      },
       admissions: {
         title: 'Online-Anmeldungen',
         text: 'Teilen Sie einen Link, und Familien melden sich online in ihrer Sprache an: Eltern, Adresse und jedes Kind. Sie prüfen jede Anmeldung, machen Notizen, die die Familie nie sieht, und nehmen an oder lehnen ab.',

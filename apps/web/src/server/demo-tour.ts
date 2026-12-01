@@ -66,7 +66,15 @@ const chapters = [
   { id: 'connections', steps: ['integrations', 'schoolSystems'], hero: 'integrations' },
   {
     id: 'schools',
-    steps: ['schoolOverview', 'admissions', 'schoolUsers', 'approvals', 'dataExport', 'languages'],
+    steps: [
+      'schoolOverview',
+      phone('applyForm'),
+      'admissions',
+      'schoolUsers',
+      'approvals',
+      'dataExport',
+      'languages',
+    ],
     hero: 'schoolOverview',
   },
 ] as const satisfies readonly ChapterDefinition[];

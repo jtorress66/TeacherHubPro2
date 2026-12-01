@@ -328,6 +328,11 @@ export const demoPt: DemoMessages = {
         text: 'Os gestores escolares veem como cada professor usa o aplicativo e podem ligar ou desligar as funções de IA e os alertas sobre alunos para toda a escola.',
         alt: 'A visão geral da escola com o uso por professor e as opções para toda a escola.',
       },
+      applyForm: {
+        title: 'A inscrição online',
+        text: 'As famílias se inscrevem por um link no site da escola. O formulário abre com o logotipo e o nome da sua escola, agradece no idioma da família e funciona em qualquer celular.',
+        alt: 'A inscrição online num celular, com o logotipo e o nome da escola no topo.',
+      },
       admissions: {
         title: 'Inscrições online',
         text: 'Compartilhe um link e as famílias se inscrevem online no seu idioma: pais, endereço e cada filho. Você analisa cada pedido, guarda observações que a família nunca vê, e aceita ou não.',

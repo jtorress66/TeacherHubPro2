@@ -330,6 +330,11 @@ export const demoFr: DemoMessages = {
         text: 'Les chefs d’établissement voient comment chaque enseignant utilise l’application et peuvent activer ou désactiver les fonctions IA et les signalements d’élèves pour toute l’école.',
         alt: 'La vue d’ensemble de l’école avec l’utilisation par enseignant et les réglages pour toute l’école.',
       },
+      applyForm: {
+        title: 'La demande d’inscription en ligne',
+        text: 'Les familles postulent depuis un lien sur votre site. Le formulaire s’ouvre avec le logo et le nom de votre école, les remercie dans leur langue et fonctionne sur tout téléphone.',
+        alt: 'La demande d’inscription en ligne sur un téléphone, avec le logo et le nom de l’école en haut.',
+      },
       admissions: {
         title: 'Demandes d’inscription en ligne',
         text: 'Partagez un lien, et les familles font leur demande en ligne dans leur langue : parents, adresse et chaque enfant. Vous examinez chaque demande, gardez des notes que la famille ne voit jamais, et l’acceptez ou la refusez.',

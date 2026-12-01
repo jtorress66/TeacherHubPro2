@@ -324,6 +324,11 @@ export const demoEn = {
         text: 'School leaders see how each teacher uses the app and can turn AI features and student flags on or off for the school.',
         alt: 'The school overview with usage by teacher and school-wide switches.',
       },
+      applyForm: {
+        title: 'The online application',
+        text: 'Families apply from a link on your website. The form opens with your school’s logo and name, thanks them in their own language, and works on any phone.',
+        alt: 'The online application on a phone, with the school’s logo and name at the top.',
+      },
       admissions: {
         title: 'Online applications',
         text: 'Share one link, and families apply online in their language: parents, home address and each child. You review each application, keep notes the family never sees, and accept or decline.',

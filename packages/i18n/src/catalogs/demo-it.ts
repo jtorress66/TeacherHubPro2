@@ -328,6 +328,11 @@ export const demoIt: DemoMessages = {
         text: 'I dirigenti scolastici vedono come ogni insegnante usa l’app e possono attivare o disattivare per la scuola le funzioni IA e le segnalazioni sugli studenti.',
         alt: 'La panoramica della scuola con l’utilizzo per insegnante e le impostazioni per tutta la scuola.',
       },
+      applyForm: {
+        title: 'La domanda di iscrizione online',
+        text: 'Le famiglie fanno domanda da un link sul vostro sito. Il modulo si apre con il logo e il nome della scuola, le ringrazia nella loro lingua e funziona su qualsiasi telefono.',
+        alt: 'La domanda di iscrizione online su un telefono, con il logo e il nome della scuola in alto.',
+      },
       admissions: {
         title: 'Iscrizioni online',
         text: 'Condividi un link e le famiglie fanno domanda online nella loro lingua: genitori, indirizzo e ogni figlio. Esamini ogni domanda, prendi note che la famiglia non vede mai, e la accetti o no.',
