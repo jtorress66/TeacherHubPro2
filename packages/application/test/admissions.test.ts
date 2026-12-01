@@ -5,6 +5,7 @@ import {
   type ApplicationForm,
   type ApplicationId,
   type ClassId,
+  type StudentId,
   type User,
 } from '@thp/domain';
 import {
@@ -327,6 +328,14 @@ describe('enrolling and clean-up', () => {
     ).toEqual([
       ['Luna', s.prek.id, 'maria@example.com', 'es'],
       ['Sol', s.kinder.id, 'maria@example.com', 'es'],
+    ]);
+    // The family's guardians become each child's contacts, allowed to pick them up.
+    const contacts = await s.world.studentContacts.find(
+      s.owner.schoolId,
+      added[0]?.id ?? ('' as StudentId),
+    );
+    expect(contacts?.guardians.map((g) => [g.email, g.canPickUp])).toEqual([
+      ['maria@example.com', true],
     ]);
     const roster = await s.world.students.listByClass(s.owner.schoolId, s.kinder.id);
     expect(roster.map((st) => st.lastName)).toEqual(['Rivera']);

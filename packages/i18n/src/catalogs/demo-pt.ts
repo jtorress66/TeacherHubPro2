@@ -293,6 +293,11 @@ export const demoPt: DemoMessages = {
         text: 'Publique o regulamento, os formulários e as autorizações. As famílias baixam e devolvem cópias assinadas pelo celular; você aprova cada uma ou pede alterações, e cada abertura fica registrada.',
         alt: 'A lista de devoluções com a situação de cada aluno para uma autorização.',
       },
+      pickupList: {
+        title: 'Contatos e lista de saída',
+        text: 'Guarde os pais e os contatos de emergência de cada aluno e imprima quem pode buscá-lo. As famílias conferem os seus no portal, com os números parcialmente ocultos.',
+        alt: 'Uma lista de saída para imprimir com quem pode buscar cada aluno e para quem ligar numa emergência.',
+      },
       familyMessages: {
         title: 'Mensagens com as famílias',
         text: 'As famílias escrevem ao professor do seu filho ou filha pelo portal, e o professor responde no aplicativo. O e-mail só avisa que há uma mensagem, nunca o que ela diz.',

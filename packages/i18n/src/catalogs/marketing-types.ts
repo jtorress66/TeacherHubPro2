@@ -5,6 +5,7 @@ import type { schoolNewsEn } from './school-news-en.ts';
 import type { documentsEn } from './documents-en.ts';
 import type { familyMessagesEn } from './family-messages-en.ts';
 import type { admissionsEn } from './admissions-en.ts';
+import type { contactsEn } from './contacts-en.ts';
 import type { lunchMenuEn } from './lunch-menu-en.ts';
 
 type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Strings<T[K]> };
@@ -32,3 +33,6 @@ export type FamilyMessagesMessages = Strings<typeof familyMessagesEn>;
 
 /** Online applications; English defines it, every language must match. */
 export type AdmissionsMessages = Strings<typeof admissionsEn>;
+
+/** Students' contacts and the pickup list; English defines it, every language must match. */
+export type ContactsMessages = Strings<typeof contactsEn>;

@@ -257,6 +257,28 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         localDateTime(row.sentAt, timeZone),
       ]),
     ]),
+    file(t('contacts.file'), [
+      [
+        t('schoolExport.col_class'),
+        t('contacts.col_student'),
+        t('contacts.col_kind'),
+        t('contacts.name'),
+        t('contacts.relationship'),
+        t('contacts.email'),
+        t('contacts.col_phones'),
+        t('contacts.canPickUp'),
+      ],
+      ...data.contacts.map((row) => [
+        row.className,
+        row.student,
+        t(`contacts.kind_${row.kind}`),
+        row.name,
+        t(`contacts.rel_${row.relationship}`),
+        text(row.email),
+        row.phones,
+        row.canPickUp === null ? '' : t(row.canPickUp ? 'contacts.yes' : 'contacts.no'),
+      ]),
+    ]),
     file(t('admissions.file'), [
       [
         t('documents.col_sent'),

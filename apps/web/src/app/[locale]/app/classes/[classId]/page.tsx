@@ -93,6 +93,9 @@ export default async function ClassPage(props: Props) {
         <Link href={`/${locale}/app/classes/${cls.id}/sub-packet`} className="button secondary">
           {t('subPacket.open')}
         </Link>
+        <Link href={`/${locale}/app/classes/${cls.id}/pickup-list`} className="button secondary">
+          {t('contacts.pickupLink')}
+        </Link>
       </p>
       {archived ? (
         <p role="status" className="notice">

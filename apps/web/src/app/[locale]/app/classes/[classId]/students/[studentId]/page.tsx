@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ClassId, StudentId, TimelineEvent } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { ContactsForm } from '../../../../../../../components/contacts-form.tsx';
 import { JobProgress } from '../../../../../../../components/job-progress.tsx';
 import { AddNoteForm, InsightForm } from '../../../../../../../components/student360-forms.tsx';
 import { getAppContainer } from '../../../../../../../container.ts';
@@ -69,6 +70,10 @@ export default async function Student360Page(props: Props) {
   const path = `/${locale}/app/classes/${classId}/students/${studentId}`;
   const ids = { locale, classId, studentId };
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const contacts = await getAppContainer().getStudentContacts.execute({
+    actor: user,
+    studentId: student.id,
+  });
 
   return (
     <section className="stack">
@@ -99,6 +104,19 @@ export default async function Student360Page(props: Props) {
           <dd data-testid="student-missing">{stats.missing}</dd>
         </div>
       </dl>
+
+      {contacts.ok ? (
+        <section id="contacts" className="card stack" aria-labelledby="contacts-heading">
+          <h2 id="contacts-heading">{t('contacts.heading')}</h2>
+          <p className="hint">{t('contacts.intro')}</p>
+          <ContactsForm
+            locale={locale}
+            classId={classId}
+            studentId={student.id}
+            contacts={contacts.value}
+          />
+        </section>
+      ) : null}
 
       <section className="card stack" aria-labelledby="missing-heading">
         <h2 id="missing-heading">{t('student360.missing')}</h2>

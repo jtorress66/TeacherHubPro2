@@ -222,6 +222,9 @@ import {
   ImportSchoolStudents,
   GetCommandCenter,
   GetStudent360,
+  GetStudentContacts,
+  SaveStudentContacts,
+  ClassPickupList,
   AddStudentNote,
   DeleteStudentNote,
   RequestStudentInsight,
@@ -606,6 +609,9 @@ export interface AppContainer {
   readonly importSchoolStudents: ImportSchoolStudents;
   readonly getCommandCenter: GetCommandCenter;
   readonly getStudent360: GetStudent360;
+  readonly getStudentContacts: GetStudentContacts;
+  readonly saveStudentContacts: SaveStudentContacts;
+  readonly classPickupList: ClassPickupList;
   readonly addStudentNote: AddStudentNote;
   readonly deleteStudentNote: DeleteStudentNote;
   readonly requestStudentInsight: RequestStudentInsight;
@@ -1210,6 +1216,9 @@ export function createAppContainer(
     importSchoolStudents: new ImportSchoolStudents(deps),
     getCommandCenter: new GetCommandCenter(deps),
     getStudent360: new GetStudent360(deps),
+    getStudentContacts: new GetStudentContacts(deps),
+    saveStudentContacts: new SaveStudentContacts(deps),
+    classPickupList: new ClassPickupList(deps),
     addStudentNote: new AddStudentNote(deps),
     deleteStudentNote: new DeleteStudentNote(deps),
     requestStudentInsight: new RequestStudentInsight(deps),

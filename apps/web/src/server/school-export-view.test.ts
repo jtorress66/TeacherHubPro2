@@ -98,6 +98,28 @@ const data: SchoolExport = {
       emailed: false,
     },
   ],
+  contacts: [
+    {
+      className: 'Ciencias 5',
+      student: 'Ben Acosta',
+      kind: 'guardian',
+      name: 'María Acosta',
+      relationship: 'mother',
+      email: 'maria@example.com',
+      phones: '787-555-0100',
+      canPickUp: true,
+    },
+    {
+      className: 'Ciencias 5',
+      student: 'Ben Acosta',
+      kind: 'emergency',
+      name: 'Rosa Díaz',
+      relationship: 'grandparent',
+      email: null,
+      phones: '787-555-0199',
+      canPickUp: null,
+    },
+  ],
   applications: [
     {
       submittedAt: new Date('2026-09-05T14:05:00Z'),
@@ -199,6 +221,7 @@ describe('schoolExportFiles', () => {
       'documents.csv',
       'returned-forms.csv',
       'messages.csv',
+      'contacts.csv',
       'applications.csv',
       'documents/Field trip (doc-1)/slip.pdf',
       'returned-forms/Ciencias 5/Ben Acosta/Field trip (ret-1) signed.jpg',
@@ -217,6 +240,12 @@ describe('schoolExportFiles', () => {
       'Class,Student,From,Sent by,Message,Sent',
       'Ciencias 5,Ben Acosta,Family,,Ben is sick.,2026-09-04 10:05',
       'Ciencias 5,Ben Acosta,School,Ana López,Get well soon!,2026-09-04 11:05',
+      '',
+    ]);
+    expect(lines(file('contacts.csv'))).toEqual([
+      'Class,Student,Type,Name,Relationship,Email,Phones,May pick the child up',
+      'Ciencias 5,Ben Acosta,Parent or guardian,María Acosta,Mother,maria@example.com,787-555-0100,Yes',
+      'Ciencias 5,Ben Acosta,Emergency contact,Rosa Díaz,Grandparent,,787-555-0199,',
       '',
     ]);
     expect(lines(file('applications.csv'))).toEqual([

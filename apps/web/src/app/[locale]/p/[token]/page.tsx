@@ -51,6 +51,7 @@ export default async function FamilyPortalPage(props: Props) {
     lunch,
     documents,
     logoKey,
+    contacts,
   } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
@@ -129,6 +130,47 @@ export default async function FamilyPortalPage(props: Props) {
             </a>
           </p>
         )}
+      </section>
+
+      <section className="stack" aria-labelledby="family-contacts-heading">
+        <h2 id="family-contacts-heading">{t('contacts.familyHeading')}</h2>
+        {contacts === null ||
+        (contacts.guardians.length === 0 && contacts.emergency.length === 0) ? (
+          <p>{t('contacts.familyNone')}</p>
+        ) : (
+          <>
+            <ul
+              className="list"
+              aria-label={t('contacts.familyHeading')}
+              data-testid="family-contacts"
+            >
+              {contacts.guardians.map((g, i) => (
+                <li key={`g${String(i)}`}>
+                  <strong>{g.name}</strong> ({t(`contacts.rel_${g.relationship}`)})
+                  {[g.email, g.cellPhone, g.workPhone].filter((v) => v !== null).length === 0
+                    ? null
+                    : ` · ${[g.email, g.cellPhone, g.workPhone].filter((v) => v !== null).join(' · ')}`}
+                  {g.canPickUp ? (
+                    <>
+                      {' '}
+                      <span className="badge">{t('contacts.mayPickUp')}</span>
+                    </>
+                  ) : null}
+                </li>
+              ))}
+              {contacts.emergency.map((e, i) => (
+                <li key={`e${String(i)}`}>
+                  {t('contacts.kind_emergency')}: <strong>{e.name}</strong> (
+                  {t(`contacts.rel_${e.relationship}`)}) · {e.phone}
+                </li>
+              ))}
+            </ul>
+            <p className="hint">{t('contacts.familyIntro')}</p>
+          </>
+        )}
+        <p className="no-print">
+          <a href="#family-messages-heading">{t('contacts.familyHint')}</a>
+        </p>
       </section>
 
       <section className="stack" aria-labelledby="family-messages-heading">

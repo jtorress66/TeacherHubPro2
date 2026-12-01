@@ -296,6 +296,11 @@ export const demoEs: DemoMessages = {
         text: 'Publica el manual, los formularios y los permisos. Las familias los descargan y devuelven copias firmadas desde su teléfono; tú apruebas cada una o pides cambios, y cada apertura queda registrada.',
         alt: 'La lista de devoluciones con el estado de cada estudiante para un permiso.',
       },
+      pickupList: {
+        title: 'Contactos y lista de recogida',
+        text: 'Guarda los padres y los contactos de emergencia de cada estudiante, e imprime quién puede recogerlo. Las familias revisan los suyos en el portal, con los números parcialmente ocultos.',
+        alt: 'Una lista de recogida para imprimir con quién puede recoger a cada estudiante y a quién llamar en una emergencia.',
+      },
       familyMessages: {
         title: 'Mensajes con las familias',
         text: 'Las familias escriben al maestro de su hijo o hija desde su portal, y el maestro responde en la aplicación. El correo solo avisa que hay un mensaje, nunca lo que dice.',

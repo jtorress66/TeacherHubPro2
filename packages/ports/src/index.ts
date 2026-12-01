@@ -30,6 +30,7 @@ export type * from './lunch/lunch-menu.ts';
 export type * from './school-documents/school-documents.ts';
 export type * from './messages/family-messages.ts';
 export type * from './admissions/admissions.ts';
+export type * from './students/student-contacts.ts';
 export type * from './documents/report-card-renderer.ts';
 export type * from './documents/office-files.ts';
 export type * from './documents/zip-writer.ts';

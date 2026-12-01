@@ -524,6 +524,28 @@ async function learning(tour: Tour) {
   });
 }
 
+/** Emma Chen's family and emergency contact (made up), then the class's printable pickup list. */
+async function keepContacts(tour: Tour) {
+  const { page, t } = tour;
+  await page.goto(tour.importedClass);
+  await page.getByRole('link', { name: 'Chen', exact: true }).click();
+  const form = page.getByRole('form', { name: t('contacts.heading') });
+  const field = (name: string) => form.locator(`[name="${name}"]`);
+  await field('guardians.0.name').fill('Lin Chen');
+  await field('guardians.0.relationship').selectOption('mother');
+  await field('guardians.0.cellPhone').fill('787-555-0142');
+  await field('guardians.1.name').fill('David Chen');
+  await field('guardians.1.relationship').selectOption('father');
+  await field('guardians.1.email').fill('chen.family@example.com');
+  await field('emergency.0.name').fill('Mei Wong');
+  await field('emergency.0.relationship').selectOption('grandparent');
+  await field('emergency.0.phone').fill('787-555-0177');
+  await form.getByRole('button', { name: t('contacts.save') }).click();
+  await expect(page.getByRole('status').filter({ hasText: t('contacts.saved') })).toBeVisible();
+  await page.goto(`${tour.importedClass}/pickup-list`);
+  await take(tour, 'pickupList', { focus: page.getByTestId('pickup-list') });
+}
+
 async function families(tour: Tour) {
   const { page, t, browser, locale, words } = tour;
   await postAnnouncement(page, locale, { title: words.newsTitle, body: words.newsBody });
@@ -554,6 +576,7 @@ async function families(tour: Tour) {
     mustReturn: true,
   });
 
+  await keepContacts(tour);
   await page.goto(`${tour.sampleClass}/portal-links`);
   await page
     .getByRole('button', { name: t('portalLinks.showLink') })

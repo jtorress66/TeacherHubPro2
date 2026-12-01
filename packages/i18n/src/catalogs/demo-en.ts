@@ -289,6 +289,11 @@ export const demoEn = {
         text: 'Post the handbook, forms and permission slips. Families download them and send back signed copies from their phone; you approve each one or ask for changes, and every opening is logged.',
         alt: 'The returns checklist with each student’s status for a permission slip.',
       },
+      pickupList: {
+        title: 'Contacts and the pickup list',
+        text: 'Keep each child’s parents and emergency contacts, and print who may pick them up. Families check theirs in the portal, with numbers partly hidden.',
+        alt: 'A printable pickup list showing who may collect each student and whom to call in an emergency.',
+      },
       familyMessages: {
         title: 'Messages with families',
         text: 'Families write to their child’s teacher from their portal, and the teacher replies in the app. Email only says a message is waiting, never what it says.',
