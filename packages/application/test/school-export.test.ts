@@ -19,6 +19,7 @@ import {
   SubmitAnswers,
   SubmitAttendance,
   UploadCurriculumGuide,
+  SaveStudentContacts,
 } from '../src/index.ts';
 import { sampleText } from './sample-text.ts';
 import { colleagueOf, gradedClass, valueOf } from './classroom.ts';
@@ -475,6 +476,53 @@ describe('ExportSchoolData', () => {
         staffNotes: null,
       },
       expect.objectContaining({ student: 'Sol Rivera', birthdate: '2022-02-02' }),
+    ]);
+  });
+
+  it('includes each student’s guardians, then emergency contacts', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    valueOf(
+      await new SaveStudentContacts(world).execute({
+        actor: room.actor,
+        studentId: room.ana.id,
+        form: {
+          guardians: [
+            {
+              name: 'María Zayas',
+              relationship: 'mother',
+              email: 'maria@example.com',
+              cellPhone: '787-555-0100',
+              workPhone: '787-555-0102',
+              canPickUp: true,
+            },
+          ],
+          emergency: [{ name: 'Rosa Díaz', relationship: 'grandparent', phone: '787-555-0199' }],
+        },
+      }),
+    );
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+    expect(data.contacts).toEqual([
+      {
+        className: 'Ciencias 5',
+        student: 'Ana Zayas',
+        kind: 'guardian',
+        name: 'María Zayas',
+        relationship: 'mother',
+        email: 'maria@example.com',
+        phones: '787-555-0100 / 787-555-0102',
+        canPickUp: true,
+      },
+      {
+        className: 'Ciencias 5',
+        student: 'Ana Zayas',
+        kind: 'emergency',
+        name: 'Rosa Díaz',
+        relationship: 'grandparent',
+        email: null,
+        phones: '787-555-0199',
+        canPickUp: null,
+      },
     ]);
   });
 

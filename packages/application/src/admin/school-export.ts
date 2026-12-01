@@ -16,6 +16,7 @@ import {
   type MessageSide,
   type AdmissionGrade,
   type ApplicationStatus,
+  type ContactRelationship,
   type Result,
   type Role,
   type Student,
@@ -35,6 +36,7 @@ import type {
   ReturnedFormRepository,
   FamilyMessageRepository,
   ApplicationRepository,
+  StudentContactsRepository,
   FileStore,
   GradeCategoryRepository,
   GradeRepository,
@@ -68,6 +70,17 @@ export interface SchoolExport {
     parentEmail: string | null;
     accommodations: string | null;
     familyLanguage: Language | null;
+  }[];
+  /** Each student's guardians, then emergency contacts. */
+  readonly contacts: readonly {
+    className: string;
+    student: string;
+    kind: 'guardian' | 'emergency';
+    name: string;
+    relationship: ContactRelationship;
+    email: string | null;
+    phones: string;
+    canPickUp: boolean | null;
   }[];
   readonly assignments: readonly {
     className: string;
@@ -209,6 +222,7 @@ export interface ExportSchoolDataDeps {
   readonly returnedForms: ReturnedFormRepository;
   readonly familyMessages: FamilyMessageRepository;
   readonly applications: ApplicationRepository;
+  readonly studentContacts: StudentContactsRepository;
   readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
@@ -266,6 +280,7 @@ export class ExportSchoolData {
       files: [],
       messages: [],
       applications: [],
+      contacts: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
         .map(({ subject, grade, title, sourceName, text }) => ({
@@ -459,6 +474,38 @@ export class ExportSchoolData {
         accommodations: student.accommodations,
         familyLanguage: student.familyLanguage,
       });
+    }
+    const contacts = await this.deps.studentContacts.findMany(
+      schoolId,
+      students.map((s) => s.id),
+    );
+    const contactsOf = new Map(contacts.map((c) => [c.studentId, c]));
+    for (const student of students) {
+      const saved = contactsOf.get(student.id);
+      if (saved === undefined) continue;
+      const row = { className, student: fullName(student) };
+      for (const g of saved.guardians) {
+        tables.contacts.push({
+          ...row,
+          kind: 'guardian',
+          name: g.name,
+          relationship: g.relationship,
+          email: g.email,
+          phones: [g.cellPhone, g.workPhone].filter((p) => p !== null).join(' / '),
+          canPickUp: g.canPickUp,
+        });
+      }
+      for (const e of saved.emergency) {
+        tables.contacts.push({
+          ...row,
+          kind: 'emergency',
+          name: e.name,
+          relationship: e.relationship,
+          email: null,
+          phones: e.phone,
+          canPickUp: null,
+        });
+      }
     }
 
     const categories = await this.deps.gradeCategories.listByClass(schoolId, cls.id);

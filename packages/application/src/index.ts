@@ -155,6 +155,12 @@ export {
   type ReportCards,
 } from './gradebook/report-cards.ts';
 export {
+  ClassPickupList,
+  GetStudentContacts,
+  SaveStudentContacts,
+  type PickupRow,
+} from './students/student-contacts.ts';
+export {
   GetSchoolLogo,
   ReadFamilySchoolLogo,
   RemoveSchoolLogo,

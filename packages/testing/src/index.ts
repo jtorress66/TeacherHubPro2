@@ -25,6 +25,8 @@ export * from './fakes/family-messages.ts';
 export * from './contracts/family-messages.contract.ts';
 export * from './fakes/admissions.ts';
 export * from './contracts/admissions.contract.ts';
+export * from './fakes/student-contacts.ts';
+export * from './contracts/student-contacts.contract.ts';
 export * from './fakes/school-deletion.ts';
 export * from './contracts/school-deletion.contract.ts';
 export * from './fakes/sample-schools.ts';

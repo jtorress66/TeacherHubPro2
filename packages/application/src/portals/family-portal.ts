@@ -1,4 +1,8 @@
 import {
+  contactsForFamily,
+  type SchoolId,
+  type StudentId,
+  type FamilyContacts,
   buildFamilyReport,
   familyAnnouncements,
   familyAnnouncementDays,
@@ -11,6 +15,7 @@ import {
   type SchoolEvent,
 } from '@thp/domain';
 import type {
+  StudentContactsRepository,
   AnnouncementRepository,
   LunchMenuRepository,
   ReturnedFormRepository,
@@ -53,12 +58,24 @@ export interface FamilyPortal {
   readonly lunch: FamilyLunch;
   /** The school's and the class's documents, newest first, with the family's newest return. */
   readonly documents: readonly FamilyDocument[];
+  /** The child's guardians and emergency contacts, so the family can check them. */
+  readonly contacts: FamilyContacts | null;
 }
 
 /**
  * What a family sees through their link: one student's confirmed grades, attendance, learning
  * and games. Read-only; an unknown, revoked or expired link is simply not found.
  */
+/** The child's contacts as the family sees them (phones and emails partly hidden). */
+async function familyContacts(
+  repo: StudentContactsRepository,
+  schoolId: SchoolId,
+  studentId: StudentId,
+): Promise<FamilyContacts | null> {
+  const contacts = await repo.find(schoolId, studentId);
+  return contacts === null ? null : contactsForFamily(contacts);
+}
+
 export class OpenFamilyPortal {
   constructor(
     private readonly deps: {
@@ -82,6 +99,7 @@ export class OpenFamilyPortal {
       readonly lunchMenus: LunchMenuRepository;
       readonly schoolDocuments: SchoolDocumentRepository;
       readonly returnedForms: ReturnedFormRepository;
+      readonly studentContacts: StudentContactsRepository;
     },
   ) {}
 
@@ -142,6 +160,7 @@ export class OpenFamilyPortal {
       events: upcomingSchoolEvents(await deps.schoolEvents.listBySchool(schoolId), today),
       lunch: await familyLunch(deps.lunchMenus, schoolId, today),
       documents: await familyDocuments(deps, schoolId, { classId: cls.id, studentId }),
+      contacts: await familyContacts(deps.studentContacts, schoolId, studentId),
     });
   }
 }

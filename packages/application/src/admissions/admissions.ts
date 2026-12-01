@@ -1,5 +1,6 @@
 import {
   changeApplicationStatus,
+  contactsFromGuardians,
   createStudent,
   declinedRetentionDays,
   enrolledRetentionDays,
@@ -34,6 +35,7 @@ import type {
   RateLimiter,
   SampleSchoolReader,
   SchoolRepository,
+  StudentContactsRepository,
   StudentRepository,
   SubscriptionRepository,
   UserRepository,
@@ -326,6 +328,7 @@ export class EnrollApplicant {
     private readonly deps: ReviewDeps & {
       readonly classes: ClassRepository;
       readonly students: StudentRepository;
+      readonly studentContacts: StudentContactsRepository;
       readonly ids: IdGenerator;
       readonly clock: Clock;
     },
@@ -367,7 +370,17 @@ export class EnrollApplicant {
       if (!made.ok) return made;
       students.push(made.value);
     }
-    for (const student of students) await deps.students.save(student);
+    for (const student of students) {
+      await deps.students.save(student);
+      await deps.studentContacts.save(
+        contactsFromGuardians({
+          schoolId: student.schoolId,
+          studentId: student.id,
+          guardians: application.guardians,
+          updatedAt: enrolled.value.enrolledAt ?? deps.clock.now(),
+        }),
+      );
+    }
     await deps.applications.save(enrolled.value);
     return ok(students);
   }

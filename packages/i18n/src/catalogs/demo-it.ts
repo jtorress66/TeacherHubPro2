@@ -293,6 +293,11 @@ export const demoIt: DemoMessages = {
         text: 'Pubblica il regolamento, i moduli e le autorizzazioni. Le famiglie li scaricano e rimandano copie firmate dal telefono; tu approvi ognuna o chiedi modifiche, e ogni apertura viene registrata.',
         alt: 'L’elenco delle restituzioni con lo stato di ogni studente per un’autorizzazione.',
       },
+      pickupList: {
+        title: 'Contatti ed elenco per l’uscita',
+        text: 'Registra i genitori e i contatti di emergenza di ogni studente e stampa chi può ritirarlo. Le famiglie controllano i propri nel portale, con i numeri in parte nascosti.',
+        alt: 'Un elenco per l’uscita da stampare: chi può ritirare ogni studente e chi chiamare in caso di emergenza.',
+      },
       familyMessages: {
         title: 'Messaggi con le famiglie',
         text: 'Le famiglie scrivono all’insegnante del proprio figlio o figlia dal portale, e l’insegnante risponde nell’app. L’e-mail avvisa solo che c’è un messaggio, mai che cosa dice.',

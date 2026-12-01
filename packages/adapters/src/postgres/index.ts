@@ -17,6 +17,7 @@ import type {
   FamilyMessageRepository,
   AdmissionSettingsRepository,
   ApplicationRepository,
+  StudentContactsRepository,
   SchoolDeletionRepository,
   SchoolEraser,
   SampleSchoolEraser,
@@ -98,6 +99,7 @@ import {
   PostgresAdmissionSettingsRepository,
   PostgresApplicationRepository,
 } from './repositories/postgres-admissions.ts';
+import { PostgresStudentContactsRepository } from './repositories/postgres-student-contacts.ts';
 import {
   PostgresSchoolDeletionRepository,
   PostgresSchoolEraser,
@@ -201,6 +203,7 @@ export interface PostgresRepositories {
   readonly familyMessages: FamilyMessageRepository;
   readonly admissionSettings: AdmissionSettingsRepository;
   readonly applications: ApplicationRepository;
+  readonly studentContacts: StudentContactsRepository;
   readonly schoolDeletions: SchoolDeletionRepository;
   readonly schoolEraser: SchoolEraser & SampleSchoolEraser;
   readonly sampleSchools: SampleSchoolRepository;
@@ -280,6 +283,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     familyMessages: new PostgresFamilyMessageRepository(db),
     admissionSettings: new PostgresAdmissionSettingsRepository(db),
     applications: new PostgresApplicationRepository(db),
+    studentContacts: new PostgresStudentContactsRepository(db),
     schoolDeletions: new PostgresSchoolDeletionRepository(db),
     schoolEraser: new PostgresSchoolEraser(db),
     sampleSchools: new PostgresSampleSchoolRepository(db),

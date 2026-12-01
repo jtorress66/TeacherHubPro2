@@ -10,6 +10,7 @@ import {
   type User,
 } from '@thp/domain';
 import type {
+  StudentContactsRepository,
   ClassRepository,
   FamilyMessageRepository,
   FileStore,
@@ -98,6 +99,7 @@ export class DeleteStudent {
     private readonly deps: RosterDeps & {
       readonly returnedForms: ReturnedFormRepository;
       readonly familyMessages: FamilyMessageRepository;
+      readonly studentContacts: StudentContactsRepository;
       readonly files: FileStore;
     },
   ) {}
@@ -107,6 +109,7 @@ export class DeleteStudent {
     if (!found.ok) return found;
     await removeStudentReturns(this.deps, found.value);
     await this.deps.familyMessages.removeByStudent(found.value.schoolId, found.value.id);
+    await this.deps.studentContacts.remove(found.value.schoolId, found.value.id);
     await this.deps.students.delete(found.value.schoolId, found.value.id);
     return ok(true);
   }

@@ -295,6 +295,11 @@ export const demoFr: DemoMessages = {
         text: 'Publiez le règlement, les formulaires et les autorisations. Les familles les téléchargent et renvoient des copies signées depuis leur téléphone ; vous approuvez chacune ou demandez des modifications, et chaque ouverture est enregistrée.',
         alt: 'La liste des retours avec le statut de chaque élève pour une autorisation.',
       },
+      pickupList: {
+        title: 'Contacts et liste de sortie',
+        text: 'Gardez les parents et les contacts d’urgence de chaque élève, et imprimez qui peut venir le chercher. Les familles vérifient les leurs dans le portail, numéros en partie masqués.',
+        alt: 'Une liste de sortie à imprimer : qui peut venir chercher chaque élève et qui appeler en cas d’urgence.',
+      },
       familyMessages: {
         title: 'Messages avec les familles',
         text: 'Les familles écrivent à l’enseignant(e) de leur enfant depuis leur portail, et l’enseignant(e) répond dans l’application. L’e-mail signale seulement qu’un message attend, jamais son contenu.',

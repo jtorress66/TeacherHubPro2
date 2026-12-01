@@ -820,6 +820,14 @@ export interface FamilyMessagesTable {
   read_at: Date | null;
 }
 
+export interface StudentContactsTable {
+  school_id: string;
+  student_id: string;
+  guardians: Json;
+  emergency: Json;
+  updated_at: Date;
+}
+
 export interface AdmissionSettingsTable {
   school_id: string;
   enabled: boolean;
@@ -918,4 +926,5 @@ export interface Database {
   family_messages: FamilyMessagesTable;
   admission_settings: AdmissionSettingsTable;
   applications: ApplicationsTable;
+  student_contacts: StudentContactsTable;
 }

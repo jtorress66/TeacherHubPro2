@@ -2,6 +2,7 @@ import { parseEmail } from '../shared/email.ts';
 import type { Id, SchoolId } from '../shared/ids.ts';
 import { isLanguage, type Language } from '../shared/language.ts';
 import { addDays, parseLocalDate, type LocalDate } from '../shared/local-date.ts';
+import { parsePhone } from '../shared/phone.ts';
 import { err, ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 import { gradeLevels } from '../standards/common-core.ts';
@@ -183,12 +184,7 @@ const within = <T>(
 ): Result<T, ValidationError> =>
   result.ok ? result : err({ ...result.error, field: `${prefix}.${result.error.field}` });
 
-/** Digits, spaces, +, -, dots and brackets; between 7 and 30 characters. */
-function phone(field: string, value: string, required: boolean) {
-  const text = value.trim();
-  if (text === '') return required ? invalid(field, 'required') : ok(null);
-  return /^[\d\s+().-]{7,30}$/u.test(text) ? ok(text) : invalid(field, 'invalid_format');
-}
+const phone = parsePhone;
 
 function guardian(form: GuardianForm): Result<Guardian, ValidationError> {
   const firstName = requiredText('firstName', form.firstName, 100);

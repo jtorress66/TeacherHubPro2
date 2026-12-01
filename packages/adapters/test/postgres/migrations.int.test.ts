@@ -98,6 +98,7 @@ describe('migrations', () => {
       'sent_mail',
       'sessions',
       'stored_files',
+      'student_contacts',
       'student_insights',
       'student_links',
       'student_notes',
@@ -117,6 +118,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0050_student_contacts',
           '0049_application_enrollment',
           '0048_admissions',
           '0047_family_messages',
@@ -224,10 +226,11 @@ describe('migrations', () => {
           '0047_family_messages',
           '0048_admissions',
           '0049_application_enrollment',
+          '0050_student_contacts',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(75);
+    expect(await tableNames()).toHaveLength(76);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {
