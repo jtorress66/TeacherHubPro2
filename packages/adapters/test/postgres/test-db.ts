@@ -37,6 +37,7 @@ import {
 export const connect = (): Kysely<Database> => createDatabase(inject('databaseUrl'));
 
 const tables = [
+  'family_messages',
   'returned_forms',
   'school_documents',
   'lti_student_links',

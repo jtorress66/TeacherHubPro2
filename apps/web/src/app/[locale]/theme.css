@@ -2463,3 +2463,13 @@ progress {
   padding: 0 0.35rem;
   font-weight: 700;
 }
+
+/* Messages between families and teachers: the school's replies sit a little to the right. */
+.message-thread .message {
+  max-width: 44rem;
+}
+
+.message-thread .from-staff {
+  margin-left: auto;
+  border-left: 3px solid var(--accent);
+}

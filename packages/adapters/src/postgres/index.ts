@@ -14,6 +14,7 @@ import type {
   LunchMenuRepository,
   SchoolDocumentRepository,
   ReturnedFormRepository,
+  FamilyMessageRepository,
   SchoolDeletionRepository,
   SchoolEraser,
   SampleSchoolEraser,
@@ -90,6 +91,7 @@ import {
   PostgresReturnedFormRepository,
   PostgresSchoolDocumentRepository,
 } from './repositories/postgres-school-documents.ts';
+import { PostgresFamilyMessageRepository } from './repositories/postgres-family-messages.ts';
 import {
   PostgresSchoolDeletionRepository,
   PostgresSchoolEraser,
@@ -190,6 +192,7 @@ export interface PostgresRepositories {
   readonly lunchMenus: LunchMenuRepository;
   readonly schoolDocuments: SchoolDocumentRepository;
   readonly returnedForms: ReturnedFormRepository;
+  readonly familyMessages: FamilyMessageRepository;
   readonly schoolDeletions: SchoolDeletionRepository;
   readonly schoolEraser: SchoolEraser & SampleSchoolEraser;
   readonly sampleSchools: SampleSchoolRepository;
@@ -266,6 +269,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     lunchMenus: new PostgresLunchMenuRepository(db),
     schoolDocuments: new PostgresSchoolDocumentRepository(db),
     returnedForms: new PostgresReturnedFormRepository(db),
+    familyMessages: new PostgresFamilyMessageRepository(db),
     schoolDeletions: new PostgresSchoolDeletionRepository(db),
     schoolEraser: new PostgresSchoolEraser(db),
     sampleSchools: new PostgresSampleSchoolRepository(db),

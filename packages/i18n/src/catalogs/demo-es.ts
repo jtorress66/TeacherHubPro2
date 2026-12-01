@@ -296,6 +296,11 @@ export const demoEs: DemoMessages = {
         text: 'Publica el manual, los formularios y los permisos. Las familias los descargan y devuelven copias firmadas desde su teléfono; tú apruebas cada una o pides cambios, y cada apertura queda registrada.',
         alt: 'La lista de devoluciones con el estado de cada estudiante para un permiso.',
       },
+      familyMessages: {
+        title: 'Mensajes con las familias',
+        text: 'Las familias escriben al maestro de su hijo o hija desde su portal, y el maestro responde en la aplicación. El correo solo avisa que hay un mensaje, nunca lo que dice.',
+        alt: 'Una conversación entre una familia y el maestro, con el cuadro de respuesta.',
+      },
       parentPortal: {
         title: 'Mantenga informadas a las familias',
         text: 'Las familias abren un enlace privado para ver las notas confirmadas y la asistencia. Las notas semanales del Agente de preparación pueden llegar a cada familia en su propio idioma.',

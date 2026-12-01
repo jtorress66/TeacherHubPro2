@@ -295,6 +295,11 @@ export const demoFr: DemoMessages = {
         text: 'Publiez le règlement, les formulaires et les autorisations. Les familles les téléchargent et renvoient des copies signées depuis leur téléphone ; vous approuvez chacune ou demandez des modifications, et chaque ouverture est enregistrée.',
         alt: 'La liste des retours avec le statut de chaque élève pour une autorisation.',
       },
+      familyMessages: {
+        title: 'Messages avec les familles',
+        text: 'Les familles écrivent à l’enseignant(e) de leur enfant depuis leur portail, et l’enseignant(e) répond dans l’application. L’e-mail signale seulement qu’un message attend, jamais son contenu.',
+        alt: 'Une conversation entre une famille et l’enseignant(e), avec la zone de réponse.',
+      },
       parentPortal: {
         title: 'Tenez les familles informées',
         text: 'Les familles ouvrent un lien privé pour voir les notes confirmées et les présences. Les mots hebdomadaires de l’Agent de préparation peuvent être envoyés à chaque famille dans sa langue.',

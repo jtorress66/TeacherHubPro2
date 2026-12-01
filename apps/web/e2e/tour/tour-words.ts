@@ -16,6 +16,9 @@ export interface TourWords {
   readonly familyEvent: string;
   /** A permission slip posted to the sample class. */
   readonly slipTitle: string;
+  /** A family's message to the teacher, and the teacher's reply. */
+  readonly familyQuestion: string;
+  readonly teacherReply: string;
   /** Three students' accommodations, for the imported roster. */
   readonly needs: readonly [string, string, string];
 }
@@ -37,6 +40,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Teacher training day',
     familyEvent: 'Family science night',
     slipTitle: 'Science museum permission slip',
+    familyQuestion:
+      'Hello! We have a dentist appointment on Thursday at 10. Can the morning work be done at home?',
+    teacherReply:
+      'Thanks for letting me know. I will send the worksheet home on Wednesday; it can come back on Friday.',
     needs: [
       'Extra time on tests; questions read aloud',
       'Preferential seating',
@@ -59,6 +66,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Día de capacitación docente',
     familyEvent: 'Noche de ciencias en familia',
     slipTitle: 'Permiso para el museo de ciencias',
+    familyQuestion:
+      '¡Hola! Tenemos cita con el dentista el jueves a las 10. ¿Se puede hacer en casa el trabajo de la mañana?',
+    teacherReply:
+      'Gracias por avisarme. Enviaré la hoja de trabajo a casa el miércoles; pueden devolverla el viernes.',
     needs: [
       'Tiempo adicional en pruebas; lectura en voz alta de las preguntas',
       'Ubicación preferencial en el salón',
@@ -81,6 +92,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Journée pédagogique',
     familyEvent: 'Soirée des sciences en famille',
     slipTitle: 'Autorisation pour le musée des sciences',
+    familyQuestion:
+      'Bonjour ! Nous avons rendez-vous chez le dentiste jeudi à 10 h. Le travail du matin peut-il être fait à la maison ?',
+    teacherReply:
+      'Merci de me prévenir. J’enverrai la fiche à la maison mercredi ; elle pourra revenir vendredi.',
     needs: [
       'Temps supplémentaire aux évaluations ; lecture des questions à voix haute',
       'Place près du tableau',
@@ -103,6 +118,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Dia de formação de professores',
     familyEvent: 'Noite de ciências em família',
     slipTitle: 'Autorização para o museu de ciências',
+    familyQuestion:
+      'Olá! Temos dentista na quinta às 10h. As atividades da manhã podem ser feitas em casa?',
+    teacherReply:
+      'Obrigado por avisar. Vou mandar a folha de atividades para casa na quarta; ela pode voltar na sexta.',
     needs: [
       'Tempo extra nas provas; leitura das perguntas em voz alta',
       'Lugar preferencial na sala',
@@ -125,6 +144,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Fortbildungstag',
     familyEvent: 'Familien-Wissenschaftsabend',
     slipTitle: 'Einverständniserklärung Wissenschaftsmuseum',
+    familyQuestion:
+      'Hallo! Wir haben am Donnerstag um 10 Uhr einen Zahnarzttermin. Können die Aufgaben vom Vormittag zu Hause erledigt werden?',
+    teacherReply:
+      'Danke für die Nachricht. Ich gebe das Arbeitsblatt am Mittwoch mit; es kann am Freitag zurückkommen.',
     needs: [
       'Mehr Zeit bei Tests; Fragen werden vorgelesen',
       'Sitzplatz vorne',
@@ -147,6 +170,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Giornata di formazione docenti',
     familyEvent: 'Serata della scienza in famiglia',
     slipTitle: 'Autorizzazione per il museo della scienza',
+    familyQuestion:
+      'Buongiorno! Abbiamo il dentista giovedì alle 10. Il lavoro della mattina si può fare a casa?',
+    teacherReply:
+      'Grazie per avermi avvisato. Manderò la scheda a casa mercoledì; potrà tornare venerdì.',
     needs: [
       'Tempo aggiuntivo nelle verifiche; domande lette ad alta voce',
       'Posto in prima fila',
@@ -167,6 +194,8 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: '教师培训日',
     familyEvent: '家庭科学之夜',
     slipTitle: '科学博物馆参观同意书',
+    familyQuestion: '您好！我们星期四上午 10 点要去看牙医。上午的功课可以在家完成吗？',
+    teacherReply: '谢谢告知。我星期三会把练习单带回家，星期五交回来就可以。',
     needs: ['考试延长时间；题目朗读', '优先座位', '每 20 分钟短暂休息'],
   },
 };

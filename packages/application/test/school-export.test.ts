@@ -9,6 +9,8 @@ import {
   IssuePortalLink,
   PostAnnouncement,
   PostSchoolDocument,
+  ReplyToFamily,
+  SendFamilyMessage,
   UploadReturnedForm,
   SaveLunchWeek,
   SaveQuestions,
@@ -343,6 +345,50 @@ describe('ExportSchoolData', () => {
     ]);
   });
 
+  it('includes the messages between families and teachers', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    const { url } = valueOf(
+      await new IssuePortalLink(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        studentId: room.ana.id,
+      }),
+    );
+    valueOf(
+      await new SendFamilyMessage(world).execute({ token: url.split('/p/')[1] ?? '', body: 'Hi' }),
+    );
+    world.clock.advanceBy(60_000);
+    valueOf(
+      await new ReplyToFamily(world).execute({
+        actor: room.actor,
+        studentId: room.ana.id,
+        body: 'Hello!',
+      }),
+    );
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.messages).toEqual([
+      {
+        className: 'Ciencias 5',
+        student: 'Ana Zayas',
+        from: 'family',
+        author: null,
+        body: 'Hi',
+        sentAt: new Date('2026-09-01T08:00:00.000Z'),
+      },
+      {
+        className: 'Ciencias 5',
+        student: 'Ana Zayas',
+        from: 'staff',
+        author: 'Ana López',
+        body: 'Hello!',
+        sentAt: new Date('2026-09-01T08:01:00.000Z'),
+      },
+    ]);
+  });
+
   it('never includes another school’s data', async () => {
     const world = makeWorld();
     const mine = await gradedClass(world);
@@ -365,6 +411,7 @@ describe('ExportSchoolData', () => {
     expect(data.documents).toEqual([]);
     expect(data.returns).toEqual([]);
     expect(data.files).toEqual([]);
+    expect(data.messages).toEqual([]);
   });
 
   it('is open to the school’s admins and refused to its other teachers', async () => {

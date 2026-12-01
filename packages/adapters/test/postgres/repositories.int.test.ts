@@ -64,6 +64,7 @@ import {
   schoolDocumentRepositoryContract,
   returnedFormRepositoryContract,
   returnedFormsParentDocument,
+  familyMessageRepositoryContract,
   approvalLogReaderContract,
   auditLogContract,
   gamePlayRepositoryContract,
@@ -155,6 +156,10 @@ withParents(parentsFor.school, () => {
 
 withParents(parentsFor.class, () => {
   schoolDocumentRepositoryContract('PostgresSchoolDocumentRepository', () => repos.schoolDocuments);
+});
+
+withParents(['schools', 'teacher', 'class', 'students'], () => {
+  familyMessageRepositoryContract('PostgresFamilyMessageRepository', () => repos.familyMessages);
 });
 
 withParents(['schools', 'teacher', 'class', 'students'], () => {

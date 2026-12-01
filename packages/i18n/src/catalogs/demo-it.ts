@@ -293,6 +293,11 @@ export const demoIt: DemoMessages = {
         text: 'Pubblica il regolamento, i moduli e le autorizzazioni. Le famiglie li scaricano e rimandano copie firmate dal telefono; tu approvi ognuna o chiedi modifiche, e ogni apertura viene registrata.',
         alt: 'L’elenco delle restituzioni con lo stato di ogni studente per un’autorizzazione.',
       },
+      familyMessages: {
+        title: 'Messaggi con le famiglie',
+        text: 'Le famiglie scrivono all’insegnante del proprio figlio o figlia dal portale, e l’insegnante risponde nell’app. L’e-mail avvisa solo che c’è un messaggio, mai che cosa dice.',
+        alt: 'Una conversazione tra una famiglia e l’insegnante, con la casella di risposta.',
+      },
       parentPortal: {
         title: 'Tenga informate le famiglie',
         text: 'Le famiglie aprono un link privato per vedere i voti confermati e le presenze. Le note settimanali dell’Agente di preparazione possono arrivare a ogni famiglia nella sua lingua.',

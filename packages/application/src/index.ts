@@ -674,3 +674,14 @@ export {
   type FamilyDocument,
   type ReturnRow,
 } from './school-documents/school-documents.ts';
+export {
+  CountUnreadFamilyMessages,
+  GetFamilyConversation,
+  ListFamilyConversations,
+  ReadFamilyMessages,
+  ReplyToFamily,
+  SendFamilyMessage,
+  type Conversation,
+  type ConversationRow,
+  type FamilyViewMessage,
+} from './messages/family-messages.ts';

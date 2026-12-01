@@ -294,6 +294,11 @@ export const demoDe: DemoMessages = {
         text: 'Veröffentlichen Sie Schulordnung, Formulare und Einverständniserklärungen. Familien laden sie herunter und schicken unterschriebene Kopien vom Handy zurück; Sie genehmigen jede oder erbitten Änderungen, und jedes Öffnen wird protokolliert.',
         alt: 'Die Rücklaufliste mit dem Status jedes Kindes für eine Einverständniserklärung.',
       },
+      familyMessages: {
+        title: 'Nachrichten mit Familien',
+        text: 'Familien schreiben der Lehrkraft ihres Kindes über ihr Portal, und die Lehrkraft antwortet in der App. Die E-Mail sagt nur, dass eine Nachricht wartet, nie, was darin steht.',
+        alt: 'Ein Gespräch zwischen einer Familie und der Lehrkraft, mit dem Antwortfeld.',
+      },
       parentPortal: {
         title: 'Familien auf dem Laufenden halten',
         text: 'Familien öffnen einen privaten Link und sehen bestätigte Noten und die Anwesenheit. Wöchentliche Nachrichten vom Prep-Agent können jede Familie in ihrer eigenen Sprache erreichen.',

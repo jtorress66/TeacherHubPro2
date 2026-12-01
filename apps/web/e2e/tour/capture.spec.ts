@@ -6,6 +6,7 @@ import { makeSchoolAdmin, resetSampleSchoolLimit } from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
 import { confirmEmail, password } from '../helpers.ts';
 import { postDocument, sendBack } from '../document-helpers.ts';
+import { replyToFamily, writeToTeacher } from '../message-helpers.ts';
 import { fillLunchWeek, lunchWeek } from '../lunch-helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
 import { drawCards } from './tour-cards.ts';
@@ -569,6 +570,11 @@ async function families(tour: Tour) {
     .getByRole('link', { name: t('documents.checkReturnsLabel', { title: tour.words.slipTitle }) })
     .click();
   await take(tour, 'familyForms', { focus: page.getByRole('table') });
+  await writeToTeacher(parent, locale, tour.words.familyQuestion);
+  await page.goto(`/${locale}/app/messages`);
+  await page.getByTestId('conversation').first().getByRole('link').click();
+  await replyToFamily(page, locale, tour.words.teacherReply);
+  await take(tour, 'familyMessages', { focus: page.locator('.message-thread') });
   await phone.close();
 }
 

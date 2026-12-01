@@ -340,6 +340,12 @@ import {
   CountReturnsToReview,
   ReadFamilyDocument,
   UploadReturnedForm,
+  SendFamilyMessage,
+  ReadFamilyMessages,
+  ListFamilyConversations,
+  GetFamilyConversation,
+  ReplyToFamily,
+  CountUnreadFamilyMessages,
   RemoveCurriculumGuide,
   UploadCurriculumGuide,
   SetSchoolFeatures,
@@ -672,6 +678,12 @@ export interface AppContainer {
   readonly countReturnsToReview: CountReturnsToReview;
   readonly readFamilyDocument: ReadFamilyDocument;
   readonly uploadReturnedForm: UploadReturnedForm;
+  readonly sendFamilyMessage: SendFamilyMessage;
+  readonly readFamilyMessages: ReadFamilyMessages;
+  readonly listFamilyConversations: ListFamilyConversations;
+  readonly getFamilyConversation: GetFamilyConversation;
+  readonly replyToFamily: ReplyToFamily;
+  readonly countUnreadFamilyMessages: CountUnreadFamilyMessages;
   readonly uploadCurriculumGuide: UploadCurriculumGuide;
   readonly removeCurriculumGuide: RemoveCurriculumGuide;
   /** Packs the school data download into one ZIP file. */
@@ -1257,6 +1269,12 @@ export function createAppContainer(
     countReturnsToReview: new CountReturnsToReview(deps),
     readFamilyDocument: new ReadFamilyDocument(deps),
     uploadReturnedForm: new UploadReturnedForm(deps),
+    sendFamilyMessage: new SendFamilyMessage(deps),
+    readFamilyMessages: new ReadFamilyMessages(deps),
+    listFamilyConversations: new ListFamilyConversations(deps),
+    getFamilyConversation: new GetFamilyConversation(deps),
+    replyToFamily: new ReplyToFamily(deps),
+    countUnreadFamilyMessages: new CountUnreadFamilyMessages(deps),
     uploadCurriculumGuide: new UploadCurriculumGuide(deps),
     removeCurriculumGuide: new RemoveCurriculumGuide(deps),
     zipFiles: new JsZipWriter(),

@@ -46,6 +46,16 @@ export const fakeMailTemplates: MailTemplates = {
     html: `<a href="${input.settingsUrl}">${input.name}</a>`,
     text: `${input.name}: ${input.settingsUrl}`,
   }),
+  familyMessageNotice: (input): MailContent => ({
+    subject: `[${input.language}] message`,
+    html: `<p>${input.className} ${input.url}</p>`,
+    text: `${input.className} ${input.url}`,
+  }),
+  familyReplyNotice: (input): MailContent => ({
+    subject: `[${input.language}] reply`,
+    html: `<p>${input.className} ${input.schoolName}</p>`,
+    text: `${input.className} ${input.schoolName}`,
+  }),
   announcement: (input): MailContent => ({
     subject: `[${input.language}] ${input.title}`,
     html: `<p>${input.body}</p>`,

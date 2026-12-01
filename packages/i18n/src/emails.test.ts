@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   announcementEmail,
+  familyMessageNoticeEmail,
+  familyReplyNoticeEmail,
   confirmEmailEmail,
   emailTemplates,
   portalLinkEmail,
@@ -63,6 +65,30 @@ describe('trialReminderEmail', () => {
       trialReminderEmail({ language: 'es', name: 'Juan', daysLeft: 1, billingUrl: 'https://x' })
         .subject,
     ).toBe('Su prueba de TeacherHubPro termina hoy');
+  });
+});
+
+describe('family message notices', () => {
+  it('tells the teacher a family of a class wrote, with a link to sign in and read it', () => {
+    const mail = familyMessageNoticeEmail({
+      language: 'en',
+      className: 'Arte 3',
+      url: 'https://teacherhubpro.com/en/app/messages/s1',
+    });
+    expect(mail.subject).toContain('Arte 3');
+    expect(mail.html).toContain('https://teacherhubpro.com/en/app/messages/s1');
+    expect(mail.text).toMatch(/The message stays in TeacherHubPro/u);
+  });
+
+  it('tells the family, in their language, that the teacher replied in their portal', () => {
+    const mail = familyReplyNoticeEmail({
+      language: 'es',
+      schoolName: 'Escuela Luna',
+      className: 'Arte 3',
+    });
+    expect(mail.subject).toContain('Escuela Luna');
+    expect(mail.text).toMatch(/portal familiar/u);
+    expect(mail.html).toContain('lang="es"');
   });
 });
 

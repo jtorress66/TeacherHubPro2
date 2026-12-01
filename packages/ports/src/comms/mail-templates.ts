@@ -44,6 +44,18 @@ export interface MailTemplates {
   }): MailContent;
   /** Tells the team about a high-priority lead from the website. */
   leadNotice(input: { readonly lead: Lead }): MailContent;
+  /** Tells a teacher a family wrote; never the message itself, only where to read it. */
+  familyMessageNotice(input: {
+    readonly language: Language;
+    readonly className: string;
+    readonly url: string;
+  }): MailContent;
+  /** Tells a family the teacher replied; they read it in their family portal. */
+  familyReplyNotice(input: {
+    readonly language: Language;
+    readonly schoolName: string;
+    readonly className: string;
+  }): MailContent;
   /** A school or class announcement, as it was posted. */
   announcement(input: {
     readonly language: Language;
