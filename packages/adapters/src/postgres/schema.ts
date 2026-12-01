@@ -808,6 +808,18 @@ export interface ReturnedFormsTable {
   reviewed_by: string | null;
 }
 
+export interface FamilyMessagesTable {
+  id: string;
+  school_id: string;
+  student_id: string;
+  class_id: string;
+  sender: string;
+  author_id: string | null;
+  body: string;
+  sent_at: Date;
+  read_at: Date | null;
+}
+
 export interface Database {
   schools: SchoolsTable;
   users: UsersTable;
@@ -881,4 +893,5 @@ export interface Database {
   lunch_menu_pdfs: LunchMenuPdfsTable;
   school_documents: SchoolDocumentsTable;
   returned_forms: ReturnedFormsTable;
+  family_messages: FamilyMessagesTable;
 }

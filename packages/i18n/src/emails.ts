@@ -197,6 +197,47 @@ export function announcementEmail(input: AnnouncementEmailInput, site = ''): Ema
   });
 }
 
+export interface FamilyMessageNoticeInput {
+  readonly language: Locale;
+  readonly className: string;
+  /** Where the teacher reads the conversation (after signing in). */
+  readonly url: string;
+}
+
+/** A family wrote to a teacher. The message stays in the app: the email only says where. */
+export function familyMessageNoticeEmail(input: FamilyMessageNoticeInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  return render({
+    locale: input.language,
+    subject: t('familyMessages.emailTeacherSubject', { className: input.className }),
+    paragraphs: [t('familyMessages.emailTeacherBody', { className: input.className })],
+    button: { label: t('familyMessages.emailTeacherButton'), url: input.url },
+    footer: [t('familyMessages.emailPrivacy')],
+    signed: false,
+    site,
+  });
+}
+
+export interface FamilyReplyNoticeInput {
+  readonly language: Locale;
+  readonly schoolName: string;
+  readonly className: string;
+}
+
+/** The teacher replied. The family reads it in their portal; their link is never in an email. */
+export function familyReplyNoticeEmail(input: FamilyReplyNoticeInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  return render({
+    locale: input.language,
+    subject: t('familyMessages.emailFamilySubject', { school: input.schoolName }),
+    paragraphs: [t('familyMessages.emailFamilyBody', { className: input.className })],
+    button: null,
+    footer: [t('familyMessages.emailPrivacy')],
+    signed: false,
+    site,
+  });
+}
+
 export interface SetPasswordEmailInput {
   readonly language: Locale;
   readonly name: string;
@@ -322,6 +363,8 @@ export function emailTemplates(site: string) {
     trialReminder: (input: TrialReminderEmailInput) => trialReminderEmail(input, site),
     weeklyUpdate: (input: WeeklyUpdateEmailInput) => weeklyUpdateEmail(input, site),
     announcement: (input: AnnouncementEmailInput) => announcementEmail(input, site),
+    familyMessageNotice: (input: FamilyMessageNoticeInput) => familyMessageNoticeEmail(input, site),
+    familyReplyNotice: (input: FamilyReplyNoticeInput) => familyReplyNoticeEmail(input, site),
     setPassword: (input: SetPasswordEmailInput) => setPasswordEmail(input, site),
     confirmEmail: (input: ConfirmEmailInput) => confirmEmailEmail(input, site),
     schoolDeletionRequested: (input: SchoolDeletionEmailInput) => schoolDeletionEmail(input, site),

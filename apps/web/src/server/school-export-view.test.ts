@@ -98,6 +98,24 @@ const data: SchoolExport = {
       emailed: false,
     },
   ],
+  messages: [
+    {
+      className: 'Ciencias 5',
+      student: 'Ben Acosta',
+      from: 'family',
+      author: null,
+      body: 'Ben is sick.',
+      sentAt: new Date('2026-09-04T14:05:00Z'),
+    },
+    {
+      className: 'Ciencias 5',
+      student: 'Ben Acosta',
+      from: 'staff',
+      author: 'Ana López',
+      body: 'Get well soon!',
+      sentAt: new Date('2026-09-04T15:05:00Z'),
+    },
+  ],
   documents: [
     {
       title: 'Field trip',
@@ -163,6 +181,7 @@ describe('schoolExportFiles', () => {
       'lunch-menu.csv',
       'documents.csv',
       'returned-forms.csv',
+      'messages.csv',
       'documents/Field trip (doc-1)/slip.pdf',
       'returned-forms/Ciencias 5/Ben Acosta/Field trip (ret-1) signed.jpg',
     ]);
@@ -174,6 +193,12 @@ describe('schoolExportFiles', () => {
     expect(lines(file('returned-forms.csv'))).toEqual([
       'Document,Class,Student,File,Status,Note to the family,Sent',
       'Field trip,Ciencias 5,Ben Acosta,signed.jpg,Changes requested,Sign page 2,2026-09-03 10:05',
+      '',
+    ]);
+    expect(lines(file('messages.csv'))).toEqual([
+      'Class,Student,From,Sent by,Message,Sent',
+      'Ciencias 5,Ben Acosta,Family,,Ben is sick.,2026-09-04 10:05',
+      'Ciencias 5,Ben Acosta,School,Ana López,Get well soon!,2026-09-04 11:05',
       '',
     ]);
     expect(files.find((f) => f.name.endsWith('signed.jpg'))).toEqual({

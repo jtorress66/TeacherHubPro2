@@ -51,7 +51,14 @@ const chapters = [
   { id: 'learning', steps: ['learningPath', phone('studentLesson'), 'insights'], hero: 'insights' },
   {
     id: 'families',
-    steps: ['announcements', 'schoolCalendar', 'lunchMenu', 'familyForms', phone('parentPortal')],
+    steps: [
+      'announcements',
+      'schoolCalendar',
+      'lunchMenu',
+      'familyForms',
+      'familyMessages',
+      phone('parentPortal'),
+    ],
     hero: 'parentPortal',
   },
   { id: 'substitutes', steps: ['subPacket'], hero: 'subPacket' },

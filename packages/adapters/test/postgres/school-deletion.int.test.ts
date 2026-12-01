@@ -1,6 +1,7 @@
 import { sql } from 'kysely';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import {
+  createFamilyMessage,
   createLunchDay,
   createReturnedForm,
   createSchoolDocument,
@@ -17,6 +18,7 @@ import {
   type GradeCategoryId,
   type GradeId,
   type LessonPlanId,
+  type FamilyMessageId,
   type LocalDate,
   type ReturnedFormId,
   type SchoolDocumentId,
@@ -136,6 +138,17 @@ async function seed(schoolId: SchoolId): Promise<void> {
     bytes: menuPdf,
     uploadedAt: new Date('2026-11-30T00:00:00Z'),
   });
+  const note = createFamilyMessage({
+    id: id('message') as FamilyMessageId,
+    schoolId,
+    studentId,
+    classId,
+    from: 'family',
+    authorId: null,
+    body: 'Hello',
+    sentAt: new Date('2026-11-30T00:00:00Z'),
+  });
+  if (note.ok) await repos.familyMessages.save(note.value);
   if (form.ok && signed.ok) {
     await repos.schoolDocuments.save(form.value);
     await repos.returnedForms.save(signed.value);

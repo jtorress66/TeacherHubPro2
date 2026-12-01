@@ -239,6 +239,24 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         localDateTime(row.uploadedAt, timeZone),
       ]),
     ]),
+    file(t('familyMessages.file'), [
+      [
+        t('schoolExport.col_class'),
+        t('documents.col_student'),
+        t('familyMessages.col_from'),
+        t('familyMessages.col_author'),
+        t('familyMessages.col_message'),
+        t('documents.col_sent'),
+      ],
+      ...data.messages.map((row) => [
+        row.className,
+        row.student,
+        t(`familyMessages.from_${row.from}`),
+        text(row.author),
+        row.body,
+        localDateTime(row.sentAt, timeZone),
+      ]),
+    ]),
     ...data.files.map((item) => ({
       name: [
         t(item.kind === 'document' ? 'documents.fileDocuments' : 'documents.fileReturns'),

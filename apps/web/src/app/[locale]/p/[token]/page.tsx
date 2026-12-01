@@ -3,6 +3,8 @@ import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../components/browser-helpers.tsx';
 import { ReturnUploadForm } from '../../../../components/document-forms.tsx';
 import { LunchDayItems } from '../../../../components/lunch-menu.tsx';
+import { FamilyMessageForm } from '../../../../components/message-forms.tsx';
+import { MessageThread } from '../../../../components/message-thread.tsx';
 import { AnnouncementItems, SchoolEventItems } from '../../../../components/school-news.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { familyCalendarUrl } from '../../../../server/calendar-feed.ts';
@@ -52,6 +54,9 @@ export default async function FamilyPortalPage(props: Props) {
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
   const { attendance, games } = report;
+  const conversation = await app.readFamilyMessages.execute({ token });
+  const messages = conversation.ok ? conversation.value : [];
+  const newIds = new Set(messages.filter((m) => m.isNew).map((m) => m.id));
 
   return (
     <main className="student-page stack family-portal">
@@ -111,6 +116,26 @@ export default async function FamilyPortalPage(props: Props) {
             </a>
           </p>
         )}
+      </section>
+
+      <section className="stack" aria-labelledby="family-messages-heading">
+        <h2 id="family-messages-heading">{t('familyMessages.portalHeading')}</h2>
+        <p className="no-print">{t('familyMessages.portalIntro')}</p>
+        <p className="hint">{t('familyMessages.oversight')}</p>
+        {messages.length === 0 ? (
+          <p>{t('familyMessages.portalNone')}</p>
+        ) : (
+          <MessageThread
+            messages={messages}
+            locale={locale}
+            label={t('familyMessages.portalHeading')}
+            authorName={(m) =>
+              t(m.from === 'family' ? 'familyMessages.from_family' : 'familyMessages.from_staff')
+            }
+            isNew={(m) => newIds.has(m.id)}
+          />
+        )}
+        <FamilyMessageForm locale={locale} token={token} />
       </section>
 
       <section className="stack" aria-labelledby="family-documents-heading">

@@ -50,6 +50,7 @@ describe('migrations', () => {
       'classroom_connections',
       'curriculum_guides',
       'email_confirmations',
+      'family_messages',
       'forms_exports',
       'game_plays',
       'games',
@@ -114,6 +115,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0047_family_messages',
           '0046_school_documents',
           '0045_lunch_menus',
           '0044_school_news',
@@ -215,10 +217,11 @@ describe('migrations', () => {
           '0044_school_news',
           '0045_lunch_menus',
           '0046_school_documents',
+          '0047_family_messages',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(72);
+    expect(await tableNames()).toHaveLength(73);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

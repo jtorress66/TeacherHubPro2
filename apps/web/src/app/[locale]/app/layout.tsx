@@ -20,6 +20,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
   const { user, school } = await requireUser(locale, { needsAccess: false });
   const app = getAppContainer();
   const readyPrep = await app.countReadyPrepBatches.execute({ actor: user });
+  const unreadMessages = await app.countUnreadFamilyMessages.execute({ actor: user });
   const canInvite = await app.getInvitePage.isOpenTo(user);
   const managesSchool = await app.getSchoolOverview.isOpenTo(user);
   const deletion = await app.getSchoolDeletion.execute({ actor: user });
@@ -68,6 +69,12 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
         },
         { href: `${base}/lunch-menu`, label: t('lunchMenu.navLink'), icon: 'lunchMenu' },
         { href: `${base}/documents`, label: t('documents.navLink'), icon: 'documents' },
+        {
+          href: `${base}/messages`,
+          label: t('familyMessages.navLink'),
+          icon: 'messages',
+          badge: unreadMessages,
+        },
       ],
     },
     {

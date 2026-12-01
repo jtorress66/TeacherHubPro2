@@ -289,6 +289,11 @@ export const demoEn = {
         text: 'Post the handbook, forms and permission slips. Families download them and send back signed copies from their phone; you approve each one or ask for changes, and every opening is logged.',
         alt: 'The returns checklist with each student’s status for a permission slip.',
       },
+      familyMessages: {
+        title: 'Messages with families',
+        text: 'Families write to their child’s teacher from their portal, and the teacher replies in the app. Email only says a message is waiting, never what it says.',
+        alt: 'A conversation between a family and the teacher, with the reply box.',
+      },
       parentPortal: {
         title: 'Keep families in the loop',
         text: 'Families open a private link to see confirmed grades and attendance. Weekly notes from the Prep Agent can go to each family in their own language.',

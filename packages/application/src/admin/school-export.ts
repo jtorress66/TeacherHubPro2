@@ -13,6 +13,7 @@ import {
   type LocalDate,
   type SchoolEventKind,
   type ReturnStatus,
+  type MessageSide,
   type Result,
   type Role,
   type Student,
@@ -30,6 +31,7 @@ import type {
   LunchMenuRepository,
   SchoolDocumentRepository,
   ReturnedFormRepository,
+  FamilyMessageRepository,
   FileStore,
   GradeCategoryRepository,
   GradeRepository,
@@ -107,6 +109,15 @@ export interface SchoolExport {
     body: string;
     emailed: boolean;
   }[];
+  /** The messages between families and teachers, oldest first; author null is the family. */
+  readonly messages: readonly {
+    className: string;
+    student: string;
+    from: MessageSide;
+    author: string | null;
+    body: string;
+    sentAt: Date;
+  }[];
   /** The documents the school posted, oldest first; audience null is the whole school. */
   readonly documents: readonly {
     title: string;
@@ -177,6 +188,7 @@ export interface ExportSchoolDataDeps {
   readonly lunchMenus: LunchMenuRepository;
   readonly schoolDocuments: SchoolDocumentRepository;
   readonly returnedForms: ReturnedFormRepository;
+  readonly familyMessages: FamilyMessageRepository;
   readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
@@ -232,6 +244,7 @@ export class ExportSchoolData {
       documents: [],
       returns: [],
       files: [],
+      messages: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
         .map(({ subject, grade, title, sourceName, text }) => ({
@@ -301,7 +314,7 @@ export class ExportSchoolData {
     );
   }
 
-  /** The documents and returned forms, as tables and as files under readable folders. */
+  /** The documents, returned forms (as tables and as files under readable folders) and messages. */
   private async addDocuments(
     tables: Tables,
     actor: User,
@@ -340,6 +353,17 @@ export class ExportSchoolData {
           bytes: file.value.bytes,
         });
       }
+    }
+    for (const message of await deps.familyMessages.listBySchool(schoolId)) {
+      const student = students.get(message.studentId);
+      tables.messages.push({
+        className: className.get(message.classId) ?? '',
+        student: student === undefined ? '' : fullName(student),
+        from: message.from,
+        author: message.authorId === null ? null : (teacherName.get(message.authorId) ?? ''),
+        body: message.body,
+        sentAt: message.sentAt,
+      });
     }
     for (const form of await deps.returnedForms.listBySchool(schoolId)) {
       const student = students.get(form.studentId);

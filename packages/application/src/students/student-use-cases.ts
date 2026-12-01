@@ -11,6 +11,7 @@ import {
 } from '@thp/domain';
 import type {
   ClassRepository,
+  FamilyMessageRepository,
   FileStore,
   IdGenerator,
   ReturnedFormRepository,
@@ -91,11 +92,12 @@ export class UpdateStudent {
   }
 }
 
-/** Deletes a student, and the forms their family sent back with their files. */
+/** Deletes a student, the forms their family sent back (with their files) and their messages. */
 export class DeleteStudent {
   constructor(
     private readonly deps: RosterDeps & {
       readonly returnedForms: ReturnedFormRepository;
+      readonly familyMessages: FamilyMessageRepository;
       readonly files: FileStore;
     },
   ) {}
@@ -104,6 +106,7 @@ export class DeleteStudent {
     const found = await findManagedStudent(this.deps, input.actor, input.studentId);
     if (!found.ok) return found;
     await removeStudentReturns(this.deps, found.value);
+    await this.deps.familyMessages.removeByStudent(found.value.schoolId, found.value.id);
     await this.deps.students.delete(found.value.schoolId, found.value.id);
     return ok(true);
   }
