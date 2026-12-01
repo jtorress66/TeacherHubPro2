@@ -53,7 +53,7 @@ export const admissionsIt: AdmissionsMessages = {
     deleted: 'Domanda eliminata.',
     retention:
       'Le domande non accettate vengono eliminate 180 giorni dopo la decisione della scuola; dopo l’iscrizione, la domanda viene eliminata un anno più tardi.',
-    formTitle: 'Domanda di iscrizione a {school}',
+    formTitle: 'Domanda di iscrizione online',
     formIntro:
       'Compila tutti i campi segnati con *. La tua domanda arriva solo alla scuola, che la usa per esaminarla.',
     requiredMark: '*',

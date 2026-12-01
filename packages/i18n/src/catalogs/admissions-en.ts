@@ -53,7 +53,7 @@ export const admissionsEn = {
     deleted: 'Application deleted.',
     retention:
       'Applications that are not accepted are deleted 180 days after the school’s decision; once students are enrolled, the application is deleted a year later.',
-    formTitle: 'Apply to {school}',
+    formTitle: 'Online application',
     formIntro:
       'Please fill in every field marked with *. Your application goes only to the school, which uses it to review your application.',
     requiredMark: '*',

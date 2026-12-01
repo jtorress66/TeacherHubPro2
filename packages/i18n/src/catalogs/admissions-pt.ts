@@ -53,7 +53,7 @@ export const admissionsPt: AdmissionsMessages = {
     deleted: 'Pedido excluído.',
     retention:
       'Pedidos não aceitos são excluídos 180 dias após a decisão da escola; depois da matrícula, o pedido é excluído um ano mais tarde.',
-    formTitle: 'Inscrição em {school}',
+    formTitle: 'Inscrição online',
     formIntro:
       'Preencha todos os campos marcados com *. Seu pedido vai só para a escola, que o usa para analisá-lo.',
     requiredMark: '*',

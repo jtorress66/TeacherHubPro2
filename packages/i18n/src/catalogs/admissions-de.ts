@@ -53,7 +53,7 @@ export const admissionsDe: AdmissionsMessages = {
     deleted: 'Anmeldung gelöscht.',
     retention:
       'Nicht angenommene Anmeldungen werden 180 Tage nach der Entscheidung der Schule gelöscht; nach der Aufnahme wird die Anmeldung ein Jahr später gelöscht.',
-    formTitle: 'Anmeldung bei {school}',
+    formTitle: 'Online-Anmeldung',
     formIntro:
       'Bitte füllen Sie alle mit * markierten Felder aus. Ihre Anmeldung geht nur an die Schule, die sie damit prüft.',
     requiredMark: '*',

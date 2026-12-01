@@ -2546,16 +2546,50 @@ progress {
   color: var(--muted);
 }
 
-/* The school's logo above the online application's title. */
+/* The online application's letterhead: the school's logo with its name beside it, on one line. */
+.application-school {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
 .application-school-logo {
-  display: block;
-  max-width: min(100%, 28rem);
-  max-height: 9rem;
+  flex: none;
   width: auto;
   height: auto;
-  margin: 0.5rem auto 0;
+  max-width: 9rem;
+  max-height: 7rem;
   object-fit: contain;
   border-radius: var(--radius);
   background: #fff;
-  padding: 0.75rem 1rem;
+  padding: 0.5rem;
+}
+
+.application-school-name {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.25rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* "Online application" sits under the letterhead, smaller than the school's name. */
+.application-school ~ h1 {
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+}
+
+/* On a phone, a smaller logo leaves room for the name. */
+@media (max-width: 40rem) {
+  .application-school {
+    gap: 0.75rem;
+  }
+
+  .application-school-logo {
+    max-width: 5rem;
+    max-height: 4.5rem;
+  }
 }
