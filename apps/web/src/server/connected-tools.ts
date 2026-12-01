@@ -19,6 +19,7 @@ export const tools = [
   { id: 'brightspace', group: 'schoolSystems' },
   { id: 'clever', group: 'schoolSystems' },
   { id: 'classlink', group: 'schoolSystems' },
+  { id: 'tuition', group: 'schoolSystems' },
 ] as const satisfies readonly { readonly id: string; readonly group: ToolGroup }[];
 
 export type Tool = (typeof tools)[number];
@@ -36,13 +37,15 @@ export const ltiTools: ReadonlySet<ToolId> = new Set<ToolId>([
 ]);
 
 /**
- * Turned on for schools that ask: Teams (its IT approves it), the LTI systems, and Clever and
- * ClassLink (built when the first school asks). Nothing is ever shown as "coming soon".
+ * Turned on for schools that ask: Teams (its IT approves it), the LTI systems, and Clever,
+ * ClassLink and tuition payments (built when the first school asks). Nothing is ever shown as
+ * "coming soon".
  */
 export const onRequest: ReadonlySet<ToolId> = new Set<ToolId>([
   'teams',
   'clever',
   'classlink',
+  'tuition',
   ...ltiTools,
 ]);
 

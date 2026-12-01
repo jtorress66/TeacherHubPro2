@@ -606,6 +606,10 @@ export const itAppB = {
         name: 'ClassLink',
         text: 'Acceda con ClassLink e importi gli elenchi delle classi dall’account ClassLink della Sua scuola.',
       },
+      tuition: {
+        name: 'Pagamento delle rette',
+        text: 'Le famiglie pagano rette e quote online dal loro portale, sul conto di pagamento della scuola.',
+      },
     },
   },
   calendarFeed: {

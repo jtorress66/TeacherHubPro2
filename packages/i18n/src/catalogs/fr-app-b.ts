@@ -610,6 +610,10 @@ export const frAppB = {
         name: 'ClassLink',
         text: 'Connectez-vous avec ClassLink et importez les listes de classe du compte ClassLink de votre école.',
       },
+      tuition: {
+        name: 'Paiement des frais de scolarité',
+        text: 'Les familles paient les frais de scolarité en ligne depuis leur portail, sur le compte de paiement de l’école.',
+      },
     },
   },
   calendarFeed: {

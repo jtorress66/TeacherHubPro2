@@ -615,6 +615,10 @@ export const deAppB = {
         name: 'ClassLink',
         text: 'Mit ClassLink anmelden und Klassenlisten aus dem ClassLink-Konto Ihrer Schule übernehmen.',
       },
+      tuition: {
+        name: 'Schulgeldzahlungen',
+        text: 'Familien zahlen Schulgeld und Gebühren online über ihr Portal, direkt auf das Zahlungskonto der Schule.',
+      },
     },
   },
   calendarFeed: {

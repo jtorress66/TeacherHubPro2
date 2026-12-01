@@ -1883,6 +1883,10 @@ export const es: Messages = {
         name: 'ClassLink',
         text: 'Inicia sesión con ClassLink y trae las listas de clase de la cuenta de ClassLink de tu escuela.',
       },
+      tuition: {
+        name: 'Pagos de matrícula',
+        text: 'Las familias pagan la matrícula y las cuotas en línea desde su portal, a la cuenta de pagos de la propia escuela.',
+      },
     },
   },
   calendarFeed: {

@@ -606,6 +606,10 @@ export const ptAppB = {
         name: 'ClassLink',
         text: 'Entre com o ClassLink e traga as listas de turma da conta ClassLink da sua escola.',
       },
+      tuition: {
+        name: 'Pagamento de mensalidades',
+        text: 'As famílias pagam mensalidades e taxas online pelo portal, diretamente na conta de pagamentos da escola.',
+      },
     },
   },
   calendarFeed: {

@@ -572,6 +572,10 @@ export const zhAppB = {
         name: 'ClassLink',
         text: '使用 ClassLink 登录，并从学校的 ClassLink 账号导入班级名单。',
       },
+      tuition: {
+        name: '学费缴纳',
+        text: '家长可通过家长门户在线缴纳学费和其他费用，款项直接进入学校自己的收款账户。',
+      },
     },
   },
   calendarFeed: {

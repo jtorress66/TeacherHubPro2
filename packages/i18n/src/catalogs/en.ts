@@ -1859,6 +1859,10 @@ export const en = {
         name: 'ClassLink',
         text: 'Sign in with ClassLink and bring in class lists from your school’s ClassLink account.',
       },
+      tuition: {
+        name: 'Tuition payments',
+        text: 'Families pay tuition and fees online from their portal, into the school’s own payment account.',
+      },
     },
   },
   calendarFeed: {
