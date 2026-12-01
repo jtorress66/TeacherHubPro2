@@ -42,6 +42,8 @@ export interface FamilyPortal {
   readonly lastName: string;
   readonly className: string;
   readonly schoolName: string;
+  /** Changes with each new logo (for the browser's cache); null when the school has none. */
+  readonly logoKey: string | null;
   readonly report: FamilyReport;
   /** The school's and the class's recent posts, newest first. */
   readonly announcements: readonly Announcement[];
@@ -127,6 +129,7 @@ export class OpenFamilyPortal {
       lastName: student.lastName,
       className: cls.name,
       schoolName: school?.name ?? '',
+      logoKey: school?.logoKey ?? null,
       report,
       announcements: familyAnnouncements(
         await deps.announcements.listBySchool(

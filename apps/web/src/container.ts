@@ -288,6 +288,7 @@ import {
   GetGradeEntry,
   GetReportCards,
   GetSchoolLogo,
+  ReadFamilySchoolLogo,
   ListAssignments,
   ListGradeCategories,
   RemoveSchoolLogo,
@@ -774,6 +775,7 @@ export interface AppContainer {
   readonly uploadSchoolLogo: UploadSchoolLogo;
   readonly removeSchoolLogo: RemoveSchoolLogo;
   readonly getSchoolLogo: GetSchoolLogo;
+  readonly readFamilySchoolLogo: ReadFamilySchoolLogo;
   readonly makeCalendarLink: MakeCalendarLink;
   readonly turnOffCalendarLink: TurnOffCalendarLink;
   readonly getCalendarLinkStatus: GetCalendarLinkStatus;
@@ -1378,6 +1380,7 @@ export function createAppContainer(
     uploadSchoolLogo: new UploadSchoolLogo(deps),
     removeSchoolLogo: new RemoveSchoolLogo(deps),
     getSchoolLogo: new GetSchoolLogo(deps),
+    readFamilySchoolLogo: new ReadFamilySchoolLogo(deps),
     makeCalendarLink: new MakeCalendarLink(deps),
     turnOffCalendarLink: new TurnOffCalendarLink(deps),
     getCalendarLinkStatus: new GetCalendarLinkStatus(deps),

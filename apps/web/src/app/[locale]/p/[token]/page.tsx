@@ -50,6 +50,7 @@ export default async function FamilyPortalPage(props: Props) {
     events,
     lunch,
     documents,
+    logoKey,
   } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
@@ -60,9 +61,21 @@ export default async function FamilyPortalPage(props: Props) {
 
   return (
     <main className="student-page stack family-portal">
-      <p className="muted small">
-        {schoolName} · {className}
-      </p>
+      <header className="portal-school">
+        {logoKey === null ? null : (
+          // Decorative: the school's name is right next to it. The key changes with each upload.
+          <img
+            src={`/api/school-logo/family/${encodeURIComponent(token)}?v=${encodeURIComponent(logoKey)}`}
+            alt=""
+            className="portal-school-logo"
+            data-testid="portal-school-logo"
+          />
+        )}
+        <div>
+          <p className="portal-school-name">{schoolName}</p>
+          <p className="portal-class-name">{className}</p>
+        </div>
+      </header>
       <h1>{t('family.title', { name: `${firstName} ${lastName}` })}</h1>
       <p className="notice">{t('family.readOnly')}</p>
       <p className="no-print">

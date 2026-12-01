@@ -2514,3 +2514,34 @@ progress {
   height: 1px;
   overflow: hidden;
 }
+
+/* The family portal's header: the school's logo beside its name and the class. */
+.portal-school {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.portal-school-logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0.25rem;
+}
+
+.portal-school-name {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.portal-class-name {
+  margin: 0.2rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
