@@ -93,6 +93,7 @@ const toApplication = (row: ApplicationRow): Application => {
     submittedAt: row.submitted_at,
     decidedAt: row.decided_at,
     staffNotes: row.staff_notes,
+    enrolledAt: row.enrolled_at,
   };
 };
 
@@ -117,6 +118,7 @@ export class PostgresApplicationRepository implements ApplicationRepository {
       submitted_at: application.submittedAt,
       decided_at: application.decidedAt,
       staff_notes: application.staffNotes,
+      enrolled_at: application.enrolledAt,
     });
   }
 
@@ -137,6 +139,24 @@ export class PostgresApplicationRepository implements ApplicationRepository {
       .where('school_id', '=', schoolId)
       .orderBy('submitted_at', 'desc')
       .orderBy('id')
+      .execute();
+    return rows.map(toApplication);
+  }
+
+  async listExpired(declinedBefore: Date, enrolledBefore: Date): Promise<readonly Application[]> {
+    const rows = await this.db
+      .selectFrom('applications')
+      .selectAll()
+      .where((eb) =>
+        eb.or([
+          eb('enrolled_at', '<', enrolledBefore),
+          eb.and([
+            eb('enrolled_at', 'is', null),
+            eb('status', '=', 'declined'),
+            eb('decided_at', '<', declinedBefore),
+          ]),
+        ]),
+      )
       .execute();
     return rows.map(toApplication);
   }

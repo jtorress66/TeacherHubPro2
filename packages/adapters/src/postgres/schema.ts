@@ -839,6 +839,7 @@ export interface ApplicationsTable {
   submitted_at: Date;
   decided_at: Date | null;
   staff_notes: string | null;
+  enrolled_at: Date | null;
 }
 
 export interface Database {

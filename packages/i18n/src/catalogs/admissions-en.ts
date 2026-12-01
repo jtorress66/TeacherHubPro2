@@ -38,6 +38,21 @@ export const admissionsEn = {
     status_in_review: 'In review',
     status_accepted: 'Accepted',
     status_declined: 'Declined',
+    enrollHeading: 'Enroll',
+    enrollHint:
+      'Choose a class for each student. They join the class roster with the parent’s email and the family’s language, so the family portal works right away.',
+    enrollClass: 'Class for {name}',
+    dontEnroll: 'Don’t enroll',
+    enroll: 'Enroll',
+    enrolledOn: 'Enrolled on {date}. The students are on their class rosters.',
+    enrollNeedsAccepted: 'Set the status to Accepted, and save, to enroll.',
+    enrollNone: 'Choose a class for at least one student.',
+    enrolledBadge: 'Enrolled',
+    deleteApplication: 'Delete application',
+    deleteLabel: 'Delete the application from {name}',
+    deleted: 'Application deleted.',
+    retention:
+      'Applications that are not accepted are deleted 180 days after the school’s decision; once students are enrolled, the application is deleted a year later.',
     formTitle: 'Apply to {school}',
     formIntro:
       'Please fill in every field marked with *. Your application goes only to the school, which uses it to review your application.',

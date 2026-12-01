@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import type { SchoolId } from '../shared/ids.ts';
 import { valueOf } from '../test-support.ts';
 import {
+  applicationExpiresAt,
   changeApplicationStatus,
+  declinedRetentionDays,
+  enrolledRetentionDays,
+  markEnrolled,
   createAdmissionSettings,
   createApplication,
   maxApplicants,
@@ -244,5 +248,63 @@ describe('changeApplicationStatus', () => {
       ok: false,
       error: { field: 'status', code: 'invalid_format' },
     });
+  });
+});
+
+describe('enrolling', () => {
+  const later = new Date('2026-12-05T10:00:00Z');
+
+  it('marks an accepted application as enrolled, once', () => {
+    const accepted = valueOf(changeApplicationStatus(valueOf(apply()), 'accepted', '', later));
+    const enrolled = valueOf(markEnrolled(accepted, later));
+    expect(enrolled.enrolledAt).toEqual(later);
+    expect(markEnrolled(enrolled, later)).toEqual({
+      ok: false,
+      error: { field: 'status', code: 'not_allowed' },
+    });
+  });
+
+  it('enrolls only an accepted application, and keeps an enrolled one accepted', () => {
+    const fresh = valueOf(apply());
+    expect(fresh.enrolledAt).toBeNull();
+    expect(markEnrolled(fresh, later)).toEqual({
+      ok: false,
+      error: { field: 'status', code: 'not_allowed' },
+    });
+    const accepted = valueOf(changeApplicationStatus(fresh, 'accepted', '', later));
+    const enrolled = valueOf(markEnrolled(accepted, later));
+    expect(changeApplicationStatus(enrolled, 'declined', '', later)).toEqual({
+      ok: false,
+      error: { field: 'status', code: 'not_allowed' },
+    });
+    expect(
+      valueOf(changeApplicationStatus(enrolled, 'accepted', 'Placed in K', later)).staffNotes,
+    ).toBe('Placed in K');
+  });
+});
+
+describe('applicationExpiresAt', () => {
+  const day = 86_400_000;
+  const decided = new Date('2026-12-05T10:00:00Z');
+
+  it('keeps a declined application 180 days after the decision', () => {
+    const declined = valueOf(changeApplicationStatus(valueOf(apply()), 'declined', '', decided));
+    expect(applicationExpiresAt(declined)).toEqual(
+      new Date(decided.getTime() + declinedRetentionDays * day),
+    );
+  });
+
+  it('keeps an enrolled application one year after enrolling', () => {
+    const accepted = valueOf(changeApplicationStatus(valueOf(apply()), 'accepted', '', decided));
+    const enrolled = valueOf(markEnrolled(accepted, decided));
+    expect(applicationExpiresAt(enrolled)).toEqual(
+      new Date(decided.getTime() + enrolledRetentionDays * day),
+    );
+  });
+
+  it('keeps an application still being decided, or accepted and not yet enrolled', () => {
+    expect(applicationExpiresAt(valueOf(apply()))).toBeNull();
+    const accepted = valueOf(changeApplicationStatus(valueOf(apply()), 'accepted', '', decided));
+    expect(applicationExpiresAt(accepted)).toBeNull();
   });
 });

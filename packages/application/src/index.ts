@@ -692,7 +692,11 @@ export {
 } from './messages/family-messages.ts';
 export {
   CountNewApplications,
+  DeleteApplication,
+  EnrollApplicant,
+  EraseExpiredApplications,
   GetAdmissionSetup,
+  ListEnrollmentClasses,
   GetApplication,
   ListApplications,
   NewApplicationLink,

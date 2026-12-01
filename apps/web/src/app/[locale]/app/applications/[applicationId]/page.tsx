@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ApplicationId, Guardian } from '@thp/domain';
 import { createTranslator, type Translate } from '@thp/i18n';
-import { ApplicationStatusForm } from '../../../../../components/admission-forms.tsx';
+import { ApplicationStatusForm, EnrollForm } from '../../../../../components/admission-forms.tsx';
+import { deleteApplicationAction } from '../../../../_lib/admission-actions.ts';
 import { formatDay } from '../../../../../components/school-news.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
@@ -11,6 +12,7 @@ import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; applicationId: string }>;
+  readonly searchParams: Promise<{ enrolled?: string }>;
 };
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
@@ -60,6 +62,13 @@ export default async function ApplicationPage(props: Props) {
   const name = first === undefined ? '' : `${first.firstName} ${first.lastName}`;
   const sentOn = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   const home = application.address;
+  const { enrolled } = await props.searchParams;
+  const classes =
+    application.status === 'accepted' && application.enrolledAt === null
+      ? await getAppContainer().listEnrollmentClasses.execute({ actor: user })
+      : null;
+  const childName = (child: { firstName: string; lastName: string }) =>
+    `${child.firstName} ${child.lastName}`;
 
   return (
     <section className="stack">
@@ -79,6 +88,26 @@ export default async function ApplicationPage(props: Props) {
           status={application.status}
           staffNotes={application.staffNotes}
         />
+      </section>
+
+      <section className="card stack" aria-labelledby="enroll-heading">
+        <h2 id="enroll-heading">{t('admissions.enrollHeading')}</h2>
+        {enrolled === '1' && application.enrolledAt !== null ? (
+          <p role="status" className="notice">
+            {t('admissions.enrolledOn', { date: sentOn.format(application.enrolledAt) })}
+          </p>
+        ) : application.enrolledAt !== null ? (
+          <p>{t('admissions.enrolledOn', { date: sentOn.format(application.enrolledAt) })}</p>
+        ) : classes?.ok === true ? (
+          <EnrollForm
+            locale={locale}
+            applicationId={application.id}
+            applicants={application.students.map(childName)}
+            classes={classes.value.map((c) => ({ id: c.id, name: c.name }))}
+          />
+        ) : (
+          <p className="hint">{t('admissions.enrollNeedsAccepted')}</p>
+        )}
       </section>
 
       <section className="stack" aria-labelledby="students-heading">
@@ -141,6 +170,19 @@ export default async function ApplicationPage(props: Props) {
           <p className="announcement-body">{application.notes}</p>
         )}
       </section>
+
+      <form action={deleteApplicationAction}>
+        <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="applicationId" value={application.id} />
+        <p className="hint">{t('admissions.retention')}</p>
+        <button
+          type="submit"
+          className="button danger"
+          aria-label={t('admissions.deleteLabel', { name })}
+        >
+          {t('admissions.deleteApplication')}
+        </button>
+      </form>
     </section>
   );
 }

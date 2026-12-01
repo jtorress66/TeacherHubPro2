@@ -355,6 +355,9 @@ import {
   ListApplications,
   GetApplication,
   UpdateApplication,
+  EnrollApplicant,
+  DeleteApplication,
+  ListEnrollmentClasses,
   CountNewApplications,
   RemoveCurriculumGuide,
   UploadCurriculumGuide,
@@ -702,6 +705,9 @@ export interface AppContainer {
   readonly listApplications: ListApplications;
   readonly getApplication: GetApplication;
   readonly updateApplication: UpdateApplication;
+  readonly enrollApplicant: EnrollApplicant;
+  readonly deleteApplication: DeleteApplication;
+  readonly listEnrollmentClasses: ListEnrollmentClasses;
   readonly countNewApplications: CountNewApplications;
   readonly uploadCurriculumGuide: UploadCurriculumGuide;
   readonly removeCurriculumGuide: RemoveCurriculumGuide;
@@ -1303,6 +1309,9 @@ export function createAppContainer(
     listApplications: new ListApplications(deps),
     getApplication: new GetApplication(deps),
     updateApplication: new UpdateApplication(deps),
+    enrollApplicant: new EnrollApplicant(deps),
+    deleteApplication: new DeleteApplication(deps),
+    listEnrollmentClasses: new ListEnrollmentClasses(deps),
     countNewApplications: new CountNewApplications(deps),
     uploadCurriculumGuide: new UploadCurriculumGuide(deps),
     removeCurriculumGuide: new RemoveCurriculumGuide(deps),

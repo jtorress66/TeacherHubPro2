@@ -4,10 +4,17 @@ import {
   startSampleSchool,
   type ApplicationForm,
   type ApplicationId,
+  type ClassId,
   type User,
 } from '@thp/domain';
 import {
+  ArchiveClass,
   CountNewApplications,
+  CreateClass,
+  DeleteApplication,
+  EnrollApplicant,
+  EraseExpiredApplications,
+  ListEnrollmentClasses,
   GetAdmissionSetup,
   GetApplication,
   ListApplications,
@@ -273,5 +280,122 @@ describe('reviewing applications', () => {
         staffNotes: '',
       }),
     ).toEqual(forbidden);
+  });
+});
+
+describe('enrolling and clean-up', () => {
+  /** A submitted application with two children, accepted, and two classes to place them in. */
+  async function accepted() {
+    const s = await school();
+    valueOf(
+      await submit(s.world, s.code, {
+        students: [student, { ...student, firstName: 'Sol', birthdate: '2022-02-02', grade: 'K' }],
+      }),
+    );
+    const [made] = valueOf(await new ListApplications(s.world).execute({ actor: s.owner }));
+    if (made === undefined) throw new Error('no application');
+    const prek = valueOf(
+      await new CreateClass(s.world).execute({ actor: s.owner, details: { name: 'Pre-K A' } }),
+    );
+    const kinder = valueOf(
+      await new CreateClass(s.world).execute({ actor: s.admin, details: { name: 'Kinder B' } }),
+    );
+    const accept = (status = 'accepted') =>
+      new UpdateApplication(s.world).execute({
+        actor: s.owner,
+        applicationId: made.id,
+        status,
+        staffNotes: '',
+      });
+    return { ...s, made, prek, kinder, accept };
+  }
+
+  const enroll = (world: World, actor: User, id: ApplicationId, placements: (string | null)[]) =>
+    new EnrollApplicant(world).execute({
+      actor,
+      applicationId: id,
+      placements: placements.map((classId) => classId as ClassId | null),
+    });
+
+  it('adds each placed child to its class, with the family’s email and language', async () => {
+    const s = await accepted();
+    valueOf(await s.accept());
+    // Placing into a colleague's class works for whoever runs the school.
+    const added = valueOf(await enroll(s.world, s.owner, s.made.id, [s.prek.id, s.kinder.id]));
+    expect(
+      added.map((st) => [st.firstName, st.classId, st.parentEmail, st.familyLanguage]),
+    ).toEqual([
+      ['Luna', s.prek.id, 'maria@example.com', 'es'],
+      ['Sol', s.kinder.id, 'maria@example.com', 'es'],
+    ]);
+    const roster = await s.world.students.listByClass(s.owner.schoolId, s.kinder.id);
+    expect(roster.map((st) => st.lastName)).toEqual(['Rivera']);
+    const after = valueOf(
+      await new GetApplication(s.world).execute({ actor: s.owner, applicationId: s.made.id }),
+    );
+    expect(after.enrolledAt).toEqual(s.world.clock.now());
+  });
+
+  it('may leave a child out, but needs at least one, and enrolls only once', async () => {
+    const s = await accepted();
+    valueOf(await s.accept());
+    expect(await enroll(s.world, s.owner, s.made.id, [null, null])).toEqual({
+      ok: false,
+      error: { field: 'placements', code: 'required' },
+    });
+    expect(valueOf(await enroll(s.world, s.owner, s.made.id, [s.prek.id, null]))).toHaveLength(1);
+    expect(await enroll(s.world, s.owner, s.made.id, [s.prek.id, null])).toEqual({
+      ok: false,
+      error: { field: 'status', code: 'not_allowed' },
+    });
+  });
+
+  it('enrolls only an accepted application, into the school’s own classes, by whoever runs it', async () => {
+    const s = await accepted();
+    expect(await enroll(s.world, s.owner, s.made.id, [s.prek.id, null])).toEqual({
+      ok: false,
+      error: { field: 'status', code: 'not_allowed' },
+    });
+    valueOf(await s.accept());
+    expect(await enroll(s.world, s.teacher, s.made.id, [s.prek.id, null])).toEqual(forbidden);
+    const other = await signedUp(s.world, 'other@school.edu');
+    const theirs = valueOf(
+      await new CreateClass(s.world).execute({ actor: other.user, details: { name: 'Theirs' } }),
+    );
+    expect(await enroll(s.world, s.owner, s.made.id, [theirs.id, null])).toEqual(notFound);
+    expect(await s.world.students.listByClass(s.owner.schoolId, s.prek.id)).toEqual([]);
+  });
+
+  it('offers every open class in the school to place children in, to whoever runs it', async () => {
+    const s = await accepted();
+    const list = (actor: User) => new ListEnrollmentClasses(s.world).execute({ actor });
+    const names = valueOf(await list(s.owner)).map((c) => c.name);
+    expect(names).toEqual(expect.arrayContaining(['Pre-K A', 'Kinder B']));
+    valueOf(await new ArchiveClass(s.world).execute({ actor: s.admin, classId: s.kinder.id }));
+    expect(valueOf(await list(s.owner)).map((c) => c.name)).not.toContain('Kinder B');
+    expect(await list(s.teacher)).toEqual(forbidden);
+  });
+
+  it('lets whoever runs the school delete an application', async () => {
+    const s = await accepted();
+    const remove = (actor: User) =>
+      new DeleteApplication(s.world).execute({ actor, applicationId: s.made.id });
+    expect(await remove(s.teacher)).toEqual(forbidden);
+    valueOf(await remove(s.owner));
+    expect(
+      await new GetApplication(s.world).execute({ actor: s.owner, applicationId: s.made.id }),
+    ).toEqual(notFound);
+  });
+
+  it('erases declined applications after 180 days and enrolled ones after a year', async () => {
+    const s = await accepted();
+    valueOf(await s.accept('declined'));
+    const erase = () => new EraseExpiredApplications(s.world).execute();
+    const day = 86_400_000;
+    s.world.clock.advanceBy(179 * day);
+    expect(await erase()).toBe(0);
+    s.world.clock.advanceBy(2 * day);
+    expect(await erase()).toBe(1);
+    expect(valueOf(await new ListApplications(s.world).execute({ actor: s.owner }))).toEqual([]);
   });
 });

@@ -41,6 +41,19 @@ export class InMemoryApplicationRepository implements ApplicationRepository {
     );
   }
 
+  listExpired(declinedBefore: Date, enrolledBefore: Date): Promise<readonly Application[]> {
+    return Promise.resolve(
+      [...this.applications.values()].filter(
+        (a) =>
+          (a.enrolledAt !== null && a.enrolledAt < enrolledBefore) ||
+          (a.enrolledAt === null &&
+            a.status === 'declined' &&
+            a.decidedAt !== null &&
+            a.decidedAt < declinedBefore),
+      ),
+    );
+  }
+
   remove(schoolId: SchoolId, id: ApplicationId): Promise<void> {
     if (this.applications.get(id)?.schoolId === schoolId) this.applications.delete(id);
     return Promise.resolve();

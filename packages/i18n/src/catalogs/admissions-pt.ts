@@ -38,6 +38,21 @@ export const admissionsPt: AdmissionsMessages = {
     status_in_review: 'Em análise',
     status_accepted: 'Aceito',
     status_declined: 'Não aceito',
+    enrollHeading: 'Matricular',
+    enrollHint:
+      'Escolha uma turma para cada aluno. Ele entra na lista da turma com o e-mail do responsável e o idioma da família, e o portal da família funciona na hora.',
+    enrollClass: 'Turma para {name}',
+    dontEnroll: 'Não matricular',
+    enroll: 'Matricular',
+    enrolledOn: 'Matriculados em {date}. Os alunos estão nas listas das suas turmas.',
+    enrollNeedsAccepted: 'Mude a situação para Aceito e salve para poder matricular.',
+    enrollNone: 'Escolha uma turma para pelo menos um aluno.',
+    enrolledBadge: 'Matriculado',
+    deleteApplication: 'Excluir pedido',
+    deleteLabel: 'Excluir o pedido de {name}',
+    deleted: 'Pedido excluído.',
+    retention:
+      'Pedidos não aceitos são excluídos 180 dias após a decisão da escola; depois da matrícula, o pedido é excluído um ano mais tarde.',
     formTitle: 'Inscrição em {school}',
     formIntro:
       'Preencha todos os campos marcados com *. Seu pedido vai só para a escola, que o usa para analisá-lo.',

@@ -18,7 +18,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
  * the applications families sent, newest first.
  */
 export default async function ApplicationsPage(
-  props: LocaleParams & { readonly searchParams: Promise<{ renewed?: string }> },
+  props: LocaleParams & { readonly searchParams: Promise<{ renewed?: string; deleted?: string }> },
 ) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
@@ -28,7 +28,7 @@ export default async function ApplicationsPage(
   const list = await app.listApplications.execute({ actor: user });
   if (!setup.ok || !list.ok) notFound();
   const settings = setup.value;
-  const { renewed } = await props.searchParams;
+  const { renewed, deleted } = await props.searchParams;
   const link = settings === null ? null : `${app.appUrl}/${locale}/apply/${settings.code}`;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 
@@ -37,6 +37,11 @@ export default async function ApplicationsPage(
       <h1>{t('admissions.title')}</h1>
       <p>{t('admissions.intro')}</p>
 
+      {deleted === '1' ? (
+        <p role="status" className="notice">
+          {t('admissions.deleted')}
+        </p>
+      ) : null}
       <section className="card stack" aria-labelledby="admission-setup-heading">
         <h2 id="admission-setup-heading">{t('admissions.setupHeading')}</h2>
         {renewed === '1' ? (
@@ -89,6 +94,12 @@ export default async function ApplicationsPage(
                   <span className={`badge ${application.status === 'new' ? 'priority-high' : ''}`}>
                     {t(`admissions.status_${application.status}`)}
                   </span>
+                  {application.enrolledAt === null ? null : (
+                    <>
+                      {' '}
+                      <span className="badge">{t('admissions.enrolledBadge')}</span>
+                    </>
+                  )}
                   <br />
                   <span className="hint">
                     {t('admissions.sentOn', { date: day.format(application.submittedAt) })} ·{' '}

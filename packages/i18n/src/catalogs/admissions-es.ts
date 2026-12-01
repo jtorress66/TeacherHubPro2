@@ -38,6 +38,21 @@ export const admissionsEs: AdmissionsMessages = {
     status_in_review: 'En revisión',
     status_accepted: 'Aceptada',
     status_declined: 'No aceptada',
+    enrollHeading: 'Matricular',
+    enrollHint:
+      'Elige una clase para cada estudiante. Entra en la lista de la clase con el correo del padre o la madre y el idioma de la familia, así el portal familiar funciona enseguida.',
+    enrollClass: 'Clase para {name}',
+    dontEnroll: 'No matricular',
+    enroll: 'Matricular',
+    enrolledOn: 'Matriculados el {date}. Los estudiantes están en las listas de sus clases.',
+    enrollNeedsAccepted: 'Cambia el estado a Aceptada y guarda para poder matricular.',
+    enrollNone: 'Elige una clase para al menos un estudiante.',
+    enrolledBadge: 'Matriculada',
+    deleteApplication: 'Eliminar solicitud',
+    deleteLabel: 'Eliminar la solicitud de {name}',
+    deleted: 'Solicitud eliminada.',
+    retention:
+      'Las solicitudes no aceptadas se eliminan 180 días después de la decisión de la escuela; cuando los estudiantes se matriculan, la solicitud se elimina al cabo de un año.',
     formTitle: 'Solicitud para {school}',
     formIntro:
       'Por favor, completa todos los campos marcados con *. Tu solicitud llega solo a la escuela, que la usa para revisarla.',
