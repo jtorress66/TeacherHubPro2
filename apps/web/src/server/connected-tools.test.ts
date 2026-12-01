@@ -38,10 +38,11 @@ describe('connected tools', () => {
       'brightspace',
       'clever',
       'classlink',
+      'tuition',
     ]);
   });
 
-  it('offers Teams, Clever, ClassLink and the LTI school systems on request, never as self-serve', () => {
+  it('offers Teams, Clever, ClassLink, tuition payments and the LTI school systems on request, never as self-serve', () => {
     expect([...onRequest].sort()).toEqual([
       'brightspace',
       'canvas',
@@ -50,6 +51,7 @@ describe('connected tools', () => {
       'moodle',
       'schoology',
       'teams',
+      'tuition',
     ]);
     expect([...ltiTools].sort()).toEqual(['brightspace', 'canvas', 'moodle', 'schoology']);
     expect([...ltiTools].every((id) => toolsIn('schoolSystems').some((t) => t.id === id))).toBe(
