@@ -45,6 +45,8 @@ export const admissionsEs: AdmissionsMessages = {
     dontEnroll: 'No matricular',
     enroll: 'Matricular',
     enrolledOn: 'Matriculados el {date}. Los estudiantes están en las listas de sus clases.',
+    enrolledPickup:
+      'Los padres de la solicitud ya son contactos de cada estudiante. Aún no están en la lista de recogida: abre los Contactos de cada estudiante y marca «Puede recoger al estudiante» cuando lo hayas confirmado.',
     enrollNeedsAccepted: 'Cambia el estado a Aceptada y guarda para poder matricular.',
     enrollNone: 'Elige una clase para al menos un estudiante.',
     enrolledBadge: 'Matriculada',

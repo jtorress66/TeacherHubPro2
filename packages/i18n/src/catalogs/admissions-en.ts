@@ -45,6 +45,8 @@ export const admissionsEn = {
     dontEnroll: 'Don’t enroll',
     enroll: 'Enroll',
     enrolledOn: 'Enrolled on {date}. The students are on their class rosters.',
+    enrolledPickup:
+      'The parents from the application are now each child’s contacts. They are not on the pickup list yet: open each child’s Contacts and tick “May pick the child up” once you have confirmed it.',
     enrollNeedsAccepted: 'Set the status to Accepted, and save, to enroll.',
     enrollNone: 'Choose a class for at least one student.',
     enrolledBadge: 'Enrolled',

@@ -45,6 +45,8 @@ export const admissionsDe: AdmissionsMessages = {
     dontEnroll: 'Nicht aufnehmen',
     enroll: 'Aufnehmen',
     enrolledOn: 'Aufgenommen am {date}. Die Kinder stehen auf ihren Klassenlisten.',
+    enrolledPickup:
+      'Die Eltern aus der Anmeldung sind jetzt Kontakte jedes Kindes. Sie stehen noch nicht auf der Abholliste: Öffnen Sie bei jedem Kind die Kontakte und haken Sie „Darf das Kind abholen“ an, sobald Sie es bestätigt haben.',
     enrollNeedsAccepted: 'Setzen Sie den Status auf Angenommen und speichern Sie, um aufzunehmen.',
     enrollNone: 'Wählen Sie für mindestens ein Kind eine Klasse.',
     enrolledBadge: 'Aufgenommen',

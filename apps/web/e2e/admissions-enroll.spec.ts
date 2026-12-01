@@ -56,6 +56,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       t('admissions.enrolledOn', { date: '' }).trim().split(' ')[0] ?? '',
     );
     await expect(page.getByRole('form', { name: t('admissions.enrollHeading') })).toHaveCount(0);
+    // The parents are saved as contacts, but the office confirms who may pick up.
+    await expect(enroll).toContainText(t('admissions.enrolledPickup'));
 
     // The child is on the class roster now.
     await page.goto(classPath);

@@ -98,6 +98,9 @@ export default async function ApplicationPage(props: Props) {
           </p>
         ) : application.enrolledAt !== null ? (
           <p>{t('admissions.enrolledOn', { date: sentOn.format(application.enrolledAt) })}</p>
+        ) : null}
+        {application.enrolledAt !== null ? (
+          <p className="hint">{t('admissions.enrolledPickup')}</p>
         ) : classes?.ok === true ? (
           <EnrollForm
             locale={locale}

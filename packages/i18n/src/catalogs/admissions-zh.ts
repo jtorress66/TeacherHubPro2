@@ -44,6 +44,8 @@ export const admissionsZh: AdmissionsMessages = {
     dontEnroll: '暂不注册',
     enroll: '注册入学',
     enrolledOn: '已于 {date} 注册入学。学生已加入各自的班级名单。',
+    enrolledPickup:
+      '申请中的家长现已成为每位孩子的联系人，但尚未列入接送名单：确认后，请打开每位孩子的“联系人”，勾选“可以接孩子”。',
     enrollNeedsAccepted: '请先把状态改为“已录取”并保存，然后再注册入学。',
     enrollNone: '请至少为一位学生选择班级。',
     enrolledBadge: '已注册',

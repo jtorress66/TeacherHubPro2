@@ -45,6 +45,8 @@ export const admissionsFr: AdmissionsMessages = {
     dontEnroll: 'Ne pas inscrire',
     enroll: 'Inscrire',
     enrolledOn: 'Inscrits le {date}. Les élèves figurent sur les listes de leur classe.',
+    enrolledPickup:
+      'Les parents de la demande sont maintenant les contacts de chaque enfant. Ils ne figurent pas encore sur la liste de sortie : ouvrez les Contacts de chaque enfant et cochez « Peut venir chercher l’enfant » une fois que vous l’avez confirmé.',
     enrollNeedsAccepted: 'Passez le statut à Acceptée et enregistrez pour pouvoir inscrire.',
     enrollNone: 'Choisissez une classe pour au moins un élève.',
     enrolledBadge: 'Inscrite',
