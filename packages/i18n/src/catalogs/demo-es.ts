@@ -331,6 +331,11 @@ export const demoEs: DemoMessages = {
         text: 'Los directivos ven cómo usa la aplicación cada maestro y pueden activar o desactivar las funciones de IA y los avisos sobre estudiantes para toda la escuela.',
         alt: 'El resumen de la escuela con el uso por maestro y los interruptores para toda la escuela.',
       },
+      applyForm: {
+        title: 'La solicitud en línea',
+        text: 'Las familias solicitan desde un enlace en su sitio web. El formulario abre con el logo y el nombre de su escuela, les da las gracias en su propio idioma y funciona en cualquier celular.',
+        alt: 'La solicitud en línea en un celular, con el logo y el nombre de la escuela arriba.',
+      },
       admissions: {
         title: 'Solicitudes en línea',
         text: 'Comparte un enlace y las familias solicitan en línea en su idioma: padres, dirección y cada hijo. Revisas cada solicitud, guardas notas que la familia nunca ve, y la aceptas o no.',
