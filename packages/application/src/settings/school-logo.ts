@@ -72,7 +72,6 @@ export class RemoveSchoolLogo {
   }
 }
 
-/** The logo of the actor's own school, for anyone in that school; null when there is none. */
 /** The logo of the school behind a family's portal link, so the portal shows it; none for an unusable link. */
 export class ReadFamilySchoolLogo {
   constructor(
@@ -96,6 +95,7 @@ export class ReadFamilySchoolLogo {
   }
 }
 
+/** The logo of the actor's own school, for anyone in that school; null when there is none. */
 export class GetSchoolLogo {
   constructor(private readonly deps: Pick<SchoolLogoDeps, 'schools' | 'files'>) {}
 

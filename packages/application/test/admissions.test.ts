@@ -129,6 +129,7 @@ describe('setting up online applications', () => {
       welcome: 'Welcome, families!',
       grades: ['PK', 'K'],
       schoolYears: ['2027-2028'],
+      logoKey: null,
     });
   });
 

@@ -707,6 +707,7 @@ export {
   ListApplications,
   NewApplicationLink,
   OpenApplicationForm,
+  ReadApplicationSchoolLogo,
   SaveAdmissionSettings,
   SubmitApplication,
   UpdateApplication,
