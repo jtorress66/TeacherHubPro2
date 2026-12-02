@@ -1,6 +1,7 @@
 name: Publish demo videos
 
-# Uploads the videos of an earlier "Make demo videos" run (its "demo-videos" download) to the
+# Uploads the videos of an earlier "Make demo videos" run (its "demo-videos-<lang>" downloads,
+# or the single "demo-videos" download of runs before 2026-12) to the
 # Bunny.net storage behind the /demo page, with captions and posters. Free: nothing is remade.
 # The log's last line names the folders to list in apps/web/src/server/demo-videos.ts.
 
@@ -44,7 +45,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
-          name: demo-videos
+          # One download per language (or a single one in older runs), merged into one folder.
+          pattern: demo-videos*
+          merge-multiple: true
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
           path: tour-work/videos
