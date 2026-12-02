@@ -12,6 +12,7 @@ export const demoDe: DemoMessages = {
     contents: 'Kapitel',
     chapterNumber: 'Kapitel {n}',
     enlarge: 'Screenshot in voller Größe öffnen: {title}',
+    youtube: 'Weitere Videos auf unserem YouTube-Kanal',
     player: {
       label: 'Video: {title}',
       fallback: 'Dieser Browser kann das Video nicht abspielen.',

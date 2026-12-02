@@ -12,6 +12,7 @@ export const demoIt: DemoMessages = {
     contents: 'Capitoli',
     chapterNumber: 'Capitolo {n}',
     enlarge: 'Apri la schermata a dimensione intera: {title}',
+    youtube: 'Altri video sul nostro canale YouTube',
     player: {
       label: 'Video: {title}',
       fallback: 'Questo browser non può riprodurre il video.',

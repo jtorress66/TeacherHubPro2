@@ -1,6 +1,7 @@
 import { planCatalog, planIds, trialDays } from '@thp/domain';
 import { createTranslator, locales, type Locale } from '@thp/i18n';
 import { planName, planPrice } from './plan-display.ts';
+import { socialLinks } from './social-links.ts';
 
 // What search engines and AI assistants read about the app: the "Everything included" list,
 // structured data for search results, and /llms.txt. Prices come from the plan catalog only.
@@ -57,6 +58,12 @@ export function softwareApplicationData(site: string, locale: Locale) {
       price: (planCatalog[id].priceCents / 100).toFixed(2),
       priceCurrency: 'USD',
     })),
+    publisher: {
+      '@type': 'Organization',
+      name: 'TeacherHubPro',
+      url: site,
+      sameAs: [socialLinks.linkedin, socialLinks.youtube],
+    },
   };
 }
 
@@ -89,6 +96,11 @@ export function llmsText(site: string): string {
     '## Pages',
     '',
     ...pages.map(([name, path]) => `- [${name}](${site}/en${path})`),
+    '',
+    '## Follow',
+    '',
+    `- [LinkedIn](${socialLinks.linkedin})`,
+    `- [YouTube](${socialLinks.youtube})`,
     '',
   ].join('\n');
 }

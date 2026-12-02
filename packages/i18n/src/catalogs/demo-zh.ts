@@ -11,6 +11,7 @@ export const demoZh: DemoMessages = {
     contents: '章节',
     chapterNumber: '第 {n} 章',
     enlarge: '打开原尺寸截图：{title}',
+    youtube: '在我们的 YouTube 频道观看更多视频',
     player: {
       label: '视频：{title}',
       fallback: '此浏览器无法播放该视频。',
