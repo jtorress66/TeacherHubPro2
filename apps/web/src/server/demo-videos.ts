@@ -8,13 +8,13 @@ export const demoVideosHost = 'https://teacherhubpro-videos.b-cdn.net';
 
 /** Each language's published set, as `{locale}/{run number}`. */
 export const publishedDemoVideos: Partial<Record<Locale, string>> = {
-  en: 'en/46103536948',
-  es: 'es/46213202741',
-  fr: 'fr/46213202741',
-  pt: 'pt/46213202741',
-  de: 'de/46213202741',
-  it: 'it/46213202741',
-  zh: 'zh/46213202741',
+  en: 'en/46781709935',
+  es: 'es/46781709935',
+  fr: 'fr/46781709935',
+  pt: 'pt/46781709935',
+  de: 'de/46781709935',
+  it: 'it/46781709935',
+  zh: 'zh/46781709935',
 };
 
 export interface DemoVideo {
