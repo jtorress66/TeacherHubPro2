@@ -73,13 +73,15 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const more = page.getByRole('main').getByRole('link', { name: t('demo.youtube') });
     await expect(more).toHaveAttribute('href', socialLinks.youtube);
     const footer = page.getByRole('contentinfo');
+    // Easy to spot: a visible "Follow" line over named buttons, not bare icons.
+    await expect(footer.getByText(t('marketing.footer.follow'), { exact: true })).toBeVisible();
     const follow = footer.getByRole('list', { name: t('marketing.footer.follow') });
-    await expect(follow.getByRole('link', { name: t('marketing.footer.linkedin') })).toHaveAttribute(
-      'href',
-      socialLinks.linkedin,
-    );
+    const linkedin = follow.getByRole('link', { name: t('marketing.footer.linkedin') });
+    await expect(linkedin).toHaveAttribute('href', socialLinks.linkedin);
+    await expect(linkedin).toHaveText('LinkedIn');
     const youtube = follow.getByRole('link', { name: t('marketing.footer.youtube') });
     await expect(youtube).toHaveAttribute('href', socialLinks.youtube);
+    await expect(youtube).toHaveText('YouTube');
     // They open in a new tab, without giving the other site a handle on this one.
     await expect(youtube).toHaveAttribute('target', '_blank');
     await expect(youtube).toHaveAttribute('rel', 'noopener noreferrer');

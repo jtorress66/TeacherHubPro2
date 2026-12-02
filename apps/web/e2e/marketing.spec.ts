@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { demoVideo } from '../src/server/demo-videos.ts';
+import { socialLinks } from '../src/server/social-links.ts';
 import { resetSuperAdmins } from './database.ts';
 import { signUp, uniqueEmail } from './helpers.ts';
 
@@ -46,15 +48,18 @@ test.describe('search engines', () => {
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
 
-  test(`the intro video waits to be played, with captions and a script (${locale})`, async ({
+  test(`the home page plays the two-minute overview in its language, with a script (${locale})`, async ({
     page,
-    request,
   }) => {
     await page.goto(`/${locale}`);
     const section = page.getByRole('region', { name: t('marketing.video.title') });
     await expect(section.getByRole('heading', { level: 2 })).toHaveText(t('marketing.video.title'));
+    // The same narrated overview as /demo and YouTube, in the visitor's own language.
+    const overview = demoVideo(locale, 'overview');
+    if (overview === null) throw new Error(`no overview video for ${locale}`);
     const video = section.locator('video');
-    await expect(video).toHaveAttribute('poster', '/video/teacherhubpro-intro-poster.jpg');
+    await expect(video).toHaveAttribute('poster', overview.poster);
+    await expect(video.locator('source')).toHaveAttribute('src', overview.src);
     await expect(video).toHaveAttribute('controls', '');
     await expect(video).toHaveAttribute('preload', 'none');
     await expect(video).not.toHaveAttribute('autoplay');
@@ -62,24 +67,20 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     expect(
       await video.evaluate((element) => element instanceof HTMLVideoElement && element.paused),
     ).toBe(true);
-    await expect(video.locator('source')).toHaveAttribute('src', '/video/teacherhubpro-intro.mp4');
-    await expect(video.locator('track[kind="captions"]')).toHaveCount(7);
-    const track = video.locator('track[default]');
-    await expect(track).toHaveCount(1);
+    const track = video.locator('track[kind="captions"]');
+    await expect(track).toHaveAttribute('src', overview.captions);
     await expect(track).toHaveAttribute('srclang', locale);
     await expect(section).toContainText(t('marketing.video.note'));
 
-    const captions = await request.get((await track.getAttribute('src')) ?? '');
-    expect(captions.headers()['content-type']).toBe('text/vtt; charset=utf-8');
-    const vtt = await captions.text();
-    expect(vtt.startsWith('WEBVTT')).toBe(true);
-    // The closing line, in the page's language.
-    expect(vtt).toContain(t('marketing.video.p9').split('. ').at(-1));
-    expect((await request.get('/api/video-captions/xx.vtt')).status()).toBe(404);
-
     const script = section.locator('details');
     await script.getByText(t('marketing.video.scriptTitle')).click();
-    await expect(script.getByText(t('marketing.video.p2'))).toBeVisible();
+    await expect(script.getByText(t('demo.video.introLine'))).toBeVisible();
+    await expect(script.getByText(t('demo.chapters.prep.intro'))).toBeVisible();
+
+    await expect(section.getByRole('link', { name: t('demo.youtube') })).toHaveAttribute(
+      'href',
+      socialLinks.youtube,
+    );
     expect(await axe(page)).toEqual([]);
   });
 
