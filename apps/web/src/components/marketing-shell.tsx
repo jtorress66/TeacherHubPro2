@@ -4,6 +4,7 @@ import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
 import { featureSlugs, legalPages, legalSlugs, useCaseSlugs } from '../server/marketing-pages.ts';
 import { ChatbotWidget } from './chatbot-widget.tsx';
 import { Logo } from './logo.tsx';
+import { SocialLinks } from './social-links.tsx';
 
 /** The public site's header, footer and chat around a page. */
 export function MarketingShell(props: {
@@ -46,6 +47,7 @@ export function MarketingShell(props: {
         <div className="m-footer-brand">
           <Logo size={28} />
           <p className="muted">{t('marketing.footer.tagline')}</p>
+          <SocialLinks t={t} />
           {props.languages === false ? null : (
             <nav aria-label={t('language.label')} className="language-picker">
               <ul>

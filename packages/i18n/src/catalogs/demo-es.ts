@@ -12,6 +12,7 @@ export const demoEs: DemoMessages = {
     contents: 'Capítulos',
     chapterNumber: 'Capítulo {n}',
     enlarge: 'Abrir la captura de pantalla en tamaño completo: {title}',
+    youtube: 'Más videos en nuestro canal de YouTube',
     player: {
       label: 'Video: {title}',
       fallback: 'Este navegador no puede reproducir el video.',

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { planIds } from '@thp/domain';
 import { createTranslator, locales } from '@thp/i18n';
 import { planPrice } from './plan-display.ts';
+import { socialLinks } from './social-links.ts';
 import { includedFeatures, llmsText, softwareApplicationData } from './site-facts.ts';
 
 const site = 'https://teacherhubpro.com';
@@ -45,6 +46,15 @@ describe('site facts for search engines and AI assistants', () => {
     expect(data.offers.every((offer) => offer.priceCurrency === 'USD')).toBe(true);
   });
 
+  it('names the company behind the app with its LinkedIn and YouTube profiles', () => {
+    expect(softwareApplicationData(site, 'en').publisher).toEqual({
+      '@type': 'Organization',
+      name: 'TeacherHubPro',
+      url: site,
+      sameAs: [socialLinks.linkedin, socialLinks.youtube],
+    });
+  });
+
   it('gives AI assistants a plain-text summary with every feature, real prices and the main pages', () => {
     const text = llmsText(site);
     const t = createTranslator('en');
@@ -55,5 +65,7 @@ describe('site facts for search engines and AI assistants', () => {
     for (const path of ['/en/features', '/en/pricing', '/en/integrations', '/en/ai']) {
       expect(text).toContain(`${site}${path}`);
     }
+    expect(text).toContain(socialLinks.linkedin);
+    expect(text).toContain(socialLinks.youtube);
   });
 });

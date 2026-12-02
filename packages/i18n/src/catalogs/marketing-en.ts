@@ -29,6 +29,9 @@ export const marketingEn = {
       enterprise: 'Schools and districts',
       help: 'Help',
       rights: '© {year} TeacherHubPro',
+      follow: 'Follow TeacherHubPro',
+      linkedin: 'TeacherHubPro on LinkedIn',
+      youtube: 'TeacherHubPro on YouTube',
     },
     landing: {
       metaTitle: 'TeacherHubPro: your AI teaching workspace',

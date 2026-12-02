@@ -32,6 +32,9 @@ export const marketingIt: MarketingMessages = {
       enterprise: 'Scuole e distretti',
       help: 'Aiuto',
       rights: '© {year} TeacherHubPro',
+      follow: 'Segui TeacherHubPro',
+      linkedin: 'TeacherHubPro su LinkedIn',
+      youtube: 'TeacherHubPro su YouTube',
     },
     landing: {
       metaTitle: 'TeacherHubPro: il Suo spazio di lavoro didattico con IA',

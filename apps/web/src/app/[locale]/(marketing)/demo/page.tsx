@@ -4,6 +4,7 @@ import { createTranslator } from '@thp/i18n';
 import { TrialCta } from '../../../../components/marketing-sections.tsx';
 import { DemoVideoPlayer } from '../../../../components/demo-video.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
+import { YouTubeChannelLink } from '../../../../components/social-links.tsx';
 import { tourChapters, tourImage, tourScreens, tourSteps } from '../../../../server/demo-tour.ts';
 import { demoVideo } from '../../../../server/demo-videos.ts';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
@@ -48,6 +49,7 @@ export default async function DemoPage(props: LocaleParams) {
           />
         </section>
       )}
+      <YouTubeChannelLink t={t} />
       <div className="demo-tour">
         <nav aria-labelledby="demo-tour-contents" className="demo-tour-contents card">
           <h2 id="demo-tour-contents">{t('demo.contents')}</h2>

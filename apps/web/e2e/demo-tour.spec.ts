@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { tourChapters, tourSteps } from '../src/server/demo-tour.ts';
 import { demoVideo } from '../src/server/demo-videos.ts';
+import { socialLinks } from '../src/server/social-links.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -63,6 +64,30 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(
       live.getByLabel(t('demo.player.label', { title: t('demo.chapters.live.title') })),
     ).toHaveCount(1);
+  });
+
+  test(`the tour and the footer link TeacherHubPro's YouTube and LinkedIn (${locale})`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/demo`);
+    const more = page.getByRole('main').getByRole('link', { name: t('demo.youtube') });
+    await expect(more).toHaveAttribute('href', socialLinks.youtube);
+    const footer = page.getByRole('contentinfo');
+    const follow = footer.getByRole('list', { name: t('marketing.footer.follow') });
+    await expect(follow.getByRole('link', { name: t('marketing.footer.linkedin') })).toHaveAttribute(
+      'href',
+      socialLinks.linkedin,
+    );
+    const youtube = follow.getByRole('link', { name: t('marketing.footer.youtube') });
+    await expect(youtube).toHaveAttribute('href', socialLinks.youtube);
+    // They open in a new tab, without giving the other site a handle on this one.
+    await expect(youtube).toHaveAttribute('target', '_blank');
+    await expect(youtube).toHaveAttribute('rel', 'noopener noreferrer');
+    // Every page of the public site has them.
+    await page.goto(`/${locale}/pricing`);
+    await expect(
+      page.getByRole('contentinfo').getByRole('link', { name: t('marketing.footer.linkedin') }),
+    ).toBeVisible();
   });
 
   test(`the site menu leads to the tour (${locale})`, async ({ page }) => {

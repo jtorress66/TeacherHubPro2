@@ -30,6 +30,9 @@ export const marketingZh: MarketingMessages = {
       enterprise: '学校和学区',
       help: '帮助',
       rights: '© {year} TeacherHubPro',
+      follow: '关注 TeacherHubPro',
+      linkedin: 'TeacherHubPro 的 LinkedIn 主页',
+      youtube: 'TeacherHubPro 的 YouTube 频道',
     },
     landing: {
       metaTitle: 'TeacherHubPro：您的 AI 教学工作空间',

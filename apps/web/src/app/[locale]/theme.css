@@ -2047,6 +2047,37 @@ progress {
   align-content: start;
 }
 
+.m-footer-social {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-footer-social a {
+  display: inline-flex;
+  padding: 0.35rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+}
+
+.m-footer-social a:hover,
+.m-footer-social a:focus-visible {
+  color: var(--accent);
+}
+
+.demo-youtube {
+  text-align: center;
+}
+
+.demo-youtube a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
 .m-footer-rights {
   grid-column: 1 / -1;
   margin: 0;

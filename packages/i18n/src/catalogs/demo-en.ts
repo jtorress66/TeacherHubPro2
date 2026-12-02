@@ -12,6 +12,7 @@ export const demoEn = {
     contents: 'Chapters',
     chapterNumber: 'Chapter {n}',
     enlarge: 'Open the full-size screenshot: {title}',
+    youtube: 'More videos on our YouTube channel',
     player: {
       label: 'Video: {title}',
       fallback: 'This browser can’t play the video.',

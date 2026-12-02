@@ -32,6 +32,9 @@ export const marketingDe: MarketingMessages = {
       enterprise: 'Schulen und Bezirke',
       help: 'Hilfe',
       rights: '© {year} TeacherHubPro',
+      follow: 'TeacherHubPro folgen',
+      linkedin: 'TeacherHubPro auf LinkedIn',
+      youtube: 'TeacherHubPro auf YouTube',
     },
     landing: {
       metaTitle: 'TeacherHubPro: Ihr KI-Arbeitsbereich für den Unterricht',
