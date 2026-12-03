@@ -43,6 +43,7 @@ export const jobFailures = [
   'pdf_unreadable',
   'course_system_refused',
   'course_system_unavailable',
+  'over_budget',
 ] as const;
 
 export type JobFailure = (typeof jobFailures)[number];

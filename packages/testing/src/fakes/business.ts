@@ -125,13 +125,20 @@ export const aBusinessSnapshot = (overrides: Partial<BusinessSnapshot> = {}): Bu
   ...overrides,
 });
 
-/** Hands out a fixed snapshot and remembers when it was asked. */
+/** Hands out a fixed snapshot and fixed visitor questions, and remembers when it was asked. */
 export class FixedBusinessMetrics implements BusinessMetrics {
   readonly asked: Date[] = [];
-  constructor(public current: BusinessSnapshot = aBusinessSnapshot()) {}
+  constructor(
+    public current: BusinessSnapshot = aBusinessSnapshot(),
+    public questions: readonly string[] = [],
+  ) {}
 
   snapshot(now: Date) {
     this.asked.push(now);
     return Promise.resolve(this.current);
+  }
+
+  visitorQuestions(_since: Date, limit: number) {
+    return Promise.resolve(this.questions.slice(0, limit));
   }
 }

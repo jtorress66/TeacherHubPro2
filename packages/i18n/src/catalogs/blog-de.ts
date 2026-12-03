@@ -24,6 +24,30 @@ export const blogDe: BlogMessages = {
       'ai-classroom': 'KI im Unterricht',
       schools: 'Schulen und Schulbezirke',
     },
+    ai: {
+      title: 'KI-Hilfe',
+      intro:
+        'Die KI schreibt einen Entwurf; Sie lesen, bearbeiten und veröffentlichen ihn. Jede Anfrage kostet ein paar Cent und zählt zum Monatsbudget des Geschäftsassistenten.',
+      suggest: 'Themen vorschlagen',
+      suggesting: 'Themen werden gesucht…',
+      topicsTitle: 'Vorgeschlagene Themen',
+      draftThis: 'Diesen Beitrag entwerfen',
+      ownTopic: 'Ein Beitrag zu Ihrem eigenen Thema',
+      angle: 'Worum es im Beitrag gehen soll (optional)',
+      draft: 'Mit KI entwerfen',
+      drafting: 'Der Entwurf wird geschrieben… das dauert etwa eine Minute.',
+      failed: 'Die KI konnte nicht fertig werden. Bitte versuchen Sie es erneut.',
+      tryAgain: 'Erneut versuchen',
+      open: 'Entwurf öffnen',
+      translateTitle: 'Mit KI übersetzen',
+      translateIntro:
+        'Entwirft die gewählten Sprachen aus dieser Version. Veröffentlichte Versionen werden nie ersetzt.',
+      translate: 'Übersetzen',
+      translating: 'Wird übersetzt… etwa eine Minute pro Sprache.',
+      translated:
+        'Übersetzungen als Entwurf fertig. Öffnen Sie oben jede Sprache, um sie zu prüfen und zu veröffentlichen.',
+      nothingToTranslate: 'Alle anderen Sprachen sind bereits veröffentlicht.',
+    },
     admin: {
       title: 'Blogbeiträge',
       intro:

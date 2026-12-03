@@ -24,6 +24,30 @@ export const blogEs: BlogMessages = {
       'ai-classroom': 'IA en el salón',
       schools: 'Escuelas y distritos',
     },
+    ai: {
+      title: 'Ayuda de IA',
+      intro:
+        'La IA hace el borrador; usted lo lee, lo edita y lo publica. Cada pedido cuesta unos centavos y cuenta en el presupuesto mensual del asistente de negocio.',
+      suggest: 'Sugerir temas',
+      suggesting: 'Buscando temas…',
+      topicsTitle: 'Temas sugeridos',
+      draftThis: 'Hacer el borrador',
+      ownTopic: 'Borrador sobre un tema suyo',
+      angle: 'Qué debe tratar la publicación (opcional)',
+      draft: 'Borrador con IA',
+      drafting: 'Escribiendo el borrador… tarda alrededor de un minuto.',
+      failed: 'La IA no pudo terminar. Inténtelo de nuevo.',
+      tryAgain: 'Intentar de nuevo',
+      open: 'Abrir el borrador',
+      translateTitle: 'Traducir con IA',
+      translateIntro:
+        'Hace borradores en los idiomas que elija a partir de esta versión. Las versiones publicadas nunca se reemplazan.',
+      translate: 'Traducir',
+      translating: 'Traduciendo… tarda alrededor de un minuto por idioma.',
+      translated:
+        'Traducciones listas como borrador. Abra cada idioma arriba para revisarlo y publicarlo.',
+      nothingToTranslate: 'Todos los demás idiomas ya están publicados.',
+    },
     admin: {
       title: 'Publicaciones del blog',
       intro:

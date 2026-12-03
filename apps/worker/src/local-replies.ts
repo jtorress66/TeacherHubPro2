@@ -7,6 +7,9 @@ import {
   graderSystemPrompt,
   insightSystemPrompt,
   briefSystemPrompt,
+  blogPostSystemPrompt,
+  blogTopicSystemPrompt,
+  blogTranslationSystemPrompt,
   pathWriterSystemPrompt,
   quizSystemPrompt,
   chatbotSystemPrompt,
@@ -95,6 +98,64 @@ function briefReply(): string {
         target: 'leads',
       },
     ],
+  });
+}
+
+/** The JSON after a heading line such as "The topic:" in a prompt, or null. */
+function jsonAfter(prompt: string, heading: string): Record<string, unknown> | null {
+  const start = prompt.indexOf(`${heading}\n`);
+  if (start === -1) return null;
+  const rest = prompt.slice(start + heading.length + 1);
+  const end = rest.indexOf('\n\n');
+  try {
+    return JSON.parse(end === -1 ? rest : rest.slice(0, end)) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
+/** Three topics, numbered after the titles the blog already has, so none repeats one. */
+function blogTopicsReply(request: LlmRequest): string {
+  const prompt = request.messages[0]?.content ?? '';
+  const existing = /Titles the blog already has:\n(\[.*\])/u.exec(prompt)?.[1] ?? '[]';
+  const count = (JSON.parse(existing) as unknown[]).length;
+  const topics = (['lesson-planning', 'grading', 'families'] as const).map((category, index) => ({
+    title: `Local topic ${String(count + 1)}.${String(index + 1)}`,
+    angle: 'A practical idea for teachers, written without the AI.',
+    category,
+  }));
+  return JSON.stringify({ topics });
+}
+
+const localParagraph =
+  'This local draft was written without the AI, so the page can be tried for free. '.repeat(12);
+
+/** A whole post on the topic asked for, long enough and linked as the writer's checks want. */
+function blogPostReply(request: LlmRequest): string {
+  const topic = jsonAfter(request.messages[0]?.content ?? '', 'The topic:');
+  const title = typeof topic?.title === 'string' ? topic.title : 'Local draft';
+  const body = [
+    '## Why it matters',
+    localParagraph,
+    '## Try it this week',
+    `${localParagraph} Try the [free rubric maker](/en/free-tools/rubric-maker).`,
+    '## What to check',
+    localParagraph,
+  ].join('\n\n');
+  return JSON.stringify({
+    title,
+    description: 'A local draft written without the AI, so the blog can be tried for free.',
+    body,
+  });
+}
+
+/** The same post, marked as a translation, with its headings and links kept. */
+function blogTranslationReply(request: LlmRequest): string {
+  const post = jsonAfter(request.messages[0]?.content ?? '', 'The post:');
+  return JSON.stringify({
+    title: `${typeof post?.title === 'string' ? post.title : 'Post'} (translated)`,
+    description: typeof post?.description === 'string' ? post.description : '',
+    body: typeof post?.body === 'string' ? post.body : '',
   });
 }
 
@@ -385,6 +446,9 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [graderSystemPrompt, graderReply],
   [insightSystemPrompt, insightReply],
   [briefSystemPrompt, briefReply],
+  [blogTopicSystemPrompt, blogTopicsReply],
+  [blogPostSystemPrompt, blogPostReply],
+  [blogTranslationSystemPrompt, blogTranslationReply],
   [quizSystemPrompt, quizReply],
   [chatbotSystemPrompt, chatbotReply],
   [gameWriterSystemPrompt, gameReply],

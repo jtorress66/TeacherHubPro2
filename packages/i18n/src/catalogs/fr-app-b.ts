@@ -63,6 +63,7 @@ export const frAppB = {
       "Ce PDF n'a pas pu être ouvert. Vérifiez qu'il n'est pas protégé par un mot de passe.",
     failed_course_system_refused:
       'Votre plateforme de cours n’a pas permis à TeacherHubPro d’envoyer les notes à ce cours. Demandez à l’équipe informatique de votre établissement d’activer Assignment and Grade Services (AGS) pour TeacherHubPro.',
+    failed_over_budget: 'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
     failed_course_system_unavailable:
       'Votre plateforme de cours n’a pas répondu. Veuillez réessayer.',
     tryAgain: 'Réessayer',
@@ -1406,6 +1407,7 @@ export const frAppB = {
   },
   errors: {
     nothing_to_explain: 'Toutes les cartes ont déjà une explication.',
+    over_budget: 'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
     sample_school:
       'Disponible dans votre essai gratuit. Une école d’exemple n’envoie pas d’e-mails, ne prend pas de paiements et ne se connecte pas à d’autres applications.',
     sample_ai_used_up:

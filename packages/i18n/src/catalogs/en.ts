@@ -1327,6 +1327,7 @@ export const en = {
     failed_pdf_unreadable: 'This PDF could not be opened. Check that it is not password-protected.',
     failed_course_system_refused:
       'Your course system didn’t let TeacherHubPro send grades to this course. Ask your school’s IT team to turn on Assignment and Grade Services (AGS) for TeacherHubPro.',
+    failed_over_budget: 'This month’s AI budget for the business assistant is used up. It starts again next month.',
     failed_course_system_unavailable: 'Your course system did not respond. Please try again.',
     tryAgain: 'Try again',
     open: 'Open the draft',
@@ -2640,6 +2641,7 @@ export const en = {
   },
   errors: {
     nothing_to_explain: 'Every card already has an explanation.',
+    over_budget: 'This month’s AI budget for the business assistant is used up. It starts again next month.',
     sample_school:
       'Available in your free trial. A sample school does not send email, take payments or connect other apps.',
     sample_ai_used_up:

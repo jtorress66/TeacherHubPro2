@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BlogPostAgent,
+  BlogTopicAgent,
+  BlogTranslationAgent,
   BriefWriter,
   ContentWriter,
   ExplanationWriter,
@@ -151,6 +154,28 @@ describe('the local stand-in replies', () => {
     );
     expect(brief.summary).toMatch(/local/i);
     expect(brief.actions.length).toBeGreaterThan(0);
+  });
+
+  it('suggests blog topics, drafts a post and translates it, passing the writers’ checks', async () => {
+    const facts = chatFacts();
+    const topics = unwrap(
+      await new BlogTopicAgent(local()).suggest({
+        language: 'en',
+        existingTitles: ['Local topic 1.1'],
+        visitorQuestions: [],
+        facts,
+      }),
+    );
+    expect(topics.map((topic) => topic.title)).not.toContain('Local topic 1.1');
+    const [topic] = topics;
+    if (topic === undefined) throw new Error('no topic');
+    const post = unwrap(await new BlogPostAgent(local()).write({ language: 'es', topic, facts }));
+    expect(post.title).toBe(topic.title);
+    expect(post.body).toContain('(/es/free-tools/rubric-maker)');
+    const translated = unwrap(
+      await new BlogTranslationAgent(local()).translate({ from: 'es', to: 'fr', text: post }),
+    );
+    expect(translated.body).toContain('(/fr/free-tools/rubric-maker)');
   });
 
   it('drafts a three-bullet insight that passes the writer’s checks', async () => {

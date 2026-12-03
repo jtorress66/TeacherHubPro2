@@ -1,7 +1,6 @@
 import {
   briefDay,
   briefIsDue,
-  budgetLeftMicros,
   monthOf,
   ok,
   writingIsStale,
@@ -12,30 +11,20 @@ import {
 } from '@thp/domain';
 import type {
   AiCostMeter,
-  AiSpendLedger,
   BriefWriter,
   BusinessBriefRepository,
   BusinessMetrics,
-  Clock,
   Mailer,
   MailTemplates,
   UserDirectory,
 } from '@thp/ports';
 import { requireSuperAdmin } from '../admin/admin-access.ts';
+import { budgetLeft, type BudgetDeps } from './budget.ts';
 import type { UseCaseError } from '../errors.ts';
 
 /** A brief costs about 2 cents; below this much left in the month, none is started. */
 const minimumLeftMicros = 50_000;
 
-interface BudgetDeps {
-  readonly aiSpend: AiSpendLedger;
-  readonly clock: Clock;
-  /** The business assistant's monthly AI budget, in US cents. */
-  readonly capCents: number;
-}
-
-const budgetLeft = async (deps: BudgetDeps): Promise<number> =>
-  budgetLeftMicros(await deps.aiSpend.spentInMonth(monthOf(deps.clock.now())), deps.capCents);
 
 export type DailyBriefRun = 'not_due' | 'done' | 'over_budget' | 'written' | 'failed';
 

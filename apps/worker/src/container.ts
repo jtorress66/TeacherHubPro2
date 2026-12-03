@@ -43,6 +43,9 @@ import {
   ChatbotAgent,
   SubmissionGrader,
   BriefWriter,
+  BlogPostAgent,
+  BlogTopicAgent,
+  BlogTranslationAgent,
 } from '@thp/agents';
 import {
   GameDraftHandler,
@@ -73,6 +76,9 @@ import {
   SweepStaleJobs,
   LtiGradeSendHandler,
   RunDailyBrief,
+  BlogDraftHandler,
+  BlogTopicsHandler,
+  BlogTranslateHandler,
   type JobHandler,
 } from '@thp/application';
 import type { LlmClient, Mailer, MailTemplates, TextToSpeech } from '@thp/ports';
@@ -191,7 +197,23 @@ export function createJobRunner(
   const repos = createPostgresRepositories(db);
   const { generations, assignments, submissions, classes, learningPaths } = repos;
   const files = new PostgresFileStore(db);
+  // The blog's AI jobs are priced as they run and count against the business assistant's cap.
+  const blogMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
+  const blogModel = new UsageReportingLlmClient(model, blogMeter.add);
+  const blogDeps = {
+    ...repos,
+    meter: blogMeter,
+    ids,
+    clock,
+    capCents: businessCapCents,
+    blogTopicSuggester: new BlogTopicAgent(blogModel),
+    blogPostWriter: new BlogPostAgent(blogModel),
+    blogTranslator: new BlogTranslationAgent(blogModel),
+  };
   const handlers = new JobHandlerRegistry([
+    new BlogTopicsHandler(blogDeps),
+    new BlogDraftHandler(blogDeps),
+    new BlogTranslateHandler(blogDeps),
     new LessonPlanDraftHandler({
       drafter: new LessonPlanner(model),
       curriculumGuides: repos.curriculumGuides,
