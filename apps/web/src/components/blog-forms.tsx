@@ -1,7 +1,13 @@
 'use client';
 
-import { useActionState } from 'react';
-import { blogCategories, type BlogPost, type BlogTranslation, type Language } from '@thp/domain';
+import { startTransition, useActionState } from 'react';
+import {
+  blogCategories,
+  maxPictureBytes,
+  type BlogPost,
+  type BlogTranslation,
+  type Language,
+} from '@thp/domain';
 import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
 import {
   createBlogPostAction,
@@ -14,6 +20,7 @@ import {
 import { prefill } from '../server/form-values.ts';
 import { ErrorText, Select, TextArea } from './form-fields.tsx';
 import { Field, FormAlert, Submit } from './forms.tsx';
+import { shrinkPicture } from './shrink-picture.ts';
 
 const initial: BlogFormState = {};
 
@@ -178,8 +185,18 @@ export function BlogCoverForm(props: { readonly locale: Locale; readonly postId:
   const t = createTranslator(props.locale);
   const [state, action] = useActionState(uploadBlogCoverAction, initial);
   const error = state.errors?.cover;
+  // A large photo is made smaller in the browser first, so any picture uploads.
+  const upload = async (data: FormData) => {
+    const file = data.get('cover');
+    if (file instanceof File && file.size > 0) {
+      data.set('cover', await shrinkPicture(file, maxPictureBytes - 64 * 1024));
+    }
+    startTransition(() => {
+      action(data);
+    });
+  };
   return (
-    <form action={action} className="stack" aria-label={t('blog.admin.cover')}>
+    <form action={upload} className="stack" aria-label={t('blog.admin.cover')}>
       <input type="hidden" name="locale" value={props.locale} />
       <input type="hidden" name="postId" value={props.postId} />
       <div className="field">

@@ -138,6 +138,41 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     expect((await request.get(`/${locale}/blog/${slug}`)).status()).toBe(404);
   });
 
+  test(`a cover photo over 2 MB is made smaller in the browser and uploads (${locale})`, async ({
+    page,
+    browser,
+  }) => {
+    // A 2400×1600 picture of random noise: far over 2 MB, as a camera or stock photo can be.
+    const painter = await browser.newPage({ viewport: { width: 2400, height: 1600 } });
+    await painter.setContent('<canvas id="c" width="2400" height="1600"></canvas>');
+    await painter.evaluate(() => {
+      const canvas = document.getElementById('c') as HTMLCanvasElement;
+      const context = canvas.getContext('2d');
+      if (context === null) return;
+      const image = context.createImageData(2400, 1600);
+      for (let i = 0; i < image.data.length; i++) image.data[i] = Math.floor(Math.random() * 256);
+      context.putImageData(image, 0, 0);
+    });
+    const photo = await painter.screenshot();
+    await painter.close();
+    expect(photo.length).toBeGreaterThan(2 * 1024 * 1024);
+
+    await makeSuperAdmin(await signUp(page, locale, uniqueEmail('editor')));
+    await page.goto(`/${locale}/app/super-admin/blog`);
+    const start = page.getByRole('form', { name: t('blog.admin.newPost') });
+    await start.getByLabel(t('blog.admin.postTitle')).fill(`Cover ${randomUUID().slice(0, 8)}`);
+    await start.getByRole('button', { name: t('blog.admin.create') }).click();
+    const coverForm = page.getByRole('form', { name: t('blog.admin.cover') });
+    await expect(coverForm).toBeVisible({ timeout: 15_000 });
+    await coverForm
+      .getByLabel(t('blog.admin.cover'))
+      .setInputFiles({ name: 'big-photo.png', mimeType: 'image/png', buffer: photo });
+    await coverForm.getByRole('button', { name: t('blog.admin.uploadCover') }).click();
+    await expect(coverForm.getByRole('status')).toHaveText(t('blog.admin.coverSaved'), {
+      timeout: 15_000,
+    });
+  });
+
   test(`a teacher cannot open the blog editor (${locale})`, async ({ page }) => {
     await signUp(page, locale, uniqueEmail('teacher'));
     const response = await page.goto(`/${locale}/app/super-admin/blog`);

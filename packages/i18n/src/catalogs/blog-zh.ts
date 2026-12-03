@@ -66,7 +66,7 @@ export const blogZh: BlogMessages = {
       body: '正文',
       bodyHint: '用 ## 表示标题，- 表示列表，**粗体**，*斜体*，[链接文字](https://…) 表示链接。',
       cover: '封面图片',
-      coverHint: 'PNG、JPEG、WebP 或 GIF，最大 2 MB。位置和相机信息会被删除。',
+      coverHint: 'PNG、JPEG、WebP 或 GIF。大图片会在上传前自动缩小；位置和相机信息会被删除。',
       uploadCover: '上传封面',
       coverAlt: '封面内容描述',
       coverAltHint: '供使用屏幕阅读器的人使用。',

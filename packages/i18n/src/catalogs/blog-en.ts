@@ -71,7 +71,8 @@ export const blogEn = {
       body: 'Article',
       bodyHint: 'Use ## for headings, - for lists, **bold**, *italic* and [link text](https://…).',
       cover: 'Cover image',
-      coverHint: 'PNG, JPEG, WebP or GIF up to 2 MB. Location and camera details are removed.',
+      coverHint:
+        'PNG, JPEG, WebP or GIF. Large pictures are made smaller before they upload; location and camera details are removed.',
       uploadCover: 'Upload cover',
       coverAlt: 'What the cover shows',
       coverAltHint: 'For people who use screen readers.',
