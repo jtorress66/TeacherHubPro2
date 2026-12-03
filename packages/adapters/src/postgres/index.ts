@@ -63,6 +63,9 @@ import type {
   PortalLinkRepository,
   TrialEndingLookup,
   TrialReminderRepository,
+  AiSpendLedger,
+  BusinessBriefRepository,
+  BusinessMetrics,
   GradeCategoryRepository,
   GradeRepository,
   LessonPlanRepository,
@@ -129,6 +132,11 @@ import {
   PostgresLearningPathRepository,
   PostgresLessonAttemptRepository,
 } from './repositories/postgres-learning-repositories.ts';
+import {
+  PostgresAiSpendLedger,
+  PostgresBusinessBriefRepository,
+  PostgresBusinessMetrics,
+} from './repositories/postgres-business.ts';
 import {
   PostgresPortalLinkRepository,
   PostgresTrialReminderRepository,
@@ -265,6 +273,9 @@ export interface PostgresRepositories {
   readonly emailConfirmations: EmailConfirmationRepository;
   readonly blockedDomains: BlockedDomainRepository;
   readonly aiUsage: AiUsageStats;
+  readonly businessBriefs: BusinessBriefRepository;
+  readonly aiSpend: AiSpendLedger;
+  readonly businessMetrics: BusinessMetrics;
 }
 
 /** Every repository on one connection pool; wired in each app's composition root. */
@@ -345,5 +356,8 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     emailConfirmations: new PostgresEmailConfirmationRepository(db),
     blockedDomains: new PostgresBlockedDomainRepository(db),
     aiUsage: new PostgresAiUsageStats(db),
+    businessBriefs: new PostgresBusinessBriefRepository(db),
+    aiSpend: new PostgresAiSpendLedger(db),
+    businessMetrics: new PostgresBusinessMetrics(db),
   };
 }

@@ -146,6 +146,36 @@ export function trialReminderEmail(input: TrialReminderEmailInput, site = ''): E
   });
 }
 
+export interface BusinessBriefEmailInput {
+  readonly language: Locale;
+  /** YYYY-MM-DD. */
+  readonly day: string;
+  readonly summary: string;
+  readonly actions: readonly { readonly title: string; readonly why: string }[];
+  readonly url: string;
+}
+
+/** The business assistant's morning brief, for a super admin. */
+export function businessBriefEmail(input: BusinessBriefEmailInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  return render({
+    locale: input.language,
+    subject: t('businessAssistant.emailSubject', { day: input.day }),
+    paragraphs: [
+      t('businessAssistant.emailIntro'),
+      input.summary,
+      [
+        t('businessAssistant.emailActions'),
+        ...input.actions.map((action) => `• ${action.title}: ${action.why}`),
+      ].join('\n'),
+    ],
+    button: { label: t('businessAssistant.emailButton'), url: input.url },
+    footer: [],
+    signed: false,
+    site,
+  });
+}
+
 export interface WeeklyUpdateEmailInput {
   readonly language: Locale;
   readonly subject: string;
@@ -410,5 +440,6 @@ export function emailTemplates(site: string) {
     confirmEmail: (input: ConfirmEmailInput) => confirmEmailEmail(input, site),
     schoolDeletionRequested: (input: SchoolDeletionEmailInput) => schoolDeletionEmail(input, site),
     leadNotice: (input: LeadNoticeInput) => leadNoticeEmail(input, site),
+    businessBrief: (input: BusinessBriefEmailInput) => businessBriefEmail(input, site),
   };
 }

@@ -20,6 +20,8 @@ export type * from './ai/game-writer.ts';
 export type * from './ai/explanation-writer.ts';
 export type * from './ai/path-writer.ts';
 export type * from './ai/quiz-writer.ts';
+export type * from './ai/brief-writer.ts';
+export type * from './business/business.ts';
 export type * from './files/file-store.ts';
 export type * from './files/pdf-text-extractor.ts';
 export type * from './files/document-text-extractor.ts';

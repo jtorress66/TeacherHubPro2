@@ -26,6 +26,11 @@ export const fakeMailTemplates: MailTemplates = {
     html: `<a href="${input.billingUrl}">${input.name}</a>`,
     text: `${input.name}: ${input.billingUrl}`,
   }),
+  businessBrief: (input): MailContent => ({
+    subject: `[${input.language}] brief ${input.day}`,
+    html: `<p>${input.summary}</p>`,
+    text: [input.summary, ...input.actions.map((a) => a.title), input.url].join('\n'),
+  }),
   leadNotice: ({ lead }): MailContent => ({
     subject: `Lead: ${lead.name}`,
     html: `<p>${lead.email}</p>`,

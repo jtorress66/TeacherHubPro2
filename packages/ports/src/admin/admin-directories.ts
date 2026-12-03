@@ -20,6 +20,8 @@ export interface UserDirectory {
   /** Newest first. */
   search(query: UserSearch): Promise<readonly User[]>;
   countByRole(role: Role): Promise<number>;
+  /** Oldest first. */
+  listByRole(role: Role): Promise<readonly User[]>;
   /** Everyone whose email is at the domain or one of its subdomains. */
   listByEmailDomain(domain: string): Promise<readonly User[]>;
   /**

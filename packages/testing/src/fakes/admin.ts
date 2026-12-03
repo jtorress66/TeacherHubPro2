@@ -93,6 +93,10 @@ export class InMemoryUserDirectory implements UserDirectory {
     );
   }
 
+  listByRole(role: Role) {
+    return Promise.resolve(this.stores.users.all().filter((u) => u.role === role));
+  }
+
   countByRole(role: Role) {
     return Promise.resolve(this.stores.users.all().filter((u) => u.role === role).length);
   }

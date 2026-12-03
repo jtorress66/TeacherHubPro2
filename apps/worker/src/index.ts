@@ -1,4 +1,5 @@
 import { setTimeout as sleep } from 'node:timers/promises';
+import { businessCapCents } from '@thp/domain';
 import {
   emailLinksLine,
   parseDatabaseConfig,
@@ -24,7 +25,14 @@ for (const config of [database, llm, tts, mail, lti]) {
 }
 if (!database.ok || !llm.ok || !tts.ok || !mail.ok || !lti.ok) process.exit(1);
 
-const runner = createJobRunner(database.value, llm.value, tts.value, mail.value, lti.value);
+const runner = createJobRunner(
+  database.value,
+  llm.value,
+  tts.value,
+  mail.value,
+  lti.value,
+  businessCapCents(process.env.BUSINESS_AI_MONTHLY_CAP_CENTS),
+);
 let stopping = false;
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.on(signal, () => {

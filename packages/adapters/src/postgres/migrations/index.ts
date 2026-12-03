@@ -50,6 +50,7 @@ import * as admissions from './0048_admissions.ts';
 import * as applicationEnrollment from './0049_application_enrollment.ts';
 import * as studentContacts from './0050_student_contacts.ts';
 import * as admissionWelcomeEs from './0051_admission_welcome_es.ts';
+import * as businessBriefs from './0052_business_briefs.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -104,6 +105,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0049_application_enrollment': applicationEnrollment,
   '0050_student_contacts': studentContacts,
   '0051_admission_welcome_es': admissionWelcomeEs,
+  '0052_business_briefs': businessBriefs,
 };
 
 export const migrationProvider: MigrationProvider = {

@@ -59,6 +59,7 @@ describe('parseWebConfig', () => {
         mail: { provider: 'local', delivers: true },
         superAdminSetupKey: null,
         leadsNotifyEmail: null,
+        businessCapCents: 2500,
         warnings: [],
       },
     });
@@ -69,6 +70,13 @@ describe('parseWebConfig', () => {
     expect(team.ok && team.value.leadsNotifyEmail).toBe('team@teacherhubpro.com');
     const bad = parseWebConfig({ ...local, LEADS_NOTIFY_EMAIL: 'not-an-email' });
     expect(bad.ok && bad.value.leadsNotifyEmail).toBeNull();
+  });
+
+  it('reads the business assistant’s monthly AI budget, $25 unless set', () => {
+    const set = parseWebConfig({ ...local, BUSINESS_AI_MONTHLY_CAP_CENTS: '5000' });
+    expect(set.ok && set.value.businessCapCents).toBe(5000);
+    const unset = parseWebConfig(local);
+    expect(unset.ok && unset.value.businessCapCents).toBe(2500);
   });
 
   it('turns on the first super admin setup only when a key is set', () => {
@@ -208,6 +216,7 @@ describe('parseWebConfig', () => {
         mail: { provider: 'local', delivers: false },
         superAdminSetupKey: null,
         leadsNotifyEmail: null,
+        businessCapCents: 2500,
         warnings: [],
       },
     });

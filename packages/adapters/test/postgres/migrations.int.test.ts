@@ -36,6 +36,7 @@ describe('migrations', () => {
     expect(await tableNames()).toEqual([
       'admission_settings',
       'ai_generations',
+      'ai_spend',
       'announcements',
       'applications',
       'assignment_attachments',
@@ -44,6 +45,7 @@ describe('migrations', () => {
       'attendance_sessions',
       'audit_events',
       'blocked_domains',
+      'business_briefs',
       'calendar_feeds',
       'canva_connections',
       'chat_sessions',
@@ -118,6 +120,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0052_business_briefs',
           '0051_admission_welcome_es',
           '0050_student_contacts',
           '0049_application_enrollment',
@@ -229,10 +232,11 @@ describe('migrations', () => {
           '0049_application_enrollment',
           '0050_student_contacts',
           '0051_admission_welcome_es',
+          '0052_business_briefs',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(76);
+    expect(await tableNames()).toHaveLength(78);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

@@ -1,4 +1,4 @@
-import type { Language, Lead } from '@thp/domain';
+import type { BriefAction, Language, Lead } from '@thp/domain';
 
 export interface MailContent {
   readonly subject: string;
@@ -41,6 +41,15 @@ export interface MailTemplates {
     readonly schoolName: string;
     readonly deleteAfter: Date;
     readonly settingsUrl: string;
+  }): MailContent;
+  /** The business assistant's morning brief, for a super admin. */
+  businessBrief(input: {
+    readonly language: Language;
+    /** YYYY-MM-DD. */
+    readonly day: string;
+    readonly summary: string;
+    readonly actions: readonly BriefAction[];
+    readonly url: string;
   }): MailContent;
   /** Tells the team about a high-priority lead from the website. */
   leadNotice(input: { readonly lead: Lead }): MailContent;

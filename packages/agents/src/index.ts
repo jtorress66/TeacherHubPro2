@@ -65,3 +65,9 @@ export {
   reviewExplanations,
 } from './explanation-writer/explanation-writer.ts';
 export * from './explanation-writer/explanation-scorecard.ts';
+export {
+  BriefWriter,
+  briefSystemPrompt,
+  inventedNumbers,
+  reviewBrief,
+} from './brief-writer/brief-writer.ts';
