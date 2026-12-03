@@ -10,6 +10,7 @@ import { familyMessagesDe } from './family-messages-de.ts';
 import { admissionsDe } from './admissions-de.ts';
 import { contactsDe } from './contacts-de.ts';
 import { businessDe } from './business-de.ts';
+import { blogDe } from './blog-de.ts';
 import { marketingDe } from './marketing-de.ts';
 
 export const de: Messages = {
@@ -22,6 +23,7 @@ export const de: Messages = {
   ...admissionsDe,
   ...contactsDe,
   ...businessDe,
+  ...blogDe,
   ...lunchMenuDe,
   ...deAppA,
   ...deAppB,

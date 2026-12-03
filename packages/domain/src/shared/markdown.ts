@@ -8,7 +8,18 @@ export type Inline =
   | { readonly kind: 'text'; readonly text: string }
   | { readonly kind: 'strong'; readonly children: readonly Inline[] }
   | { readonly kind: 'em'; readonly children: readonly Inline[] }
-  | { readonly kind: 'blank' };
+  | { readonly kind: 'blank' }
+  /** Only with the `links` option; `href` is always a web or site address. */
+  | { readonly kind: 'link'; readonly href: string; readonly children: readonly Inline[] };
+
+export interface MarkdownOptions {
+  /** Read `[text](address)` as links (the blog); elsewhere they stay plain text. */
+  readonly links?: boolean;
+}
+
+/** A web address (https or http) or an address on this site ("/..."); nothing else. */
+const isSafeHref = (href: string): boolean =>
+  /^https?:\/\/[^\s]+$/u.test(href) || /^\/(?!\/)[^\s]*$/u.test(href);
 
 export type Block =
   | { readonly kind: 'heading'; readonly level: 1 | 2 | 3; readonly content: readonly Inline[] }
@@ -30,17 +41,28 @@ export type Block =
 /** `\_` and other escaped punctuation stand for the character itself. */
 const unescape = (text: string): string => text.replace(/\\([\\`*_{}[\]()#+\-.!|])/g, '$1');
 
-/** Text with `**strong**`, `*em*` and blanks (two or more underscores). */
-export function parseInline(source: string): Inline[] {
+const withoutLinks = /\*\*(?<strong>.+?)\*\*|\*(?<em>.+?)\*|_{2,}/g;
+const withLinks =
+  /\[(?<label>[^\]]+)\]\((?<href>[^)\s]+)\)|\*\*(?<strong>.+?)\*\*|\*(?<em>.+?)\*|_{2,}/g;
+
+/** Text with `**strong**`, `*em*`, blanks (two or more underscores) and, if asked, links. */
+export function parseInline(source: string, options: MarkdownOptions = {}): Inline[] {
   const result: Inline[] = [];
-  const pattern = /\*\*(.+?)\*\*|\*(.+?)\*|_{2,}/g;
+  const pattern = options.links === true ? withLinks : withoutLinks;
   let last = 0;
   for (const match of source.matchAll(pattern)) {
     if (match.index > last) result.push({ kind: 'text', text: source.slice(last, match.index) });
-    const [whole, strong, em] = match;
-    if (strong !== undefined) result.push({ kind: 'strong', children: parseInline(strong) });
-    else if (em !== undefined) result.push({ kind: 'em', children: parseInline(em) });
-    else result.push({ kind: 'blank' });
+    const [whole] = match;
+    const { label, href, strong, em } = match.groups ?? {};
+    if (label !== undefined && href !== undefined) {
+      const children = parseInline(label, options);
+      if (isSafeHref(href)) result.push({ kind: 'link', href, children });
+      else result.push(...children);
+    } else if (strong !== undefined) {
+      result.push({ kind: 'strong', children: parseInline(strong, options) });
+    } else if (em !== undefined) {
+      result.push({ kind: 'em', children: parseInline(em, options) });
+    } else result.push({ kind: 'blank' });
     last = match.index + whole.length;
   }
   if (last < source.length) result.push({ kind: 'text', text: source.slice(last) });
@@ -76,7 +98,7 @@ function table(lines: readonly string[]): Block {
   return { kind: 'table', header: null, rows: lines.filter((l) => !isSeparator(l)).map(cells) };
 }
 
-export function parseMarkdown(source: string): Block[] {
+export function parseMarkdown(source: string, options: MarkdownOptions = {}): Block[] {
   const blocks: Block[] = [];
   const lines = source.replace(/\r\n?/g, '\n').split('\n');
   let index = 0;
@@ -101,7 +123,7 @@ export function parseMarkdown(source: string): Block[] {
       blocks.push({
         kind: 'heading',
         level,
-        content: parseInline(unescape(headingMatch[2] ?? '')),
+        content: parseInline(unescape(headingMatch[2] ?? ''), options),
       });
       index++;
     } else if (trimmed.startsWith('|')) {
@@ -116,7 +138,7 @@ export function parseMarkdown(source: string): Block[] {
         kind: 'list',
         ordered,
         start: ordered ? Number(itemMatch[2]) : 1,
-        items: items.map((item) => parseInline(unescape(listItem.exec(item)?.[3] ?? ''))),
+        items: items.map((item) => parseInline(unescape(listItem.exec(item)?.[3] ?? ''), options)),
       });
     } else {
       const paragraph = take(
@@ -129,7 +151,7 @@ export function parseMarkdown(source: string): Block[] {
       );
       blocks.push({
         kind: 'paragraph',
-        lines: paragraph.map((l) => parseInline(unescape(l.trim()))),
+        lines: paragraph.map((l) => parseInline(unescape(l.trim()), options)),
       });
     }
   }

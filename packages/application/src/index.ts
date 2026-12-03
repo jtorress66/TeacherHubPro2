@@ -720,3 +720,18 @@ export {
   type BusinessAssistantPage,
   type DailyBriefRun,
 } from './business/business-brief.ts';
+export {
+  CreateBlogPost,
+  DeleteBlogPost,
+  GetBlogCover,
+  GetBlogPostForEditor,
+  GetPublishedPost,
+  ListBlogPostsForEditors,
+  ListPublishedPosts,
+  maxListedBlogPosts,
+  SaveBlogPost,
+  SetBlogPublished,
+  UploadBlogCover,
+  type PublishedPostItem,
+  type PublishedPostPage,
+} from './blog/blog.ts';

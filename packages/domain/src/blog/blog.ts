@@ -1,0 +1,118 @@
+import type { BlogPostId } from '../shared/ids.ts';
+import type { Language } from '../shared/language.ts';
+import { ok, type Result } from '../shared/result.ts';
+import { invalid, type ValidationError } from '../shared/validation.ts';
+
+// The public blog: posts written by the TeacherHubPro team, each in one or more languages. A
+// language version is a draft until a super admin publishes it; only published ones are public.
+
+export const blogCategories = [
+  'lesson-planning',
+  'grading',
+  'families',
+  'puerto-rico',
+  'ai-classroom',
+  'schools',
+] as const;
+export type BlogCategory = (typeof blogCategories)[number];
+
+export const isBlogCategory = (value: unknown): value is BlogCategory =>
+  blogCategories.some((category) => category === value);
+
+export type BlogStatus = 'draft' | 'published';
+
+/** What a writer types for one language version. */
+export interface BlogText {
+  readonly locale: Language;
+  readonly slug: string;
+  readonly title: string;
+  /** For search results and link previews. */
+  readonly description: string;
+  /** Markdown: headings, lists, bold, italic and links. */
+  readonly body: string;
+  /** What the cover image shows, for screen readers; empty when there is no cover. */
+  readonly coverAlt: string;
+}
+
+export interface BlogTranslation extends BlogText {
+  readonly status: BlogStatus;
+  /** When it first went public; kept when unpublished and published again. */
+  readonly publishedAt: Date | null;
+  readonly updatedAt: Date;
+}
+
+export interface BlogPost {
+  readonly id: BlogPostId;
+  readonly category: BlogCategory;
+  /** The cover image's file key, or null. */
+  readonly coverKey: string | null;
+  /** Shown as the byline. */
+  readonly author: string;
+  readonly createdAt: Date;
+  readonly translations: readonly BlogTranslation[];
+}
+
+export const maxBlogTitleLength = 120;
+export const maxBlogDescriptionLength = 300;
+const maxSlugLength = 80;
+const minPublishDescription = 50;
+const minPublishBody = 300;
+
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+
+/** A title as a web address: lower case, accents dropped, whole words joined by dashes. */
+export function slugify(title: string): string {
+  const words = title
+    .normalize('NFKD')
+    .replace(/\p{Mark}/gu, '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/u)
+    .filter((word) => word !== '');
+  let slug = '';
+  for (const word of words) {
+    const next = slug === '' ? word : `${slug}-${word}`;
+    if (next.length > maxSlugLength) break;
+    slug = next;
+  }
+  return slug;
+}
+
+/** A language version as typed, trimmed and checked. */
+export function validateBlogTranslation(text: BlogText): Result<BlogText, ValidationError> {
+  const title = text.title.trim();
+  const slug = text.slug.trim();
+  const description = text.description.trim();
+  if (title === '') return invalid('title', 'required');
+  if (title.length > maxBlogTitleLength) return invalid('title', 'too_long');
+  if (!slugPattern.test(slug) || slug.length > maxSlugLength) return invalid('slug', 'invalid_format');
+  if (description.length > maxBlogDescriptionLength) return invalid('description', 'too_long');
+  return ok({
+    locale: text.locale,
+    slug,
+    title,
+    description,
+    body: text.body.trim(),
+    coverAlt: text.coverAlt.trim(),
+  });
+}
+
+/** What still stops a language version going public; empty when it may be published. */
+export function publishProblems(
+  translation: BlogText,
+  post: { readonly hasCover: boolean },
+): ('description' | 'body' | 'coverAlt')[] {
+  const problems: ('description' | 'body' | 'coverAlt')[] = [];
+  if (translation.description.length < minPublishDescription) problems.push('description');
+  if (translation.body.length < minPublishBody) problems.push('body');
+  if (post.hasCover && translation.coverAlt === '') problems.push('coverAlt');
+  return problems;
+}
+
+/** Minutes to read: about 200 words a minute, or 400 characters for Chinese; at least one. */
+export function readingMinutes(body: string, locale: Language): number {
+  const amount =
+    locale === 'zh'
+      ? (body.match(/\p{Script=Han}/gu)?.length ?? 0) / 400
+      : body.split(/\s+/u).filter((word) => word !== '').length / 200;
+  return Math.max(1, Math.round(amount));
+}

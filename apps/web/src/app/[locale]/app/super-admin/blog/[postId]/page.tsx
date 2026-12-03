@@ -1,0 +1,115 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { isLanguage, type BlogPostId } from '@thp/domain';
+import { createTranslator, localeInfo, locales } from '@thp/i18n';
+import {
+  BlogCoverForm,
+  BlogPublishForm,
+  BlogTranslationForm,
+  DeleteBlogPostForm,
+} from '../../../../../../components/blog-forms.tsx';
+import { SuperAdminNav } from '../../../../../../components/super-admin-nav.tsx';
+import { getAppContainer } from '../../../../../../container.ts';
+import { blogCoverPath, blogPath } from '../../../../../../server/blog.ts';
+import { requireUser } from '../../../../../_lib/auth.ts';
+import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
+
+export const metadata: Metadata = { title: 'TeacherHubPro' };
+
+type Props = LocaleParams & {
+  readonly params: Promise<{ locale: string; postId: string }>;
+  readonly searchParams: Promise<{ version?: string }>;
+};
+
+/**
+ * One post's editor: a tab per language (written or not), the chosen language's text with
+ * Publish or Unpublish, the cover image, Preview, and Delete.
+ */
+export default async function BlogEditorPage(props: Props) {
+  const locale = await localeFrom(props);
+  const t = createTranslator(locale);
+  const { user } = await requireUser(locale, { needsAccess: false });
+  const { postId } = await props.params;
+  const post = await getAppContainer().blog.getForEditor.execute({
+    actor: user,
+    postId: postId as BlogPostId,
+  });
+  if (!post.ok) notFound();
+  const { version: lang } = await props.searchParams;
+  const language = isLanguage(lang) ? lang : (post.value.translations[0]?.locale ?? locale);
+  const translation = post.value.translations.find((tr) => tr.locale === language) ?? null;
+  const base = `/${locale}/app/super-admin/blog/${post.value.id}`;
+
+  return (
+    <section className="stack">
+      <h1>{translation?.title ?? t('blog.admin.newPost')}</h1>
+      <SuperAdminNav locale={locale} />
+      <p>
+        <Link href={`/${locale}/app/super-admin/blog`}>{t('blog.admin.title')}</Link>
+      </p>
+      <nav aria-label={t('blog.admin.languages')} className="button-row">
+        {locales.map((l) => {
+          const version = post.value.translations.find((tr) => tr.locale === l);
+          const state =
+            version === undefined
+              ? t('blog.admin.missing')
+              : t(`blog.admin.status_${version.status}`);
+          return (
+            <Link
+              key={l}
+              href={`${base}?version=${l}`}
+              aria-current={l === language ? 'page' : undefined}
+              className={l === language ? 'button' : 'button quiet'}
+            >
+              {localeInfo[l].nativeName} ({state})
+            </Link>
+          );
+        })}
+      </nav>
+      <h2>{t('blog.admin.write', { language: localeInfo[language].nativeName })}</h2>
+      <BlogTranslationForm
+        key={language}
+        locale={locale}
+        post={post.value}
+        language={language}
+        translation={translation}
+      />
+      {translation === null ? null : (
+        <section className="card stack" aria-label={t('blog.admin.publish')}>
+          <p>
+            <Link href={`${base}/preview?version=${language}`}>{t('blog.admin.preview')}</Link>
+            {translation.status === 'published' ? (
+              <>
+                {' · '}
+                <Link href={blogPath(language, translation.slug)}>{t('blog.admin.view')}</Link>
+              </>
+            ) : null}
+          </p>
+          <BlogPublishForm
+            key={language}
+            locale={locale}
+            postId={post.value.id}
+            language={language}
+            published={translation.status === 'published'}
+          />
+        </section>
+      )}
+      <section className="card stack" aria-label={t('blog.admin.cover')}>
+        {post.value.coverKey === null ? null : (
+          <img
+            src={blogCoverPath(post.value.id)}
+            alt={translation?.coverAlt ?? ''}
+            width={480}
+            height={252}
+            className="blog-editor-cover"
+          />
+        )}
+        <BlogCoverForm locale={locale} postId={post.value.id} />
+      </section>
+      <section className="card stack" aria-label={t('blog.admin.delete')}>
+        <DeleteBlogPostForm locale={locale} postId={post.value.id} />
+      </section>
+    </section>
+  );
+}

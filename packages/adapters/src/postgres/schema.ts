@@ -869,7 +869,30 @@ export interface AiSpendTable {
   at: Date;
 }
 
+export interface BlogPostsTable {
+  id: string;
+  category: string;
+  cover_key: string | null;
+  author: string;
+  created_at: Date;
+}
+
+export interface BlogTranslationsTable {
+  post_id: string;
+  locale: string;
+  slug: string;
+  title: string;
+  description: string;
+  body: string;
+  cover_alt: string;
+  status: string;
+  published_at: Date | null;
+  updated_at: Date;
+}
+
 export interface Database {
+  blog_posts: BlogPostsTable;
+  blog_translations: BlogTranslationsTable;
   business_briefs: BusinessBriefsTable;
   ai_spend: AiSpendTable;
   schools: SchoolsTable;

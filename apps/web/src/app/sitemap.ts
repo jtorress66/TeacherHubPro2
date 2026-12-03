@@ -1,13 +1,29 @@
 import type { MetadataRoute } from 'next';
+import { locales } from '@thp/i18n';
 import { getAppContainer } from '../container.ts';
+import { blogSitemapEntries } from '../server/blog.ts';
 import { sitemapEntries } from '../server/marketing-pages.ts';
 
 export const dynamic = 'force-dynamic';
 
-/** Every public page in every language, with its English and Spanish alternates. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  return sitemapEntries(getAppContainer().appUrl).map((entry) => ({
-    url: entry.url,
-    alternates: { languages: { ...entry.alternates } },
-  }));
+/** Every public page in every language, then every published blog post, with their alternates. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const app = getAppContainer();
+  const lists = await Promise.all(
+    locales.map((locale) => app.blog.listPublished.execute({ locale })),
+  );
+  const posts = new Map(
+    lists.flatMap((list) => (list.ok ? list.value : [])).map(({ post }) => [post.id, post]),
+  );
+  return [
+    ...sitemapEntries(app.appUrl).map((entry) => ({
+      url: entry.url,
+      alternates: { languages: { ...entry.alternates } },
+    })),
+    ...blogSitemapEntries(app.appUrl, [...posts.values()]).map((entry) => ({
+      url: entry.url,
+      lastModified: entry.lastModified,
+      alternates: { languages: { ...entry.alternates } },
+    })),
+  ];
 }

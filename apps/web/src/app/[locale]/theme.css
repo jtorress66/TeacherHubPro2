@@ -2646,3 +2646,9 @@ progress {
     max-height: 4.5rem;
   }
 }
+
+.blog-editor-cover {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}

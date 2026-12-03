@@ -1,0 +1,78 @@
+import type { BlogMessages } from './marketing-types.ts';
+
+export const blogIt: BlogMessages = {
+  blog: {
+    nav: 'Blog',
+    metaTitle: 'Blog di TeacherHubPro: idee per insegnanti, scuole e famiglie',
+    metaDescription:
+      'Idee pratiche su programmazione delle lezioni, valutazione, famiglie, IA in classe e standard di Porto Rico, dal team di TeacherHubPro.',
+    title: 'Blog',
+    intro: 'Idee pratiche per insegnanti, scuole e famiglie che fanno istruzione parentale.',
+    all: 'Tutti gli articoli',
+    empty: 'Ancora nessun articolo qui.',
+    by: 'Di {author}',
+    minutes: '{minutes} min di lettura',
+    related: 'Continui a leggere',
+    rss: 'Segua il blog (RSS)',
+    back: 'Tutti gli articoli',
+    topics: 'Temi',
+    categories: {
+      'lesson-planning': 'Programmazione delle lezioni',
+      grading: 'Valutazione e feedback',
+      families: 'Famiglie',
+      'puerto-rico': 'Porto Rico',
+      'ai-classroom': 'IA in classe',
+      schools: 'Scuole e distretti',
+    },
+    admin: {
+      title: 'Articoli del blog',
+      intro:
+        'Scriva articoli per il blog pubblico. Ogni versione linguistica resta una bozza finché non la pubblica.',
+      newPost: 'Nuovo articolo',
+      category: 'Categoria',
+      language: 'Lingua',
+      postTitle: 'Titolo',
+      create: 'Crea bozza',
+      none: 'Ancora nessun articolo.',
+      edit: 'Modifica',
+      status_draft: 'Bozza',
+      status_published: 'Pubblicato',
+      missing: 'Non scritto',
+      languages: 'Lingue',
+      slug: 'Indirizzo web',
+      slugHint:
+        'Lettere minuscole, numeri e trattini, come in teacherhubpro.com/{locale}/blog/programmare-le-lezioni',
+      description: 'Descrizione breve',
+      descriptionHint:
+        'Compare nei risultati di Google e nelle anteprime dei link. L’ideale è 50–160 caratteri.',
+      body: 'Articolo',
+      bodyHint:
+        'Usi ## per i titoli, - per gli elenchi, **grassetto**, *corsivo* e [testo del link](https://…).',
+      cover: 'Immagine di copertina',
+      coverHint:
+        'PNG, JPEG, WebP o GIF fino a 2 MB. Posizione e dati della fotocamera vengono rimossi.',
+      uploadCover: 'Carica copertina',
+      coverAlt: 'Che cosa mostra la copertina',
+      coverAltHint: 'Per chi usa un lettore di schermo.',
+      save: 'Salva',
+      saved: 'Salvato.',
+      publish: 'Pubblica',
+      unpublish: 'Ritira',
+      publishedNotice: 'Pubblicato: è online sul blog.',
+      unpublishedNotice: 'Tornato in bozza: non è più pubblico.',
+      preview: 'Anteprima',
+      view: 'Vedi sul sito',
+      delete: 'Elimina articolo',
+      deleteCheck: 'Sì, elimina tutte le lingue di questo articolo',
+      deleted: 'Articolo eliminato.',
+      problem_description: 'Aggiunga una descrizione di almeno 50 caratteri prima di pubblicare.',
+      problem_body: 'Scriva almeno 300 caratteri prima di pubblicare.',
+      problem_coverAlt: 'Descriva l’immagine di copertina prima di pubblicare.',
+      previewNotice:
+        'Anteprima: ecco come apparirà l’articolo. Solo i super amministratori possono vederla.',
+      write: 'Scrivi in {language}',
+      coverSaved: 'Copertina salvata.',
+      author: 'Autore',
+    },
+  },
+};

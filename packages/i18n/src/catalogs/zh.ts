@@ -8,6 +8,7 @@ import { familyMessagesZh } from './family-messages-zh.ts';
 import { admissionsZh } from './admissions-zh.ts';
 import { contactsZh } from './contacts-zh.ts';
 import { businessZh } from './business-zh.ts';
+import { blogZh } from './blog-zh.ts';
 import { marketingZh } from './marketing-zh.ts';
 import { zhAppA } from './zh-app-a.ts';
 import { zhAppB } from './zh-app-b.ts';
@@ -22,6 +23,7 @@ export const zh: Messages = {
   ...admissionsZh,
   ...contactsZh,
   ...businessZh,
+  ...blogZh,
   ...lunchMenuZh,
   ...zhAppA,
   ...zhAppB,
