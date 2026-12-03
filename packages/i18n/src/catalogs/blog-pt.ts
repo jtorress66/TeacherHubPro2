@@ -74,7 +74,7 @@ export const blogPt: BlogMessages = {
         'Use ## para títulos, - para listas, **negrito**, *itálico* e [texto do link](https://…).',
       cover: 'Imagem de capa',
       coverHint:
-        'PNG, JPEG, WebP ou GIF de até 2 MB. A localização e os dados da câmera são removidos.',
+        'PNG, JPEG, WebP ou GIF. Imagens grandes são reduzidas antes do envio; a localização e os dados da câmera são removidos.',
       uploadCover: 'Enviar capa',
       coverAlt: 'O que a capa mostra',
       coverAltHint: 'Para quem usa leitores de tela.',

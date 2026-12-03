@@ -73,7 +73,8 @@ export const blogDe: BlogMessages = {
       bodyHint:
         'Nutzen Sie ## für Überschriften, - für Listen, **fett**, *kursiv* und [Linktext](https://…).',
       cover: 'Titelbild',
-      coverHint: 'PNG, JPEG, WebP oder GIF bis 2 MB. Standort- und Kameradaten werden entfernt.',
+      coverHint:
+        'PNG, JPEG, WebP oder GIF. Große Bilder werden vor dem Hochladen verkleinert; Standort- und Kameradaten werden entfernt.',
       uploadCover: 'Titelbild hochladen',
       coverAlt: 'Was das Titelbild zeigt',
       coverAltHint: 'Für Menschen, die Screenreader nutzen.',

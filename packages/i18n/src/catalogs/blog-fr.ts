@@ -75,7 +75,7 @@ export const blogFr: BlogMessages = {
         'Utilisez ## pour les titres, - pour les listes, **gras**, *italique* et [texte du lien](https://…).',
       cover: 'Image de couverture',
       coverHint:
-        'PNG, JPEG, WebP ou GIF jusqu’à 2 Mo. La position et les données de l’appareil sont supprimées.',
+        'PNG, JPEG, WebP ou GIF. Les grandes images sont réduites avant l’envoi ; la position et les données de l’appareil sont supprimées.',
       uploadCover: 'Téléverser la couverture',
       coverAlt: 'Ce que montre la couverture',
       coverAltHint: 'Pour les personnes qui utilisent un lecteur d’écran.',

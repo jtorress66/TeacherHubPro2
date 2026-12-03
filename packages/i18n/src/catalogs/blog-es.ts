@@ -74,7 +74,7 @@ export const blogEs: BlogMessages = {
         'Use ## para títulos, - para listas, **negrita**, *cursiva* y [texto del enlace](https://…).',
       cover: 'Imagen de portada',
       coverHint:
-        'PNG, JPEG, WebP o GIF de hasta 2 MB. Se eliminan la ubicación y los datos de la cámara.',
+        'PNG, JPEG, WebP o GIF. Las imágenes grandes se reducen antes de subir; se eliminan la ubicación y los datos de la cámara.',
       uploadCover: 'Subir portada',
       coverAlt: 'Qué muestra la portada',
       coverAltHint: 'Para quienes usan lectores de pantalla.',

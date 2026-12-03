@@ -74,7 +74,7 @@ export const blogIt: BlogMessages = {
         'Usi ## per i titoli, - per gli elenchi, **grassetto**, *corsivo* e [testo del link](https://…).',
       cover: 'Immagine di copertina',
       coverHint:
-        'PNG, JPEG, WebP o GIF fino a 2 MB. Posizione e dati della fotocamera vengono rimossi.',
+        'PNG, JPEG, WebP o GIF. Le immagini grandi vengono ridotte prima del caricamento; posizione e dati della fotocamera vengono rimossi.',
       uploadCover: 'Carica copertina',
       coverAlt: 'Che cosa mostra la copertina',
       coverAltHint: 'Per chi usa un lettore di schermo.',
