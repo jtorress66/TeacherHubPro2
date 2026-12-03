@@ -101,9 +101,8 @@ export const marketingDe: MarketingMessages = {
         'Alles bleibt auf Ihrem Computer: Nichts, was Sie hier eingeben, wird an uns gesendet oder gespeichert.',
       more: 'Weitere kostenlose Tools',
       gradeName: 'Notenrechner',
-      gradeMetaTitle: 'Kostenloser Rechner für gewichtete Noten',
-      gradeMetaDescription:
-        'Berechnen Sie eine gewichtete Endnote aus Kategorien und Punkten, mit Buchstabennote und GPA. Kostenlos, ohne Anmeldung.',
+      gradeMetaTitle: 'Notenrechner mit Gewichtung für Lehrkräfte: kostenlos',
+      gradeMetaDescription: 'Kostenloser Rechner für gewichtete Noten: Gewichtung je Kategorie und Punkte (18/20, 85 oder 92 %) eingeben und Endprozent, Buchstabennote und GPA sehen. Nichts verlässt Ihren Computer.',
       gradeSummary: 'Gewichtete Kategorien rein; Endprozent, Buchstabennote und GPA raus.',
       gradeIntro:
         'Fügen Sie jede Kategorie mit ihrem Gewicht hinzu und tippen Sie die Punkte ein. Die Endnote aktualisiert sich beim Tippen.',
@@ -126,9 +125,8 @@ export const marketingDe: MarketingMessages = {
       gradeCta:
         'Das Notenbuch von TeacherHubPro rechnet das für jeden Schüler beim Eintragen aus und füllt die Zeugnisse.',
       groupName: 'Zufallsgruppen-Generator',
-      groupMetaTitle: 'Kostenloser Zufallsgruppen-Generator und Namensauswahl',
-      groupMetaDescription:
-        'Fügen Sie Ihre Klassenliste ein, um Zufallsgruppen zu bilden oder einen Schüler zufällig auszuwählen. Kostenlos, ohne Anmeldung, und die Namen verlassen nie Ihren Computer.',
+      groupMetaTitle: 'Zufallsgruppen-Generator und Namensauswahl: kostenlos',
+      groupMetaDescription: 'Klassenliste einfügen und Zufallsgruppen nach Gruppenanzahl oder Gruppengröße bilden oder eine Person zufällig auswählen. Kostenlos, ohne Anmeldung, und die Namen bleiben auf Ihrem Computer.',
       groupSummary: 'Klassenliste einfügen, dann Zufallsgruppen bilden oder einen Namen ziehen.',
       groupIntro:
         'Fügen Sie die Namen ein, wählen Sie die Aufteilung und drücken Sie den Knopf. Erneut drücken für neue Gruppen.',
@@ -146,9 +144,8 @@ export const marketingDe: MarketingMessages = {
       groupCta:
         'In TeacherHubPro sind Ihre Klassenlisten schon da: für Anwesenheit, Noten und Live-Spiele.',
       rubricName: 'Bewertungsraster erstellen',
-      rubricMetaTitle: 'Kostenloser Rubrik-Generator: Bewertungsraster erstellen und drucken',
-      rubricMetaDescription:
-        'Erstellen Sie ein Bewertungsraster mit eigenen Kriterien und Stufen und drucken oder kopieren Sie es. Kostenlos, ohne Anmeldung.',
+      rubricMetaTitle: 'Kostenloser Bewertungsraster-Generator für Lehrkräfte',
+      rubricMetaDescription: 'Erstellen Sie ein Bewertungsraster mit eigenen Kriterien und Stufen und drucken oder kopieren Sie es in ein Dokument. Kostenlos, ohne Anmeldung.',
       rubricSummary: 'Kriterien und Stufen in einem Raster zum Drucken oder Kopieren.',
       rubricIntro:
         'Benennen Sie Kriterien und Stufen, beschreiben Sie jedes Feld und drucken oder kopieren Sie dann das Raster.',
@@ -159,6 +156,26 @@ export const marketingDe: MarketingMessages = {
       copied: 'Kopiert.',
       rubricCta:
         'TeacherHubPro entwirft Bewertungsraster mit KI, speichert sie und nutzt sie beim Bewerten von Aufsätzen.',
+      faqTitle: 'Fragen von Lehrkräften',
+      relatedTitle: 'Weitere kostenlose Tools für Lehrkräfte',
+      gradeFaq1Q: 'Wie wird eine gewichtete Note berechnet?',
+      gradeFaq1A: 'Der Durchschnitt jeder Kategorie ist die erreichte Punktzahl geteilt durch die mögliche. Jeder Durchschnitt wird mit seiner Gewichtung multipliziert, und die Summe wird durch die Summe der Gewichtungen geteilt. Eine Kategorie ohne Noten zählt noch nicht; die anderen zählen im Verhältnis ihrer Gewichtung.',
+      gradeFaq2Q: 'Welche Buchstabennoten und welchen GPA verwendet er?',
+      gradeFaq2A: 'A ist ab 90 %, B ab 80 %, C ab 70 % und D ab 60 %; unter 60 % ist F. Der GPA nutzt die 4,0-Skala: ab 90 % ist er 4,0, und innerhalb jeder Stufe zählt jeder Punkt ein Zehntel, also ergibt 85 % den Wert 3,5.',
+      gradeFaq3Q: 'Müssen die Gewichtungen 100 % ergeben?',
+      gradeFaq3A: 'Nein. Ergeben sie mehr oder weniger, zählt jede Kategorie trotzdem im Verhältnis ihrer Gewichtung, und der Rechner zeigt Ihnen die Summe.',
+      groupFaq1Q: 'Wie viele Namen kann ich verwenden?',
+      groupFaq1A: 'Bis zu 200, einer pro Zeile oder durch Kommas getrennt.',
+      groupFaq2Q: 'Kann ich Gruppen mit fester Größe bilden?',
+      groupFaq2A: 'Ja. Wählen Sie „Personen pro Gruppe“ für Gruppen einer bestimmten Größe oder „Anzahl der Gruppen“, um die Klasse in so viele Gruppen aufzuteilen. Drücken Sie die Taste erneut für eine neue Mischung.',
+      groupFaq3Q: 'Werden die Namen irgendwo gespeichert?',
+      groupFaq3A: 'Nein. Die Gruppen entstehen in Ihrem Browser; nichts, was Sie einfügen, wird an uns gesendet oder gespeichert.',
+      rubricFaq1Q: 'Was ist ein Bewertungsraster?',
+      rubricFaq1A: 'Eine Bewertungshilfe: eine Tabelle mit den bewerteten Kriterien an der Seite, den Leistungsstufen oben und einer Beschreibung jeder Stufe für jedes Kriterium.',
+      rubricFaq2Q: 'Wie erstelle ich hier ein Raster?',
+      rubricFaq2A: 'Geben Sie einen Titel ein, benennen Sie Kriterien und Stufen und beschreiben Sie jedes Feld. Drücken Sie dann Drucken oder Als Text kopieren, um es in ein Dokument einzufügen.',
+      rubricFaq3Q: 'Kann die KI das Raster für mich schreiben?',
+      rubricFaq3A: 'In TeacherHubPro ja: Die KI entwirft ein Raster, und Sie bearbeiten es, bevor Sie es verwenden. Dieses kostenlose Tool ist die manuelle Version, ohne Konto.',
     },
     home: {
       seeItWork: 'In Aktion ansehen',

@@ -17,6 +17,9 @@ export const publishedDemoVideos: Partial<Record<Locale, string>> = {
   zh: 'zh/46781709935',
 };
 
+/** The day the sets above were published (run 46781709935); change it with them. */
+export const demoVideosUploadDate = '2026-12-02';
+
 export interface DemoVideo {
   readonly src: string;
   readonly captions: string;
@@ -33,4 +36,24 @@ export function demoVideo(
   if (folder === undefined) return null;
   const base = `${demoVideosHost}/${folder}/${id}`;
   return { src: `${base}.mp4`, captions: `${base}.vtt`, poster: `${base}.jpg` };
+}
+
+/** A video's details as schema.org VideoObject, so search engines can list it as a video. */
+export function videoObjectData(
+  video: DemoVideo,
+  locale: Locale,
+  name: string,
+  description: string,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name,
+    description,
+    thumbnailUrl: [video.poster],
+    contentUrl: video.src,
+    uploadDate: demoVideosUploadDate,
+    inLanguage: locale,
+    publisher: { '@type': 'Organization', name: 'TeacherHubPro' },
+  };
 }

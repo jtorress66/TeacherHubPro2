@@ -4,7 +4,8 @@
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
 }
 
-.free-tool-list h2 {
+.free-tool-list h2,
+.free-tool-list h3 {
   font-size: 1.15rem;
   margin: 0.5rem 0 0.25rem;
 }

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { GradeCalculator } from '../../../../../components/free-tools/grade-calculator.tsx';
+import { JsonLd } from '../../../../../components/json-ld.tsx';
 import { GroupMaker } from '../../../../../components/free-tools/group-maker.tsx';
 import { RubricMaker } from '../../../../../components/free-tools/rubric-maker.tsx';
 import { PageIntro } from '../../../../../components/marketing-sections.tsx';
@@ -52,6 +53,8 @@ export default async function FreeToolPage(props: Props) {
   const t = createTranslator(locale);
   const text = freeToolText[tool];
   const Tool = tools[tool];
+  const faq = text.faq.map(([question, answer]) => ({ question: t(question), answer: t(answer) }));
+  const others = freeToolSlugs.filter((slug) => slug !== tool);
 
   return (
     <MarketingShell locale={locale} path={`/free-tools/${tool}`}>
@@ -60,6 +63,38 @@ export default async function FreeToolPage(props: Props) {
         <p className="notice no-print">{t('marketing.freeTools.privacy')}</p>
         <Tool locale={locale} />
       </section>
+      <section className="m-section no-print" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">{t('marketing.freeTools.faqTitle')}</h2>
+        {faq.map(({ question, answer }) => (
+          <div key={question}>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faq.map(({ question, answer }) => ({
+              '@type': 'Question',
+              name: question,
+              acceptedAnswer: { '@type': 'Answer', text: answer },
+            })),
+          }}
+        />
+      </section>
+      <nav className="m-section no-print" aria-labelledby="related-heading">
+        <h2 id="related-heading">{t('marketing.freeTools.relatedTitle')}</h2>
+        <ul>
+          {others.map((slug) => (
+            <li key={slug}>
+              <Link href={`/${locale}/free-tools/${slug}`}>{t(freeToolText[slug].name)}</Link>
+              {': '}
+              {t(freeToolText[slug].summary)}
+            </li>
+          ))}
+        </ul>
+      </nav>
       <section className="m-section m-cta card no-print" aria-labelledby="free-cta-heading">
         <h2 id="free-cta-heading">{t('marketing.landing.ctaTitle')}</h2>
         <p>{t(text.cta)}</p>

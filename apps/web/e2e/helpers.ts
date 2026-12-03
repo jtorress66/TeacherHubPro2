@@ -176,3 +176,11 @@ export async function writeWorksheet(page: Page, locale: Locale, topic: string):
   await expect(page).toHaveURL(/\/assistant\/[^/]+$/, { timeout: 30_000 });
   await expect(page).not.toHaveURL(/\/jobs\//);
 }
+
+/** The page's structured data for search engines (every JSON-LD script), parsed. */
+export async function structuredData(page: Page): Promise<Record<string, unknown>[]> {
+  const scripts = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((elements) => elements.map((element) => element.textContent));
+  return scripts.map((text) => JSON.parse(text) as Record<string, unknown>);
+}

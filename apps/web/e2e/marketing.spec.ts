@@ -4,7 +4,7 @@ import { createTranslator, type Locale } from '@thp/i18n';
 import { demoVideo } from '../src/server/demo-videos.ts';
 import { socialLinks } from '../src/server/social-links.ts';
 import { resetSuperAdmins } from './database.ts';
-import { signUp, uniqueEmail } from './helpers.ts';
+import { signUp, structuredData, uniqueEmail } from './helpers.ts';
 
 // The hero drawing fades in; its own test checks the motion, so these checks run with it still.
 test.use({ reducedMotion: 'reduce' });
@@ -110,14 +110,19 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       'href',
       new RegExp(`/${locale}$`),
     );
-    await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(1);
+    // Every language version is named, so search engines show each searcher their own.
+    for (const language of ['en', 'es', 'fr', 'pt', 'de', 'it', 'zh-Hans', 'x-default']) {
+      await expect(page.locator(`link[rel="alternate"][hreflang="${language}"]`)).toHaveCount(1);
+    }
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
       t('marketing.landing.metaDescription'),
     );
     expect(await axe(page)).toEqual([]);
-    const facts = page.locator('script[type="application/ld+json"]');
-    expect(JSON.parse((await facts.textContent()) ?? '{}')).toMatchObject({
+    const facts = (await structuredData(page)).find(
+      (item) => item['@type'] === 'SoftwareApplication',
+    );
+    expect(facts).toMatchObject({
       '@type': 'SoftwareApplication',
       featureList: expect.arrayContaining([t('marketing.included.google')]),
     });

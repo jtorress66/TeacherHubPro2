@@ -23,6 +23,8 @@ export function IntroVideo({ locale }: { readonly locale: Locale }) {
           locale={locale}
           label={t('demo.player.label', { title: t('demo.video.introTitle') })}
           fallback={t('demo.player.fallback')}
+          title={t('demo.video.introTitle')}
+          description={t('demo.metaDescription')}
         />
       </div>
       <p className="hint">{t('marketing.video.note')}</p>

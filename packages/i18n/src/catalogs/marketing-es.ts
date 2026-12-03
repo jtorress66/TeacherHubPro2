@@ -98,9 +98,8 @@ export const marketingEs: MarketingMessages = {
         'Todo se queda en tu computadora: nada de lo que escribes aquí se nos envía ni se guarda.',
       more: 'Más herramientas gratis',
       gradeName: 'Calculadora de notas',
-      gradeMetaTitle: 'Calculadora de notas ponderadas gratis para docentes',
-      gradeMetaDescription:
-        'Calcula la nota final ponderada a partir de categorías y puntuaciones, con la letra y el promedio (GPA). Gratis, sin registro.',
+      gradeMetaTitle: 'Calculadora de notas ponderadas para maestros: gratis',
+      gradeMetaDescription: 'Calculadora gratuita de promedio ponderado: escriba el peso de cada categoría y las notas (18/20, 85 o 92%) para ver el porcentaje final, la letra y el GPA. Nada sale de su computadora.',
       gradeSummary: 'Categorías con su peso; sale el porcentaje final, la letra y el GPA.',
       gradeIntro:
         'Añade cada categoría con su peso y escribe las puntuaciones. La nota final se actualiza mientras escribes.',
@@ -123,9 +122,8 @@ export const marketingEs: MarketingMessages = {
       gradeCta:
         'El registro de notas de TeacherHubPro calcula esto para cada estudiante mientras anotas las notas, y llena las boletas.',
       groupName: 'Generador de grupos al azar',
-      groupMetaTitle: 'Generador de grupos al azar y selector de nombres gratis',
-      groupMetaDescription:
-        'Pega tu lista de clase para formar grupos al azar o elegir un estudiante al azar. Gratis, sin registro, y los nombres nunca salen de tu computadora.',
+      groupMetaTitle: 'Generador de grupos aleatorios y selector de nombres: gratis',
+      groupMetaDescription: 'Pegue su lista de clase para formar grupos al azar por número de grupos o de personas por grupo, o elegir un estudiante al azar. Gratis, sin registro, y los nombres no salen de su computadora.',
       groupSummary: 'Pega una lista de clase y forma grupos al azar o elige un nombre.',
       groupIntro:
         'Pega los nombres, elige cómo dividirlos y pulsa el botón. Púlsalo otra vez para nuevos grupos.',
@@ -143,9 +141,8 @@ export const marketingEs: MarketingMessages = {
       groupCta:
         'En TeacherHubPro tus listas de clase ya están ahí para la asistencia, las notas y los juegos en vivo.',
       rubricName: 'Creador de rúbricas',
-      rubricMetaTitle: 'Creador de rúbricas gratis: crea e imprime una rúbrica',
-      rubricMetaDescription:
-        'Crea una rúbrica con tus propios criterios y niveles, y luego imprímela o cópiala. Gratis, sin registro.',
+      rubricMetaTitle: 'Creador de rúbricas gratis para maestros',
+      rubricMetaDescription: 'Cree una rúbrica de evaluación con sus propios criterios y niveles, y luego imprímala o cópiela en un documento. Gratis, sin registro.',
       rubricSummary: 'Criterios y niveles en una tabla que puedes imprimir o copiar.',
       rubricIntro:
         'Nombra tus criterios y niveles, describe cada casilla y luego imprime o copia la rúbrica.',
@@ -156,6 +153,26 @@ export const marketingEs: MarketingMessages = {
       copied: 'Copiado.',
       rubricCta:
         'TeacherHubPro redacta rúbricas con IA, las guarda y las usa al calificar ensayos.',
+      faqTitle: 'Preguntas de los maestros',
+      relatedTitle: 'Más herramientas gratis para maestros',
+      gradeFaq1Q: '¿Cómo se calcula una nota ponderada?',
+      gradeFaq1A: 'El promedio de cada categoría es los puntos obtenidos entre los puntos posibles. Cada promedio se multiplica por su peso y el total se divide entre la suma de los pesos. Una categoría sin notas todavía no cuenta, y las demás cuentan en proporción a su peso.',
+      gradeFaq2Q: '¿Qué letras y qué GPA usa?',
+      gradeFaq2A: 'A es 90% o más, B 80%, C 70% y D 60%; menos de 60% es F. El GPA está en escala de 4.0: 90% o más es 4.0 y, dentro de cada banda, cada punto cuenta una décima, así que 85% es 3.5.',
+      gradeFaq3Q: '¿Los pesos tienen que sumar 100%?',
+      gradeFaq3A: 'No. Si suman más o menos, cada categoría cuenta igual en proporción a su peso, y la calculadora le muestra el total.',
+      groupFaq1Q: '¿Cuántos nombres puedo usar?',
+      groupFaq1A: 'Hasta 200, uno por línea o separados por comas.',
+      groupFaq2Q: '¿Puedo formar grupos de un tamaño fijo?',
+      groupFaq2A: 'Sí. Elija «Personas por grupo» para grupos de cierto tamaño, o «Número de grupos» para dividir la clase en esa cantidad de grupos. Pulse el botón otra vez para una mezcla nueva.',
+      groupFaq3Q: '¿Se guardan los nombres en algún sitio?',
+      groupFaq3A: 'No. Los grupos se forman en su navegador; nada de lo que pega se nos envía ni se guarda.',
+      rubricFaq1Q: '¿Qué es una rúbrica?',
+      rubricFaq1A: 'Una guía de evaluación: una tabla con los criterios que evalúa en un lado, los niveles de desempeño arriba y una descripción de cada nivel para cada criterio.',
+      rubricFaq2Q: '¿Cómo creo una rúbrica aquí?',
+      rubricFaq2A: 'Póngale un título, nombre los criterios y los niveles, y describa cada casilla. Luego pulse Imprimir, o Copiar como texto para pegarla en un documento.',
+      rubricFaq3Q: '¿La IA puede escribir la rúbrica por mí?',
+      rubricFaq3A: 'En TeacherHubPro, sí: la IA hace un borrador de la rúbrica y usted lo edita antes de usarlo. Esta herramienta gratis es la versión manual, sin necesidad de cuenta.',
     },
     home: {
       seeItWork: 'Míralo en acción',

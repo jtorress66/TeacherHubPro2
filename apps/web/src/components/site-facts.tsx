@@ -1,17 +1,12 @@
 import { createTranslator, type Locale } from '@thp/i18n';
 import { getAppContainer } from '../container.ts';
 import { includedFeatures, softwareApplicationData } from '../server/site-facts.ts';
+import { JsonLd } from './json-ld.tsx';
 
 /** The app's facts for search engines, as schema.org structured data. */
 export function StructuredData({ locale }: { readonly locale: Locale }) {
   const data = softwareApplicationData(getAppContainer().appUrl, locale);
-  return (
-    <script
-      type="application/ld+json"
-      // JSON.stringify output with "<" escaped cannot close the script element.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
-    />
-  );
+  return <JsonLd data={data} />;
 }
 
 /** Every feature in one list, so readers and search engines see all of it on one page. */

@@ -103,9 +103,8 @@ export const marketingFr: MarketingMessages = {
         'Tout reste sur votre ordinateur : rien de ce que vous saisissez ici ne nous est envoyé ni enregistré.',
       more: 'Plus d’outils gratuits',
       gradeName: 'Calculateur de notes',
-      gradeMetaTitle: 'Calculateur de moyenne pondérée gratuit pour enseignants',
-      gradeMetaDescription:
-        'Calculez une moyenne finale pondérée à partir de catégories et de notes, avec la lettre et le GPA. Gratuit, sans inscription.',
+      gradeMetaTitle: 'Calculateur de moyenne pondérée pour enseignants : gratuit',
+      gradeMetaDescription: 'Calculateur gratuit de moyenne pondérée : saisissez le poids de chaque catégorie et les notes (18/20, 85 ou 92 %) pour obtenir le pourcentage final, la lettre et le GPA. Rien ne quitte votre ordinateur.',
       gradeSummary:
         'Des catégories pondérées en entrée ; le pourcentage final, la lettre et le GPA en sortie.',
       gradeIntro:
@@ -129,9 +128,8 @@ export const marketingFr: MarketingMessages = {
       gradeCta:
         'Le carnet de notes de TeacherHubPro fait ce calcul pour chaque élève au fil de la saisie, et remplit les bulletins.',
       groupName: 'Générateur de groupes aléatoires',
-      groupMetaTitle: 'Générateur de groupes aléatoires et tirage de noms gratuit',
-      groupMetaDescription:
-        'Collez votre liste de classe pour former des groupes au hasard ou tirer un élève au sort. Gratuit, sans inscription, et les noms ne quittent jamais votre ordinateur.',
+      groupMetaTitle: 'Générateur de groupes aléatoires et tirage au sort de noms',
+      groupMetaDescription: 'Collez votre liste de classe pour former des groupes au hasard, par nombre de groupes ou d’élèves par groupe, ou tirer un élève au sort. Gratuit, sans inscription, et les noms restent sur votre ordinateur.',
       groupSummary:
         'Collez une liste de classe, puis formez des groupes au hasard ou tirez un nom.',
       groupIntro:
@@ -150,9 +148,8 @@ export const marketingFr: MarketingMessages = {
       groupCta:
         'Dans TeacherHubPro, vos listes de classe sont déjà là pour les présences, les notes et les jeux en direct.',
       rubricName: 'Créateur de grilles d’évaluation',
-      rubricMetaTitle: 'Créateur de grilles d’évaluation gratuit : créez et imprimez une grille',
-      rubricMetaDescription:
-        'Créez une grille d’évaluation avec vos propres critères et niveaux, puis imprimez-la ou copiez-la. Gratuit, sans inscription.',
+      rubricMetaTitle: 'Créateur de grille d’évaluation gratuit pour enseignants',
+      rubricMetaDescription: 'Créez une grille d’évaluation avec vos propres critères et niveaux, puis imprimez-la ou copiez-la dans un document. Gratuit, sans inscription.',
       rubricSummary: 'Des critères et des niveaux dans une grille à imprimer ou copier.',
       rubricIntro:
         'Nommez vos critères et vos niveaux, décrivez chaque case, puis imprimez ou copiez la grille.',
@@ -163,6 +160,26 @@ export const marketingFr: MarketingMessages = {
       copied: 'Copié.',
       rubricCta:
         'TeacherHubPro rédige des grilles avec l’IA, les enregistre et s’en sert pour corriger les rédactions.',
+      faqTitle: 'Questions des enseignants',
+      relatedTitle: 'Autres outils gratuits pour enseignants',
+      gradeFaq1Q: 'Comment calcule-t-on une moyenne pondérée ?',
+      gradeFaq1A: 'La moyenne de chaque catégorie correspond aux points obtenus divisés par les points possibles. Chaque moyenne est multipliée par son poids, puis le total est divisé par la somme des poids. Une catégorie encore sans notes est ignorée, et les autres comptent en proportion de leur poids.',
+      gradeFaq2Q: 'Quelles lettres et quel GPA utilise-t-il ?',
+      gradeFaq2A: 'A correspond à 90 % et plus, B à 80 %, C à 70 % et D à 60 % ; en dessous de 60 %, c’est F. Le GPA est sur une échelle de 4,0 : 90 % ou plus donne 4,0 et, dans chaque tranche, chaque point compte pour un dixième, donc 85 % donne 3,5.',
+      gradeFaq3Q: 'Les poids doivent-ils totaliser 100 % ?',
+      gradeFaq3A: 'Non. S’ils font plus ou moins, chaque catégorie compte quand même en proportion de son poids, et le calculateur vous indique le total.',
+      groupFaq1Q: 'Combien de noms puis-je utiliser ?',
+      groupFaq1A: 'Jusqu’à 200, un par ligne ou séparés par des virgules.',
+      groupFaq2Q: 'Puis-je former des groupes d’une taille fixe ?',
+      groupFaq2A: 'Oui. Choisissez « Personnes par groupe » pour des groupes d’une certaine taille, ou « Nombre de groupes » pour répartir la classe en autant de groupes. Appuyez de nouveau sur le bouton pour un nouveau mélange.',
+      groupFaq3Q: 'Les noms sont-ils enregistrés quelque part ?',
+      groupFaq3A: 'Non. Les groupes sont formés dans votre navigateur ; rien de ce que vous collez ne nous est envoyé ni enregistré.',
+      rubricFaq1Q: 'Qu’est-ce qu’une grille d’évaluation ?',
+      rubricFaq1A: 'Un guide de notation : un tableau avec les critères évalués sur le côté, les niveaux de réussite en haut et une description de chaque niveau pour chaque critère.',
+      rubricFaq2Q: 'Comment créer une grille ici ?',
+      rubricFaq2A: 'Donnez-lui un titre, nommez vos critères et vos niveaux, puis décrivez chaque case. Appuyez ensuite sur Imprimer, ou sur Copier en texte pour la coller dans un document.',
+      rubricFaq3Q: 'L’IA peut-elle rédiger la grille pour moi ?',
+      rubricFaq3A: 'Dans TeacherHubPro, oui : l’IA rédige un brouillon de grille et vous le modifiez avant de l’utiliser. Cet outil gratuit en est la version manuelle, sans compte.',
     },
     home: {
       seeItWork: 'Voir en action',

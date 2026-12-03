@@ -100,9 +100,8 @@ export const marketingIt: MarketingMessages = {
         'Tutto resta sul tuo computer: niente di ciò che scrivi qui viene inviato a noi o salvato.',
       more: 'Altri strumenti gratuiti',
       gradeName: 'Calcolatore di voti',
-      gradeMetaTitle: 'Calcolatore della media ponderata gratuito per insegnanti',
-      gradeMetaDescription:
-        'Calcola il voto finale ponderato da categorie e punteggi, con il voto in lettere e il GPA. Gratis, senza registrazione.',
+      gradeMetaTitle: 'Calcolo media ponderata dei voti: gratis, senza registrazione',
+      gradeMetaDescription: 'Calcolatore gratuito della media ponderata: inserisca il peso di ogni categoria e i voti (18/20, 85 o 92%) per vedere la percentuale finale, il voto in lettere e il GPA. Nulla lascia il suo computer.',
       gradeSummary:
         'Categorie con il loro peso in entrata; percentuale finale, lettera e GPA in uscita.',
       gradeIntro:
@@ -126,9 +125,8 @@ export const marketingIt: MarketingMessages = {
       gradeCta:
         'Il registro dei voti di TeacherHubPro fa questo calcolo per ogni studente mentre inserisci i voti, e compila le pagelle.',
       groupName: 'Generatore di gruppi casuali',
-      groupMetaTitle: 'Generatore di gruppi casuali ed estrazione di nomi gratuito',
-      groupMetaDescription:
-        'Incolla l’elenco della classe per formare gruppi casuali o estrarre uno studente a caso. Gratis, senza registrazione, e i nomi non lasciano mai il tuo computer.',
+      groupMetaTitle: 'Generatore di gruppi casuali ed estrazione di nomi: gratis',
+      groupMetaDescription: 'Incolli l’elenco della classe per formare gruppi casuali per numero di gruppi o di persone per gruppo, o estrarre uno studente a caso. Gratis, senza registrazione, e i nomi restano sul suo computer.',
       groupSummary: 'Incolla un elenco della classe, poi forma gruppi casuali o estrai un nome.',
       groupIntro:
         'Incolla i nomi, scegli come dividerli e premi il pulsante. Premilo di nuovo per nuovi gruppi.',
@@ -146,9 +144,8 @@ export const marketingIt: MarketingMessages = {
       groupCta:
         'In TeacherHubPro gli elenchi delle tue classi sono già pronti per presenze, voti e giochi dal vivo.',
       rubricName: 'Creatore di rubriche',
-      rubricMetaTitle: 'Creatore di rubriche gratuito: crea e stampa una rubrica',
-      rubricMetaDescription:
-        'Crea una rubrica di valutazione con criteri e livelli tuoi, poi stampala o copiala. Gratis, senza registrazione.',
+      rubricMetaTitle: 'Creatore di rubriche di valutazione gratis per insegnanti',
+      rubricMetaDescription: 'Crei una rubrica di valutazione con criteri e livelli propri, poi la stampi o la copi in un documento. Gratis, senza registrazione.',
       rubricSummary: 'Criteri e livelli in una griglia da stampare o copiare.',
       rubricIntro:
         'Dai un nome a criteri e livelli, descrivi ogni casella, poi stampa o copia la rubrica.',
@@ -158,6 +155,26 @@ export const marketingIt: MarketingMessages = {
       copy: 'Copia come testo',
       copied: 'Copiato.',
       rubricCta: 'TeacherHubPro scrive rubriche con l’IA, le salva e le usa per valutare i temi.',
+      faqTitle: 'Domande degli insegnanti',
+      relatedTitle: 'Altri strumenti gratuiti per insegnanti',
+      gradeFaq1Q: 'Come si calcola la media ponderata?',
+      gradeFaq1A: 'La media di ogni categoria è il punteggio ottenuto diviso per quello possibile. Ogni media viene moltiplicata per il suo peso e il totale viene diviso per la somma dei pesi. Una categoria ancora senza voti non viene contata e le altre contano in proporzione al loro peso.',
+      gradeFaq2Q: 'Quali voti in lettere e quale GPA usa?',
+      gradeFaq2A: 'A è dal 90% in su, B dall’80%, C dal 70% e D dal 60%; sotto il 60% è F. Il GPA è sulla scala 4,0: dal 90% in su è 4,0 e, in ogni fascia, ogni punto vale un decimo, quindi 85% corrisponde a 3,5.',
+      gradeFaq3Q: 'I pesi devono sommare 100%?',
+      gradeFaq3A: 'No. Se sommano di più o di meno, ogni categoria conta comunque in proporzione al suo peso, e il calcolatore le mostra il totale.',
+      groupFaq1Q: 'Quanti nomi posso usare?',
+      groupFaq1A: 'Fino a 200, uno per riga o separati da virgole.',
+      groupFaq2Q: 'Posso formare gruppi di dimensione fissa?',
+      groupFaq2A: 'Sì. Scelga «Persone per gruppo» per gruppi di una certa dimensione, oppure «Numero di gruppi» per dividere la classe in quel numero di gruppi. Prema di nuovo il pulsante per un nuovo mix.',
+      groupFaq3Q: 'I nomi vengono salvati da qualche parte?',
+      groupFaq3A: 'No. I gruppi vengono formati nel suo browser; nulla di ciò che incolla viene inviato a noi o salvato.',
+      rubricFaq1Q: 'Che cos’è una rubrica di valutazione?',
+      rubricFaq1A: 'Una guida alla valutazione: una tabella con i criteri valutati sul lato, i livelli di prestazione in alto e una descrizione di ogni livello per ogni criterio.',
+      rubricFaq2Q: 'Come creo una rubrica qui?',
+      rubricFaq2A: 'Le dia un titolo, nomini criteri e livelli e descriva ogni casella. Poi prema Stampa, oppure Copia come testo per incollarla in un documento.',
+      rubricFaq3Q: 'L’IA può scrivere la rubrica per me?',
+      rubricFaq3A: 'In TeacherHubPro sì: l’IA prepara una bozza di rubrica e lei la modifica prima di usarla. Questo strumento gratuito è la versione manuale, senza account.',
     },
     home: {
       seeItWork: 'Guardalo all’opera',
