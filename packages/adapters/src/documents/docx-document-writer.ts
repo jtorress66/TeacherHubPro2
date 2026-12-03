@@ -30,6 +30,9 @@ function runs(
         return runs(part.children, { ...style, bold: true });
       case 'em':
         return runs(part.children, { ...style, italics: true });
+      case 'link':
+        // A printed page cannot follow a link: its words are kept.
+        return runs(part.children, style);
     }
   });
 }

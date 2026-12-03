@@ -2,14 +2,30 @@ import { createTranslator, type Locale } from '@thp/i18n';
 import { parseMarkdown, type Block, type Inline } from '../server/markdown.ts';
 import { TableScroll } from './table-scroll.tsx';
 
-/** A blank to fill in is a line on the page, named for screen readers in the page's language. */
-function Inlines({ items, blank }: { readonly items: readonly Inline[]; readonly blank: string }) {
+/**
+ * Formatted text. A blank to fill in is a line on the page, named for screen readers in the
+ * page's language; a link (the blog's only) has a web or site address the parser checked.
+ */
+export function Inlines({
+  items,
+  blank,
+}: {
+  readonly items: readonly Inline[];
+  readonly blank: string;
+}) {
   return (
     <>
       {items.map((item, index) => {
         if (item.kind === 'text') return <span key={index}>{item.text}</span>;
         if (item.kind === 'blank') {
           return <span key={index} className="blank" role="img" aria-label={blank} />;
+        }
+        if (item.kind === 'link') {
+          return (
+            <a key={index} href={item.href}>
+              <Inlines items={item.children} blank={blank} />
+            </a>
+          );
         }
         const Tag = item.kind === 'strong' ? 'strong' : 'em';
         return (
@@ -22,10 +38,24 @@ function Inlines({ items, blank }: { readonly items: readonly Inline[]; readonly
   );
 }
 
-function BlockView({ block, blank }: { readonly block: Block; readonly blank: string }) {
+/** Inside a page, plan headings start at level 3; an article's start at level 2. */
+const headingTags = {
+  plan: ['h3', 'h4', 'h5'],
+  article: ['h2', 'h3', 'h4'],
+} as const;
+
+function BlockView({
+  block,
+  blank,
+  variant,
+}: {
+  readonly block: Block;
+  readonly blank: string;
+  readonly variant: keyof typeof headingTags;
+}) {
   switch (block.kind) {
     case 'heading': {
-      const Tag = (['h3', 'h4', 'h5'] as const)[block.level - 1] ?? 'h5';
+      const Tag = headingTags[variant][block.level - 1] ?? 'h5';
       return (
         <Tag>
           <Inlines blank={blank} items={block.content} />
@@ -89,20 +119,25 @@ function BlockView({ block, blank }: { readonly block: Block; readonly blank: st
   }
 }
 
-/** Plan text with its tables, lists and blanks, rendered as elements (never as raw HTML). */
+/**
+ * Plan text with its tables, lists and blanks, rendered as elements (never as raw HTML). An
+ * `article` (a blog post) also has links, and its headings start at level 2.
+ */
 export function Markdown({
   source,
   locale,
+  variant = 'plan',
 }: {
   readonly source: string | null | undefined;
   readonly locale: Locale;
+  readonly variant?: 'plan' | 'article';
 }) {
   if (!source) return null;
   const blank = createTranslator(locale)('assistant.blank');
   return (
     <div className="markdown">
-      {parseMarkdown(source).map((block, index) => (
-        <BlockView key={index} block={block} blank={blank} />
+      {parseMarkdown(source, { links: variant === 'article' }).map((block, index) => (
+        <BlockView key={index} block={block} blank={blank} variant={variant} />
       ))}
     </div>
   );

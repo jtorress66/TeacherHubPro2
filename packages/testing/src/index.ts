@@ -81,3 +81,5 @@ export * from './contracts/lti.contract.ts';
 export * from './contracts/lti-grades.contract.ts';
 export * from './fakes/business.ts';
 export * from './contracts/business.contract.ts';
+export * from './fakes/blog.ts';
+export * from './contracts/blog.contract.ts';

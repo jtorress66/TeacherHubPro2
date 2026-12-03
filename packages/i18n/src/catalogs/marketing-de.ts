@@ -15,7 +15,7 @@ export const marketingDe: MarketingMessages = {
       features: 'Funktionen',
       useCases: 'Anwendungsfälle',
       pricing: 'Preise',
-      freeTools: 'Kostenlose Tools',
+      freeTools: 'Gratis-Tools',
       contact: 'Kontakt',
       logIn: 'Anmelden',
       startTrial: 'Kostenlos testen',

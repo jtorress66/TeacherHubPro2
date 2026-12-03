@@ -45,6 +45,8 @@ describe('migrations', () => {
       'attendance_sessions',
       'audit_events',
       'blocked_domains',
+      'blog_posts',
+      'blog_translations',
       'business_briefs',
       'calendar_feeds',
       'canva_connections',
@@ -120,6 +122,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0053_blog',
           '0052_business_briefs',
           '0051_admission_welcome_es',
           '0050_student_contacts',
@@ -233,10 +236,11 @@ describe('migrations', () => {
           '0050_student_contacts',
           '0051_admission_welcome_es',
           '0052_business_briefs',
+          '0053_blog',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(78);
+    expect(await tableNames()).toHaveLength(80);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

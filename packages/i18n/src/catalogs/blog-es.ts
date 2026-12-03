@@ -1,0 +1,78 @@
+import type { BlogMessages } from './marketing-types.ts';
+
+export const blogEs: BlogMessages = {
+  blog: {
+    nav: 'Blog',
+    metaTitle: 'Blog de TeacherHubPro: ideas para maestros, escuelas y familias',
+    metaDescription:
+      'Ideas prácticas sobre planificación de clases, calificación, familias, IA en el salón y estándares de Puerto Rico, del equipo de TeacherHubPro.',
+    title: 'Blog',
+    intro: 'Ideas prácticas para maestros, escuelas y familias que educan en el hogar.',
+    all: 'Todas las publicaciones',
+    empty: 'Aún no hay publicaciones aquí.',
+    by: 'Por {author}',
+    minutes: '{minutes} min de lectura',
+    related: 'Siga leyendo',
+    rss: 'Siga el blog (RSS)',
+    back: 'Todas las publicaciones',
+    topics: 'Temas',
+    categories: {
+      'lesson-planning': 'Planificación de clases',
+      grading: 'Calificación y retroalimentación',
+      families: 'Familias',
+      'puerto-rico': 'Puerto Rico',
+      'ai-classroom': 'IA en el salón',
+      schools: 'Escuelas y distritos',
+    },
+    admin: {
+      title: 'Publicaciones del blog',
+      intro:
+        'Escriba publicaciones para el blog público. Cada versión en un idioma es un borrador hasta que la publique.',
+      newPost: 'Nueva publicación',
+      category: 'Categoría',
+      language: 'Idioma',
+      postTitle: 'Título',
+      create: 'Crear borrador',
+      none: 'Aún no hay publicaciones.',
+      edit: 'Editar',
+      status_draft: 'Borrador',
+      status_published: 'Publicada',
+      missing: 'Sin escribir',
+      languages: 'Idiomas',
+      slug: 'Dirección web',
+      slugHint:
+        'Minúsculas, números y guiones, como en teacherhubpro.com/{locale}/blog/planes-de-leccion',
+      description: 'Descripción corta',
+      descriptionHint:
+        'Aparece en los resultados de Google y en las vistas previas de enlaces. Lo ideal son 50 a 160 caracteres.',
+      body: 'Artículo',
+      bodyHint:
+        'Use ## para títulos, - para listas, **negrita**, *cursiva* y [texto del enlace](https://…).',
+      cover: 'Imagen de portada',
+      coverHint:
+        'PNG, JPEG, WebP o GIF de hasta 2 MB. Se eliminan la ubicación y los datos de la cámara.',
+      uploadCover: 'Subir portada',
+      coverAlt: 'Qué muestra la portada',
+      coverAltHint: 'Para quienes usan lectores de pantalla.',
+      save: 'Guardar',
+      saved: 'Guardado.',
+      publish: 'Publicar',
+      unpublish: 'Despublicar',
+      publishedNotice: 'Publicada: ya está en el blog.',
+      unpublishedNotice: 'De vuelta a borrador: ya no es pública.',
+      preview: 'Vista previa',
+      view: 'Ver en el sitio',
+      delete: 'Eliminar publicación',
+      deleteCheck: 'Sí, eliminar todos los idiomas de esta publicación',
+      deleted: 'Publicación eliminada.',
+      problem_description: 'Añada una descripción de al menos 50 caracteres antes de publicar.',
+      problem_body: 'Escriba al menos 300 caracteres antes de publicar.',
+      problem_coverAlt: 'Describa la imagen de portada antes de publicar.',
+      previewNotice:
+        'Vista previa: así se verá la publicación. Solo los superadministradores pueden verla.',
+      write: 'Escribir en {language}',
+      coverSaved: 'Portada guardada.',
+      author: 'Autor',
+    },
+  },
+};

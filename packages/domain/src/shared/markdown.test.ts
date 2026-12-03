@@ -105,3 +105,49 @@ describe('parseMarkdown', () => {
     expect(parseMarkdown('\n  \n')).toEqual([]);
   });
 });
+
+describe('links (only when asked for, as the blog does)', () => {
+  const links = { links: true } as const;
+
+  it('reads a link with its text, which may be bold', () => {
+    expect(parseInline('See [the **free** tools](/en/free-tools) now', links)).toEqual([
+      { kind: 'text', text: 'See ' },
+      {
+        kind: 'link',
+        href: '/en/free-tools',
+        children: [
+          { kind: 'text', text: 'the ' },
+          { kind: 'strong', children: [{ kind: 'text', text: 'free' }] },
+          { kind: 'text', text: ' tools' },
+        ],
+      },
+      { kind: 'text', text: ' now' },
+    ]);
+  });
+
+  it('allows only web and site addresses, keeping the text of any other link', () => {
+    expect(parseInline('[ok](https://example.org/a)', links)[0]).toMatchObject({ kind: 'link' });
+    for (const bad of [
+      '[x](javascript:alert(1))',
+      '[x](//evil.example)',
+      '[x](data:text/html,hi)',
+    ]) {
+      expect(parseInline(bad, links).some((part) => part.kind === 'link')).toBe(false);
+    }
+  });
+
+  it('leaves links as plain text everywhere else, such as lesson plans', () => {
+    expect(parseInline('[the tools](/en/free-tools)')).toEqual([
+      { kind: 'text', text: '[the tools](/en/free-tools)' },
+    ]);
+  });
+
+  it('works inside paragraphs, list items and headings', () => {
+    const blocks = parseMarkdown(
+      ['## Read [this](/en/blog)', '', '- a [link](/en)'].join('\n'),
+      links,
+    );
+    expect(JSON.stringify(blocks)).toContain('"kind":"link"');
+    expect(blocks).toHaveLength(2);
+  });
+});

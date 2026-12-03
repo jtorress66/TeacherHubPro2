@@ -209,6 +209,16 @@ import {
   GetPlatformOverview,
   GetBusinessAssistant,
   RequestBusinessBrief,
+  CreateBlogPost,
+  DeleteBlogPost,
+  GetBlogCover,
+  GetBlogPostForEditor,
+  GetPublishedPost,
+  ListBlogPostsForEditors,
+  ListPublishedPosts,
+  SaveBlogPost,
+  SetBlogPublished,
+  UploadBlogCover,
   ListSchools,
   CreateSchool,
   UpdateSchool,
@@ -599,6 +609,18 @@ export interface AppContainer {
   readonly getPlatformOverview: GetPlatformOverview;
   readonly getBusinessAssistant: GetBusinessAssistant;
   readonly requestBusinessBrief: RequestBusinessBrief;
+  readonly blog: {
+    readonly create: CreateBlogPost;
+    readonly save: SaveBlogPost;
+    readonly setPublished: SetBlogPublished;
+    readonly uploadCover: UploadBlogCover;
+    readonly remove: DeleteBlogPost;
+    readonly listForEditors: ListBlogPostsForEditors;
+    readonly getForEditor: GetBlogPostForEditor;
+    readonly listPublished: ListPublishedPosts;
+    readonly getPublished: GetPublishedPost;
+    readonly cover: GetBlogCover;
+  };
   readonly listSchools: ListSchools;
   readonly createSchool: CreateSchool;
   readonly updateSchool: UpdateSchool;
@@ -1216,6 +1238,18 @@ export function createAppContainer(
     getPlatformOverview: new GetPlatformOverview(deps),
     getBusinessAssistant: new GetBusinessAssistant(businessDeps),
     requestBusinessBrief: new RequestBusinessBrief(businessDeps),
+    blog: {
+      create: new CreateBlogPost(deps),
+      save: new SaveBlogPost(deps),
+      setPublished: new SetBlogPublished(deps),
+      uploadCover: new UploadBlogCover(deps),
+      remove: new DeleteBlogPost(deps),
+      listForEditors: new ListBlogPostsForEditors(deps),
+      getForEditor: new GetBlogPostForEditor(deps),
+      listPublished: new ListPublishedPosts(deps),
+      getPublished: new GetPublishedPost(deps),
+      cover: new GetBlogCover(deps),
+    },
     listSchools: new ListSchools(deps),
     createSchool: new CreateSchool(deps),
     updateSchool: new UpdateSchool(deps),

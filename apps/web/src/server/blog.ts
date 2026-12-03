@@ -1,0 +1,135 @@
+import type { BlogPost, BlogPostId, Language } from '@thp/domain';
+import type { PublishedPostItem } from '@thp/application';
+
+// What the blog tells search engines and feed readers about a post.
+
+export const blogPath = (locale: Language, slug: string): string => `/${locale}/blog/${slug}`;
+
+/** A post's cover image, served only once a version is published (or to super admins). */
+export const blogCoverPath = (postId: BlogPostId): string => `/api/blog-cover/${postId}`;
+
+/** How search engines name each language; the Chinese pages are in simplified characters. */
+const hreflang = (locale: Language): string => (locale === 'zh' ? 'zh-Hans' : locale);
+
+const coverOf = (site: string, item: PublishedPostItem): string[] =>
+  item.post.coverKey === null ? [] : [`${site}${blogCoverPath(item.post.id)}`];
+
+/** The post page's metadata: its published languages only, and an article sharing card. */
+export function blogPostMetadata(
+  site: string,
+  item: PublishedPostItem,
+  alternates: readonly { readonly locale: Language; readonly slug: string }[],
+) {
+  const { post, translation } = item;
+  const url = `${site}${blogPath(translation.locale, translation.slug)}`;
+  return {
+    title: translation.title,
+    description: translation.description,
+    alternates: {
+      canonical: url,
+      languages: Object.fromEntries(
+        alternates.map((a) => [hreflang(a.locale), `${site}${blogPath(a.locale, a.slug)}`]),
+      ),
+    },
+    openGraph: {
+      title: translation.title,
+      description: translation.description,
+      url,
+      siteName: 'TeacherHubPro',
+      type: 'article' as const,
+      locale: translation.locale,
+      images: coverOf(site, item),
+      publishedTime: translation.publishedAt?.toISOString(),
+      modifiedTime: translation.updatedAt.toISOString(),
+      authors: [post.author],
+    },
+  };
+}
+
+/** schema.org BlogPosting data, for the post page's structured data. */
+export function articleData(site: string, item: PublishedPostItem) {
+  const { post, translation } = item;
+  const images = coverOf(site, item);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: translation.title,
+    description: translation.description,
+    ...(images.length === 0 ? {} : { image: images }),
+    datePublished: translation.publishedAt?.toISOString(),
+    dateModified: translation.updatedAt.toISOString(),
+    inLanguage: translation.locale,
+    author: { '@type': 'Person', name: post.author },
+    publisher: {
+      '@type': 'Organization',
+      name: 'TeacherHubPro',
+      url: site,
+      logo: { '@type': 'ImageObject', url: `${site}/icon.png` },
+    },
+    mainEntityOfPage: `${site}${blogPath(translation.locale, translation.slug)}`,
+  };
+}
+
+const escapeXml = (text: string): string =>
+  text
+    .replace(/&/gu, '&amp;')
+    .replace(/</gu, '&lt;')
+    .replace(/>/gu, '&gt;')
+    .replace(/"/gu, '&quot;');
+
+/** The blog in one language as an RSS 2.0 feed, newest first. */
+export function blogRss(
+  site: string,
+  locale: Language,
+  channel: { readonly title: string; readonly description: string },
+  items: readonly PublishedPostItem[],
+): string {
+  const entries = items.map(({ translation }) => {
+    const link = `${site}${blogPath(locale, translation.slug)}`;
+    return [
+      '    <item>',
+      `      <title>${escapeXml(translation.title)}</title>`,
+      `      <link>${link}</link>`,
+      `      <guid isPermaLink="true">${link}</guid>`,
+      `      <description>${escapeXml(translation.description)}</description>`,
+      ...(translation.publishedAt === null
+        ? []
+        : [`      <pubDate>${translation.publishedAt.toUTCString()}</pubDate>`]),
+      '    </item>',
+    ].join('\n');
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0">',
+    '  <channel>',
+    `    <title>${escapeXml(channel.title)}</title>`,
+    `    <link>${site}/${locale}/blog</link>`,
+    `    <description>${escapeXml(channel.description)}</description>`,
+    `    <language>${locale}</language>`,
+    ...entries,
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+}
+
+export interface BlogSitemapEntry {
+  readonly url: string;
+  readonly lastModified: Date;
+  readonly alternates: Readonly<Record<string, string>>;
+}
+
+/** Every published language version of the posts, each naming the others as alternates. */
+export function blogSitemapEntries(site: string, posts: readonly BlogPost[]): BlogSitemapEntry[] {
+  return posts.flatMap((post) => {
+    const published = post.translations.filter((t) => t.status === 'published');
+    const alternates = Object.fromEntries(
+      published.map((t) => [hreflang(t.locale), `${site}${blogPath(t.locale, t.slug)}`]),
+    );
+    return published.map((t) => ({
+      url: `${site}${blogPath(t.locale, t.slug)}`,
+      lastModified: t.updatedAt,
+      alternates,
+    }));
+  });
+}

@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest';
+import { aBlogPost, aBlogTranslation } from '@thp/testing';
+import {
+  articleData,
+  blogCoverPath,
+  blogPostMetadata,
+  blogRss,
+  blogSitemapEntries,
+} from './blog.ts';
+
+const site = 'https://teacherhubpro.com';
+const translation = aBlogTranslation({
+  status: 'published',
+  title: 'Lesson plans <in> Spanish & more',
+  publishedAt: new Date('2026-12-03T12:00:00Z'),
+  updatedAt: new Date('2026-12-04T12:00:00Z'),
+});
+const post = aBlogPost({ coverKey: 'blog/post-1/x', translations: [translation] });
+const item = { post, translation };
+
+describe('a blog post for search engines', () => {
+  it('has its own title, description, address, published languages and article card', () => {
+    const metadata = blogPostMetadata(site, item, [
+      { locale: 'en', slug: 'lesson-plans-in-spanish' },
+      { locale: 'zh', slug: 'post-abc' },
+    ]);
+    expect(metadata).toMatchObject({
+      title: translation.title,
+      description: translation.description,
+      alternates: {
+        canonical: `${site}/en/blog/lesson-plans-in-spanish`,
+        languages: {
+          en: `${site}/en/blog/lesson-plans-in-spanish`,
+          'zh-Hans': `${site}/zh/blog/post-abc`,
+        },
+      },
+      openGraph: {
+        type: 'article',
+        url: `${site}/en/blog/lesson-plans-in-spanish`,
+        images: [`${site}${blogCoverPath(post.id)}`],
+        publishedTime: '2026-12-03T12:00:00.000Z',
+        authors: ['Juan Torres'],
+      },
+    });
+  });
+
+  it('describes the article as schema.org data, with its author and publisher', () => {
+    expect(articleData(site, item)).toMatchObject({
+      '@type': 'BlogPosting',
+      headline: translation.title,
+      datePublished: '2026-12-03T12:00:00.000Z',
+      dateModified: '2026-12-04T12:00:00.000Z',
+      inLanguage: 'en',
+      author: { '@type': 'Person', name: 'Juan Torres' },
+      publisher: { '@type': 'Organization', name: 'TeacherHubPro' },
+      image: [`${site}${blogCoverPath(post.id)}`],
+      mainEntityOfPage: `${site}/en/blog/lesson-plans-in-spanish`,
+    });
+  });
+
+  it('has no image when the post has no cover', () => {
+    const plain = { post: { ...post, coverKey: null }, translation };
+    expect(articleData(site, plain)).not.toHaveProperty('image');
+  });
+});
+
+describe('the RSS feed', () => {
+  it('lists each post with its link and date, escaping what the writer typed', () => {
+    const xml = blogRss(site, 'en', { title: 'Blog', description: 'Ideas' }, [item]);
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(xml).toContain('<title>Lesson plans &lt;in&gt; Spanish &amp; more</title>');
+    expect(xml).toContain(`<link>${site}/en/blog/lesson-plans-in-spanish</link>`);
+    expect(xml).toContain('<pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>');
+    expect(xml).toContain('<language>en</language>');
+  });
+});
+
+describe('the blog in the sitemap', () => {
+  it('lists each published version once, naming only the published languages', () => {
+    const spanish = aBlogTranslation({
+      locale: 'es',
+      slug: 'planes',
+      status: 'published',
+      publishedAt: new Date('2026-12-03T12:00:00Z'),
+    });
+    const draft = aBlogTranslation({ locale: 'fr', slug: 'brouillon' });
+    const both = { ...post, translations: [translation, spanish, draft] };
+    const entries = blogSitemapEntries(site, [both]);
+    expect(entries.map((e) => e.url)).toEqual([
+      `${site}/en/blog/lesson-plans-in-spanish`,
+      `${site}/es/blog/planes`,
+    ]);
+    expect(entries[1]?.alternates).toEqual({
+      en: `${site}/en/blog/lesson-plans-in-spanish`,
+      es: `${site}/es/blog/planes`,
+    });
+    expect(entries[0]?.lastModified).toEqual(translation.updatedAt);
+  });
+});
