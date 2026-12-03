@@ -18,6 +18,7 @@ import {
   ToolGroups,
 } from '../../../components/home-sections.tsx';
 import { HomeSticky } from '../../../components/home-sticky.tsx';
+import { FreeToolList } from '../../../components/free-tool-list.tsx';
 import { IntroVideo } from '../../../components/intro-video.tsx';
 import { MarketingArt } from '../../../components/marketing-art.tsx';
 import { MarketplaceBadge } from '../../../components/marketplace-badge.tsx';
@@ -225,6 +226,12 @@ export default async function HomePage({
         <p>
           <Link href={`/${locale}/trust`}>{t('marketing.landing.trustMore')}</Link>
         </p>
+      </section>
+
+      <section className="m-section" aria-labelledby="free-tools-heading">
+        <h2 id="free-tools-heading">{t('marketing.freeTools.title')}</h2>
+        <p className="tagline">{t('marketing.freeTools.intro')}</p>
+        <FreeToolList locale={locale} level="h3" />
       </section>
 
       <section className="m-section home-pricing" aria-labelledby="pricing-heading">

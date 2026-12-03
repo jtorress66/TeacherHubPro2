@@ -81,11 +81,12 @@ export const marketingPaths = (): string[] => [
   ...legalSlugs.map((slug) => `/${slug}`),
 ];
 
-/** The fully translated languages, offered to search engines as alternates. */
-const alternateLocales: readonly Locale[] = ['en', 'es'];
+/** How search engines name each language; the Chinese pages are in simplified characters. */
+const hreflang = (locale: Locale): string => (locale === 'zh' ? 'zh-Hans' : locale);
 
+/** Every language is fully translated, so each page names all seven versions as alternates. */
 const languageAlternates = (site: string, path: string) => ({
-  ...Object.fromEntries(alternateLocales.map((l) => [l, `${site}/${l}${path}`])),
+  ...Object.fromEntries(locales.map((l) => [hreflang(l), `${site}/${l}${path}`])),
   'x-default': `${site}/en${path}`,
 });
 

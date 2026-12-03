@@ -61,13 +61,18 @@ describe('the marketing pages', () => {
 });
 
 describe('sitemapEntries', () => {
-  it('has every page in every language, with English and Spanish alternates', () => {
+  it('has every page in every language, each naming all seven languages as alternates', () => {
     const entries = sitemapEntries(site);
     expect(entries).toHaveLength(marketingPaths().length * locales.length);
-    const pricing = entries.find((e) => e.url === `${site}/es/pricing`);
+    const pricing = entries.find((e) => e.url === `${site}/fr/pricing`);
     expect(pricing?.alternates).toEqual({
       en: `${site}/en/pricing`,
       es: `${site}/es/pricing`,
+      fr: `${site}/fr/pricing`,
+      pt: `${site}/pt/pricing`,
+      de: `${site}/de/pricing`,
+      it: `${site}/it/pricing`,
+      'zh-Hans': `${site}/zh/pricing`,
       'x-default': `${site}/en/pricing`,
     });
   });
@@ -102,6 +107,11 @@ describe('pageMetadata', () => {
         languages: {
           en: `${site}/en/pricing`,
           es: `${site}/es/pricing`,
+          fr: `${site}/fr/pricing`,
+          pt: `${site}/pt/pricing`,
+          de: `${site}/de/pricing`,
+          it: `${site}/it/pricing`,
+          'zh-Hans': `${site}/zh/pricing`,
           'x-default': `${site}/en/pricing`,
         },
       },

@@ -90,9 +90,8 @@ export const marketingEn = {
       privacy: 'Everything stays on your computer: nothing you type here is sent to us or saved.',
       more: 'More free tools',
       gradeName: 'Grade calculator',
-      gradeMetaTitle: 'Free weighted grade calculator for teachers',
-      gradeMetaDescription:
-        'Work out a weighted final grade from categories and scores, with the letter grade and GPA. Free, no sign-up.',
+      gradeMetaTitle: 'Weighted grade calculator for teachers: free, no sign-up',
+      gradeMetaDescription: 'Free weighted grade calculator: enter category weights and scores (18/20, 85 or 92%) to get the final percent, letter grade and GPA. Nothing leaves your computer.',
       gradeSummary: 'Weighted categories in; final percent, letter grade and GPA out.',
       gradeIntro:
         'Add each category with its weight and type the scores. The final grade updates as you type.',
@@ -115,9 +114,8 @@ export const marketingEn = {
       gradeCta:
         "TeacherHubPro's gradebook works this out for every student as you enter grades, and fills in report cards.",
       groupName: 'Random group maker',
-      groupMetaTitle: 'Free random group maker and name picker',
-      groupMetaDescription:
-        'Paste your class list to make random groups or pick a student at random. Free, no sign-up, and names never leave your computer.',
+      groupMetaTitle: 'Random group generator and name picker for teachers: free',
+      groupMetaDescription: 'Paste your class list to make random groups by number of groups or people per group, or pick a student at random. Free, no sign-up, and names never leave your computer.',
       groupSummary: 'Paste a class list, then make random groups or pick a name.',
       groupIntro:
         'Paste the names, choose how to split them and press the button. Press it again for new groups.',
@@ -135,9 +133,8 @@ export const marketingEn = {
       groupCta:
         'In TeacherHubPro your class lists are already there for attendance, grades and live games.',
       rubricName: 'Rubric maker',
-      rubricMetaTitle: 'Free rubric maker: build and print a rubric',
-      rubricMetaDescription:
-        'Make a scoring rubric with your own criteria and levels, then print it or copy it. Free, no sign-up.',
+      rubricMetaTitle: 'Free rubric maker and rubric generator for teachers',
+      rubricMetaDescription: 'Make a scoring rubric with your own criteria and performance levels, then print it or copy it into a document. Free, no sign-up.',
       rubricSummary: 'Criteria and levels in a grid you can print or copy.',
       rubricIntro:
         'Name your criteria and levels, describe each box, then print or copy the rubric.',
@@ -148,6 +145,26 @@ export const marketingEn = {
       copied: 'Copied.',
       rubricCta:
         'TeacherHubPro drafts rubrics with AI, saves them and uses them when grading essays.',
+      faqTitle: 'Questions teachers ask',
+      relatedTitle: 'More free tools for teachers',
+      gradeFaq1Q: 'How is a weighted grade calculated?',
+      gradeFaq1A: 'Each category’s average is the points earned divided by the points possible. Each average is multiplied by its weight, and the total is divided by the sum of the weights. A category with no scores yet is left out, and the others count in proportion to their weights.',
+      gradeFaq2Q: 'Which letter grades and GPA does it use?',
+      gradeFaq2A: 'A is 90% and above, B 80%, C 70% and D 60%; below 60% is an F. The GPA is on a 4.0 scale: 90% or more is 4.0, and within each band every point counts a tenth, so 85% is 3.5.',
+      gradeFaq3Q: 'Do the weights have to add up to 100%?',
+      gradeFaq3A: 'No. If they add up to more or less, each category still counts in proportion to its weight, and the calculator shows you the total.',
+      groupFaq1Q: 'How many names can I use?',
+      groupFaq1A: 'Up to 200, one per line or separated by commas.',
+      groupFaq2Q: 'Can I make groups of a set size?',
+      groupFaq2A: 'Yes. Choose “People per group” for groups of a certain size, or “Number of groups” to split the class into that many groups. Press the button again for a new mix.',
+      groupFaq3Q: 'Are the names saved anywhere?',
+      groupFaq3A: 'No. The groups are made in your browser; nothing you paste is sent to us or saved.',
+      rubricFaq1Q: 'What is a rubric?',
+      rubricFaq1A: 'A scoring guide: a grid with the criteria you assess down the side, the performance levels across the top, and a description of each level for each criterion.',
+      rubricFaq2Q: 'How do I make a rubric here?',
+      rubricFaq2A: 'Give it a title, name your criteria and levels, and describe each box. Then press Print, or Copy as text to paste it into a document.',
+      rubricFaq3Q: 'Can AI write the rubric for me?',
+      rubricFaq3A: 'In TeacherHubPro, yes: the AI drafts a rubric and you edit it before using it. This free tool is the manual version, with no account needed.',
     },
     home: {
       seeItWork: 'See it work',

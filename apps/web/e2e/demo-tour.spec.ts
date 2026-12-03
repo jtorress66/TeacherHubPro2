@@ -4,6 +4,7 @@ import { createTranslator, type Locale } from '@thp/i18n';
 import { tourChapters, tourSteps } from '../src/server/demo-tour.ts';
 import { demoVideo } from '../src/server/demo-videos.ts';
 import { socialLinks } from '../src/server/social-links.ts';
+import { structuredData } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -21,6 +22,14 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(contents.getByRole('link')).toHaveCount(tourChapters.length);
     await contents.getByRole('link', { name: t('demo.chapters.live.title') }).click();
     await expect(page).toHaveURL(/#live$/u);
+    // Each video carries its details for search engines, so it can be listed as a video.
+    const videos = (await structuredData(page)).filter((item) => item['@type'] === 'VideoObject');
+    expect(videos).toHaveLength(tourChapters.length + 1);
+    expect(videos[0]).toMatchObject({
+      '@type': 'VideoObject',
+      name: t('demo.video.introTitle'),
+      inLanguage: locale,
+    });
     const live = page.getByRole('region', { name: t('demo.chapters.live.title') });
     await expect(live.getByRole('heading', { level: 3 })).toHaveCount(
       tourSteps.filter((s) => s.chapter === 'live').length,

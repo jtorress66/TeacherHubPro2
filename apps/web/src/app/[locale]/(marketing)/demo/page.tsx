@@ -46,6 +46,8 @@ export default async function DemoPage(props: LocaleParams) {
             locale={locale}
             label={t('demo.player.label', { title: t('demo.video.introTitle') })}
             fallback={t('demo.player.fallback')}
+            title={t('demo.video.introTitle')}
+            description={t('demo.metaDescription')}
           />
         </section>
       )}
@@ -76,6 +78,8 @@ export default async function DemoPage(props: LocaleParams) {
                     locale={locale}
                     label={t('demo.player.label', { title })}
                     fallback={t('demo.player.fallback')}
+                    title={`TeacherHubPro: ${title}`}
+                    description={t(`demo.chapters.${chapter.id}.intro`)}
                   />
                 )}
                 <ol className="demo-tour-steps">

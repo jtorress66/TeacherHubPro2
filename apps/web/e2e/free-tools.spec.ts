@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { structuredData } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations;
@@ -26,6 +27,38 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         ).toBeVisible();
       }
       expect(await axe(page)).toEqual([]);
+    });
+
+    test('each tool page answers teachers’ questions and links the other tools, for search engines too', async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}/free-tools/rubric-maker`);
+      await expect(page).toHaveTitle(new RegExp(t('marketing.freeTools.rubricMetaTitle')));
+      const faq = page.getByRole('region', { name: t('marketing.freeTools.faqTitle') });
+      for (const n of ['1', '2', '3'] as const) {
+        await expect(
+          faq.getByRole('heading', { name: t(`marketing.freeTools.rubricFaq${n}Q`) }),
+        ).toBeVisible();
+        await expect(faq.getByText(t(`marketing.freeTools.rubricFaq${n}A`))).toBeVisible();
+      }
+      const data = (await structuredData(page)).find((item) => item['@type'] === 'FAQPage');
+      expect(data).toMatchObject({
+        '@type': 'FAQPage',
+        mainEntity: expect.arrayContaining([
+          expect.objectContaining({ name: t('marketing.freeTools.rubricFaq1Q') }),
+        ]),
+      });
+      const related = page.getByRole('navigation', { name: t('marketing.freeTools.relatedTitle') });
+      await related.getByRole('link', { name: t('marketing.freeTools.gradeName') }).click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/free-tools/grade-calculator$`));
+      expect(await axe(page)).toEqual([]);
+    });
+
+    test('the home page lists the free tools', async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const tools = page.getByRole('region', { name: t('marketing.freeTools.title') });
+      await tools.getByRole('link', { name: t('marketing.freeTools.groupName') }).click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/free-tools/group-maker$`));
     });
 
     test('the grade calculator weights categories and gives the letter and GPA', async ({
@@ -62,7 +95,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
       await page.getByLabel(t('marketing.freeTools.howMany')).fill('3');
       await page.getByRole('button', { name: t('marketing.freeTools.make') }).click();
-      const groups = page.getByRole('heading', { level: 3 });
+      const groups = page
+        .getByRole('region', { name: t('marketing.freeTools.groupName') })
+        .getByRole('heading', { level: 3 });
       await expect(groups).toHaveText([1, 2, 3].map((n) => t('marketing.freeTools.group', { n })));
 
       await page.getByRole('button', { name: t('marketing.freeTools.pick') }).click();
