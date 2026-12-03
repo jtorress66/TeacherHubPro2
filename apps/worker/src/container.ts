@@ -16,6 +16,7 @@ import {
   ensureStripePrices,
   LocalLlmClient,
   UsageReportingLlmClient,
+  TokenCostMeter,
   formatUsage,
   migrateToLatest,
   LocalMailer,
@@ -25,6 +26,7 @@ import {
   SystemClock,
   UuidIdGenerator,
 } from '@thp/adapters';
+import { aiPrices } from '@thp/domain';
 import { emailTemplates } from '@thp/i18n';
 import {
   ContentWriter,
@@ -40,6 +42,7 @@ import {
   QuizWriter,
   ChatbotAgent,
   SubmissionGrader,
+  BriefWriter,
 } from '@thp/agents';
 import {
   GameDraftHandler,
@@ -69,6 +72,7 @@ import {
   SendTrialReminders,
   SweepStaleJobs,
   LtiGradeSendHandler,
+  RunDailyBrief,
   type JobHandler,
 } from '@thp/application';
 import type { LlmClient, Mailer, MailTemplates, TextToSpeech } from '@thp/ports';
@@ -176,6 +180,8 @@ export function createJobRunner(
   tts: TtsConfig,
   mail: MailConfig,
   lti: LtiConfig,
+  /** The business assistant's monthly AI budget, in US cents. */
+  businessCapCents: number,
 ) {
   const db = createDatabase(database.databaseUrl);
   const ids = new UuidIdGenerator();
@@ -258,6 +264,22 @@ export function createJobRunner(
     clock,
     appUrl: mail.appUrl,
   });
+  // The morning brief's AI calls are priced as they come back, against its monthly cap. Prices
+  // are Sonnet 5.5's, the model the app uses.
+  const briefMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
+  const dailyBrief = new RunDailyBrief({
+    briefs: repos.businessBriefs,
+    aiSpend: repos.aiSpend,
+    businessMetrics: repos.businessMetrics,
+    briefWriter: new BriefWriter(new UsageReportingLlmClient(model, briefMeter.add)),
+    meter: briefMeter,
+    userDirectory: repos.userDirectory,
+    mailer: mailerFor(mail, db),
+    mailTemplates: mailTemplatesFor(mail.appUrl),
+    clock,
+    capCents: businessCapCents,
+    appUrl: mail.appUrl,
+  });
   const runChat = new RunNextChatTurn({ ...repos, chatbot: new ChatbotAgent(model) });
   const sweepChats = new SweepOldChats({ chatSessions: repos.chatSessions, clock });
   const deleteSchools = new DeleteDueSchools({ ...repos, clock });
@@ -273,7 +295,7 @@ export function createJobRunner(
     },
     /**
      * Once a minute: stale jobs, old chats, schools whose deletion hold is over, sample schools
-     * that have ended, applications past their keeping time, then trial reminders (each goes out once, when mail reaches people).
+     * that have ended, applications past their keeping time, trial reminders (each goes out once, when mail reaches people), then the day's business brief.
      */
     housekeeping: async () => {
       const swept = await sweep.execute();
@@ -282,6 +304,8 @@ export function createJobRunner(
       await eraseSamples.execute();
       await eraseApplications.execute();
       if (mail.delivers) await reminders.execute();
+      // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).
+      await dailyBrief.execute();
       return swept;
     },
     close: () => db.destroy(),

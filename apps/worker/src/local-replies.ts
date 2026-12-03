@@ -6,6 +6,7 @@ import {
   gameWriterSystemPrompt,
   graderSystemPrompt,
   insightSystemPrompt,
+  briefSystemPrompt,
   pathWriterSystemPrompt,
   quizSystemPrompt,
   chatbotSystemPrompt,
@@ -82,6 +83,21 @@ function slidesReply(request: LlmRequest): string {
 }
 
 /** Three bullets without numbers, so they never mention a percentage the data lacks. */
+/** A quiet morning brief with no numbers, so it never contradicts the data it was given. */
+function briefReply(): string {
+  return JSON.stringify({
+    summary:
+      'Local brief: written without the AI. Open the pages below to see the latest activity.',
+    actions: [
+      {
+        title: 'Check new leads',
+        why: 'Website visitors may be waiting for an answer.',
+        target: 'leads',
+      },
+    ],
+  });
+}
+
 function insightReply(): string {
   return JSON.stringify({
     bullets: [
@@ -368,6 +384,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [extractorSystemPrompt, extractorReply],
   [graderSystemPrompt, graderReply],
   [insightSystemPrompt, insightReply],
+  [briefSystemPrompt, briefReply],
   [quizSystemPrompt, quizReply],
   [chatbotSystemPrompt, chatbotReply],
   [gameWriterSystemPrompt, gameReply],

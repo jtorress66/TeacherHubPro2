@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { err, ok, type Result } from '@thp/domain';
+import { businessCapCents, err, ok, type Result } from '@thp/domain';
 
 export type AppEnv = 'development' | 'test' | 'production';
 
@@ -82,6 +82,8 @@ export interface WebConfig {
   readonly superAdminSetupKey: string | null;
   /** Where high-priority website leads are emailed; null sends none. */
   readonly leadsNotifyEmail: string | null;
+  /** The business assistant's monthly AI budget in US cents (BUSINESS_AI_MONTHLY_CAP_CENTS). */
+  readonly businessCapCents: number;
   /** Optional integrations turned off because their settings are wrong; logged, never fatal. */
   readonly warnings: readonly string[];
 }
@@ -423,6 +425,7 @@ export function parseWebConfig(
     mail: mail.value,
     superAdminSetupKey: setupKeyFrom(env),
     leadsNotifyEmail: leadsNotifyFrom(env),
+    businessCapCents: businessCapCents(env.BUSINESS_AI_MONTHLY_CAP_CENTS),
     warnings,
   });
 }

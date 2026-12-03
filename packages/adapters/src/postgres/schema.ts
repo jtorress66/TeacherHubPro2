@@ -851,7 +851,27 @@ export interface ApplicationsTable {
   enrolled_at: Date | null;
 }
 
+export interface BusinessBriefsTable {
+  /** YYYY-MM-DD; Postgres returns a date column as text here (see database.ts). */
+  day: ColumnType<string, string, string>;
+  status: string;
+  summary: string;
+  actions: Json;
+  cost_micros: ColumnType<string, number, number>;
+  updated_at: Date;
+}
+
+export interface AiSpendTable {
+  id: Generated<string>;
+  month: string;
+  feature: string;
+  cost_micros: ColumnType<string, number, number>;
+  at: Date;
+}
+
 export interface Database {
+  business_briefs: BusinessBriefsTable;
+  ai_spend: AiSpendTable;
   schools: SchoolsTable;
   users: UsersTable;
   classes: ClassesTable;

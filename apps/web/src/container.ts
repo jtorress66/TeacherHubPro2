@@ -207,6 +207,8 @@ import {
   ChangeUserRole,
   TransferClasses,
   GetPlatformOverview,
+  GetBusinessAssistant,
+  RequestBusinessBrief,
   ListSchools,
   CreateSchool,
   UpdateSchool,
@@ -595,6 +597,8 @@ export interface AppContainer {
   readonly changeUserRole: ChangeUserRole;
   readonly transferClasses: TransferClasses;
   readonly getPlatformOverview: GetPlatformOverview;
+  readonly getBusinessAssistant: GetBusinessAssistant;
+  readonly requestBusinessBrief: RequestBusinessBrief;
   readonly listSchools: ListSchools;
   readonly createSchool: CreateSchool;
   readonly updateSchool: UpdateSchool;
@@ -1039,6 +1043,13 @@ export function createAppContainer(
             tokens: ltiBase.tokens,
           }),
         };
+  // The business assistant: the worker writes the brief; the web only shows it and asks for one.
+  const businessDeps = {
+    briefs: deps.businessBriefs,
+    aiSpend: deps.aiSpend,
+    clock: deps.clock,
+    capCents: config.businessCapCents,
+  };
 
   return {
     appUrl: config.appUrl,
@@ -1203,6 +1214,8 @@ export function createAppContainer(
     changeUserRole: new ChangeUserRole(deps),
     transferClasses: new TransferClasses(deps),
     getPlatformOverview: new GetPlatformOverview(deps),
+    getBusinessAssistant: new GetBusinessAssistant(businessDeps),
+    requestBusinessBrief: new RequestBusinessBrief(businessDeps),
     listSchools: new ListSchools(deps),
     createSchool: new CreateSchool(deps),
     updateSchool: new UpdateSchool(deps),

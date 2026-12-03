@@ -153,6 +153,7 @@ export * from './referrals/referral.ts';
 export * from './marketing/lead.ts';
 export * from './marketing/chat.ts';
 export * from './marketing/facts.ts';
+export * from './business/business.ts';
 export * from './standards/puerto-rico.ts';
 export * from './standards/standard-info.ts';
 export * from './security/audit-event.ts';

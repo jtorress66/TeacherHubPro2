@@ -12,6 +12,7 @@ import {
   leadNoticeEmail,
   setPasswordEmail,
   trialReminderEmail,
+  businessBriefEmail,
   weeklyUpdateEmail,
 } from './emails.ts';
 import { locales } from './locales.ts';
@@ -322,5 +323,27 @@ describe('emailTemplates', () => {
     const mail = emailTemplates('').leadNotice({ lead });
     expect(mail.html).not.toContain('<img');
     expect(mail.html).toContain('The TeacherHubPro team');
+  });
+});
+
+describe('businessBriefEmail', () => {
+  const brief = {
+    day: '2026-12-03',
+    summary: 'Three new teachers <signed up>.',
+    actions: [{ title: 'Follow up', why: 'A school asked.', target: 'leads' as const }],
+    url: 'https://teacherhubpro.com/es/app/super-admin/assistant',
+  };
+
+  it('gives the day, the summary, each action and a button to the page, in the reader’s language', () => {
+    const mail = businessBriefEmail({ language: 'es', ...brief });
+    expect(mail.subject).toBe('Su resumen matutino de TeacherHubPro, 2026-12-03');
+    expect(mail.text).toContain('Three new teachers <signed up>.');
+    expect(mail.text).toContain('Follow up: A school asked.');
+    expect(mail.text).toContain(brief.url);
+    expect(mail.html).toContain('Abrir el Asistente de negocio');
+  });
+
+  it('escapes what the AI wrote', () => {
+    expect(businessBriefEmail({ language: 'en', ...brief }).html).toContain('&lt;signed up&gt;');
   });
 });

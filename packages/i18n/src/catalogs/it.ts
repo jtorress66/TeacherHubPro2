@@ -9,6 +9,7 @@ import { documentsIt } from './documents-it.ts';
 import { familyMessagesIt } from './family-messages-it.ts';
 import { admissionsIt } from './admissions-it.ts';
 import { contactsIt } from './contacts-it.ts';
+import { businessIt } from './business-it.ts';
 import { marketingIt } from './marketing-it.ts';
 
 export const it: Messages = {
@@ -20,6 +21,7 @@ export const it: Messages = {
   ...familyMessagesIt,
   ...admissionsIt,
   ...contactsIt,
+  ...businessIt,
   ...lunchMenuIt,
   ...itAppA,
   ...itAppB,

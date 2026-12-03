@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BriefWriter,
   ContentWriter,
   ExplanationWriter,
   GameWriter,
@@ -27,7 +28,7 @@ import {
   languages,
   type QuestionId,
 } from '@thp/domain';
-import { aContentRequest, unwrap } from '@thp/testing';
+import { aBusinessSnapshot, aContentRequest, unwrap } from '@thp/testing';
 import { localReply } from './local-replies.ts';
 
 const local = () => new LocalLlmClient(localReply);
@@ -142,6 +143,14 @@ describe('the local stand-in replies', () => {
       );
       expect(translated.body.split('\n').filter((line) => line.startsWith('•'))).toHaveLength(2);
     }
+  });
+
+  it('writes a morning brief that passes the writer’s checks, inventing no numbers', async () => {
+    const brief = unwrap(
+      await new BriefWriter(local()).write({ language: 'es', snapshot: aBusinessSnapshot() }),
+    );
+    expect(brief.summary).toMatch(/local/i);
+    expect(brief.actions.length).toBeGreaterThan(0);
   });
 
   it('drafts a three-bullet insight that passes the writer’s checks', async () => {

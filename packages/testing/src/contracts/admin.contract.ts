@@ -110,6 +110,15 @@ export function adminContract(name: string, make: () => AdminSetup): void {
       expect(await setup.userDirectory.countByRole('teacher')).toBe(1);
     });
 
+    it('lists the users with a role', async () => {
+      const setup = make();
+      const seeded = await seed(setup);
+      const supers = await setup.userDirectory.listByRole('super_admin');
+      expect(supers).toHaveLength(1);
+      expect(supers[0]?.role).toBe('super_admin');
+      expect(Object.values(seeded).map((u) => u.id)).toContain(supers[0]?.id);
+    });
+
     it('deletes a user with their own plans, but not one a class or subscription names', async () => {
       const setup = make();
       const { ana, ben } = await seed(setup);

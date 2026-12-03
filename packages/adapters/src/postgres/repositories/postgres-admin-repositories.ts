@@ -96,6 +96,17 @@ export class PostgresUserDirectory implements UserDirectory {
       .filter((user) => isWithinDomain(emailDomain(user.email), parent));
   }
 
+  async listByRole(role: Role): Promise<readonly User[]> {
+    const rows = await this.db
+      .selectFrom('users')
+      .selectAll()
+      .where('role', '=', role)
+      .orderBy('created_at')
+      .orderBy('id')
+      .execute();
+    return rows.map(userMapper.fromRow);
+  }
+
   async countByRole(role: Role): Promise<number> {
     const row = await this.db
       .selectFrom('users')

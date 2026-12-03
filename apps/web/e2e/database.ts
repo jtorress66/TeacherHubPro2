@@ -102,3 +102,13 @@ export async function resetSampleSchoolLimit(): Promise<void> {
     await db.destroy();
   }
 }
+
+/** Test-only: removes every morning brief, so the page starts from "no brief yet" today. */
+export async function clearBusinessBriefs(): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    await db.deleteFrom('business_briefs').execute();
+  } finally {
+    await db.destroy();
+  }
+}

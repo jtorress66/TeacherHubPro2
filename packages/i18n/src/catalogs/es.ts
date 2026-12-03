@@ -7,6 +7,7 @@ import { documentsEs } from './documents-es.ts';
 import { familyMessagesEs } from './family-messages-es.ts';
 import { admissionsEs } from './admissions-es.ts';
 import { contactsEs } from './contacts-es.ts';
+import { businessEs } from './business-es.ts';
 import { marketingEs } from './marketing-es.ts';
 
 export const es: Messages = {
@@ -18,6 +19,7 @@ export const es: Messages = {
   ...familyMessagesEs,
   ...admissionsEs,
   ...contactsEs,
+  ...businessEs,
   ...lunchMenuEs,
   app: {
     name: 'TeacherHubPro',
