@@ -64,6 +64,7 @@ export const deAppB = {
       'Dieses PDF konnte nicht geöffnet werden. Prüfen Sie, ob es passwortgeschützt ist.',
     failed_course_system_refused:
       'Ihr Kurssystem hat TeacherHubPro nicht erlaubt, Noten an diesen Kurs zu senden. Bitten Sie das IT-Team Ihrer Schule, Assignment and Grade Services (AGS) für TeacherHubPro einzuschalten.',
+    failed_over_budget: 'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
     failed_course_system_unavailable:
       'Ihr Kurssystem hat nicht geantwortet. Bitte versuchen Sie es erneut.',
     tryAgain: 'Erneut versuchen',
@@ -1405,6 +1406,7 @@ export const deAppB = {
   },
   errors: {
     nothing_to_explain: 'Jede Karte hat bereits eine Erklärung.',
+    over_budget: 'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
     sample_school:
       'In Ihrer kostenlosen Testphase verfügbar. Eine Beispielschule sendet keine E-Mails, nimmt keine Zahlungen an und verbindet keine anderen Apps.',
     sample_ai_used_up:

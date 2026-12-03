@@ -62,6 +62,7 @@ export const itAppB = {
       'Non è stato possibile aprire questo PDF. Verifichi che non sia protetto da password.',
     failed_course_system_refused:
       'La tua piattaforma dei corsi non ha permesso a TeacherHubPro di inviare i voti a questo corso. Chiedi al team informatico della tua scuola di attivare Assignment and Grade Services (AGS) per TeacherHubPro.',
+    failed_over_budget: 'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
     failed_course_system_unavailable: 'La tua piattaforma dei corsi non ha risposto. Riprova.',
     tryAgain: 'Riprova',
     open: 'Apri la bozza',
@@ -1393,6 +1394,7 @@ export const itAppB = {
   },
   errors: {
     nothing_to_explain: 'Ogni scheda ha già una spiegazione.',
+    over_budget: 'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
     sample_school:
       'Disponibile nella tua prova gratuita. Una scuola di esempio non invia e-mail, non accetta pagamenti e non si collega ad altre app.',
     sample_ai_used_up:

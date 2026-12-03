@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { blogLinkablePaths } from '@thp/domain';
 import { locales } from '@thp/i18n';
 import {
   featureSlugs,
@@ -219,5 +220,12 @@ describe('the AI governance page', () => {
     for (const locale of locales) {
       expect(catalogs[locale].legal.aiGovernance.s5Text, locale).toContain('30');
     }
+  });
+});
+
+describe('the pages a drafted blog post may link to', () => {
+  it('all exist on the public site', () => {
+    const paths = ['', ...marketingPaths()];
+    for (const path of blogLinkablePaths) expect(paths, path).toContain(path);
   });
 });

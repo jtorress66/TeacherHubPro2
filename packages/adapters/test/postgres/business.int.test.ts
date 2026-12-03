@@ -175,5 +175,10 @@ describe('PostgresBusinessMetrics', () => {
     ]);
     expect(snapshot.chatQuestions).toEqual(['Does it grade essays? Email me at [email]']);
     expect(JSON.stringify(snapshot)).not.toMatch(/rosa|Rosa|787|kim@/u);
+    const metrics = new PostgresBusinessMetrics(db);
+    expect(await metrics.visitorQuestions(hoursAgo(24 * 30), 10)).toEqual([
+      'Does it grade essays? Email me at [email]',
+    ]);
+    expect(await metrics.visitorQuestions(hoursAgo(1), 10)).toEqual([]);
   });
 });

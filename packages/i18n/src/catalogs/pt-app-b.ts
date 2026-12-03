@@ -62,6 +62,7 @@ export const ptAppB = {
       'Não foi possível abrir este PDF. Verifique se ele não está protegido por senha.',
     failed_course_system_refused:
       'O seu sistema de cursos não deixou o TeacherHubPro enviar notas para este curso. Peça à equipe de TI da sua escola que ative o Assignment and Grade Services (AGS) para o TeacherHubPro.',
+    failed_over_budget: 'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
     failed_course_system_unavailable: 'O seu sistema de cursos não respondeu. Tente novamente.',
     tryAgain: 'Tentar novamente',
     open: 'Abrir o rascunho',
@@ -1387,6 +1388,7 @@ export const ptAppB = {
   },
   errors: {
     nothing_to_explain: 'Todos os cartões já têm uma explicação.',
+    over_budget: 'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
     sample_school:
       'Disponível no seu teste grátis. Uma escola de exemplo não envia e-mails, não recebe pagamentos nem se conecta a outros aplicativos.',
     sample_ai_used_up:

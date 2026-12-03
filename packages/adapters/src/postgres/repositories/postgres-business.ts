@@ -202,7 +202,7 @@ export class PostgresBusinessMetrics implements BusinessMetrics {
         this.subscriptions(),
         this.trialsEnding(now, weekAhead),
         this.leads(dayAgo, now),
-        this.questions(dayAgo, now),
+        this.visitorQuestions(dayAgo, maxListed, now),
       ]);
     return {
       lastDay,
@@ -345,15 +345,10 @@ export class PostgresBusinessMetrics implements BusinessMetrics {
     }));
   }
 
-  private async questions(from: Date, to: Date): Promise<readonly string[]> {
-    const rows = await this.db
-      .selectFrom('chat_turns')
-      .select('message')
-      .where('sent_at', '>', from)
-      .where('sent_at', '<=', to)
-      .orderBy('sent_at', 'desc')
-      .limit(maxListed)
-      .execute();
+  async visitorQuestions(since: Date, limit: number, until?: Date): Promise<readonly string[]> {
+    let select = this.db.selectFrom('chat_turns').select('message').where('sent_at', '>', since);
+    if (until !== undefined) select = select.where('sent_at', '<=', until);
+    const rows = await select.orderBy('sent_at', 'desc').limit(limit).execute();
     return rows.map((row) => redactContact(row.message)).filter((text) => text !== '');
   }
 }

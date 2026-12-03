@@ -1344,6 +1344,7 @@ export const es: Messages = {
     failed_pdf_unreadable: 'No se pudo abrir este PDF. Comprueba que no tenga contraseña.',
     failed_course_system_refused:
       'Su sistema de cursos no permitió que TeacherHubPro enviara notas a este curso. Pida al equipo de informática de su escuela que active Assignment and Grade Services (AGS) para TeacherHubPro.',
+    failed_over_budget: 'Se agotó el presupuesto de IA del asistente de negocio de este mes. Vuelve el próximo mes.',
     failed_course_system_unavailable: 'Su sistema de cursos no respondió. Inténtelo de nuevo.',
     tryAgain: 'Intentar de nuevo',
     open: 'Abrir el borrador',
@@ -2672,6 +2673,7 @@ export const es: Messages = {
   },
   errors: {
     nothing_to_explain: 'Todas las tarjetas ya tienen una explicación.',
+    over_budget: 'Se agotó el presupuesto de IA del asistente de negocio de este mes. Vuelve el próximo mes.',
     sample_school:
       'Disponible en tu prueba gratis. Una escuela de muestra no envía correos, no cobra pagos ni se conecta con otras aplicaciones.',
     sample_ai_used_up:

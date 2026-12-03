@@ -68,6 +68,7 @@ export type ApplicationErrorCode =
   | 'translations_outdated'
   | 'school_is_paying'
   | 'sample_school'
+  | 'over_budget'
   | 'sample_ai_used_up'
   | 'sample_schools_full';
 

@@ -46,6 +46,8 @@ export interface BusinessSnapshot {
 /** Reads the platform's numbers for the brief; only the business assistant's use cases call it. */
 export interface BusinessMetrics {
   snapshot(now: Date): Promise<BusinessSnapshot>;
+  /** Visitors' Chat with Ed questions since a time, newest first, contact details removed. */
+  visitorQuestions(since: Date, limit: number): Promise<readonly string[]>;
 }
 
 /** The daily briefs, one per day. */

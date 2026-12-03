@@ -59,6 +59,7 @@ export const zhAppB = {
     failed_pdf_unreadable: '无法打开此 PDF。请确认它没有设置密码保护。',
     failed_course_system_refused:
       '您的课程系统不允许 TeacherHubPro 向此课程发送成绩。请让学校的 IT 团队为 TeacherHubPro 开启 Assignment and Grade Services (AGS)。',
+    failed_over_budget: '本月业务助手的 AI 预算已用完，下个月恢复。',
     failed_course_system_unavailable: '您的课程系统没有响应。请重试。',
     tryAgain: '重试',
     open: '打开草稿',
@@ -1315,6 +1316,7 @@ export const zhAppB = {
   },
   errors: {
     nothing_to_explain: '每张卡片都已有解释。',
+    over_budget: '本月业务助手的 AI 预算已用完，下个月恢复。',
     sample_school: '免费试用中可用。示例学校不会发送邮件、不收取付款，也不连接其他应用。',
     sample_ai_used_up: '这所示例学校的 AI 次数已用完。在免费试用中可以继续使用 AI。',
     sample_schools_full: '今天的示例学校已全部在使用中。请明天再试，或开始免费试用。',

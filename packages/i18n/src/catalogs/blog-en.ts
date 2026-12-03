@@ -24,6 +24,29 @@ export const blogEn = {
       'ai-classroom': 'AI in the classroom',
       schools: 'Schools and districts',
     },
+    ai: {
+      title: 'AI help',
+      intro:
+        'The AI drafts; you read, edit and publish. Each request costs a few cents and counts toward the business assistant’s monthly budget.',
+      suggest: 'Suggest topics',
+      suggesting: 'Finding topics…',
+      topicsTitle: 'Suggested topics',
+      draftThis: 'Draft this post',
+      ownTopic: 'Draft a post on your own topic',
+      angle: 'What the post should cover (optional)',
+      draft: 'Draft with AI',
+      drafting: 'Writing the draft… this takes about a minute.',
+      failed: 'The AI could not finish. Please try again.',
+      tryAgain: 'Try again',
+      open: 'Open the draft',
+      translateTitle: 'Translate with AI',
+      translateIntro:
+        'Drafts the languages you choose from this version. Published versions are never replaced.',
+      translate: 'Translate',
+      translating: 'Translating… this takes about a minute per language.',
+      translated: 'Translations drafted. Open each language above to check and publish it.',
+      nothingToTranslate: 'Every other language is already published.',
+    },
     admin: {
       title: 'Blog posts',
       intro:

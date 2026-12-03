@@ -41,7 +41,7 @@ const findPost = async (
 };
 
 /** The slug, or the first of slug-2, slug-3 ... no other post uses in that language. */
-async function freeSlug(
+export async function freeSlug(
   posts: BlogPostRepository,
   locale: Language,
   slug: string,

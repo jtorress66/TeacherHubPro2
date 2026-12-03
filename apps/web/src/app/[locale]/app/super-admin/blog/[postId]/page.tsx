@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { isLanguage, type BlogPostId } from '@thp/domain';
+import { isLanguage, type BlogPostId, type JobId } from '@thp/domain';
 import { createTranslator, localeInfo, locales } from '@thp/i18n';
 import {
   BlogCoverForm,
@@ -9,6 +9,8 @@ import {
   BlogTranslationForm,
   DeleteBlogPostForm,
 } from '../../../../../../components/blog-forms.tsx';
+import { BlogJobWait, TranslateForm } from '../../../../../../components/blog-ai-forms.tsx';
+import { draftFailureMessage } from '../../../../../../server/planner-messages.ts';
 import { SuperAdminNav } from '../../../../../../components/super-admin-nav.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { blogCoverPath, blogPath } from '../../../../../../server/blog.ts';
@@ -19,7 +21,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; postId: string }>;
-  readonly searchParams: Promise<{ version?: string }>;
+  readonly searchParams: Promise<{ version?: string; translate?: string }>;
 };
 
 /**
@@ -36,10 +38,20 @@ export default async function BlogEditorPage(props: Props) {
     postId: postId as BlogPostId,
   });
   if (!post.ok) notFound();
-  const { version: lang } = await props.searchParams;
+  const { version: lang, translate } = await props.searchParams;
   const language = isLanguage(lang) ? lang : (post.value.translations[0]?.locale ?? locale);
   const translation = post.value.translations.find((tr) => tr.locale === language) ?? null;
   const base = `/${locale}/app/super-admin/blog/${post.value.id}`;
+  const translateJob =
+    translate === undefined
+      ? null
+      : await getAppContainer().getJob.execute({ actor: user, jobId: translate as JobId });
+  const job = translateJob?.ok === true ? translateJob.value : null;
+  const targets = locales.filter(
+    (l) =>
+      l !== language &&
+      post.value.translations.find((tr) => tr.locale === l)?.status !== 'published',
+  );
 
   return (
     <section className="stack">
@@ -93,6 +105,29 @@ export default async function BlogEditorPage(props: Props) {
             language={language}
             published={translation.status === 'published'}
           />
+        </section>
+      )}
+      {translation === null ? null : (
+        <section className="card stack" aria-labelledby="translate-heading">
+          <h2 id="translate-heading">{t('blog.ai.translateTitle')}</h2>
+          <p className="muted">{t('blog.ai.translateIntro')}</p>
+          {job === null ? null : job.status === 'completed' ? (
+            <p role="status" className="notice">
+              {t('blog.ai.translated')}
+            </p>
+          ) : job.status === 'failed' ? (
+            <p role="alert" className="alert">
+              {draftFailureMessage(job.error, locale)}
+            </p>
+          ) : (
+            <BlogJobWait
+              locale={locale}
+              jobId={job.id}
+              working={t('blog.ai.translating')}
+              retryHref={`${base}?version=${language}`}
+            />
+          )}
+          <TranslateForm locale={locale} postId={post.value.id} from={language} targets={targets} />
         </section>
       )}
       <section className="card stack" aria-label={t('blog.admin.cover')}>

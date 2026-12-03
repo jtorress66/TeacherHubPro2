@@ -219,6 +219,9 @@ import {
   SaveBlogPost,
   SetBlogPublished,
   UploadBlogCover,
+  StartBlogDraft,
+  StartBlogTopics,
+  StartBlogTranslation,
   ListSchools,
   CreateSchool,
   UpdateSchool,
@@ -620,6 +623,9 @@ export interface AppContainer {
     readonly listPublished: ListPublishedPosts;
     readonly getPublished: GetPublishedPost;
     readonly cover: GetBlogCover;
+    readonly startTopics: StartBlogTopics;
+    readonly startDraft: StartBlogDraft;
+    readonly startTranslation: StartBlogTranslation;
   };
   readonly listSchools: ListSchools;
   readonly createSchool: CreateSchool;
@@ -1249,6 +1255,9 @@ export function createAppContainer(
       listPublished: new ListPublishedPosts(deps),
       getPublished: new GetPublishedPost(deps),
       cover: new GetBlogCover(deps),
+      startTopics: new StartBlogTopics({ ...deps, capCents: config.businessCapCents }),
+      startDraft: new StartBlogDraft({ ...deps, capCents: config.businessCapCents }),
+      startTranslation: new StartBlogTranslation({ ...deps, capCents: config.businessCapCents }),
     },
     listSchools: new ListSchools(deps),
     createSchool: new CreateSchool(deps),

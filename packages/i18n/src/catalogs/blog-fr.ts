@@ -25,6 +25,30 @@ export const blogFr: BlogMessages = {
       'ai-classroom': 'L’IA en classe',
       schools: 'Écoles et districts',
     },
+    ai: {
+      title: 'Aide de l’IA',
+      intro:
+        'L’IA rédige un brouillon ; vous le lisez, le modifiez et le publiez. Chaque demande coûte quelques centimes et compte dans le budget mensuel de l’assistant d’entreprise.',
+      suggest: 'Suggérer des sujets',
+      suggesting: 'Recherche de sujets…',
+      topicsTitle: 'Sujets suggérés',
+      draftThis: 'Rédiger cet article',
+      ownTopic: 'Un article sur votre propre sujet',
+      angle: 'Ce que l’article doit couvrir (facultatif)',
+      draft: 'Rédiger avec l’IA',
+      drafting: 'Rédaction du brouillon… environ une minute.',
+      failed: 'L’IA n’a pas pu terminer. Veuillez réessayer.',
+      tryAgain: 'Réessayer',
+      open: 'Ouvrir le brouillon',
+      translateTitle: 'Traduire avec l’IA',
+      translateIntro:
+        'Rédige les langues choisies à partir de cette version. Les versions publiées ne sont jamais remplacées.',
+      translate: 'Traduire',
+      translating: 'Traduction… environ une minute par langue.',
+      translated:
+        'Traductions rédigées en brouillon. Ouvrez chaque langue ci-dessus pour la vérifier et la publier.',
+      nothingToTranslate: 'Toutes les autres langues sont déjà publiées.',
+    },
     admin: {
       title: 'Articles du blog',
       intro:

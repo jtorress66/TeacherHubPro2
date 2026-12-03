@@ -24,6 +24,30 @@ export const blogPt: BlogMessages = {
       'ai-classroom': 'IA na sala de aula',
       schools: 'Escolas e redes de ensino',
     },
+    ai: {
+      title: 'Ajuda da IA',
+      intro:
+        'A IA faz o rascunho; você lê, edita e publica. Cada pedido custa alguns centavos e conta no orçamento mensal do assistente de negócios.',
+      suggest: 'Sugerir temas',
+      suggesting: 'Procurando temas…',
+      topicsTitle: 'Temas sugeridos',
+      draftThis: 'Fazer o rascunho',
+      ownTopic: 'Rascunho sobre um tema seu',
+      angle: 'O que o artigo deve abordar (opcional)',
+      draft: 'Rascunho com IA',
+      drafting: 'Escrevendo o rascunho… leva cerca de um minuto.',
+      failed: 'A IA não conseguiu terminar. Tente novamente.',
+      tryAgain: 'Tentar novamente',
+      open: 'Abrir o rascunho',
+      translateTitle: 'Traduzir com IA',
+      translateIntro:
+        'Faz rascunhos nos idiomas escolhidos a partir desta versão. Versões publicadas nunca são substituídas.',
+      translate: 'Traduzir',
+      translating: 'Traduzindo… leva cerca de um minuto por idioma.',
+      translated:
+        'Traduções prontas como rascunho. Abra cada idioma acima para revisar e publicar.',
+      nothingToTranslate: 'Todos os outros idiomas já estão publicados.',
+    },
     admin: {
       title: 'Artigos do blog',
       intro:

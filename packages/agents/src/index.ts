@@ -71,3 +71,12 @@ export {
   inventedNumbers,
   reviewBrief,
 } from './brief-writer/brief-writer.ts';
+export {
+  BlogPostAgent,
+  BlogTopicAgent,
+  BlogTranslationAgent,
+  blogPostSystemPrompt,
+  blogTopicSystemPrompt,
+  blogTranslationSystemPrompt,
+  localizeLinks,
+} from './blog-writer/blog-writers.ts';

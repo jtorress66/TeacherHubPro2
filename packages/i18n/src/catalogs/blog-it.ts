@@ -24,6 +24,30 @@ export const blogIt: BlogMessages = {
       'ai-classroom': 'IA in classe',
       schools: 'Scuole e distretti',
     },
+    ai: {
+      title: 'Aiuto IA',
+      intro:
+        'L’IA prepara una bozza; lei la legge, la modifica e la pubblica. Ogni richiesta costa pochi centesimi e conta nel budget mensile dell’assistente aziendale.',
+      suggest: 'Suggerisci argomenti',
+      suggesting: 'Ricerca di argomenti…',
+      topicsTitle: 'Argomenti suggeriti',
+      draftThis: 'Scrivi la bozza',
+      ownTopic: 'Una bozza su un suo argomento',
+      angle: 'Che cosa deve trattare l’articolo (facoltativo)',
+      draft: 'Bozza con IA',
+      drafting: 'Scrittura della bozza… circa un minuto.',
+      failed: 'L’IA non è riuscita a finire. Riprovi.',
+      tryAgain: 'Riprova',
+      open: 'Apri la bozza',
+      translateTitle: 'Traduci con IA',
+      translateIntro:
+        'Prepara bozze nelle lingue scelte a partire da questa versione. Le versioni pubblicate non vengono mai sostituite.',
+      translate: 'Traduci',
+      translating: 'Traduzione in corso… circa un minuto per lingua.',
+      translated:
+        'Traduzioni pronte come bozza. Apra ogni lingua qui sopra per controllarla e pubblicarla.',
+      nothingToTranslate: 'Tutte le altre lingue sono già pubblicate.',
+    },
     admin: {
       title: 'Articoli del blog',
       intro:
