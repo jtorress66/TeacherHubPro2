@@ -93,6 +93,10 @@ export const blogEn = {
       previewNotice: 'Preview: this is how the post will look. Only super admins can see it.',
       write: 'Write {language}',
       coverSaved: 'Cover saved.',
+      brandedCover:
+        'No photo yet, so this branded cover is used in every language, with the post’s title. Upload a photo to use it instead.',
+      removeCover: 'Remove photo',
+      coverRemoved: 'Photo removed. The branded cover is used again.',
       author: 'Author',
     },
   },

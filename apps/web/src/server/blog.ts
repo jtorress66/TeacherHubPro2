@@ -5,14 +5,23 @@ import type { PublishedPostItem } from '@thp/application';
 
 export const blogPath = (locale: Language, slug: string): string => `/${locale}/blog/${slug}`;
 
-/** A post's cover image, served only once a version is published (or to super admins). */
+/** A post's cover photo, served only once a version is published (or to super admins). */
 export const blogCoverPath = (postId: BlogPostId): string => `/api/blog-cover/${postId}`;
+
+/** The cover the site draws for a post without a photo, with the title in that language. */
+export const blogBrandedCoverPath = (postId: BlogPostId, locale: Language): string =>
+  `/api/blog-cover/${postId}/${locale}`;
+
+/** The post's cover in a language: its photo when it has one, otherwise the branded cover. */
+export const postCoverPath = (post: BlogPost, locale: Language): string =>
+  post.coverKey === null ? blogBrandedCoverPath(post.id, locale) : blogCoverPath(post.id);
 
 /** How search engines name each language; the Chinese pages are in simplified characters. */
 const hreflang = (locale: Language): string => (locale === 'zh' ? 'zh-Hans' : locale);
 
-const coverOf = (site: string, item: PublishedPostItem): string[] =>
-  item.post.coverKey === null ? [] : [`${site}${blogCoverPath(item.post.id)}`];
+const coverOf = (site: string, item: PublishedPostItem): string[] => [
+  `${site}${postCoverPath(item.post, item.translation.locale)}`,
+];
 
 /** The post page's metadata: its published languages only, and an article sharing card. */
 export function blogPostMetadata(
@@ -49,13 +58,12 @@ export function blogPostMetadata(
 /** schema.org BlogPosting data, for the post page's structured data. */
 export function articleData(site: string, item: PublishedPostItem) {
   const { post, translation } = item;
-  const images = coverOf(site, item);
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: translation.title,
     description: translation.description,
-    ...(images.length === 0 ? {} : { image: images }),
+    image: coverOf(site, item),
     datePublished: translation.publishedAt?.toISOString(),
     dateModified: translation.updatedAt.toISOString(),
     inLanguage: translation.locale,

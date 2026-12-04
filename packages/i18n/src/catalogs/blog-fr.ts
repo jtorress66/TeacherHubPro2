@@ -97,6 +97,11 @@ export const blogFr: BlogMessages = {
         'Aperçu : voici à quoi ressemblera l’article. Seuls les super-administrateurs le voient.',
       write: 'Rédiger en {language}',
       coverSaved: 'Couverture enregistrée.',
+      brandedCover:
+        'Pas encore de photo : cette couverture aux couleurs de la marque est utilisée dans chaque langue, avec le titre de l’article. Envoyez une photo pour l’utiliser à la place.',
+      removeCover: 'Retirer la photo',
+      coverRemoved:
+        'Photo retirée. La couverture aux couleurs de la marque est de nouveau utilisée.',
       author: 'Auteur',
     },
   },

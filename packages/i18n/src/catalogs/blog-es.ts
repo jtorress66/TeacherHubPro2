@@ -96,6 +96,10 @@ export const blogEs: BlogMessages = {
         'Vista previa: así se verá la publicación. Solo los superadministradores pueden verla.',
       write: 'Escribir en {language}',
       coverSaved: 'Portada guardada.',
+      brandedCover:
+        'Todavía no hay foto, así que se usa esta portada de la marca en cada idioma, con el título de la entrada. Suba una foto para usarla en su lugar.',
+      removeCover: 'Quitar foto',
+      coverRemoved: 'Foto quitada. Se vuelve a usar la portada de la marca.',
       author: 'Autor',
     },
   },

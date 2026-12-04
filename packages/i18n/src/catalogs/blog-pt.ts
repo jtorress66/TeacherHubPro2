@@ -95,6 +95,10 @@ export const blogPt: BlogMessages = {
       previewNotice: 'Prévia: é assim que o artigo vai ficar. Só superadministradores podem vê-la.',
       write: 'Escrever em {language}',
       coverSaved: 'Capa salva.',
+      brandedCover:
+        'Ainda não há foto, então esta capa da marca é usada em cada idioma, com o título do artigo. Envie uma foto para usá-la no lugar.',
+      removeCover: 'Remover foto',
+      coverRemoved: 'Foto removida. A capa da marca volta a ser usada.',
       author: 'Autor',
     },
   },

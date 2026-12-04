@@ -226,6 +226,31 @@ export class UploadBlogCover {
   }
 }
 
+/** Takes the cover photo off a post, and its description, so the branded cover is used again. */
+export class RemoveBlogCover {
+  constructor(private readonly deps: BlogDeps & { readonly files: FileStore }) {}
+
+  async execute(input: {
+    actor: User;
+    postId: BlogPostId;
+  }): Promise<Result<BlogPost, UseCaseError>> {
+    const allowed = requireSuperAdmin(input.actor);
+    if (!allowed.ok) return allowed;
+    const post = await findPost(this.deps.blogPosts, input.postId);
+    if (!post.ok) return post;
+    const photo = post.value.coverKey;
+    if (photo === null) return post;
+    const saved: BlogPost = {
+      ...post.value,
+      coverKey: null,
+      translations: post.value.translations.map((t) => ({ ...t, coverAlt: '' })),
+    };
+    await this.deps.blogPosts.save(saved);
+    await this.deps.files.delete(photo);
+    return ok(saved);
+  }
+}
+
 export class DeleteBlogPost {
   constructor(private readonly deps: BlogDeps & { readonly files: FileStore }) {}
 
@@ -352,5 +377,32 @@ export class GetBlogCover {
     if (!isPublic && !isEditor) return fail('not_found');
     const file = await this.deps.files.get(post.coverKey);
     return file.ok ? ok(file.value) : fail('not_found');
+  }
+}
+
+/** What a post's branded cover shows in one language: its title and topic. */
+export interface BrandedCoverText {
+  readonly title: string;
+  readonly category: BlogCategory;
+}
+
+/**
+ * The text for the cover drawn when a post has no photo: public once that language version is
+ * published; super admins see a draft's too.
+ */
+export class GetBrandedCover {
+  constructor(private readonly deps: BlogDeps) {}
+
+  async execute(input: {
+    postId: BlogPostId;
+    locale: Language;
+    actor: User | null;
+  }): Promise<Result<BrandedCoverText, UseCaseError>> {
+    const post = await this.deps.blogPosts.findById(input.postId);
+    const translation = post?.translations.find((t) => t.locale === input.locale);
+    if (post == null || translation === undefined) return fail('not_found');
+    const isEditor = input.actor !== null && requireSuperAdmin(input.actor).ok;
+    if (translation.status !== 'published' && !isEditor) return fail('not_found');
+    return ok({ title: translation.title, category: post.category });
   }
 }

@@ -15,9 +15,11 @@ import {
   DeleteBlogPost,
   GetBlogCover,
   GetBlogPostForEditor,
+  GetBrandedCover,
   GetPublishedPost,
   ListBlogPostsForEditors,
   ListPublishedPosts,
+  RemoveBlogCover,
   SaveBlogPost,
   SetBlogPublished,
   UploadBlogCover,
@@ -51,6 +53,8 @@ const setup = () => {
     published: new ListPublishedPosts(deps),
     read: new GetPublishedPost(deps),
     coverFile: new GetBlogCover(deps),
+    removeCover: new RemoveBlogCover(deps),
+    branded: new GetBrandedCover(deps),
   };
 };
 
@@ -242,6 +246,87 @@ describe('cover images', () => {
     });
     await world.publish.execute({ actor: owner, postId: post.id, locale: 'en', published: true });
     expect((await world.coverFile.execute({ postId: post.id, actor: null })).ok).toBe(true);
+  });
+});
+
+describe('removing a cover photo (super admins only)', () => {
+  it('deletes the photo and its description, so the branded cover is used again', async () => {
+    const world = setup();
+    const post = await completePost(world);
+    await world.save.execute({
+      actor: owner,
+      postId: post.id,
+      category: 'lesson-planning',
+      text: { ...(post.translations[0] ?? never()), coverAlt: 'A teacher planning at a desk' },
+    });
+    const covered = unwrap(
+      await world.cover.execute({ actor: owner, postId: post.id, bytes: picture.bytes }),
+    );
+    const removed = unwrap(await world.removeCover.execute({ actor: owner, postId: post.id }));
+    expect(removed.coverKey).toBeNull();
+    expect(removed.translations.map((t) => t.coverAlt)).toEqual(['']);
+    expect((await world.deps.files.get(covered.coverKey ?? '')).ok).toBe(false);
+    const stored = unwrap(await world.edit.execute({ actor: owner, postId: post.id }));
+    expect(stored.coverKey).toBeNull();
+  });
+
+  it('leaves a post without a photo as it is', async () => {
+    const world = setup();
+    const post = await completePost(world);
+    const same = unwrap(await world.removeCover.execute({ actor: owner, postId: post.id }));
+    expect(same).toEqual(post);
+  });
+
+  it('refuses everyone else, and keeps their photo', async () => {
+    const world = setup();
+    const post = await completePost(world);
+    const covered = unwrap(
+      await world.cover.execute({ actor: owner, postId: post.id, bytes: picture.bytes }),
+    );
+    expect(await world.removeCover.execute({ actor: teacher, postId: post.id })).toEqual({
+      ok: false,
+      error: { code: 'forbidden' },
+    });
+    expect((await world.deps.files.get(covered.coverKey ?? '')).ok).toBe(true);
+  });
+});
+
+describe('the branded cover (drawn when a post has no photo)', () => {
+  it('gives the title and topic of a published language version to everyone', async () => {
+    const world = setup();
+    const post = await completePost(world);
+    await world.publish.execute({ actor: owner, postId: post.id, locale: 'en', published: true });
+    expect(
+      unwrap(await world.branded.execute({ postId: post.id, locale: 'en', actor: null })),
+    ).toEqual({ title: 'Lesson plans in Spanish', category: 'lesson-planning' });
+  });
+
+  it('shows a draft version only to super admins', async () => {
+    const world = setup();
+    const post = await completePost(world);
+    const notFound = { ok: false, error: { code: 'not_found' } };
+    expect(await world.branded.execute({ postId: post.id, locale: 'en', actor: null })).toEqual(
+      notFound,
+    );
+    expect(await world.branded.execute({ postId: post.id, locale: 'en', actor: teacher })).toEqual(
+      notFound,
+    );
+    expect(
+      unwrap(await world.branded.execute({ postId: post.id, locale: 'en', actor: owner })).title,
+    ).toBe('Lesson plans in Spanish');
+  });
+
+  it('has nothing for a language the post is not written in, or a missing post', async () => {
+    const world = setup();
+    const post = await completePost(world);
+    await world.publish.execute({ actor: owner, postId: post.id, locale: 'en', published: true });
+    expect((await world.branded.execute({ postId: post.id, locale: 'es', actor: owner })).ok).toBe(
+      false,
+    );
+    expect(
+      (await world.branded.execute({ postId: 'missing' as BlogPostId, locale: 'en', actor: owner }))
+        .ok,
+    ).toBe(false);
   });
 });
 

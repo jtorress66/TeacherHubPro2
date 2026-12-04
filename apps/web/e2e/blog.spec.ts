@@ -8,7 +8,7 @@ import { signUp, structuredData, uniqueEmail } from './helpers.ts';
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations;
 
-const cover = {
+const coverPhoto = {
   name: 'classroom.png',
   mimeType: 'image/png',
   buffer: Buffer.from(
@@ -70,7 +70,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(write.getByRole('status')).toHaveText(t('blog.admin.saved'));
     const slug = await write.getByLabel(t('blog.admin.slug')).inputValue();
     const coverForm = page.getByRole('form', { name: t('blog.admin.cover') });
-    await coverForm.getByLabel(t('blog.admin.cover')).setInputFiles(cover);
+    await coverForm.getByLabel(t('blog.admin.cover')).setInputFiles(coverPhoto);
     await coverForm.getByRole('button', { name: t('blog.admin.uploadCover') }).click();
     await expect(coverForm.getByRole('status')).toHaveText(t('blog.admin.coverSaved'));
     await page
@@ -171,6 +171,79 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(coverForm.getByRole('status')).toHaveText(t('blog.admin.coverSaved'), {
       timeout: 15_000,
     });
+  });
+
+  test(`a post without a photo gets a branded cover in its language; a photo replaces it until removed (${locale})`, async ({
+    page,
+    request,
+  }) => {
+    test.setTimeout(120_000);
+    await makeSuperAdmin(await signUp(page, locale, uniqueEmail('editor')));
+    const title = `Branded ${randomUUID().slice(0, 8)}`;
+    await page.goto(`/${locale}/app/super-admin/blog`);
+    const start = page.getByRole('form', { name: t('blog.admin.newPost') });
+    await start.getByLabel(t('blog.admin.language')).selectOption(locale);
+    await start.getByLabel(t('blog.admin.postTitle')).fill(title);
+    await start.getByRole('button', { name: t('blog.admin.create') }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title, { timeout: 15_000 });
+    const postId = /\/blog\/([^/?]+)/u.exec(page.url())?.[1] ?? '';
+    const branded = `/api/blog-cover/${postId}/${locale}`;
+
+    // No photo: the editor shows the branded cover and says it is used.
+    const coverSection = page.getByRole('region', { name: t('blog.admin.cover') });
+    await expect(coverSection.getByText(t('blog.admin.brandedCover'))).toBeVisible();
+    await expect(coverSection.locator('img')).toHaveAttribute('src', branded);
+    const preview = await page.request.get(branded);
+    expect(preview.status()).toBe(200);
+    expect(preview.headers()['content-type']).toBe('image/png');
+    // A draft's cover is for super admins only.
+    expect((await request.get(branded)).status()).toBe(404);
+
+    // Published without a photo or its description, readers and link previews get the branded cover.
+    const write = page.getByRole('form', {
+      name: t('blog.admin.write', { language: localeInfo[locale].nativeName }),
+    });
+    await write
+      .getByLabel(t('blog.admin.description'))
+      .fill('How to plan a week of lessons around the standards, one day at a time.');
+    await write.getByLabel(t('blog.admin.body')).fill(body);
+    await write.getByRole('button', { name: t('blog.admin.save') }).click();
+    await expect(write.getByRole('status')).toHaveText(t('blog.admin.saved'));
+    const slug = await write.getByLabel(t('blog.admin.slug')).inputValue();
+    await page
+      .getByRole('form', { name: t('blog.admin.publish') })
+      .getByRole('button', { name: t('blog.admin.publish') })
+      .click();
+    await expect(
+      page.getByRole('status').filter({ hasText: t('blog.admin.publishedNotice') }),
+    ).toBeVisible();
+    const cover = await request.get(branded);
+    expect(cover.status()).toBe(200);
+    expect(cover.headers()['content-type']).toBe('image/png');
+    expect((await request.get(`/api/blog-cover/${postId}/${other}`)).status()).toBe(404);
+    const reader = await page.context().browser()?.newPage();
+    if (reader === undefined) throw new Error('no browser');
+    await reader.goto(`/${locale}/blog/${slug}`);
+    await expect(reader.locator('img.blog-cover')).toHaveAttribute('src', branded);
+    await expect(reader.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      new RegExp(`${branded}$`),
+    );
+    await reader.close();
+
+    // A photo replaces it, and removing the photo brings it back.
+    const coverForm = page.getByRole('form', { name: t('blog.admin.cover') });
+    await coverForm.getByLabel(t('blog.admin.cover')).setInputFiles(coverPhoto);
+    await coverForm.getByRole('button', { name: t('blog.admin.uploadCover') }).click();
+    await expect(coverForm.getByRole('status')).toHaveText(t('blog.admin.coverSaved'));
+    await expect(coverSection.getByText(t('blog.admin.brandedCover'))).toBeHidden();
+    await expect(coverSection.locator('img')).toHaveAttribute('src', `/api/blog-cover/${postId}`);
+    const remove = page.getByRole('form', { name: t('blog.admin.removeCover') });
+    await remove.getByRole('button', { name: t('blog.admin.removeCover') }).click();
+    await expect(remove.getByRole('status')).toHaveText(t('blog.admin.coverRemoved'));
+    await expect(coverSection.getByText(t('blog.admin.brandedCover'))).toBeVisible();
+    await expect(remove.getByRole('button')).toHaveCount(0);
+    expect((await request.get(`/api/blog-cover/${postId}`)).status()).toBe(404);
   });
 
   test(`a teacher cannot open the blog editor (${locale})`, async ({ page }) => {

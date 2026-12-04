@@ -96,6 +96,10 @@ export const blogDe: BlogMessages = {
       previewNotice: 'Vorschau: So wird der Beitrag aussehen. Nur Super-Admins können sie sehen.',
       write: 'Auf {language} schreiben',
       coverSaved: 'Titelbild gespeichert.',
+      brandedCover:
+        'Noch kein Foto: Dieses Titelbild im Markendesign wird in jeder Sprache mit dem Titel des Beitrags verwendet. Laden Sie ein Foto hoch, um es stattdessen zu verwenden.',
+      removeCover: 'Foto entfernen',
+      coverRemoved: 'Foto entfernt. Das Titelbild im Markendesign wird wieder verwendet.',
       author: 'Autor',
     },
   },

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { aBlogPost, aBlogTranslation } from '@thp/testing';
 import {
   articleData,
+  blogBrandedCoverPath,
   blogCoverPath,
   blogPostMetadata,
   blogRss,
@@ -58,9 +59,12 @@ describe('a blog post for search engines', () => {
     });
   });
 
-  it('has no image when the post has no cover', () => {
+  it('uses the branded cover in the post’s language when the post has no photo', () => {
     const plain = { post: { ...post, coverKey: null }, translation };
-    expect(articleData(site, plain)).not.toHaveProperty('image');
+    const branded = `${site}/api/blog-cover/${post.id}/en`;
+    expect(blogBrandedCoverPath(post.id, 'en')).toBe(`/api/blog-cover/${post.id}/en`);
+    expect(articleData(site, plain)).toMatchObject({ image: [branded] });
+    expect(blogPostMetadata(site, plain, []).openGraph.images).toEqual([branded]);
   });
 });
 
