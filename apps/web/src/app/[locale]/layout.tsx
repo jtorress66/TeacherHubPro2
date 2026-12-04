@@ -20,7 +20,12 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = createTranslator(locale);
-  return { title: t('app.name'), description: t('home.tagline') };
+  return {
+    title: t('app.name'),
+    description: t('home.tagline'),
+    // Proves to Bing Webmaster Tools that the site is ours (public by design, not a secret).
+    verification: { other: { 'msvalidate.01': 'BBD44B08BA0082D76BB72B4B11B0DE39' } },
+  };
 }
 
 export default async function LocaleLayout({

@@ -16,6 +16,16 @@ test.describe('home page languages', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
+  test('the home page carries Bing Webmaster Tools’ ownership code, which / leads to', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('meta[name="msvalidate.01"]')).toHaveAttribute(
+      'content',
+      'BBD44B08BA0082D76BB72B4B11B0DE39',
+    );
+  });
+
   test('/ redirects to /en with no preferences', async ({ page }) => {
     await page.goto('/');
 
