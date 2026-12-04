@@ -21,6 +21,7 @@ export const businessEn = {
     target_leads: 'Leads',
     target_schools: 'Schools',
     target_users: 'Users',
+    target_blog: 'Blog posts',
     cost: 'AI cost: {cost}',
     history: 'Earlier briefs',
     emailSubject: 'Your TeacherHubPro morning brief, {day}',

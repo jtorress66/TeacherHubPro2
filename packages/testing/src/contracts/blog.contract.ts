@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { BlogPost, BlogPostId, BlogTranslation, Language } from '@thp/domain';
-import type { BlogPostRepository } from '@thp/ports';
+import {
+  defaultBlogPlan,
+  type BlogPost,
+  type BlogPostId,
+  type BlogTranslation,
+  type Language,
+  type LocalDate,
+} from '@thp/domain';
+import type { BlogPlanRepository, BlogPostRepository } from '@thp/ports';
 
 const day = (n: number) => new Date(Date.UTC(2026, 11, n, 12));
 
@@ -25,6 +32,8 @@ export const aBlogPost = (overrides: Partial<BlogPost> = {}): BlogPost => ({
   coverKey: null,
   author: 'Juan Torres',
   createdAt: day(1),
+  origin: 'editor',
+  scheduledFor: null,
   translations: [aBlogTranslation()],
   ...overrides,
 });
@@ -48,6 +57,18 @@ export function blogPostRepositoryContract(
       const english = { ...post, translations: [aBlogTranslation({ title: 'New title' })] };
       await posts.save(english);
       expect(await posts.findById(post.id)).toEqual(english);
+    });
+
+    it('keeps who started a post and when it is scheduled to go out', async () => {
+      const posts = await make();
+      const post = aBlogPost({
+        origin: 'assistant',
+        scheduledFor: new Date('2026-12-08T11:00:00Z'),
+      });
+      await posts.save(post);
+      expect(await posts.findById(post.id)).toEqual(post);
+      await posts.save({ ...post, scheduledFor: null });
+      expect((await posts.findById(post.id))?.scheduledFor).toBeNull();
     });
 
     it('finds a published version by its language and address, never a draft', async () => {
@@ -117,6 +138,55 @@ export function blogPostRepositoryContract(
       await posts.delete('post-1' as BlogPostId);
       expect(await posts.findById('post-1' as BlogPostId)).toBeNull();
       expect(await posts.slugInUse('en', 'lesson-plans-in-spanish', null)).toBe(false);
+    });
+  });
+}
+
+export function blogPlanRepositoryContract(
+  name: string,
+  make: () => Promise<BlogPlanRepository>,
+): void {
+  describe(`${name} (BlogPlanRepository contract)`, () => {
+    const today = '2026-12-03' as LocalDate;
+
+    it('is the default plan, never filled, until one is saved', async () => {
+      const plans = await make();
+      expect(await plans.get()).toEqual({
+        ...defaultBlogPlan,
+        lastFilledDay: null,
+        fillRequested: false,
+      });
+    });
+
+    it('keeps the saved plan, and keeps the day it was filled when the plan changes', async () => {
+      const plans = await make();
+      const plan = {
+        enabled: true,
+        days: ['Mon', 'Wed'] as const,
+        hour: 9,
+        language: 'es' as const,
+        translateTo: ['en', 'fr'] as const,
+      };
+      await plans.save(plan);
+      expect(await plans.claimFill(today)).toBe(true);
+      await plans.save({ ...plan, hour: 10 });
+      expect(await plans.get()).toEqual({
+        ...plan,
+        hour: 10,
+        lastFilledDay: today,
+        fillRequested: false,
+      });
+    });
+
+    it('lets the week be filled once a day, and again when asked', async () => {
+      const plans = await make();
+      expect(await plans.claimFill(today)).toBe(true);
+      expect(await plans.claimFill(today)).toBe(false);
+      await plans.requestFill();
+      expect((await plans.get()).fillRequested).toBe(true);
+      expect(await plans.claimFill(today)).toBe(true);
+      expect(await plans.claimFill(today)).toBe(false);
+      expect(await plans.claimFill('2026-12-04' as LocalDate)).toBe(true);
     });
   });
 }

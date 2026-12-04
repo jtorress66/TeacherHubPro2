@@ -16,7 +16,7 @@ export const briefStatuses = ['requested', 'writing', 'ready', 'failed'] as cons
 export type BriefStatus = (typeof briefStatuses)[number];
 
 /** Where a suggested action is done, as a super admin page. */
-export const briefTargets = ['leads', 'schools', 'users'] as const;
+export const briefTargets = ['leads', 'schools', 'users', 'blog'] as const;
 export type BriefTarget = (typeof briefTargets)[number];
 
 export interface BriefAction {

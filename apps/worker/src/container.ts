@@ -76,7 +76,10 @@ import {
   SweepStaleJobs,
   LtiGradeSendHandler,
   RunDailyBrief,
+  BlogAutoPostHandler,
   BlogDraftHandler,
+  FillBlogQueue,
+  PublishDueBlogPosts,
   BlogTopicsHandler,
   BlogTranslateHandler,
   type JobHandler,
@@ -214,6 +217,7 @@ export function createJobRunner(
     new BlogTopicsHandler(blogDeps),
     new BlogDraftHandler(blogDeps),
     new BlogTranslateHandler(blogDeps),
+    new BlogAutoPostHandler(blogDeps),
     new LessonPlanDraftHandler({
       drafter: new LessonPlanner(model),
       curriculumGuides: repos.curriculumGuides,
@@ -302,6 +306,18 @@ export function createJobRunner(
     capCents: businessCapCents,
     appUrl: mail.appUrl,
   });
+  // The blog's content plan: approved posts go out when their slot comes, and once a day (or
+  // when a super admin asks) the assistant starts drafting the posts missing from the week.
+  const publishDuePosts = new PublishDueBlogPosts({ blogPosts: repos.blogPosts, clock });
+  const fillBlogQueue = new FillBlogQueue({
+    blogPosts: repos.blogPosts,
+    blogPlans: repos.blogPlans,
+    jobs,
+    userDirectory: repos.userDirectory,
+    aiSpend: repos.aiSpend,
+    clock,
+    capCents: businessCapCents,
+  });
   const runChat = new RunNextChatTurn({ ...repos, chatbot: new ChatbotAgent(model) });
   const sweepChats = new SweepOldChats({ chatSessions: repos.chatSessions, clock });
   const deleteSchools = new DeleteDueSchools({ ...repos, clock });
@@ -317,7 +333,7 @@ export function createJobRunner(
     },
     /**
      * Once a minute: stale jobs, old chats, schools whose deletion hold is over, sample schools
-     * that have ended, applications past their keeping time, trial reminders (each goes out once, when mail reaches people), then the day's business brief.
+     * that have ended, applications past their keeping time, trial reminders (each goes out once, when mail reaches people), the day's business brief, then the blog's scheduled posts and the assistant's week of drafts.
      */
     housekeeping: async () => {
       const swept = await sweep.execute();
@@ -328,6 +344,8 @@ export function createJobRunner(
       if (mail.delivers) await reminders.execute();
       // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).
       await dailyBrief.execute();
+      await publishDuePosts.execute();
+      await fillBlogQueue.execute();
       return swept;
     },
     close: () => db.destroy(),

@@ -739,6 +739,7 @@ export {
   type PublishedPostPage,
 } from './blog/blog.ts';
 export {
+  BlogAutoPostHandler,
   BlogDraftHandler,
   BlogTopicsHandler,
   BlogTranslateHandler,
@@ -746,3 +747,13 @@ export {
   StartBlogTopics,
   StartBlogTranslation,
 } from './blog/blog-ai.ts';
+export {
+  FillBlogQueue,
+  GetBlogPlan,
+  PublishDueBlogPosts,
+  RequestBlogFill,
+  SaveBlogPlan,
+  ScheduleBlogPost,
+  UnscheduleBlogPost,
+  type BlogPlanPage,
+} from './blog/blog-plan.ts';

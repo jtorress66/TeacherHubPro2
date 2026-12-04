@@ -41,9 +41,15 @@ export interface BlogTranslation extends BlogText {
   readonly updatedAt: Date;
 }
 
+/** Who started a post: a super admin, or the assistant keeping the content plan's week ready. */
+export type BlogOrigin = 'editor' | 'assistant';
+
 export interface BlogPost {
   readonly id: BlogPostId;
   readonly category: BlogCategory;
+  readonly origin: BlogOrigin;
+  /** When an approved post goes out (its unpublished versions); null when not scheduled. */
+  readonly scheduledFor: Date | null;
   /** The cover image's file key, or null. */
   readonly coverKey: string | null;
   /** Shown as the byline. */

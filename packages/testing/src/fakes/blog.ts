@@ -1,5 +1,17 @@
-import type { BlogPost, BlogPostId, Language } from '@thp/domain';
-import type { BlogPostRepository, PublishedPostQuery } from '@thp/ports';
+import {
+  defaultBlogPlan,
+  type BlogPlan,
+  type BlogPost,
+  type BlogPostId,
+  type Language,
+  type LocalDate,
+} from '@thp/domain';
+import type {
+  BlogPlanRepository,
+  BlogPostRepository,
+  PublishedPostQuery,
+  StoredBlogPlan,
+} from '@thp/ports';
 
 const publishedIn = (post: BlogPost, locale: Language) =>
   post.translations.find((t) => t.locale === locale && t.status === 'published');
@@ -52,5 +64,29 @@ export class InMemoryBlogPostRepository implements BlogPostRepository {
   delete(id: BlogPostId) {
     this.posts.delete(id);
     return Promise.resolve();
+  }
+}
+
+export class InMemoryBlogPlanRepository implements BlogPlanRepository {
+  private plan: StoredBlogPlan = { ...defaultBlogPlan, lastFilledDay: null, fillRequested: false };
+
+  get() {
+    return Promise.resolve(this.plan);
+  }
+
+  save(plan: BlogPlan) {
+    this.plan = { ...this.plan, ...plan };
+    return Promise.resolve();
+  }
+
+  requestFill() {
+    this.plan = { ...this.plan, fillRequested: true };
+    return Promise.resolve();
+  }
+
+  claimFill(day: LocalDate) {
+    if (this.plan.lastFilledDay === day && !this.plan.fillRequested) return Promise.resolve(false);
+    this.plan = { ...this.plan, lastFilledDay: day, fillRequested: false };
+    return Promise.resolve(true);
   }
 }

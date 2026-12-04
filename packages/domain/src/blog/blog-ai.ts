@@ -9,6 +9,8 @@ export const blogJobKinds = {
   topics: 'blog.topics',
   draft: 'blog.draft',
   translate: 'blog.translate',
+  /** The content plan's assistant: a topic, a draft and its translations in one go. */
+  auto: 'blog.auto',
 } as const;
 
 /** A topic the AI suggests: a working title, the angle it takes, and its category. */

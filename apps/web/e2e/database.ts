@@ -112,3 +112,34 @@ export async function clearBusinessBriefs(): Promise<void> {
     await db.destroy();
   }
 }
+
+/**
+ * Test-only: the blog's content plan back to its default (off), and the assistant's drafts and
+ * scheduled posts removed, so a test starts with an empty week.
+ */
+export async function resetBlogPlan(): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    await db.deleteFrom('blog_plan').execute();
+    await db
+      .deleteFrom('blog_posts')
+      .where((eb) => eb.or([eb('origin', '=', 'assistant'), eb('scheduled_for', 'is not', null)]))
+      .execute();
+  } finally {
+    await db.destroy();
+  }
+}
+
+/** Test-only: a scheduled post's time has come, so the worker publishes it at its next round. */
+export async function makeScheduledPostDue(postId: string): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    await db
+      .updateTable('blog_posts')
+      .set({ scheduled_for: new Date(Date.now() - 60_000) })
+      .where('id', '=', postId)
+      .execute();
+  } finally {
+    await db.destroy();
+  }
+}

@@ -107,4 +107,17 @@ describe('inventedNumbers', () => {
     expect(inventedNumbers(['3 sign-ups in 24 hours, 12 in 7 days'], request.snapshot)).toEqual([]);
     expect(inventedNumbers(['Revenue grew 40%, 250 visits'], request.snapshot)).toEqual(['250']);
   });
+
+  it('knows the blog’s numbers: drafts waiting and when the next post goes out', () => {
+    const snapshot = {
+      ...request.snapshot,
+      blog: { draftsWaiting: 3, nextPostAt: '2026-12-08 07:00' },
+    };
+    expect(
+      inventedNumbers(['3 blog drafts wait; the next post goes out at 07:00 on the 8th'], snapshot),
+    ).toEqual([]);
+    expect(
+      inventedNumbers(['3 blog drafts wait; the next goes out 2026-12-08 07:00'], snapshot),
+    ).toEqual([]);
+  });
 });

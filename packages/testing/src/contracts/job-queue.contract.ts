@@ -27,6 +27,19 @@ export function jobQueueContract(name: string, make: () => JobQueue): void {
       });
     });
 
+    it('counts the queued and running jobs of a kind, not finished ones', async () => {
+      const queue = make();
+      const done = await queue.enqueue(newJob('blog.auto'));
+      await queue.enqueue(newJob('blog.auto'));
+      await queue.enqueue(newJob('blog.auto'));
+      await queue.enqueue(newJob());
+      await queue.claimNext(['blog.auto']);
+      await queue.complete(done.id, null);
+      expect(await queue.countUnfinished('blog.auto')).toBe(2);
+      expect(await queue.countUnfinished('lesson_plan')).toBe(1);
+      expect(await queue.countUnfinished('speech')).toBe(0);
+    });
+
     it('keeps the progress a running job reports, for its owner to read', async () => {
       const queue = make();
       const job = await queue.enqueue(newJob());

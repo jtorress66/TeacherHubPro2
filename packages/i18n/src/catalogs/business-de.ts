@@ -24,6 +24,7 @@ export const businessDe: BusinessMessages = {
     target_leads: 'Interessenten',
     target_schools: 'Schulen',
     target_users: 'Benutzer',
+    target_blog: 'Blogbeiträge',
     cost: 'KI-Kosten: {cost}',
     history: 'Frühere Übersichten',
     emailSubject: 'Ihre TeacherHubPro-Morgenübersicht, {day}',

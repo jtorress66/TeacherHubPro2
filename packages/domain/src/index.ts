@@ -157,6 +157,7 @@ export * from './business/business.ts';
 export * from './blog/blog.ts';
 export * from './blog/blog-ai.ts';
 export * from './blog/branded-cover.ts';
+export * from './blog/blog-plan.ts';
 export * from './standards/puerto-rico.ts';
 export * from './standards/standard-info.ts';
 export * from './security/audit-event.ts';

@@ -875,6 +875,19 @@ export interface BlogPostsTable {
   cover_key: string | null;
   author: string;
   created_at: Date;
+  origin: ColumnType<string, string | undefined, string>;
+  scheduled_for: Date | null;
+}
+
+export interface BlogPlanTable {
+  id: number;
+  enabled: boolean;
+  days: string[];
+  hour: number;
+  language: string;
+  translate_to: string[];
+  last_filled_day: string | null;
+  fill_requested: ColumnType<boolean, boolean | undefined, boolean>;
 }
 
 export interface BlogTranslationsTable {
@@ -893,6 +906,7 @@ export interface BlogTranslationsTable {
 export interface Database {
   blog_posts: BlogPostsTable;
   blog_translations: BlogTranslationsTable;
+  blog_plan: BlogPlanTable;
   business_briefs: BusinessBriefsTable;
   ai_spend: AiSpendTable;
   schools: SchoolsTable;

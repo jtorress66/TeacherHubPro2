@@ -88,6 +88,8 @@ export class CreateBlogPost {
       coverKey: null,
       author: input.actor.name,
       createdAt: now,
+      origin: 'editor',
+      scheduledFor: null,
       translations: [
         {
           locale: input.locale,

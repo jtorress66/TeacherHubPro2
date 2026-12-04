@@ -213,6 +213,11 @@ import {
   DeleteBlogPost,
   GetBlogCover,
   GetBrandedCover,
+  GetBlogPlan,
+  SaveBlogPlan,
+  RequestBlogFill,
+  ScheduleBlogPost,
+  UnscheduleBlogPost,
   GetBlogPostForEditor,
   GetPublishedPost,
   ListBlogPostsForEditors,
@@ -630,6 +635,11 @@ export interface AppContainer {
     readonly startTopics: StartBlogTopics;
     readonly startDraft: StartBlogDraft;
     readonly startTranslation: StartBlogTranslation;
+    readonly getPlan: GetBlogPlan;
+    readonly savePlan: SaveBlogPlan;
+    readonly requestFill: RequestBlogFill;
+    readonly schedule: ScheduleBlogPost;
+    readonly unschedule: UnscheduleBlogPost;
   };
   readonly listSchools: ListSchools;
   readonly createSchool: CreateSchool;
@@ -1264,6 +1274,11 @@ export function createAppContainer(
       startTopics: new StartBlogTopics({ ...deps, capCents: config.businessCapCents }),
       startDraft: new StartBlogDraft({ ...deps, capCents: config.businessCapCents }),
       startTranslation: new StartBlogTranslation({ ...deps, capCents: config.businessCapCents }),
+      getPlan: new GetBlogPlan(deps),
+      savePlan: new SaveBlogPlan(deps),
+      requestFill: new RequestBlogFill(deps),
+      schedule: new ScheduleBlogPost(deps),
+      unschedule: new UnscheduleBlogPost(deps),
     },
     listSchools: new ListSchools(deps),
     createSchool: new CreateSchool(deps),

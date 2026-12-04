@@ -41,6 +41,15 @@ export interface BusinessSnapshot {
   readonly newLeads: readonly BriefLead[];
   /** What website visitors asked Chat with Ed in the last day, contact details removed, at most 20. */
   readonly chatQuestions: readonly string[];
+  readonly blog: BriefBlog;
+}
+
+/** The blog's content plan at a glance. */
+export interface BriefBlog {
+  /** The assistant's drafts no one has approved yet. */
+  readonly draftsWaiting: number;
+  /** When the next approved post goes out, "YYYY-MM-DD HH:MM" in Puerto Rico time, or null. */
+  readonly nextPostAt: string | null;
 }
 
 /** Reads the platform's numbers for the brief; only the business assistant's use cases call it. */
@@ -64,7 +73,11 @@ export interface BusinessBriefRepository {
   claim(day: LocalDate, now: Date): Promise<boolean>;
   finish(
     day: LocalDate,
-    brief: { readonly summary: string; readonly actions: readonly BriefAction[]; readonly costMicros: number },
+    brief: {
+      readonly summary: string;
+      readonly actions: readonly BriefAction[];
+      readonly costMicros: number;
+    },
     now: Date,
   ): Promise<void>;
   fail(day: LocalDate, costMicros: number, now: Date): Promise<void>;

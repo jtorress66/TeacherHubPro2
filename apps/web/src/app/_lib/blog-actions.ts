@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { isLanguage, type BlogPostId, type Language } from '@thp/domain';
 import { createTranslator, isLocale, type Locale, type MessageKey } from '@thp/i18n';
+import type { UseCaseError } from '@thp/application';
 import { getAppContainer } from '../../container.ts';
 import { formErrors, rejectedForm } from '../../server/error-messages.ts';
 import { submittedValues, type SubmittedValues } from '../../server/form-values.ts';
@@ -13,7 +14,16 @@ export interface BlogFormState {
   readonly values?: SubmittedValues;
   readonly errors?: Readonly<Record<string, string>>;
   /** What the last action did, for its status line. */
-  readonly notice?: 'saved' | 'published' | 'unpublished' | 'coverSaved' | 'coverRemoved';
+  readonly notice?:
+    | 'saved'
+    | 'published'
+    | 'unpublished'
+    | 'coverSaved'
+    | 'coverRemoved'
+    | 'planSaved'
+    | 'fillRequested'
+    | 'scheduled'
+    | 'unscheduled';
   /** Changes after each success so the form can show it again. */
   readonly version?: number;
 }
@@ -88,7 +98,22 @@ const problems: Readonly<Record<string, MessageKey>> = {
   description: 'blog.admin.problem_description',
   body: 'blog.admin.problem_body',
   coverAlt: 'blog.admin.problem_coverAlt',
+  status: 'blog.plan.problem_status',
 };
+
+/** The pages that show posts: the editors' list and the public blog. */
+const blogPaths = (locale: Locale) => {
+  revalidatePath(`/${locale}/app/super-admin/blog`, 'layout');
+  revalidatePath(`/${locale}/blog`, 'layout');
+};
+
+/** What stops a version going out, in words: the publish rules, or the use case's errors. */
+function problemMessage(error: UseCaseError, locale: Locale): string {
+  const problem = 'field' in error ? problems[error.field] : undefined;
+  return problem === undefined
+    ? Object.values(formErrors(error, locale)).join(' ')
+    : createTranslator(locale)(problem);
+}
 
 /** Publishes or unpublishes one language version, saying what is missing when it cannot. */
 export async function publishBlogAction(
@@ -103,16 +128,8 @@ export async function publishBlogAction(
     locale: languageOf(data, locale),
     published,
   });
-  if (!done.ok) {
-    const field = 'field' in done.error ? done.error.field : '';
-    const problem = problems[field];
-    if (problem !== undefined) {
-      return { errors: { form: createTranslator(locale)(problem) } };
-    }
-    return { errors: { form: Object.values(formErrors(done.error, locale)).join(' ') } };
-  }
-  revalidatePath(`/${locale}/app/super-admin/blog`, 'layout');
-  revalidatePath(`/${locale}/blog`, 'layout');
+  if (!done.ok) return { errors: { form: problemMessage(done.error, locale) } };
+  blogPaths(locale);
   return { notice: published ? 'published' : 'unpublished', version: (state.version ?? 0) + 1 };
 }
 
@@ -163,4 +180,53 @@ export async function deleteBlogPostAction(
   if (!done.ok) return { errors: formErrors(done.error, locale), values: submittedValues(data) };
   revalidatePath(`/${locale}/blog`, 'layout');
   redirect(`/${locale}/app/super-admin/blog`);
+}
+
+/** Saves the content plan: the assistant on or off, publishing days and time, languages. */
+export async function saveBlogPlanAction(
+  state: BlogFormState,
+  data: FormData,
+): Promise<BlogFormState> {
+  const { locale, actor } = await actorOf(data);
+  const texts = (key: string) => data.getAll(key).filter((v): v is string => typeof v === 'string');
+  const done = await getAppContainer().blog.savePlan.execute({
+    actor,
+    form: {
+      enabled: data.get('enabled') === 'on',
+      days: texts('days'),
+      hour: text(data, 'hour'),
+      language: text(data, 'language'),
+      translateTo: texts('translateTo'),
+    },
+  });
+  if (!done.ok) return { errors: formErrors(done.error, locale), values: submittedValues(data) };
+  blogPaths(locale);
+  return { notice: 'planSaved', version: (state.version ?? 0) + 1 };
+}
+
+/** "Write drafts now": the worker fills the week within a minute. */
+export async function requestBlogFillAction(
+  state: BlogFormState,
+  data: FormData,
+): Promise<BlogFormState> {
+  const { locale, actor } = await actorOf(data);
+  const done = await getAppContainer().blog.requestFill.execute({ actor });
+  if (!done.ok) return { errors: { form: problemMessage(done.error, locale) } };
+  return { notice: 'fillRequested', version: (state.version ?? 0) + 1 };
+}
+
+/** "Approve and schedule", or "Unschedule". */
+export async function scheduleBlogPostAction(
+  state: BlogFormState,
+  data: FormData,
+): Promise<BlogFormState> {
+  const { locale, actor, postId } = await actorOf(data);
+  const { blog } = getAppContainer();
+  const scheduling = text(data, 'intent') === 'schedule';
+  const done = scheduling
+    ? await blog.schedule.execute({ actor, postId, locale: languageOf(data, locale) })
+    : await blog.unschedule.execute({ actor, postId });
+  if (!done.ok) return { errors: { form: problemMessage(done.error, locale) } };
+  blogPaths(locale);
+  return { notice: scheduling ? 'scheduled' : 'unscheduled', version: (state.version ?? 0) + 1 };
 }

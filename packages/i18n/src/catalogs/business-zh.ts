@@ -21,6 +21,7 @@ export const businessZh: BusinessMessages = {
     target_leads: '潜在客户',
     target_schools: '学校',
     target_users: '用户',
+    target_blog: '博客文章',
     cost: 'AI 费用：{cost}',
     history: '以前的摘要',
     emailSubject: '您的 TeacherHubPro 晨间摘要，{day}',
