@@ -5,6 +5,7 @@ import { isLanguage, type BlogPostId, type JobId } from '@thp/domain';
 import { createTranslator, localeInfo, locales } from '@thp/i18n';
 import {
   BlogCoverForm,
+  RemoveBlogCoverForm,
   BlogPublishForm,
   BlogTranslationForm,
   DeleteBlogPostForm,
@@ -13,7 +14,7 @@ import { BlogJobWait, TranslateForm } from '../../../../../../components/blog-ai
 import { draftFailureMessage } from '../../../../../../server/planner-messages.ts';
 import { SuperAdminNav } from '../../../../../../components/super-admin-nav.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
-import { blogCoverPath, blogPath } from '../../../../../../server/blog.ts';
+import { blogBrandedCoverPath, blogCoverPath, blogPath } from '../../../../../../server/blog.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
 
@@ -131,7 +132,7 @@ export default async function BlogEditorPage(props: Props) {
         </section>
       )}
       <section className="card stack" aria-label={t('blog.admin.cover')}>
-        {post.value.coverKey === null ? null : (
+        {post.value.coverKey !== null ? (
           <img
             src={blogCoverPath(post.value.id)}
             alt={translation?.coverAlt ?? ''}
@@ -139,8 +140,24 @@ export default async function BlogEditorPage(props: Props) {
             height={252}
             className="blog-editor-cover"
           />
+        ) : translation === null ? null : (
+          <>
+            <img
+              src={blogBrandedCoverPath(post.value.id, language)}
+              alt=""
+              width={480}
+              height={252}
+              className="blog-editor-cover"
+            />
+            <p className="hint">{t('blog.admin.brandedCover')}</p>
+          </>
         )}
         <BlogCoverForm locale={locale} postId={post.value.id} />
+        <RemoveBlogCoverForm
+          locale={locale}
+          postId={post.value.id}
+          hasPhoto={post.value.coverKey !== null}
+        />
       </section>
       <section className="card stack" aria-label={t('blog.admin.delete')}>
         <DeleteBlogPostForm locale={locale} postId={post.value.id} />

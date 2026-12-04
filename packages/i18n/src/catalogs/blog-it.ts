@@ -96,6 +96,10 @@ export const blogIt: BlogMessages = {
         'Anteprima: ecco come apparirà l’articolo. Solo i super amministratori possono vederla.',
       write: 'Scrivi in {language}',
       coverSaved: 'Copertina salvata.',
+      brandedCover:
+        'Ancora nessuna foto: questa copertina con i colori del marchio viene usata in ogni lingua, con il titolo dell’articolo. Carica una foto per usarla al suo posto.',
+      removeCover: 'Rimuovi foto',
+      coverRemoved: 'Foto rimossa. Viene di nuovo usata la copertina con i colori del marchio.',
       author: 'Autore',
     },
   },

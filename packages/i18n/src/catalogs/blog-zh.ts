@@ -87,6 +87,10 @@ export const blogZh: BlogMessages = {
       previewNotice: '预览：文章将显示成这样。只有超级管理员可以看到。',
       write: '用{language}撰写',
       coverSaved: '封面已保存。',
+      brandedCover:
+        '还没有照片，因此每种语言都使用这张品牌封面，并显示文章标题。上传照片即可改用照片。',
+      removeCover: '移除照片',
+      coverRemoved: '照片已移除。重新使用品牌封面。',
       author: '作者',
     },
   },

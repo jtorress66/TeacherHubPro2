@@ -13,6 +13,7 @@ import {
   createBlogPostAction,
   deleteBlogPostAction,
   publishBlogAction,
+  removeBlogCoverAction,
   saveBlogPostAction,
   uploadBlogCoverAction,
   type BlogFormState,
@@ -222,6 +223,38 @@ export function BlogCoverForm(props: { readonly locale: Locale; readonly postId:
       {state.notice === 'coverSaved' ? (
         <p role="status" className="notice">
           {t('blog.admin.coverSaved')}
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
+/**
+ * Takes the photo off, so the branded cover is used again. It stays on the page after the photo
+ * is gone, to say so.
+ */
+export function RemoveBlogCoverForm(props: {
+  readonly locale: Locale;
+  readonly postId: string;
+  readonly hasPhoto: boolean;
+}) {
+  const t = createTranslator(props.locale);
+  const [state, action] = useActionState(removeBlogCoverAction, initial);
+  return (
+    <form action={action} className="stack" aria-label={t('blog.admin.removeCover')}>
+      <input type="hidden" name="locale" value={props.locale} />
+      <input type="hidden" name="postId" value={props.postId} />
+      <FormAlert
+        message={state.errors === undefined ? undefined : Object.values(state.errors).join(' ')}
+      />
+      {props.hasPhoto ? (
+        <div className="button-row">
+          <Submit label={t('blog.admin.removeCover')} />
+        </div>
+      ) : null}
+      {state.notice === 'coverRemoved' && !props.hasPhoto ? (
+        <p role="status" className="notice">
+          {t('blog.admin.coverRemoved')}
         </p>
       ) : null}
     </form>

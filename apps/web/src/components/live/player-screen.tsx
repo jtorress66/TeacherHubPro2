@@ -116,10 +116,7 @@ export function PlayerScreen(props: {
                 ? t('play.correct', { points: view.you.lastAnswer.points })
                 : t('play.wrong')}
           </p>
-          <RevealExplanation
-            locale={props.locale}
-            explanation={view.reveal?.explanation ?? null}
-          />
+          <RevealExplanation locale={props.locale} explanation={view.reveal?.explanation ?? null} />
           <Standing view={view} locale={props.locale} />
         </>
       ) : null}

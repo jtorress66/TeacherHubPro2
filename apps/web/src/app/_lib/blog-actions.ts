@@ -13,7 +13,7 @@ export interface BlogFormState {
   readonly values?: SubmittedValues;
   readonly errors?: Readonly<Record<string, string>>;
   /** What the last action did, for its status line. */
-  readonly notice?: 'saved' | 'published' | 'unpublished' | 'coverSaved';
+  readonly notice?: 'saved' | 'published' | 'unpublished' | 'coverSaved' | 'coverRemoved';
   /** Changes after each success so the form can show it again. */
   readonly version?: number;
 }
@@ -135,6 +135,19 @@ export async function uploadBlogCoverAction(
   }
   revalidatePath(`/${locale}/app/super-admin/blog`, 'layout');
   return { notice: 'coverSaved', version: (state.version ?? 0) + 1 };
+}
+
+/** Takes the cover photo off the post, so its branded cover is used again. */
+export async function removeBlogCoverAction(
+  state: BlogFormState,
+  data: FormData,
+): Promise<BlogFormState> {
+  const { locale, actor, postId } = await actorOf(data);
+  const done = await getAppContainer().blog.removeCover.execute({ actor, postId });
+  if (!done.ok) return { errors: formErrors(done.error, locale) };
+  revalidatePath(`/${locale}/app/super-admin/blog`, 'layout');
+  revalidatePath(`/${locale}/blog`, 'layout');
+  return { notice: 'coverRemoved', version: (state.version ?? 0) + 1 };
 }
 
 /** Deletes the post with every language, once the box saying so is ticked. */

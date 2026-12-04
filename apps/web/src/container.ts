@@ -212,6 +212,7 @@ import {
   CreateBlogPost,
   DeleteBlogPost,
   GetBlogCover,
+  GetBrandedCover,
   GetBlogPostForEditor,
   GetPublishedPost,
   ListBlogPostsForEditors,
@@ -219,6 +220,7 @@ import {
   SaveBlogPost,
   SetBlogPublished,
   UploadBlogCover,
+  RemoveBlogCover,
   StartBlogDraft,
   StartBlogTopics,
   StartBlogTranslation,
@@ -617,12 +619,14 @@ export interface AppContainer {
     readonly save: SaveBlogPost;
     readonly setPublished: SetBlogPublished;
     readonly uploadCover: UploadBlogCover;
+    readonly removeCover: RemoveBlogCover;
     readonly remove: DeleteBlogPost;
     readonly listForEditors: ListBlogPostsForEditors;
     readonly getForEditor: GetBlogPostForEditor;
     readonly listPublished: ListPublishedPosts;
     readonly getPublished: GetPublishedPost;
     readonly cover: GetBlogCover;
+    readonly brandedCover: GetBrandedCover;
     readonly startTopics: StartBlogTopics;
     readonly startDraft: StartBlogDraft;
     readonly startTranslation: StartBlogTranslation;
@@ -1249,12 +1253,14 @@ export function createAppContainer(
       save: new SaveBlogPost(deps),
       setPublished: new SetBlogPublished(deps),
       uploadCover: new UploadBlogCover(deps),
+      removeCover: new RemoveBlogCover(deps),
       remove: new DeleteBlogPost(deps),
       listForEditors: new ListBlogPostsForEditors(deps),
       getForEditor: new GetBlogPostForEditor(deps),
       listPublished: new ListPublishedPosts(deps),
       getPublished: new GetPublishedPost(deps),
       cover: new GetBlogCover(deps),
+      brandedCover: new GetBrandedCover(deps),
       startTopics: new StartBlogTopics({ ...deps, capCents: config.businessCapCents }),
       startDraft: new StartBlogDraft({ ...deps, capCents: config.businessCapCents }),
       startTranslation: new StartBlogTranslation({ ...deps, capCents: config.businessCapCents }),

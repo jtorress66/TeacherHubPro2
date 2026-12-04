@@ -9,7 +9,7 @@ import {
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import type { PublishedPostItem } from '@thp/application';
-import { blogCoverPath, blogPath } from '../server/blog.ts';
+import { blogPath, postCoverPath } from '../server/blog.ts';
 import { Markdown } from './markdown.tsx';
 
 const dateOf = (date: Date | null, locale: Locale): string | null =>
@@ -62,10 +62,14 @@ export function BlogList(props: {
     <ul className="m-grid blog-list">
       {props.items.map(({ post, translation }) => (
         <li key={post.id} className="card m-card blog-card">
-          {post.coverKey === null ? null : (
-            // The description of the picture is in the post; here it only decorates the link.
-            <img src={blogCoverPath(post.id)} alt="" width={640} height={360} loading="lazy" />
-          )}
+          {/* The description of the picture is in the post; here it only decorates the link. */}
+          <img
+            src={postCoverPath(post, props.locale)}
+            alt=""
+            width={640}
+            height={360}
+            loading="lazy"
+          />
           <p className="blog-kicker">{t(`blog.categories.${post.category}`)}</p>
           <Heading>
             <Link href={blogPath(props.locale, translation.slug)}>{translation.title}</Link>
@@ -103,15 +107,14 @@ export function BlogArticle(props: {
         {date === null ? null : ` · ${date}`} ·{' '}
         {t('blog.minutes', { minutes: readingMinutes(translation.body, locale) })}
       </p>
-      {post.coverKey === null ? null : (
-        <img
-          className="blog-cover"
-          src={blogCoverPath(post.id)}
-          alt={translation.coverAlt}
-          width={1200}
-          height={630}
-        />
-      )}
+      {/* A branded cover repeats the title above it, so screen readers skip it. */}
+      <img
+        className="blog-cover"
+        src={postCoverPath(post, translation.locale)}
+        alt={post.coverKey === null ? '' : translation.coverAlt}
+        width={1200}
+        height={630}
+      />
       <Markdown source={translation.body} locale={locale} variant="article" />
       <aside className="m-cta card" aria-labelledby="blog-cta">
         <h2 id="blog-cta">{t('marketing.landing.ctaTitle')}</h2>

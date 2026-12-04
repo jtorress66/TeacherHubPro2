@@ -28,7 +28,11 @@ export function middleware(request: NextRequest): NextResponse {
       : loginPath === null
         ? NextResponse.next()
         : NextResponse.redirect(new URL(loginPath, request.url));
-  response.cookies.set(LANGUAGE_COOKIE, route.save, { path: '/', maxAge: oneYear, sameSite: 'lax' });
+  response.cookies.set(LANGUAGE_COOKIE, route.save, {
+    path: '/',
+    maxAge: oneYear,
+    sameSite: 'lax',
+  });
   // An invite link: the code waits in a cookie until the account is made, by email or Google.
   const referral = referralFromSearch(request.nextUrl.searchParams);
   if (referral !== null) response.cookies.set(REFERRAL_COOKIE, referral, referralCookieOptions);

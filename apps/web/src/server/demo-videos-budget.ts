@@ -30,7 +30,9 @@ export function videoRunBudget(steps: number, limits: VideoWorkflowLimits): Vide
   const makeMinutes = Math.ceil((steps * narrateSecondsPerStep) / 60);
   const problems: string[] = [];
   if (captureMinutes > limits.capture) {
-    problems.push(`capture: ${String(captureMinutes)} min expected, limit ${String(limits.capture)}`);
+    problems.push(
+      `capture: ${String(captureMinutes)} min expected, limit ${String(limits.capture)}`,
+    );
   }
   if (makeMinutes * narrateMargin > limits.make) {
     problems.push(
