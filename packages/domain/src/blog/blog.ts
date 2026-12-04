@@ -19,6 +19,18 @@ export type BlogCategory = (typeof blogCategories)[number];
 export const isBlogCategory = (value: unknown): value is BlogCategory =>
   blogCategories.some((category) => category === value);
 
+/** An article on the blog, or a free resource (a printable checklist, template or guide). */
+export const blogKinds = ['article', 'resource'] as const;
+export type BlogKind = (typeof blogKinds)[number];
+
+export const isBlogKind = (value: unknown): value is BlogKind =>
+  blogKinds.some((kind) => kind === value);
+
+const sections: Readonly<Record<BlogKind, string>> = { article: 'blog', resource: 'resources' };
+
+/** The part of the site a kind of post lives in: /blog or /resources. */
+export const blogSection = (kind: BlogKind): string => sections[kind];
+
 export type BlogStatus = 'draft' | 'published';
 
 /** What a writer types for one language version. */
@@ -46,12 +58,15 @@ export type BlogOrigin = 'editor' | 'assistant';
 
 export interface BlogPost {
   readonly id: BlogPostId;
+  readonly kind: BlogKind;
   readonly category: BlogCategory;
   readonly origin: BlogOrigin;
   /** When an approved post goes out (its unpublished versions); null when not scheduled. */
   readonly scheduledFor: Date | null;
   /** The cover image's file key, or null. */
   readonly coverKey: string | null;
+  /** Who made the cover photo, shown under it in every language (Markdown links); may be empty. */
+  readonly imageCredit: string;
   /** Shown as the byline. */
   readonly author: string;
   readonly createdAt: Date;
@@ -60,6 +75,7 @@ export interface BlogPost {
 
 export const maxBlogTitleLength = 120;
 export const maxBlogDescriptionLength = 300;
+export const maxImageCreditLength = 300;
 const maxSlugLength = 80;
 const minPublishDescription = 50;
 const minPublishBody = 300;
@@ -90,7 +106,8 @@ export function validateBlogTranslation(text: BlogText): Result<BlogText, Valida
   const description = text.description.trim();
   if (title === '') return invalid('title', 'required');
   if (title.length > maxBlogTitleLength) return invalid('title', 'too_long');
-  if (!slugPattern.test(slug) || slug.length > maxSlugLength) return invalid('slug', 'invalid_format');
+  if (!slugPattern.test(slug) || slug.length > maxSlugLength)
+    return invalid('slug', 'invalid_format');
   if (description.length > maxBlogDescriptionLength) return invalid('description', 'too_long');
   return ok({
     locale: text.locale,
@@ -100,6 +117,13 @@ export function validateBlogTranslation(text: BlogText): Result<BlogText, Valida
     body: text.body.trim(),
     coverAlt: text.coverAlt.trim(),
   });
+}
+
+/** A cover photo's credit as typed, trimmed and checked. */
+export function validateImageCredit(text: string): Result<string, ValidationError> {
+  const credit = text.trim();
+  if (credit.length > maxImageCreditLength) return invalid('imageCredit', 'too_long');
+  return ok(credit);
 }
 
 /** What still stops a language version going public; empty when it may be published. */

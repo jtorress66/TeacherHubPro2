@@ -877,6 +877,8 @@ export interface BlogPostsTable {
   created_at: Date;
   origin: ColumnType<string, string | undefined, string>;
   scheduled_for: Date | null;
+  kind: ColumnType<string, string | undefined, string>;
+  image_credit: ColumnType<string, string | undefined, string>;
 }
 
 export interface BlogPlanTable {
@@ -888,6 +890,7 @@ export interface BlogPlanTable {
   translate_to: string[];
   last_filled_day: string | null;
   fill_requested: ColumnType<boolean, boolean | undefined, boolean>;
+  resource_days: ColumnType<string[], string[] | undefined, string[]>;
 }
 
 export interface BlogTranslationsTable {

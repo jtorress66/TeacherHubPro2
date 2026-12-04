@@ -33,6 +33,22 @@ export const blogDe: BlogMessages = {
       'ai-classroom': 'KI im Unterricht',
       schools: 'Schulen und Schulbezirke',
     },
+    kinds: {
+      article: 'Blogbeitrag',
+      resource: 'Kostenloses Material',
+    },
+    resources: {
+      nav: 'Kostenlose Materialien',
+      title: 'Kostenlose Materialien',
+      intro: 'Checklisten, Vorlagen und Leitfäden zum Ausdrucken, kostenlos für Lehrkräfte.',
+      metaTitle: 'Kostenlose Materialien zum Ausdrucken für Lehrkräfte | TeacherHubPro',
+      metaDescription:
+        'Kostenlose Checklisten, Vorlagen und Leitfäden zum Ausdrucken: Unterrichtsplanung, Bewertung, Eltern und Klassenführung.',
+      empty: 'Noch keine Materialien.',
+      kicker: 'Kostenloses Material',
+      print: 'Drucken oder als PDF speichern',
+      more: 'Weitere kostenlose Materialien',
+    },
     ai: {
       title: 'KI-Hilfe',
       intro:
@@ -63,6 +79,9 @@ export const blogDe: BlogMessages = {
         'Der Assistent hält eine Woche Entwürfe für Sie zum Lesen bereit. Nichts erscheint ohne Ihre Freigabe; freigegebene Beiträge erscheinen an Ihren Veröffentlichungstagen.',
       enabled: 'Der Assistent schreibt Entwürfe für mich',
       days: 'Veröffentlichungstage',
+      resourceDays: 'Tage für kostenlose Materialien',
+      resourceDaysHint:
+        'An jedem markierten Tag erscheint ein kostenloses Material, und der Assistent hält so viele bereit. Alle abwählen für keines.',
       daysHint:
         'An jedem angekreuzten Tag erscheint ein Beitrag; so viele Entwürfe hält der Assistent auch pro Woche bereit.',
       hour: 'Uhrzeit (Puerto Rico)',
@@ -121,6 +140,10 @@ export const blogDe: BlogMessages = {
       uploadCover: 'Titelbild hochladen',
       coverAlt: 'Was das Titelbild zeigt',
       coverAltHint: 'Für Menschen, die Screenreader nutzen.',
+      kind: 'Art',
+      imageCredit: 'Bildnachweis',
+      imageCreditHint:
+        'Wird in jeder Sprache unter dem Titelbild angezeigt. Links schreiben Sie so: [Pixabay](https://pixabay.com).',
       save: 'Speichern',
       saved: 'Gespeichert.',
       publish: 'Veröffentlichen',

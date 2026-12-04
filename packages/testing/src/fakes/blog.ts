@@ -39,6 +39,7 @@ export class InMemoryBlogPostRepository implements BlogPostRepository {
     return Promise.resolve(
       [...this.posts.values()]
         .filter((post) => publishedIn(post, query.locale) !== undefined)
+        .filter((post) => post.kind === query.kind)
         .filter((post) => query.category === undefined || post.category === query.category)
         .sort((a, b) => time(b) - time(a))
         .slice(0, query.limit),

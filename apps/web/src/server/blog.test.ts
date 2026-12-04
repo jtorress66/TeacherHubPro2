@@ -9,6 +9,7 @@ import {
   blogPostMetadata,
   blogRss,
   blogSitemapEntries,
+  postPath,
 } from './blog.ts';
 
 const site = 'https://teacherhubpro.com';
@@ -59,6 +60,29 @@ describe('a blog post for search engines', () => {
       image: [`${site}${blogCoverPath(post.id)}`],
       mainEntityOfPage: `${site}/en/blog/lesson-plans-in-spanish`,
     });
+  });
+
+  it('describes a free resource as a free learning resource at its own address', () => {
+    const resource = { post: { ...post, kind: 'resource' as const }, translation };
+    expect(postPath('resource', 'es', 'lista')).toBe('/es/resources/lista');
+    expect(postPath('article', 'es', 'planes')).toBe('/es/blog/planes');
+    expect(articleData(site, resource)).toMatchObject({
+      '@type': 'LearningResource',
+      name: translation.title,
+      isAccessibleForFree: true,
+      mainEntityOfPage: `${site}/en/resources/lesson-plans-in-spanish`,
+    });
+    expect(
+      blogPostMetadata(site, resource, [{ locale: 'en', slug: translation.slug }]),
+    ).toMatchObject({
+      alternates: {
+        canonical: `${site}/en/resources/lesson-plans-in-spanish`,
+        languages: { en: `${site}/en/resources/lesson-plans-in-spanish` },
+      },
+    });
+    expect(blogSitemapEntries(site, [resource.post]).map((e) => e.url)).toEqual([
+      `${site}/en/resources/lesson-plans-in-spanish`,
+    ]);
   });
 
   it('uses the branded cover in the post’s language when the post has no photo', () => {

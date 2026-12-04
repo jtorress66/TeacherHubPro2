@@ -33,6 +33,22 @@ export const blogEs: BlogMessages = {
       'ai-classroom': 'IA en el salón',
       schools: 'Escuelas y distritos',
     },
+    kinds: {
+      article: 'Publicación del blog',
+      resource: 'Recurso gratuito',
+    },
+    resources: {
+      nav: 'Recursos gratuitos',
+      title: 'Recursos gratuitos',
+      intro: 'Listas de verificación, plantillas y guías para imprimir, gratis para maestros.',
+      metaTitle: 'Recursos gratuitos para imprimir para maestros | TeacherHubPro',
+      metaDescription:
+        'Listas, plantillas y guías gratuitas para imprimir: planificación, calificación, familias y manejo del salón.',
+      empty: 'Todavía no hay recursos.',
+      kicker: 'Recurso gratuito',
+      print: 'Imprimir o guardar como PDF',
+      more: 'Más recursos gratuitos',
+    },
     ai: {
       title: 'Ayuda de IA',
       intro:
@@ -63,6 +79,9 @@ export const blogEs: BlogMessages = {
         'El asistente mantiene una semana de borradores lista para que usted los lea. Nada se publica hasta que usted lo apruebe; las publicaciones aprobadas salen en sus días de publicación.',
       enabled: 'El asistente escribe borradores por mí',
       days: 'Días de publicación',
+      resourceDays: 'Días de recursos gratuitos',
+      resourceDaysHint:
+        'Cada día marcado sale un recurso gratuito, y el asistente tiene esa cantidad lista. Desmarque todos para no publicar ninguno.',
       daysHint:
         'Sale una publicación cada día que marque, así que también es la cantidad de borradores que el asistente mantiene listos cada semana.',
       hour: 'Hora (Puerto Rico)',
@@ -121,6 +140,10 @@ export const blogEs: BlogMessages = {
       uploadCover: 'Subir portada',
       coverAlt: 'Qué muestra la portada',
       coverAltHint: 'Para quienes usan lectores de pantalla.',
+      kind: 'Tipo',
+      imageCredit: 'Crédito de la imagen',
+      imageCreditHint:
+        'Se muestra debajo de la foto de portada en todos los idiomas. Los enlaces se escriben así: [Pixabay](https://pixabay.com).',
       save: 'Guardar',
       saved: 'Guardado.',
       publish: 'Publicar',

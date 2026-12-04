@@ -1,5 +1,6 @@
 import type {
   BlogCategory,
+  BlogKind,
   BlogPlan,
   BlogPost,
   BlogPostId,
@@ -9,6 +10,8 @@ import type {
 
 export interface PublishedPostQuery {
   readonly locale: Language;
+  /** Articles for the blog, or free resources. */
+  readonly kind: BlogKind;
   readonly category?: BlogCategory;
   readonly limit: number;
 }

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   blogCategories,
   businessTimeZone,
+  parseInline,
   readingMinutes,
   type BlogCategory,
   type BlogPost,
@@ -9,8 +10,9 @@ import {
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import type { PublishedPostItem } from '@thp/application';
-import { blogPath, postCoverPath } from '../server/blog.ts';
-import { Markdown } from './markdown.tsx';
+import { postCoverPath, postPath } from '../server/blog.ts';
+import { Inlines, Markdown } from './markdown.tsx';
+import { PrintButton } from './print-button.tsx';
 
 const dateOf = (date: Date | null, locale: Locale): string | null =>
   date === null
@@ -49,15 +51,17 @@ export function BlogTopics(props: {
   );
 }
 
-/** Posts as cards, each with its cover, topic, title, description and reading time. */
+/** Posts or free resources as cards: cover, topic, title, description and reading time. */
 export function BlogList(props: {
   readonly locale: Locale;
   readonly items: readonly PublishedPostItem[];
   readonly level: 'h2' | 'h3';
+  /** What to say when there is nothing yet; the blog's words by default. */
+  readonly empty?: string;
 }) {
   const t = createTranslator(props.locale);
   const Heading = props.level;
-  if (props.items.length === 0) return <p className="muted">{t('blog.empty')}</p>;
+  if (props.items.length === 0) return <p className="muted">{props.empty ?? t('blog.empty')}</p>;
   return (
     <ul className="m-grid blog-list">
       {props.items.map(({ post, translation }) => (
@@ -72,7 +76,9 @@ export function BlogList(props: {
           />
           <p className="blog-kicker">{t(`blog.categories.${post.category}`)}</p>
           <Heading>
-            <Link href={blogPath(props.locale, translation.slug)}>{translation.title}</Link>
+            <Link href={postPath(post.kind, props.locale, translation.slug)}>
+              {translation.title}
+            </Link>
           </Heading>
           <p>{translation.description}</p>
           <p className="hint">
@@ -85,7 +91,10 @@ export function BlogList(props: {
   );
 }
 
-/** A post as readers see it: title, byline, cover, the article, and an invitation to try the app. */
+/**
+ * A post or free resource as readers see it: title, byline, cover (with its credit), the text,
+ * and an invitation to try the app. A free resource can be printed or saved as a PDF.
+ */
 export function BlogArticle(props: {
   readonly locale: Locale;
   readonly post: BlogPost;
@@ -97,9 +106,13 @@ export function BlogArticle(props: {
   return (
     <article className="m-section blog-article">
       <p className="blog-kicker">
-        <Link href={`/${locale}/blog/topic/${post.category}`}>
-          {t(`blog.categories.${post.category}`)}
-        </Link>
+        {post.kind === 'resource' ? (
+          `${t('blog.resources.kicker')} · ${t(`blog.categories.${post.category}`)}`
+        ) : (
+          <Link href={`/${locale}/blog/topic/${post.category}`}>
+            {t(`blog.categories.${post.category}`)}
+          </Link>
+        )}
       </p>
       <h1>{translation.title}</h1>
       <p className="hint">
@@ -115,8 +128,17 @@ export function BlogArticle(props: {
         width={1200}
         height={630}
       />
+      {post.coverKey !== null && post.imageCredit !== '' ? (
+        <p className="hint blog-credit">
+          <Inlines
+            items={parseInline(post.imageCredit, { links: true })}
+            blank={t('assistant.blank')}
+          />
+        </p>
+      ) : null}
+      {post.kind === 'resource' ? <PrintButton label={t('blog.resources.print')} /> : null}
       <Markdown source={translation.body} locale={locale} variant="article" />
-      <aside className="m-cta card" aria-labelledby="blog-cta">
+      <aside className="m-cta card no-print" aria-labelledby="blog-cta">
         <h2 id="blog-cta">{t('marketing.landing.ctaTitle')}</h2>
         <p className="actions">
           <Link href={`/${locale}/signup`} className="button accent large">

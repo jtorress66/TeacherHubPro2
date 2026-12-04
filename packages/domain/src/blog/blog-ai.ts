@@ -1,6 +1,6 @@
 import type { Language } from '../shared/language.ts';
 import { languages } from '../shared/language.ts';
-import type { BlogCategory } from './blog.ts';
+import type { BlogCategory, BlogKind } from './blog.ts';
 
 // The blog's AI help: it suggests topics, drafts a post and translates one. Everything it
 // writes is a draft a super admin reads and publishes; it never publishes anything itself.
@@ -11,7 +11,15 @@ export const blogJobKinds = {
   translate: 'blog.translate',
   /** The content plan's assistant: a topic, a draft and its translations in one go. */
   auto: 'blog.auto',
+  /** The same for a free resource. */
+  autoResource: 'blog.resource',
 } as const;
+
+/** The assistant's job for each kind of post. */
+export const autoPostJobKind: Readonly<Record<BlogKind, string>> = {
+  article: blogJobKinds.auto,
+  resource: blogJobKinds.autoResource,
+};
 
 /** A topic the AI suggests: a working title, the angle it takes, and its category. */
 export interface BlogTopic {
@@ -62,6 +70,7 @@ export const blogLinkablePaths = [
   '/free-tools/group-maker',
   '/free-tools/rubric-maker',
   '/blog',
+  '/resources',
   '/contact',
 ] as const;
 

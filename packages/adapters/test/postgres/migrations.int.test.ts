@@ -123,6 +123,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0055_blog_resources',
           '0054_blog_plan',
           '0053_blog',
           '0052_business_briefs',
@@ -240,6 +241,7 @@ describe('migrations', () => {
           '0052_business_briefs',
           '0053_blog',
           '0054_blog_plan',
+          '0055_blog_resources',
         ],
       },
     });

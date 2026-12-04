@@ -62,6 +62,7 @@ export async function createBlogPostAction(
   const language = languageOf(data, locale);
   const created = await getAppContainer().blog.create.execute({
     actor,
+    kind: text(data, 'kind'),
     category: text(data, 'category'),
     locale: language,
     title: text(data, 'title'),
@@ -80,6 +81,8 @@ export async function saveBlogPostAction(
     actor,
     postId,
     category: text(data, 'category'),
+    // Only the form showing a cover photo has its credit.
+    ...(data.has('imageCredit') ? { imageCredit: text(data, 'imageCredit') } : {}),
     text: {
       locale: language,
       slug: text(data, 'slug'),
@@ -105,6 +108,7 @@ const problems: Readonly<Record<string, MessageKey>> = {
 const blogPaths = (locale: Locale) => {
   revalidatePath(`/${locale}/app/super-admin/blog`, 'layout');
   revalidatePath(`/${locale}/blog`, 'layout');
+  revalidatePath(`/${locale}/resources`, 'layout');
 };
 
 /** What stops a version going out, in words: the publish rules, or the use case's errors. */
@@ -163,7 +167,7 @@ export async function removeBlogCoverAction(
   const done = await getAppContainer().blog.removeCover.execute({ actor, postId });
   if (!done.ok) return { errors: formErrors(done.error, locale) };
   revalidatePath(`/${locale}/app/super-admin/blog`, 'layout');
-  revalidatePath(`/${locale}/blog`, 'layout');
+  blogPaths(locale);
   return { notice: 'coverRemoved', version: (state.version ?? 0) + 1 };
 }
 
@@ -178,7 +182,7 @@ export async function deleteBlogPostAction(
   }
   const done = await getAppContainer().blog.remove.execute({ actor, postId });
   if (!done.ok) return { errors: formErrors(done.error, locale), values: submittedValues(data) };
-  revalidatePath(`/${locale}/blog`, 'layout');
+  blogPaths(locale);
   redirect(`/${locale}/app/super-admin/blog`);
 }
 
@@ -194,6 +198,7 @@ export async function saveBlogPlanAction(
     form: {
       enabled: data.get('enabled') === 'on',
       days: texts('days'),
+      resourceDays: texts('resourceDays'),
       hour: text(data, 'hour'),
       language: text(data, 'language'),
       translateTo: texts('translateTo'),

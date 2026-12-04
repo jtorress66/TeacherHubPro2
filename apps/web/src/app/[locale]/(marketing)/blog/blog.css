@@ -59,3 +59,32 @@
 .blog-article .m-cta {
   margin-top: 2.5rem;
 }
+
+.blog-credit {
+  margin: 0.35rem 0 1rem;
+  font-size: 0.85rem;
+}
+
+/* A free resource prints as the resource alone: no site menus, chat, cover or invitations. */
+@media print {
+  .m-header,
+  .m-footer,
+  .m-chat,
+  .blog-cover,
+  .blog-credit,
+  .no-print {
+    display: none !important;
+  }
+
+  .marketing,
+  .blog-article {
+    background: #fff;
+    color: #000;
+    max-width: none;
+  }
+
+  .blog-article .markdown {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+}

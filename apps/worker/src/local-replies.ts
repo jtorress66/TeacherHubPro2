@@ -11,6 +11,8 @@ import {
   blogTopicSystemPrompt,
   blogTranslationSystemPrompt,
   pathWriterSystemPrompt,
+  resourceTopicSystemPrompt,
+  resourceWriterSystemPrompt,
   quizSystemPrompt,
   chatbotSystemPrompt,
   asksIfAi,
@@ -156,6 +158,42 @@ function blogTranslationReply(request: LlmRequest): string {
     title: `${typeof post?.title === 'string' ? post.title : 'Post'} (translated)`,
     description: typeof post?.description === 'string' ? post.description : '',
     body: typeof post?.body === 'string' ? post.body : '',
+  });
+}
+
+/** Three free resources, numbered after the titles the site already has. */
+function resourceTopicsReply(request: LlmRequest): string {
+  const prompt = request.messages[0]?.content ?? '';
+  const existing = /Titles the blog already has:\n(\[.*\])/u.exec(prompt)?.[1] ?? '[]';
+  const count = (JSON.parse(existing) as unknown[]).length;
+  const topics = (['families', 'lesson-planning', 'grading'] as const).map((category, index) => ({
+    title: `Local resource ${String(count + 1)}.${String(index + 1)}`,
+    angle: 'A printable page for teachers, written without the AI.',
+    category,
+  }));
+  return JSON.stringify({ topics });
+}
+
+/** A printable resource on the topic asked for: a checklist, lines to fill in and how to use it. */
+function resourceReply(request: LlmRequest): string {
+  const topic = jsonAfter(request.messages[0]?.content ?? '', 'The resource:');
+  const title = typeof topic?.title === 'string' ? topic.title : 'Local resource';
+  const steps = Array.from(
+    { length: 8 },
+    (_, i) => `- ☐ Step ${String(i + 1)}: a thing to check, written without the AI.`,
+  );
+  const body = [
+    'This local resource was written without the AI, so the page can be tried for free. '.repeat(3),
+    '## The checklist',
+    steps.join('\n'),
+    'Name: ____________ Date: ________',
+    '## How to use it',
+    `${localParagraph} Try the [free rubric maker](/en/free-tools/rubric-maker).`,
+  ].join('\n\n');
+  return JSON.stringify({
+    title,
+    description: 'A free printable resource written without the AI, so the site can be tried.',
+    body,
   });
 }
 
@@ -449,6 +487,8 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [blogTopicSystemPrompt, blogTopicsReply],
   [blogPostSystemPrompt, blogPostReply],
   [blogTranslationSystemPrompt, blogTranslationReply],
+  [resourceTopicSystemPrompt, resourceTopicsReply],
+  [resourceWriterSystemPrompt, resourceReply],
   [quizSystemPrompt, quizReply],
   [chatbotSystemPrompt, chatbotReply],
   [gameWriterSystemPrompt, gameReply],

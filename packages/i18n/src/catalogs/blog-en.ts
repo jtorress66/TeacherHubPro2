@@ -33,6 +33,22 @@ export const blogEn = {
       'ai-classroom': 'AI in the classroom',
       schools: 'Schools and districts',
     },
+    kinds: {
+      article: 'Blog post',
+      resource: 'Free resource',
+    },
+    resources: {
+      nav: 'Free resources',
+      title: 'Free resources',
+      intro: 'Printable checklists, templates and guides for teachers, free to use.',
+      metaTitle: 'Free printable resources for teachers | TeacherHubPro',
+      metaDescription:
+        'Free printable checklists, templates and guides for lesson planning, grading, families and running a classroom.',
+      empty: 'No resources here yet.',
+      kicker: 'Free resource',
+      print: 'Print or save as PDF',
+      more: 'More free resources',
+    },
     ai: {
       title: 'AI help',
       intro:
@@ -62,6 +78,9 @@ export const blogEn = {
         'The assistant keeps one week of drafts ready for you to read. Nothing goes out until you approve it; approved posts go out on your publishing days.',
       enabled: 'The assistant writes drafts for me',
       days: 'Publishing days',
+      resourceDays: 'Free resource days',
+      resourceDaysHint:
+        'One free resource goes out on each ticked day, and the assistant keeps that many ready. Untick them all for none.',
       daysHint:
         'One post goes out on each day you tick, so this is also how many drafts the assistant keeps ready each week.',
       hour: 'Time (Puerto Rico)',
@@ -119,6 +138,10 @@ export const blogEn = {
       uploadCover: 'Upload cover',
       coverAlt: 'What the cover shows',
       coverAltHint: 'For people who use screen readers.',
+      kind: 'Kind',
+      imageCredit: 'Image credit',
+      imageCreditHint:
+        'Shown under the cover photo in every language. Links work like this: [Pixabay](https://pixabay.com).',
       save: 'Save',
       saved: 'Saved.',
       publish: 'Publish',

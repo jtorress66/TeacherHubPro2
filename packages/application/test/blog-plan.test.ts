@@ -56,6 +56,15 @@ const drafted: BlogDraftText = {
   body: '## Start\n\n' + 'A long useful article for teachers. '.repeat(20),
 };
 
+const resourceTopics: BlogTopic[] = [
+  { title: 'Parent conference checklist', angle: 'Printable.', category: 'families' },
+];
+const resourceDrafted: BlogDraftText = {
+  title: 'Parent conference checklist',
+  description: 'A printable checklist to prepare, run and follow up a parent-teacher conference.',
+  body: `## The checklist\n\n${'☐ A step to check. '.repeat(40)}`,
+};
+
 class Meter implements AiCostMeter {
   total = 0;
   start() {
@@ -77,6 +86,8 @@ const setup = (options: { capCents?: number } = {}) => {
   };
   const suggester: BlogTopicSuggester = { suggest: () => charge(topics) };
   const writer: BlogPostWriter = { write: () => charge(drafted) };
+  const resourceSuggester: BlogTopicSuggester = { suggest: () => charge(resourceTopics) };
+  const resourceWriter: BlogPostWriter = { write: () => charge(resourceDrafted) };
   const translator: BlogTranslator = {
     translate: (request) => {
       translations.push(request);
@@ -110,12 +121,18 @@ const setup = (options: { capCents?: number } = {}) => {
     publishDue: new PublishDueBlogPosts(deps),
     fill: new FillBlogQueue(deps),
     auto: new BlogAutoPostHandler(deps),
+    autoResource: new BlogAutoPostHandler(deps, {
+      kind: 'resource',
+      topics: resourceSuggester,
+      writer: resourceWriter,
+    }),
   };
 };
 
 const planForm = {
   enabled: true,
   days: ['Mon', 'Tue', 'Thu', 'Fri'],
+  resourceDays: [] as string[],
   hour: '7',
   language: 'en',
   translateTo: ['es'],
@@ -126,10 +143,12 @@ async function readyPost(
   world: ReturnType<typeof setup>,
   id = 'p1',
   origin: BlogPost['origin'] = 'assistant',
+  kind: BlogPost['kind'] = 'article',
 ) {
   const post = aBlogPost({
     id: id as BlogPostId,
     origin,
+    kind,
     translations: [
       aBlogTranslation({ slug: id }),
       aBlogTranslation({ locale: 'es', slug: `${id}-es`, description: 'Corta.' }),
@@ -211,6 +230,22 @@ describe('approving and scheduling a post', () => {
     );
     expect(first.scheduledFor).toEqual(thursdaySeven);
     expect(second.scheduledFor).toEqual(new Date('2026-12-04T11:00:00Z'));
+  });
+
+  it('gives a free resource the next resource day, whatever slots the posts have', async () => {
+    const world = setup();
+    unwrap(
+      await world.savePlan.execute({ actor: owner, form: { ...planForm, resourceDays: ['Thu'] } }),
+    );
+    await readyPost(world, 'post');
+    await readyPost(world, 'checklist', 'assistant', 'resource');
+    await readyPost(world, 'template', 'assistant', 'resource');
+    const slot = async (id: string) =>
+      unwrap(await world.schedule.execute({ actor: owner, postId: id as BlogPostId, locale: 'en' }))
+        .scheduledFor;
+    expect(await slot('post')).toEqual(thursdaySeven);
+    expect(await slot('checklist')).toEqual(thursdaySeven);
+    expect(await slot('template')).toEqual(new Date('2026-12-10T11:00:00Z'));
   });
 
   it('needs the version being approved to be ready to publish', async () => {
@@ -302,6 +337,56 @@ describe('the assistant keeping a week of drafts ready', () => {
     expect(await world.fill.execute()).toEqual({ started: 1 });
   });
 
+  it('keeps a week of free resources ready too, after the posts, each job naming its kind', async () => {
+    const world = setup();
+    unwrap(
+      await world.savePlan.execute({
+        actor: owner,
+        form: { ...planForm, days: ['Mon'], resourceDays: ['Mon', 'Wed', 'Fri'] },
+      }),
+    );
+    await readyPost(world, 'waiting-resource', 'assistant', 'resource');
+    await readyPost(world, 'waiting-post', 'assistant', 'article');
+    expect(await world.fill.execute()).toEqual({ started: 2 });
+    expect(world.deps.jobs.all().map((job) => job.kind)).toEqual([
+      'blog.resource',
+      'blog.resource',
+    ]);
+  });
+
+  it('starts posts before resources when the budget is short', async () => {
+    // 60 cents left: two automatic drafts of up to 28 cents each.
+    const world = setup({ capCents: 60 });
+    unwrap(
+      await world.savePlan.execute({
+        actor: owner,
+        form: { ...planForm, days: ['Mon'], resourceDays: ['Mon', 'Wed'] },
+      }),
+    );
+    expect(await world.fill.execute()).toEqual({ started: 2 });
+    expect(world.deps.jobs.all().map((job) => job.kind)).toEqual(['blog.auto', 'blog.resource']);
+  });
+
+  it('writes a free resource with the resource writer, saved as a resource', async () => {
+    const world = setup();
+    unwrap(
+      await world.savePlan.execute({
+        actor: owner,
+        form: { ...planForm, days: ['Mon'], resourceDays: ['Mon'] },
+      }),
+    );
+    await world.fill.execute();
+    const job = world.deps.jobs.all().find((j) => j.kind === world.autoResource.kind);
+    if (job === undefined) throw new Error('no resource job');
+    const done = unwrap(await world.autoResource.handle(job));
+    const post = await world.deps.blogPosts.findById(done.postId);
+    expect(post).toMatchObject({ kind: 'resource', category: 'families', origin: 'assistant' });
+    expect(post?.translations.map((t) => [t.locale, t.title])).toEqual([
+      ['en', 'Parent conference checklist'],
+      ['es', 'Parent conference checklist (es)'],
+    ]);
+  });
+
   it('writes a new topic, drafts it and translates it, as the assistant’s draft', async () => {
     const world = setup();
     await world.deps.blogPosts.save(
@@ -317,6 +402,7 @@ describe('the assistant keeping a week of drafts ready', () => {
     const done = unwrap(await world.auto.handle(job));
     const post = await world.deps.blogPosts.findById(done.postId);
     expect(post).toMatchObject({
+      kind: 'article',
       origin: 'assistant',
       scheduledFor: null,
       category: 'grading',

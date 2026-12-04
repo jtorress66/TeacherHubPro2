@@ -59,9 +59,19 @@ const setup = () => {
 };
 
 /** A post with a complete English version, ready to publish. */
-async function completePost(world: ReturnType<typeof setup>, title = 'Lesson plans in Spanish') {
+async function completePost(
+  world: ReturnType<typeof setup>,
+  title = 'Lesson plans in Spanish',
+  kind: 'article' | 'resource' = 'article',
+) {
   const post = unwrap(
-    await world.create.execute({ actor: owner, category: 'lesson-planning', locale: 'en', title }),
+    await world.create.execute({
+      actor: owner,
+      kind,
+      category: 'lesson-planning',
+      locale: 'en',
+      title,
+    }),
   );
   const english = post.translations[0];
   if (english === undefined) throw new Error('no translation');
@@ -85,7 +95,13 @@ describe('writing posts (super admins only)', () => {
     const post = await completePost(world);
     const forbidden = { ok: false, error: { code: 'forbidden' } };
     expect(
-      await world.create.execute({ actor: teacher, category: 'grading', locale: 'en', title: 'x' }),
+      await world.create.execute({
+        actor: teacher,
+        kind: 'article',
+        category: 'grading',
+        locale: 'en',
+        title: 'x',
+      }),
     ).toEqual(forbidden);
     expect(await world.list.execute({ actor: teacher })).toEqual(forbidden);
     expect(await world.edit.execute({ actor: teacher, postId: post.id })).toEqual(forbidden);
@@ -105,6 +121,7 @@ describe('writing posts (super admins only)', () => {
     const post = unwrap(
       await world.create.execute({
         actor: owner,
+        kind: 'article',
         category: 'puerto-rico',
         locale: 'es',
         title: 'Estándares de Puerto Rico: guía rápida',
@@ -114,6 +131,57 @@ describe('writing posts (super admins only)', () => {
     expect(post.translations).toMatchObject([
       { locale: 'es', slug: 'estandares-de-puerto-rico-guia-rapida', status: 'draft' },
     ]);
+  });
+
+  it('starts a free resource as well as an article, and refuses any other kind', async () => {
+    const world = setup();
+    const resource = await completePost(world, 'Parent conference checklist', 'resource');
+    expect(resource.kind).toBe('resource');
+    expect((await completePost(world)).kind).toBe('article');
+    expect(
+      await world.create.execute({
+        actor: owner,
+        kind: 'video',
+        category: 'grading',
+        locale: 'en',
+        title: 'x',
+      }),
+    ).toEqual({ ok: false, error: { field: 'kind', code: 'not_allowed' } });
+  });
+
+  it('keeps the cover photo’s credit when given, and leaves it as it was when not', async () => {
+    const world = setup();
+    const post = await completePost(world);
+    const english = post.translations[0] ?? never();
+    const credit = 'Image by Ana from [Pixabay](https://pixabay.com)';
+    const credited = unwrap(
+      await world.save.execute({
+        actor: owner,
+        postId: post.id,
+        category: 'lesson-planning',
+        imageCredit: `  ${credit} `,
+        text: english,
+      }),
+    );
+    expect(credited.imageCredit).toBe(credit);
+    const kept = unwrap(
+      await world.save.execute({
+        actor: owner,
+        postId: post.id,
+        category: 'lesson-planning',
+        text: english,
+      }),
+    );
+    expect(kept.imageCredit).toBe(credit);
+    expect(
+      await world.save.execute({
+        actor: owner,
+        postId: post.id,
+        category: 'lesson-planning',
+        imageCredit: 'x'.repeat(301),
+        text: english,
+      }),
+    ).toEqual({ ok: false, error: { field: 'imageCredit', code: 'too_long' } });
   });
 
   it('gives a second post with the same title its own address', async () => {
@@ -128,6 +196,7 @@ describe('writing posts (super admins only)', () => {
     const post = unwrap(
       await world.create.execute({
         actor: owner,
+        kind: 'article',
         category: 'schools',
         locale: 'zh',
         title: '人工智能课堂',
@@ -206,6 +275,7 @@ describe('publishing', () => {
     const post = unwrap(
       await world.create.execute({
         actor: owner,
+        kind: 'article',
         category: 'grading',
         locale: 'en',
         title: 'Draft',
@@ -257,6 +327,7 @@ describe('removing a cover photo (super admins only)', () => {
       actor: owner,
       postId: post.id,
       category: 'lesson-planning',
+      imageCredit: 'Image by Ana from Pixabay',
       text: { ...(post.translations[0] ?? never()), coverAlt: 'A teacher planning at a desk' },
     });
     const covered = unwrap(
@@ -264,6 +335,7 @@ describe('removing a cover photo (super admins only)', () => {
     );
     const removed = unwrap(await world.removeCover.execute({ actor: owner, postId: post.id }));
     expect(removed.coverKey).toBeNull();
+    expect(removed.imageCredit).toBe('');
     expect(removed.translations.map((t) => t.coverAlt)).toEqual(['']);
     expect((await world.deps.files.get(covered.coverKey ?? '')).ok).toBe(false);
     const stored = unwrap(await world.edit.execute({ actor: owner, postId: post.id }));
@@ -363,6 +435,32 @@ describe('reading the blog (everyone)', () => {
     const page = unwrap(await world.read.execute({ locale: 'en', slug: 'one' }));
     expect(page.related.map((item) => item.translation.title)).toHaveLength(3);
     expect(page.related.map((item) => item.translation.title)).not.toContain('One');
+  });
+
+  it('keeps free resources off the blog and posts off the resources, each with its own related', async () => {
+    const world = setup();
+    for (const [title, kind] of [
+      ['A post', 'article'],
+      ['A checklist', 'resource'],
+      ['A template', 'resource'],
+    ] as const) {
+      const post = await completePost(world, title, kind);
+      await world.publish.execute({ actor: owner, postId: post.id, locale: 'en', published: true });
+    }
+    const titles = (items: readonly { translation: { title: string } }[]) =>
+      items.map((item) => item.translation.title);
+    expect(titles(unwrap(await world.published.execute({ locale: 'en' })))).toEqual(['A post']);
+    expect(
+      titles(unwrap(await world.published.execute({ locale: 'en', kind: 'resource' }))).sort(),
+    ).toEqual(['A checklist', 'A template']);
+    expect((await world.read.execute({ locale: 'en', slug: 'a-checklist' })).ok).toBe(false);
+    const resource = unwrap(
+      await world.read.execute({ locale: 'en', slug: 'a-checklist', kind: 'resource' }),
+    );
+    expect(titles(resource.related)).toEqual(['A template']);
+    expect((await world.read.execute({ locale: 'en', slug: 'a-post', kind: 'resource' })).ok).toBe(
+      false,
+    );
   });
 
   it('deletes a post with its cover', async () => {

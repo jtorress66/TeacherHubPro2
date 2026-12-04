@@ -33,6 +33,22 @@ export const blogIt: BlogMessages = {
       'ai-classroom': 'IA in classe',
       schools: 'Scuole e distretti',
     },
+    kinds: {
+      article: 'Articolo del blog',
+      resource: 'Risorsa gratuita',
+    },
+    resources: {
+      nav: 'Risorse gratuite',
+      title: 'Risorse gratuite',
+      intro: 'Liste di controllo, modelli e guide da stampare, gratis per gli insegnanti.',
+      metaTitle: 'Risorse gratuite da stampare per insegnanti | TeacherHubPro',
+      metaDescription:
+        'Liste, modelli e guide gratuiti da stampare: programmazione, valutazione, famiglie e gestione della classe.',
+      empty: 'Ancora nessuna risorsa.',
+      kicker: 'Risorsa gratuita',
+      print: 'Stampa o salva come PDF',
+      more: 'Altre risorse gratuite',
+    },
     ai: {
       title: 'Aiuto IA',
       intro:
@@ -63,6 +79,9 @@ export const blogIt: BlogMessages = {
         'L’assistente tiene pronta una settimana di bozze da leggere. Nulla esce finché non lo approvi; gli articoli approvati escono nei tuoi giorni di pubblicazione.',
       enabled: 'L’assistente scrive bozze per me',
       days: 'Giorni di pubblicazione',
+      resourceDays: 'Giorni delle risorse gratuite',
+      resourceDaysHint:
+        'Ogni giorno selezionato esce una risorsa gratuita e l’assistente ne tiene pronte altrettante. Deselezioni tutto per nessuna.',
       daysHint:
         'Esce un articolo per ogni giorno selezionato; è anche il numero di bozze che l’assistente tiene pronte ogni settimana.',
       hour: 'Ora (Porto Rico)',
@@ -121,6 +140,10 @@ export const blogIt: BlogMessages = {
       uploadCover: 'Carica copertina',
       coverAlt: 'Che cosa mostra la copertina',
       coverAltHint: 'Per chi usa un lettore di schermo.',
+      kind: 'Tipo',
+      imageCredit: 'Credito dell’immagine',
+      imageCreditHint:
+        'Appare sotto la foto di copertina in ogni lingua. I link si scrivono così: [Pixabay](https://pixabay.com).',
       save: 'Salva',
       saved: 'Salvato.',
       publish: 'Pubblica',

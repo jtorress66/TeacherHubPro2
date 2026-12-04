@@ -184,6 +184,9 @@ async function ContentPlan(props: {
               <li key={post.id}>
                 <PostLink locale={locale} post={post} />{' '}
                 <span className="hint">{t(`blog.categories.${post.category}`)}</span>
+                {post.kind === 'resource' ? (
+                  <span className="badge">{t('blog.kinds.resource')}</span>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -199,6 +202,9 @@ async function ContentPlan(props: {
               <li key={post.id}>
                 <strong>{publishSlotLabel(at, locale)}</strong> ·{' '}
                 <PostLink locale={locale} post={post} />
+                {post.kind === 'resource' ? (
+                  <span className="badge">{t('blog.kinds.resource')}</span>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -238,6 +244,9 @@ export default async function BlogPostsPage(props: Props) {
             <li key={post.id}>
               <PostLink locale={locale} post={post} />{' '}
               <span className="hint">{t(`blog.categories.${post.category}`)}</span>{' '}
+              {post.kind === 'resource' ? (
+                <span className="badge">{t('blog.kinds.resource')}</span>
+              ) : null}{' '}
               {post.origin === 'assistant' ? (
                 <span className="badge">{t('blog.plan.assistantDraft')}</span>
               ) : null}{' '}

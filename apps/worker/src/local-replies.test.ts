@@ -14,6 +14,8 @@ import {
   MessageTranslator,
   QuestionExtractor,
   QuizWriter,
+  ResourceTopicAgent,
+  ResourceWriterAgent,
   ChatbotAgent,
   SubmissionGrader,
 } from '@thp/agents';
@@ -176,6 +178,31 @@ describe('the local stand-in replies', () => {
       await new BlogTranslationAgent(local()).translate({ from: 'es', to: 'fr', text: post }),
     );
     expect(translated.body).toContain('(/fr/free-tools/rubric-maker)');
+  });
+
+  it('suggests free resources and writes one, passing the writers’ checks', async () => {
+    const facts = chatFacts();
+    const topics = unwrap(
+      await new ResourceTopicAgent(local()).suggest({
+        language: 'en',
+        existingTitles: ['Local resource 1.1'],
+        visitorQuestions: [],
+        facts,
+      }),
+    );
+    expect(topics.map((topic) => topic.title)).not.toContain('Local resource 1.1');
+    const [topic] = topics;
+    if (topic === undefined) throw new Error('no topic');
+    const resource = unwrap(
+      await new ResourceWriterAgent(local()).write({ language: 'es', topic, facts }),
+    );
+    expect(resource.title).toBe(topic.title);
+    expect(resource.body).toContain('- ☐ ');
+    expect(resource.body).toContain('(/es/free-tools/rubric-maker)');
+    const translated = unwrap(
+      await new BlogTranslationAgent(local()).translate({ from: 'es', to: 'en', text: resource }),
+    );
+    expect(translated.body).toContain('(/en/free-tools/rubric-maker)');
   });
 
   it('drafts a three-bullet insight that passes the writer’s checks', async () => {

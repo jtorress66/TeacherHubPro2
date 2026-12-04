@@ -28,8 +28,10 @@ export const aBlogTranslation = (
 
 export const aBlogPost = (overrides: Partial<BlogPost> = {}): BlogPost => ({
   id: 'post-1' as BlogPostId,
+  kind: 'article',
   category: 'lesson-planning',
   coverKey: null,
+  imageCredit: '',
   author: 'Juan Torres',
   createdAt: day(1),
   origin: 'editor',
@@ -57,6 +59,19 @@ export function blogPostRepositoryContract(
       const english = { ...post, translations: [aBlogTranslation({ title: 'New title' })] };
       await posts.save(english);
       expect(await posts.findById(post.id)).toEqual(english);
+    });
+
+    it('keeps whether a post is a free resource, and its cover photo’s credit', async () => {
+      const posts = await make();
+      const post = aBlogPost({
+        kind: 'resource',
+        coverKey: 'blog/post-1',
+        imageCredit: 'Image by Ana from [Pixabay](https://pixabay.com)',
+      });
+      await posts.save(post);
+      expect(await posts.findById(post.id)).toEqual(post);
+      await posts.save({ ...post, imageCredit: '' });
+      expect((await posts.findById(post.id))?.imageCredit).toBe('');
     });
 
     it('keeps who started a post and when it is scheduled to go out', async () => {
@@ -103,10 +118,20 @@ export function blogPostRepositoryContract(
       );
       const ids = async (query: Parameters<BlogPostRepository['listPublished']>[0]) =>
         (await posts.listPublished(query)).map((p) => p.id);
-      expect(await ids({ locale: 'en', limit: 10 })).toEqual(['new', 'old']);
-      expect(await ids({ locale: 'en', category: 'grading', limit: 10 })).toEqual(['new']);
-      expect(await ids({ locale: 'en', limit: 1 })).toEqual(['new']);
-      expect(await ids({ locale: 'es', limit: 10 })).toEqual([]);
+      await posts.save(
+        aBlogPost({
+          id: 'checklist' as BlogPostId,
+          kind: 'resource',
+          translations: [published('en', 'checklist', 6)],
+        }),
+      );
+      expect(await ids({ locale: 'en', kind: 'article', limit: 10 })).toEqual(['new', 'old']);
+      expect(await ids({ locale: 'en', kind: 'article', category: 'grading', limit: 10 })).toEqual([
+        'new',
+      ]);
+      expect(await ids({ locale: 'en', kind: 'article', limit: 1 })).toEqual(['new']);
+      expect(await ids({ locale: 'es', kind: 'article', limit: 10 })).toEqual([]);
+      expect(await ids({ locale: 'en', kind: 'resource', limit: 10 })).toEqual(['checklist']);
     });
 
     it('lists every post for the editors, drafts included, newest first', async () => {
@@ -163,6 +188,7 @@ export function blogPlanRepositoryContract(
       const plan = {
         enabled: true,
         days: ['Mon', 'Wed'] as const,
+        resourceDays: ['Tue', 'Thu'] as const,
         hour: 9,
         language: 'es' as const,
         translateTo: ['en', 'fr'] as const,
