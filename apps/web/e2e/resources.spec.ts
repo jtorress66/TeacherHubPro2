@@ -82,6 +82,18 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       .click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/resources$`));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('blog.resources.title'));
+    // A card stays card-sized, even when it is the only one, and its picture is a wide strip.
+    const card = page.getByRole('listitem').filter({ hasText: title });
+    // Leave only this card on the page, as on a site with its first resource.
+    await card.evaluate((item) => {
+      for (const other of [...(item.parentElement?.children ?? [])]) {
+        if (other !== item) other.remove();
+      }
+    });
+    const cardBox = await card.boundingBox();
+    const picture = await card.locator('img').boundingBox();
+    expect(cardBox?.width ?? 0).toBeLessThan((page.viewportSize()?.width ?? 0) / 2);
+    expect(picture?.height ?? 0).toBeLessThan(picture?.width ?? 0);
     await page.getByRole('link', { name: title }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/resources/${slug}$`));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);

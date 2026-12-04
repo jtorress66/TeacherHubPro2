@@ -21,8 +21,9 @@
   font-weight: 600;
 }
 
+/* auto-fill keeps empty columns, so a lone card stays card-sized instead of filling the row. */
 .blog-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
 }
 
 .blog-card img,
@@ -31,6 +32,11 @@
   height: auto;
   border-radius: 0.75rem;
   object-fit: cover;
+}
+
+/* Every card's picture is the same wide strip, even when the photo is tall. */
+.blog-card img {
+  aspect-ratio: 16 / 9;
 }
 
 .blog-card h2,
