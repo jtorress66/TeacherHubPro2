@@ -19,6 +19,7 @@ import {
 } from '../../../../../components/blog-ai-forms.tsx';
 import { NewBlogPostForm } from '../../../../../components/blog-forms.tsx';
 import { BlogPlanForm, FillNowForm } from '../../../../../components/blog-plan-forms.tsx';
+import { BlogDraftsProgress } from '../../../../../components/blog-drafts-progress.tsx';
 import {
   aiCostLabel,
   hourLabel,
@@ -151,7 +152,7 @@ async function ContentPlan(props: {
   const t = createTranslator(locale);
   const page = await getAppContainer().blog.getPlan.execute({ actor: props.actor });
   if (!page.ok) return null;
-  const { plan } = page.value;
+  const { plan, fillPending, writing, budgetTooLow } = page.value;
   const waiting = posts.filter(isWaitingForReview);
   const scheduled = posts
     .flatMap((post) => (post.scheduledFor === null ? [] : [{ post, at: post.scheduledFor }]))
@@ -167,8 +168,14 @@ async function ContentPlan(props: {
         cost={aiCostLabel(aiEstimateForAutoPost(plan), locale)}
       />
       {plan.enabled ? <FillNowForm locale={locale} /> : null}
+      {budgetTooLow ? (
+        <p role="alert" className="alert">
+          {t('blog.plan.budgetTooLow')}
+        </p>
+      ) : null}
       <section className="stack" aria-labelledby="waiting-heading">
         <h3 id="waiting-heading">{t('blog.plan.waitingTitle')}</h3>
+        <BlogDraftsProgress locale={locale} fillPending={fillPending} writing={writing} />
         {waiting.length === 0 ? (
           <p className="muted">{t('blog.plan.waitingNone')}</p>
         ) : (

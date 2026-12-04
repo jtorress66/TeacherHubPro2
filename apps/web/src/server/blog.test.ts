@@ -4,6 +4,8 @@ import {
   articleData,
   blogBrandedCoverPath,
   blogCoverPath,
+  blogFeedUrl,
+  feedlyFollowUrl,
   blogPostMetadata,
   blogRss,
   blogSitemapEntries,
@@ -76,6 +78,15 @@ describe('the RSS feed', () => {
     expect(xml).toContain(`<link>${site}/en/blog/lesson-plans-in-spanish</link>`);
     expect(xml).toContain('<pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>');
     expect(xml).toContain('<language>en</language>');
+  });
+});
+
+describe('following the blog', () => {
+  it('gives each language its own feed and a one-click Feedly follow link for it', () => {
+    expect(blogFeedUrl(site, 'es')).toBe('https://teacherhubpro.com/es/blog/rss.xml');
+    expect(feedlyFollowUrl(blogFeedUrl(site, 'es'))).toBe(
+      'https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fteacherhubpro.com%2Fes%2Fblog%2Frss.xml',
+    );
   });
 });
 

@@ -13,7 +13,16 @@ export const blogIt: BlogMessages = {
     by: 'Di {author}',
     minutes: '{minutes} min di lettura',
     related: 'Continui a leggere',
-    rss: 'Segua il blog (RSS)',
+    follow: {
+      title: 'Segua il blog',
+      intro: 'Riceva i nuovi articoli appena escono.',
+      feedly: 'Segui su Feedly',
+      linkedin: 'Ci segua su LinkedIn',
+      copy: 'Copia il link del feed',
+      copied: 'Link copiato',
+      readerHint: 'Usa un altro lettore di feed? Vi incolli il link del feed.',
+      feed: 'Feed RSS',
+    },
     back: 'Tutti gli articoli',
     topics: 'Temi',
     categories: {
@@ -67,6 +76,10 @@ export const blogIt: BlogMessages = {
         'L’assistente inizia entro un minuto. Le nuove bozze compaiono in “In attesa di revisione” qualche minuto dopo.',
       waitingTitle: 'In attesa di revisione',
       waitingNone: 'Nessuna bozza in attesa.',
+      starting: 'L’assistente si sta preparando. Questo elenco si aggiorna da solo.',
+      writing: 'Bozze in scrittura: {count}. Questo elenco si aggiorna da solo.',
+      budgetTooLow:
+        'Il budget IA di questo mese è esaurito, quindi l’assistente non può scrivere nuove bozze fino al mese prossimo.',
       scheduleTitle: 'Calendario',
       scheduleNone: 'Nessun articolo programmato.',
       approve: 'Approva e programma',

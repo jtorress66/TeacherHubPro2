@@ -13,7 +13,16 @@ export const blogPt: BlogMessages = {
     by: 'Por {author}',
     minutes: '{minutes} min de leitura',
     related: 'Continue lendo',
-    rss: 'Siga o blog (RSS)',
+    follow: {
+      title: 'Siga o blog',
+      intro: 'Receba as novas publicações assim que saírem.',
+      feedly: 'Seguir no Feedly',
+      linkedin: 'Siga-nos no LinkedIn',
+      copy: 'Copiar o link do feed',
+      copied: 'Link copiado',
+      readerHint: 'Usa outro leitor de feeds? Cole nele o link do feed.',
+      feed: 'Feed RSS',
+    },
     back: 'Todos os artigos',
     topics: 'Temas',
     categories: {
@@ -67,6 +76,10 @@ export const blogPt: BlogMessages = {
         'O assistente começa em menos de um minuto. Os novos rascunhos aparecem em “Aguardando revisão” alguns minutos depois.',
       waitingTitle: 'Aguardando revisão',
       waitingNone: 'Nenhum rascunho aguardando.',
+      starting: 'O assistente está se preparando. Esta lista se atualiza sozinha.',
+      writing: 'Rascunhos sendo escritos: {count}. Esta lista se atualiza sozinha.',
+      budgetTooLow:
+        'O orçamento de IA deste mês acabou, então o assistente não pode escrever novos rascunhos até o próximo mês.',
       scheduleTitle: 'Agenda',
       scheduleNone: 'Nenhum artigo agendado.',
       approve: 'Aprovar e agendar',

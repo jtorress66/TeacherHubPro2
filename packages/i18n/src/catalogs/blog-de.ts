@@ -13,7 +13,16 @@ export const blogDe: BlogMessages = {
     by: 'Von {author}',
     minutes: '{minutes} Min. Lesezeit',
     related: 'Weiterlesen',
-    rss: 'Blog folgen (RSS)',
+    follow: {
+      title: 'Blog folgen',
+      intro: 'Erhalten Sie neue Beiträge, sobald sie erscheinen.',
+      feedly: 'Auf Feedly folgen',
+      linkedin: 'Folgen Sie uns auf LinkedIn',
+      copy: 'Feed-Link kopieren',
+      copied: 'Link kopiert',
+      readerHint: 'Sie nutzen einen anderen Feedreader? Fügen Sie dort den Feed-Link ein.',
+      feed: 'RSS-Feed',
+    },
     back: 'Alle Beiträge',
     topics: 'Themen',
     categories: {
@@ -67,6 +76,10 @@ export const blogDe: BlogMessages = {
         'Der Assistent beginnt innerhalb einer Minute. Neue Entwürfe erscheinen einige Minuten später unter „Wartet auf Prüfung“.',
       waitingTitle: 'Wartet auf Prüfung',
       waitingNone: 'Keine Entwürfe warten.',
+      starting: 'Der Assistent bereitet sich vor. Diese Liste aktualisiert sich von selbst.',
+      writing: 'Entwürfe in Arbeit: {count}. Diese Liste aktualisiert sich von selbst.',
+      budgetTooLow:
+        'Das KI-Budget dieses Monats ist aufgebraucht, daher kann der Assistent bis zum nächsten Monat keine neuen Entwürfe schreiben.',
       scheduleTitle: 'Zeitplan',
       scheduleNone: 'Keine Beiträge geplant.',
       approve: 'Freigeben und planen',

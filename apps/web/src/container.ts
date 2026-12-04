@@ -1274,7 +1274,7 @@ export function createAppContainer(
       startTopics: new StartBlogTopics({ ...deps, capCents: config.businessCapCents }),
       startDraft: new StartBlogDraft({ ...deps, capCents: config.businessCapCents }),
       startTranslation: new StartBlogTranslation({ ...deps, capCents: config.businessCapCents }),
-      getPlan: new GetBlogPlan(deps),
+      getPlan: new GetBlogPlan({ ...deps, capCents: config.businessCapCents }),
       savePlan: new SaveBlogPlan(deps),
       requestFill: new RequestBlogFill(deps),
       schedule: new ScheduleBlogPost(deps),

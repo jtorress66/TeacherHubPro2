@@ -157,6 +157,39 @@ describe('the content plan (super admins only)', () => {
     );
   });
 
+  it('says when drafts are about to start or are being written, so the page can wait for them', async () => {
+    const world = setup();
+    unwrap(await world.savePlan.execute({ actor: owner, form: planForm }));
+    const progress = async () => {
+      const { fillPending, writing } = unwrap(await world.getPlan.execute({ actor: owner }));
+      return { fillPending, writing };
+    };
+    expect(await progress()).toEqual({ fillPending: false, writing: 0 });
+    unwrap(await world.requestFill.execute({ actor: owner }));
+    expect(await progress()).toEqual({ fillPending: true, writing: 0 });
+    unwrap(await world.savePlan.execute({ actor: owner, form: { ...planForm, enabled: false } }));
+    expect(await progress()).toEqual({ fillPending: false, writing: 0 });
+    unwrap(await world.savePlan.execute({ actor: owner, form: planForm }));
+    await world.fill.execute();
+    expect(await progress()).toEqual({ fillPending: false, writing: 4 });
+    for (const job of world.deps.jobs.all()) await world.deps.jobs.complete(job.id, null);
+    expect(await progress()).toEqual({ fillPending: false, writing: 0 });
+  });
+
+  it('says when the month’s budget cannot pay for one more automatic post', async () => {
+    // An automatic post with one translation may cost up to 28 cents.
+    const low = setup({ capCents: 20 });
+    unwrap(await low.savePlan.execute({ actor: owner, form: planForm }));
+    expect(unwrap(await low.getPlan.execute({ actor: owner })).budgetTooLow).toBe(true);
+    const enough = setup({ capCents: 50 });
+    unwrap(await enough.savePlan.execute({ actor: owner, form: planForm }));
+    expect(unwrap(await enough.getPlan.execute({ actor: owner })).budgetTooLow).toBe(false);
+    // While the plan is off, there is nothing to warn about.
+    expect(
+      unwrap(await setup({ capCents: 20 }).getPlan.execute({ actor: owner })).budgetTooLow,
+    ).toBe(false);
+  });
+
   it('refuses everyone else', async () => {
     const world = setup();
     expect(await world.getPlan.execute({ actor: teacher })).toEqual(forbidden);

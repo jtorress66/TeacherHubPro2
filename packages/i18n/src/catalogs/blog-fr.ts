@@ -14,7 +14,16 @@ export const blogFr: BlogMessages = {
     by: 'Par {author}',
     minutes: '{minutes} min de lecture',
     related: 'À lire aussi',
-    rss: 'Suivre le blog (RSS)',
+    follow: {
+      title: 'Suivre le blog',
+      intro: 'Recevez les nouveaux articles dès leur parution.',
+      feedly: 'Suivre sur Feedly',
+      linkedin: 'Suivez-nous sur LinkedIn',
+      copy: 'Copier le lien du flux',
+      copied: 'Lien copié',
+      readerHint: 'Vous utilisez un autre lecteur de flux ? Collez-y le lien du flux.',
+      feed: 'Flux RSS',
+    },
     back: 'Tous les articles',
     topics: 'Thèmes',
     categories: {
@@ -68,6 +77,10 @@ export const blogFr: BlogMessages = {
         'L’assistant commence dans la minute. Les nouveaux brouillons apparaissent dans « En attente de relecture » quelques minutes plus tard.',
       waitingTitle: 'En attente de relecture',
       waitingNone: 'Aucun brouillon en attente.',
+      starting: 'L’assistant se prépare. Cette liste se met à jour toute seule.',
+      writing: 'Brouillons en cours de rédaction : {count}. Cette liste se met à jour toute seule.',
+      budgetTooLow:
+        'Le budget IA de ce mois est épuisé : l’assistant ne peut pas écrire de nouveaux brouillons avant le mois prochain.',
       scheduleTitle: 'Calendrier',
       scheduleNone: 'Aucun article programmé.',
       approve: 'Approuver et programmer',

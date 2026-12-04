@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
+import { BlogFollow } from '../../../../components/blog-follow.tsx';
 import { BlogList, BlogTopics } from '../../../../components/blog-views.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { PageIntro } from '../../../../components/marketing-sections.tsx';
 import { getAppContainer } from '../../../../container.ts';
+import { blogFeedUrl } from '../../../../server/blog.ts';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 import './blog.css';
@@ -24,17 +26,16 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 export default async function BlogPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const items = await getAppContainer().blog.listPublished.execute({ locale });
+  const app = getAppContainer();
+  const items = await app.blog.listPublished.execute({ locale });
   return (
     <MarketingShell locale={locale} path="/blog">
       <PageIntro title={t('blog.title')} intro={t('blog.intro')} />
       <section className="m-section" aria-label={t('blog.all')}>
         <BlogTopics locale={locale} current={null} />
         <BlogList locale={locale} items={items.ok ? items.value : []} level="h2" />
-        <p>
-          <a href={`/${locale}/blog/rss.xml`}>{t('blog.rss')}</a>
-        </p>
       </section>
+      <BlogFollow locale={locale} feedUrl={blogFeedUrl(app.appUrl, locale)} />
     </MarketingShell>
   );
 }

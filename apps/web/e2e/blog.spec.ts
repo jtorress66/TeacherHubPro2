@@ -101,6 +101,16 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       .getByRole('navigation', { name: t('marketing.nav.label') })
       .getByRole('link', { name: t('blog.nav') })
       .click();
+    // Following the blog starts on the page, not on the raw feed.
+    const follow = page.getByRole('region', { name: t('blog.follow.title') });
+    await expect(follow.getByRole('link', { name: t('blog.follow.feedly') })).toHaveAttribute(
+      'href',
+      new RegExp(`^https://feedly\\.com/i/subscription/feed%2F.+%2F${locale}%2Fblog%2Frss\\.xml$`),
+    );
+    await expect(follow.getByRole('link', { name: t('blog.follow.feed') })).toHaveAttribute(
+      'href',
+      new RegExp(`/${locale}/blog/rss\\.xml$`),
+    );
     await page.getByRole('link', { name: title }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/blog/${slug}$`));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);

@@ -85,6 +85,14 @@ const escapeXml = (text: string): string =>
     .replace(/>/gu, '&gt;')
     .replace(/"/gu, '&quot;');
 
+/** The blog's RSS feed in one language, as a full address for feed readers. */
+export const blogFeedUrl = (site: string, locale: Language): string =>
+  `${site}/${locale}/blog/rss.xml`;
+
+/** Opens Feedly with this feed ready to follow in one click. */
+export const feedlyFollowUrl = (feedUrl: string): string =>
+  `https://feedly.com/i/subscription/feed${encodeURIComponent(`/${feedUrl}`)}`;
+
 /** The blog in one language as an RSS 2.0 feed, newest first. */
 export function blogRss(
   site: string,
