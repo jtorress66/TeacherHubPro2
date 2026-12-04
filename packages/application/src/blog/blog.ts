@@ -1,13 +1,16 @@
 import {
   invalid,
   isBlogCategory,
+  isBlogKind,
   maxBlogTitleLength,
   ok,
   publishProblems,
   slugify,
   validateBlogTranslation,
+  validateImageCredit,
   validatePictureFile,
   type BlogCategory,
+  type BlogKind,
   type BlogPost,
   type BlogPostId,
   type BlogText,
@@ -54,18 +57,20 @@ export async function freeSlug(
   return candidate;
 }
 
-/** Starts a post: a draft in one language, its address made from the title. */
+/** Starts a post or free resource: a draft in one language, its address made from the title. */
 export class CreateBlogPost {
   constructor(private readonly deps: BlogDeps & { readonly ids: IdGenerator }) {}
 
   async execute(input: {
     actor: User;
+    kind: string;
     category: string;
     locale: Language;
     title: string;
   }): Promise<Result<BlogPost, UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
+    if (!isBlogKind(input.kind)) return invalid('kind', 'not_allowed');
     if (!isBlogCategory(input.category)) return invalid('category', 'not_allowed');
     const title = input.title.trim();
     if (title === '') return invalid('title', 'required');
@@ -84,8 +89,10 @@ export class CreateBlogPost {
     const now = this.deps.clock.now();
     const post: BlogPost = {
       id,
+      kind: input.kind,
       category: input.category,
       coverKey: null,
+      imageCredit: '',
       author: input.actor.name,
       createdAt: now,
       origin: 'editor',
@@ -110,8 +117,8 @@ export class CreateBlogPost {
 }
 
 /**
- * Saves one language version (adding it when new) and the post's category. A published version
- * stays published, so a fix goes live at once.
+ * Saves one language version (adding it when new), the post's category and, when given, its
+ * cover photo's credit. A published version stays published, so a fix goes live at once.
  */
 export class SaveBlogPost {
   constructor(private readonly deps: BlogDeps) {}
@@ -120,6 +127,8 @@ export class SaveBlogPost {
     actor: User;
     postId: BlogPostId;
     category: string;
+    /** Left as it was when not given. */
+    imageCredit?: string;
     text: BlogText;
   }): Promise<Result<BlogPost, UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
@@ -127,6 +136,8 @@ export class SaveBlogPost {
     const post = await findPost(this.deps.blogPosts, input.postId);
     if (!post.ok) return post;
     if (!isBlogCategory(input.category)) return invalid('category', 'not_allowed');
+    const credit = validateImageCredit(input.imageCredit ?? post.value.imageCredit);
+    if (!credit.ok) return credit;
     const text = validateBlogTranslation(input.text);
     if (!text.ok) return text;
     if (await this.deps.blogPosts.slugInUse(text.value.locale, text.value.slug, post.value.id)) {
@@ -142,6 +153,7 @@ export class SaveBlogPost {
     const saved: BlogPost = {
       ...post.value,
       category: input.category,
+      imageCredit: credit.value,
       translations: [
         ...post.value.translations.filter((t) => t.locale !== translation.locale),
         translation,
@@ -228,7 +240,10 @@ export class UploadBlogCover {
   }
 }
 
-/** Takes the cover photo off a post, and its description, so the branded cover is used again. */
+/**
+ * Takes the cover photo off a post, with its description and credit, so the branded cover is
+ * used again.
+ */
 export class RemoveBlogCover {
   constructor(private readonly deps: BlogDeps & { readonly files: FileStore }) {}
 
@@ -245,6 +260,7 @@ export class RemoveBlogCover {
     const saved: BlogPost = {
       ...post.value,
       coverKey: null,
+      imageCredit: '',
       translations: post.value.translations.map((t) => ({ ...t, coverAlt: '' })),
     };
     await this.deps.blogPosts.save(saved);
@@ -310,11 +326,14 @@ export class ListPublishedPosts {
 
   async execute(input: {
     locale: Language;
+    /** Articles unless asked for free resources. */
+    kind?: BlogKind;
     category?: BlogCategory;
     limit?: number;
   }): Promise<Result<readonly PublishedPostItem[], UseCaseError>> {
     const posts = await this.deps.blogPosts.listPublished({
       locale: input.locale,
+      kind: input.kind ?? 'article',
       ...(input.category === undefined ? {} : { category: input.category }),
       limit: input.limit ?? maxListedBlogPosts,
     });
@@ -325,7 +344,7 @@ export class ListPublishedPosts {
 export interface PublishedPostPage extends PublishedPostItem {
   /** The published language versions, for search engines' language links. */
   readonly alternates: readonly { readonly locale: Language; readonly slug: string }[];
-  /** Up to three other posts in the language: the same category first, then the newest. */
+  /** Up to three others of its kind in the language: the same category first, then the newest. */
   readonly related: readonly PublishedPostItem[];
 }
 
@@ -335,17 +354,21 @@ export class GetPublishedPost {
   async execute(input: {
     locale: Language;
     slug: string;
+    /** Articles on the blog unless asked for a free resource; the other kind is not found. */
+    kind?: BlogKind;
   }): Promise<Result<PublishedPostPage, UseCaseError>> {
+    const kind = input.kind ?? 'article';
     const post = await this.deps.blogPosts.findPublished(input.locale, input.slug);
-    const item = post === null ? null : inLanguage(post, input.locale);
+    const item = post?.kind === kind ? inLanguage(post, input.locale) : null;
     if (post === null || item === null) return fail('not_found');
     const [sameCategory, newest] = await Promise.all([
       this.deps.blogPosts.listPublished({
         locale: input.locale,
+        kind,
         category: post.category,
         limit: 4,
       }),
-      this.deps.blogPosts.listPublished({ locale: input.locale, limit: 4 }),
+      this.deps.blogPosts.listPublished({ locale: input.locale, kind, limit: 4 }),
     ]);
     const related = [...sameCategory, ...newest]
       .filter(

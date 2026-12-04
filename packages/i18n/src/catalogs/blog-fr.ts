@@ -34,6 +34,22 @@ export const blogFr: BlogMessages = {
       'ai-classroom': 'L’IA en classe',
       schools: 'Écoles et districts',
     },
+    kinds: {
+      article: 'Article de blog',
+      resource: 'Ressource gratuite',
+    },
+    resources: {
+      nav: 'Ressources gratuites',
+      title: 'Ressources gratuites',
+      intro: 'Listes de contrôle, modèles et guides à imprimer, gratuits pour les enseignants.',
+      metaTitle: 'Ressources gratuites à imprimer pour les enseignants | TeacherHubPro',
+      metaDescription:
+        'Listes, modèles et guides gratuits à imprimer : planification, évaluation, familles et gestion de classe.',
+      empty: 'Aucune ressource pour le moment.',
+      kicker: 'Ressource gratuite',
+      print: 'Imprimer ou enregistrer en PDF',
+      more: 'Plus de ressources gratuites',
+    },
     ai: {
       title: 'Aide de l’IA',
       intro:
@@ -64,6 +80,9 @@ export const blogFr: BlogMessages = {
         'L’assistant garde une semaine de brouillons prête pour que vous les lisiez. Rien ne paraît sans votre accord ; les articles approuvés paraissent vos jours de publication.',
       enabled: 'L’assistant rédige des brouillons pour moi',
       days: 'Jours de publication',
+      resourceDays: 'Jours des ressources gratuites',
+      resourceDaysHint:
+        'Une ressource gratuite paraît chaque jour coché, et l’assistant en garde autant de prêtes. Décochez tout pour n’en publier aucune.',
       daysHint:
         'Un article paraît chaque jour coché ; c’est aussi le nombre de brouillons que l’assistant garde prêts chaque semaine.',
       hour: 'Heure (Porto Rico)',
@@ -122,6 +141,10 @@ export const blogFr: BlogMessages = {
       uploadCover: 'Téléverser la couverture',
       coverAlt: 'Ce que montre la couverture',
       coverAltHint: 'Pour les personnes qui utilisent un lecteur d’écran.',
+      kind: 'Type',
+      imageCredit: 'Crédit de l’image',
+      imageCreditHint:
+        'Affiché sous la photo de couverture dans toutes les langues. Les liens s’écrivent ainsi : [Pixabay](https://pixabay.com).',
       save: 'Enregistrer',
       saved: 'Enregistré.',
       publish: 'Publier',

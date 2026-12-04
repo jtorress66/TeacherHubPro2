@@ -4,6 +4,7 @@ import {
   isLanguage,
   weekdays,
   type BlogCategory,
+  type BlogKind,
   type BlogOrigin,
   type BlogPlan,
   type BlogPost,
@@ -54,8 +55,10 @@ export class PostgresBlogPostRepository implements BlogPostRepository {
       .execute();
     return rows.map((row) => ({
       id: row.id as BlogPostId,
+      kind: row.kind as BlogKind,
       category: row.category as BlogCategory,
       coverKey: row.cover_key,
+      imageCredit: row.image_credit,
       author: row.author,
       createdAt: row.created_at,
       origin: row.origin as BlogOrigin,
@@ -73,8 +76,10 @@ export class PostgresBlogPostRepository implements BlogPostRepository {
         .insertInto('blog_posts')
         .values({
           id: post.id,
+          kind: post.kind,
           category: post.category,
           cover_key: post.coverKey,
+          image_credit: post.imageCredit,
           author: post.author,
           created_at: post.createdAt,
           origin: post.origin,
@@ -82,8 +87,10 @@ export class PostgresBlogPostRepository implements BlogPostRepository {
         })
         .onConflict((oc) =>
           oc.column('id').doUpdateSet({
+            kind: post.kind,
             category: post.category,
             cover_key: post.coverKey,
+            image_credit: post.imageCredit,
             author: post.author,
             origin: post.origin,
             scheduled_for: post.scheduledFor,
@@ -135,7 +142,8 @@ export class PostgresBlogPostRepository implements BlogPostRepository {
       .selectAll('blog_posts')
       .innerJoin('blog_translations', 'blog_translations.post_id', 'blog_posts.id')
       .where('blog_translations.locale', '=', query.locale)
-      .where('blog_translations.status', '=', 'published');
+      .where('blog_translations.status', '=', 'published')
+      .where('blog_posts.kind', '=', query.kind);
     if (query.category !== undefined) {
       select = select.where('blog_posts.category', '=', query.category);
     }
@@ -189,6 +197,7 @@ export class PostgresBlogPlanRepository implements BlogPlanRepository {
     return {
       enabled: row.enabled,
       days: row.days.filter(isWeekday),
+      resourceDays: row.resource_days.filter(isWeekday),
       hour: row.hour,
       language: isLanguage(row.language) ? row.language : defaultBlogPlan.language,
       translateTo: row.translate_to.filter(isLanguage),
@@ -201,6 +210,7 @@ export class PostgresBlogPlanRepository implements BlogPlanRepository {
     const values = {
       enabled: plan.enabled,
       days: [...plan.days],
+      resource_days: [...plan.resourceDays],
       hour: plan.hour,
       language: plan.language,
       translate_to: [...plan.translateTo],
@@ -246,6 +256,7 @@ export class PostgresBlogPlanRepository implements BlogPlanRepository {
         id: 1,
         enabled: defaultBlogPlan.enabled,
         days: [...defaultBlogPlan.days],
+        resource_days: [...defaultBlogPlan.resourceDays],
         hour: defaultBlogPlan.hour,
         language: defaultBlogPlan.language,
         translate_to: [...defaultBlogPlan.translateTo],

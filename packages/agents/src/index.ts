@@ -80,3 +80,9 @@ export {
   blogTranslationSystemPrompt,
   localizeLinks,
 } from './blog-writer/blog-writers.ts';
+export {
+  ResourceTopicAgent,
+  ResourceWriterAgent,
+  resourceTopicSystemPrompt,
+  resourceWriterSystemPrompt,
+} from './blog-writer/resource-writers.ts';

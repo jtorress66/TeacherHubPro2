@@ -248,6 +248,24 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(coverForm.getByRole('status')).toHaveText(t('blog.admin.coverSaved'));
     await expect(coverSection.getByText(t('blog.admin.brandedCover'))).toBeHidden();
     await expect(coverSection.locator('img')).toHaveAttribute('src', `/api/blog-cover/${postId}`);
+
+    // The photo's credit shows under it for readers, with its link.
+    await write.getByLabel(t('blog.admin.coverAlt')).fill('A classroom with desks');
+    await write
+      .getByLabel(t('blog.admin.imageCredit'))
+      .fill('Image by Ana from [Pixabay](https://pixabay.com)');
+    await write.getByRole('button', { name: t('blog.admin.save') }).click();
+    await expect(write.getByRole('status')).toHaveText(t('blog.admin.saved'));
+    const credited = await page.context().browser()?.newPage();
+    if (credited === undefined) throw new Error('no browser');
+    await credited.goto(`/${locale}/blog/${slug}`);
+    await expect(credited.locator('.blog-credit')).toHaveText('Image by Ana from Pixabay');
+    await expect(credited.getByRole('link', { name: 'Pixabay' })).toHaveAttribute(
+      'href',
+      'https://pixabay.com',
+    );
+    await credited.close();
+
     const remove = page.getByRole('form', { name: t('blog.admin.removeCover') });
     await remove.getByRole('button', { name: t('blog.admin.removeCover') }).click();
     await expect(remove.getByRole('status')).toHaveText(t('blog.admin.coverRemoved'));

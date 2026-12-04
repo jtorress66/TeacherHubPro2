@@ -71,6 +71,7 @@ const staticPaths = [
   '/help',
   '/free-tools',
   '/blog',
+  '/resources',
 ];
 
 /** Every public page's path after the language, e.g. "/pricing" ("" is the home page). */

@@ -72,6 +72,26 @@ describe('BlogTopicAgent', () => {
     expect(prompt.startsWith(sent?.messages[0]?.stablePrefix ?? '-')).toBe(true);
   });
 
+  it('asks again for a reply that is not JSON, has too few topics, or a topic without an angle', async () => {
+    const bad = [
+      'Some topics: planning, grading.',
+      JSON.stringify({ topics: topics.slice(0, 1) }),
+      JSON.stringify({
+        topics: [...topics.slice(0, 2), { title: 'No angle', category: 'grading' }],
+      }),
+    ];
+    for (const reply of bad) {
+      const llm = new FakeLlmClient().replyWith(reply).replyWith(reply);
+      const result = await new BlogTopicAgent(llm).suggest({
+        language: 'en',
+        existingTitles: [],
+        visitorQuestions: [],
+        facts,
+      });
+      expect(result.ok).toBe(false);
+    }
+  });
+
   it('turns down a title the blog already has, or an unknown category', async () => {
     const repeat = [...topics.slice(0, 2), { ...topic, title: 'LESSON PLANS IN SPANISH' }];
     const unknown = [...topics.slice(0, 2), { ...topic, category: 'sports' }];
@@ -100,6 +120,20 @@ describe('BlogPostAgent', () => {
     expect(sent?.system).toBe(blogPostSystemPrompt);
     expect(sent?.system).toMatch(/never invent/i);
     expect(sent?.messages[0]?.content).toContain('"price"');
+  });
+
+  it('asks again for a reply cut off, not JSON, missing a part, or with a title too long', async () => {
+    const bad: [string, 'end' | 'max_tokens'][] = [
+      [JSON.stringify(post), 'max_tokens'],
+      ['Here is your post!', 'end'],
+      [JSON.stringify({ title: post.title, body }), 'end'],
+      [JSON.stringify({ ...post, title: 'A very long title. '.repeat(10) }), 'end'],
+    ];
+    for (const [reply, stopReason] of bad) {
+      const llm = new FakeLlmClient().replyWith(reply, stopReason).replyWith(reply, stopReason);
+      const result = await new BlogPostAgent(llm).write({ language: 'en', topic, facts });
+      expect(result).toEqual({ ok: false, error: { code: 'invalid_output' } });
+    }
   });
 
   it('asks again for a post with an invented price, an outside link, or too little to read', async () => {
@@ -137,14 +171,26 @@ describe('BlogTranslationAgent', () => {
     expect(llm.requests[0]?.system).toBe(blogTranslationSystemPrompt);
   });
 
-  it('asks again when a heading or a link went missing', async () => {
-    const lost = { ...spanish, body: spanish.body.replace('## Plan each day', 'Plan each day') };
-    const llm = new FakeLlmClient().replyWith(JSON.stringify(lost)).replyWith(JSON.stringify(lost));
-    const result = await new BlogTranslationAgent(llm).translate({
-      from: 'en',
-      to: 'es',
-      text: post,
-    });
-    expect(result.ok).toBe(false);
+  it('asks again when a heading or a link went missing, or the reply is not JSON', async () => {
+    const lostHeading = {
+      ...spanish,
+      body: spanish.body.replace('## Plan each day', 'Plan each day'),
+    };
+    const lostLink = {
+      ...spanish,
+      body: spanish.body.replace(
+        '[free rubric maker](/en/free-tools/rubric-maker)',
+        'free rubric maker',
+      ),
+    };
+    for (const reply of [JSON.stringify(lostHeading), JSON.stringify(lostLink), 'Traducción:']) {
+      const llm = new FakeLlmClient().replyWith(reply).replyWith(reply);
+      const result = await new BlogTranslationAgent(llm).translate({
+        from: 'en',
+        to: 'es',
+        text: post,
+      });
+      expect(result.ok).toBe(false);
+    }
   });
 });

@@ -88,6 +88,9 @@ export function MarketingShell(props: {
               <Link href={`${base}/free-tools`}>{t('marketing.nav.freeTools')}</Link>
             </li>
             <li>
+              <Link href={`${base}/resources`}>{t('blog.resources.nav')}</Link>
+            </li>
+            <li>
               <Link href={`${base}/blog`}>{t('blog.nav')}</Link>
             </li>
           </ul>

@@ -50,6 +50,22 @@ export function BlogPlanForm(props: {
       </fieldset>
       <p className="hint">{t('blog.plan.daysHint')}</p>
       <ErrorText id="plan-days" message={errors?.days} />
+      <fieldset className="days">
+        <legend>{t('blog.plan.resourceDays')}</legend>
+        {weekdays.map((day) => (
+          <label key={day} className="checkbox">
+            <input
+              type="checkbox"
+              name="resourceDays"
+              value={day}
+              defaultChecked={plan.resourceDays.includes(day)}
+            />
+            {t(`weekdays.${day}`)}
+          </label>
+        ))}
+      </fieldset>
+      <p className="hint">{t('blog.plan.resourceDaysHint')}</p>
+      <ErrorText id="plan-resource-days" message={errors?.resourceDays} />
       <Select
         id="plan-hour"
         name="hour"

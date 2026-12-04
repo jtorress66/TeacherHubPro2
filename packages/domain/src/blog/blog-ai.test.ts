@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { blogAiEstimateMicros, blogJobKinds, siteLinkFor } from '../index.ts';
+import { autoPostJobKind, blogAiEstimateMicros, blogJobKinds, siteLinkFor } from '../index.ts';
 
 describe('the blog’s AI jobs', () => {
-  it('are four kinds of background work', () => {
+  it('are five kinds of background work, the assistant having one per kind of post', () => {
     expect(blogJobKinds).toEqual({
       topics: 'blog.topics',
       draft: 'blog.draft',
       translate: 'blog.translate',
       auto: 'blog.auto',
+      autoResource: 'blog.resource',
     });
+    expect(autoPostJobKind).toEqual({ article: 'blog.auto', resource: 'blog.resource' });
   });
 
   it('estimate their cost before starting, so the monthly cap is never passed', () => {
@@ -23,6 +25,7 @@ describe('links a drafted post may use', () => {
     expect(siteLinkFor('/en/free-tools/rubric-maker', 'es')).toBe('/es/free-tools/rubric-maker');
     expect(siteLinkFor('/fr/pricing', 'de')).toBe('/de/pricing');
     expect(siteLinkFor('/en', 'it')).toBe('/it');
+    expect(siteLinkFor('/en/resources', 'es')).toBe('/es/resources');
   });
 
   it('are nothing else: other sites, unknown pages and the app are refused', () => {

@@ -16,7 +16,7 @@ import { publishSlotLabel } from '../../../../../../server/blog-plan-display.ts'
 import { draftFailureMessage } from '../../../../../../server/planner-messages.ts';
 import { SuperAdminNav } from '../../../../../../components/super-admin-nav.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
-import { blogBrandedCoverPath, blogCoverPath, blogPath } from '../../../../../../server/blog.ts';
+import { blogBrandedCoverPath, blogCoverPath, postPath } from '../../../../../../server/blog.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
 
@@ -97,7 +97,9 @@ export default async function BlogEditorPage(props: Props) {
             {translation.status === 'published' ? (
               <>
                 {' · '}
-                <Link href={blogPath(language, translation.slug)}>{t('blog.admin.view')}</Link>
+                <Link href={postPath(post.value.kind, language, translation.slug)}>
+                  {t('blog.admin.view')}
+                </Link>
               </>
             ) : null}
           </p>

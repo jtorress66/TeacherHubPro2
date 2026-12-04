@@ -53,6 +53,7 @@ import * as admissionWelcomeEs from './0051_admission_welcome_es.ts';
 import * as businessBriefs from './0052_business_briefs.ts';
 import * as blog from './0053_blog.ts';
 import * as blogPlan from './0054_blog_plan.ts';
+import * as blogResources from './0055_blog_resources.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -110,6 +111,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0052_business_briefs': businessBriefs,
   '0053_blog': blog,
   '0054_blog_plan': blogPlan,
+  '0055_blog_resources': blogResources,
 };
 
 export const migrationProvider: MigrationProvider = {

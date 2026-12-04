@@ -33,6 +33,22 @@ export const blogPt: BlogMessages = {
       'ai-classroom': 'IA na sala de aula',
       schools: 'Escolas e redes de ensino',
     },
+    kinds: {
+      article: 'Publicação do blog',
+      resource: 'Recurso gratuito',
+    },
+    resources: {
+      nav: 'Recursos gratuitos',
+      title: 'Recursos gratuitos',
+      intro: 'Listas de verificação, modelos e guias para imprimir, gratuitos para professores.',
+      metaTitle: 'Recursos gratuitos para imprimir para professores | TeacherHubPro',
+      metaDescription:
+        'Listas, modelos e guias gratuitos para imprimir: planejamento, avaliação, famílias e gestão da sala de aula.',
+      empty: 'Ainda não há recursos.',
+      kicker: 'Recurso gratuito',
+      print: 'Imprimir ou salvar como PDF',
+      more: 'Mais recursos gratuitos',
+    },
     ai: {
       title: 'Ajuda da IA',
       intro:
@@ -63,6 +79,9 @@ export const blogPt: BlogMessages = {
         'O assistente mantém uma semana de rascunhos pronta para você ler. Nada é publicado até você aprovar; os artigos aprovados saem nos seus dias de publicação.',
       enabled: 'O assistente escreve rascunhos para mim',
       days: 'Dias de publicação',
+      resourceDays: 'Dias de recursos gratuitos',
+      resourceDaysHint:
+        'Um recurso gratuito sai em cada dia marcado, e o assistente mantém essa quantidade pronta. Desmarque todos para nenhum.',
       daysHint:
         'Sai um artigo em cada dia marcado; também é quantos rascunhos o assistente mantém prontos por semana.',
       hour: 'Hora (Porto Rico)',
@@ -121,6 +140,10 @@ export const blogPt: BlogMessages = {
       uploadCover: 'Enviar capa',
       coverAlt: 'O que a capa mostra',
       coverAltHint: 'Para quem usa leitores de tela.',
+      kind: 'Tipo',
+      imageCredit: 'Crédito da imagem',
+      imageCreditHint:
+        'Aparece sob a foto de capa em todos os idiomas. Os links são escritos assim: [Pixabay](https://pixabay.com).',
       save: 'Salvar',
       saved: 'Salvo.',
       publish: 'Publicar',

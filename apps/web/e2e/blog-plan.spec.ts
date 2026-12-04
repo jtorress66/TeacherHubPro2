@@ -24,12 +24,16 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await makeSuperAdmin(await signUp(page, locale, uniqueEmail('editor')));
       await page.goto(`/${locale}/app/super-admin/blog`);
 
-      // Turn the assistant on: one post a week, written in this language and translated.
+      // Turn the assistant on: one post and one free resource a week, written in this language
+      // and translated.
       const planForm = page.getByRole('form', { name: t('blog.plan.title') });
       await planForm.getByLabel(t('blog.plan.enabled')).check();
       const days = planForm.getByRole('group', { name: t('blog.plan.days') });
       for (const box of await days.getByRole('checkbox').all()) await box.uncheck();
       await days.getByLabel(t('weekdays.Mon')).check();
+      const resourceDays = planForm.getByRole('group', { name: t('blog.plan.resourceDays') });
+      for (const box of await resourceDays.getByRole('checkbox').all()) await box.uncheck();
+      await resourceDays.getByLabel(t('weekdays.Wed')).check();
       await planForm.getByLabel(t('blog.plan.language')).selectOption(locale);
       const translations = planForm.getByRole('group', { name: t('blog.plan.translateTo') });
       for (const box of await translations.getByRole('checkbox').all()) await box.uncheck();
@@ -37,7 +41,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await planForm.getByRole('button', { name: t('blog.plan.save') }).click();
       await expect(planForm.getByRole('status')).toHaveText(t('blog.plan.saved'));
 
-      // Write drafts now: the worker writes the week's one draft, in both languages.
+      // Write drafts now: the worker writes the week's post and resource, in both languages.
       await page.reload();
       const fill = page.getByRole('form', { name: t('blog.plan.fillNow') });
       await fill.getByRole('button', { name: t('blog.plan.fillNow') }).click();
@@ -45,9 +49,12 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       // The list says the assistant is at work and fills in by itself, with no reload.
       const waiting = page.getByRole('region', { name: t('blog.plan.waitingTitle') });
       await expect(waiting.getByRole('status')).toBeVisible();
-      await expect(waiting.getByRole('link')).toHaveCount(1, workerRound);
-      await expect(waiting.getByRole('status')).toHaveCount(0);
-      await waiting.getByRole('link').click();
+      await expect(waiting.getByRole('link')).toHaveCount(2, workerRound);
+      await expect(waiting.getByRole('status')).toHaveCount(0, workerRound);
+      await expect(
+        waiting.getByRole('listitem').filter({ hasText: /^Local resource/u }),
+      ).toContainText(t('blog.kinds.resource'));
+      await waiting.getByRole('link', { name: /^Local topic/u }).click();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Local topic/u, {
         timeout: 15_000,
       });
@@ -79,7 +86,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       ).toHaveCount(1);
       await expect(
         page.getByRole('region', { name: t('blog.plan.waitingTitle') }).getByRole('link'),
-      ).toHaveCount(0);
+      ).toHaveCount(1);
 
       // When its time comes, the worker publishes the ready versions.
       expect((await request.get(`/${locale}/blog/${slug}`)).status()).toBe(404);

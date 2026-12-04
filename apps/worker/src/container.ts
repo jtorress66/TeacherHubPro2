@@ -45,6 +45,8 @@ import {
   BriefWriter,
   BlogPostAgent,
   BlogTopicAgent,
+  ResourceTopicAgent,
+  ResourceWriterAgent,
   BlogTranslationAgent,
 } from '@thp/agents';
 import {
@@ -218,6 +220,11 @@ export function createJobRunner(
     new BlogDraftHandler(blogDeps),
     new BlogTranslateHandler(blogDeps),
     new BlogAutoPostHandler(blogDeps),
+    new BlogAutoPostHandler(blogDeps, {
+      kind: 'resource',
+      topics: new ResourceTopicAgent(blogModel),
+      writer: new ResourceWriterAgent(blogModel),
+    }),
     new LessonPlanDraftHandler({
       drafter: new LessonPlanner(model),
       curriculumGuides: repos.curriculumGuides,

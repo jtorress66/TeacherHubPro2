@@ -1,6 +1,7 @@
 import {
   aiEstimateForAutoPost,
-  blogJobKinds,
+  autoPostJobKind,
+  blogKinds,
   blogPostsAhead,
   briefDay,
   nextPublishSlot,
@@ -60,19 +61,19 @@ export class GetBlogPlan {
   async execute(input: { actor: User }): Promise<Result<BlogPlanPage, UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
-    const [stored, writing, left] = await Promise.all([
+    const [stored, left, ...writing] = await Promise.all([
       this.deps.blogPlans.get(),
-      this.deps.jobs.countUnfinished(blogJobKinds.auto),
       budgetLeft(this.deps),
+      ...blogKinds.map((kind) => this.deps.jobs.countUnfinished(autoPostJobKind[kind])),
     ]);
-    const { enabled, days, hour, language, translateTo } = stored;
-    const plan = { enabled, days, hour, language, translateTo };
+    const { enabled, days, resourceDays, hour, language, translateTo } = stored;
+    const plan = { enabled, days, resourceDays, hour, language, translateTo };
     return ok({
       plan,
       lastFilledDay: stored.lastFilledDay,
       // The worker never starts a fill while the plan is off, so there is nothing to wait for.
       fillPending: enabled && stored.fillRequested,
-      writing,
+      writing: writing.reduce((sum, count) => sum + count, 0),
       budgetTooLow: enabled && left < aiEstimateForAutoPost(plan),
     });
   }
@@ -87,6 +88,7 @@ export class SaveBlogPlan {
     form: {
       readonly enabled: boolean;
       readonly days: readonly string[];
+      readonly resourceDays: readonly string[];
       readonly hour: string;
       readonly language: string;
       readonly translateTo: readonly string[];
@@ -125,8 +127,9 @@ async function postToChange(
 }
 
 /**
- * "Approve and schedule": the post goes out in the plan's next free slot. The version being
- * read must be ready to publish; when the time comes, every ready version goes out.
+ * "Approve and schedule": the post goes out in the plan's next slot free of its kind (posts and
+ * free resources each have their own days). The version being read must be ready to publish;
+ * when the time comes, every ready version goes out.
  */
 export class ScheduleBlogPost {
   constructor(private readonly deps: PostDeps & PlanDeps) {}
@@ -150,10 +153,13 @@ export class ScheduleBlogPost {
       this.deps.blogPlans.get(),
       this.deps.blogPosts.listAll(),
     ]);
-    const taken = posts.flatMap((p) => (p.scheduledFor === null ? [] : [p.scheduledFor]));
+    const { kind } = post.value;
+    const taken = posts.flatMap((p) =>
+      p.scheduledFor === null || p.kind !== kind ? [] : [p.scheduledFor],
+    );
     const saved = {
       ...post.value,
-      scheduledFor: nextPublishSlot(plan, this.deps.clock.now(), taken),
+      scheduledFor: nextPublishSlot(plan, kind, this.deps.clock.now(), taken),
     };
     await this.deps.blogPosts.save(saved);
     return ok(saved);
@@ -227,20 +233,24 @@ export class FillBlogQueue {
     if (!(await deps.blogPlans.claimFill(briefDay(now)))) return none;
     const [author] = await deps.userDirectory.listByRole('super_admin');
     if (author === undefined) return none;
-    const [posts, writing] = await Promise.all([
-      deps.blogPosts.listAll(),
-      deps.jobs.countUnfinished(blogJobKinds.auto),
-    ]);
-    const missing = postsToDraft(plan, blogPostsAhead(posts, now) + writing);
-    const affordable = Math.floor((await budgetLeft(deps)) / aiEstimateForAutoPost(plan));
-    const started = Math.max(0, Math.min(missing, affordable));
-    for (let i = 0; i < started; i++) {
-      await deps.jobs.enqueue({
-        schoolId: author.schoolId,
-        ownerId: author.id,
-        kind: blogJobKinds.auto,
-        payload: { language: plan.language, translateTo: plan.translateTo, author: author.name },
-      });
+    const posts = await deps.blogPosts.listAll();
+    let affordable = Math.floor((await budgetLeft(deps)) / aiEstimateForAutoPost(plan));
+    let started = 0;
+    // Posts first, then free resources, while the month's budget lasts.
+    for (const kind of blogKinds) {
+      const writing = await deps.jobs.countUnfinished(autoPostJobKind[kind]);
+      const missing = postsToDraft(plan, kind, blogPostsAhead(posts, now, kind) + writing);
+      const starting = Math.max(0, Math.min(missing, affordable));
+      for (let i = 0; i < starting; i++) {
+        await deps.jobs.enqueue({
+          schoolId: author.schoolId,
+          ownerId: author.id,
+          kind: autoPostJobKind[kind],
+          payload: { language: plan.language, translateTo: plan.translateTo, author: author.name },
+        });
+      }
+      affordable -= starting;
+      started += starting;
     }
     return { started };
   }

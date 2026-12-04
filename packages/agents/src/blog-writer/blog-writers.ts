@@ -1,5 +1,6 @@
 import {
   blogCategories,
+  blogLinkablePaths,
   blogTopicCount,
   err,
   isBlogCategory,
@@ -31,19 +32,31 @@ import { languageNames } from '../drafting/language.ts';
 
 // The blog's AI writers. Each drafts; a super admin reads, edits and publishes.
 
-const retry = (problem: string) =>
+export const retry = (problem: string) =>
   `That reply could not be used: ${problem} Reply again with only the corrected JSON object.`;
 
-const factsBlock = (facts: ChatFacts) =>
+export const factsBlock = (facts: ChatFacts) =>
   `TeacherHubPro facts (the only facts you may state about the product):\n${JSON.stringify(facts)}\nPlan names: Individual monthly, Individual yearly, School, District. The free trial lasts the trialDays and needs no payment card.\n\n`;
 
 const minDescription = 50;
-const minBody = 2500;
-const maxBody = 14_000;
+
+/** How long a drafted body may be, in characters, and how to ask for the right length. */
+export interface BodyLength {
+  readonly min: number;
+  readonly max: number;
+  readonly ask: string;
+}
+
+const articleLength: BodyLength = {
+  min: 2500,
+  max: 14_000,
+  ask: 'Write an article of about 800 to 1,200 words.',
+};
 
 const markdownLinks = /\[([^\]]+)\]\(([^)\s]+)\)/gu;
-const headings = (body: string) => body.split('\n').filter((line) => /^##\s/u.test(line)).length;
-const links = (body: string) => [...body.matchAll(markdownLinks)].length;
+export const headings = (body: string) =>
+  body.split('\n').filter((line) => /^##\s/u.test(line)).length;
+export const links = (body: string) => [...body.matchAll(markdownLinks)].length;
 
 /** The article with each site link moved to the language; an error names any other link. */
 export function localizeLinks(body: string, locale: Language): Result<string, string> {
@@ -63,11 +76,12 @@ export function localizeLinks(body: string, locale: Language): Result<string, st
       );
 }
 
-/** The title, description and article in a reply, checked; or what is wrong with it. */
-function reviewText(
+/** The title, description and body in a reply, checked; or what is wrong with it. */
+export function reviewText(
   reply: LlmResponse,
   locale: Language,
   facts: ChatFacts | null,
+  length: BodyLength = articleLength,
 ): Result<BlogDraftText, string> {
   if (reply.stopReason === 'max_tokens')
     return err('The reply was cut off; write a shorter article.');
@@ -84,9 +98,7 @@ function reviewText(
   if (description.length < minDescription || description.length > maxBlogDescriptionLength) {
     return err(`Write a description of ${String(minDescription)} to 160 characters.`);
   }
-  if (body.length < minBody || body.length > maxBody) {
-    return err('Write an article of about 800 to 1,200 words.');
-  }
+  if (body.length < length.min || body.length > length.max) return err(length.ask);
   const amounts = facts === null ? [] : inventedAmounts(`${title} ${description} ${body}`, facts);
   if (amounts.length > 0) {
     return err(
@@ -105,7 +117,7 @@ Rules:
 3. Each topic must fit what TeacherHubPro really does, from the facts. Never invent features or prices.
 4. Never repeat a title the blog already has. When visitors asked about something, prefer a topic that answers them.`;
 
-const topicPrefix = `Reply with JSON in this shape:
+export const topicPrefix = `Reply with JSON in this shape:
 { "topics": [{ "title": string, "angle": string, "category": ${blogCategories.map((c) => `"${c}"`).join(' | ')} }] }
 Give ${String(blogTopicCount.min)} to ${String(blogTopicCount.max)} topics. "angle" is one sentence on what the post covers and why it helps.
 
@@ -116,38 +128,48 @@ export class BlogTopicAgent implements BlogTopicSuggester {
 
   suggest(request: BlogTopicRequest): Promise<Result<readonly BlogTopic[], DraftError>> {
     const stablePrefix = `${topicPrefix}${factsBlock(request.facts)}`;
-    const existing = new Set(request.existingTitles.map((t) => t.toLowerCase()));
-    return draftWithReview(this.llm, {
-      system: blogTopicSystemPrompt,
-      prompt: `${stablePrefix}Write in ${languageNames[request.language]}.\n\nTitles the blog already has:\n${JSON.stringify(request.existingTitles)}\n\nWhat website visitors asked recently:\n${JSON.stringify(request.visitorQuestions)}`,
-      stablePrefix,
-      maxTokens: 1500,
-      review: (reply) => {
-        const json = parseJsonObject(reply.text);
-        if (json === null) return err('The reply was not one JSON object.');
-        const topics = objects(json.topics).map((item) => ({
-          title: text(item.title),
-          angle: text(item.angle),
-          category: item.category,
-        }));
-        if (topics.length < blogTopicCount.min || topics.length > blogTopicCount.max) {
-          return err(`Give ${String(blogTopicCount.min)} to ${String(blogTopicCount.max)} topics.`);
-        }
-        const usable: BlogTopic[] = [];
-        for (const topic of topics) {
-          if (topic.title === null || topic.angle === null)
-            return err('Each topic needs a title and an angle.');
-          if (!isBlogCategory(topic.category))
-            return err(`Use only these categories: ${blogCategories.join(', ')}.`);
-          if (existing.has(topic.title.toLowerCase()))
-            return err(`The blog already has "${topic.title}".`);
-          usable.push({ title: topic.title, angle: topic.angle, category: topic.category });
-        }
-        return ok(usable);
-      },
-      retry,
-    });
+    return suggestTopics(this.llm, blogTopicSystemPrompt, stablePrefix, request);
   }
+}
+
+/** Asks for topics in the language, none repeating a title the site already has. */
+export function suggestTopics(
+  llm: LlmClient,
+  system: string,
+  stablePrefix: string,
+  request: BlogTopicRequest,
+): Promise<Result<readonly BlogTopic[], DraftError>> {
+  const existing = new Set(request.existingTitles.map((t) => t.toLowerCase()));
+  return draftWithReview(llm, {
+    system,
+    prompt: `${stablePrefix}Write in ${languageNames[request.language]}.\n\nTitles the blog already has:\n${JSON.stringify(request.existingTitles)}\n\nWhat website visitors asked recently:\n${JSON.stringify(request.visitorQuestions)}`,
+    stablePrefix,
+    maxTokens: 1500,
+    review: (reply) => {
+      const json = parseJsonObject(reply.text);
+      if (json === null) return err('The reply was not one JSON object.');
+      const topics = objects(json.topics).map((item) => ({
+        title: text(item.title),
+        angle: text(item.angle),
+        category: item.category,
+      }));
+      if (topics.length < blogTopicCount.min || topics.length > blogTopicCount.max) {
+        return err(`Give ${String(blogTopicCount.min)} to ${String(blogTopicCount.max)} topics.`);
+      }
+      const usable: BlogTopic[] = [];
+      for (const topic of topics) {
+        if (topic.title === null || topic.angle === null)
+          return err('Each topic needs a title and an angle.');
+        if (!isBlogCategory(topic.category))
+          return err(`Use only these categories: ${blogCategories.join(', ')}.`);
+        if (existing.has(topic.title.toLowerCase()))
+          return err(`The blog already has "${topic.title}".`);
+        usable.push({ title: topic.title, angle: topic.angle, category: topic.category });
+      }
+      return ok(usable);
+    },
+    retry,
+  });
 }
 
 export const blogPostSystemPrompt = `You are a writer for the TeacherHubPro blog. TeacherHubPro is an AI workspace for teachers, schools and homeschool families. You write practical, friendly posts that help teachers first and mention TeacherHubPro only where it truly helps.
@@ -159,9 +181,12 @@ Rules:
 5. The description is 50 to 160 characters, written for search results.
 6. Students are minors: never use real student names or personal details in examples.`;
 
+/** The site pages a draft may link to, as the prompts list them. */
+export const linkablePages = `TeacherHubPro pages you may link to (use these exact paths, with the post's language in place of "en"): ${blogLinkablePaths.map((path) => `/en${path}`).join(', ')}.`;
+
 const postPrefix = `Reply with JSON in this shape:
 { "title": string, "description": string, "body": string }
-TeacherHubPro pages you may link to (use these exact paths, with the post's language in place of "en"): /en, /en/features, /en/ai, /en/demo, /en/try, /en/pricing, /en/integrations, /en/enterprise, /en/free-tools, /en/free-tools/grade-calculator, /en/free-tools/group-maker, /en/free-tools/rubric-maker, /en/blog, /en/contact.
+${linkablePages}
 
 `;
 
@@ -204,7 +229,14 @@ export class BlogTranslationAgent implements BlogTranslator {
       stablePrefix: translationPrefix,
       maxTokens: 6000,
       review: (reply) => {
-        const reviewed = reviewText(reply, request.to, null);
+        // A translation is about as long as its original: a free resource is shorter than an
+        // article, and a few languages run longer.
+        const length: BodyLength = {
+          min: Math.min(articleLength.min, Math.floor(original.body.length * 0.6)),
+          max: Math.max(articleLength.max, Math.ceil(original.body.length * 1.8)),
+          ask: 'Translate the whole text, about as long as the original.',
+        };
+        const reviewed = reviewText(reply, request.to, null, length);
         if (!reviewed.ok) return reviewed;
         if (headings(reviewed.value.body) !== headings(original.body)) {
           return err('Keep every "## " heading of the original.');

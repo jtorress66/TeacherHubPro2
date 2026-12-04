@@ -3,6 +3,7 @@
 import { startTransition, useActionState } from 'react';
 import {
   blogCategories,
+  blogKinds,
   maxPictureBytes,
   type BlogPost,
   type BlogTranslation,
@@ -28,7 +29,7 @@ const initial: BlogFormState = {};
 const categoryOptions = (t: ReturnType<typeof createTranslator>) =>
   blogCategories.map((category) => ({ id: category, name: t(`blog.categories.${category}`) }));
 
-/** Starts a post: its topic, first language and title. */
+/** Starts a post or free resource: its kind, topic, first language and title. */
 export function NewBlogPostForm({ locale }: { readonly locale: Locale }) {
   const t = createTranslator(locale);
   const [state, action] = useActionState(createBlogPostAction, initial);
@@ -38,6 +39,14 @@ export function NewBlogPostForm({ locale }: { readonly locale: Locale }) {
       <h2>{t('blog.admin.newPost')}</h2>
       <input type="hidden" name="locale" value={locale} />
       <FormAlert message={state.errors?.form} />
+      <Select
+        id="new-kind"
+        name="kind"
+        label={t('blog.admin.kind')}
+        options={blogKinds.map((kind) => ({ id: kind, name: t(`blog.kinds.${kind}`) }))}
+        defaultValue={sent.text('kind', 'article')}
+        error={state.errors?.kind}
+      />
       <Select
         id="new-category"
         name="category"
@@ -141,6 +150,14 @@ export function BlogTranslationForm(props: {
         hint={t('blog.admin.coverAltHint')}
         defaultValue={sent.text('coverAlt', translation?.coverAlt)}
         error={state.errors?.coverAlt}
+      />
+      <Field
+        id="post-image-credit"
+        name="imageCredit"
+        label={t('blog.admin.imageCredit')}
+        hint={t('blog.admin.imageCreditHint')}
+        defaultValue={sent.text('imageCredit', post.imageCredit)}
+        error={state.errors?.imageCredit}
       />
       <div className="button-row">
         <Submit label={t('blog.admin.save')} />

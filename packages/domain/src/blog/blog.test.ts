@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   blogCategories,
+  blogKinds,
+  blogSection,
+  isBlogKind,
+  maxImageCreditLength,
   publishProblems,
   readingMinutes,
   slugify,
   validateBlogTranslation,
+  validateImageCredit,
   type BlogTranslation,
 } from '../index.ts';
 
@@ -100,5 +105,29 @@ describe('blog categories', () => {
       'ai-classroom',
       'schools',
     ]);
+  });
+});
+
+describe('kinds of posts', () => {
+  it('are articles on the blog and free resources on their own pages', () => {
+    expect(blogKinds).toEqual(['article', 'resource']);
+    expect(blogSection('article')).toBe('blog');
+    expect(blogSection('resource')).toBe('resources');
+    expect(isBlogKind('resource')).toBe(true);
+    expect(isBlogKind('video')).toBe(false);
+  });
+});
+
+describe('an image credit', () => {
+  it('is tidied, may be empty, and has a length limit', () => {
+    expect(validateImageCredit('  Image by Ana from [Pixabay](https://pixabay.com)  ')).toEqual({
+      ok: true,
+      value: 'Image by Ana from [Pixabay](https://pixabay.com)',
+    });
+    expect(validateImageCredit('')).toEqual({ ok: true, value: '' });
+    expect(validateImageCredit('x'.repeat(maxImageCreditLength + 1))).toEqual({
+      ok: false,
+      error: { field: 'imageCredit', code: 'too_long' },
+    });
   });
 });

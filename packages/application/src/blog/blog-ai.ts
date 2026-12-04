@@ -1,6 +1,7 @@
 import {
   aiEstimateForAutoPost,
   blogAiEstimateMicros,
+  autoPostJobKind,
   blogJobKinds,
   chatFacts,
   defaultBlogPlan,
@@ -11,6 +12,7 @@ import {
   ok,
   slugify,
   type BlogDraftText,
+  type BlogKind,
   type BlogOrigin,
   type BlogPost,
   type BlogPostId,
@@ -249,6 +251,7 @@ async function newDraftPost(
     readonly text: BlogDraftText;
     readonly author: string;
     readonly origin: BlogOrigin;
+    readonly kind?: BlogKind;
   },
 ): Promise<BlogPost> {
   const id = deps.ids.next() as BlogPostId;
@@ -265,8 +268,10 @@ async function newDraftPost(
   );
   return {
     id,
+    kind: input.kind ?? 'article',
     category: input.topic.category,
     coverKey: null,
+    imageCredit: '',
     author: input.author,
     createdAt: now,
     origin: input.origin,
@@ -376,12 +381,21 @@ export class BlogTranslateHandler implements JobHandler {
   }
 }
 
+/** The writers the assistant uses for one kind of post. */
+export interface AutoPostWriters {
+  readonly kind: BlogKind;
+  readonly topics: BlogTopicSuggester;
+  readonly writer: BlogPostWriter;
+}
+
 /**
  * The content plan's assistant: picks a topic the blog does not have yet, drafts it and
- * translates it, saved as one draft for a super admin to review. It never publishes.
+ * translates it, saved as one draft for a super admin to review. It never publishes. One
+ * handler per kind of post: articles by default, or free resources with their own writers.
  */
 export class BlogAutoPostHandler implements JobHandler {
-  readonly kind = blogJobKinds.auto;
+  readonly kind: string;
+  private readonly writers: AutoPostWriters;
 
   constructor(
     private readonly deps: HandlerDeps & {
@@ -392,7 +406,15 @@ export class BlogAutoPostHandler implements JobHandler {
       readonly blogTranslator: BlogTranslator;
       readonly ids: IdGenerator;
     },
-  ) {}
+    writers?: AutoPostWriters,
+  ) {
+    this.writers = writers ?? {
+      kind: 'article',
+      topics: deps.blogTopicSuggester,
+      writer: deps.blogPostWriter,
+    };
+    this.kind = autoPostJobKind[this.writers.kind];
+  }
 
   async handle(job: Job): JobResult<{ readonly postId: BlogPostId }> {
     const { language, translateTo, author } = payloadOf(job);
@@ -406,7 +428,7 @@ export class BlogAutoPostHandler implements JobHandler {
     const existingTitles = posts.flatMap((post) => post.translations.map((t) => t.title));
     const estimate = aiEstimateForAutoPost({ ...defaultBlogPlan, language, translateTo: targets });
     return metered(this.deps, estimate, async () => {
-      const ideas = await this.deps.blogTopicSuggester.suggest({
+      const ideas = await this.writers.topics.suggest({
         language,
         existingTitles,
         visitorQuestions: questions,
@@ -417,7 +439,7 @@ export class BlogAutoPostHandler implements JobHandler {
       const topic =
         ideas.value.find((idea) => !taken.has(idea.title.trim().toLowerCase())) ?? ideas.value[0];
       if (topic === undefined) return err({ code: 'failed' });
-      const draft = await this.deps.blogPostWriter.write({ language, topic, facts: chatFacts() });
+      const draft = await this.writers.writer.write({ language, topic, facts: chatFacts() });
       if (!draft.ok) return draft;
       const post = await newDraftPost(this.deps, {
         language,
@@ -425,6 +447,7 @@ export class BlogAutoPostHandler implements JobHandler {
         text: draft.value,
         author: typeof author === 'string' ? author : 'TeacherHubPro',
         origin: 'assistant',
+        kind: this.writers.kind,
       });
       const [source] = post.translations;
       if (source === undefined) return err({ code: 'failed' });
