@@ -36,12 +36,40 @@ async function overlap(page: Page): Promise<number> {
   });
 }
 
+/**
+ * Fonts draw a little wider on some computers (Windows, Mac) than in the test browser, so a menu
+ * line must fit its space with this much to spare, or it spills into the logo there.
+ */
+const fontSpare = 1.1;
+
+/** How wide each menu line is, from its first link to its last, and the room the menu has. */
+async function menuLines(page: Page): Promise<{ widest: number; room: number }> {
+  return page.locator('.m-header nav').evaluate((nav) => {
+    const lines = new Map<number, { left: number; right: number }>();
+    for (const link of nav.querySelectorAll('a')) {
+      const box = link.getBoundingClientRect();
+      const top = Math.round(box.top);
+      const line = lines.get(top) ?? { left: box.left, right: box.right };
+      lines.set(top, { left: Math.min(line.left, box.left), right: Math.max(line.right, box.right) });
+    }
+    const widths = [...lines.values()].map((line) => line.right - line.left);
+    return { widest: Math.max(...widths), room: nav.getBoundingClientRect().width };
+  });
+}
+
 /** The home page's shape: rows of the logo, the menu, the two header buttons and the hero buttons. */
-async function shape(page: Page, locale: Locale) {
+async function shape(page: Page, locale: Locale, menuWraps: boolean) {
   await page.goto(`/${locale}`);
   const header = page.locator('.m-header');
   const nav = header.getByRole('navigation');
   expect(await overlap(page), `${locale}: the menu runs into the logo or buttons`).toBe(0);
+  // A phone's menu wraps onto more lines, so only a one-line menu needs room to spare.
+  const menu = await menuLines(page);
+  if (!menuWraps)
+    expect(
+      Math.ceil(menu.widest * fontSpare),
+      `${locale}: the menu needs more room than it has`,
+    ).toBeLessThanOrEqual(Math.floor(menu.room));
   return {
     header: await rows([
       header.locator('.brand'),
@@ -53,9 +81,12 @@ async function shape(page: Page, locale: Locale) {
   };
 }
 
+// 1270 is just wider than the width where the header switches to two rows (79rem).
 const screens = [
+  { name: 'small laptop', width: 1270 },
   { name: 'laptop', width: 1280 },
   { name: 'wide', width: 1440 },
+  { name: 'full HD', width: 1920 },
   { name: 'tablet', width: 900 },
   { name: 'phone', width: 390 },
 ] as const;
@@ -63,17 +94,18 @@ const screens = [
 for (const screen of screens) {
   test(`every language has the same home page layout (${screen.name})`, async ({ page }) => {
     await page.setViewportSize({ width: screen.width, height: 900 });
-    const english = await shape(page, 'en');
+    const wraps = screen.name === 'phone';
+    const english = await shape(page, 'en', wraps);
     for (const locale of locales.filter((l) => l !== 'en')) {
-      const theirs = await shape(page, locale);
+      const theirs = await shape(page, locale, wraps);
       expect(theirs.header, `${locale} header`).toEqual(english.header);
       expect(theirs.heroButtons, `${locale} hero buttons`).toEqual(english.heroButtons);
       // On a phone the menu wraps with its words; wider screens keep it on one line.
-      if (screen.name !== 'phone') {
+      if (!wraps) {
         expect(theirs.menuLinks, `${locale} menu`).toEqual(english.menuLinks);
       }
     }
-    if (screen.width >= 1280) {
+    if (screen.width >= 1270) {
       // A laptop or wider shows one header row and the three hero buttons side by side.
       expect(english.header.every((row) => row === 0)).toBe(true);
       expect(english.heroButtons).toEqual([0, 0, 0]);

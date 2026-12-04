@@ -1683,13 +1683,15 @@ progress {
 
 /* One header layout in every language: logo, menu and buttons on one row on a laptop; the logo
    and buttons above the menu on a tablet; logo, buttons and menu in rows on a phone. */
+/* The header is a little wider than the page text so every language's menu fits on one row,
+   with room to spare for fonts that draw wider on some computers. */
 .m-header {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: 'brand nav actions';
   align-items: center;
-  gap: 1rem;
-  max-width: 76rem;
+  gap: 0.75rem;
+  max-width: 84rem;
 }
 
 .m-header .brand {
@@ -1701,12 +1703,12 @@ progress {
   display: flex;
   flex-wrap: nowrap;
   justify-content: center;
-  gap: clamp(0.6rem, 0.85vw, 1rem);
-  font-size: 0.93rem;
+  gap: clamp(0.45rem, 0.6vw, 0.9rem);
+  font-size: 0.88rem;
   white-space: nowrap;
 }
 
-@media (max-width: 75rem) {
+@media (max-width: 79rem) {
   .m-header {
     grid-template-columns: auto auto;
     grid-template-areas:
