@@ -90,8 +90,10 @@ describe('ResourceWriterAgent', () => {
   });
 
   it('asks again for a resource with nothing to fill in, no link to the app, an outside link or an invented price', async () => {
-    const noPrintable = body.replace(checklist, 'Some steps.').replace(/_+/gu, 'a line');
+    // As long as the real one, but with nothing to tick or fill in.
+    const noPrintable = body.replaceAll('- ☐ ', '- ').replace(/_+/gu, 'a line');
     const bad = [
+      { ...resource, body: body.replaceAll('## ', '') },
       { ...resource, body: noPrintable },
       { ...resource, body: body.replace('[TeacherHubPro](/en/features)', 'TeacherHubPro') },
       { ...resource, body: `${body}\n\nMore at [this site](https://example.org).` },
