@@ -41,11 +41,7 @@ describe('the demo video run fits its time limits', () => {
   it('saves and publishes a language’s finished work even when a later step runs out of time', () => {
     // A step's own limit fails just that step; the job's limit would cancel the saving steps too.
     expect(limits.capture + limits.make).toBeLessThan(limits.job);
-    for (const step of [
-      'Publish the finished videos',
-      'name: demo-videos-',
-      'name: tour-screenshots-',
-    ]) {
+    for (const step of ['Publish the finished videos', 'name: demo-videos-', 'name: tour-screenshots-']) {
       const at = workflow.indexOf(step);
       expect(at, step).toBeGreaterThan(workflow.indexOf('name: Make the videos'));
       expect(workflow.slice(Math.max(0, at - 160), at + 160), step).toMatch(/if: always\(\)/u);
