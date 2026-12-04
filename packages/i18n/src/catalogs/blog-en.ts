@@ -47,6 +47,36 @@ export const blogEn = {
       translated: 'Translations drafted. Open each language above to check and publish it.',
       nothingToTranslate: 'Every other language is already published.',
     },
+    plan: {
+      title: 'Content plan',
+      intro:
+        'The assistant keeps one week of drafts ready for you to read. Nothing goes out until you approve it; approved posts go out on your publishing days.',
+      enabled: 'The assistant writes drafts for me',
+      days: 'Publishing days',
+      daysHint:
+        'One post goes out on each day you tick, so this is also how many drafts the assistant keeps ready each week.',
+      hour: 'Time (Puerto Rico)',
+      language: 'The assistant writes in',
+      translateTo: 'And translates into',
+      save: 'Save plan',
+      saved: 'Plan saved.',
+      cost: 'Each automatic post costs up to {cost} in AI and counts toward the monthly budget.',
+      fillNow: 'Write drafts now',
+      fillRequested:
+        'The assistant starts within a minute. New drafts appear under “Waiting for review” a few minutes later.',
+      waitingTitle: 'Waiting for review',
+      waitingNone: 'No drafts are waiting.',
+      scheduleTitle: 'Schedule',
+      scheduleNone: 'No posts are scheduled.',
+      approve: 'Approve and schedule',
+      approveHint:
+        'It goes out in the next free slot of the content plan, in every language version that is ready.',
+      scheduledFor: 'Scheduled for {when}.',
+      unschedule: 'Unschedule',
+      unscheduled: 'Taken off the schedule.',
+      assistantDraft: 'Assistant’s draft',
+      problem_status: 'This version is already published.',
+    },
     admin: {
       title: 'Blog posts',
       intro:

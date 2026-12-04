@@ -48,6 +48,36 @@ export const blogIt: BlogMessages = {
         'Traduzioni pronte come bozza. Apra ogni lingua qui sopra per controllarla e pubblicarla.',
       nothingToTranslate: 'Tutte le altre lingue sono già pubblicate.',
     },
+    plan: {
+      title: 'Piano dei contenuti',
+      intro:
+        'L’assistente tiene pronta una settimana di bozze da leggere. Nulla esce finché non lo approvi; gli articoli approvati escono nei tuoi giorni di pubblicazione.',
+      enabled: 'L’assistente scrive bozze per me',
+      days: 'Giorni di pubblicazione',
+      daysHint:
+        'Esce un articolo per ogni giorno selezionato; è anche il numero di bozze che l’assistente tiene pronte ogni settimana.',
+      hour: 'Ora (Porto Rico)',
+      language: 'L’assistente scrive in',
+      translateTo: 'E traduce in',
+      save: 'Salva piano',
+      saved: 'Piano salvato.',
+      cost: 'Ogni articolo automatico costa fino a {cost} di IA e conta nel budget mensile.',
+      fillNow: 'Scrivi bozze ora',
+      fillRequested:
+        'L’assistente inizia entro un minuto. Le nuove bozze compaiono in “In attesa di revisione” qualche minuto dopo.',
+      waitingTitle: 'In attesa di revisione',
+      waitingNone: 'Nessuna bozza in attesa.',
+      scheduleTitle: 'Calendario',
+      scheduleNone: 'Nessun articolo programmato.',
+      approve: 'Approva e programma',
+      approveHint:
+        'Esce nel prossimo spazio libero del piano dei contenuti, in ogni versione linguistica pronta.',
+      scheduledFor: 'Programmato per {when}.',
+      unschedule: 'Togli dal calendario',
+      unscheduled: 'Tolto dal calendario.',
+      assistantDraft: 'Bozza dell’assistente',
+      problem_status: 'Questa versione è già pubblicata.',
+    },
     admin: {
       title: 'Articoli del blog',
       intro:

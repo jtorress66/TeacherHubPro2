@@ -11,6 +11,8 @@ import {
   DeleteBlogPostForm,
 } from '../../../../../../components/blog-forms.tsx';
 import { BlogJobWait, TranslateForm } from '../../../../../../components/blog-ai-forms.tsx';
+import { BlogScheduleForm } from '../../../../../../components/blog-plan-forms.tsx';
+import { publishSlotLabel } from '../../../../../../server/blog-plan-display.ts';
 import { draftFailureMessage } from '../../../../../../server/planner-messages.ts';
 import { SuperAdminNav } from '../../../../../../components/super-admin-nav.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
@@ -106,6 +108,19 @@ export default async function BlogEditorPage(props: Props) {
             language={language}
             published={translation.status === 'published'}
           />
+          {translation.status === 'published' && post.value.scheduledFor === null ? null : (
+            <BlogScheduleForm
+              key={`schedule-${language}`}
+              locale={locale}
+              postId={post.value.id}
+              language={language}
+              scheduledFor={
+                post.value.scheduledFor === null
+                  ? null
+                  : publishSlotLabel(post.value.scheduledFor, locale)
+              }
+            />
+          )}
         </section>
       )}
       {translation === null ? null : (

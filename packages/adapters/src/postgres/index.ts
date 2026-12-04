@@ -66,6 +66,7 @@ import type {
   AiSpendLedger,
   BusinessBriefRepository,
   BusinessMetrics,
+  BlogPlanRepository,
   BlogPostRepository,
   GradeCategoryRepository,
   GradeRepository,
@@ -133,7 +134,10 @@ import {
   PostgresLearningPathRepository,
   PostgresLessonAttemptRepository,
 } from './repositories/postgres-learning-repositories.ts';
-import { PostgresBlogPostRepository } from './repositories/postgres-blog.ts';
+import {
+  PostgresBlogPlanRepository,
+  PostgresBlogPostRepository,
+} from './repositories/postgres-blog.ts';
 import {
   PostgresAiSpendLedger,
   PostgresBusinessBriefRepository,
@@ -279,6 +283,7 @@ export interface PostgresRepositories {
   readonly aiSpend: AiSpendLedger;
   readonly businessMetrics: BusinessMetrics;
   readonly blogPosts: BlogPostRepository;
+  readonly blogPlans: BlogPlanRepository;
 }
 
 /** Every repository on one connection pool; wired in each app's composition root. */
@@ -363,5 +368,6 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     aiSpend: new PostgresAiSpendLedger(db),
     businessMetrics: new PostgresBusinessMetrics(db),
     blogPosts: new PostgresBlogPostRepository(db),
+    blogPlans: new PostgresBlogPlanRepository(db),
   };
 }

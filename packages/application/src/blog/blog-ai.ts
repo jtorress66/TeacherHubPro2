@@ -1,13 +1,17 @@
 import {
+  aiEstimateForAutoPost,
   blogAiEstimateMicros,
   blogJobKinds,
   chatFacts,
+  defaultBlogPlan,
   err,
   invalid,
   isBlogCategory,
   isLanguage,
   ok,
   slugify,
+  type BlogDraftText,
+  type BlogOrigin,
   type BlogPost,
   type BlogPostId,
   type BlogTopic,
@@ -217,39 +221,111 @@ export class BlogDraftHandler implements JobHandler {
     return metered(this.deps, blogAiEstimateMicros({ kind: 'draft' }), async () => {
       const draft = await this.deps.blogPostWriter.write({ language, topic, facts: chatFacts() });
       if (!draft.ok) return draft;
-      const id = this.deps.ids.next() as BlogPostId;
-      const now = this.deps.clock.now();
-      const fallback = `post-${id
-        .toLowerCase()
-        .replace(/[^a-z0-9]/gu, '')
-        .slice(-8)}`;
-      const slug = await freeSlug(
-        this.deps.blogPosts,
+      const post = await newDraftPost(this.deps, {
         language,
-        slugify(draft.value.title) || fallback,
-        null,
-      );
-      await this.deps.blogPosts.save({
-        id,
-        category: topic.category,
-        coverKey: null,
+        topic,
+        text: draft.value,
         author: typeof author === 'string' ? author : 'TeacherHubPro',
-        createdAt: now,
-        translations: [
-          {
-            locale: language,
-            slug,
-            ...draft.value,
-            coverAlt: '',
-            status: 'draft',
-            publishedAt: null,
-            updatedAt: now,
-          },
-        ],
+        origin: 'editor',
       });
-      return ok({ postId: id, locale: language });
+      await this.deps.blogPosts.save(post);
+      return ok({ postId: post.id, locale: language });
     });
   }
+}
+
+interface DraftDeps {
+  readonly blogPosts: BlogPostRepository;
+  readonly ids: IdGenerator;
+  readonly clock: BudgetDeps['clock'];
+}
+
+/** A new post holding one drafted language version, at a free address. Not saved yet. */
+async function newDraftPost(
+  deps: DraftDeps,
+  input: {
+    readonly language: Language;
+    readonly topic: BlogTopic;
+    readonly text: BlogDraftText;
+    readonly author: string;
+    readonly origin: BlogOrigin;
+  },
+): Promise<BlogPost> {
+  const id = deps.ids.next() as BlogPostId;
+  const now = deps.clock.now();
+  const fallback = `post-${id
+    .toLowerCase()
+    .replace(/[^a-z0-9]/gu, '')
+    .slice(-8)}`;
+  const slug = await freeSlug(
+    deps.blogPosts,
+    input.language,
+    slugify(input.text.title) || fallback,
+    null,
+  );
+  return {
+    id,
+    category: input.topic.category,
+    coverKey: null,
+    author: input.author,
+    createdAt: now,
+    origin: input.origin,
+    scheduledFor: null,
+    translations: [
+      {
+        locale: input.language,
+        slug,
+        ...input.text,
+        coverAlt: '',
+        status: 'draft',
+        publishedAt: null,
+        updatedAt: now,
+      },
+    ],
+  };
+}
+
+/**
+ * The source version translated into each language, as drafts at free addresses. Stops at the
+ * first language the model could not translate, keeping the ones done before it.
+ */
+async function translateVersions(
+  deps: {
+    readonly blogPosts: BlogPostRepository;
+    readonly blogTranslator: BlogTranslator;
+    readonly clock: BudgetDeps['clock'];
+  },
+  post: BlogPost,
+  source: BlogTranslation,
+  targets: readonly Language[],
+): Promise<{ readonly done: BlogTranslation[]; readonly failure: JobFailure | null }> {
+  const done: BlogTranslation[] = [];
+  for (const locale of targets) {
+    const translated = await deps.blogTranslator.translate({
+      from: source.locale,
+      to: locale,
+      text: { title: source.title, description: source.description, body: source.body },
+    });
+    if (!translated.ok) return { done, failure: translated.error.code };
+    const current = post.translations.find((t) => t.locale === locale);
+    done.push({
+      locale,
+      slug:
+        current?.slug ??
+        (await freeSlug(
+          deps.blogPosts,
+          locale,
+          slugify(translated.value.title) || `${source.slug}-${locale}`,
+          post.id,
+        )),
+      ...translated.value,
+      coverAlt: current?.coverAlt ?? '',
+      status: 'draft',
+      publishedAt: current?.publishedAt ?? null,
+      updatedAt: deps.clock.now(),
+    });
+  }
+  return { done, failure: null };
 }
 
 export class BlogTranslateHandler implements JobHandler {
@@ -278,32 +354,8 @@ export class BlogTranslateHandler implements JobHandler {
       this.deps,
       blogAiEstimateMicros({ kind: 'translate', languages: targets.length }),
       async () => {
-        const done: BlogTranslation[] = [];
-        for (const locale of targets) {
-          const translated = await this.deps.blogTranslator.translate({
-            from,
-            to: locale,
-            text: { title: source.title, description: source.description, body: source.body },
-          });
-          if (!translated.ok) return translated;
-          const current = post.translations.find((t) => t.locale === locale);
-          done.push({
-            locale,
-            slug:
-              current?.slug ??
-              (await freeSlug(
-                this.deps.blogPosts,
-                locale,
-                slugify(translated.value.title) || `${source.slug}-${locale}`,
-                post.id,
-              )),
-            ...translated.value,
-            coverAlt: current?.coverAlt ?? '',
-            status: 'draft',
-            publishedAt: current?.publishedAt ?? null,
-            updatedAt: this.deps.clock.now(),
-          });
-        }
+        const { done, failure } = await translateVersions(this.deps, post, source, targets);
+        if (failure !== null) return err({ code: failure });
         // Read again, so edits made while the job ran are kept for the other languages.
         // A version published meanwhile is never replaced by a draft.
         const latest = (await this.deps.blogPosts.findById(post.id)) ?? post;
@@ -321,5 +373,66 @@ export class BlogTranslateHandler implements JobHandler {
         return ok({ postId: post.id, done: [...written] });
       },
     );
+  }
+}
+
+/**
+ * The content plan's assistant: picks a topic the blog does not have yet, drafts it and
+ * translates it, saved as one draft for a super admin to review. It never publishes.
+ */
+export class BlogAutoPostHandler implements JobHandler {
+  readonly kind = blogJobKinds.auto;
+
+  constructor(
+    private readonly deps: HandlerDeps & {
+      readonly blogPosts: BlogPostRepository;
+      readonly businessMetrics: BusinessMetrics;
+      readonly blogTopicSuggester: BlogTopicSuggester;
+      readonly blogPostWriter: BlogPostWriter;
+      readonly blogTranslator: BlogTranslator;
+      readonly ids: IdGenerator;
+    },
+  ) {}
+
+  async handle(job: Job): JobResult<{ readonly postId: BlogPostId }> {
+    const { language, translateTo, author } = payloadOf(job);
+    if (!isLanguage(language) || !Array.isArray(translateTo)) return err({ code: 'failed' });
+    const targets = translateTo.filter(isLanguage).filter((l) => l !== language);
+    const now = this.deps.clock.now();
+    const [posts, questions] = await Promise.all([
+      this.deps.blogPosts.listAll(),
+      this.deps.businessMetrics.visitorQuestions(new Date(now.getTime() - questionsSince), 30),
+    ]);
+    const existingTitles = posts.flatMap((post) => post.translations.map((t) => t.title));
+    const estimate = aiEstimateForAutoPost({ ...defaultBlogPlan, language, translateTo: targets });
+    return metered(this.deps, estimate, async () => {
+      const ideas = await this.deps.blogTopicSuggester.suggest({
+        language,
+        existingTitles,
+        visitorQuestions: questions,
+        facts: chatFacts(),
+      });
+      if (!ideas.ok) return ideas;
+      const taken = new Set(existingTitles.map((title) => title.trim().toLowerCase()));
+      const topic =
+        ideas.value.find((idea) => !taken.has(idea.title.trim().toLowerCase())) ?? ideas.value[0];
+      if (topic === undefined) return err({ code: 'failed' });
+      const draft = await this.deps.blogPostWriter.write({ language, topic, facts: chatFacts() });
+      if (!draft.ok) return draft;
+      const post = await newDraftPost(this.deps, {
+        language,
+        topic,
+        text: draft.value,
+        author: typeof author === 'string' ? author : 'TeacherHubPro',
+        origin: 'assistant',
+      });
+      const [source] = post.translations;
+      if (source === undefined) return err({ code: 'failed' });
+      // A language the model could not translate is left out: the draft is still worth reading.
+      const { done } = await translateVersions(this.deps, post, source, targets);
+      const saved = { ...post, translations: [source, ...done] };
+      await this.deps.blogPosts.save(saved);
+      return ok({ postId: saved.id });
+    });
   }
 }

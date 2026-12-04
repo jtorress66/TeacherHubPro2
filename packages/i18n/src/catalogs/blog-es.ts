@@ -48,6 +48,36 @@ export const blogEs: BlogMessages = {
         'Traducciones listas como borrador. Abra cada idioma arriba para revisarlo y publicarlo.',
       nothingToTranslate: 'Todos los demás idiomas ya están publicados.',
     },
+    plan: {
+      title: 'Plan de contenido',
+      intro:
+        'El asistente mantiene una semana de borradores lista para que usted los lea. Nada se publica hasta que usted lo apruebe; las publicaciones aprobadas salen en sus días de publicación.',
+      enabled: 'El asistente escribe borradores por mí',
+      days: 'Días de publicación',
+      daysHint:
+        'Sale una publicación cada día que marque, así que también es la cantidad de borradores que el asistente mantiene listos cada semana.',
+      hour: 'Hora (Puerto Rico)',
+      language: 'El asistente escribe en',
+      translateTo: 'Y traduce al',
+      save: 'Guardar plan',
+      saved: 'Plan guardado.',
+      cost: 'Cada publicación automática cuesta hasta {cost} de IA y cuenta para el presupuesto mensual.',
+      fillNow: 'Escribir borradores ahora',
+      fillRequested:
+        'El asistente empieza en menos de un minuto. Los borradores nuevos aparecen en “Esperando revisión” unos minutos después.',
+      waitingTitle: 'Esperando revisión',
+      waitingNone: 'No hay borradores esperando.',
+      scheduleTitle: 'Calendario',
+      scheduleNone: 'No hay publicaciones programadas.',
+      approve: 'Aprobar y programar',
+      approveHint:
+        'Sale en el próximo espacio libre del plan de contenido, en cada versión de idioma que esté lista.',
+      scheduledFor: 'Programada para el {when}.',
+      unschedule: 'Quitar del calendario',
+      unscheduled: 'Quitada del calendario.',
+      assistantDraft: 'Borrador del asistente',
+      problem_status: 'Esta versión ya está publicada.',
+    },
     admin: {
       title: 'Publicaciones del blog',
       intro:

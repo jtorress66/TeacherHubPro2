@@ -21,6 +21,7 @@ export const businessEs: BusinessMessages = {
     target_leads: 'Contactos',
     target_schools: 'Escuelas',
     target_users: 'Usuarios',
+    target_blog: 'Publicaciones del blog',
     cost: 'Costo de IA: {cost}',
     history: 'Resúmenes anteriores',
     emailSubject: 'Su resumen matutino de TeacherHubPro, {day}',

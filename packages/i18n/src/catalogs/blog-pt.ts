@@ -48,6 +48,36 @@ export const blogPt: BlogMessages = {
         'Traduções prontas como rascunho. Abra cada idioma acima para revisar e publicar.',
       nothingToTranslate: 'Todos os outros idiomas já estão publicados.',
     },
+    plan: {
+      title: 'Plano de conteúdo',
+      intro:
+        'O assistente mantém uma semana de rascunhos pronta para você ler. Nada é publicado até você aprovar; os artigos aprovados saem nos seus dias de publicação.',
+      enabled: 'O assistente escreve rascunhos para mim',
+      days: 'Dias de publicação',
+      daysHint:
+        'Sai um artigo em cada dia marcado; também é quantos rascunhos o assistente mantém prontos por semana.',
+      hour: 'Hora (Porto Rico)',
+      language: 'O assistente escreve em',
+      translateTo: 'E traduz para',
+      save: 'Salvar plano',
+      saved: 'Plano salvo.',
+      cost: 'Cada artigo automático custa até {cost} de IA e conta no orçamento mensal.',
+      fillNow: 'Escrever rascunhos agora',
+      fillRequested:
+        'O assistente começa em menos de um minuto. Os novos rascunhos aparecem em “Aguardando revisão” alguns minutos depois.',
+      waitingTitle: 'Aguardando revisão',
+      waitingNone: 'Nenhum rascunho aguardando.',
+      scheduleTitle: 'Agenda',
+      scheduleNone: 'Nenhum artigo agendado.',
+      approve: 'Aprovar e agendar',
+      approveHint:
+        'Sai no próximo horário livre do plano de conteúdo, em cada versão de idioma que estiver pronta.',
+      scheduledFor: 'Agendado para {when}.',
+      unschedule: 'Tirar da agenda',
+      unscheduled: 'Tirado da agenda.',
+      assistantDraft: 'Rascunho do assistente',
+      problem_status: 'Esta versão já está publicada.',
+    },
     admin: {
       title: 'Artigos do blog',
       intro:

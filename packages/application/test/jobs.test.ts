@@ -82,6 +82,7 @@ describe('RunNextJob', () => {
       claimNext: () => Promise.resolve(claimed),
       complete: (id, result) => world.jobs.complete(id, result),
       fail: (id, error) => world.jobs.fail(id, error),
+      countUnfinished: (kind) => world.jobs.countUnfinished(kind),
       failStale: (before, error) => world.jobs.failStale(before, error),
       reportProgress: (id, progress) => world.jobs.reportProgress(id, progress),
       findForOwner: (schoolId, ownerId, id) => world.jobs.findForOwner(schoolId, ownerId, id),

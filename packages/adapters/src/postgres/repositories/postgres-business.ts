@@ -2,6 +2,7 @@ import { sql, type Kysely } from 'kysely';
 import {
   briefTargets,
   briefWritingTimeoutMs,
+  businessTimeZone,
   redactContact,
   subscriptionStatuses,
   type BriefAction,
@@ -14,12 +15,25 @@ import {
 } from '@thp/domain';
 import type {
   AiSpendLedger,
+  BriefBlog,
   BusinessBriefRepository,
   BusinessMetrics,
   BusinessPeriod,
   BusinessSnapshot,
 } from '@thp/ports';
 import type { Database } from '../schema.ts';
+
+/** "YYYY-MM-DD HH:MM" in Puerto Rico time. */
+const inBusinessTime = (instant: Date): string =>
+  new Intl.DateTimeFormat('sv-SE', {
+    timeZone: businessTimeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(instant);
 
 const isAction = (value: unknown): value is BriefAction => {
   if (typeof value !== 'object' || value === null) return false;
@@ -194,16 +208,25 @@ export class PostgresBusinessMetrics implements BusinessMetrics {
     const dayAgo = new Date(now.getTime() - dayMs);
     const weekAgo = new Date(now.getTime() - 7 * dayMs);
     const weekAhead = new Date(now.getTime() + 7 * dayMs);
-    const [lastDay, lastWeek, totals, subscriptions, trialsEndingSoon, newLeads, chatQuestions] =
-      await Promise.all([
-        this.period(dayAgo, now),
-        this.period(weekAgo, now),
-        this.totals(),
-        this.subscriptions(),
-        this.trialsEnding(now, weekAhead),
-        this.leads(dayAgo, now),
-        this.visitorQuestions(dayAgo, maxListed, now),
-      ]);
+    const [
+      lastDay,
+      lastWeek,
+      totals,
+      subscriptions,
+      trialsEndingSoon,
+      newLeads,
+      chatQuestions,
+      blog,
+    ] = await Promise.all([
+      this.period(dayAgo, now),
+      this.period(weekAgo, now),
+      this.totals(),
+      this.subscriptions(),
+      this.trialsEnding(now, weekAhead),
+      this.leads(dayAgo, now),
+      this.visitorQuestions(dayAgo, maxListed, now),
+      this.blog(now),
+    ]);
     return {
       lastDay,
       lastWeek,
@@ -212,7 +235,41 @@ export class PostgresBusinessMetrics implements BusinessMetrics {
       trialsEndingSoon,
       newLeads,
       chatQuestions,
+      blog,
     };
+  }
+
+  /** The assistant's drafts no one approved yet, and the next scheduled post. */
+  private async blog(now: Date): Promise<BriefBlog> {
+    const { db } = this;
+    const [draftsWaiting, next] = await Promise.all([
+      this.count(
+        db
+          .selectFrom('blog_posts')
+          .select((eb) => eb.fn.countAll().as('count'))
+          .where('origin', '=', 'assistant')
+          .where('scheduled_for', 'is', null)
+          .where((eb) =>
+            eb.not(
+              eb.exists(
+                eb
+                  .selectFrom('blog_translations')
+                  .select('post_id')
+                  .whereRef('blog_translations.post_id', '=', 'blog_posts.id')
+                  .where('blog_translations.status', '=', 'published'),
+              ),
+            ),
+          )
+          .executeTakeFirst(),
+      ),
+      db
+        .selectFrom('blog_posts')
+        .select((eb) => eb.fn.min('scheduled_for').as('next'))
+        .where('scheduled_for', '>', now)
+        .executeTakeFirst(),
+    ]);
+    const nextAt = next?.next ?? null;
+    return { draftsWaiting, nextPostAt: nextAt === null ? null : inBusinessTime(nextAt) };
   }
 
   private async count(

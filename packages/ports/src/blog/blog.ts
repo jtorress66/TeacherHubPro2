@@ -1,4 +1,11 @@
-import type { BlogCategory, BlogPost, BlogPostId, Language } from '@thp/domain';
+import type {
+  BlogCategory,
+  BlogPlan,
+  BlogPost,
+  BlogPostId,
+  Language,
+  LocalDate,
+} from '@thp/domain';
 
 export interface PublishedPostQuery {
   readonly locale: Language;
@@ -23,4 +30,24 @@ export interface BlogPostRepository {
   /** Whether another post already uses this address in this language. */
   slugInUse(locale: Language, slug: string, except: BlogPostId | null): Promise<boolean>;
   delete(id: BlogPostId): Promise<void>;
+}
+
+/** The content plan, with the last day the assistant filled the week of drafts. */
+export interface StoredBlogPlan extends BlogPlan {
+  readonly lastFilledDay: LocalDate | null;
+  /** A super admin asked for drafts now ("Write drafts now"), not waiting for the next day. */
+  readonly fillRequested: boolean;
+}
+
+/** The blog's one content plan; the default plan until a super admin saves one. */
+export interface BlogPlanRepository {
+  get(): Promise<StoredBlogPlan>;
+  save(plan: BlogPlan): Promise<void>;
+  /** Asks the assistant to fill the week now. */
+  requestFill(): Promise<void>;
+  /**
+   * Takes today's filling, atomically, so two workers never both fill: true when the day has not
+   * been filled yet or a fill was asked for (the request is then cleared), false otherwise.
+   */
+  claimFill(day: LocalDate): Promise<boolean>;
 }

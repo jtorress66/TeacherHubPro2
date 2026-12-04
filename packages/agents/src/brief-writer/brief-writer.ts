@@ -38,14 +38,17 @@ Rules:
 const stablePrefix = `Reply with JSON in this shape:
 { "summary": string, "actions": [{ "title": string, "why": string, "target": ${briefTargets.map((t) => `"${t}"`).join(' | ')} }] }
 The summary is under ${String(maxBriefSummaryLength)} characters; each title and why under ${String(maxBriefActionLength)}.
-Pages: leads (website leads and contact messages), schools (every school, its subscription and its applications), users (everyone who signed up).
+Pages: leads (website leads and contact messages), schools (every school, its subscription and its applications), users (everyone who signed up), blog (blog posts: drafts to review and the publishing schedule).
 "lastDay" covers the last 24 hours and "lastWeek" the last 7 days; "trialsEndingSoon" counts trials ending in the next 7 days.
+"blog.draftsWaiting" counts blog drafts waiting for the team's review; "blog.nextPostAt" is when the next approved post goes out (Puerto Rico time), or null when none is scheduled.
 
 `;
 
-/** Numbers the data contains, and the periods it speaks of. */
-const knownNumbers = (snapshot: BusinessSnapshot): Set<string> =>
-  new Set([...(JSON.stringify(snapshot).match(/\d+/g) ?? []), '24', '7', '1']);
+/** Numbers the data contains (also without leading zeros: "08" is the 8th), and its periods. */
+const knownNumbers = (snapshot: BusinessSnapshot): Set<string> => {
+  const found = JSON.stringify(snapshot).match(/\d+/g) ?? [];
+  return new Set([...found, ...found.map((n) => String(Number(n))), '24', '7', '1']);
+};
 
 /** Whole numbers in the texts that are not in the data. Percentages are left to the reader. */
 export function inventedNumbers(texts: readonly string[], snapshot: BusinessSnapshot): string[] {

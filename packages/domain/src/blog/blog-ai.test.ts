@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { blogAiEstimateMicros, blogJobKinds, siteLinkFor } from '../index.ts';
 
 describe('the blog’s AI jobs', () => {
-  it('are three kinds of background work', () => {
+  it('are four kinds of background work', () => {
     expect(blogJobKinds).toEqual({
       topics: 'blog.topics',
       draft: 'blog.draft',
       translate: 'blog.translate',
+      auto: 'blog.auto',
     });
   });
 

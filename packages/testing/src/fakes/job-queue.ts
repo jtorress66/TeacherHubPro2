@@ -61,6 +61,10 @@ export class InMemoryJobQueue implements JobQueue {
     return Promise.resolve();
   }
 
+  countUnfinished(kind: string): Promise<number> {
+    return Promise.resolve(this.jobs.filter((job) => job.kind === kind && !isFinished(job)).length);
+  }
+
   failStale(createdBefore: Date, error: string): Promise<number> {
     const stale = this.jobs.filter((job) => !isFinished(job) && job.createdAt < createdBefore);
     for (const job of stale)

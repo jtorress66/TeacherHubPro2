@@ -122,6 +122,7 @@ export const aBusinessSnapshot = (overrides: Partial<BusinessSnapshot> = {}): Bu
   trialsEndingSoon: 0,
   newLeads: [],
   chatQuestions: [],
+  blog: { draftsWaiting: 0, nextPostAt: null },
   ...overrides,
 });
 

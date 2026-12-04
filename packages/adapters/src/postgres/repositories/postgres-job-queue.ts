@@ -88,6 +88,16 @@ export class PostgresJobQueue implements JobQueue {
       .execute();
   }
 
+  async countUnfinished(kind: string): Promise<number> {
+    const row = await this.db
+      .selectFrom('jobs')
+      .select((eb) => eb.fn.countAll<string>().as('count'))
+      .where('kind', '=', kind)
+      .where('status', 'in', ['queued', 'running'])
+      .executeTakeFirstOrThrow();
+    return Number(row.count);
+  }
+
   async failStale(createdBefore: Date, error: string): Promise<number> {
     const result = await this.db
       .updateTable('jobs')

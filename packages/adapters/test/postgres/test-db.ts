@@ -39,6 +39,7 @@ export const connect = (): Kysely<Database> => createDatabase(inject('databaseUr
 const tables = [
   'blog_translations',
   'blog_posts',
+  'blog_plan',
   'business_briefs',
   'ai_spend',
   'student_contacts',

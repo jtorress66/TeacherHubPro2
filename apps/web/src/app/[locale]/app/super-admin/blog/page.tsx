@@ -1,7 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { isLanguage, type BlogTopic, type JobId, type User } from '@thp/domain';
+import {
+  aiEstimateForAutoPost,
+  isLanguage,
+  isWaitingForReview,
+  type BlogPost,
+  type BlogTopic,
+  type JobId,
+  type User,
+} from '@thp/domain';
 import { createTranslator, localeInfo, type Locale } from '@thp/i18n';
 import {
   BlogJobWait,
@@ -10,6 +18,12 @@ import {
   SuggestTopicsForm,
 } from '../../../../../components/blog-ai-forms.tsx';
 import { NewBlogPostForm } from '../../../../../components/blog-forms.tsx';
+import { BlogPlanForm, FillNowForm } from '../../../../../components/blog-plan-forms.tsx';
+import {
+  aiCostLabel,
+  hourLabel,
+  publishSlotLabel,
+} from '../../../../../server/blog-plan-display.ts';
 import { SuperAdminNav } from '../../../../../components/super-admin-nav.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { draftFailureMessage } from '../../../../../server/planner-messages.ts';
@@ -111,6 +125,82 @@ async function AiHelp(props: {
   );
 }
 
+/** A post's title in the page's language when it has one, else in the first language written. */
+const titleOf = (post: BlogPost, locale: Locale) =>
+  post.translations.find((t) => t.locale === locale) ?? post.translations[0];
+
+/** A link to a post in the editor, named by its title. */
+function PostLink(props: { readonly locale: Locale; readonly post: BlogPost }) {
+  const first = titleOf(props.post, props.locale);
+  return (
+    <Link
+      href={`/${props.locale}/app/super-admin/blog/${props.post.id}?version=${first?.locale ?? props.locale}`}
+    >
+      {first?.title ?? props.post.id}
+    </Link>
+  );
+}
+
+/** The content plan, the assistant's drafts waiting for review, and what goes out when. */
+async function ContentPlan(props: {
+  readonly locale: Locale;
+  readonly actor: User;
+  readonly posts: readonly BlogPost[];
+}) {
+  const { locale, posts } = props;
+  const t = createTranslator(locale);
+  const page = await getAppContainer().blog.getPlan.execute({ actor: props.actor });
+  if (!page.ok) return null;
+  const { plan } = page.value;
+  const waiting = posts.filter(isWaitingForReview);
+  const scheduled = posts
+    .flatMap((post) => (post.scheduledFor === null ? [] : [{ post, at: post.scheduledFor }]))
+    .sort((a, b) => a.at.getTime() - b.at.getTime());
+  return (
+    <section className="card stack" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">{t('blog.plan.title')}</h2>
+      <p className="muted">{t('blog.plan.intro')}</p>
+      <BlogPlanForm
+        locale={locale}
+        plan={plan}
+        hours={Array.from({ length: 24 }, (_, hour) => hourLabel(hour, locale))}
+        cost={aiCostLabel(aiEstimateForAutoPost(plan), locale)}
+      />
+      {plan.enabled ? <FillNowForm locale={locale} /> : null}
+      <section className="stack" aria-labelledby="waiting-heading">
+        <h3 id="waiting-heading">{t('blog.plan.waitingTitle')}</h3>
+        {waiting.length === 0 ? (
+          <p className="muted">{t('blog.plan.waitingNone')}</p>
+        ) : (
+          <ul className="list">
+            {waiting.map((post) => (
+              <li key={post.id}>
+                <PostLink locale={locale} post={post} />{' '}
+                <span className="hint">{t(`blog.categories.${post.category}`)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <section className="stack" aria-labelledby="schedule-heading">
+        <h3 id="schedule-heading">{t('blog.plan.scheduleTitle')}</h3>
+        {scheduled.length === 0 ? (
+          <p className="muted">{t('blog.plan.scheduleNone')}</p>
+        ) : (
+          <ul className="list">
+            {scheduled.map(({ post, at }) => (
+              <li key={post.id}>
+                <strong>{publishSlotLabel(at, locale)}</strong> ·{' '}
+                <PostLink locale={locale} post={post} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </section>
+  );
+}
+
 /** Every blog post, drafts included, with each language's state; the AI help; a new post. */
 export default async function BlogPostsPage(props: Props) {
   const locale = await localeFrom(props);
@@ -119,13 +209,12 @@ export default async function BlogPostsPage(props: Props) {
   const posts = await getAppContainer().blog.listForEditors.execute({ actor: user });
   if (!posts.ok) notFound();
   const search = await props.searchParams;
-  const base = `/${locale}/app/super-admin/blog`;
-
   return (
     <section className="stack">
       <h1>{t('blog.admin.title')}</h1>
       <SuperAdminNav locale={locale} />
       <p className="muted">{t('blog.admin.intro')}</p>
+      <ContentPlan locale={locale} actor={user} posts={posts.value} />
       <AiHelp
         locale={locale}
         actor={user}
@@ -138,25 +227,21 @@ export default async function BlogPostsPage(props: Props) {
         <p className="muted">{t('blog.admin.none')}</p>
       ) : (
         <ul className="list" aria-label={t('blog.admin.title')}>
-          {posts.value.map((post) => {
-            // The title in the page's language when there is one, else the first written.
-            const first =
-              post.translations.find((tr) => tr.locale === locale) ?? post.translations[0];
-            return (
-              <li key={post.id}>
-                <Link href={`${base}/${post.id}?version=${first?.locale ?? locale}`}>
-                  {first?.title ?? post.id}
-                </Link>{' '}
-                <span className="hint">{t(`blog.categories.${post.category}`)}</span>{' '}
-                {post.translations.map((translation) => (
-                  <span key={translation.locale} className="badge">
-                    {localeInfo[translation.locale].nativeName}:{' '}
-                    {t(`blog.admin.status_${translation.status}`)}
-                  </span>
-                ))}
-              </li>
-            );
-          })}
+          {posts.value.map((post) => (
+            <li key={post.id}>
+              <PostLink locale={locale} post={post} />{' '}
+              <span className="hint">{t(`blog.categories.${post.category}`)}</span>{' '}
+              {post.origin === 'assistant' ? (
+                <span className="badge">{t('blog.plan.assistantDraft')}</span>
+              ) : null}{' '}
+              {post.translations.map((translation) => (
+                <span key={translation.locale} className="badge">
+                  {localeInfo[translation.locale].nativeName}:{' '}
+                  {t(`blog.admin.status_${translation.status}`)}
+                </span>
+              ))}
+            </li>
+          ))}
         </ul>
       )}
     </section>

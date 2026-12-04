@@ -1,13 +1,25 @@
-import type { Kysely, Selectable } from 'kysely';
-import type {
-  BlogCategory,
-  BlogPost,
-  BlogPostId,
-  BlogStatus,
-  BlogTranslation,
-  Language,
+import { sql, type Kysely, type Selectable } from 'kysely';
+import {
+  defaultBlogPlan,
+  isLanguage,
+  weekdays,
+  type BlogCategory,
+  type BlogOrigin,
+  type BlogPlan,
+  type BlogPost,
+  type BlogPostId,
+  type BlogStatus,
+  type BlogTranslation,
+  type Language,
+  type LocalDate,
+  type Weekday,
 } from '@thp/domain';
-import type { BlogPostRepository, PublishedPostQuery } from '@thp/ports';
+import type {
+  BlogPlanRepository,
+  BlogPostRepository,
+  PublishedPostQuery,
+  StoredBlogPlan,
+} from '@thp/ports';
 import type { BlogPostsTable, BlogTranslationsTable, Database } from '../schema.ts';
 
 const toTranslation = (row: Selectable<BlogTranslationsTable>): BlogTranslation => ({
@@ -46,6 +58,8 @@ export class PostgresBlogPostRepository implements BlogPostRepository {
       coverKey: row.cover_key,
       author: row.author,
       createdAt: row.created_at,
+      origin: row.origin as BlogOrigin,
+      scheduledFor: row.scheduled_for,
       translations: translations
         .filter((t) => t.post_id === row.id)
         .map(toTranslation)
@@ -63,12 +77,16 @@ export class PostgresBlogPostRepository implements BlogPostRepository {
           cover_key: post.coverKey,
           author: post.author,
           created_at: post.createdAt,
+          origin: post.origin,
+          scheduled_for: post.scheduledFor,
         })
         .onConflict((oc) =>
           oc.column('id').doUpdateSet({
             category: post.category,
             cover_key: post.coverKey,
             author: post.author,
+            origin: post.origin,
+            scheduled_for: post.scheduledFor,
           }),
         )
         .execute();
@@ -151,5 +169,89 @@ export class PostgresBlogPostRepository implements BlogPostRepository {
 
   async delete(id: BlogPostId): Promise<void> {
     await this.db.deleteFrom('blog_posts').where('id', '=', id).execute();
+  }
+}
+
+const isWeekday = (value: string): value is Weekday =>
+  (weekdays as readonly string[]).includes(value);
+
+/** The single content plan row (id 1); the default plan until one is saved. */
+export class PostgresBlogPlanRepository implements BlogPlanRepository {
+  constructor(private readonly db: Kysely<Database>) {}
+
+  async get(): Promise<StoredBlogPlan> {
+    const row = await this.db
+      .selectFrom('blog_plan')
+      .selectAll()
+      .where('id', '=', 1)
+      .executeTakeFirst();
+    if (row === undefined) return { ...defaultBlogPlan, lastFilledDay: null, fillRequested: false };
+    return {
+      enabled: row.enabled,
+      days: row.days.filter(isWeekday),
+      hour: row.hour,
+      language: isLanguage(row.language) ? row.language : defaultBlogPlan.language,
+      translateTo: row.translate_to.filter(isLanguage),
+      lastFilledDay: row.last_filled_day as LocalDate | null,
+      fillRequested: row.fill_requested,
+    };
+  }
+
+  async save(plan: BlogPlan): Promise<void> {
+    const values = {
+      enabled: plan.enabled,
+      days: [...plan.days],
+      hour: plan.hour,
+      language: plan.language,
+      translate_to: [...plan.translateTo],
+    };
+    await this.db
+      .insertInto('blog_plan')
+      .values({ id: 1, ...values, last_filled_day: null })
+      .onConflict((oc) => oc.column('id').doUpdateSet(values))
+      .execute();
+  }
+
+  async requestFill(): Promise<void> {
+    await this.ensureRow();
+    await this.db
+      .updateTable('blog_plan')
+      .set({ fill_requested: true })
+      .where('id', '=', 1)
+      .execute();
+  }
+
+  async claimFill(day: LocalDate): Promise<boolean> {
+    await this.ensureRow();
+    const claimed = await this.db
+      .updateTable('blog_plan')
+      .set({ last_filled_day: day, fill_requested: false })
+      .where('id', '=', 1)
+      .where((eb) =>
+        eb.or([
+          eb('fill_requested', '=', true),
+          sql<boolean>`last_filled_day is distinct from ${day}`,
+        ]),
+      )
+      .returning('id')
+      .executeTakeFirst();
+    return claimed !== undefined;
+  }
+
+  /** The plan row, created with the default plan when none was saved yet. */
+  private async ensureRow(): Promise<void> {
+    await this.db
+      .insertInto('blog_plan')
+      .values({
+        id: 1,
+        enabled: defaultBlogPlan.enabled,
+        days: [...defaultBlogPlan.days],
+        hour: defaultBlogPlan.hour,
+        language: defaultBlogPlan.language,
+        translate_to: [...defaultBlogPlan.translateTo],
+        last_filled_day: null,
+      })
+      .onConflict((oc) => oc.column('id').doNothing())
+      .execute();
   }
 }

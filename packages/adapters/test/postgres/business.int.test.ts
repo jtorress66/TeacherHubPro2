@@ -1,5 +1,12 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { aiSpendLedgerContract, businessBriefRepositoryContract } from '@thp/testing';
+import {
+  aBlogPost,
+  aBlogTranslation,
+  aiSpendLedgerContract,
+  businessBriefRepositoryContract,
+} from '@thp/testing';
+import type { BlogPostId } from '@thp/domain';
+import { PostgresBlogPostRepository } from '../../src/postgres/repositories/postgres-blog.ts';
 import {
   PostgresAiSpendLedger,
   PostgresBusinessBriefRepository,
@@ -180,5 +187,38 @@ describe('PostgresBusinessMetrics', () => {
       'Does it grade essays? Email me at [email]',
     ]);
     expect(await metrics.visitorQuestions(hoursAgo(1), 10)).toEqual([]);
+  });
+
+  it('counts the assistant’s drafts waiting for review and finds the next scheduled post', async () => {
+    const posts = new PostgresBlogPostRepository(db);
+    const post = (id: string, over: Parameters<typeof aBlogPost>[0]) =>
+      posts.save(
+        aBlogPost({
+          id: id as BlogPostId,
+          translations: [aBlogTranslation({ slug: id })],
+          ...over,
+        }),
+      );
+    await post('waiting-1', { origin: 'assistant' });
+    await post('waiting-2', { origin: 'assistant' });
+    await post('mine', { origin: 'editor' });
+    await post('soon', { origin: 'assistant', scheduledFor: daysAhead(2) });
+    await post('later', { origin: 'editor', scheduledFor: daysAhead(5) });
+    await post('live', {
+      origin: 'assistant',
+      translations: [
+        aBlogTranslation({ slug: 'live', status: 'published', publishedAt: hoursAgo(1) }),
+      ],
+    });
+    const snapshot = await new PostgresBusinessMetrics(db).snapshot(now);
+    // Two days after 2026-12-03 11:00 UTC is 2026-12-05 07:00 in Puerto Rico.
+    expect(snapshot.blog).toEqual({ draftsWaiting: 2, nextPostAt: '2026-12-05 07:00' });
+  });
+
+  it('has no drafts and no next post on an empty blog', async () => {
+    expect((await new PostgresBusinessMetrics(db).snapshot(now)).blog).toEqual({
+      draftsWaiting: 0,
+      nextPostAt: null,
+    });
   });
 });

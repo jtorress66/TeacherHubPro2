@@ -49,6 +49,36 @@ export const blogFr: BlogMessages = {
         'Traductions rédigées en brouillon. Ouvrez chaque langue ci-dessus pour la vérifier et la publier.',
       nothingToTranslate: 'Toutes les autres langues sont déjà publiées.',
     },
+    plan: {
+      title: 'Plan de contenu',
+      intro:
+        'L’assistant garde une semaine de brouillons prête pour que vous les lisiez. Rien ne paraît sans votre accord ; les articles approuvés paraissent vos jours de publication.',
+      enabled: 'L’assistant rédige des brouillons pour moi',
+      days: 'Jours de publication',
+      daysHint:
+        'Un article paraît chaque jour coché ; c’est aussi le nombre de brouillons que l’assistant garde prêts chaque semaine.',
+      hour: 'Heure (Porto Rico)',
+      language: 'L’assistant écrit en',
+      translateTo: 'Et traduit en',
+      save: 'Enregistrer le plan',
+      saved: 'Plan enregistré.',
+      cost: 'Chaque article automatique coûte jusqu’à {cost} d’IA et compte dans le budget mensuel.',
+      fillNow: 'Rédiger des brouillons maintenant',
+      fillRequested:
+        'L’assistant commence dans la minute. Les nouveaux brouillons apparaissent dans « En attente de relecture » quelques minutes plus tard.',
+      waitingTitle: 'En attente de relecture',
+      waitingNone: 'Aucun brouillon en attente.',
+      scheduleTitle: 'Calendrier',
+      scheduleNone: 'Aucun article programmé.',
+      approve: 'Approuver et programmer',
+      approveHint:
+        'Il paraît au prochain créneau libre du plan de contenu, dans chaque version linguistique prête.',
+      scheduledFor: 'Programmé pour le {when}.',
+      unschedule: 'Retirer du calendrier',
+      unscheduled: 'Retiré du calendrier.',
+      assistantDraft: 'Brouillon de l’assistant',
+      problem_status: 'Cette version est déjà publiée.',
+    },
     admin: {
       title: 'Articles du blog',
       intro:

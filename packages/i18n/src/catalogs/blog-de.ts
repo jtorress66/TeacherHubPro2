@@ -48,6 +48,36 @@ export const blogDe: BlogMessages = {
         'Übersetzungen als Entwurf fertig. Öffnen Sie oben jede Sprache, um sie zu prüfen und zu veröffentlichen.',
       nothingToTranslate: 'Alle anderen Sprachen sind bereits veröffentlicht.',
     },
+    plan: {
+      title: 'Inhaltsplan',
+      intro:
+        'Der Assistent hält eine Woche Entwürfe für Sie zum Lesen bereit. Nichts erscheint ohne Ihre Freigabe; freigegebene Beiträge erscheinen an Ihren Veröffentlichungstagen.',
+      enabled: 'Der Assistent schreibt Entwürfe für mich',
+      days: 'Veröffentlichungstage',
+      daysHint:
+        'An jedem angekreuzten Tag erscheint ein Beitrag; so viele Entwürfe hält der Assistent auch pro Woche bereit.',
+      hour: 'Uhrzeit (Puerto Rico)',
+      language: 'Der Assistent schreibt auf',
+      translateTo: 'Und übersetzt ins',
+      save: 'Plan speichern',
+      saved: 'Plan gespeichert.',
+      cost: 'Jeder automatische Beitrag kostet bis zu {cost} an KI und zählt zum Monatsbudget.',
+      fillNow: 'Jetzt Entwürfe schreiben',
+      fillRequested:
+        'Der Assistent beginnt innerhalb einer Minute. Neue Entwürfe erscheinen einige Minuten später unter „Wartet auf Prüfung“.',
+      waitingTitle: 'Wartet auf Prüfung',
+      waitingNone: 'Keine Entwürfe warten.',
+      scheduleTitle: 'Zeitplan',
+      scheduleNone: 'Keine Beiträge geplant.',
+      approve: 'Freigeben und planen',
+      approveHint:
+        'Er erscheint im nächsten freien Termin des Inhaltsplans, in jeder fertigen Sprachversion.',
+      scheduledFor: 'Geplant für {when}.',
+      unschedule: 'Aus dem Zeitplan nehmen',
+      unscheduled: 'Aus dem Zeitplan genommen.',
+      assistantDraft: 'Entwurf des Assistenten',
+      problem_status: 'Diese Version ist bereits veröffentlicht.',
+    },
     admin: {
       title: 'Blogbeiträge',
       intro:
