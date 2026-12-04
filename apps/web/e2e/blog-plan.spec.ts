@@ -42,11 +42,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       const fill = page.getByRole('form', { name: t('blog.plan.fillNow') });
       await fill.getByRole('button', { name: t('blog.plan.fillNow') }).click();
       await expect(fill.getByRole('status')).toHaveText(t('blog.plan.fillRequested'));
+      // The list says the assistant is at work and fills in by itself, with no reload.
       const waiting = page.getByRole('region', { name: t('blog.plan.waitingTitle') });
-      await expect(async () => {
-        await page.reload();
-        await expect(waiting.getByRole('link')).toHaveCount(1, { timeout: 2_000 });
-      }).toPass(workerRound);
+      await expect(waiting.getByRole('status')).toBeVisible();
+      await expect(waiting.getByRole('link')).toHaveCount(1, workerRound);
+      await expect(waiting.getByRole('status')).toHaveCount(0);
       await waiting.getByRole('link').click();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Local topic/u, {
         timeout: 15_000,

@@ -212,6 +212,7 @@ export async function requestBlogFillAction(
   const { locale, actor } = await actorOf(data);
   const done = await getAppContainer().blog.requestFill.execute({ actor });
   if (!done.ok) return { errors: { form: problemMessage(done.error, locale) } };
+  blogPaths(locale);
   return { notice: 'fillRequested', version: (state.version ?? 0) + 1 };
 }
 

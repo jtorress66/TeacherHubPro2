@@ -13,7 +13,16 @@ export const blogEn = {
     by: 'By {author}',
     minutes: '{minutes} min read',
     related: 'Keep reading',
-    rss: 'Follow the blog (RSS)',
+    follow: {
+      title: 'Follow the blog',
+      intro: 'Get new posts as soon as they come out.',
+      feedly: 'Follow on Feedly',
+      linkedin: 'Follow us on LinkedIn',
+      copy: 'Copy the feed link',
+      copied: 'Link copied',
+      readerHint: 'Using another feed reader app? Paste the feed link into it.',
+      feed: 'RSS feed',
+    },
     back: 'All posts',
     topics: 'Topics',
     categories: {
@@ -66,6 +75,10 @@ export const blogEn = {
         'The assistant starts within a minute. New drafts appear under “Waiting for review” a few minutes later.',
       waitingTitle: 'Waiting for review',
       waitingNone: 'No drafts are waiting.',
+      starting: 'The assistant is getting ready. This list updates by itself.',
+      writing: 'Drafts being written: {count}. This list updates by itself.',
+      budgetTooLow:
+        'This month’s AI budget is used up, so the assistant can’t write new drafts until next month.',
       scheduleTitle: 'Schedule',
       scheduleNone: 'No posts are scheduled.',
       approve: 'Approve and schedule',

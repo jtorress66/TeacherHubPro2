@@ -13,7 +13,16 @@ export const blogEs: BlogMessages = {
     by: 'Por {author}',
     minutes: '{minutes} min de lectura',
     related: 'Siga leyendo',
-    rss: 'Siga el blog (RSS)',
+    follow: {
+      title: 'Siga el blog',
+      intro: 'Reciba las publicaciones nuevas en cuanto salgan.',
+      feedly: 'Seguir en Feedly',
+      linkedin: 'Síganos en LinkedIn',
+      copy: 'Copiar el enlace del feed',
+      copied: 'Enlace copiado',
+      readerHint: '¿Usa otra aplicación de lectura de feeds? Pegue allí el enlace del feed.',
+      feed: 'Feed RSS',
+    },
     back: 'Todas las publicaciones',
     topics: 'Temas',
     categories: {
@@ -67,6 +76,10 @@ export const blogEs: BlogMessages = {
         'El asistente empieza en menos de un minuto. Los borradores nuevos aparecen en “Esperando revisión” unos minutos después.',
       waitingTitle: 'Esperando revisión',
       waitingNone: 'No hay borradores esperando.',
+      starting: 'El asistente se está preparando. Esta lista se actualiza sola.',
+      writing: 'Borradores en preparación: {count}. Esta lista se actualiza sola.',
+      budgetTooLow:
+        'El presupuesto de IA de este mes se agotó, así que el asistente no puede escribir borradores nuevos hasta el mes que viene.',
       scheduleTitle: 'Calendario',
       scheduleNone: 'No hay publicaciones programadas.',
       approve: 'Aprobar y programar',

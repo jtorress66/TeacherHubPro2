@@ -43,19 +43,37 @@ interface PostDeps {
 export interface BlogPlanPage {
   readonly plan: BlogPlan;
   readonly lastFilledDay: LocalDate | null;
+  /** "Write drafts now" was asked and the worker has not started on it yet. */
+  readonly fillPending: boolean;
+  /** Drafts the assistant is writing right now. */
+  readonly writing: number;
+  /** The plan is on but this month's budget cannot pay for one more automatic post. */
+  readonly budgetTooLow: boolean;
 }
 
 export class GetBlogPlan {
-  constructor(private readonly deps: PlanDeps) {}
+  constructor(
+    private readonly deps: PlanDeps &
+      BudgetDeps & { readonly jobs: Pick<JobQueue, 'countUnfinished'> },
+  ) {}
 
   async execute(input: { actor: User }): Promise<Result<BlogPlanPage, UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
-    const stored = await this.deps.blogPlans.get();
+    const [stored, writing, left] = await Promise.all([
+      this.deps.blogPlans.get(),
+      this.deps.jobs.countUnfinished(blogJobKinds.auto),
+      budgetLeft(this.deps),
+    ]);
     const { enabled, days, hour, language, translateTo } = stored;
+    const plan = { enabled, days, hour, language, translateTo };
     return ok({
-      plan: { enabled, days, hour, language, translateTo },
+      plan,
       lastFilledDay: stored.lastFilledDay,
+      // The worker never starts a fill while the plan is off, so there is nothing to wait for.
+      fillPending: enabled && stored.fillRequested,
+      writing,
+      budgetTooLow: enabled && left < aiEstimateForAutoPost(plan),
     });
   }
 }
