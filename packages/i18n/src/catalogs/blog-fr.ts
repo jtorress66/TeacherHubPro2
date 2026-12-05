@@ -3,7 +3,7 @@ import type { BlogMessages } from './marketing-types.ts';
 export const blogFr: BlogMessages = {
   blog: {
     nav: 'Blog',
-    metaTitle: 'Blog TeacherHubPro : des idées pour les enseignants, les écoles et les familles',
+    metaTitle: 'Blog TeacherHubPro : idées pour enseignants et familles',
     metaDescription:
       'Des idées pratiques sur la préparation des cours, l’évaluation, les familles, l’IA en classe et les normes de Porto Rico, par l’équipe TeacherHubPro.',
     title: 'Blog',
@@ -42,7 +42,7 @@ export const blogFr: BlogMessages = {
       nav: 'Ressources gratuites',
       title: 'Ressources gratuites',
       intro: 'Listes de contrôle, modèles et guides à imprimer, gratuits pour les enseignants.',
-      metaTitle: 'Ressources gratuites à imprimer pour les enseignants | TeacherHubPro',
+      metaTitle: 'Ressources gratuites à imprimer pour enseignants',
       metaDescription:
         'Listes, modèles et guides gratuits à imprimer : planification, évaluation, familles et gestion de classe.',
       empty: 'Aucune ressource pour le moment.',

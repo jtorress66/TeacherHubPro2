@@ -99,9 +99,15 @@ describe('robotsRules', () => {
 });
 
 describe('pageMetadata', () => {
+  it('keeps a title that already names TeacherHubPro as it is', () => {
+    expect(pageMetadata(site, 'en', '/pricing', 'Pricing | TeacherHubPro', 'Plans').title).toBe(
+      'Pricing | TeacherHubPro',
+    );
+  });
+
   it('gives a title, description, canonical and language alternates', () => {
     expect(pageMetadata(site, 'es', '/pricing', 'Precios', 'Planes')).toEqual({
-      title: 'Precios',
+      title: 'Precios | TeacherHubPro',
       description: 'Planes',
       alternates: {
         canonical: `${site}/es/pricing`,
@@ -117,7 +123,7 @@ describe('pageMetadata', () => {
         },
       },
       openGraph: {
-        title: 'Precios',
+        title: 'Precios | TeacherHubPro',
         description: 'Planes',
         url: `${site}/es/pricing`,
         siteName: 'TeacherHubPro',

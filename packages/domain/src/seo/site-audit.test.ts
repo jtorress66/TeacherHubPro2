@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   auditPage,
   auditSite,
+  brandedTitle,
   countWords,
   siteAuditIsDue,
   speedCheckUrls,
@@ -136,6 +137,34 @@ describe('auditSite', () => {
       urls: ['https://teacherhubpro.com/en/a', 'https://teacherhubpro.com/en/b'],
     });
     expect(audit.issues.find((i) => i.issue === 'duplicate_description')?.urls).toHaveLength(3);
+  });
+
+  it('adds the brand to a title that leaves it out, when it still fits', () => {
+    expect(brandedTitle('Lesson planning', 'TeacherHubPro', 'en')).toBe(
+      'Lesson planning | TeacherHubPro',
+    );
+    expect(brandedTitle('课程计划', 'TeacherHubPro', 'zh')).toBe('课程计划 | TeacherHubPro');
+  });
+
+  it('keeps a title that already names the brand, or would grow too long', () => {
+    expect(brandedTitle('Pricing | TeacherHubPro', 'TeacherHubPro', 'en')).toBe(
+      'Pricing | TeacherHubPro',
+    );
+    const long = 'How to keep parents informed without sending emails';
+    expect(brandedTitle(long, 'TeacherHubPro', 'en')).toBe(long);
+    expect(brandedTitle('如何在不发送大量邮件的情况下让家长了解', 'TeacherHubPro', 'zh')).toBe(
+      '如何在不发送大量邮件的情况下让家长了解',
+    );
+  });
+
+  it('does not count a page and its translation with the same title as duplicates', () => {
+    const audit = auditSite([
+      { ok: true, value: facts({ url: 'https://teacherhubpro.com/en/ferpa', lang: 'en' }) },
+      { ok: true, value: facts({ url: 'https://teacherhubpro.com/es/ferpa', lang: 'es' }) },
+      { ok: true, value: facts({ url: 'https://teacherhubpro.com/fr/ferpa', lang: 'FR' }) },
+    ]);
+    expect(audit.issues.map((i) => i.issue)).not.toContain('duplicate_title');
+    expect(audit.issues.map((i) => i.issue)).not.toContain('duplicate_description');
   });
 
   it('puts the problems that keep pages out of search first, then the most common', () => {

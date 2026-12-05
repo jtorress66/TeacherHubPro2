@@ -27,8 +27,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return marketingMetadata(
     await localeFrom(props),
     `/features/${slug}`,
-    `marketing.features.${slug}.title`,
-    `marketing.features.${slug}.description`,
+    `marketing.features.${slug}.metaTitle`,
+    `marketing.features.${slug}.metaDescription`,
   );
 }
 

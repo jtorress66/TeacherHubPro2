@@ -117,6 +117,17 @@ function lengthIssues(
   return [];
 }
 
+/**
+ * The page title with the brand after it ("Lesson planning | TeacherHubPro"), unless it already
+ * names the brand or would then be too long for search results.
+ */
+export function brandedTitle(title: string, brand: string, lang: string): string {
+  if (title.includes(brand)) return title;
+  const branded = `${title} | ${brand}`;
+  const length = [...characters.segment(branded)].length;
+  return length > limits.title.long * lengthScale(lang) ? title : branded;
+}
+
 /** The problems on one page. A page that did not load is only that problem. */
 export function auditPage(read: PageRead): SeoIssue[] {
   if (!read.ok) return ['unreachable'];
@@ -167,11 +178,14 @@ function duplicates(
   pages: readonly PageFacts[],
   textOf: (page: PageFacts) => string | null,
 ): string[] {
+  // A translation may share its page's title ("FERPA"); search engines read the language
+  // versions as one page, so only pages in the same language can be duplicates.
   const byText = new Map<string, string[]>();
   for (const page of pages) {
     const text = trimmed(textOf(page)).toLowerCase();
     if (text === '') continue;
-    byText.set(text, [...(byText.get(text) ?? []), page.url]);
+    const key = JSON.stringify([trimmed(page.lang).toLowerCase(), text]);
+    byText.set(key, [...(byText.get(key) ?? []), page.url]);
   }
   return [...byText.values()].filter((urls) => urls.length > 1).flat();
 }

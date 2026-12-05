@@ -1,3 +1,4 @@
+import { brandedTitle } from '@thp/domain';
 import { locales, type Locale } from '@thp/i18n';
 
 // The public site's pages, for routing, the sitemap and search-engine metadata.
@@ -129,21 +130,24 @@ export const pageMetadata = (
   site: string,
   locale: Locale,
   path: string,
-  title: string,
+  pageTitle: string,
   description: string,
-) => ({
-  title,
-  description,
-  alternates: {
-    canonical: `${site}/${locale}${path}`,
-    languages: languageAlternates(site, path),
-  },
-  openGraph: {
+) => {
+  const title = brandedTitle(pageTitle, 'TeacherHubPro', locale);
+  return {
     title,
     description,
-    url: `${site}/${locale}${path}`,
-    siteName: 'TeacherHubPro',
-    type: 'website' as const,
-    locale,
-  },
-});
+    alternates: {
+      canonical: `${site}/${locale}${path}`,
+      languages: languageAlternates(site, path),
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${site}/${locale}${path}`,
+      siteName: 'TeacherHubPro',
+      type: 'website' as const,
+      locale,
+    },
+  };
+};

@@ -3,7 +3,7 @@ import type { BlogMessages } from './marketing-types.ts';
 export const blogDe: BlogMessages = {
   blog: {
     nav: 'Blog',
-    metaTitle: 'TeacherHubPro-Blog: Ideen für Lehrkräfte, Schulen und Familien',
+    metaTitle: 'TeacherHubPro-Blog: Ideen für Lehrkräfte und Familien',
     metaDescription:
       'Praktische Ideen zu Unterrichtsplanung, Bewertung, Familien, KI im Unterricht und den Standards von Puerto Rico, vom TeacherHubPro-Team.',
     title: 'Blog',
@@ -41,7 +41,7 @@ export const blogDe: BlogMessages = {
       nav: 'Kostenlose Materialien',
       title: 'Kostenlose Materialien',
       intro: 'Checklisten, Vorlagen und Leitfäden zum Ausdrucken, kostenlos für Lehrkräfte.',
-      metaTitle: 'Kostenlose Materialien zum Ausdrucken für Lehrkräfte | TeacherHubPro',
+      metaTitle: 'Kostenlose Druckvorlagen für Lehrkräfte',
       metaDescription:
         'Kostenlose Checklisten, Vorlagen und Leitfäden zum Ausdrucken: Unterrichtsplanung, Bewertung, Eltern und Klassenführung.',
       empty: 'Noch keine Materialien.',

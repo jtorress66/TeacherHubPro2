@@ -3,7 +3,7 @@ import type { BlogMessages } from './marketing-types.ts';
 export const blogZh: BlogMessages = {
   blog: {
     nav: '博客',
-    metaTitle: 'TeacherHubPro 博客：为教师、学校和家庭提供的实用想法',
+    metaTitle: 'TeacherHubPro 博客：教师和家庭的实用想法',
     metaDescription:
       'TeacherHubPro 团队分享备课、评分、家校沟通、课堂中的 AI 以及波多黎各课程标准等方面的实用想法。',
     title: '博客',
@@ -42,7 +42,8 @@ export const blogZh: BlogMessages = {
       title: '免费资源',
       intro: '可打印的清单、模板和指南，教师免费使用。',
       metaTitle: '教师免费可打印资源 | TeacherHubPro',
-      metaDescription: '免费可打印的清单、模板和指南：备课、评分、家校沟通和课堂管理。',
+      metaDescription:
+        '免费可打印的清单、模板和指南，涵盖备课、评分、家校沟通和课堂管理，打印即可使用。',
       empty: '暂时还没有资源。',
       kicker: '免费资源',
       print: '打印或另存为 PDF',
