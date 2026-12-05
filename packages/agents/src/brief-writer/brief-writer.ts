@@ -13,7 +13,6 @@ import type {
   BriefDraft,
   BriefRequest,
   BriefWriter as BriefWriterPort,
-  BusinessSnapshot,
   DraftError,
   LlmClient,
   LlmResponse,
@@ -38,21 +37,22 @@ Rules:
 const stablePrefix = `Reply with JSON in this shape:
 { "summary": string, "actions": [{ "title": string, "why": string, "target": ${briefTargets.map((t) => `"${t}"`).join(' | ')} }] }
 The summary is under ${String(maxBriefSummaryLength)} characters; each title and why under ${String(maxBriefActionLength)}.
-Pages: leads (website leads and contact messages), schools (every school, its subscription and its applications), users (everyone who signed up), blog (blog posts: drafts to review and the publishing schedule).
+Pages: leads (website leads and contact messages), schools (every school, its subscription and its applications), users (everyone who signed up), blog (blog posts: drafts to review and the publishing schedule), seo (how the website does in Google and Bing search).
 "lastDay" covers the last 24 hours and "lastWeek" the last 7 days; "trialsEndingSoon" counts trials ending in the next 7 days.
 "blog.draftsWaiting" counts blog drafts waiting for the team's review; "blog.nextPostAt" is when the next approved post goes out (Puerto Rico time), or null when none is scheduled.
+"seo" lists each search engine connected: "last28Days" are the website's clicks, impressions and average position (1 is the top) in its search results over the last 28 days with settled numbers; "changePercent" compares them with the 28 days before (null when there was nothing before); "almostPageOne" are searches at positions 8 to 20, the easiest to move onto or up page 1. "sample": true means made-up test numbers. An empty list means no search numbers today; then say nothing about search.
 
 `;
 
 /** Numbers the data contains (also without leading zeros: "08" is the 8th), and its periods. */
-const knownNumbers = (snapshot: BusinessSnapshot): Set<string> => {
-  const found = JSON.stringify(snapshot).match(/\d+/g) ?? [];
+const knownNumbers = (data: unknown): Set<string> => {
+  const found = JSON.stringify(data).match(/\d+/g) ?? [];
   return new Set([...found, ...found.map((n) => String(Number(n))), '24', '7', '1']);
 };
 
 /** Whole numbers in the texts that are not in the data. Percentages are left to the reader. */
-export function inventedNumbers(texts: readonly string[], snapshot: BusinessSnapshot): string[] {
-  const known = knownNumbers(snapshot);
+export function inventedNumbers(texts: readonly string[], data: unknown): string[] {
+  const known = knownNumbers(data);
   return texts.flatMap((t) =>
     [...t.matchAll(/(?<![\d.,])(\d+)(?![\d.,]*\s*%)/g)]
       .map((match) => match[1] ?? '')
@@ -68,10 +68,7 @@ const toAction = (json: Readonly<Record<string, unknown>>): BriefAction | null =
 };
 
 /** The brief in a reply, or what is wrong with it in plain words. */
-export function reviewBrief(
-  reply: LlmResponse,
-  snapshot: BusinessSnapshot,
-): Result<BriefDraft, string> {
+export function reviewBrief(reply: LlmResponse, data: unknown): Result<BriefDraft, string> {
   if (reply.stopReason === 'max_tokens') return err('The reply was cut off; write less.');
   const json = parseJsonObject(reply.text);
   if (json === null) return err('The reply was not one JSON object.');
@@ -96,7 +93,7 @@ export function reviewBrief(
   ) {
     return err(`Keep each title and why under ${String(maxBriefActionLength)} characters.`);
   }
-  const invented = inventedNumbers([summary, ...usable.flatMap((a) => [a.title, a.why])], snapshot);
+  const invented = inventedNumbers([summary, ...usable.flatMap((a) => [a.title, a.why])], data);
   if (invented.length > 0) {
     return err(
       `These numbers are not in the data: ${invented.join(', ')}. Use only the numbers given.`,
@@ -107,19 +104,20 @@ export function reviewBrief(
 
 /**
  * Writes the owner's morning brief from the platform's numbers: counts, subscription states,
- * new leads without contact details, and visitors' questions with contact details removed.
+ * new leads without contact details, visitors' questions with contact details removed, and the
+ * website's search numbers.
  */
 export class BriefWriter implements BriefWriterPort {
   constructor(private readonly llm: LlmClient) {}
 
   write(request: BriefRequest): Promise<Result<BriefDraft, DraftError>> {
-    const data = JSON.stringify(request.snapshot);
+    const data = { ...request.snapshot, seo: request.seo };
     return draftWithReview(this.llm, {
       system: briefSystemPrompt,
-      prompt: `${stablePrefix}Write in ${languageNames[request.language]}.\n\nThe numbers:\n${data}`,
+      prompt: `${stablePrefix}Write in ${languageNames[request.language]}.\n\nThe numbers:\n${JSON.stringify(data)}`,
       stablePrefix,
       maxTokens,
-      review: (reply) => reviewBrief(reply, request.snapshot),
+      review: (reply) => reviewBrief(reply, data),
       retry: (problem) =>
         `That reply could not be used: ${problem} Reply again with only the corrected JSON object.`,
     });

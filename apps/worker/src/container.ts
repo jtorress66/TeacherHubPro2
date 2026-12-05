@@ -1,6 +1,10 @@
 import {
   AesGcmCipher,
   AnthropicLlmClient,
+  BingWebmaster,
+  GoogleSearchConsole,
+  SampleSearchSource,
+  UnconnectedSearchSource,
   HttpLtiGradesClient,
   localLtiSealKey,
   NodeRandomTokenGenerator,
@@ -84,14 +88,24 @@ import {
   PublishDueBlogPosts,
   BlogTopicsHandler,
   BlogTranslateHandler,
+  CollectSeoData,
+  SeoCollectHandler,
   type JobHandler,
 } from '@thp/application';
-import type { LlmClient, Mailer, MailTemplates, TextToSpeech } from '@thp/ports';
+import type {
+  Clock,
+  LlmClient,
+  Mailer,
+  MailTemplates,
+  SearchPerformanceSource,
+  TextToSpeech,
+} from '@thp/ports';
 import type {
   DatabaseConfig,
   LlmConfig,
   LtiConfig,
   MailConfig,
+  SeoConfig,
   StripeConfig,
   TtsConfig,
 } from './config.ts';
@@ -184,6 +198,23 @@ function ltiHandlers(
   ];
 }
 
+/** Google Search Console and Bing Webmaster Tools, or their stand-ins when no key is set. */
+export function searchSources(config: SeoConfig, clock: Clock): SearchPerformanceSource[] {
+  const { google, bing } = config;
+  return [
+    google.provider === 'google'
+      ? new GoogleSearchConsole({ ...google, clock })
+      : google.provider === 'sample'
+        ? new SampleSearchSource('google')
+        : new UnconnectedSearchSource('google'),
+    bing.provider === 'bing'
+      ? new BingWebmaster(bing)
+      : bing.provider === 'sample'
+        ? new SampleSearchSource('bing')
+        : new UnconnectedSearchSource('bing'),
+  ];
+}
+
 /** The job runner: every job kind the worker handles is registered here. */
 export function createJobRunner(
   database: DatabaseConfig,
@@ -193,6 +224,7 @@ export function createJobRunner(
   lti: LtiConfig,
   /** The business assistant's monthly AI budget, in US cents. */
   businessCapCents: number,
+  seo: SeoConfig,
 ) {
   const db = createDatabase(database.databaseUrl);
   const ids = new UuidIdGenerator();
@@ -215,7 +247,15 @@ export function createJobRunner(
     blogPostWriter: new BlogPostAgent(blogModel),
     blogTranslator: new BlogTranslationAgent(blogModel),
   };
+  // The website's search numbers: once a day from 6:00 Puerto Rico time, or when a super admin
+  // asks (free API calls, no AI).
+  const collectSeo = new CollectSeoData({
+    clock,
+    seoReports: repos.seoReports,
+    searchSources: searchSources(seo, clock),
+  });
   const handlers = new JobHandlerRegistry([
+    new SeoCollectHandler({ collect: collectSeo }),
     new BlogTopicsHandler(blogDeps),
     new BlogDraftHandler(blogDeps),
     new BlogTranslateHandler(blogDeps),
@@ -302,6 +342,7 @@ export function createJobRunner(
   const briefMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
   const dailyBrief = new RunDailyBrief({
     briefs: repos.businessBriefs,
+    seoReports: repos.seoReports,
     aiSpend: repos.aiSpend,
     businessMetrics: repos.businessMetrics,
     briefWriter: new BriefWriter(new UsageReportingLlmClient(model, briefMeter.add)),
@@ -340,7 +381,8 @@ export function createJobRunner(
     },
     /**
      * Once a minute: stale jobs, old chats, schools whose deletion hold is over, sample schools
-     * that have ended, applications past their keeping time, trial reminders (each goes out once, when mail reaches people), the day's business brief, then the blog's scheduled posts and the assistant's week of drafts.
+     * that have ended, applications past their keeping time, trial reminders (each goes out once, when mail reaches people), the website's search
+     * numbers, the day's business brief, then the blog's scheduled posts and the assistant's week of drafts.
      */
     housekeeping: async () => {
       const swept = await sweep.execute();
@@ -349,6 +391,7 @@ export function createJobRunner(
       await eraseSamples.execute();
       await eraseApplications.execute();
       if (mail.delivers) await reminders.execute();
+      await collectSeo.execute();
       // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).
       await dailyBrief.execute();
       await publishDuePosts.execute();

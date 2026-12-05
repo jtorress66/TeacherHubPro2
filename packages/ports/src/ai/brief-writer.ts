@@ -1,10 +1,12 @@
-import type { BriefAction, Language, Result } from '@thp/domain';
+import type { BriefAction, BriefSeoSource, Language, Result } from '@thp/domain';
 import type { BusinessSnapshot } from '../business/business.ts';
 import type { DraftError } from './lesson-plan-drafter.ts';
 
 export interface BriefRequest {
   readonly language: Language;
   readonly snapshot: BusinessSnapshot;
+  /** Each search engine's numbers collected today; empty when there are none. */
+  readonly seo: readonly BriefSeoSource[];
 }
 
 export interface BriefDraft {

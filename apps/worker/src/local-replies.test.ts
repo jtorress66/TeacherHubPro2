@@ -152,7 +152,7 @@ describe('the local stand-in replies', () => {
 
   it('writes a morning brief that passes the writer’s checks, inventing no numbers', async () => {
     const brief = unwrap(
-      await new BriefWriter(local()).write({ language: 'es', snapshot: aBusinessSnapshot() }),
+      await new BriefWriter(local()).write({ language: 'es', snapshot: aBusinessSnapshot(), seo: [] }),
     );
     expect(brief.summary).toMatch(/local/i);
     expect(brief.actions.length).toBeGreaterThan(0);

@@ -67,6 +67,7 @@ import type {
   BusinessBriefRepository,
   BusinessMetrics,
   BlogPlanRepository,
+  SeoReportRepository,
   BlogPostRepository,
   GradeCategoryRepository,
   GradeRepository,
@@ -143,6 +144,7 @@ import {
   PostgresBusinessBriefRepository,
   PostgresBusinessMetrics,
 } from './repositories/postgres-business.ts';
+import { PostgresSeoReportRepository } from './repositories/postgres-seo.ts';
 import {
   PostgresPortalLinkRepository,
   PostgresTrialReminderRepository,
@@ -284,6 +286,7 @@ export interface PostgresRepositories {
   readonly businessMetrics: BusinessMetrics;
   readonly blogPosts: BlogPostRepository;
   readonly blogPlans: BlogPlanRepository;
+  readonly seoReports: SeoReportRepository;
 }
 
 /** Every repository on one connection pool; wired in each app's composition root. */
@@ -369,5 +372,6 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     businessMetrics: new PostgresBusinessMetrics(db),
     blogPosts: new PostgresBlogPostRepository(db),
     blogPlans: new PostgresBlogPlanRepository(db),
+    seoReports: new PostgresSeoReportRepository(db),
   };
 }

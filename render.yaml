@@ -158,6 +158,12 @@ services:
         sync: false
       - key: OPENAI_API_KEY
         sync: false
+      # Search (SEO) page: the Google service account's JSON key file and the Bing Webmaster API
+      # key. Without them the page says "Not connected".
+      - key: GOOGLE_SEARCH_CONSOLE_KEY
+        sync: false
+      - key: BING_WEBMASTER_API_KEY
+        sync: false
 
   - type: web
     name: teacherhubpro-realtime

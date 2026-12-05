@@ -9,6 +9,8 @@ import {
   FixedClock,
   InMemoryAiSpendLedger,
   InMemoryBusinessBriefRepository,
+  InMemorySeoReportRepository,
+  anSeoReport,
   unwrap,
 } from '@thp/testing';
 import { GetBusinessAssistant, RequestBusinessBrief, RunDailyBrief } from '../src/index.ts';
@@ -72,12 +74,14 @@ const setup = (
   const meter = new CountingMeter();
   const writer = new ScriptedWriter(meter, options.fails);
   const mailer = new FakeMailer();
+  const seoReports = new InMemorySeoReportRepository();
   const supers = options.supers ?? [owner, partner];
   const users: Pick<UserDirectory, 'listByRole'> = {
     listByRole: (role) => Promise.resolve(role === 'super_admin' ? supers : []),
   };
   const deps = {
     briefs,
+    seoReports,
     aiSpend: ledger,
     businessMetrics: new FixedBusinessMetrics(),
     briefWriter: writer,
@@ -92,6 +96,7 @@ const setup = (
   return {
     clock,
     briefs,
+    seoReports,
     ledger,
     writer,
     mailer,
@@ -102,6 +107,16 @@ const setup = (
 };
 
 describe('RunDailyBrief (the worker, once a minute)', () => {
+  it('gives the AI the search numbers collected today, leaving out older ones and failures', async () => {
+    const world = setup();
+    await world.seoReports.save(anSeoReport({ day: today }));
+    await world.seoReports.save(anSeoReport({ source: 'bing', day: '2026-12-01' as LocalDate }));
+    expect(await world.run.execute()).toBe('written');
+    const seo = world.writer.requests[0]?.seo ?? [];
+    expect(seo.map((s) => s.source)).toEqual(['google']);
+    expect(seo[0]?.last28Days.clicks).toBe(120);
+  });
+
   it('waits until 7:00 in Puerto Rico', async () => {
     const world = setup({ now: beforeSeven });
     expect(await world.run.execute()).toBe('not_due');

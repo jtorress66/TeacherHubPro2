@@ -167,3 +167,80 @@ export function parseLtiConfig(
   }
   return ok({ provider, encryptionKey });
 }
+
+export type GoogleSeoConfig =
+  | { readonly provider: 'sample' }
+  | { readonly provider: 'off' }
+  | {
+      readonly provider: 'google';
+      readonly clientEmail: string;
+      readonly privateKey: string;
+      readonly siteUrl: string;
+    };
+
+export type BingSeoConfig =
+  | { readonly provider: 'sample' }
+  | { readonly provider: 'off' }
+  | { readonly provider: 'bing'; readonly apiKey: string; readonly siteUrl: string };
+
+export interface SeoConfig {
+  readonly google: GoogleSeoConfig;
+  readonly bing: BingSeoConfig;
+}
+
+const serviceAccountKey = z.object({
+  client_email: z.string().min(1),
+  private_key: z.string().min(1),
+});
+
+const parseJson = (text: string): unknown => {
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return null;
+  }
+};
+
+/** A setting's value, or the default when it is unset or blank. */
+const orDefault = (value: string | undefined, fallback: string): string => {
+  const trimmed = value?.trim() ?? '';
+  return trimmed === '' ? fallback : trimmed;
+};
+
+const keyFileError =
+  'GOOGLE_SEARCH_CONSOLE_KEY must be the service account key file (JSON) from Google Cloud.';
+
+/**
+ * Where the SEO page's numbers come from. GOOGLE_SEARCH_CONSOLE_KEY holds the whole key file of
+ * a service account added as a user in Search Console; BING_WEBMASTER_API_KEY is the key from
+ * Bing Webmaster Tools' API access. Without a key: sample numbers outside production, and
+ * "Not connected" in production.
+ */
+export function parseSeoConfig(
+  env: Readonly<Record<string, string | undefined>>,
+): Result<SeoConfig, string> {
+  const production = env.APP_ENV?.trim().toLowerCase() === 'production';
+  const unset = production ? ({ provider: 'off' } as const) : ({ provider: 'sample' } as const);
+  const googleKey = env.GOOGLE_SEARCH_CONSOLE_KEY?.trim() ?? '';
+  const bingKey = env.BING_WEBMASTER_API_KEY?.trim() ?? '';
+  let google: GoogleSeoConfig = unset;
+  if (googleKey !== '') {
+    const parsed = serviceAccountKey.safeParse(parseJson(googleKey));
+    if (!parsed.success) return err(keyFileError);
+    google = {
+      provider: 'google',
+      clientEmail: parsed.data.client_email,
+      privateKey: parsed.data.private_key,
+      siteUrl: orDefault(env.GOOGLE_SEARCH_CONSOLE_SITE, 'sc-domain:teacherhubpro.com'),
+    };
+  }
+  const bing: BingSeoConfig =
+    bingKey === ''
+      ? unset
+      : {
+          provider: 'bing',
+          apiKey: bingKey,
+          siteUrl: orDefault(env.BING_WEBMASTER_SITE, 'https://teacherhubpro.com/'),
+        };
+  return ok({ google, bing });
+}

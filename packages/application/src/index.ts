@@ -721,6 +721,16 @@ export {
   type DailyBriefRun,
 } from './business/business-brief.ts';
 export {
+  CollectSeoData,
+  GetSeoOverview,
+  RequestSeoRefresh,
+  SeoCollectHandler,
+  type SeoCollectRun,
+  type SeoCollectRuns,
+  type SeoOverview,
+  type SeoSourceView,
+} from './seo/seo.ts';
+export {
   CreateBlogPost,
   DeleteBlogPost,
   GetBlogCover,

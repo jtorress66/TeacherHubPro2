@@ -95,3 +95,13 @@ export {
   type LocalAnswer,
   type LocalGradebookView,
 } from './lti/local-lti-gradebook.ts';
+export {
+  GoogleSearchConsole,
+  type GoogleSearchConsoleConfig,
+} from './seo/google-search-console.ts';
+export { BingWebmaster, type BingWebmasterConfig } from './seo/bing-webmaster.ts';
+export {
+  SampleSearchSource,
+  UnconnectedSearchSource,
+  type SampleSearchSourceOptions,
+} from './seo/local-search-sources.ts';

@@ -869,6 +869,15 @@ export interface AiSpendTable {
   at: Date;
 }
 
+export interface SeoReportsTable {
+  source: string;
+  /** YYYY-MM-DD; Postgres returns a date column as text here (see database.ts). */
+  day: ColumnType<string, string, string>;
+  fetched_at: Date;
+  sample: boolean;
+  result: Json;
+}
+
 export interface BlogPostsTable {
   id: string;
   category: string;
@@ -912,6 +921,7 @@ export interface Database {
   blog_plan: BlogPlanTable;
   business_briefs: BusinessBriefsTable;
   ai_spend: AiSpendTable;
+  seo_reports: SeoReportsTable;
   schools: SchoolsTable;
   users: UsersTable;
   classes: ClassesTable;
