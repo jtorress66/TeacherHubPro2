@@ -356,7 +356,7 @@ Added at the teacher's request, between steps 14 and 15 (not in the old app).
   - Images: our own line drawings; nothing loaded from other sites.
   - Claims: only features that exist; no testimonials or usage numbers until real ones are provided.
   - Chatbot "Ed": an AI assistant that says so when asked; facts and prices from the plan catalog; replies checked for invented prices and plan names; answered by the worker; limits per chat and per visitor; chats deleted after 30 days.
-  - Leads: from the chat's form and the contact form; scored high/medium/low; super admins only; high ones emailed to `LEADS_NOTIFY_EMAIL`.
+  - Leads: from the chat's form, the contact form and every new account (marked Sign-up; 0058 added earlier sign-ups once); scored high/medium/low; super admins only; high ones emailed to `LEADS_NOTIFY_EMAIL`.
   - SEO: per-page title, description, canonical, en/es alternates and Open Graph; `sitemap.xml` and `robots.txt`.
 - **Fixed from the old app:**
   - The bot was told to hide that it is an AI: it says it is.

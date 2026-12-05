@@ -3,7 +3,7 @@ import { planCatalog, planIds, trialDays } from '../billing/plan-catalog.ts';
 import type { ChatSessionId, LeadId } from '../shared/ids.ts';
 import { chatLimits, checkChatMessage, canSendChatMessage, startChatSession } from './chat.ts';
 import { chatFacts, productFeatures } from './facts.ts';
-import { createLead, scoreLead, type LeadInput } from './lead.ts';
+import { createLead, scoreLead, signupLead, type LeadInput } from './lead.ts';
 
 const now = new Date('2026-11-06T12:00:00Z');
 
@@ -23,6 +23,34 @@ const lead = (overrides: Partial<LeadInput> = {}) =>
     now,
     ...overrides,
   });
+
+describe('signupLead', () => {
+  it('keeps a new account as a sign-up lead: a teacher starting a trial', () => {
+    const created = signupLead({
+      id: 'l2' as LeadId,
+      name: 'Mia Homan',
+      email: 'Mia@LongviewSchools.org',
+      locale: 'en',
+      now,
+    });
+    expect(created.ok && created.value).toEqual({
+      id: 'l2',
+      name: 'Mia Homan',
+      email: 'mia@longviewschools.org',
+      organization: null,
+      role: 'teacher',
+      phone: null,
+      interest: 'trial',
+      source: 'signup',
+      message: null,
+      locale: 'en',
+      page: null,
+      score: 'medium',
+      status: 'new',
+      createdAt: now,
+    });
+  });
+});
 
 describe('createLead', () => {
   it('keeps a trimmed lead with a normalised email and its score', () => {

@@ -272,6 +272,14 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(leads).toContainText(`pat.${stamp}@school.edu`);
     await expect(leads).toContainText(`chat.${stamp}@school.edu`);
     await expect(leads).toContainText(t('marketing.leads.score_high'));
+
+    // A teacher who makes an account is a lead too, marked as a sign-up.
+    await admin.goto(
+      `/${locale}/app/super-admin/leads?q=${encodeURIComponent(rootEmail)}&source=signup`,
+    );
+    await expect(leads.getByRole('listitem')).toHaveCount(1);
+    await expect(leads).toContainText(rootEmail);
+    await expect(leads).toContainText(t('marketing.leads.source_signup'));
   });
 
   test(`the free tools, blog and resources lists answer common questions (${locale})`, async ({

@@ -1,6 +1,7 @@
 import { confirmEmail, ok, type Result } from '@thp/domain';
 import type { BlockedDomainRepository, GoogleIdentity, GoogleProfile } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { recordSignupLead, type SignupLeadDeps } from '../marketing/leads.ts';
 import { AccountCreator, type Account, type AccountCreatorDeps } from './account-creator.ts';
 import { findSchoolSubscription } from './school-subscription.ts';
 import {
@@ -11,7 +12,7 @@ import {
 } from './sign-in-gate.ts';
 import { checkNewAccountEmail } from './sign-up.ts';
 
-export interface SignInWithGoogleDeps extends AccountCreatorDeps, SignInGateDeps {
+export interface SignInWithGoogleDeps extends AccountCreatorDeps, SignInGateDeps, SignupLeadDeps {
   readonly google: GoogleIdentity;
   readonly blockedDomains: BlockedDomainRepository;
 }
@@ -77,8 +78,8 @@ export class SignInWithGoogle {
     return ok({ user, school, subscription });
   }
 
-  private newAccount(profile: GoogleProfile, input: GoogleSignInInput) {
-    return this.accounts.create({
+  private async newAccount(profile: GoogleProfile, input: GoogleSignInInput) {
+    const account = await this.accounts.create({
       email: profile.email,
       name: profile.name.trim() === '' ? profile.email : profile.name,
       language: input.language,
@@ -87,5 +88,7 @@ export class SignInWithGoogle {
       emailConfirmedAt: this.deps.clock.now(),
       referralCode: input.referralCode,
     });
+    if (account.ok) await recordSignupLead(this.deps, account.value.user);
+    return account;
   }
 }

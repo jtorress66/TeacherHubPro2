@@ -15,11 +15,13 @@ import type {
   PasswordHasher,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { recordSignupLead, type SignupLeadDeps } from '../marketing/leads.ts';
 import { AccountCreator, type Account, type AccountCreatorDeps } from './account-creator.ts';
 import { ConfirmationLinks, type ConfirmationLinkDeps } from './email-confirmation.ts';
 import { SessionIssuer, type SessionIssuerDeps } from './session-issuer.ts';
 
-export interface SignUpDeps extends AccountCreatorDeps, SessionIssuerDeps, ConfirmationLinkDeps {
+export interface SignUpDeps
+  extends AccountCreatorDeps, SessionIssuerDeps, ConfirmationLinkDeps, SignupLeadDeps {
   readonly credentials: PasswordCredentialRepository;
   readonly passwordHasher: PasswordHasher;
   readonly blockedDomains: BlockedDomainRepository;
@@ -60,8 +62,8 @@ export async function checkNewAccountEmail(
 }
 
 /**
- * Creates a teacher with their own school on a 7-day trial, signs them in, and emails a link to
- * confirm their address (the AI tools wait for it).
+ * Creates a teacher with their own school on a 7-day trial, keeps them as a sign-up lead, signs
+ * them in, and emails a link to confirm their address (the AI tools wait for it).
  */
 export class SignUp {
   private readonly accounts: AccountCreator;
@@ -99,6 +101,7 @@ export class SignUp {
     if (!account.ok) return account;
     const passwordHash = await this.deps.passwordHasher.hash(password.value);
     await this.deps.credentials.save({ userId: account.value.user.id, passwordHash });
+    await recordSignupLead(this.deps, account.value.user);
     // A failed email does not undo the account: the banner in the app can resend it.
     await this.confirmations.send(account.value.user);
     // A new account has no other sign-in to ask about.

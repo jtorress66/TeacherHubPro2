@@ -1,6 +1,7 @@
 import type { Kysely, Selectable } from 'kysely';
 import {
   leadScores,
+  leadSources,
   type ChatSession,
   type ChatSessionId,
   type ChatTurn,
@@ -24,7 +25,7 @@ const leadFromRow = (row: Selectable<LeadsTable>): Lead => ({
   role: row.role,
   phone: row.phone,
   interest: row.interest,
-  source: oneOf<LeadSource>(['chat', 'contact'], row.source, 'leads.source'),
+  source: oneOf<LeadSource>(leadSources, row.source, 'leads.source'),
   message: row.message,
   locale: row.locale,
   page: row.page,

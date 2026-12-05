@@ -30,6 +30,9 @@ describe('SignInWithGoogle', () => {
     expect(result.value.subscription.status).toBe('trialing');
     expect(result.value.created).toBe(true);
     expect(await world.credentials.findByUserId(result.value.user.id)).toBeNull();
+    expect(await world.leads.search({ limit: 10 })).toMatchObject([
+      { email: googleProfile.email, name: 'Ana Google', source: 'signup', locale: 'en' },
+    ]);
   });
 
   it('signs an existing user with the same verified email into the same account', async () => {
@@ -41,6 +44,8 @@ describe('SignInWithGoogle', () => {
     expect(result.ok && result.value.user.id).toBe(existing.user.id);
     expect(result.ok && result.value.created).toBe(false);
     expect(result.ok && result.value.user.picture).toBe(googleProfile.picture);
+    // Only the sign-up made a lead; signing in again adds none.
+    expect(await world.leads.search({ limit: 10 })).toHaveLength(1);
   });
 
   it('refuses an email Google has not verified', async () => {
