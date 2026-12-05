@@ -41,6 +41,7 @@ const tables = [
   'blog_posts',
   'blog_plan',
   'business_briefs',
+  'seo_reports',
   'ai_spend',
   'student_contacts',
   'applications',

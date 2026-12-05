@@ -4,6 +4,7 @@ import {
   parseLlmConfig,
   parseLtiConfig,
   parseMailConfig,
+  parseSeoConfig,
   parseStripeConfig,
   parseTtsConfig,
   emailLinksLine,
@@ -245,5 +246,78 @@ describe('provider names', () => {
         MAIL_PROVIDER: 'Local',
       }),
     ).toMatchObject({ value: { provider: 'local', delivers: false } });
+  });
+});
+
+describe('parseSeoConfig', () => {
+  const pem = '-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n';
+  const key = JSON.stringify({
+    type: 'service_account',
+    client_email: 'seo-reader@teacherhubpro.iam.gserviceaccount.com',
+    private_key: pem,
+  });
+
+  it('uses sample numbers outside production when no key is set', () => {
+    expect(parseSeoConfig({ APP_ENV: 'test' })).toEqual({
+      ok: true,
+      value: { google: { provider: 'sample' }, bing: { provider: 'sample' } },
+    });
+  });
+
+  it('leaves search engines without a key not connected in production', () => {
+    expect(parseSeoConfig({ APP_ENV: 'production' })).toEqual({
+      ok: true,
+      value: { google: { provider: 'off' }, bing: { provider: 'off' } },
+    });
+  });
+
+  it('reads the Google service account key file and the Bing API key', () => {
+    expect(
+      parseSeoConfig({
+        APP_ENV: 'production',
+        GOOGLE_SEARCH_CONSOLE_KEY: ` ${key} `,
+        BING_WEBMASTER_API_KEY: ' bing-key ',
+      }),
+    ).toEqual({
+      ok: true,
+      value: {
+        google: {
+          provider: 'google',
+          clientEmail: 'seo-reader@teacherhubpro.iam.gserviceaccount.com',
+          privateKey: pem,
+          siteUrl: 'sc-domain:teacherhubpro.com',
+        },
+        bing: { provider: 'bing', apiKey: 'bing-key', siteUrl: 'https://teacherhubpro.com/' },
+      },
+    });
+  });
+
+  it('takes other site addresses when they are set', () => {
+    expect(
+      parseSeoConfig({
+        GOOGLE_SEARCH_CONSOLE_KEY: key,
+        GOOGLE_SEARCH_CONSOLE_SITE: 'https://www.teacherhubpro.com/',
+        BING_WEBMASTER_API_KEY: 'bing-key',
+        BING_WEBMASTER_SITE: 'https://www.teacherhubpro.com/',
+      }),
+    ).toMatchObject({
+      value: {
+        google: { siteUrl: 'https://www.teacherhubpro.com/' },
+        bing: { siteUrl: 'https://www.teacherhubpro.com/' },
+      },
+    });
+  });
+
+  it('refuses a Google key that is not a service account key file', () => {
+    const error =
+      'GOOGLE_SEARCH_CONSOLE_KEY must be the service account key file (JSON) from Google Cloud.';
+    expect(parseSeoConfig({ GOOGLE_SEARCH_CONSOLE_KEY: 'not json' })).toEqual({
+      ok: false,
+      error,
+    });
+    expect(parseSeoConfig({ GOOGLE_SEARCH_CONSOLE_KEY: '{"client_email":"a@b.c"}' })).toEqual({
+      ok: false,
+      error,
+    });
   });
 });

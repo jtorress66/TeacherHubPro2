@@ -209,6 +209,8 @@ import {
   GetPlatformOverview,
   GetBusinessAssistant,
   RequestBusinessBrief,
+  GetSeoOverview,
+  RequestSeoRefresh,
   CreateBlogPost,
   DeleteBlogPost,
   GetBlogCover,
@@ -619,6 +621,8 @@ export interface AppContainer {
   readonly getPlatformOverview: GetPlatformOverview;
   readonly getBusinessAssistant: GetBusinessAssistant;
   readonly requestBusinessBrief: RequestBusinessBrief;
+  readonly getSeoOverview: GetSeoOverview;
+  readonly requestSeoRefresh: RequestSeoRefresh;
   readonly blog: {
     readonly create: CreateBlogPost;
     readonly save: SaveBlogPost;
@@ -1258,6 +1262,9 @@ export function createAppContainer(
     getPlatformOverview: new GetPlatformOverview(deps),
     getBusinessAssistant: new GetBusinessAssistant(businessDeps),
     requestBusinessBrief: new RequestBusinessBrief(businessDeps),
+    // The SEO page: the worker collects the search numbers; the web shows them and asks again.
+    getSeoOverview: new GetSeoOverview(deps),
+    requestSeoRefresh: new RequestSeoRefresh(deps),
     blog: {
       create: new CreateBlogPost(deps),
       save: new SaveBlogPost(deps),

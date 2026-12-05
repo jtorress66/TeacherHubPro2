@@ -16,15 +16,16 @@ import type {
   BusinessMetrics,
   Mailer,
   MailTemplates,
+  SeoReportRepository,
   UserDirectory,
 } from '@thp/ports';
 import { requireSuperAdmin } from '../admin/admin-access.ts';
 import { budgetLeft, type BudgetDeps } from './budget.ts';
+import { todaysSeo } from '../seo/seo.ts';
 import type { UseCaseError } from '../errors.ts';
 
 /** A brief costs about 2 cents; below this much left in the month, none is started. */
 const minimumLeftMicros = 50_000;
-
 
 export type DailyBriefRun = 'not_due' | 'done' | 'over_budget' | 'written' | 'failed';
 
@@ -38,6 +39,7 @@ export class RunDailyBrief {
     private readonly deps: BudgetDeps & {
       readonly briefs: BusinessBriefRepository;
       readonly businessMetrics: BusinessMetrics;
+      readonly seoReports: SeoReportRepository;
       readonly briefWriter: BriefWriter;
       readonly meter: AiCostMeter;
       readonly userDirectory: Pick<UserDirectory, 'listByRole'>;
@@ -64,8 +66,11 @@ export class RunDailyBrief {
     const supers = await deps.userDirectory.listByRole('super_admin');
     const language = supers[0]?.language ?? 'en';
     deps.meter.start();
-    const snapshot = await deps.businessMetrics.snapshot(now);
-    const draft = await deps.briefWriter.write({ language, snapshot });
+    const [snapshot, seo] = await Promise.all([
+      deps.businessMetrics.snapshot(now),
+      todaysSeo(deps.seoReports, now),
+    ]);
+    const draft = await deps.briefWriter.write({ language, snapshot, seo });
     const costMicros = deps.meter.spentMicros();
     if (costMicros > 0) {
       await deps.aiSpend.record({ month: monthOf(now), feature: 'brief', costMicros, at: now });

@@ -6,6 +6,7 @@ import {
   parseLlmConfig,
   parseLtiConfig,
   parseMailConfig,
+  parseSeoConfig,
   parseTtsConfig,
 } from './config.ts';
 import { checkClaudeKey, createJobRunner } from './container.ts';
@@ -17,13 +18,14 @@ const llm = parseLlmConfig(process.env);
 const tts = parseTtsConfig(process.env);
 const mail = parseMailConfig(process.env);
 const lti = parseLtiConfig(process.env);
-for (const config of [database, llm, tts, mail, lti]) {
+const seo = parseSeoConfig(process.env);
+for (const config of [database, llm, tts, mail, lti, seo]) {
   if (!config.ok) {
     process.stderr.write(`${config.error}\n`);
     process.exit(1);
   }
 }
-if (!database.ok || !llm.ok || !tts.ok || !mail.ok || !lti.ok) process.exit(1);
+if (!database.ok || !llm.ok || !tts.ok || !mail.ok || !lti.ok || !seo.ok) process.exit(1);
 
 const runner = createJobRunner(
   database.value,
@@ -32,6 +34,7 @@ const runner = createJobRunner(
   mail.value,
   lti.value,
   businessCapCents(process.env.BUSINESS_AI_MONTHLY_CAP_CENTS),
+  seo.value,
 );
 let stopping = false;
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {

@@ -101,6 +101,7 @@ describe('migrations', () => {
       'schools',
       'semesters',
       'sent_mail',
+      'seo_reports',
       'sessions',
       'stored_files',
       'student_contacts',
@@ -123,6 +124,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0056_seo_reports',
           '0055_blog_resources',
           '0054_blog_plan',
           '0053_blog',
@@ -242,10 +244,11 @@ describe('migrations', () => {
           '0053_blog',
           '0054_blog_plan',
           '0055_blog_resources',
+          '0056_seo_reports',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(81);
+    expect(await tableNames()).toHaveLength(82);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

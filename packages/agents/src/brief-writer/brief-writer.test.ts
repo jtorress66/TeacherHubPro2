@@ -29,7 +29,18 @@ const request: BriefRequest = {
     ],
     chatQuestions: ['Does it grade essays?'],
   }),
+  seo: [],
 };
+
+const seo: BriefRequest['seo'] = [
+  {
+    source: 'google',
+    sample: false,
+    last28Days: { clicks: 120, impressions: 4000, averagePosition: 14.3 },
+    changePercent: { clicks: 20, impressions: -20 },
+    almostPageOne: [{ search: 'plan de clases', position: 9.4, impressions: 900 }],
+  },
+];
 
 const good = {
   summary: 'Ayer se registraron 3 maestros y 2 escuelas nuevas. 5 pruebas terminan esta semana.',
@@ -99,6 +110,30 @@ describe('BriefWriter', () => {
       ok: false,
       error: { code: 'ai_unavailable' },
     });
+  });
+});
+
+describe('the brief’s search numbers', () => {
+  it('sends each search engine’s numbers and explains them', async () => {
+    const llm = new FakeLlmClient().replyWith(JSON.stringify(good));
+    await new BriefWriter(llm).write({ ...request, seo });
+    const [sent] = llm.requests;
+    const prompt = sent?.messages[0]?.content ?? '';
+    expect(sent?.messages[0]?.stablePrefix).toContain('almostPageOne');
+    expect(prompt).toContain('plan de clases');
+  });
+
+  it('accepts a brief that quotes them and points to the SEO page', async () => {
+    const reply = {
+      summary:
+        'Google trajo 120 clics en 28 días, 20% más. "plan de clases" está en la posición 9.4.',
+      actions: [
+        { title: 'Mejorar "plan de clases"', why: 'Tiene 900 impresiones.', target: 'seo' },
+      ],
+    };
+    const llm = new FakeLlmClient().replyWith(JSON.stringify(reply));
+    const draft = unwrap(await new BriefWriter(llm).write({ ...request, seo }));
+    expect(draft.actions[0]?.target).toBe('seo');
   });
 });
 
