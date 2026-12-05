@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createTranslator } from '@thp/i18n';
 import type { ArtName } from '../../../../../components/marketing-art.tsx';
-import { PageIntro, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
+import { Faq, PageIntro, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../../../server/marketing-metadata.ts';
 import { isUseCaseSlug, useCaseSlugs } from '../../../../../server/marketing-pages.ts';
@@ -29,9 +29,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 const needs = ['1', '2', '3'] as const;
+const questions = ['1', '2', '3', '4'] as const;
 const art: readonly ArtName[] = ['lesson_planner', 'assignments', 'families'];
 
-/** One audience: what it needs, and how the app helps. */
+/** One audience: what it needs, how the app helps, and the questions it asks. */
 export default async function UseCasePage(props: Props) {
   const locale = await localeFrom(props);
   const { slug } = await props.params;
@@ -55,6 +56,13 @@ export default async function UseCasePage(props: Props) {
           }))}
         />
       </section>
+      <Faq
+        title={t('marketing.useCasesPage.faqTitle')}
+        items={questions.map((n) => ({
+          q: t(`marketing.useCases.${slug}.faq${n}Q`),
+          a: t(`marketing.useCases.${slug}.faq${n}A`),
+        }))}
+      />
       <TrialCta locale={locale} />
     </MarketingShell>
   );

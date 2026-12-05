@@ -146,6 +146,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       t('marketing.features.gradebook.title'),
     );
+    const featureFaq = page.getByRole('region', { name: t('marketing.featuresPage.faqTitle') });
+    await featureFaq.getByText(t('marketing.features.gradebook.faq2Q')).click();
+    await expect(featureFaq.getByText(t('marketing.features.gradebook.faq2A'))).toBeVisible();
     await page.goto(`/${locale}/integrations`);
     const tool = (name: string) => page.getByRole('region', { name, exact: true });
     await expect(tool(t('connectedTools.tool.canva.name'))).toBeVisible();
@@ -190,11 +193,25 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       t('marketing.useCases.schools.title'),
     );
+    await expect(
+      page.getByRole('region', { name: t('marketing.useCasesPage.faqTitle') }),
+    ).toContainText(t('marketing.useCases.schools.faq3Q'));
+    await page.goto(`/${locale}/use-cases`);
+    await expect(
+      page.getByRole('region', { name: t('marketing.useCasesPage.faqTitle') }),
+    ).toContainText(t('marketing.useCasesPage.faq1Q'));
+    await page.goto(`/${locale}/enterprise`);
+    await expect(
+      page.getByRole('region', { name: t('marketing.enterprisePage.faqTitle') }),
+    ).toContainText(t('marketing.enterprisePage.faq3Q'));
     await nav.getByRole('link', { name: t('marketing.nav.pricing') }).click();
     await expect(page.getByTestId('plan-individual_yearly')).toContainText('79');
     await expect(page.getByTestId('plan-school')).toContainText(
       t('marketing.pricingPage.minimum', { count: 10 }),
     );
+    await expect(
+      page.getByRole('region', { name: t('marketing.pricingPage.faqTitle') }),
+    ).toContainText(t('marketing.pricingPage.faq6Q'));
     expect(await axe(page)).toEqual([]);
     await page.getByRole('link', { name: t('legal.privacy.title') }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('legal.privacy.title'));

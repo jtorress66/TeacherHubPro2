@@ -324,6 +324,7 @@ export const marketingZh: MarketingMessages = {
       },
     },
     featuresPage: {
+      faqTitle: '常见问题',
       metaTitle: '功能 | TeacherHubPro',
       metaDescription:
         '备课、AI 工具、成绩册、考勤、演示文稿和教师友好的工作流程，尽在一个工作空间。',
@@ -366,6 +367,16 @@ export const marketingZh: MarketingMessages = {
     },
     features: {
       'lesson-planning': {
+        faq1Q: '可以使用哪些课程标准？',
+        faq1A: 'Common Core 和波多黎各课程标准。代码来自各学科和年级的官方列表，AI 从不编造代码。',
+        faq2Q: '可以打印我的教案吗？',
+        faq2A:
+          '可以。选择简洁或经典的教案版式，然后打印或保存为 PDF。您还可以保存自己的模板并复制一整周。',
+        faq3Q: '如果我不喜欢 AI 的草稿怎么办？',
+        faq3A: '修改任何部分、重新生成草稿，或者自己写教案。在您保存之前，什么都不会被保存。',
+        faq4Q: '它能帮我规划一整周吗？',
+        faq4A:
+          '能。备课助手会把一句关于下周的话变成教案、幻灯片、练习题、周五测验和给家长的邮件，全部作为草稿供您审核。',
         metaDescription: '包含 Common Core 标准的每周教案，由 AI 起草，由您修改。',
         metaTitle: 'AI 备课与课程标准',
         title: '备课',
@@ -381,6 +392,15 @@ export const marketingZh: MarketingMessages = {
         p4Text: '保存模板、用文件夹整理计划、复制一周、查看日历，以及打印或另存为 PDF。',
       },
       gradebook: {
+        faq1Q: '可以使用我们学校的评分类别吗？',
+        faq1A: '可以。为每个班级设置自己的类别和权重，或从标准类别开始。平均分会按这些权重计算。',
+        faq2Q: '家长能看到什么？',
+        faq2A:
+          '只能看到您确认过的成绩。AI 建议的成绩在您批准前一直是草稿，因此不会出现在成绩单或家长链接中。',
+        faq3Q: '成绩单包含什么？',
+        faq3A: '每位学生本学期的成绩，附有学校标志和您的评语，生成可打印或分享的 PDF。',
+        faq4Q: '支持在线测验吗？',
+        faq4A: '支持。客观题自动评分，AI 为主观题建议分数，您确认的分数会进入成绩册。',
         metaDescription: '带加权类别和作业的成绩册，把教师确认的成绩生成每位学生的 PDF 成绩单。',
         metaTitle: '成绩册和成绩单',
         title: '成绩册和成绩单',
@@ -396,6 +416,15 @@ export const marketingZh: MarketingMessages = {
         p4Text: 'AI 建议的分数一直是草稿；成绩单和家庭只能看到您确认过的成绩。',
       },
       attendance: {
+        faq1Q: '点名需要多长时间？',
+        faq1A:
+          '几秒钟。所有人默认出勤，您只需标记缺勤、迟到或请假的学生，需要时可填写迟到分钟数和备注。',
+        faq2Q: '提交后可以改正错误吗？',
+        faq2A: '可以。已提交的日期会被锁定，以免误改。重新打开、修改后再次提交即可。',
+        faq3Q: '迟到算缺勤吗？',
+        faq3A: '不算。迟到在出勤率中算作出勤，每位学生的报告会分别显示迟到和缺勤次数。',
+        faq4Q: '家长能看到出勤情况吗？',
+        faq4A: '能。家长门户的私人链接会显示孩子的出勤情况，以及您确认过的成绩。',
         metaDescription:
           '每日考勤，标记出勤、缺勤、迟到和请假，并生成考勤报告，方便教师随时查看出勤情况。',
         metaTitle: '每日考勤记录',
@@ -412,6 +441,15 @@ export const marketingZh: MarketingMessages = {
         p4Text: '缺勤和迟到会计入您仪表板上的风险名单。',
       },
       'ai-tools': {
+        faq1Q: 'AI 可以制作什么？',
+        faq1A:
+          '练习题、测验、主题摘要、活动、教案、幻灯片、游戏内容和学习路径课程，使用您选择的语言。',
+        faq2Q: 'AI 会给学生打分吗？',
+        faq2A: '不会。它为主观题建议分数和评语，由您确认或修改，只有确认后的成绩才算数。',
+        faq3Q: '学生信息会发送给 AI 吗？',
+        faq3A: '只发送任务所需的内容。不需要时不会发送学生姓名，提示内容和学生作业也不会写入日志。',
+        faq4Q: '能把纸质试卷变成在线测验吗？',
+        faq4A: '能。上传 PDF 试卷，AI 会把它拆分成题目，您审核后学生才能看到，PDF 读取后即被删除。',
         metaDescription:
           'AI 起草练习题、测验、摘要、活动、幻灯片、游戏和评分建议，所有内容都由教师审核后再使用。',
         metaTitle: 'AI 工具：练习题、测验和幻灯片',
@@ -428,6 +466,17 @@ export const marketingZh: MarketingMessages = {
         p4Text: '为通过听更容易学习的学生朗读文本。',
       },
       presentations: {
+        faq1Q: '可以编辑 AI 制作的幻灯片吗？',
+        faq1A:
+          '可以。修改任何文字，选择标题、内容、双栏或引言版式，并添加主题、表情符号和切换效果。',
+        faq2Q: '可以在 Google Slides、Canva 或 PowerPoint 中使用吗？',
+        faq2A:
+          '可以把演示文稿作为 Google Slides 发送到 Google Classroom 课程，在您自己的 Canva 账户中作为可编辑设计打开，或保存到 OneDrive 为 PowerPoint。',
+        faq3Q: '可以直接在 TeacherHubPro 中演示吗？',
+        faq3A: '可以。在浏览器中全屏演示，或每页打印一张幻灯片。',
+        faq4Q: '幻灯片支持哪些语言？',
+        faq4A:
+          'AI 会用您选择的语言编写幻灯片：英语、西班牙语、法语、葡萄牙语、德语、意大利语或中文。',
         metaDescription: '由 AI 起草的幻灯片，可编辑、演示、打印或发送到 Google Classroom。',
         metaTitle: 'AI 演示文稿和课堂幻灯片',
         title: '演示文稿',
@@ -443,6 +492,15 @@ export const marketingZh: MarketingMessages = {
         p4Text: '将演示文稿以学生可查看的 Google Slides 形式发送到 Google Classroom 课程。',
       },
       workflow: {
+        faq1Q: '如何添加学生？',
+        faq1A: '从 CSV 文件或 Google Classroom 导入名单，然后设置每个班级的课表。',
+        faq2Q: '什么是指挥中心？',
+        faq2A: '您的每日仪表板：今天的课程、待批改的作业、可能需要帮助的学生和即将到来的课程。',
+        faq3Q: '什么是学生 360？',
+        faq3A: '每位学生一个页面，显示平均分、出勤、缺交作业、时间线和您的私人笔记。',
+        faq4Q: '备课助手能做什么？',
+        faq4A:
+          '您写一句关于下周的话，它会起草教案、幻灯片、练习题、周五测验和给家长的邮件，在您审核前不会发布任何内容。',
         metaDescription:
           '班级和学生名单、每日仪表板、学生 360，以及能把一句话变成一周教案和材料的备课助手。',
         metaTitle: '教师友好的工作流程',
@@ -483,6 +541,18 @@ export const marketingZh: MarketingMessages = {
       governance: '阅读我们的 AI 治理页面',
     },
     useCasesPage: {
+      faqTitle: '常见问题',
+      faq1Q: '我应该选择哪个方案？',
+      faq1A:
+        '一位教师、家教或在家教育家庭使用个人方案。学校选择学校方案（10 位教师起），学区选择学区方案（100 位教师起）。每个方案都包含全部功能。',
+      faq2Q: '学生或家长需要账户吗？',
+      faq2A: '不需要。学生通过私人链接打开作业，家长会收到只读的门户链接。',
+      faq3Q: '注册前可以先试用吗？',
+      faq3A:
+        '可以。无需注册即可打开一所带虚构班级的示例学校，使用 24 小时，也可以开始免费试用，无需银行卡。',
+      faq4Q: '支持哪些语言？',
+      faq4A:
+        '英语、西班牙语、法语、葡萄牙语、德语、意大利语和中文，全部完整翻译，AI 会用您选择的语言写作。',
       metaDescription:
         '了解课堂教师、在家教育家庭、家教和学校如何用 TeacherHubPro 备课、记录考勤和成绩，并分享学习进度。',
       metaTitle: 'TeacherHubPro 适合谁：教师、学校和家庭',
@@ -491,6 +561,16 @@ export const marketingZh: MarketingMessages = {
     },
     useCases: {
       'classroom-teachers': {
+        faq1Q: '学生需要账户吗？',
+        faq1A:
+          '不需要。学生通过私人链接打开作业，家长会收到只读的门户链接。链接只以哈希形式保存，会过期，也可以撤销。',
+        faq2Q: '支持 Google Classroom 吗？',
+        faq2A: '支持。从 Google Classroom 导入名单，并把演示文稿作为 Google Slides 发送到课程。',
+        faq3Q: '可以制作复习游戏吗？',
+        faq3A: '可以。多种模式的教育游戏，以及学生用 PIN 加入的课堂实时游戏。',
+        faq4Q: '我需要哪个方案？',
+        faq4A:
+          '一位教师使用个人方案，可按月或按年付费。每个方案都包含全部功能，免费试用无需银行卡。',
         metaDescription:
           '为课堂教师集中提供教案、考勤、成绩册和成绩单、由您确认的 AI 评分建议，以及家长门户链接。',
         metaTitle: '适合课堂教师的 TeacherHubPro',
@@ -505,6 +585,14 @@ export const marketingZh: MarketingMessages = {
         n3Text: '私人家庭链接显示已确认的成绩和考勤。',
       },
       homeschool: {
+        faq1Q: '可以保存在家教育的记录吗？',
+        faq1A: '可以。出勤、成绩和 PDF 成绩单都集中在一个地方，随时可以打印或分享。',
+        faq2Q: '孩子需要账户吗？',
+        faq2A: '不需要。他们通过您可以随时撤销的私人链接打开课程、游戏和学习路径。',
+        faq3Q: '可以同时教多个年级吗？',
+        faq3A: '可以。为每个孩子或学科创建一个班级，并让 AI 按各个年级准备教案和材料。',
+        faq4Q: '什么是学习路径？',
+        faq4A: '一系列带有检测的简短课程，由 AI 起草，在孩子开始之前由您审核。',
         metaDescription:
           '为在家教育家庭准备的工作空间：备课、记录考勤和成绩、创建学习路径并跟踪学习进度。',
         metaTitle: '适合在家教育家庭的 TeacherHubPro',
@@ -519,6 +607,14 @@ export const marketingZh: MarketingMessages = {
         n3Text: '由 AI 起草的学习路径和游戏，孩子通过私人链接打开。',
       },
       tutors: {
+        faq1Q: '可以为任何学科准备材料吗？',
+        faq1A: '可以。按主题、学科和水平生成练习题、测验或幻灯片，使用学生学习时所用的语言。',
+        faq2Q: '学生在两次课之间如何练习？',
+        faq2A: '发送测验、游戏或学习路径的私人链接。学生无需账户，您可以看到他们的结果。',
+        faq3Q: '家长如何查看进度？',
+        faq3A: '分享一个只读的家长链接，只显示您确认过的结果。',
+        faq4Q: '家教适合哪个方案？',
+        faq4A: '个人方案适用于一位家教，包含全部功能，可按月或按年付费，先免费试用，无需银行卡。',
         metaDescription:
           '用 AI 制作练习题、测验和游戏，通过链接把练习发给学生，无需账户，并跟踪每位学生的进度。',
         metaTitle: '家教的教学材料和练习',
@@ -533,6 +629,15 @@ export const marketingZh: MarketingMessages = {
         n3Text: '分享一个显示已确认结果的只读家庭链接。',
       },
       schools: {
+        faq1Q: '如何添加教师和学生？',
+        faq1A: '从 CSV 文件导入，创建前会逐行检查，也可以让教师从 Google Classroom 导入名单。',
+        faq2Q: '谁可以查看学生数据？',
+        faq2A: '每所学校的数据只留在该校内。教师只能看到自己的班级，学校管理员负责管理用户和角色。',
+        faq3Q: '如果有教师离职怎么办？',
+        faq3A: '学校管理员可以把该教师的班级移交给同校的另一位教师，无需重新设置。',
+        faq4Q: 'AI 如何处理学生数据？',
+        faq4A:
+          'AI 只起草内容，只接收任务所需的字段。提示内容和学生作业不会写入日志，每份草稿都由教师批准。',
         metaDescription:
           '为全校教师提供同一个工作空间，配有管理页面、批量导入、按教师计费的方案和学校数据导出。',
         metaTitle: '适合学校和学区的 TeacherHubPro',
@@ -548,6 +653,13 @@ export const marketingZh: MarketingMessages = {
       },
     },
     pricingPage: {
+      faq4Q: '每个方案都包含全部功能吗？',
+      faq4A: '是的。个人、学校和学区方案的功能完全相同，区别只在于覆盖的教师人数和计费方式。',
+      faq5Q: '学生或家长需要付费吗？',
+      faq5A: '不需要。学生和家长使用私人链接，而不是账户，从不收费。',
+      faq6Q: '我们学校可以先试用吗？',
+      faq6A:
+        '可以。每位教师都可以开始免费试用，无需银行卡，也可以打开示例学校使用 24 小时。欢迎联系我们，为您的教职员工安排演示。',
       metaTitle: '价格 | TeacherHubPro',
       metaDescription:
         '个人、学校和学区方案，学校和学区按教师计费，提供 7 天免费试用，无需支付卡。',
@@ -572,6 +684,19 @@ export const marketingZh: MarketingMessages = {
       intro: 'TeacherHubPro 目前通过官方 API 配合使用的服务。',
     },
     enterprisePage: {
+      faqTitle: '常见问题',
+      faq1Q: '学校如何计费？',
+      faq1A:
+        '按教师人数付费，按年计费：学校方案 10 位教师起，学区方案 100 位教师起。付款通过 Stripe 处理，TeacherHubPro 从不接触银行卡号。',
+      faq2Q: '我们的数据存储在哪里？',
+      faq2A:
+        '存储在美国弗吉尼亚州的一个数据库中，由我们的托管服务商 Render 运营。学生和家长链接只以哈希形式保存，Google 令牌经过加密。',
+      faq3Q: '你们会签署我们的数据隐私协议吗？',
+      faq3A:
+        '会。我们可以签署 Student Data Privacy Consortium 的 National Data Privacy Agreement（NDPA），也可以审阅您所在学区自己的协议。',
+      faq4Q: '我们可以下载或删除学校的数据吗？',
+      faq4A:
+        '可以。学校管理员可以把全部学校数据下载为一个包含电子表格的 ZIP 文件，或在 30 天等待期后删除全部数据，等待期内可以取消。',
       metaTitle: '学校和学区 | TeacherHubPro',
       metaDescription: '面向学校和学区的 TeacherHubPro：管理页面、批量导入和按教师计价的方案。',
       title: '面向学校和学区',

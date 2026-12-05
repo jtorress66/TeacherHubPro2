@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
 import type { ArtName } from '../../../../components/marketing-art.tsx';
-import { PageIntro, PlanCards, Points } from '../../../../components/marketing-sections.tsx';
+import { Faq, PageIntro, PlanCards, Points } from '../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -18,6 +18,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 
 const points = ['1', '2', '3', '4'] as const;
 const art: readonly ArtName[] = ['schools', 'assignments', 'shield', 'gradebook'];
+const questions = ['1', '2', '3', '4'] as const;
 
 /** Schools and districts: admin pages, bulk import, privacy and per-teacher plans. */
 export default async function EnterprisePage(props: LocaleParams) {
@@ -46,6 +47,13 @@ export default async function EnterprisePage(props: LocaleParams) {
           </Link>
         </p>
       </section>
+      <Faq
+        title={t('marketing.enterprisePage.faqTitle')}
+        items={questions.map((n) => ({
+          q: t(`marketing.enterprisePage.faq${n}Q`),
+          a: t(`marketing.enterprisePage.faq${n}A`),
+        }))}
+      />
     </MarketingShell>
   );
 }

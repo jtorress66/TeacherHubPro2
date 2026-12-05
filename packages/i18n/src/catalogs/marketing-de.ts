@@ -351,6 +351,7 @@ export const marketingDe: MarketingMessages = {
       },
     },
     featuresPage: {
+      faqTitle: 'Häufige Fragen',
       metaTitle: 'Funktionen: Planung, Noten und KI | TeacherHubPro',
       metaDescription:
         'Unterrichtsplanung, KI-Werkzeuge, Notenbuch, Anwesenheit, Präsentationen und ein lehrkraftfreundlicher Arbeitsablauf in einem Arbeitsbereich.',
@@ -405,6 +406,18 @@ export const marketingDe: MarketingMessages = {
     },
     features: {
       'lesson-planning': {
+        faq1Q: 'Welche Standards kann ich verwenden?',
+        faq1A:
+          'Common Core und die Standards von Puerto Rico. Die Codes stammen aus den offiziellen Listen für jedes Fach und jede Klassenstufe, und die KI erfindet nie einen Code.',
+        faq2Q: 'Kann ich meine Pläne drucken?',
+        faq2A:
+          'Ja. Wählen Sie ein einfaches oder klassisches Planlayout und drucken Sie es oder speichern Sie es als PDF. Sie können auch eigene Vorlagen speichern und eine Woche kopieren.',
+        faq3Q: 'Was, wenn mir der Entwurf der KI nicht gefällt?',
+        faq3A:
+          'Ändern Sie beliebige Teile, lassen Sie einen neuen Entwurf erstellen oder schreiben Sie den Plan selbst. Nichts wird gespeichert, bevor Sie es speichern.',
+        faq4Q: 'Kann es eine ganze Woche für mich planen?',
+        faq4A:
+          'Ja. Der Vorbereitungsagent macht aus einem Satz über die nächste Woche Pläne, Folien, Arbeitsblätter, ein Freitagsquiz und eine E-Mail an die Familien, alles als Entwürfe zur Prüfung.',
         metaDescription:
           'Wöchentliche Unterrichtspläne mit Common-Core-Standards, von der KI entworfen und von Ihnen bearbeitet.',
         metaTitle: 'Unterrichtsplanung mit KI und Standards',
@@ -426,6 +439,18 @@ export const marketingDe: MarketingMessages = {
           'Speichern Sie Vorlagen, ordnen Sie Pläne in Ordnern, duplizieren Sie eine Woche, sehen Sie einen Kalender und drucken Sie oder speichern Sie als PDF.',
       },
       gradebook: {
+        faq1Q: 'Kann ich die Notenkategorien meiner Schule verwenden?',
+        faq1A:
+          'Ja. Legen Sie für jede Klasse eigene Kategorien und Gewichtungen fest oder starten Sie mit den Standardkategorien. Die Durchschnitte folgen diesen Gewichtungen.',
+        faq2Q: 'Was sehen die Familien?',
+        faq2A:
+          'Nur Noten, die Sie bestätigt haben. Von der KI vorgeschlagene Noten bleiben Entwürfe, bis Sie sie freigeben, und erscheinen daher nie in Zeugnissen oder Familienlinks.',
+        faq3Q: 'Was steht in einem Zeugnis?',
+        faq3A:
+          'Die Noten jedes Kindes für das Halbjahr, mit dem Logo Ihrer Schule und Ihren Kommentaren, als PDF zum Drucken oder Teilen.',
+        faq4Q: 'Funktioniert es mit Online-Tests?',
+        faq4A:
+          'Ja. Geschlossene Fragen werden automatisch bewertet, die KI schlägt Punkte für offene Antworten vor, und die von Ihnen bestätigten Punkte landen im Notenbuch.',
         metaDescription:
           'Ein Notenbuch mit gewichteten Kategorien und Aufgaben, das die von der Lehrkraft bestätigten Noten in Zeugnisse als PDF umwandelt.',
         metaTitle: 'Notenbuch und Zeugnisse für Lehrkräfte',
@@ -446,6 +471,18 @@ export const marketingDe: MarketingMessages = {
           'Von der KI vorgeschlagene Noten bleiben Entwürfe; Zeugnisse und Familien sehen nur Noten, die Sie bestätigt haben.',
       },
       attendance: {
+        faq1Q: 'Wie lange dauert die Anwesenheitskontrolle?',
+        faq1A:
+          'Ein paar Sekunden. Alle sind zunächst anwesend, Sie markieren also nur, wer fehlt, zu spät ist oder entschuldigt ist, bei Bedarf mit Minuten und einer Notiz.',
+        faq2Q: 'Kann ich nach dem Absenden einen Fehler korrigieren?',
+        faq2A:
+          'Ja. Ein abgesendeter Tag ist gesperrt, damit er nicht versehentlich geändert wird. Öffnen Sie ihn wieder, korrigieren Sie ihn und senden Sie ihn erneut ab.',
+        faq3Q: 'Zählt eine Verspätung als Fehlen?',
+        faq3A:
+          'Nein. Eine Verspätung zählt in der Anwesenheitsquote als anwesend, und der Bericht jedes Kindes zeigt Verspätungen und Fehlzeiten getrennt.',
+        faq4Q: 'Können Familien die Anwesenheit sehen?',
+        faq4A:
+          'Ja. Der private Link zum Familienportal zeigt die Anwesenheit des Kindes zusammen mit den Noten, die Sie bestätigt haben.',
         metaDescription:
           'Tägliche Anwesenheit mit anwesend, abwesend, verspätet und entschuldigt, sowie Berichte.',
         metaTitle: 'Tägliche Anwesenheit einfach erfassen',
@@ -466,6 +503,18 @@ export const marketingDe: MarketingMessages = {
           'Fehltage und Verspätungen zählen für die Liste gefährdeter Schülerinnen und Schüler auf Ihrem Dashboard.',
       },
       'ai-tools': {
+        faq1Q: 'Was kann die KI erstellen?',
+        faq1A:
+          'Arbeitsblätter, Quizze, Themenzusammenfassungen, Aktivitäten, Unterrichtspläne, Folien, Spielinhalte und Lektionen für Lernpfade, in der Sprache Ihrer Wahl.',
+        faq2Q: 'Bewertet die KI meine Schülerinnen und Schüler?',
+        faq2A:
+          'Nein. Sie schlägt Punkte und Rückmeldungen für offene Antworten vor. Sie bestätigen oder ändern jeden Vorschlag, und nur bestätigte Noten zählen.',
+        faq3Q: 'Werden Daten von Lernenden an die KI gesendet?',
+        faq3A:
+          'Nur, was die Aufgabe braucht. Namen werden nicht gesendet, wenn sie nicht nötig sind, und Eingaben sowie Arbeiten der Lernenden werden nicht protokolliert.',
+        faq4Q: 'Kann es meinen Papiertest in einen Online-Test verwandeln?',
+        faq4A:
+          'Ja. Laden Sie den Test als PDF hoch. Die KI teilt ihn in Fragen auf, die Sie prüfen, bevor die Lernenden sie sehen, und das PDF wird nach dem Lesen gelöscht.',
         metaDescription:
           'Arbeitsblätter, Quizze, Zusammenfassungen, Aktivitäten, Folien, Spiele und Bewertungsvorschläge.',
         metaTitle: 'KI-Werkzeuge für Arbeitsblätter, Quizze und Folien',
@@ -487,6 +536,17 @@ export const marketingDe: MarketingMessages = {
           'Lassen Sie Texte vorlesen, für Schülerinnen und Schüler, die besser durch Zuhören lernen.',
       },
       presentations: {
+        faq1Q: 'Kann ich die Folien der KI bearbeiten?',
+        faq1A:
+          'Ja. Ändern Sie jeden Text, wählen Sie Layouts für Titel, Inhalt, zwei Spalten oder Zitat, und fügen Sie Designs, Emojis und Übergänge hinzu.',
+        faq2Q: 'Kann ich sie in Google Slides, Canva oder PowerPoint nutzen?',
+        faq2A:
+          'Senden Sie eine Präsentation als Google Slides an einen Google-Classroom-Kurs, öffnen Sie sie in Ihrem eigenen Canva-Konto als bearbeitbares Design oder speichern Sie sie als PowerPoint in OneDrive.',
+        faq3Q: 'Kann ich aus TeacherHubPro heraus präsentieren?',
+        faq3A: 'Ja. Präsentieren Sie im Vollbild im Browser oder drucken Sie eine Folie pro Seite.',
+        faq4Q: 'In welchen Sprachen können die Folien sein?',
+        faq4A:
+          'Die KI schreibt die Folien in der Sprache Ihrer Wahl: Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch oder Chinesisch.',
         metaDescription:
           'Von der KI entworfene Folien, bearbeitet, präsentiert, gedruckt oder an Google Classroom gesendet.',
         metaTitle: 'KI-Präsentationen und Folien für den Unterricht',
@@ -506,6 +566,18 @@ export const marketingDe: MarketingMessages = {
           'Senden Sie eine Präsentation als Google-Slides-Foliensatz, den Schülerinnen und Schüler ansehen können, an einen Google-Classroom-Kurs.',
       },
       workflow: {
+        faq1Q: 'Wie füge ich meine Lernenden hinzu?',
+        faq1A:
+          'Importieren Sie eine Klassenliste aus einer CSV-Datei oder aus Google Classroom und legen Sie dann den Stundenplan jeder Klasse fest.',
+        faq2Q: 'Was ist die Kommandozentrale?',
+        faq2A:
+          'Ihr tägliches Dashboard: die heutigen Stunden, was noch zu bewerten ist, Lernende, die Hilfe brauchen könnten, und die nächsten Stunden.',
+        faq3Q: 'Was ist Schüler 360?',
+        faq3A:
+          'Eine Seite pro Kind mit Durchschnitt, Anwesenheit, fehlenden Arbeiten, einer Zeitleiste und Ihren privaten Notizen.',
+        faq4Q: 'Was macht der Vorbereitungsagent?',
+        faq4A:
+          'Sie schreiben einen Satz über die nächste Woche. Er entwirft Pläne, Folien, Arbeitsblätter, ein Freitagsquiz und eine E-Mail an die Familien, und nichts wird veröffentlicht, bevor Sie es geprüft haben.',
         metaDescription:
           'Klassen, Klassenlisten, ein tägliches Dashboard, Schüler 360 und der Vorbereitungsagent.',
         metaTitle: 'Lehrkraftfreundlicher Arbeitsablauf',
@@ -555,6 +627,19 @@ export const marketingDe: MarketingMessages = {
       governance: 'Lesen Sie unsere Seite zur KI-Governance',
     },
     useCasesPage: {
+      faqTitle: 'Häufige Fragen',
+      faq1Q: 'Welchen Tarif soll ich wählen?',
+      faq1A:
+        'Eine Lehrkraft, Nachhilfelehrkraft oder Homeschooling-Familie nutzt den Einzeltarif. Schulen wählen den Schultarif ab 10 Lehrkräften, Bezirke den Bezirkstarif ab 100. Jeder Tarif enthält alle Funktionen.',
+      faq2Q: 'Brauchen Lernende oder Eltern ein Konto?',
+      faq2A:
+        'Nein. Lernende öffnen ihre Arbeit über private Links, und Familien erhalten einen schreibgeschützten Portallink.',
+      faq3Q: 'Kann ich es vor der Anmeldung ausprobieren?',
+      faq3A:
+        'Ja. Öffnen Sie 24 Stunden lang eine Beispielschule mit einer erfundenen Klasse, ohne Anmeldung, oder starten Sie eine kostenlose Testphase ohne Karte.',
+      faq4Q: 'Welche Sprachen gibt es?',
+      faq4A:
+        'Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch und Chinesisch, vollständig übersetzt, und die KI schreibt in der Sprache Ihrer Wahl.',
       metaDescription:
         'Wie Lehrkräfte, Homeschooling-Familien, Nachhilfelehrkräfte und Schulen mit TeacherHubPro planen, bewerten und Fortschritte teilen.',
       metaTitle: 'Für wen ist TeacherHubPro? Lehrkräfte, Schulen, Familien',
@@ -563,6 +648,18 @@ export const marketingDe: MarketingMessages = {
     },
     useCases: {
       'classroom-teachers': {
+        faq1Q: 'Brauchen meine Lernenden ein Konto?',
+        faq1A:
+          'Nein. Lernende öffnen ihre Arbeit über einen privaten Link, und Familien erhalten einen schreibgeschützten Portallink. Links werden nur als Hashes gespeichert, laufen ab und können widerrufen werden.',
+        faq2Q: 'Funktioniert es mit Google Classroom?',
+        faq2A:
+          'Ja. Importieren Sie Klassenlisten aus Google Classroom und senden Sie Präsentationen als Google Slides an einen Kurs.',
+        faq3Q: 'Kann ich Wiederholungsspiele erstellen?',
+        faq3A:
+          'Ja. Lernspiele in vielen Modi und Live-Spiele für die Klasse, denen die Lernenden mit einer PIN beitreten.',
+        faq4Q: 'Welchen Tarif brauche ich?',
+        faq4A:
+          'Eine Lehrkraft nutzt den Einzeltarif, monatlich oder jährlich. Jeder Tarif enthält alle Funktionen, und die kostenlose Testphase braucht keine Karte.',
         metaDescription:
           'Unterrichtspläne, Anwesenheit, Notenbuch und Zeugnisse, KI-Bewertungsvorschläge, die Sie bestätigen, und Links für Familien – alles an einem Ort.',
         metaTitle: 'TeacherHubPro für Lehrkräfte im Klassenzimmer',
@@ -580,6 +677,18 @@ export const marketingDe: MarketingMessages = {
         n3Text: 'Private Familienlinks zeigen bestätigte Noten und die Anwesenheit.',
       },
       homeschool: {
+        faq1Q: 'Kann ich die Nachweise für unser Homeschooling führen?',
+        faq1A:
+          'Ja. Anwesenheit, Noten und Zeugnisse als PDF bleiben an einem Ort, bereit zum Drucken oder Teilen.',
+        faq2Q: 'Brauchen meine Kinder ein Konto?',
+        faq2A:
+          'Nein. Sie öffnen Lektionen, Spiele und Lernpfade über einen privaten Link, den Sie widerrufen können.',
+        faq3Q: 'Kann ich mehrere Klassenstufen unterrichten?',
+        faq3A:
+          'Ja. Legen Sie für jedes Kind oder Fach eine Klasse an und lassen Sie die KI Pläne und Material für jede Klassenstufe erstellen.',
+        faq4Q: 'Was ist ein Lernpfad?',
+        faq4A:
+          'Eine Reihe kurzer Lektionen mit Überprüfungen, von der KI entworfen und von Ihnen geprüft, bevor Ihr Kind beginnt.',
         metaDescription:
           'Unterricht planen, Anwesenheit und Noten festhalten, Lernpfade erstellen und Fortschritte verfolgen – in einem Arbeitsbereich für Homeschooling-Familien.',
         metaTitle: 'TeacherHubPro für Homeschooling-Familien',
@@ -595,6 +704,18 @@ export const marketingDe: MarketingMessages = {
           'Von der KI entworfene Lernpfade und Spiele, die Ihre Kinder über einen privaten Link öffnen.',
       },
       tutors: {
+        faq1Q: 'Kann ich Material für jedes Fach vorbereiten?',
+        faq1A:
+          'Ja. Lassen Sie Arbeitsblätter, Quizze oder Folien nach Thema, Fach und Niveau erstellen, in der Sprache, in der Ihr Kind lernt.',
+        faq2Q: 'Wie üben Lernende zwischen den Stunden?',
+        faq2A:
+          'Senden Sie einen privaten Link zu einem Test, einem Spiel oder einem Lernpfad. Die Lernenden brauchen kein Konto, und Sie sehen ihre Ergebnisse.',
+        faq3Q: 'Wie sehen Eltern den Fortschritt?',
+        faq3A:
+          'Teilen Sie einen schreibgeschützten Familienlink, der nur die von Ihnen bestätigten Ergebnisse zeigt.',
+        faq4Q: 'Welcher Tarif passt für Nachhilfe?',
+        faq4A:
+          'Der Einzeltarif deckt eine Nachhilfelehrkraft mit allen Funktionen ab, monatlich oder jährlich, nach einer kostenlosen Testphase ohne Karte.',
         metaDescription:
           'Arbeitsblätter, Quizze und Spiele mit KI erstellen, Übungen per Link teilen, ganz ohne Schülerkonten, und den Fortschritt aller Lernenden verfolgen.',
         metaTitle: 'Materialien und Übungen für Nachhilfe',
@@ -609,6 +730,18 @@ export const marketingDe: MarketingMessages = {
         n3Text: 'Teilen Sie einen Familienlink mit Lesezugriff und bestätigten Ergebnissen.',
       },
       schools: {
+        faq1Q: 'Wie fügen wir Lehrkräfte und Lernende hinzu?',
+        faq1A:
+          'Importieren Sie sie aus CSV-Dateien, die Zeile für Zeile geprüft werden, bevor etwas angelegt wird, oder lassen Sie Lehrkräfte ihre Listen aus Google Classroom holen.',
+        faq2Q: 'Wer kann die Daten der Lernenden sehen?',
+        faq2A:
+          'Die Daten jeder Schule bleiben in dieser Schule. Lehrkräfte sehen ihre eigenen Klassen, und die Schuladmins verwalten Nutzer und Rollen.',
+        faq3Q: 'Was, wenn eine Lehrkraft die Schule verlässt?',
+        faq3A:
+          'Schuladmins können die Klassen dieser Lehrkraft an eine andere Lehrkraft derselben Schule übergeben, ohne alles neu einzurichten.',
+        faq4Q: 'Was macht die KI mit den Daten der Lernenden?',
+        faq4A:
+          'Sie erstellt nur Entwürfe und erhält nur die Felder, die die Aufgabe braucht. Eingaben und Arbeiten der Lernenden werden nicht protokolliert, und Lehrkräfte geben jeden Entwurf frei.',
         metaDescription:
           'Ein Arbeitsbereich für alle Lehrkräfte, mit Verwaltungsseiten, Massenimport, Tarifen pro Lehrkraft und Export der Schuldaten.',
         metaTitle: 'TeacherHubPro für Schulen und Schulbezirke',
@@ -627,6 +760,14 @@ export const marketingDe: MarketingMessages = {
       },
     },
     pricingPage: {
+      faq4Q: 'Enthält jeder Tarif alle Funktionen?',
+      faq4A:
+        'Ja. Einzel-, Schul- und Bezirkstarif enthalten dieselben Funktionen. Sie unterscheiden sich nur darin, wie viele Lehrkräfte sie abdecken und wie abgerechnet wird.',
+      faq5Q: 'Zahlen Lernende oder Familien etwas?',
+      faq5A: 'Nein. Lernende und Familien nutzen private Links statt Konten und zahlen nie etwas.',
+      faq6Q: 'Kann unsere Schule es zuerst testen?',
+      faq6A:
+        'Ja. Jede Lehrkraft kann eine kostenlose Testphase ohne Karte starten oder die Beispielschule 24 Stunden lang öffnen. Schreiben Sie uns für eine Demo für Ihr Kollegium.',
       metaTitle: 'Preise für Lehrkräfte und Schulen | TeacherHubPro',
       metaDescription:
         'Tarife „Einzelperson“, „Schule“ und „Bezirk“, mit einer kostenlosen 7-tägigen Testphase und ohne Zahlungskarte.',
@@ -656,6 +797,19 @@ export const marketingDe: MarketingMessages = {
         'Die Dienste, mit denen TeacherHubPro heute zusammenarbeitet, über ihre offiziellen APIs.',
     },
     enterprisePage: {
+      faqTitle: 'Häufige Fragen',
+      faq1Q: 'Wie funktioniert die Abrechnung für eine Schule?',
+      faq1A:
+        'Sie zahlen pro Lehrkraft, jährlich abgerechnet: Schule ab 10 Lehrkräften, Bezirk ab 100. Zahlungen laufen über Stripe, und TeacherHubPro sieht nie Kartennummern.',
+      faq2Q: 'Wo werden unsere Daten gespeichert?',
+      faq2A:
+        'In einer einzigen Datenbank in Virginia, USA, betrieben von unserem Hosting-Anbieter Render. Links für Lernende und Familien werden nur als Hashes gespeichert, und Google-Tokens sind verschlüsselt.',
+      faq3Q: 'Unterschreiben Sie unsere Datenschutzvereinbarung?',
+      faq3A:
+        'Ja. Wir können das National Data Privacy Agreement (NDPA) des Student Data Privacy Consortium unterzeichnen oder die eigene Vereinbarung Ihres Bezirks prüfen.',
+      faq4Q: 'Können wir die Daten unserer Schule herunterladen oder löschen?',
+      faq4A:
+        'Ja. Schuladmins können alle Schuldaten als Tabellen in einer ZIP-Datei herunterladen oder alles nach einer Wartezeit von 30 Tagen löschen, die abgebrochen werden kann.',
       metaTitle: 'Schulen und Bezirke | TeacherHubPro',
       metaDescription:
         'TeacherHubPro für Schulen und Bezirke: Verwaltungsseiten, Massenimport und Tarife pro Lehrkraft.',

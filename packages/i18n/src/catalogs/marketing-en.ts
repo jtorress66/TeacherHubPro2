@@ -339,6 +339,7 @@ export const marketingEn = {
       },
     },
     featuresPage: {
+      faqTitle: 'Common questions',
       metaTitle: 'Features: lesson plans, grading and AI | TeacherHubPro',
       metaDescription:
         'Lesson planning, AI tools, gradebook, attendance, presentations and a teacher-friendly workflow in one workspace.',
@@ -392,6 +393,18 @@ export const marketingEn = {
     },
     features: {
       'lesson-planning': {
+        faq1Q: 'Which standards can I use?',
+        faq1A:
+          'Common Core and the Puerto Rico standards. Codes come from the official lists for the subject and grade, and the AI never invents a code.',
+        faq2Q: 'Can I print my plans?',
+        faq2A:
+          'Yes. Choose a simple or classic plan layout, then print it or save it as a PDF. You can also save your own templates and duplicate a week.',
+        faq3Q: "What if I don't like the AI's draft?",
+        faq3A:
+          'Change any part of it, ask for a new draft, or write the plan yourself. Nothing is saved until you save it.',
+        faq4Q: 'Can it plan a whole week for me?',
+        faq4A:
+          'Yes. The Prep Agent turns one sentence about next week into plans, slides, worksheets, a Friday quiz and a parent email, all as drafts for you to review.',
         metaDescription:
           'Weekly lesson plans with Common Core standards, drafted by AI and edited by you.',
         metaTitle: 'AI lesson planner with Common Core standards',
@@ -413,6 +426,18 @@ export const marketingEn = {
           'Save templates, organize plans in folders, duplicate a week, see a calendar, and print or save as PDF.',
       },
       gradebook: {
+        faq1Q: "Can I use my school's grading categories?",
+        faq1A:
+          'Yes. Set your own categories and weights for each class, or start from the standard ones. Averages follow those weights.',
+        faq2Q: 'What do families see?',
+        faq2A:
+          'Only grades you confirmed. Grades the AI suggests stay drafts until you approve them, so they never reach report cards or family links.',
+        faq3Q: 'What goes on a report card?',
+        faq3A:
+          "Each student's grades for the semester, with your school's logo and your comments, as a PDF you can print or share.",
+        faq4Q: 'Does it work with online tests?',
+        faq4A:
+          'Yes. Closed questions are scored automatically, the AI suggests scores for open answers, and the scores you confirm go into the gradebook.',
         metaDescription:
           'A gradebook with weighted categories and assignments that turns teacher-confirmed grades into report card PDFs for each student.',
         metaTitle: 'Gradebook and report cards for teachers',
@@ -430,6 +455,18 @@ export const marketingEn = {
           'AI-suggested grades stay drafts; report cards and families see only grades you confirmed.',
       },
       attendance: {
+        faq1Q: 'How long does taking attendance take?',
+        faq1A:
+          'A few seconds. Everyone starts as present, so you only mark who is absent, late or excused, with minutes late and a note when you need them.',
+        faq2Q: 'Can I fix a mistake after submitting?',
+        faq2A:
+          'Yes. A submitted day is locked so it is not changed by accident. Reopen it, correct it and submit it again.',
+        faq3Q: 'Does a tardy count as an absence?',
+        faq3A:
+          "No. A tardy counts as present in the attendance rate, and each student's report shows tardies and absences separately.",
+        faq4Q: 'Can families see attendance?',
+        faq4A:
+          "Yes. A family's private portal link shows their child's attendance along with the grades you confirmed.",
         metaDescription: 'Daily attendance with present, absent, tardy and excused, and reports.',
         metaTitle: 'Daily attendance tracking for teachers',
         title: 'Attendance',
@@ -445,6 +482,18 @@ export const marketingEn = {
         p4Text: 'Absences and tardies count toward the at-risk list on your dashboard.',
       },
       'ai-tools': {
+        faq1Q: 'What can the AI make?',
+        faq1A:
+          'Worksheets, quizzes, topic summaries, activities, lesson plans, slides, game content and learning path lessons, in the language you choose.',
+        faq2Q: 'Does the AI grade my students?',
+        faq2A:
+          'No. It suggests a score and feedback for open answers. You confirm or change each one, and only confirmed grades count.',
+        faq3Q: 'Is student information sent to the AI?',
+        faq3A:
+          'Only what a task needs. Student names are not sent when they are not needed, and prompts and student work are not written to logs.',
+        faq4Q: 'Can it turn my paper test into an online test?',
+        faq4A:
+          'Yes. Upload the test as a PDF. The AI splits it into questions you review before students see them, and the PDF is deleted once it is read.',
         metaDescription:
           'Worksheets, quizzes, summaries, activities, slides, games and grading suggestions.',
         metaTitle: 'AI tools for worksheets, quizzes and slides',
@@ -465,6 +514,17 @@ export const marketingEn = {
         p4Text: 'Have text read aloud for students who learn better by listening.',
       },
       presentations: {
+        faq1Q: 'Can I edit the slides the AI makes?',
+        faq1A:
+          'Yes. Change any text, pick title, content, two-column or quote layouts, and add themes, emoji and transitions.',
+        faq2Q: 'Can I use them in Google Slides, Canva or PowerPoint?',
+        faq2A:
+          'Send a deck to a Google Classroom course as Google Slides, open it in your own Canva account as an editable design, or save it to OneDrive as PowerPoint.',
+        faq3Q: 'Can I present from TeacherHubPro?',
+        faq3A: 'Yes. Present full screen in the browser, or print one slide per page.',
+        faq4Q: 'Which languages can the slides be in?',
+        faq4A:
+          'The AI writes slides in the language you choose: English, Spanish, French, Portuguese, German, Italian or Chinese.',
         metaDescription:
           'Slides drafted by AI, edited, presented, printed or sent to Google Classroom.',
         metaTitle: 'AI presentations and slides for teachers',
@@ -483,6 +543,18 @@ export const marketingEn = {
           'Send a presentation to a Google Classroom course as a Google Slides deck students can view.',
       },
       workflow: {
+        faq1Q: 'How do I add my students?',
+        faq1A:
+          "Import a roster from a CSV file or from Google Classroom, then set each class's schedule.",
+        faq2Q: 'What is the Command Center?',
+        faq2A:
+          "Your daily dashboard: today's classes, what is left to grade, students who may need help, and upcoming lessons.",
+        faq3Q: 'What is Student 360?',
+        faq3A:
+          'One page per student with their average, attendance, missing work, a timeline and your private notes.',
+        faq4Q: 'What does the Prep Agent do?',
+        faq4A:
+          'You type one sentence about next week. It drafts plans, slides, worksheets, a Friday quiz and a parent email, and nothing is published until you review it.',
         metaDescription:
           'Classes and rosters, a daily dashboard, Student 360 and the Prep Agent, which turns one sentence into a week of plans and materials.',
         metaTitle: 'Teacher-friendly workflow',
@@ -528,6 +600,19 @@ export const marketingEn = {
       governance: 'Read our AI governance page',
     },
     useCasesPage: {
+      faqTitle: 'Common questions',
+      faq1Q: 'Which plan should I choose?',
+      faq1A:
+        'One teacher, tutor or homeschool family uses the Individual plan. Schools choose the School plan from 10 teachers, and districts the District plan from 100. Every plan includes every feature.',
+      faq2Q: 'Do students or parents need accounts?',
+      faq2A:
+        'No. Students open their work from private links, and families get a read-only portal link.',
+      faq3Q: 'Can I try it before I sign up?',
+      faq3A:
+        'Yes. Open a sample school with a made-up class for 24 hours, with no sign-up, or start a free trial with no card needed.',
+      faq4Q: 'Which languages does it support?',
+      faq4A:
+        'English, Spanish, French, Portuguese, German, Italian and Chinese, fully translated, and the AI writes in the language you choose.',
       metaDescription:
         'How classroom teachers, homeschool families, tutors and schools use TeacherHubPro to plan lessons, track attendance and grades, and share progress.',
       metaTitle: 'Who TeacherHubPro is for: teachers, schools, families',
@@ -536,6 +621,18 @@ export const marketingEn = {
     },
     useCases: {
       'classroom-teachers': {
+        faq1Q: 'Do my students need accounts?',
+        faq1A:
+          'No. Students open their work from a private link, and families get a read-only portal link. Links are stored only as hashes, expire and can be revoked.',
+        faq2Q: 'Does it work with Google Classroom?',
+        faq2A:
+          'Yes. Import rosters from Google Classroom and send presentations to a course as Google Slides.',
+        faq3Q: 'Can I make review games?',
+        faq3A:
+          'Yes. Educational games in many modes, and live classroom games students join with a PIN.',
+        faq4Q: 'Which plan do I need?',
+        faq4A:
+          'One teacher uses the Individual plan, monthly or yearly. Every plan includes every feature, and the free trial needs no card.',
         metaDescription:
           'Lesson plans, attendance, a gradebook with report cards, AI-drafted grading you confirm, and family portal links, all in one place for classroom teachers.',
         metaTitle: 'TeacherHubPro for classroom teachers',
@@ -551,6 +648,18 @@ export const marketingEn = {
         n3Text: 'Private family links show confirmed grades and attendance.',
       },
       homeschool: {
+        faq1Q: 'Can I keep records for my homeschool?',
+        faq1A:
+          'Yes. Attendance, grades and report card PDFs stay in one place, ready to print or share.',
+        faq2Q: 'Do my children need accounts?',
+        faq2A:
+          'No. They open lessons, games and learning paths from a private link that you can revoke.',
+        faq3Q: 'Can I teach more than one grade?',
+        faq3A:
+          'Yes. Make a class for each child or subject, and ask the AI for plans and materials at each grade level.',
+        faq4Q: 'What is a learning path?',
+        faq4A:
+          'A series of short lessons with checks, drafted by the AI and reviewed by you before your child starts.',
         metaDescription:
           'Plan lessons, keep attendance and grade records, build learning paths and follow progress, in one workspace made for homeschool families.',
         metaTitle: 'TeacherHubPro for homeschool families',
@@ -565,6 +674,17 @@ export const marketingEn = {
         n3Text: 'AI-drafted learning paths and games your children open from a private link.',
       },
       tutors: {
+        faq1Q: 'Can I prepare materials for any subject?',
+        faq1A:
+          'Yes. Ask for worksheets, quizzes or slides by topic, subject and level, in the language your student learns in.',
+        faq2Q: 'How do students practice between sessions?',
+        faq2A:
+          'Send a private link to a test, game or learning path. Students need no account, and you see their results.',
+        faq3Q: 'How do parents see progress?',
+        faq3A: 'Share a read-only family link that shows only the results you confirmed.',
+        faq4Q: 'Which plan fits a tutor?',
+        faq4A:
+          'The Individual plan covers one tutor with every feature, monthly or yearly, after a free trial with no card needed.',
         metaDescription:
           "Make worksheets, quizzes and games with AI, share practice with students by link, no accounts needed, and follow each student's progress.",
         metaTitle: 'Lesson materials and practice for tutors',
@@ -579,6 +699,18 @@ export const marketingEn = {
         n3Text: 'Share a read-only family link with confirmed results.',
       },
       schools: {
+        faq1Q: 'How do we add teachers and students?',
+        faq1A:
+          'Import them from CSV files, checked row by row before anything is created, or let teachers bring rosters from Google Classroom.',
+        faq2Q: 'Who can see student data?',
+        faq2A:
+          "Each school's data stays inside that school. Teachers see their own classes, and school admins manage users and roles.",
+        faq3Q: 'What if a teacher leaves?',
+        faq3A:
+          "School admins can hand that teacher's classes to another teacher in the same school, so nothing has to be set up again.",
+        faq4Q: 'What does the AI do with student data?',
+        faq4A:
+          'It only drafts, and it gets only the fields a task needs. Prompts and student work are not written to logs, and teachers approve every draft.',
         metaDescription:
           'One workspace for every teacher, with admin pages, bulk import, per-teacher plans and school data export when you need it.',
         metaTitle: 'TeacherHubPro for schools and districts',
@@ -595,6 +727,14 @@ export const marketingEn = {
       },
     },
     pricingPage: {
+      faq4Q: 'Is every feature included in every plan?',
+      faq4A:
+        'Yes. Individual, School and District plans include the same features. They differ only in how many teachers they cover and how they are billed.',
+      faq5Q: 'Do students or families pay anything?',
+      faq5A: 'No. Students and families use private links, not accounts, and are never charged.',
+      faq6Q: 'Can our school try it first?',
+      faq6A:
+        'Yes. Each teacher can start a free trial with no card, or open the sample school for 24 hours. Write to us for a demo for your staff.',
       metaTitle: 'Pricing: plans for teachers and schools | TeacherHubPro',
       metaDescription:
         'Individual, School and District plans, with a free 7-day trial and no payment card needed.',
@@ -621,6 +761,19 @@ export const marketingEn = {
       intro: 'The services TeacherHubPro works with today, through their official APIs.',
     },
     enterprisePage: {
+      faqTitle: 'Common questions',
+      faq1Q: 'How does billing work for a school?',
+      faq1A:
+        'You pay per teacher, billed yearly: School from 10 teachers, District from 100. Payments go through Stripe, and TeacherHubPro never sees card numbers.',
+      faq2Q: 'Where is our data stored?',
+      faq2A:
+        'In one database in Virginia, USA, run by our hosting provider, Render. Student and family links are stored only as hashes, and Google tokens are encrypted.',
+      faq3Q: 'Will you sign our data privacy agreement?',
+      faq3A:
+        "Yes. We can sign the Student Data Privacy Consortium's National Data Privacy Agreement (NDPA), or review your district's own agreement.",
+      faq4Q: "Can we download or delete our school's data?",
+      faq4A:
+        'Yes. School admins can download all school data as spreadsheets in one ZIP, or delete all of it after a 30-day hold that can be canceled.',
       metaTitle: 'Schools and districts | TeacherHubPro',
       metaDescription:
         'TeacherHubPro for schools and districts: admin pages, bulk import and per-teacher plans.',

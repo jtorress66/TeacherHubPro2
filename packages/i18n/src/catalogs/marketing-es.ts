@@ -348,6 +348,7 @@ export const marketingEs: MarketingMessages = {
       },
     },
     featuresPage: {
+      faqTitle: 'Preguntas frecuentes',
       metaTitle: 'Funciones: planes, notas e IA | TeacherHubPro',
       metaDescription:
         'Planificación de clases, herramientas de IA, registro de notas, asistencia, presentaciones y un flujo de trabajo pensado para maestros.',
@@ -404,6 +405,18 @@ export const marketingEs: MarketingMessages = {
     },
     features: {
       'lesson-planning': {
+        faq1Q: '¿Qué estándares puedo usar?',
+        faq1A:
+          'Common Core y los estándares de Puerto Rico. Los códigos vienen de las listas oficiales de cada materia y grado, y la IA nunca inventa un código.',
+        faq2Q: '¿Puedo imprimir mis planes?',
+        faq2A:
+          'Sí. Elija un formato de plan sencillo o clásico y luego imprímalo o guárdelo como PDF. También puede guardar sus propias plantillas y duplicar una semana.',
+        faq3Q: '¿Y si no me gusta el borrador de la IA?',
+        faq3A:
+          'Cambie cualquier parte, pida un borrador nuevo o escriba el plan usted mismo. Nada se guarda hasta que usted lo guarde.',
+        faq4Q: '¿Puede planificar toda una semana por mí?',
+        faq4A:
+          'Sí. El agente de preparación convierte una frase sobre la próxima semana en planes, diapositivas, hojas de trabajo, una prueba del viernes y un correo para las familias, todo como borradores para que usted los revise.',
         metaDescription:
           'Planes semanales con estándares Common Core, preparados por la IA y editados por usted.',
         metaTitle: 'Planificador de clases con IA y estándares',
@@ -425,6 +438,18 @@ export const marketingEs: MarketingMessages = {
           'Guarde plantillas, organice planes en carpetas, duplique una semana, vea un calendario e imprima o guarde en PDF.',
       },
       gradebook: {
+        faq1Q: '¿Puedo usar las categorías de calificación de mi escuela?',
+        faq1A:
+          'Sí. Defina sus propias categorías y pesos para cada clase, o empiece con las categorías estándar. Los promedios siguen esos pesos.',
+        faq2Q: '¿Qué ven las familias?',
+        faq2A:
+          'Solo las notas que usted confirmó. Las notas que sugiere la IA siguen como borradores hasta que usted las aprueba, así que nunca llegan a las boletas ni a los enlaces de las familias.',
+        faq3Q: '¿Qué incluye una boleta?',
+        faq3A:
+          'Las notas de cada estudiante en el semestre, con el logo de su escuela y sus comentarios, en un PDF que puede imprimir o compartir.',
+        faq4Q: '¿Funciona con exámenes en línea?',
+        faq4A:
+          'Sí. Las preguntas cerradas se califican solas, la IA sugiere puntuaciones para las respuestas abiertas y las notas que usted confirma pasan al registro de notas.',
         metaDescription:
           'Un registro de notas con categorías ponderadas y tareas que convierte las notas confirmadas por el maestro en boletas en PDF para cada estudiante.',
         metaTitle: 'Registro de notas y boletas para maestros',
@@ -443,6 +468,18 @@ export const marketingEs: MarketingMessages = {
           'Las notas sugeridas por la IA son borradores; las boletas y las familias ven solo las notas que usted confirmó.',
       },
       attendance: {
+        faq1Q: '¿Cuánto tarda tomar la asistencia?',
+        faq1A:
+          'Unos segundos. Todos empiezan como presentes, así que solo marca quién está ausente, llegó tarde o tiene excusa, con los minutos de tardanza y una nota si hace falta.',
+        faq2Q: '¿Puedo corregir un error después de enviarla?',
+        faq2A:
+          'Sí. Un día enviado queda bloqueado para que no se cambie por accidente. Ábralo de nuevo, corríjalo y envíelo otra vez.',
+        faq3Q: '¿Una tardanza cuenta como ausencia?',
+        faq3A:
+          'No. Una tardanza cuenta como presente en la tasa de asistencia, y el informe de cada estudiante muestra las tardanzas y las ausencias por separado.',
+        faq4Q: '¿Las familias pueden ver la asistencia?',
+        faq4A:
+          'Sí. El enlace privado del portal familiar muestra la asistencia de su hijo junto con las notas que usted confirmó.',
         metaDescription:
           'Asistencia diaria con presente, ausente, tardanza y ausencia justificada, e informes.',
         metaTitle: 'Control de asistencia diaria para maestros',
@@ -463,6 +500,18 @@ export const marketingEs: MarketingMessages = {
           'Las ausencias y tardanzas cuentan para la lista de estudiantes en riesgo de su panel.',
       },
       'ai-tools': {
+        faq1Q: '¿Qué puede crear la IA?',
+        faq1A:
+          'Hojas de trabajo, pruebas, resúmenes de temas, actividades, planes de clase, diapositivas, contenido para juegos y lecciones de rutas de aprendizaje, en el idioma que usted elija.',
+        faq2Q: '¿La IA califica a mis estudiantes?',
+        faq2A:
+          'No. Sugiere una puntuación y comentarios para las respuestas abiertas. Usted confirma o cambia cada una, y solo cuentan las notas confirmadas.',
+        faq3Q: '¿Se envía información de los estudiantes a la IA?',
+        faq3A:
+          'Solo lo que la tarea necesita. Los nombres de los estudiantes no se envían cuando no hacen falta, y las instrucciones y los trabajos de los estudiantes no se guardan en registros.',
+        faq4Q: '¿Puede convertir mi examen en papel en un examen en línea?',
+        faq4A:
+          'Sí. Suba el examen en PDF. La IA lo divide en preguntas que usted revisa antes de que las vean los estudiantes, y el PDF se borra una vez leído.',
         metaDescription:
           'Hojas de trabajo, pruebas, resúmenes, actividades, diapositivas, juegos y sugerencias de calificación.',
         metaTitle: 'Herramientas de IA para fichas, pruebas y diapositivas',
@@ -485,6 +534,18 @@ export const marketingEs: MarketingMessages = {
           'Haga que el texto se lea en voz alta para los estudiantes que aprenden mejor escuchando.',
       },
       presentations: {
+        faq1Q: '¿Puedo editar las diapositivas que crea la IA?',
+        faq1A:
+          'Sí. Cambie cualquier texto, elija diseños de título, contenido, dos columnas o cita, y añada temas, emojis y transiciones.',
+        faq2Q: '¿Puedo usarlas en Google Slides, Canva o PowerPoint?',
+        faq2A:
+          'Envíe una presentación a un curso de Google Classroom como Google Slides, ábrala en su propia cuenta de Canva como diseño editable o guárdela en OneDrive como PowerPoint.',
+        faq3Q: '¿Puedo presentar desde TeacherHubPro?',
+        faq3A:
+          'Sí. Presente a pantalla completa en el navegador o imprima una diapositiva por página.',
+        faq4Q: '¿En qué idiomas pueden estar las diapositivas?',
+        faq4A:
+          'La IA escribe las diapositivas en el idioma que usted elija: inglés, español, francés, portugués, alemán, italiano o chino.',
         metaDescription:
           'Diapositivas preparadas por la IA, editadas, presentadas, impresas o enviadas a Google Classroom.',
         metaTitle: 'Presentaciones y diapositivas con IA para clases',
@@ -503,6 +564,18 @@ export const marketingEs: MarketingMessages = {
           'Envíe una presentación a un curso de Google Classroom como Google Slides que los estudiantes pueden ver.',
       },
       workflow: {
+        faq1Q: '¿Cómo añado a mis estudiantes?',
+        faq1A:
+          'Importe una lista desde un archivo CSV o desde Google Classroom y luego defina el horario de cada clase.',
+        faq2Q: '¿Qué es el Centro de mando?',
+        faq2A:
+          'Su panel diario: las clases de hoy, lo que falta por calificar, los estudiantes que pueden necesitar ayuda y las próximas clases.',
+        faq3Q: '¿Qué es Estudiante 360?',
+        faq3A:
+          'Una página por estudiante con su promedio, asistencia, trabajos pendientes, una línea de tiempo y sus notas privadas.',
+        faq4Q: '¿Qué hace el agente de preparación?',
+        faq4A:
+          'Usted escribe una frase sobre la próxima semana. El agente prepara planes, diapositivas, hojas de trabajo, una prueba del viernes y un correo para las familias, y nada se publica hasta que usted lo revisa.',
         metaDescription:
           'Clases, listas, un panel diario, Estudiante 360 y el agente de preparación.',
         metaTitle: 'Un flujo pensado para maestros',
@@ -549,6 +622,19 @@ export const marketingEs: MarketingMessages = {
       governance: 'Lea nuestra página de gobernanza de la IA',
     },
     useCasesPage: {
+      faqTitle: 'Preguntas frecuentes',
+      faq1Q: '¿Qué plan debo elegir?',
+      faq1A:
+        'Un maestro, tutor o familia que educa en casa usa el plan Individual. Las escuelas eligen el plan Escuela desde 10 maestros, y los distritos el plan Distrito desde 100. Todos los planes incluyen todas las funciones.',
+      faq2Q: '¿Los estudiantes o los padres necesitan cuentas?',
+      faq2A:
+        'No. Los estudiantes abren su trabajo desde enlaces privados, y las familias reciben un enlace al portal de solo lectura.',
+      faq3Q: '¿Puedo probarlo antes de registrarme?',
+      faq3A:
+        'Sí. Abra una escuela de muestra con una clase inventada durante 24 horas, sin registrarse, o empiece una prueba gratis sin tarjeta.',
+      faq4Q: '¿Qué idiomas admite?',
+      faq4A:
+        'Inglés, español, francés, portugués, alemán, italiano y chino, totalmente traducidos, y la IA escribe en el idioma que usted elija.',
       metaDescription:
         'Cómo usan TeacherHubPro los maestros de aula, las familias que educan en casa, los tutores y las escuelas para planificar, evaluar y compartir el progreso.',
       metaTitle: 'Para quién es TeacherHubPro: maestros, escuelas y familias',
@@ -557,6 +643,18 @@ export const marketingEs: MarketingMessages = {
     },
     useCases: {
       'classroom-teachers': {
+        faq1Q: '¿Mis estudiantes necesitan cuentas?',
+        faq1A:
+          'No. Los estudiantes abren su trabajo desde un enlace privado, y las familias reciben un enlace al portal de solo lectura. Los enlaces se guardan solo como hashes, vencen y se pueden revocar.',
+        faq2Q: '¿Funciona con Google Classroom?',
+        faq2A:
+          'Sí. Importe listas desde Google Classroom y envíe presentaciones a un curso como Google Slides.',
+        faq3Q: '¿Puedo crear juegos de repaso?',
+        faq3A:
+          'Sí. Juegos educativos en muchos modos y juegos en vivo para la clase a los que los estudiantes se unen con un PIN.',
+        faq4Q: '¿Qué plan necesito?',
+        faq4A:
+          'Un maestro usa el plan Individual, mensual o anual. Todos los planes incluyen todas las funciones, y la prueba gratis no necesita tarjeta.',
         metaDescription:
           'Planes de clase, asistencia, registro de notas con boletas, calificación con borradores de IA que usted confirma y enlaces para las familias, todo en un lugar.',
         metaTitle: 'TeacherHubPro para maestros de aula',
@@ -573,6 +671,18 @@ export const marketingEs: MarketingMessages = {
         n3Text: 'Los enlaces familiares privados muestran notas confirmadas y asistencia.',
       },
       homeschool: {
+        faq1Q: '¿Puedo llevar los registros de mi educación en casa?',
+        faq1A:
+          'Sí. La asistencia, las notas y las boletas en PDF quedan en un solo lugar, listas para imprimir o compartir.',
+        faq2Q: '¿Mis hijos necesitan cuentas?',
+        faq2A:
+          'No. Abren lecciones, juegos y rutas de aprendizaje desde un enlace privado que usted puede revocar.',
+        faq3Q: '¿Puedo enseñar más de un grado?',
+        faq3A:
+          'Sí. Cree una clase para cada hijo o materia y pida a la IA planes y materiales para cada grado.',
+        faq4Q: '¿Qué es una ruta de aprendizaje?',
+        faq4A:
+          'Una serie de lecciones cortas con comprobaciones, preparadas por la IA y revisadas por usted antes de que su hijo empiece.',
         metaDescription:
           'Planifique clases, lleve registros de asistencia y notas, cree rutas de aprendizaje y siga el progreso, en un espacio pensado para educar en casa.',
         metaTitle: 'TeacherHubPro para la educación en casa',
@@ -589,6 +699,18 @@ export const marketingEs: MarketingMessages = {
           'Rutas de aprendizaje y juegos preparados por la IA que sus hijos abren desde un enlace privado.',
       },
       tutors: {
+        faq1Q: '¿Puedo preparar materiales de cualquier materia?',
+        faq1A:
+          'Sí. Pida hojas de trabajo, pruebas o diapositivas por tema, materia y nivel, en el idioma en que aprende su estudiante.',
+        faq2Q: '¿Cómo practican los estudiantes entre sesiones?',
+        faq2A:
+          'Envíe un enlace privado a un examen, un juego o una ruta de aprendizaje. Los estudiantes no necesitan cuenta, y usted ve sus resultados.',
+        faq3Q: '¿Cómo ven los padres el progreso?',
+        faq3A:
+          'Comparta un enlace familiar de solo lectura que muestra solo los resultados que usted confirmó.',
+        faq4Q: '¿Qué plan le conviene a un tutor?',
+        faq4A:
+          'El plan Individual cubre a un tutor con todas las funciones, mensual o anual, después de una prueba gratis sin tarjeta.',
         metaDescription:
           'Cree hojas de trabajo, pruebas y juegos con IA, comparta práctica con sus estudiantes por enlace, sin cuentas, y siga el progreso de cada uno.',
         metaTitle: 'Materiales y práctica para tutores',
@@ -604,6 +726,18 @@ export const marketingEs: MarketingMessages = {
         n3Text: 'Comparta un enlace familiar de solo lectura con resultados confirmados.',
       },
       schools: {
+        faq1Q: '¿Cómo añadimos maestros y estudiantes?',
+        faq1A:
+          'Impórtelos desde archivos CSV, que se revisan fila por fila antes de crear nada, o deje que los maestros traigan sus listas desde Google Classroom.',
+        faq2Q: '¿Quién puede ver los datos de los estudiantes?',
+        faq2A:
+          'Los datos de cada escuela se quedan dentro de esa escuela. Los maestros ven sus propias clases, y los administradores de la escuela gestionan usuarios y roles.',
+        faq3Q: '¿Y si un maestro se va?',
+        faq3A:
+          'Los administradores pueden pasar las clases de ese maestro a otro maestro de la misma escuela, sin tener que configurar nada de nuevo.',
+        faq4Q: '¿Qué hace la IA con los datos de los estudiantes?',
+        faq4A:
+          'Solo prepara borradores y recibe solo los campos que la tarea necesita. Las instrucciones y los trabajos de los estudiantes no se guardan en registros, y los maestros aprueban cada borrador.',
         metaDescription:
           'Un espacio para todos los maestros, con páginas de administración, importación masiva, planes por maestro y exportación de los datos de la escuela.',
         metaTitle: 'TeacherHubPro para escuelas y distritos',
@@ -622,6 +756,15 @@ export const marketingEs: MarketingMessages = {
       },
     },
     pricingPage: {
+      faq4Q: '¿Todos los planes incluyen todas las funciones?',
+      faq4A:
+        'Sí. Los planes Individual, Escuela y Distrito incluyen las mismas funciones. Solo cambian cuántos maestros cubren y cómo se facturan.',
+      faq5Q: '¿Los estudiantes o las familias pagan algo?',
+      faq5A:
+        'No. Los estudiantes y las familias usan enlaces privados, no cuentas, y nunca se les cobra.',
+      faq6Q: '¿Nuestra escuela puede probarlo primero?',
+      faq6A:
+        'Sí. Cada maestro puede empezar una prueba gratis sin tarjeta o abrir la escuela de muestra durante 24 horas. Escríbanos para una demostración para su personal.',
       metaTitle: 'Precios para maestros y escuelas | TeacherHubPro',
       metaDescription:
         'Planes Individual, Escuela y Distrito, con una prueba gratis de 7 días y sin tarjeta.',
@@ -650,6 +793,19 @@ export const marketingEs: MarketingMessages = {
         'Los servicios con los que TeacherHubPro trabaja hoy, mediante sus interfaces oficiales.',
     },
     enterprisePage: {
+      faqTitle: 'Preguntas frecuentes',
+      faq1Q: '¿Cómo se factura a una escuela?',
+      faq1A:
+        'Se paga por maestro, con facturación anual: Escuela desde 10 maestros y Distrito desde 100. Los pagos pasan por Stripe, y TeacherHubPro nunca ve los números de tarjeta.',
+      faq2Q: '¿Dónde se guardan nuestros datos?',
+      faq2A:
+        'En una sola base de datos en Virginia, EE. UU., administrada por nuestro proveedor de hosting, Render. Los enlaces de estudiantes y familias se guardan solo como hashes, y los tokens de Google están cifrados.',
+      faq3Q: '¿Firman nuestro acuerdo de privacidad de datos?',
+      faq3A:
+        'Sí. Podemos firmar el National Data Privacy Agreement (NDPA) del Student Data Privacy Consortium, o revisar el acuerdo propio de su distrito.',
+      faq4Q: '¿Podemos descargar o borrar los datos de nuestra escuela?',
+      faq4A:
+        'Sí. Los administradores pueden descargar todos los datos de la escuela como hojas de cálculo en un ZIP, o borrarlos todos tras una espera de 30 días que se puede cancelar.',
       metaTitle: 'Escuelas y distritos | TeacherHubPro',
       metaDescription:
         'TeacherHubPro para escuelas y distritos: páginas de administración, importación masiva y planes por maestro.',
