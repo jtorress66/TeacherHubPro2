@@ -18,7 +18,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   );
 }
 
-const faqNumbers = ['1', '2', '3'] as const;
+const faqNumbers = ['1', '2', '3', '4', '5', '6'] as const;
 
 /** Every plan with its price from the plan catalog, the trial, and pricing questions. */
 export default async function PricingPage(props: LocaleParams) {

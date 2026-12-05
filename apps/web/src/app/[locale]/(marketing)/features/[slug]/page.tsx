@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createTranslator } from '@thp/i18n';
 import type { ArtName } from '../../../../../components/marketing-art.tsx';
-import { PageIntro, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
+import { Faq, PageIntro, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../../../server/marketing-metadata.ts';
 import {
@@ -42,8 +42,9 @@ const art: Readonly<Record<FeatureSlug, readonly [ArtName, ArtName, ArtName, Art
 };
 
 const points = ['1', '2', '3', '4'] as const;
+const questions = ['1', '2', '3', '4'] as const;
 
-/** One feature area: what it does, in four points. */
+/** One feature area: what it does, in four points, and the questions teachers ask about it. */
 export default async function FeaturePage(props: Props) {
   const locale = await localeFrom(props);
   const { slug } = await props.params;
@@ -67,6 +68,13 @@ export default async function FeaturePage(props: Props) {
           }))}
         />
       </section>
+      <Faq
+        title={t('marketing.featuresPage.faqTitle')}
+        items={questions.map((n) => ({
+          q: t(`marketing.features.${slug}.faq${n}Q`),
+          a: t(`marketing.features.${slug}.faq${n}A`),
+        }))}
+      />
       <TrialCta locale={locale} />
     </MarketingShell>
   );
