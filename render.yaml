@@ -164,6 +164,9 @@ services:
         sync: false
       - key: BING_WEBMASTER_API_KEY
         sync: false
+      # The site audit's phone speeds: a Google Cloud API key allowed to call PageSpeed Insights.
+      - key: PAGESPEED_API_KEY
+        sync: false
 
   - type: web
     name: teacherhubpro-realtime

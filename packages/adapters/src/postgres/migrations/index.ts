@@ -55,6 +55,7 @@ import * as blog from './0053_blog.ts';
 import * as blogPlan from './0054_blog_plan.ts';
 import * as blogResources from './0055_blog_resources.ts';
 import * as seoReports from './0056_seo_reports.ts';
+import * as siteAudits from './0057_site_audits.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -114,6 +115,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0054_blog_plan': blogPlan,
   '0055_blog_resources': blogResources,
   '0056_seo_reports': seoReports,
+  '0057_site_audits': siteAudits,
 };
 
 export const migrationProvider: MigrationProvider = {

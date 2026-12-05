@@ -105,3 +105,6 @@ export {
   UnconnectedSearchSource,
   type SampleSearchSourceOptions,
 } from './seo/local-search-sources.ts';
+export { WebSiteReader, type WebSiteReaderConfig } from './seo/web-site-reader.ts';
+export { GooglePageSpeed, type GooglePageSpeedConfig } from './seo/google-pagespeed.ts';
+export { SamplePageSpeed, SampleSiteReader, UnconnectedPageSpeed } from './seo/local-site-audit.ts';

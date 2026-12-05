@@ -12,6 +12,7 @@ import {
 import type { SeoSourceView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { SeoRefreshForm, SeoRefreshProgress } from '../../../../../components/seo-forms.tsx';
+import { SiteAuditCard } from '../../../../../components/site-audit-card.tsx';
 import { SuperAdminNav } from '../../../../../components/super-admin-nav.tsx';
 import { TableScroll } from '../../../../../components/table-scroll.tsx';
 import { getAppContainer } from '../../../../../container.ts';
@@ -205,7 +206,8 @@ function Source(props: { readonly view: SeoSourceView; readonly locale: Locale }
 
 /**
  * The SEO page: how the website does in Google and Bing search over the last 28 settled days,
- * next to the 28 days before, its top searches and pages, and the searches almost on page 1.
+ * next to the 28 days before, its top searches and pages, and the searches almost on page 1;
+ * then the weekly site audit.
  */
 export default async function SeoPage(props: LocaleParams) {
   const locale = await localeFrom(props);
@@ -213,7 +215,7 @@ export default async function SeoPage(props: LocaleParams) {
   const { user } = await requireUser(locale, { needsAccess: false });
   const page = await getAppContainer().getSeoOverview.execute({ actor: user });
   if (!page.ok) notFound();
-  const { sources, refreshing } = page.value;
+  const { sources, refreshing, audit, auditing } = page.value;
 
   return (
     <section className="stack">
@@ -225,6 +227,7 @@ export default async function SeoPage(props: LocaleParams) {
       {sources.map((view) => (
         <Source key={view.source} view={view} locale={locale} />
       ))}
+      <SiteAuditCard audit={audit} auditing={auditing} locale={locale} />
     </section>
   );
 }

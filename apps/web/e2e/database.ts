@@ -123,6 +123,16 @@ export async function clearSeoReports(): Promise<void> {
   }
 }
 
+/** Test-only: no site audit yet, so the SEO page's audit starts empty. */
+export async function clearSiteAudits(): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    await db.deleteFrom('site_audits').execute();
+  } finally {
+    await db.destroy();
+  }
+}
+
 /**
  * Test-only: the blog's content plan back to its default (off), and the assistant's drafts and
  * scheduled posts removed, so a test starts with an empty week.

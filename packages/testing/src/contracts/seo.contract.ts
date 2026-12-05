@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { maxSeoRows, seoWindows, type LocalDate } from '@thp/domain';
-import type { SearchPerformanceSource, SeoReportRepository } from '@thp/ports';
-import { anSeoReport } from '../fakes/seo.ts';
+import type {
+  PageSpeedSource,
+  SearchPerformanceSource,
+  SeoReportRepository,
+  SiteAuditRepository,
+  SiteReader,
+} from '@thp/ports';
+import { anSeoReport, aSiteAudit } from '../fakes/seo.ts';
 
 const day = (d: string) => d as LocalDate;
 
@@ -71,6 +77,105 @@ export function searchPerformanceSourceContract(
 
     it('says the key was refused instead of throwing', async () => {
       expect(await refused().performance(windows)).toEqual({ ok: false, error: 'unauthorized' });
+    });
+  });
+}
+
+export function siteAuditRepositoryContract(
+  name: string,
+  make: () => Promise<SiteAuditRepository>,
+): void {
+  describe(`${name} (SiteAuditRepository contract)`, () => {
+    it('keeps audits and gives back the newest', async () => {
+      const audits = await make();
+      const newer = aSiteAudit({ day: day('2026-12-08') });
+      await audits.save(newer);
+      await audits.save(aSiteAudit());
+      expect(await audits.latest()).toEqual(newer);
+    });
+
+    it('replaces the day’s audit when it runs again, keeping failures', async () => {
+      const audits = await make();
+      await audits.save(aSiteAudit());
+      const failed = aSiteAudit({
+        sample: true,
+        fetchedAt: new Date('2026-12-01T15:00:00Z'),
+        pages: { ok: false, error: 'unavailable' },
+        speed: { ok: false, error: 'not_connected' },
+      });
+      await audits.save(failed);
+      expect(await audits.latest()).toEqual(failed);
+    });
+
+    it('keeps a page whose speed could not be checked', async () => {
+      const audits = await make();
+      const partial = aSiteAudit({
+        speed: { ok: true, value: [{ url: 'https://teacherhubpro.com/es', scores: null }] },
+      });
+      await audits.save(partial);
+      expect(await audits.latest()).toEqual(partial);
+    });
+
+    it('has nothing before the first audit', async () => {
+      expect(await (await make()).latest()).toBeNull();
+    });
+  });
+}
+
+/**
+ * For a website reader: `make` reads a site with pages; `missing` is an address on it that does
+ * not answer at all.
+ */
+export function siteReaderContract(name: string, make: () => SiteReader, missing: string): void {
+  describe(`${name} (SiteReader contract)`, () => {
+    it('lists the sitemap’s pages on the site, and reads what each tells search engines', async () => {
+      const reader = make();
+      const urls = await reader.pageUrls();
+      expect(urls.ok && urls.value.length).toBeGreaterThan(0);
+      if (!urls.ok) return;
+      expect(urls.value.every((url) => url.startsWith(reader.siteUrl))).toBe(true);
+      const [first = ''] = urls.value;
+      const page = await reader.readPage(first);
+      expect(page.ok).toBe(true);
+      if (!page.ok) return;
+      expect(page.value.url).toBe(first);
+      expect(page.value.status).toBe(200);
+      expect(page.value.words).toBeGreaterThanOrEqual(0);
+    });
+
+    it('says a page could not be reached instead of throwing', async () => {
+      expect(await make().readPage(missing)).toEqual({
+        ok: false,
+        error: 'unreachable',
+        url: missing,
+      });
+    });
+  });
+}
+
+/** For a PageSpeed checker: `make` has a working key, `refused` one that is refused. */
+export function pageSpeedSourceContract(
+  name: string,
+  make: () => PageSpeedSource,
+  refused: () => PageSpeedSource,
+): void {
+  describe(`${name} (PageSpeedSource contract)`, () => {
+    const url = 'https://teacherhubpro.com/en';
+
+    it('gives scores from 0 to 100 and the main content’s time and layout shift', async () => {
+      const result = await make().check(url);
+      expect(result.ok).toBe(true);
+      if (!result.ok) return;
+      for (const score of [result.value.performance, result.value.seo]) {
+        expect(score).toBeGreaterThanOrEqual(0);
+        expect(score).toBeLessThanOrEqual(100);
+      }
+      expect(result.value.lcpMs).toBeGreaterThan(0);
+      expect(result.value.cls).toBeGreaterThanOrEqual(0);
+    });
+
+    it('says the key was refused instead of throwing', async () => {
+      expect(await refused().check(url)).toEqual({ ok: false, error: 'unauthorized' });
     });
   });
 }

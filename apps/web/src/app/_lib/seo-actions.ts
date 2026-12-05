@@ -27,3 +27,16 @@ export async function refreshSeoAction(
   revalidatePath(`/${locale}/app/super-admin/seo`);
   return { outcome: done.value };
 }
+
+/** Asks the worker to run the site audit now; it starts within a minute and takes a few. */
+export async function runSiteAuditAction(
+  _state: SeoRefreshState,
+  data: FormData,
+): Promise<SeoRefreshState> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale, { needsAccess: false });
+  const done = await getAppContainer().requestSiteAudit.execute({ actor: user });
+  if (!done.ok) return {};
+  revalidatePath(`/${locale}/app/super-admin/seo`);
+  return { outcome: done.value };
+}

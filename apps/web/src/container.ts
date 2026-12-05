@@ -211,6 +211,7 @@ import {
   RequestBusinessBrief,
   GetSeoOverview,
   RequestSeoRefresh,
+  RequestSiteAudit,
   CreateBlogPost,
   DeleteBlogPost,
   GetBlogCover,
@@ -623,6 +624,7 @@ export interface AppContainer {
   readonly requestBusinessBrief: RequestBusinessBrief;
   readonly getSeoOverview: GetSeoOverview;
   readonly requestSeoRefresh: RequestSeoRefresh;
+  readonly requestSiteAudit: RequestSiteAudit;
   readonly blog: {
     readonly create: CreateBlogPost;
     readonly save: SaveBlogPost;
@@ -1265,6 +1267,7 @@ export function createAppContainer(
     // The SEO page: the worker collects the search numbers; the web shows them and asks again.
     getSeoOverview: new GetSeoOverview(deps),
     requestSeoRefresh: new RequestSeoRefresh(deps),
+    requestSiteAudit: new RequestSiteAudit(deps),
     blog: {
       create: new CreateBlogPost(deps),
       save: new SaveBlogPost(deps),

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { clearSeoReports, makeSuperAdmin } from './database.ts';
+import { clearSeoReports, clearSiteAudits, makeSuperAdmin } from './database.ts';
 import { signUp, uniqueEmail } from './helpers.ts';
 
 // The worker picks up a refresh within a minute or so.
@@ -60,6 +60,43 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         .first(),
     ).toHaveText('https://teacherhubpro.com/en');
     await expect(bing.getByText(t('seo.noPositions'))).toBeVisible();
+    expect(
+      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations,
+    ).toEqual([]);
+  });
+
+  test(`a super admin runs the site audit and reads its problems and phone speeds, marked as sample (${locale})`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await clearSiteAudits();
+    await makeSuperAdmin(await signUp(page, locale, uniqueEmail('owner')));
+    await page.goto(`/${locale}/app/super-admin/seo`);
+
+    // After 5:00 Puerto Rico time the worker may already have started one; ask anyway.
+    const audit = page.getByRole('article', { name: t('seo.audit.title') });
+    const run = audit.getByRole('button', { name: t('seo.audit.run') });
+    if (await run.isVisible()) {
+      await run.click();
+      await expect(audit.getByRole('status').first()).toBeVisible();
+    }
+
+    // Without the live site the worker audits the made-up one, and the page says so.
+    const problems = audit.getByRole('list', { name: t('seo.audit.problems') });
+    await expect(problems).toBeVisible({ timeout: collectWaitMs });
+    await expect(audit.getByRole('heading', { level: 2 })).toContainText(t('seo.sample'));
+    await expect(audit.getByText(t('seo.audit.sampleNote'))).toBeVisible();
+    const errorPage = problems
+      .getByRole('listitem')
+      .filter({ hasText: t('seo.issues.error_status') });
+    await expect(errorPage).toContainText(t('seo.fixes.error_status'));
+    await errorPage.getByText(t('seo.issues.error_status')).click();
+    await expect(errorPage.getByRole('link', { name: /\/en\/old-page$/u })).toBeVisible();
+    await expect(problems).toContainText(t('seo.issues.no_h1'));
+
+    const speed = audit.getByRole('table', { name: t('seo.audit.speedTitle') });
+    await expect(speed.getByRole('row')).toHaveCount(6);
+    await expect(speed.getByRole('rowheader').first()).toHaveText('https://teacherhubpro.com/en');
     expect(
       (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations,
     ).toEqual([]);

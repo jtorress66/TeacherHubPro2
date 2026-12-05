@@ -260,14 +260,24 @@ describe('parseSeoConfig', () => {
   it('uses sample numbers outside production when no key is set', () => {
     expect(parseSeoConfig({ APP_ENV: 'test' })).toEqual({
       ok: true,
-      value: { google: { provider: 'sample' }, bing: { provider: 'sample' } },
+      value: {
+        google: { provider: 'sample' },
+        bing: { provider: 'sample' },
+        site: { provider: 'sample', siteUrl: 'https://teacherhubpro.com' },
+        pageSpeed: { provider: 'sample' },
+      },
     });
   });
 
   it('leaves search engines without a key not connected in production', () => {
     expect(parseSeoConfig({ APP_ENV: 'production' })).toEqual({
       ok: true,
-      value: { google: { provider: 'off' }, bing: { provider: 'off' } },
+      value: {
+        google: { provider: 'off' },
+        bing: { provider: 'off' },
+        site: { provider: 'web', siteUrl: 'https://teacherhubpro.com' },
+        pageSpeed: { provider: 'off' },
+      },
     });
   });
 
@@ -288,6 +298,23 @@ describe('parseSeoConfig', () => {
           siteUrl: 'sc-domain:teacherhubpro.com',
         },
         bing: { provider: 'bing', apiKey: 'bing-key', siteUrl: 'https://teacherhubpro.com/' },
+        site: { provider: 'web', siteUrl: 'https://teacherhubpro.com' },
+        pageSpeed: { provider: 'off' },
+      },
+    });
+  });
+
+  it('reads the PageSpeed Insights key, and audits another site address when it is set', () => {
+    expect(
+      parseSeoConfig({
+        APP_ENV: 'production',
+        PAGESPEED_API_KEY: ' speed-key ',
+        SITE_AUDIT_URL: ' https://www.teacherhubpro.com/ ',
+      }),
+    ).toMatchObject({
+      value: {
+        site: { provider: 'web', siteUrl: 'https://www.teacherhubpro.com' },
+        pageSpeed: { provider: 'google', apiKey: 'speed-key' },
       },
     });
   });

@@ -74,5 +74,95 @@ export const businessDe: BusinessMessages = {
       'Suchanfragen auf Position 8 bis 20: Ein klarerer Titel, eine bessere Beschreibung oder ein paar hilfreiche Wörter mehr auf der Seite können sie auf Seite 1 oder dort nach oben bringen.',
     nothing: 'Noch nichts.',
     noPositions: 'Bing liefert hier noch keine Positionen.',
+    audit: {
+      title: 'Website-Prüfung',
+      intro:
+        'Einmal pro Woche liest der Assistent jede Seite der Sitemap so, wie Suchmaschinen es tun, und listet auf, was zu beheben ist. Außerdem prüft er, wie schnell die wichtigsten Seiten auf einem Handy laden.',
+      run: 'Jetzt prüfen',
+      started: 'Angefordert. Die Prüfung beginnt innerhalb einer Minute und dauert einige Minuten.',
+      running: 'Die Prüfung läuft. Diese Seite aktualisiert sich von selbst.',
+      never:
+        'Noch keine Prüfung. Die erste läuft nach 5:00 Uhr (Zeit in Puerto Rico), oder klicken Sie auf Jetzt prüfen.',
+      sampleNote:
+        'Erfundene Seiten und Geschwindigkeiten zum Testen: Diese Kopie der App liest nicht die echte Website.',
+      checked: 'Geprüft {time} · Geprüfte Seiten: {count}',
+      sitemapFailed:
+        'Die Sitemap konnte nicht gelesen werden, daher wurde keine Seite geprüft. Die nächste Prüfung versucht es erneut, oder klicken Sie auf Jetzt prüfen.',
+      problems: 'Gefundene Probleme',
+      none: 'Auf keiner Seite wurden Probleme gefunden.',
+      pageCount: 'Seiten: {count}',
+      more: 'Und {count} weitere.',
+      speedTitle: 'Geschwindigkeit auf dem Handy',
+      speedHint:
+        'Aus Googles PageSpeed Insights. Werte ab 90 sind gut; der Hauptinhalt sollte innerhalb von 2,5 Sekunden erscheinen und die Layoutverschiebung unter 0,1 bleiben.',
+      performance: 'Geschwindigkeitswert',
+      seoScore: 'SEO-Wert',
+      lcp: 'Hauptinhalt erscheint',
+      cls: 'Layoutverschiebung',
+      seconds: '{seconds} s',
+      notChecked: 'Nicht geprüft',
+      speedError_not_connected:
+        'Nicht verbunden: Fügen Sie dem Worker in Render einen PageSpeed-Insights-Schlüssel (PAGESPEED_API_KEY) hinzu, um die Geschwindigkeit zu prüfen.',
+      speedError_unauthorized:
+        'Google hat den PageSpeed-Schlüssel abgelehnt. Prüfen Sie, ob die PageSpeed Insights API dafür aktiviert ist.',
+      speedError_not_found: 'Google konnte diese Seiten nicht prüfen.',
+      speedError_unavailable:
+        'PageSpeed Insights hat nicht geantwortet. Die nächste Prüfung versucht es erneut.',
+    },
+    issues: {
+      unreachable: 'Nicht geladen',
+      error_status: 'Fehlerseite (z. B. 404)',
+      noindex: 'Für Suchmaschinen verborgen',
+      redirected: 'Sitemap-Adresse leitet weiter',
+      canonical_elsewhere: 'Verweist Suchmaschinen auf eine andere Adresse',
+      missing_title: 'Kein Titel',
+      missing_description: 'Keine Beschreibung',
+      duplicate_title: 'Gleicher Titel wie eine andere Seite',
+      duplicate_description: 'Gleiche Beschreibung wie eine andere Seite',
+      short_title: 'Titel zu kurz',
+      long_title: 'Titel zu lang',
+      short_description: 'Beschreibung zu kurz',
+      long_description: 'Beschreibung zu lang',
+      no_h1: 'Keine Hauptüberschrift',
+      many_h1: 'Mehr als eine Hauptüberschrift',
+      missing_lang: 'Keine Sprache angegeben',
+      thin_content: 'Wenig Text',
+      images_without_alt: 'Bilder ohne Beschreibung',
+    },
+    fixes: {
+      unreachable:
+        'Die Adresse hat nicht geantwortet. Öffnen Sie sie zur Kontrolle; es war vielleicht ein kurzer Ausfall.',
+      error_status:
+        'Die Sitemap enthält eine Adresse, die mit einem Fehler antwortet. Stellen Sie die Seite wieder her oder nehmen Sie sie aus der Sitemap.',
+      noindex:
+        'Die Seite bittet Suchmaschinen, sie nicht anzuzeigen. Für private Seiten in Ordnung, für eine öffentliche Seite nicht.',
+      redirected:
+        'Die Sitemap sollte die endgültige Adresse enthalten, nicht eine, die woandershin weiterleitet.',
+      canonical_elsewhere:
+        'Ihr Canonical-Tag nennt eine andere Seite, die Suchmaschinen stattdessen anzeigen.',
+      missing_title: 'Suchergebnisse zeigen den Titel als blauen Link. Jede Seite braucht einen.',
+      missing_description:
+        'Suchmaschinen zeigen die Beschreibung unter dem Link. Schreiben Sie eine mit 70 bis 160 Zeichen.',
+      duplicate_title:
+        'Jede Seite braucht einen eigenen Titel, damit Suchmaschinen wissen, welche sie zeigen sollen.',
+      duplicate_description:
+        'Geben Sie jeder Seite eine eigene Beschreibung, die sagt, was darauf steht.',
+      short_title:
+        'Verwenden Sie 30 bis 60 Zeichen (auf Chinesisch etwa die Hälfte) mit den Wörtern, nach denen Menschen suchen.',
+      long_title:
+        'Suchergebnisse kürzen Titel nach etwa 60 Zeichen. Stellen Sie die wichtigen Wörter an den Anfang.',
+      short_description:
+        'Verwenden Sie 70 bis 160 Zeichen (auf Chinesisch etwa die Hälfte), die sagen, was die Seite bietet.',
+      long_description: 'Suchergebnisse kürzen Beschreibungen nach etwa 160 Zeichen.',
+      no_h1: 'Jede Seite sollte eine Hauptüberschrift (H1) haben, die sagt, worum es geht.',
+      many_h1:
+        'Behalten Sie eine Hauptüberschrift (H1) und machen Sie die anderen zu Zwischenüberschriften.',
+      missing_lang:
+        'Die Seite gibt ihre Sprache nicht an; das hilft Suchmaschinen, sie den richtigen Menschen zu zeigen.',
+      thin_content:
+        'Weniger als 200 Wörter. Seiten, die mehr erklären, ranken oft besser; ergänzen Sie Text, wo er den Lesern hilft.',
+      images_without_alt:
+        'Bilder brauchen eine kurze Beschreibung (Alt-Text) für Screenreader und die Bildersuche.',
+    },
   },
 };
