@@ -2,6 +2,23 @@ import type { BlogMessages } from './marketing-types.ts';
 
 export const blogEs: BlogMessages = {
   blog: {
+    faq6Q: '¿Puedo sugerir un tema?',
+    faq6A: 'Sí. Envíalo desde la página de Contacto y cuéntanos qué te ayudaría en tu aula.',
+    faq5Q: '¿Necesito una cuenta para leer el blog?',
+    faq5A:
+      'No. Todas las publicaciones son gratis, y puedes compartir el enlace de cualquiera con tus colegas y con las familias.',
+    faqTitle: 'Preguntas frecuentes',
+    faq1Q: '¿De qué trata el blog?',
+    faq1A:
+      'Planificación de clases, calificación y comentarios, trabajo con las familias, IA en el aula, estándares de Puerto Rico y gestión escolar. Elige un tema arriba para ver solo esas publicaciones.',
+    faq2Q: '¿Quién escribe las publicaciones?',
+    faq2A: 'El equipo de TeacherHubPro. Leemos y editamos cada publicación antes de publicarla.',
+    faq3Q: '¿Cómo recibo las nuevas publicaciones?',
+    faq3A:
+      'Usa los botones de abajo: síguenos en Feedly o LinkedIn, o pega el enlace del feed en cualquier app lectora de feeds.',
+    faq4Q: '¿Por qué hay menos publicaciones en mi idioma?',
+    faq4A:
+      'Cada publicación aparece en un idioma cuando su traducción está lista, así que por ahora algunos idiomas tienen menos.',
     nav: 'Blog',
     metaTitle: 'Blog de TeacherHubPro: ideas para maestros y familias',
     metaDescription:
@@ -38,6 +55,27 @@ export const blogEs: BlogMessages = {
       resource: 'Recurso gratuito',
     },
     resources: {
+      faq7Q: '¿Puedo sugerir un recurso?',
+      faq7A:
+        'Sí. Envía tu idea desde la página de Contacto y cuéntanos qué te ayudaría en tu aula.',
+      faq6Q: '¿Dónde encuentro más ideas?',
+      faq6A:
+        'Lee el blog para encontrar ideas prácticas sobre planificación, calificación y familias, o prueba las herramientas gratis: una calculadora de notas, un generador de grupos al azar y un creador de rúbricas.',
+      faqTitle: 'Preguntas frecuentes',
+      faq1Q: '¿Qué encuentro aquí?',
+      faq1A:
+        'Listas de verificación, plantillas y guías imprimibles para planificar clases, calificar, trabajar con las familias y dirigir un aula.',
+      faq2Q: '¿Necesito una cuenta?',
+      faq2A: 'No. Abre cualquier recurso y úsalo de inmediato, gratis.',
+      faq3Q: '¿Cómo imprimo uno?',
+      faq3A:
+        'Ábrelo y haz clic en “Imprimir o guardar como PDF”. Tu navegador te deja imprimirlo o guardar un PDF.',
+      faq4Q: '¿Puedo usarlos en mi escuela?',
+      faq4A:
+        'Sí. Úsalos en tu aula, compártelos con tus colegas o repártelos en una reunión de personal.',
+      faq5Q: '¿Por qué hay menos recursos en mi idioma?',
+      faq5A:
+        'Cada recurso aparece en un idioma cuando su traducción está lista, así que por ahora algunos idiomas tienen menos.',
       nav: 'Recursos gratuitos',
       title: 'Recursos gratuitos',
       intro: 'Listas de verificación, plantillas y guías para imprimir, gratis para maestros.',

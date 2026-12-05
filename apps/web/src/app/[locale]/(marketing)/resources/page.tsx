@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { BlogList } from '../../../../components/blog-views.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
-import { PageIntro } from '../../../../components/marketing-sections.tsx';
+import { Faq, PageIntro } from '../../../../components/marketing-sections.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -34,6 +34,13 @@ export default async function ResourcesPage(props: LocaleParams) {
           empty={t('blog.resources.empty')}
         />
       </section>
+      <Faq
+        title={t('blog.resources.faqTitle')}
+        items={(['1', '2', '3', '4', '5', '6', '7'] as const).map((n) => ({
+          q: t(`blog.resources.faq${n}Q`),
+          a: t(`blog.resources.faq${n}A`),
+        }))}
+      />
     </MarketingShell>
   );
 }

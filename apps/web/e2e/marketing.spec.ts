@@ -273,6 +273,24 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(leads).toContainText(`chat.${stamp}@school.edu`);
     await expect(leads).toContainText(t('marketing.leads.score_high'));
   });
+
+  test(`the free tools, blog and resources lists answer common questions (${locale})`, async ({
+    page,
+  }) => {
+    const t = createTranslator(locale);
+    const pages = [
+      { path: 'free-tools', title: 'marketing.freeTools.faqTitle', q: 'marketing.freeTools.faq2' },
+      { path: 'blog', title: 'blog.faqTitle', q: 'blog.faq3' },
+      { path: 'resources', title: 'blog.resources.faqTitle', q: 'blog.resources.faq3' },
+    ] as const;
+    for (const list of pages) {
+      await page.goto(`/${locale}/${list.path}`);
+      const faq = page.getByRole('region', { name: t(list.title) });
+      await faq.getByText(t(`${list.q}Q`)).click();
+      await expect(faq.getByText(t(`${list.q}A`))).toBeVisible();
+    }
+    expect(await axe(page)).toEqual([]);
+  });
 }
 
 test.describe('Google Workspace Marketplace badge', () => {

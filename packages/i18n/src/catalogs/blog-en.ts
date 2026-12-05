@@ -2,6 +2,23 @@
 
 export const blogEn = {
   blog: {
+    faq6Q: 'Can I suggest a topic?',
+    faq6A: 'Yes. Send it through the Contact page and tell us what would help in your classroom.',
+    faq5Q: 'Do I need an account to read the blog?',
+    faq5A:
+      'No. Every post is free to read, and you can share any post’s link with colleagues and families.',
+    faqTitle: 'Common questions',
+    faq1Q: 'What does the blog cover?',
+    faq1A:
+      'Lesson planning, grading and feedback, working with families, AI in the classroom, Puerto Rico standards and running a school. Pick a topic above to see only those posts.',
+    faq2Q: 'Who writes the posts?',
+    faq2A: 'The TeacherHubPro team. We read and edit every post before it goes up.',
+    faq3Q: 'How do I get new posts?',
+    faq3A:
+      'Use the buttons below: follow on Feedly or LinkedIn, or paste the feed link into any feed reader app.',
+    faq4Q: 'Why are there fewer posts in my language?',
+    faq4A:
+      'A post appears in each language once its translation is ready, so some languages have fewer posts for now.',
     nav: 'Blog',
     metaTitle: 'TeacherHubPro blog: ideas for teachers, schools and families',
     metaDescription:
@@ -38,6 +55,27 @@ export const blogEn = {
       resource: 'Free resource',
     },
     resources: {
+      faq7Q: 'Can I suggest a resource?',
+      faq7A:
+        'Yes. Send your idea through the Contact page and tell us what would help in your classroom.',
+      faq6Q: 'Where can I find more ideas?',
+      faq6A:
+        'Read the blog for practical ideas on lesson planning, grading and families, or try the free tools: a grade calculator, a random group maker and a rubric maker.',
+      faqTitle: 'Common questions',
+      faq1Q: 'What can I find here?',
+      faq1A:
+        'Printable checklists, templates and guides for lesson planning, grading, families and running a classroom.',
+      faq2Q: 'Do I need an account?',
+      faq2A: 'No. Open any resource and use it right away, for free.',
+      faq3Q: 'How do I print one?',
+      faq3A:
+        'Open it and click “Print or save as PDF”. Your browser then lets you print it or save a PDF.',
+      faq4Q: 'Can I use them with my school?',
+      faq4A:
+        'Yes. Use them in your classroom, share them with colleagues or hand them out at a staff meeting.',
+      faq5Q: 'Why are there fewer resources in my language?',
+      faq5A:
+        'A resource appears in each language once its translation is ready, so some languages have fewer for now.',
       nav: 'Free resources',
       title: 'Free resources',
       intro: 'Printable checklists, templates and guides for teachers, free to use.',

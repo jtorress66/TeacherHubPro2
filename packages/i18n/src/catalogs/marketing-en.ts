@@ -82,6 +82,18 @@ export const marketingEn = {
       ctaText: 'Set up a class in minutes and let the AI draft your next week.',
     },
     freeTools: {
+      faq1Q: 'Are these tools really free?',
+      faq1A:
+        'Yes. Use the grade calculator, group maker and name picker, and rubric maker as often as you like, with no account and no trial.',
+      faq2Q: 'Do you save what I type?',
+      faq2A:
+        'No. Each tool runs in your browser, so names, scores and rubric text never reach us. When you close the page it is gone, so print or copy what you want to keep.',
+      faq3Q: 'Can I use them with my class?',
+      faq3A:
+        'Yes. Pick names or make groups on the board, print a rubric to hand out, or check a weighted grade during a parent meeting.',
+      faq4Q: 'What does TeacherHubPro add?',
+      faq4A:
+        'The full workspace keeps your classes, gradebook, attendance and report cards together, and its AI drafts lesson plans, worksheets and quizzes for you to review. Start a free trial to try it.',
       metaTitle: 'Free teacher tools: grades, groups and rubrics',
       metaDescription:
         'Free tools for teachers, no sign-up: a weighted grade calculator, a random group maker and name picker, and a printable rubric maker.',
@@ -149,7 +161,7 @@ export const marketingEn = {
       copied: 'Copied.',
       rubricCta:
         'TeacherHubPro drafts rubrics with AI, saves them and uses them when grading essays.',
-      faqTitle: 'Questions teachers ask',
+      faqTitle: 'Common questions',
       relatedTitle: 'More free tools for teachers',
       gradeFaq1Q: 'How is a weighted grade calculated?',
       gradeFaq1A:

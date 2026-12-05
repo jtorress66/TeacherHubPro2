@@ -79,6 +79,16 @@ export const marketingZh: MarketingMessages = {
       ctaText: '几分钟内设置好一个班级，让 AI 为您起草下周的内容。',
     },
     freeTools: {
+      faq1Q: '这些工具真的免费吗？',
+      faq1A: '是的。成绩计算器、随机分组工具和评分量规制作器都可以随意使用，无需账户，也无需试用。',
+      faq2Q: '你们会保存我输入的内容吗？',
+      faq2A:
+        '不会。每个工具都在您的浏览器中运行，姓名、分数和量规文字都不会发送给我们。关闭页面后内容即被清除，请打印或复制您想保留的内容。',
+      faq3Q: '可以在课堂上使用吗？',
+      faq3A: '可以。在白板上点名或分组，打印评分量规发给学生，或在家长会上计算加权成绩。',
+      faq4Q: 'TeacherHubPro 还提供什么？',
+      faq4A:
+        '完整的工作空间把班级、成绩册、考勤和成绩单放在一起，AI 还会起草教案、练习单和测验供您审阅。开始免费试用即可体验。',
       metaTitle: '免费教师工具：成绩计算器、分组工具和评分量规',
       metaDescription:
         '免费教师工具，无需注册：加权成绩计算器、随机分组与点名工具，以及可打印的评分量规制作器。',
@@ -139,7 +149,7 @@ export const marketingZh: MarketingMessages = {
       copy: '复制为文本',
       copied: '已复制。',
       rubricCta: 'TeacherHubPro 可用 AI 起草量规、保存它们，并在批改作文时使用。',
-      faqTitle: '教师常见问题',
+      faqTitle: '常见问题',
       relatedTitle: '更多教师免费工具',
       gradeFaq1Q: '加权成绩是怎么计算的？',
       gradeFaq1A:

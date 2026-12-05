@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { FreeToolList } from '../../../../components/free-tool-list.tsx';
-import { PageIntro, TrialCta } from '../../../../components/marketing-sections.tsx';
+import { Faq, PageIntro, TrialCta } from '../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -26,6 +26,13 @@ export default async function FreeToolsPage(props: LocaleParams) {
         <p className="notice">{t('marketing.freeTools.privacy')}</p>
         <FreeToolList locale={locale} level="h2" />
       </section>
+      <Faq
+        title={t('marketing.freeTools.faqTitle')}
+        items={(['1', '2', '3', '4'] as const).map((n) => ({
+          q: t(`marketing.freeTools.faq${n}Q`),
+          a: t(`marketing.freeTools.faq${n}A`),
+        }))}
+      />
       <TrialCta locale={locale} />
     </MarketingShell>
   );

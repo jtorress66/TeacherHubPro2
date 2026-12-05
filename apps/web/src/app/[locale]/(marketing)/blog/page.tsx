@@ -3,7 +3,7 @@ import { createTranslator } from '@thp/i18n';
 import { BlogFollow } from '../../../../components/blog-follow.tsx';
 import { BlogList, BlogTopics } from '../../../../components/blog-views.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
-import { PageIntro } from '../../../../components/marketing-sections.tsx';
+import { Faq, PageIntro } from '../../../../components/marketing-sections.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { blogFeedUrl } from '../../../../server/blog.ts';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
@@ -35,6 +35,13 @@ export default async function BlogPage(props: LocaleParams) {
         <BlogTopics locale={locale} current={null} />
         <BlogList locale={locale} items={items.ok ? items.value : []} level="h2" />
       </section>
+      <Faq
+        title={t('blog.faqTitle')}
+        items={(['1', '2', '3', '4', '5', '6'] as const).map((n) => ({
+          q: t(`blog.faq${n}Q`),
+          a: t(`blog.faq${n}A`),
+        }))}
+      />
       <BlogFollow locale={locale} feedUrl={blogFeedUrl(app.appUrl, locale)} />
     </MarketingShell>
   );

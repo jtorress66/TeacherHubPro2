@@ -90,6 +90,18 @@ export const marketingPt: MarketingMessages = {
         'Configure uma turma em minutos e deixe a IA fazer o rascunho da sua próxima semana.',
     },
     freeTools: {
+      faq1Q: 'Essas ferramentas são mesmo gratuitas?',
+      faq1A:
+        'Sim. Use a calculadora de notas, o gerador de grupos aleatórios e o criador de rubricas quantas vezes quiser, sem conta e sem período de teste.',
+      faq2Q: 'Vocês guardam o que eu digito?',
+      faq2A:
+        'Não. Cada ferramenta funciona no seu navegador, então nomes, notas e textos de rubricas nunca chegam até nós. Ao fechar a página, tudo é apagado; imprima ou copie o que quiser guardar.',
+      faq3Q: 'Posso usá-las com a minha turma?',
+      faq3A:
+        'Sim. Sorteie nomes ou forme grupos no quadro, imprima uma rubrica para distribuir ou calcule uma nota ponderada numa reunião com os pais.',
+      faq4Q: 'O que o TeacherHubPro acrescenta?',
+      faq4A:
+        'O espaço de trabalho completo reúne suas turmas, o diário de notas, a frequência e os boletins, e a IA dele redige planos de aula, fichas de exercícios e testes para você revisar. Comece um teste grátis para conhecer.',
       metaTitle: 'Ferramentas grátis: notas, grupos e rubricas',
       metaDescription:
         'Ferramentas grátis para professores, sem cadastro: média ponderada, grupos aleatórios, sorteio de nomes e criador de rubricas para imprimir.',
@@ -157,7 +169,7 @@ export const marketingPt: MarketingMessages = {
       copy: 'Copiar como texto',
       copied: 'Copiado.',
       rubricCta: 'O TeacherHubPro cria rubricas com IA, salva e usa na correção de redações.',
-      faqTitle: 'Perguntas dos professores',
+      faqTitle: 'Perguntas frequentes',
       relatedTitle: 'Mais ferramentas grátis para professores',
       gradeFaq1Q: 'Como se calcula uma média ponderada?',
       gradeFaq1A:

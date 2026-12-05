@@ -2,6 +2,23 @@ import type { BlogMessages } from './marketing-types.ts';
 
 export const blogIt: BlogMessages = {
   blog: {
+    faq6Q: 'Posso suggerire un argomento?',
+    faq6A: 'Sì. Invialo dalla pagina Contatti e raccontaci cosa ti aiuterebbe in classe.',
+    faq5Q: 'Serve un account per leggere il blog?',
+    faq5A:
+      'No. Tutti gli articoli sono gratuiti e puoi condividere il link di qualsiasi articolo con colleghi e famiglie.',
+    faqTitle: 'Domande frequenti',
+    faq1Q: 'Di cosa parla il blog?',
+    faq1A:
+      'Di programmazione delle lezioni, valutazione e feedback, rapporto con le famiglie, IA in classe, standard di Porto Rico e gestione della scuola. Scegli un tema qui sopra per vedere solo quegli articoli.',
+    faq2Q: 'Chi scrive gli articoli?',
+    faq2A: 'Il team di TeacherHubPro. Leggiamo e correggiamo ogni articolo prima di pubblicarlo.',
+    faq3Q: 'Come ricevo i nuovi articoli?',
+    faq3A:
+      'Usa i pulsanti qui sotto: seguici su Feedly o LinkedIn, oppure incolla il link del feed in qualsiasi app per leggere i feed.',
+    faq4Q: 'Perché ci sono meno articoli nella mia lingua?',
+    faq4A:
+      'Un articolo appare in ogni lingua quando la sua traduzione è pronta, quindi per ora alcune lingue ne hanno meno.',
     nav: 'Blog',
     metaTitle: 'Blog di TeacherHubPro: idee per docenti e famiglie',
     metaDescription:
@@ -38,6 +55,27 @@ export const blogIt: BlogMessages = {
       resource: 'Risorsa gratuita',
     },
     resources: {
+      faq7Q: 'Posso suggerire una risorsa?',
+      faq7A:
+        'Sì. Invia la tua idea dalla pagina Contatti e raccontaci cosa ti aiuterebbe in classe.',
+      faq6Q: 'Dove trovo altre idee?',
+      faq6A:
+        'Leggi il blog per idee pratiche su programmazione delle lezioni, valutazione e famiglie, oppure prova gli strumenti gratuiti: un calcolatore di voti, un generatore di gruppi casuali e un creatore di rubriche.',
+      faqTitle: 'Domande frequenti',
+      faq1Q: 'Cosa trovo qui?',
+      faq1A:
+        'Liste di controllo, modelli e guide da stampare per programmare le lezioni, valutare, lavorare con le famiglie e gestire una classe.',
+      faq2Q: 'Serve un account?',
+      faq2A: 'No. Apri qualsiasi risorsa e usala subito, gratis.',
+      faq3Q: 'Come ne stampo una?',
+      faq3A:
+        'Aprila e fai clic su «Stampa o salva come PDF». Il browser ti permette poi di stamparla o di salvare un PDF.',
+      faq4Q: 'Posso usarle nella mia scuola?',
+      faq4A:
+        'Sì. Usale in classe, condividile con i colleghi o distribuiscile durante una riunione del personale.',
+      faq5Q: 'Perché ci sono meno risorse nella mia lingua?',
+      faq5A:
+        'Una risorsa appare in ogni lingua quando la sua traduzione è pronta, quindi per ora alcune lingue ne hanno meno.',
       nav: 'Risorse gratuite',
       title: 'Risorse gratuite',
       intro: 'Liste di controllo, modelli e guide da stampare, gratis per gli insegnanti.',

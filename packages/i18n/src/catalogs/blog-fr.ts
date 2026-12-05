@@ -2,6 +2,24 @@ import type { BlogMessages } from './marketing-types.ts';
 
 export const blogFr: BlogMessages = {
   blog: {
+    faq6Q: 'Puis-je proposer un sujet ?',
+    faq6A: 'Oui. Envoyez-le depuis la page Contact et dites-nous ce qui vous aiderait en classe.',
+    faq5Q: 'Faut-il un compte pour lire le blog ?',
+    faq5A:
+      'Non. Tous les articles sont gratuits, et vous pouvez partager le lien de n’importe quel article avec vos collègues et les familles.',
+    faqTitle: 'Questions fréquentes',
+    faq1Q: 'De quoi parle le blog ?',
+    faq1A:
+      'Préparation des cours, évaluation et retours, relations avec les familles, IA en classe, normes de Porto Rico et direction d’établissement. Choisissez un thème ci-dessus pour ne voir que ces articles.',
+    faq2Q: 'Qui écrit les articles ?',
+    faq2A:
+      'L’équipe TeacherHubPro. Nous relisons et corrigeons chaque article avant sa publication.',
+    faq3Q: 'Comment recevoir les nouveaux articles ?',
+    faq3A:
+      'Utilisez les boutons ci-dessous : suivez-nous sur Feedly ou LinkedIn, ou collez le lien du flux dans n’importe quelle application de lecture de flux.',
+    faq4Q: 'Pourquoi y a-t-il moins d’articles dans ma langue ?',
+    faq4A:
+      'Un article paraît dans chaque langue dès que sa traduction est prête ; certaines langues en comptent donc moins pour l’instant.',
     nav: 'Blog',
     metaTitle: 'Blog TeacherHubPro : idées pour enseignants et familles',
     metaDescription:
@@ -39,6 +57,27 @@ export const blogFr: BlogMessages = {
       resource: 'Ressource gratuite',
     },
     resources: {
+      faq7Q: 'Puis-je proposer une ressource ?',
+      faq7A:
+        'Oui. Envoyez votre idée depuis la page Contact et dites-nous ce qui vous aiderait en classe.',
+      faq6Q: 'Où trouver d’autres idées ?',
+      faq6A:
+        'Lisez le blog pour des idées pratiques sur la préparation des cours, l’évaluation et les familles, ou essayez les outils gratuits : un calculateur de notes, un générateur de groupes aléatoires et un créateur de grilles d’évaluation.',
+      faqTitle: 'Questions fréquentes',
+      faq1Q: 'Que trouve-t-on ici ?',
+      faq1A:
+        'Des listes de contrôle, des modèles et des guides à imprimer pour préparer les cours, évaluer, travailler avec les familles et gérer une classe.',
+      faq2Q: 'Faut-il un compte ?',
+      faq2A: 'Non. Ouvrez n’importe quelle ressource et utilisez-la tout de suite, gratuitement.',
+      faq3Q: 'Comment en imprimer une ?',
+      faq3A:
+        'Ouvrez-la et cliquez sur « Imprimer ou enregistrer en PDF ». Votre navigateur vous permet alors de l’imprimer ou d’enregistrer un PDF.',
+      faq4Q: 'Puis-je les utiliser dans mon école ?',
+      faq4A:
+        'Oui. Utilisez-les en classe, partagez-les avec vos collègues ou distribuez-les lors d’une réunion d’équipe.',
+      faq5Q: 'Pourquoi y a-t-il moins de ressources dans ma langue ?',
+      faq5A:
+        'Une ressource paraît dans chaque langue dès que sa traduction est prête ; certaines langues en comptent donc moins pour l’instant.',
       nav: 'Ressources gratuites',
       title: 'Ressources gratuites',
       intro: 'Listes de contrôle, modèles et guides à imprimer, gratuits pour les enseignants.',

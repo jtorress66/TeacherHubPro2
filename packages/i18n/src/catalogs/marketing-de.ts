@@ -92,6 +92,18 @@ export const marketingDe: MarketingMessages = {
         'Richten Sie in wenigen Minuten eine Klasse ein und lassen Sie die KI Ihre nächste Woche entwerfen.',
     },
     freeTools: {
+      faq1Q: 'Sind diese Werkzeuge wirklich kostenlos?',
+      faq1A:
+        'Ja. Nutzen Sie den Notenrechner, den Zufallsgruppen-Generator und das Werkzeug „Bewertungsraster erstellen“ so oft Sie möchten, ohne Konto und ohne Testphase.',
+      faq2Q: 'Speichern Sie, was ich eingebe?',
+      faq2A:
+        'Nein. Jedes Werkzeug läuft in Ihrem Browser, deshalb erreichen uns Namen, Noten und Rastertexte nie. Wenn Sie die Seite schließen, ist alles weg; drucken oder kopieren Sie also, was Sie behalten möchten.',
+      faq3Q: 'Kann ich sie mit meiner Klasse nutzen?',
+      faq3A:
+        'Ja. Losen Sie Namen aus oder bilden Sie Gruppen an der Tafel, drucken Sie ein Raster zum Austeilen oder prüfen Sie eine gewichtete Note während eines Elterngesprächs.',
+      faq4Q: 'Was bietet TeacherHubPro zusätzlich?',
+      faq4A:
+        'Der vollständige Arbeitsbereich bündelt Ihre Klassen, das Notenbuch, die Anwesenheit und die Zeugnisse, und seine KI entwirft Unterrichtspläne, Arbeitsblätter und Quizze, die Sie prüfen. Starten Sie eine kostenlose Testphase, um ihn auszuprobieren.',
       metaTitle: 'Kostenlose Tools: Noten, Gruppen, Raster',
       metaDescription:
         'Kostenlose Tools für Lehrkräfte, ohne Anmeldung: Rechner für gewichtete Noten, Zufallsgruppen, Namensauswahl und druckbare Bewertungsraster.',
@@ -160,7 +172,7 @@ export const marketingDe: MarketingMessages = {
       copied: 'Kopiert.',
       rubricCta:
         'TeacherHubPro entwirft Bewertungsraster mit KI, speichert sie und nutzt sie beim Bewerten von Aufsätzen.',
-      faqTitle: 'Fragen von Lehrkräften',
+      faqTitle: 'Häufige Fragen',
       relatedTitle: 'Weitere kostenlose Tools für Lehrkräfte',
       gradeFaq1Q: 'Wie wird eine gewichtete Note berechnet?',
       gradeFaq1A:
