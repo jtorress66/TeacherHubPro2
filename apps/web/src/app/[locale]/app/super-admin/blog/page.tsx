@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import {
@@ -142,6 +143,52 @@ function PostLink(props: { readonly locale: Locale; readonly post: BlogPost }) {
   );
 }
 
+/** Which public page each group of posts goes to, in the order the editor shows them. */
+const groups = [
+  { kind: 'article', name: 'blog.admin.articles', hint: 'blog.admin.articlesHint' },
+  { kind: 'resource', name: 'blog.admin.resources', hint: 'blog.admin.resourcesHint' },
+] as const;
+
+/**
+ * Posts split into blog posts and free resources, each group under a heading that says which
+ * public page it goes to and how many it holds.
+ */
+function PostGroups(props: {
+  readonly locale: Locale;
+  readonly id: string;
+  readonly heading: 'h3' | 'h4';
+  readonly posts: readonly BlogPost[];
+  readonly renderPost: (post: BlogPost) => ReactNode;
+}) {
+  const t = createTranslator(props.locale);
+  const Heading = props.heading;
+  return (
+    <>
+      {groups.map((group) => {
+        const posts = props.posts.filter((post) => post.kind === group.kind);
+        const headingId = `${props.id}-${group.kind}`;
+        return (
+          <section key={group.kind} className="stack" aria-labelledby={headingId}>
+            <Heading id={headingId}>
+              {t('blog.admin.groupCount', { group: t(group.name), count: posts.length })}
+            </Heading>
+            <p className="hint">{t(group.hint)}</p>
+            {posts.length === 0 ? (
+              <p className="muted">{t('blog.admin.groupNone')}</p>
+            ) : (
+              <ul className="list" aria-label={t(group.name)}>
+                {posts.map((post) => (
+                  <li key={post.id}>{props.renderPost(post)}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
 /** The content plan, the assistant's drafts waiting for review, and what goes out when. */
 async function ContentPlan(props: {
   readonly locale: Locale;
@@ -179,17 +226,18 @@ async function ContentPlan(props: {
         {waiting.length === 0 ? (
           <p className="muted">{t('blog.plan.waitingNone')}</p>
         ) : (
-          <ul className="list">
-            {waiting.map((post) => (
-              <li key={post.id}>
+          <PostGroups
+            locale={locale}
+            id="waiting"
+            heading="h4"
+            posts={waiting}
+            renderPost={(post) => (
+              <>
                 <PostLink locale={locale} post={post} />{' '}
                 <span className="hint">{t(`blog.categories.${post.category}`)}</span>
-                {post.kind === 'resource' ? (
-                  <span className="badge">{t('blog.kinds.resource')}</span>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+              </>
+            )}
+          />
         )}
       </section>
       <section className="stack" aria-labelledby="schedule-heading">
@@ -236,30 +284,34 @@ export default async function BlogPostsPage(props: Props) {
         language={search.version}
       />
       <NewBlogPostForm locale={locale} />
-      {posts.value.length === 0 ? (
-        <p className="muted">{t('blog.admin.none')}</p>
-      ) : (
-        <ul className="list" aria-label={t('blog.admin.title')}>
-          {posts.value.map((post) => (
-            <li key={post.id}>
-              <PostLink locale={locale} post={post} />{' '}
-              <span className="hint">{t(`blog.categories.${post.category}`)}</span>{' '}
-              {post.kind === 'resource' ? (
-                <span className="badge">{t('blog.kinds.resource')}</span>
-              ) : null}{' '}
-              {post.origin === 'assistant' ? (
-                <span className="badge">{t('blog.plan.assistantDraft')}</span>
-              ) : null}{' '}
-              {post.translations.map((translation) => (
-                <span key={translation.locale} className="badge">
-                  {localeInfo[translation.locale].nativeName}:{' '}
-                  {t(`blog.admin.status_${translation.status}`)}
-                </span>
-              ))}
-            </li>
-          ))}
-        </ul>
-      )}
+      <section className="stack" aria-labelledby="all-posts-heading">
+        <h2 id="all-posts-heading">{t('blog.admin.allPosts')}</h2>
+        {posts.value.length === 0 ? (
+          <p className="muted">{t('blog.admin.none')}</p>
+        ) : (
+          <PostGroups
+            locale={locale}
+            id="all-posts"
+            heading="h3"
+            posts={posts.value}
+            renderPost={(post) => (
+              <>
+                <PostLink locale={locale} post={post} />{' '}
+                <span className="hint">{t(`blog.categories.${post.category}`)}</span>{' '}
+                {post.origin === 'assistant' ? (
+                  <span className="badge">{t('blog.plan.assistantDraft')}</span>
+                ) : null}{' '}
+                {post.translations.map((translation) => (
+                  <span key={translation.locale} className="badge">
+                    {localeInfo[translation.locale].nativeName}:{' '}
+                    {t(`blog.admin.status_${translation.status}`)}
+                  </span>
+                ))}
+              </>
+            )}
+          />
+        )}
+      </section>
     </section>
   );
 }

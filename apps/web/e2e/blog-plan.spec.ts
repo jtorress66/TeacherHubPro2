@@ -51,9 +51,17 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await expect(waiting.getByRole('status')).toBeVisible();
       await expect(waiting.getByRole('link')).toHaveCount(2, workerRound);
       await expect(waiting.getByRole('status')).toHaveCount(0, workerRound);
+      // Blog posts and free resources wait in groups of their own.
       await expect(
-        waiting.getByRole('listitem').filter({ hasText: /^Local resource/u }),
-      ).toContainText(t('blog.kinds.resource'));
+        waiting
+          .getByRole('list', { name: t('blog.admin.resources') })
+          .getByRole('link', { name: /^Local resource/u }),
+      ).toBeVisible();
+      await expect(
+        waiting
+          .getByRole('list', { name: t('blog.admin.articles') })
+          .getByRole('link', { name: /^Local topic/u }),
+      ).toBeVisible();
       await waiting.getByRole('link', { name: /^Local topic/u }).click();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Local topic/u, {
         timeout: 15_000,

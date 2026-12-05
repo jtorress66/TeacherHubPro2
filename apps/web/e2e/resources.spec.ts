@@ -64,15 +64,15 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       page.getByRole('status').filter({ hasText: t('blog.admin.publishedNotice') }),
     ).toBeVisible();
 
-    // The editors' list marks it as a free resource.
+    // The editors' list keeps it with the free resources, apart from the blog posts.
     await page.goto(`/${locale}/app/super-admin/blog`);
+    const allPosts = page.getByRole('region', { name: t('blog.admin.allPosts') });
     await expect(
-      page
-        .getByRole('list', { name: t('blog.admin.title') })
-        .getByRole('listitem')
-        .filter({ hasText: title })
-        .getByText(t('blog.kinds.resource')),
+      allPosts.getByRole('list', { name: t('blog.admin.resources') }).getByText(title),
     ).toBeVisible();
+    await expect(
+      allPosts.getByRole('list', { name: t('blog.admin.articles') }).getByText(title),
+    ).toHaveCount(0);
 
     // Readers find it from the footer, under Free resources, and not on the blog.
     await page.goto(`/${locale}`);
