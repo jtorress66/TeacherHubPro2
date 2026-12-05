@@ -26,6 +26,22 @@ describe('SignUp', () => {
     expect(sessionToken).toMatch(/^token-/);
   });
 
+  it('adds the new teacher to the leads as a sign-up', async () => {
+    const world = makeWorld();
+    await signedUp(world);
+
+    const leads = await world.leads.search({ limit: 10 });
+    expect(leads).toHaveLength(1);
+    expect(leads[0]).toMatchObject({
+      name: 'Ana López',
+      email: 'ana@school.edu',
+      source: 'signup',
+      locale: 'es',
+      status: 'new',
+      createdAt: world.clock.now(),
+    });
+  });
+
   it('uses the language of the page the teacher signed up on', async () => {
     const { user } = await signedUp(makeWorld());
     expect(user.language).toBe('es');

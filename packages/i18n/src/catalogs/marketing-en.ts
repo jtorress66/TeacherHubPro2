@@ -893,6 +893,7 @@ export const marketingEn = {
       score_low: 'Low',
       source_chat: 'Chat',
       source_contact: 'Contact form',
+      source_signup: 'Sign-up',
       status_new: 'New',
       status_contacted: 'Contacted',
       status_closed: 'Closed',

@@ -804,6 +804,7 @@ export const marketingZh: MarketingMessages = {
       score_low: '低',
       source_chat: '聊天',
       source_contact: '联系表单',
+      source_signup: '注册',
       status_new: '新',
       status_contacted: '已联系',
       status_closed: '已关闭',

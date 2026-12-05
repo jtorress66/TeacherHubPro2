@@ -951,6 +951,7 @@ export const marketingFr: MarketingMessages = {
       score_low: 'Faible',
       source_chat: 'Chat',
       source_contact: 'Formulaire de contact',
+      source_signup: 'Inscription',
       status_new: 'Nouveau',
       status_contacted: 'Contacté',
       status_closed: 'Clôturé',

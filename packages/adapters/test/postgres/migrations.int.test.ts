@@ -4,6 +4,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { createLessonPlan, isSessionActive, type UserId } from '@thp/domain';
 import { migrateDown, migrateToLatest } from '../../src/postgres/index.ts';
 import { migrationProvider } from '../../src/postgres/migrations/index.ts';
+import { PostgresLeadRepository } from '../../src/postgres/repositories/postgres-marketing-repositories.ts';
 import { PostgresMicrosoftConnectionRepository } from '../../src/postgres/repositories/postgres-assignment-repositories.ts';
 import { PostgresAuditLog } from '../../src/postgres/repositories/postgres-hardening.ts';
 import { PostgresLessonPlanRepository } from '../../src/postgres/repositories/postgres-lesson-plan-repository.ts';
@@ -125,6 +126,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0058_signup_leads',
           '0057_site_audits',
           '0056_seo_reports',
           '0055_blog_resources',
@@ -248,10 +250,52 @@ describe('migrations', () => {
           '0055_blog_resources',
           '0056_seo_reports',
           '0057_site_audits',
+          '0058_signup_leads',
         ],
       },
     });
     expect(await tableNames()).toHaveLength(83);
+  });
+
+  it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {
+    const migrator = new Migrator({ db, provider: migrationProvider });
+    await truncateAll(db);
+    expect((await migrator.migrateTo('0057_site_audits')).error).toBeUndefined();
+    await sql`INSERT INTO schools (id, name) VALUES (${schoolA}, 'My School')`.execute(db);
+    await oldUser('owner', 'mia@longview.org', 'teacher');
+    await oldUser('invited', 'invited@longview.org', 'teacher');
+    await oldUser('visitor', 'teacher-x@sample.invalid', 'teacher');
+    await sql`UPDATE users SET name = 'Mia Homan', language = 'es', created_at = '2026-12-04T17:00:00Z'
+              WHERE id = 'owner'`.execute(db);
+    const owns = (id: string, userId: string) =>
+      sql`INSERT INTO subscriptions (id, school_id, owner_id, plan_id, quantity, status, trial_ends_at)
+          VALUES (${id}, ${schoolA}, ${userId}, 'individual_monthly', 1, 'trialing', now())`.execute(
+        db,
+      );
+    await owns('sub-owner', 'owner');
+    await owns('sub-visitor', 'visitor');
+
+    expect((await migrateToLatest(db)).ok).toBe(true);
+    const leads = await new PostgresLeadRepository(db).search({ limit: 10 });
+    expect(leads).toEqual([
+      {
+        id: 'signup-owner',
+        name: 'Mia Homan',
+        email: 'mia@longview.org',
+        organization: null,
+        role: 'teacher',
+        phone: null,
+        interest: 'trial',
+        source: 'signup',
+        message: null,
+        locale: 'es',
+        page: null,
+        score: 'medium',
+        status: 'new',
+        createdAt: new Date('2026-12-04T17:00:00Z'),
+      },
+    ]);
+    await truncateAll(db);
   });
 
   it('turns plans saved before step 8 into valid plans of their kind', async () => {

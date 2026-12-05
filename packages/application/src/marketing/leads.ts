@@ -1,5 +1,6 @@
 import {
   createLead,
+  signupLead,
   ok,
   type Lead,
   type LeadId,
@@ -108,4 +109,22 @@ export class UpdateLeadStatus {
     await this.deps.leads.save(updated);
     return ok(updated);
   }
+}
+
+export interface SignupLeadDeps {
+  readonly leads: LeadRepository;
+  readonly ids: IdGenerator;
+  readonly clock: Clock;
+}
+
+/** Keeps a teacher who just made an account as a sign-up lead, for the team to follow up. */
+export async function recordSignupLead(deps: SignupLeadDeps, user: User): Promise<void> {
+  const lead = signupLead({
+    id: deps.ids.next() as LeadId,
+    name: user.name,
+    email: user.email,
+    locale: user.language,
+    now: deps.clock.now(),
+  });
+  if (lead.ok) await deps.leads.save(lead.value);
 }

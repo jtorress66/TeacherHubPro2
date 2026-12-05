@@ -3,7 +3,8 @@ import type { LeadId } from '../shared/ids.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 
-export const leadSources = ['chat', 'contact'] as const;
+/** Where a lead came from: the chatbot, the contact form, or a new account. */
+export const leadSources = ['chat', 'contact', 'signup'] as const;
 export type LeadSource = (typeof leadSources)[number];
 
 export const leadScores = ['high', 'medium', 'low'] as const;
@@ -35,7 +36,7 @@ export const visitorInterests = [
   'other',
 ] as const;
 
-/** A prospective customer from the chatbot or the contact form, for the team to follow up. */
+/** A prospective customer from the chatbot, the contact form or a new account, for the team to follow up. */
 export interface Lead {
   readonly id: LeadId;
   readonly name: string;
@@ -121,5 +122,25 @@ export function createLead(input: LeadInput): Result<Lead, ValidationError> {
     score: scoreLead({ role: role.value, interest: interest.value, email: email.value }),
     status: 'new',
     createdAt: input.now,
+  });
+}
+
+/** A teacher who just made an account (a 7-day trial), kept as a lead for the team to follow up. */
+export function signupLead(input: {
+  readonly id: LeadId;
+  readonly name: string;
+  readonly email: string;
+  readonly locale: string;
+  readonly now: Date;
+}): Result<Lead, ValidationError> {
+  return createLead({
+    ...input,
+    organization: null,
+    role: 'teacher',
+    phone: null,
+    interest: 'trial',
+    source: 'signup',
+    message: null,
+    page: null,
   });
 }

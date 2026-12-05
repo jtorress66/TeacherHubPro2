@@ -115,7 +115,8 @@ describe('StartSampleSchool', () => {
     });
     expect(await world.sampleSchools.find(started.school.id)).toEqual(started.sample);
     const classes = await new ListClasses(world).execute({ actor: started.user });
-    expect(classes.map((c) => [c.name, c.sample])).toEqual([[sampleText.className, true]]);
+    expect(classes.map((c) => [c.name, c.sample])).toEqual([[sampleText.className, true]]); // A made-up visitor teacher is not a lead.
+    expect(await world.leads.search({ limit: 10 })).toEqual([]);
   });
 
   it('signs the visitor in until the sample school ends, with AI tools open', async () => {
