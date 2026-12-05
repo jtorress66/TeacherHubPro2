@@ -69,5 +69,94 @@ export const businessIt: BusinessMessages = {
       'Ricerche nelle posizioni da 8 a 20: un titolo più chiaro, una descrizione migliore o qualche parola utile in più nella pagina possono portarle in prima pagina o farle salire.',
     nothing: 'Ancora niente.',
     noPositions: 'Bing non fornisce ancora le posizioni qui.',
+    audit: {
+      title: 'Controllo del sito',
+      intro:
+        'Una volta alla settimana l’assistente legge ogni pagina della mappa del sito, come fanno i motori di ricerca, ed elenca cosa correggere. Controlla anche quanto velocemente si caricano le pagine principali su un telefono.',
+      run: 'Controlla ora',
+      started: 'Richiesto. Il controllo inizia entro un minuto e dura qualche minuto.',
+      running: 'Il controllo è in corso. Questa pagina si aggiorna da sola.',
+      never:
+        'Nessun controllo ancora. Il primo parte dopo le 5:00 (ora di Porto Rico), oppure premi Controlla ora.',
+      sampleNote:
+        'Pagine e velocità inventate per i test: questa copia dell’app non legge il sito reale.',
+      checked: 'Controllato {time} · Pagine controllate: {count}',
+      sitemapFailed:
+        'Non è stato possibile leggere la mappa del sito, quindi nessuna pagina è stata controllata. Il prossimo controllo riproverà, oppure premi Controlla ora.',
+      problems: 'Problemi trovati',
+      none: 'Nessun problema trovato nelle pagine.',
+      pageCount: 'Pagine: {count}',
+      more: 'E altre {count}.',
+      speedTitle: 'Velocità su telefono',
+      speedHint:
+        'Da PageSpeed Insights di Google. Un punteggio di 90 o più è buono; il contenuto principale dovrebbe comparire entro 2,5 secondi e lo spostamento del layout restare sotto 0,1.',
+      performance: 'Punteggio di velocità',
+      seoScore: 'Punteggio SEO',
+      lcp: 'Compare il contenuto principale',
+      cls: 'Spostamento del layout',
+      seconds: '{seconds} s',
+      notChecked: 'Non controllata',
+      speedError_not_connected:
+        'Non collegato: aggiungi una chiave PageSpeed Insights (PAGESPEED_API_KEY) al worker su Render per controllare la velocità.',
+      speedError_unauthorized:
+        'Google ha rifiutato la chiave PageSpeed. Verifica che l’API PageSpeed Insights sia attivata per questa chiave.',
+      speedError_not_found: 'Google non è riuscito a controllare queste pagine.',
+      speedError_unavailable:
+        'PageSpeed Insights non ha risposto. Il prossimo controllo riproverà.',
+    },
+    issues: {
+      unreachable: 'Non caricata',
+      error_status: 'Pagina di errore (come 404)',
+      noindex: 'Nascosta ai motori di ricerca',
+      redirected: 'L’indirizzo della mappa del sito reindirizza',
+      canonical_elsewhere: 'Indica ai motori di ricerca un altro indirizzo',
+      missing_title: 'Nessun titolo',
+      missing_description: 'Nessuna descrizione',
+      duplicate_title: 'Stesso titolo di un’altra pagina',
+      duplicate_description: 'Stessa descrizione di un’altra pagina',
+      short_title: 'Titolo troppo corto',
+      long_title: 'Titolo troppo lungo',
+      short_description: 'Descrizione troppo corta',
+      long_description: 'Descrizione troppo lunga',
+      no_h1: 'Nessun titolo principale',
+      many_h1: 'Più di un titolo principale',
+      missing_lang: 'Lingua non indicata',
+      thin_content: 'Poco testo',
+      images_without_alt: 'Immagini senza descrizione',
+    },
+    fixes: {
+      unreachable:
+        'L’indirizzo non ha risposto. Aprilo per controllare; potrebbe essere stato un breve disservizio.',
+      error_status:
+        'La mappa del sito contiene un indirizzo che risponde con un errore. Ripristina la pagina o toglila dalla mappa del sito.',
+      noindex:
+        'La pagina chiede ai motori di ricerca di non mostrarla. Va bene per le pagine private, ma non per una pagina pubblica.',
+      redirected:
+        'La mappa del sito dovrebbe contenere l’indirizzo finale, non uno che porta altrove.',
+      canonical_elsewhere:
+        'Il suo tag canonical indica un’altra pagina, che i motori di ricerca mostrano al suo posto.',
+      missing_title:
+        'I risultati di ricerca mostrano il titolo come link blu. Ogni pagina ne ha bisogno.',
+      missing_description:
+        'I motori di ricerca mostrano la descrizione sotto il link. Scrivine una da 70 a 160 caratteri.',
+      duplicate_title:
+        'Ogni pagina ha bisogno di un titolo suo, perché i motori di ricerca sappiano quale mostrare.',
+      duplicate_description: 'Dai a ogni pagina una descrizione sua che dica cosa contiene.',
+      short_title:
+        'Usa da 30 a 60 caratteri (circa la metà in cinese), con le parole che le persone cercano.',
+      long_title:
+        'I risultati di ricerca tagliano i titoli dopo circa 60 caratteri. Metti prima le parole importanti.',
+      short_description:
+        'Usa da 70 a 160 caratteri (circa la metà in cinese) che dicano cosa offre la pagina.',
+      long_description: 'I risultati di ricerca tagliano le descrizioni dopo circa 160 caratteri.',
+      no_h1: 'Ogni pagina dovrebbe avere un titolo principale (H1) che dica di cosa parla.',
+      many_h1: 'Tieni un solo titolo principale (H1) e trasforma gli altri in sottotitoli.',
+      missing_lang:
+        'La pagina non indica la sua lingua, cosa che aiuta i motori di ricerca a mostrarla alle persone giuste.',
+      thin_content:
+        'Meno di 200 parole. Le pagine che spiegano di più tendono a posizionarsi meglio; aggiungi testo dove aiuta i lettori.',
+      images_without_alt:
+        'Le immagini hanno bisogno di una breve descrizione (testo alternativo) per gli screen reader e la ricerca di immagini.',
+    },
   },
 };

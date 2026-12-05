@@ -70,5 +70,95 @@ export const businessFr: BusinessMessages = {
       'Recherches aux positions 8 à 20 : un titre plus clair, une meilleure description ou quelques mots utiles de plus sur la page peuvent les faire passer en page 1 ou y monter.',
     nothing: 'Rien pour l’instant.',
     noPositions: 'Bing ne donne pas encore de positions ici.',
+    audit: {
+      title: 'Audit du site',
+      intro:
+        'Une fois par semaine, l’assistant lit chaque page du plan du site, comme le font les moteurs de recherche, et liste ce qu’il faut corriger. Il vérifie aussi la vitesse de chargement des pages principales sur un téléphone.',
+      run: 'Lancer l’audit',
+      started: 'Demandé. L’audit commence dans la minute et prend quelques minutes.',
+      running: 'L’audit est en cours. Cette page se met à jour toute seule.',
+      never:
+        'Pas encore d’audit. Le premier a lieu après 5 h (heure de Porto Rico), ou cliquez sur Lancer l’audit.',
+      sampleNote:
+        'Pages et vitesses inventées pour les tests : cette copie de l’application ne lit pas le vrai site.',
+      checked: 'Audit du {time} · Pages vérifiées : {count}',
+      sitemapFailed:
+        'Le plan du site n’a pas pu être lu, donc aucune page n’a été vérifiée. Le prochain audit réessaiera, ou cliquez sur Lancer l’audit.',
+      problems: 'Problèmes trouvés',
+      none: 'Aucun problème trouvé sur les pages.',
+      pageCount: 'Pages : {count}',
+      more: 'Et {count} de plus.',
+      speedTitle: 'Vitesse sur un téléphone',
+      speedHint:
+        'Selon PageSpeed Insights de Google. Un score de 90 ou plus est bon ; le contenu principal devrait s’afficher en 2,5 secondes au plus, et le décalage de mise en page rester sous 0,1.',
+      performance: 'Score de vitesse',
+      seoScore: 'Score SEO',
+      lcp: 'Affichage du contenu principal',
+      cls: 'Décalage de mise en page',
+      seconds: '{seconds} s',
+      notChecked: 'Non vérifié',
+      speedError_not_connected:
+        'Non connecté : ajoutez une clé PageSpeed Insights (PAGESPEED_API_KEY) au worker dans Render pour vérifier la vitesse.',
+      speedError_unauthorized:
+        'Google a refusé la clé PageSpeed. Vérifiez que l’API PageSpeed Insights est activée pour elle.',
+      speedError_not_found: 'Google n’a pas pu vérifier ces pages.',
+      speedError_unavailable: 'PageSpeed Insights n’a pas répondu. Le prochain audit réessaiera.',
+    },
+    issues: {
+      unreachable: 'Ne s’est pas chargée',
+      error_status: 'Page d’erreur (comme 404)',
+      noindex: 'Masquée aux moteurs de recherche',
+      redirected: 'L’adresse du plan du site redirige',
+      canonical_elsewhere: 'Renvoie les moteurs de recherche vers une autre adresse',
+      missing_title: 'Pas de titre',
+      missing_description: 'Pas de description',
+      duplicate_title: 'Même titre qu’une autre page',
+      duplicate_description: 'Même description qu’une autre page',
+      short_title: 'Titre trop court',
+      long_title: 'Titre trop long',
+      short_description: 'Description trop courte',
+      long_description: 'Description trop longue',
+      no_h1: 'Pas de titre principal',
+      many_h1: 'Plusieurs titres principaux',
+      missing_lang: 'Langue non indiquée',
+      thin_content: 'Peu de texte',
+      images_without_alt: 'Images sans description',
+    },
+    fixes: {
+      unreachable:
+        'L’adresse n’a pas répondu. Ouvrez-la pour vérifier ; il s’agissait peut-être d’une courte panne.',
+      error_status:
+        'Le plan du site contient une adresse qui répond par une erreur. Rétablissez la page ou retirez-la du plan du site.',
+      noindex:
+        'La page demande aux moteurs de recherche de ne pas l’afficher. C’est normal pour une page privée, mais pas pour une page publique.',
+      redirected:
+        'Le plan du site devrait contenir l’adresse finale, pas une adresse qui envoie ailleurs.',
+      canonical_elsewhere:
+        'Sa balise canonique désigne une autre page, que les moteurs de recherche affichent à sa place.',
+      missing_title:
+        'Les résultats de recherche affichent le titre comme lien bleu. Chaque page en a besoin.',
+      missing_description:
+        'Les moteurs de recherche affichent la description sous le lien. Écrivez-en une de 70 à 160 caractères.',
+      duplicate_title:
+        'Chaque page a besoin de son propre titre, pour que les moteurs sachent laquelle afficher.',
+      duplicate_description:
+        'Donnez à chaque page sa propre description qui dit ce qu’elle contient.',
+      short_title:
+        'Utilisez de 30 à 60 caractères (environ la moitié en chinois), avec les mots que les gens recherchent.',
+      long_title:
+        'Les résultats de recherche coupent les titres après environ 60 caractères. Placez les mots importants en premier.',
+      short_description:
+        'Utilisez de 70 à 160 caractères (environ la moitié en chinois) qui disent ce que la page propose.',
+      long_description:
+        'Les résultats de recherche coupent les descriptions après environ 160 caractères.',
+      no_h1: 'Chaque page devrait avoir un titre principal (H1) qui dit de quoi elle parle.',
+      many_h1: 'Gardez un seul titre principal (H1) et transformez les autres en sous-titres.',
+      missing_lang:
+        'La page n’indique pas sa langue, ce qui aide les moteurs de recherche à la montrer aux bonnes personnes.',
+      thin_content:
+        'Moins de 200 mots. Les pages qui expliquent davantage sont souvent mieux classées ; ajoutez du texte là où il aide les lecteurs.',
+      images_without_alt:
+        'Les images ont besoin d’une courte description (texte alternatif) pour les lecteurs d’écran et la recherche d’images.',
+    },
   },
 };

@@ -3,7 +3,11 @@
 import { useActionState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { refreshSeoAction, type SeoRefreshState } from '../app/_lib/seo-actions.ts';
+import {
+  refreshSeoAction,
+  runSiteAuditAction,
+  type SeoRefreshState,
+} from '../app/_lib/seo-actions.ts';
 import { Submit } from './forms.tsx';
 
 const initial: SeoRefreshState = {};
@@ -27,10 +31,34 @@ export function SeoRefreshForm({ locale }: { readonly locale: Locale }) {
   );
 }
 
-/** While the numbers are being collected, says so and reloads the page's data every few seconds. */
+/** "Run audit now": the worker reads the site's pages and checks their speed. */
+export function SiteAuditForm({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
+  const [state, action] = useActionState(runSiteAuditAction, initial);
+  return (
+    <form action={action} className="stack" aria-label={t('seo.audit.run')}>
+      <input type="hidden" name="locale" value={locale} />
+      <div className="button-row">
+        <Submit label={t('seo.audit.run')} />
+      </div>
+      {state.outcome === 'started' ? (
+        <p role="status" className="notice">
+          {t('seo.audit.started')}
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
+/**
+ * While the numbers are being collected (or the audit runs), says so and reloads the page's data
+ * every few seconds.
+ */
 export function SeoRefreshProgress(props: {
   readonly locale: Locale;
   readonly refreshing: boolean;
+  /** What to say while it runs; the search numbers' message unless given. */
+  readonly message?: string;
   readonly intervalMs?: number;
 }) {
   const t = createTranslator(props.locale);
@@ -50,7 +78,7 @@ export function SeoRefreshProgress(props: {
   if (!props.refreshing) return null;
   return (
     <p role="status" className="notice">
-      {t('seo.refreshRunning')}
+      {props.message ?? t('seo.refreshRunning')}
     </p>
   );
 }

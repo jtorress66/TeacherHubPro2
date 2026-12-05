@@ -6,6 +6,7 @@ import {
   seoJobKinds,
   seoSources,
   seoWindows,
+  siteAuditJobKind,
   businessTimeZone,
   type BriefSeoSource,
   type JobFailure,
@@ -15,9 +16,16 @@ import {
   type SeoSource,
   type SeoSourceError,
   type SeoWindows,
+  type SiteAudit,
   type User,
 } from '@thp/domain';
-import type { Clock, JobQueue, SearchPerformanceSource, SeoReportRepository } from '@thp/ports';
+import type {
+  Clock,
+  JobQueue,
+  SearchPerformanceSource,
+  SeoReportRepository,
+  SiteAuditRepository,
+} from '@thp/ports';
 import { requireSuperAdmin } from '../admin/admin-access.ts';
 import type { UseCaseError } from '../errors.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
@@ -124,13 +132,18 @@ export interface SeoOverview {
   readonly sources: readonly SeoSourceView[];
   /** A Refresh now is waiting or running. */
   readonly refreshing: boolean;
+  /** The newest site audit, or null before the first. */
+  readonly audit: SiteAudit | null;
+  /** An audit is waiting or running. */
+  readonly auditing: boolean;
 }
 
-/** The SEO page: each source's newest numbers. */
+/** The SEO page: each source's newest numbers, and the newest site audit. */
 export class GetSeoOverview {
   constructor(
     private readonly deps: {
       readonly seoReports: SeoReportRepository;
+      readonly siteAudits: SiteAuditRepository;
       readonly jobs: Pick<JobQueue, 'countUnfinished'>;
     },
   ) {}
@@ -138,7 +151,7 @@ export class GetSeoOverview {
   async execute(input: { actor: User }): Promise<Result<SeoOverview, UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
-    const [sources, unfinished] = await Promise.all([
+    const [sources, unfinished, audit, auditing] = await Promise.all([
       Promise.all(
         seoSources.map(async (source) => {
           const report = await this.deps.seoReports.latest(source);
@@ -146,8 +159,10 @@ export class GetSeoOverview {
         }),
       ),
       this.deps.jobs.countUnfinished(seoJobKinds.collect),
+      this.deps.siteAudits.latest(),
+      this.deps.jobs.countUnfinished(siteAuditJobKind),
     ]);
-    return ok({ sources, refreshing: unfinished > 0 });
+    return ok({ sources, refreshing: unfinished > 0, audit, auditing: auditing > 0 });
   }
 }
 

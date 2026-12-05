@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { seoJobKinds, seoWindows, type LocalDate, type User } from '@thp/domain';
+import { seoJobKinds, seoWindows, siteAuditJobKind, type LocalDate, type User } from '@thp/domain';
 import type { SearchPerformanceSource } from '@thp/ports';
 import {
   anSeoReport,
+  aSiteAudit,
   aUser,
   FixedClock,
   FixedSearchSource,
   InMemoryJobQueue,
   InMemorySeoReportRepository,
+  InMemorySiteAuditRepository,
   SequentialIdGenerator,
   unwrap,
 } from '@thp/testing';
@@ -41,12 +43,14 @@ const setup = (options: { now?: Date; bing?: SearchPerformanceSource } = {}) => 
   const bing = options.bing ?? new FixedSearchSource('bing', undefined, true);
   const seoReports = new InMemorySeoReportRepository();
   const jobs = new InMemoryJobQueue(clock, new SequentialIdGenerator('job'));
-  const deps = { clock, seoReports, jobs, searchSources: [google, bing] };
+  const siteAudits = new InMemorySiteAuditRepository();
+  const deps = { clock, seoReports, siteAudits, jobs, searchSources: [google, bing] };
   const collect = new CollectSeoData(deps);
   return {
     clock,
     google,
     seoReports,
+    siteAudits,
     jobs,
     collect,
     handler: new SeoCollectHandler({ collect }),
@@ -153,6 +157,25 @@ describe('GetSeoOverview (the SEO page)', () => {
         { source: 'bing', report: null, windows: null },
       ],
       refreshing: true,
+      audit: null,
+      auditing: false,
+    });
+  });
+
+  it('shows the newest site audit, and whether one is running', async () => {
+    const world = setup();
+    const audit = aSiteAudit();
+    await world.siteAudits.save(audit);
+    await world.jobs.enqueue({
+      schoolId: owner.schoolId,
+      ownerId: owner.id,
+      kind: siteAuditJobKind,
+      payload: {},
+    });
+    expect(unwrap(await world.overview.execute({ actor: owner }))).toMatchObject({
+      audit,
+      auditing: true,
+      refreshing: false,
     });
   });
 });

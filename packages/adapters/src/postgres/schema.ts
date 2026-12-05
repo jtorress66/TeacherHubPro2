@@ -915,6 +915,15 @@ export interface BlogTranslationsTable {
   updated_at: Date;
 }
 
+export interface SiteAuditsTable {
+  /** YYYY-MM-DD; Postgres returns a date column as text here (see database.ts). */
+  day: ColumnType<string, string, string>;
+  fetched_at: Date;
+  sample: boolean;
+  pages: Json;
+  speed: Json;
+}
+
 export interface Database {
   blog_posts: BlogPostsTable;
   blog_translations: BlogTranslationsTable;
@@ -922,6 +931,7 @@ export interface Database {
   business_briefs: BusinessBriefsTable;
   ai_spend: AiSpendTable;
   seo_reports: SeoReportsTable;
+  site_audits: SiteAuditsTable;
   schools: SchoolsTable;
   users: UsersTable;
   classes: ClassesTable;

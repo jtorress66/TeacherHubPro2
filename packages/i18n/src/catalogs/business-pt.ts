@@ -68,5 +68,93 @@ export const businessPt: BusinessMessages = {
       'Pesquisas nas posições 8 a 20: um título mais claro, uma descrição melhor ou mais algumas palavras úteis na página podem levá-las à página 1 ou fazê-las subir nela.',
     nothing: 'Nada ainda.',
     noPositions: 'O Bing ainda não informa posições aqui.',
+    audit: {
+      title: 'Auditoria do site',
+      intro:
+        'Uma vez por semana, o assistente lê cada página do mapa do site, como fazem os buscadores, e lista o que corrigir. Também verifica a velocidade de carregamento das páginas principais em um celular.',
+      run: 'Auditar agora',
+      started: 'Pedido feito. A auditoria começa em até um minuto e leva alguns minutos.',
+      running: 'A auditoria está em andamento. Esta página se atualiza sozinha.',
+      never:
+        'Ainda não há auditoria. A primeira acontece depois das 5:00 (horário de Porto Rico), ou clique em Auditar agora.',
+      sampleNote:
+        'Páginas e velocidades inventadas para testes: esta cópia do aplicativo não lê o site real.',
+      checked: 'Auditado em {time} · Páginas verificadas: {count}',
+      sitemapFailed:
+        'Não foi possível ler o mapa do site, então nenhuma página foi verificada. A próxima auditoria tenta de novo, ou clique em Auditar agora.',
+      problems: 'Problemas encontrados',
+      none: 'Nenhum problema encontrado nas páginas.',
+      pageCount: 'Páginas: {count}',
+      more: 'E mais {count}.',
+      speedTitle: 'Velocidade no celular',
+      speedHint:
+        'Do PageSpeed Insights do Google. Notas de 90 ou mais são boas; o conteúdo principal deve aparecer em até 2,5 segundos, e o deslocamento do layout deve ficar abaixo de 0,1.',
+      performance: 'Nota de velocidade',
+      seoScore: 'Nota de SEO',
+      lcp: 'Conteúdo principal aparece',
+      cls: 'Deslocamento do layout',
+      seconds: '{seconds} s',
+      notChecked: 'Não verificado',
+      speedError_not_connected:
+        'Não conectado: adicione uma chave do PageSpeed Insights (PAGESPEED_API_KEY) ao worker no Render para verificar a velocidade.',
+      speedError_unauthorized:
+        'O Google recusou a chave do PageSpeed. Verifique se a API do PageSpeed Insights está ativada para ela.',
+      speedError_not_found: 'O Google não conseguiu verificar estas páginas.',
+      speedError_unavailable:
+        'O PageSpeed Insights não respondeu. A próxima auditoria tenta de novo.',
+    },
+    issues: {
+      unreachable: 'Não carregou',
+      error_status: 'Página de erro (como 404)',
+      noindex: 'Oculta para os buscadores',
+      redirected: 'O endereço do mapa do site redireciona',
+      canonical_elsewhere: 'Envia os buscadores para outro endereço',
+      missing_title: 'Sem título',
+      missing_description: 'Sem descrição',
+      duplicate_title: 'Mesmo título de outra página',
+      duplicate_description: 'Mesma descrição de outra página',
+      short_title: 'Título curto demais',
+      long_title: 'Título longo demais',
+      short_description: 'Descrição curta demais',
+      long_description: 'Descrição longa demais',
+      no_h1: 'Sem título principal',
+      many_h1: 'Mais de um título principal',
+      missing_lang: 'Idioma não indicado',
+      thin_content: 'Pouco texto',
+      images_without_alt: 'Imagens sem descrição',
+    },
+    fixes: {
+      unreachable: 'O endereço não respondeu. Abra-o para conferir; pode ter sido uma queda breve.',
+      error_status:
+        'O mapa do site lista um endereço que responde com erro. Recupere a página ou tire-a do mapa do site.',
+      noindex:
+        'A página pede aos buscadores que não a mostrem. Tudo bem para páginas privadas, mas uma página pública não deveria fazer isso.',
+      redirected:
+        'O mapa do site deve listar o endereço final, não um que manda os visitantes para outro lugar.',
+      canonical_elsewhere:
+        'Sua tag canônica aponta para outra página, então os buscadores mostram aquela no lugar.',
+      missing_title:
+        'Os resultados de busca mostram o título como o link azul. Toda página precisa de um.',
+      missing_description:
+        'Os buscadores mostram a descrição abaixo do link. Escreva uma de 70 a 160 caracteres.',
+      duplicate_title:
+        'Cada página precisa do próprio título, para os buscadores saberem qual mostrar.',
+      duplicate_description: 'Dê a cada página a própria descrição, dizendo o que há nela.',
+      short_title:
+        'Use de 30 a 60 caracteres (cerca de metade em chinês), com as palavras que as pessoas buscam.',
+      long_title:
+        'Os resultados de busca cortam títulos depois de uns 60 caracteres. Coloque as palavras importantes primeiro.',
+      short_description:
+        'Use de 70 a 160 caracteres (cerca de metade em chinês) dizendo o que a página oferece.',
+      long_description: 'Os resultados de busca cortam descrições depois de uns 160 caracteres.',
+      no_h1: 'Cada página deve ter um título principal (H1) dizendo do que ela trata.',
+      many_h1: 'Mantenha um só título principal (H1) e transforme os outros em subtítulos.',
+      missing_lang:
+        'A página não diz em que idioma está, o que ajuda os buscadores a mostrá-la para as pessoas certas.',
+      thin_content:
+        'Menos de 200 palavras. Páginas que explicam mais costumam se posicionar melhor; acrescente texto onde ajude os leitores.',
+      images_without_alt:
+        'As imagens precisam de uma descrição curta (texto alternativo) para leitores de tela e busca de imagens.',
+    },
   },
 };

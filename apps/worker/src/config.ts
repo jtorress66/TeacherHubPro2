@@ -183,9 +183,22 @@ export type BingSeoConfig =
   | { readonly provider: 'off' }
   | { readonly provider: 'bing'; readonly apiKey: string; readonly siteUrl: string };
 
+/** The site audit reads the real website in production, and a made-up one elsewhere. */
+export interface SiteAuditConfig {
+  readonly provider: 'web' | 'sample';
+  readonly siteUrl: string;
+}
+
+export type PageSpeedConfig =
+  | { readonly provider: 'sample' }
+  | { readonly provider: 'off' }
+  | { readonly provider: 'google'; readonly apiKey: string };
+
 export interface SeoConfig {
   readonly google: GoogleSeoConfig;
   readonly bing: BingSeoConfig;
+  readonly site: SiteAuditConfig;
+  readonly pageSpeed: PageSpeedConfig;
 }
 
 const serviceAccountKey = z.object({
@@ -213,8 +226,10 @@ const keyFileError =
 /**
  * Where the SEO page's numbers come from. GOOGLE_SEARCH_CONSOLE_KEY holds the whole key file of
  * a service account added as a user in Search Console; BING_WEBMASTER_API_KEY is the key from
- * Bing Webmaster Tools' API access. Without a key: sample numbers outside production, and
- * "Not connected" in production.
+ * Bing Webmaster Tools' API access; PAGESPEED_API_KEY is a Google Cloud API key allowed to call
+ * PageSpeed Insights. Without a key: sample numbers outside production, and "Not connected" in
+ * production. The weekly site audit reads SITE_AUDIT_URL (teacherhubpro.com unless set) in
+ * production, and a made-up site elsewhere.
  */
 export function parseSeoConfig(
   env: Readonly<Record<string, string | undefined>>,
@@ -223,6 +238,7 @@ export function parseSeoConfig(
   const unset = production ? ({ provider: 'off' } as const) : ({ provider: 'sample' } as const);
   const googleKey = env.GOOGLE_SEARCH_CONSOLE_KEY?.trim() ?? '';
   const bingKey = env.BING_WEBMASTER_API_KEY?.trim() ?? '';
+  const speedKey = env.PAGESPEED_API_KEY?.trim() ?? '';
   let google: GoogleSeoConfig = unset;
   if (googleKey !== '') {
     const parsed = serviceAccountKey.safeParse(parseJson(googleKey));
@@ -242,5 +258,11 @@ export function parseSeoConfig(
           apiKey: bingKey,
           siteUrl: orDefault(env.BING_WEBMASTER_SITE, 'https://teacherhubpro.com/'),
         };
-  return ok({ google, bing });
+  const site: SiteAuditConfig = {
+    provider: production ? 'web' : 'sample',
+    siteUrl: orDefault(env.SITE_AUDIT_URL, 'https://teacherhubpro.com').replace(/\/+$/u, ''),
+  };
+  const pageSpeed: PageSpeedConfig =
+    speedKey === '' ? unset : { provider: 'google', apiKey: speedKey };
+  return ok({ google, bing, site, pageSpeed });
 }

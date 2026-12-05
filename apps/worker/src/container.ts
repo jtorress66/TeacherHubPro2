@@ -5,6 +5,11 @@ import {
   GoogleSearchConsole,
   SampleSearchSource,
   UnconnectedSearchSource,
+  GooglePageSpeed,
+  SamplePageSpeed,
+  SampleSiteReader,
+  UnconnectedPageSpeed,
+  WebSiteReader,
   HttpLtiGradesClient,
   localLtiSealKey,
   NodeRandomTokenGenerator,
@@ -90,6 +95,9 @@ import {
   BlogTranslateHandler,
   CollectSeoData,
   SeoCollectHandler,
+  RunSiteAudit,
+  ScheduleSiteAudit,
+  SiteAuditHandler,
   type JobHandler,
 } from '@thp/application';
 import type {
@@ -98,6 +106,8 @@ import type {
   Mailer,
   MailTemplates,
   SearchPerformanceSource,
+  PageSpeedSource,
+  SiteReader,
   TextToSpeech,
 } from '@thp/ports';
 import type {
@@ -215,6 +225,26 @@ export function searchSources(config: SeoConfig, clock: Clock): SearchPerformanc
   ];
 }
 
+/** What the weekly site audit reads the website and checks its speed with. */
+export function siteAuditSources(config: SeoConfig): {
+  readonly siteReader: SiteReader;
+  readonly pageSpeed: PageSpeedSource;
+} {
+  const { site, pageSpeed } = config;
+  return {
+    siteReader:
+      site.provider === 'web'
+        ? new WebSiteReader({ siteUrl: site.siteUrl })
+        : new SampleSiteReader(site.siteUrl),
+    pageSpeed:
+      pageSpeed.provider === 'google'
+        ? new GooglePageSpeed(pageSpeed)
+        : pageSpeed.provider === 'sample'
+          ? new SamplePageSpeed()
+          : new UnconnectedPageSpeed(),
+  };
+}
+
 /** The job runner: every job kind the worker handles is registered here. */
 export function createJobRunner(
   database: DatabaseConfig,
@@ -254,8 +284,18 @@ export function createJobRunner(
     seoReports: repos.seoReports,
     searchSources: searchSources(seo, clock),
   });
+  // The weekly site audit: every page in the sitemap, and the main pages' speed (free, no AI).
+  const auditDeps = {
+    ...siteAuditSources(seo),
+    clock,
+    jobs,
+    siteAudits: repos.siteAudits,
+    userDirectory: repos.userDirectory,
+  };
+  const scheduleSiteAudit = new ScheduleSiteAudit(auditDeps);
   const handlers = new JobHandlerRegistry([
     new SeoCollectHandler({ collect: collectSeo }),
+    new SiteAuditHandler({ run: new RunSiteAudit(auditDeps) }),
     new BlogTopicsHandler(blogDeps),
     new BlogDraftHandler(blogDeps),
     new BlogTranslateHandler(blogDeps),
@@ -382,7 +422,7 @@ export function createJobRunner(
     /**
      * Once a minute: stale jobs, old chats, schools whose deletion hold is over, sample schools
      * that have ended, applications past their keeping time, trial reminders (each goes out once, when mail reaches people), the website's search
-     * numbers, the day's business brief, then the blog's scheduled posts and the assistant's week of drafts.
+     * numbers, the weekly site audit, the day's business brief, then the blog's scheduled posts and the assistant's week of drafts.
      */
     housekeeping: async () => {
       const swept = await sweep.execute();
@@ -392,6 +432,7 @@ export function createJobRunner(
       await eraseApplications.execute();
       if (mail.delivers) await reminders.execute();
       await collectSeo.execute();
+      await scheduleSiteAudit.execute();
       // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).
       await dailyBrief.execute();
       await publishDuePosts.execute();

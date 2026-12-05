@@ -1,13 +1,26 @@
 import {
+  err,
+  ok,
   type LocalDate,
+  type PageFacts,
+  type PageRead,
+  type PageSpeedScores,
   type Result,
   type SearchPerformance,
   type SeoReport,
   type SeoSource,
   type SeoSourceError,
   type SeoWindows,
+  type SiteAudit,
+  type SitemapError,
 } from '@thp/domain';
-import type { SearchPerformanceSource, SeoReportRepository } from '@thp/ports';
+import type {
+  PageSpeedSource,
+  SearchPerformanceSource,
+  SeoReportRepository,
+  SiteAuditRepository,
+  SiteReader,
+} from '@thp/ports';
 
 export class InMemorySeoReportRepository implements SeoReportRepository {
   private readonly reports = new Map<string, SeoReport>();
@@ -63,6 +76,109 @@ export class FixedSearchSource implements SearchPerformanceSource {
 
   performance(windows: SeoWindows) {
     this.asked.push(windows);
+    return Promise.resolve(this.answer);
+  }
+}
+
+export class InMemorySiteAuditRepository implements SiteAuditRepository {
+  private readonly audits = new Map<string, SiteAudit>();
+
+  save(audit: SiteAudit) {
+    this.audits.set(audit.day, audit);
+    return Promise.resolve();
+  }
+
+  latest() {
+    const newest = [...this.audits.values()].sort((a, b) => b.day.localeCompare(a.day))[0];
+    return Promise.resolve(newest ?? null);
+  }
+}
+
+/** A page with a good title, description, heading and text, with any fields replaced. */
+export const somePageFacts = (overrides: Partial<PageFacts> = {}): PageFacts => {
+  const url = overrides.url ?? 'https://teacherhubpro.com/en/pricing';
+  return {
+    url,
+    status: 200,
+    redirected: false,
+    title: 'Pricing for teachers, schools and families | TeacherHubPro',
+    description: `Plans for one teacher, a whole school or a homeschool family (${url}).`,
+    h1Count: 1,
+    canonical: url,
+    noindex: false,
+    lang: 'en',
+    imagesWithoutAlt: 0,
+    words: 650,
+    ...overrides,
+  };
+};
+
+/** A week's audit, with any fields replaced. */
+export const aSiteAudit = (overrides: Partial<SiteAudit> = {}): SiteAudit => ({
+  day: '2026-12-01' as LocalDate,
+  fetchedAt: new Date('2026-12-01T09:30:00Z'),
+  sample: false,
+  pages: {
+    ok: true,
+    value: {
+      checked: 3,
+      issues: [{ issue: 'short_description', urls: ['https://teacherhubpro.com/en/demo'] }],
+    },
+  },
+  speed: {
+    ok: true,
+    value: [
+      {
+        url: 'https://teacherhubpro.com/en',
+        scores: { performance: 92, seo: 100, lcpMs: 1800, cls: 0.02 },
+      },
+    ],
+  },
+  ...overrides,
+});
+
+/** A website made of the given pages; its sitemap lists them in order. */
+export class FixedSiteReader implements SiteReader {
+  readonly siteUrl = 'https://teacherhubpro.com';
+  readonly read: string[] = [];
+
+  constructor(
+    private readonly pages: readonly PageRead[],
+    private readonly options: { readonly sitemapFails?: boolean; readonly sample?: boolean } = {},
+  ) {}
+
+  get sample() {
+    return this.options.sample === true;
+  }
+
+  pageUrls(): Promise<Result<readonly string[], SitemapError>> {
+    if (this.options.sitemapFails === true) return Promise.resolve(err('unavailable'));
+    return Promise.resolve(ok(this.pages.map((page) => (page.ok ? page.value.url : page.url))));
+  }
+
+  readPage(url: string): Promise<PageRead> {
+    this.read.push(url);
+    const page = this.pages.find((p) => (p.ok ? p.value.url : p.url) === url);
+    return Promise.resolve(page ?? { ok: false, error: 'unreachable', url });
+  }
+}
+
+/** Answers every page with the same scores (or failure), and remembers the pages asked about. */
+export class FixedPageSpeed implements PageSpeedSource {
+  readonly asked: string[] = [];
+
+  constructor(
+    public answer: Result<PageSpeedScores, SeoSourceError> = ok({
+      performance: 90,
+      seo: 100,
+      lcpMs: 2000,
+      cls: 0.01,
+    }),
+    readonly sample = false,
+  ) {}
+
+  check(url: string) {
+    this.asked.push(url);
     return Promise.resolve(this.answer);
   }
 }

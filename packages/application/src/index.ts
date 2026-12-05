@@ -731,6 +731,12 @@ export {
   type SeoSourceView,
 } from './seo/seo.ts';
 export {
+  RequestSiteAudit,
+  RunSiteAudit,
+  ScheduleSiteAudit,
+  SiteAuditHandler,
+} from './seo/site-audit.ts';
+export {
   CreateBlogPost,
   DeleteBlogPost,
   GetBlogCover,
