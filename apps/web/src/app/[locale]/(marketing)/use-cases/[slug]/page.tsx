@@ -23,8 +23,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return marketingMetadata(
     await localeFrom(props),
     `/use-cases/${slug}`,
-    `marketing.useCases.${slug}.title`,
-    `marketing.useCases.${slug}.description`,
+    `marketing.useCases.${slug}.metaTitle`,
+    `marketing.useCases.${slug}.metaDescription`,
   );
 }
 

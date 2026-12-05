@@ -3,7 +3,7 @@ import type { BlogMessages } from './marketing-types.ts';
 export const blogIt: BlogMessages = {
   blog: {
     nav: 'Blog',
-    metaTitle: 'Blog di TeacherHubPro: idee per insegnanti, scuole e famiglie',
+    metaTitle: 'Blog di TeacherHubPro: idee per docenti e famiglie',
     metaDescription:
       'Idee pratiche su programmazione delle lezioni, valutazione, famiglie, IA in classe e standard di Porto Rico, dal team di TeacherHubPro.',
     title: 'Blog',

@@ -3,9 +3,9 @@ import type { DemoMessages } from './marketing-types.ts';
 // The product tour on /demo, in French.
 export const demoFr: DemoMessages = {
   demo: {
-    metaTitle: 'Démo TeacherHubPro : découvrez chaque fonctionnalité, étape par étape',
+    metaTitle: 'Démo TeacherHubPro : chaque fonction, étape par étape',
     metaDescription:
-      'Une visite guidée de TeacherHubPro avec de vrais écrans : plans de cours, présences, correction avec l’IA, jeux, jeux en direct, portail des familles et plus encore.',
+      'Visite guidée de TeacherHubPro avec de vrais écrans : plans de cours, présences, correction avec l’IA, jeux en direct, portail des familles et plus.',
     title: 'Découvrez TeacherHubPro, étape par étape',
     intro:
       'Une visite guidée de toute l’application en {steps} étapes, avec de vrais écrans. Tous les élèves que vous voyez sont fictifs.',

@@ -5,7 +5,8 @@ export const marketingEn = {
   marketing: {
     marketplace: {
       badgeAlt: 'Get it from the Google Workspace Marketplace',
-      trademark: 'Google Workspace Marketplace and the Google Workspace Marketplace logo are trademarks of Google LLC.',
+      trademark:
+        'Google Workspace Marketplace and the Google Workspace Marketplace logo are trademarks of Google LLC.',
     },
     nav: {
       label: 'Main',
@@ -81,7 +82,7 @@ export const marketingEn = {
       ctaText: 'Set up a class in minutes and let the AI draft your next week.',
     },
     freeTools: {
-      metaTitle: 'Free teacher tools: grade calculator, group maker and rubric maker',
+      metaTitle: 'Free teacher tools: grades, groups and rubrics',
       metaDescription:
         'Free tools for teachers, no sign-up: a weighted grade calculator, a random group maker and name picker, and a printable rubric maker.',
       title: 'Free tools for teachers',
@@ -91,7 +92,8 @@ export const marketingEn = {
       more: 'More free tools',
       gradeName: 'Grade calculator',
       gradeMetaTitle: 'Weighted grade calculator for teachers: free, no sign-up',
-      gradeMetaDescription: 'Free weighted grade calculator: enter category weights and scores (18/20, 85 or 92%) to get the final percent, letter grade and GPA. Nothing leaves your computer.',
+      gradeMetaDescription:
+        'Free weighted grade calculator: enter category weights and scores to get the final percent, letter grade and GPA. Nothing leaves your computer.',
       gradeSummary: 'Weighted categories in; final percent, letter grade and GPA out.',
       gradeIntro:
         'Add each category with its weight and type the scores. The final grade updates as you type.',
@@ -115,7 +117,8 @@ export const marketingEn = {
         "TeacherHubPro's gradebook works this out for every student as you enter grades, and fills in report cards.",
       groupName: 'Random group maker',
       groupMetaTitle: 'Random group generator and name picker for teachers: free',
-      groupMetaDescription: 'Paste your class list to make random groups by number of groups or people per group, or pick a student at random. Free, no sign-up, and names never leave your computer.',
+      groupMetaDescription:
+        'Paste your class list to make random groups or pick a student at random. Free, no sign-up, and names never leave your computer.',
       groupSummary: 'Paste a class list, then make random groups or pick a name.',
       groupIntro:
         'Paste the names, choose how to split them and press the button. Press it again for new groups.',
@@ -134,7 +137,8 @@ export const marketingEn = {
         'In TeacherHubPro your class lists are already there for attendance, grades and live games.',
       rubricName: 'Rubric maker',
       rubricMetaTitle: 'Free rubric maker and rubric generator for teachers',
-      rubricMetaDescription: 'Make a scoring rubric with your own criteria and performance levels, then print it or copy it into a document. Free, no sign-up.',
+      rubricMetaDescription:
+        'Make a scoring rubric with your own criteria and performance levels, then print it or copy it into a document. Free, no sign-up.',
       rubricSummary: 'Criteria and levels in a grid you can print or copy.',
       rubricIntro:
         'Name your criteria and levels, describe each box, then print or copy the rubric.',
@@ -148,23 +152,31 @@ export const marketingEn = {
       faqTitle: 'Questions teachers ask',
       relatedTitle: 'More free tools for teachers',
       gradeFaq1Q: 'How is a weighted grade calculated?',
-      gradeFaq1A: 'Each category’s average is the points earned divided by the points possible. Each average is multiplied by its weight, and the total is divided by the sum of the weights. A category with no scores yet is left out, and the others count in proportion to their weights.',
+      gradeFaq1A:
+        'Each category’s average is the points earned divided by the points possible. Each average is multiplied by its weight, and the total is divided by the sum of the weights. A category with no scores yet is left out, and the others count in proportion to their weights.',
       gradeFaq2Q: 'Which letter grades and GPA does it use?',
-      gradeFaq2A: 'A is 90% and above, B 80%, C 70% and D 60%; below 60% is an F. The GPA is on a 4.0 scale: 90% or more is 4.0, and within each band every point counts a tenth, so 85% is 3.5.',
+      gradeFaq2A:
+        'A is 90% and above, B 80%, C 70% and D 60%; below 60% is an F. The GPA is on a 4.0 scale: 90% or more is 4.0, and within each band every point counts a tenth, so 85% is 3.5.',
       gradeFaq3Q: 'Do the weights have to add up to 100%?',
-      gradeFaq3A: 'No. If they add up to more or less, each category still counts in proportion to its weight, and the calculator shows you the total.',
+      gradeFaq3A:
+        'No. If they add up to more or less, each category still counts in proportion to its weight, and the calculator shows you the total.',
       groupFaq1Q: 'How many names can I use?',
       groupFaq1A: 'Up to 200, one per line or separated by commas.',
       groupFaq2Q: 'Can I make groups of a set size?',
-      groupFaq2A: 'Yes. Choose “People per group” for groups of a certain size, or “Number of groups” to split the class into that many groups. Press the button again for a new mix.',
+      groupFaq2A:
+        'Yes. Choose “People per group” for groups of a certain size, or “Number of groups” to split the class into that many groups. Press the button again for a new mix.',
       groupFaq3Q: 'Are the names saved anywhere?',
-      groupFaq3A: 'No. The groups are made in your browser; nothing you paste is sent to us or saved.',
+      groupFaq3A:
+        'No. The groups are made in your browser; nothing you paste is sent to us or saved.',
       rubricFaq1Q: 'What is a rubric?',
-      rubricFaq1A: 'A scoring guide: a grid with the criteria you assess down the side, the performance levels across the top, and a description of each level for each criterion.',
+      rubricFaq1A:
+        'A scoring guide: a grid with the criteria you assess down the side, the performance levels across the top, and a description of each level for each criterion.',
       rubricFaq2Q: 'How do I make a rubric here?',
-      rubricFaq2A: 'Give it a title, name your criteria and levels, and describe each box. Then press Print, or Copy as text to paste it into a document.',
+      rubricFaq2A:
+        'Give it a title, name your criteria and levels, and describe each box. Then press Print, or Copy as text to paste it into a document.',
       rubricFaq3Q: 'Can AI write the rubric for me?',
-      rubricFaq3A: 'In TeacherHubPro, yes: the AI drafts a rubric and you edit it before using it. This free tool is the manual version, with no account needed.',
+      rubricFaq3A:
+        'In TeacherHubPro, yes: the AI drafts a rubric and you edit it before using it. This free tool is the manual version, with no account needed.',
     },
     home: {
       seeItWork: 'See it work',
@@ -327,7 +339,7 @@ export const marketingEn = {
       },
     },
     featuresPage: {
-      metaTitle: 'Features | TeacherHubPro',
+      metaTitle: 'Features: lesson plans, grading and AI | TeacherHubPro',
       metaDescription:
         'Lesson planning, AI tools, gradebook, attendance, presentations and a teacher-friendly workflow in one workspace.',
       title: 'Features',
@@ -380,6 +392,9 @@ export const marketingEn = {
     },
     features: {
       'lesson-planning': {
+        metaDescription:
+          'Weekly lesson plans with Common Core standards, drafted by AI and edited by you.',
+        metaTitle: 'AI lesson planner with Common Core standards',
         title: 'Lesson planning',
         description:
           'Weekly lesson plans with Common Core standards, drafted by AI and edited by you.',
@@ -398,6 +413,9 @@ export const marketingEn = {
           'Save templates, organize plans in folders, duplicate a week, see a calendar, and print or save as PDF.',
       },
       gradebook: {
+        metaDescription:
+          'A gradebook with weighted categories and assignments that turns teacher-confirmed grades into report card PDFs for each student.',
+        metaTitle: 'Gradebook and report cards for teachers',
         title: 'Gradebook and report cards',
         description: 'Weighted categories, assignments, grades and report card PDFs.',
         intro: 'Grades that add up the way your school counts them.',
@@ -412,6 +430,8 @@ export const marketingEn = {
           'AI-suggested grades stay drafts; report cards and families see only grades you confirmed.',
       },
       attendance: {
+        metaDescription: 'Daily attendance with present, absent, tardy and excused, and reports.',
+        metaTitle: 'Daily attendance tracking for teachers',
         title: 'Attendance',
         description: 'Daily attendance with present, absent, tardy and excused, and reports.',
         intro: 'Take attendance in seconds and see patterns over time.',
@@ -425,6 +445,9 @@ export const marketingEn = {
         p4Text: 'Absences and tardies count toward the at-risk list on your dashboard.',
       },
       'ai-tools': {
+        metaDescription:
+          'Worksheets, quizzes, summaries, activities, slides, games and grading suggestions.',
+        metaTitle: 'AI tools for worksheets, quizzes and slides',
         title: 'AI tools',
         description:
           'Worksheets, quizzes, summaries, activities, slides, games and grading suggestions.',
@@ -442,6 +465,9 @@ export const marketingEn = {
         p4Text: 'Have text read aloud for students who learn better by listening.',
       },
       presentations: {
+        metaDescription:
+          'Slides drafted by AI, edited, presented, printed or sent to Google Classroom.',
+        metaTitle: 'AI presentations and slides for teachers',
         title: 'Presentations',
         description:
           'Slides drafted by AI, edited, presented, printed or sent to Google Classroom.',
@@ -457,6 +483,9 @@ export const marketingEn = {
           'Send a presentation to a Google Classroom course as a Google Slides deck students can view.',
       },
       workflow: {
+        metaDescription:
+          'Classes and rosters, a daily dashboard, Student 360 and the Prep Agent, which turns one sentence into a week of plans and materials.',
+        metaTitle: 'Teacher-friendly workflow',
         title: 'Teacher-friendly workflow',
         description: 'Classes, rosters, a daily dashboard, Student 360 and the Prep Agent.',
         intro: 'Less clicking, more teaching.',
@@ -474,7 +503,7 @@ export const marketingEn = {
       },
     },
     ai: {
-      metaTitle: 'AI features | TeacherHubPro',
+      metaTitle: 'AI features that draft while you decide | TeacherHubPro',
       metaDescription:
         'What TeacherHubPro’s AI drafts, what it is sent, and why the teacher always decides.',
       title: 'AI that drafts, teachers who decide',
@@ -499,11 +528,17 @@ export const marketingEn = {
       governance: 'Read our AI governance page',
     },
     useCasesPage: {
+      metaDescription:
+        'How classroom teachers, homeschool families, tutors and schools use TeacherHubPro to plan lessons, track attendance and grades, and share progress.',
+      metaTitle: 'Who TeacherHubPro is for: teachers, schools, families',
       title: 'Use cases',
       intro: 'TeacherHubPro for the way you teach.',
     },
     useCases: {
       'classroom-teachers': {
+        metaDescription:
+          'Lesson plans, attendance, a gradebook with report cards, AI-drafted grading you confirm, and family portal links, all in one place for classroom teachers.',
+        metaTitle: 'TeacherHubPro for classroom teachers',
         title: 'Classroom teachers',
         description: 'Plans, attendance, grades and families for classroom teachers.',
         intro: 'Get your planning and paperwork done, and spend your energy on teaching.',
@@ -516,6 +551,9 @@ export const marketingEn = {
         n3Text: 'Private family links show confirmed grades and attendance.',
       },
       homeschool: {
+        metaDescription:
+          'Plan lessons, keep attendance and grade records, build learning paths and follow progress, in one workspace made for homeschool families.',
+        metaTitle: 'TeacherHubPro for homeschool families',
         title: 'Homeschool families',
         description: 'Plans, records, learning paths and progress for homeschool families.',
         intro: 'Structure for your homeschool, without the busywork.',
@@ -527,6 +565,9 @@ export const marketingEn = {
         n3Text: 'AI-drafted learning paths and games your children open from a private link.',
       },
       tutors: {
+        metaDescription:
+          "Make worksheets, quizzes and games with AI, share practice with students by link, no accounts needed, and follow each student's progress.",
+        metaTitle: 'Lesson materials and practice for tutors',
         title: 'Tutors',
         description: 'Materials, practice and progress for tutors.',
         intro: 'Prepare sessions quickly and show progress clearly.',
@@ -538,6 +579,9 @@ export const marketingEn = {
         n3Text: 'Share a read-only family link with confirmed results.',
       },
       schools: {
+        metaDescription:
+          'One workspace for every teacher, with admin pages, bulk import, per-teacher plans and school data export when you need it.',
+        metaTitle: 'TeacherHubPro for schools and districts',
         title: 'Schools',
         description: 'One workspace for every teacher, with admin pages and bulk import.',
         intro: 'Give every teacher the same tools, and keep student data in one school.',
@@ -551,7 +595,7 @@ export const marketingEn = {
       },
     },
     pricingPage: {
-      metaTitle: 'Pricing | TeacherHubPro',
+      metaTitle: 'Pricing: plans for teachers and schools | TeacherHubPro',
       metaDescription:
         'Individual, School and District plans, with a free 7-day trial and no payment card needed.',
       title: 'Pricing',
@@ -570,7 +614,7 @@ export const marketingEn = {
       faq3A: 'Payments are handled by Stripe. TeacherHubPro never sees or stores card numbers.',
     },
     integrationsPage: {
-      metaTitle: 'Integrations | TeacherHubPro',
+      metaTitle: 'Google, Canva and Microsoft integrations | TeacherHubPro',
       metaDescription:
         'Google sign-in, Google Classroom, Forms, Drive and Slides, Canva, Microsoft OneDrive, Stripe and email.',
       title: 'Integrations',
@@ -596,7 +640,7 @@ export const marketingEn = {
       cta: 'Talk to us about your school',
     },
     contactPage: {
-      metaTitle: 'Contact | TeacherHubPro',
+      metaTitle: 'Contact us: demos, questions and help | TeacherHubPro',
       metaDescription:
         'Questions, a demo for your school, or help: write to the TeacherHubPro team.',
       title: 'Contact us',
@@ -632,8 +676,9 @@ export const marketingEn = {
       other: 'Something else',
     },
     helpPage: {
-      metaTitle: 'Help | TeacherHubPro',
-      metaDescription: 'Get started with TeacherHubPro and find answers to common questions.',
+      metaTitle: 'Help center: getting started and FAQs | TeacherHubPro',
+      metaDescription:
+        'Get started with TeacherHubPro and find answers to the questions teachers, schools and families ask most often.',
       title: 'Help',
       intro: 'Start here, or write to us from the contact page.',
       startTitle: 'Getting started',
@@ -702,6 +747,9 @@ export const marketingEn = {
     updated: 'Last updated: {date}',
     contact: 'Questions about this page? Write to us from the contact page.',
     privacy: {
+      metaDescription:
+        'What data TeacherHubPro keeps, why it keeps it, and how teacher, student and family information is protected and deleted.',
+      metaTitle: 'Privacy policy: how we protect your data',
       title: 'Privacy policy',
       description: 'What data TeacherHubPro keeps, why, and how it is protected.',
       s1Title: 'Who this covers',
@@ -738,6 +786,9 @@ export const marketingEn = {
       s11Text: 'Privacy questions, agreements and data requests: privacy@teacherhubpro.com.',
     },
     terms: {
+      metaDescription:
+        'The terms for using TeacherHubPro: the service, your account, AI drafts, plans and payment, your content, and how these terms change.',
+      metaTitle: 'Terms of use for teachers and schools',
       title: 'Terms of use',
       description: 'The terms for using TeacherHubPro.',
       s1Title: 'The service',
@@ -760,6 +811,9 @@ export const marketingEn = {
         'We may update these terms; we will show the date of the latest version on this page.',
     },
     cookies: {
+      metaDescription:
+        'Which cookies TeacherHubPro uses and why: only the ones the app needs to work, and what the website chat keeps.',
+      metaTitle: 'Cookies: only what the app needs',
       title: 'Cookies',
       description: 'The cookies TeacherHubPro uses.',
       s1Title: 'Only what the app needs',
@@ -773,6 +827,8 @@ export const marketingEn = {
         'The website chat keeps its conversation key in your browser tab only, and it ends when you close the tab.',
     },
     accessibility: {
+      metaDescription: 'How TeacherHubPro meets accessibility standards, and what is not done yet.',
+      metaTitle: 'Accessibility statement for TeacherHubPro',
       title: 'Accessibility',
       description: 'How TeacherHubPro meets accessibility standards, and what is not done yet.',
       s1Title: 'Our standard',
@@ -792,6 +848,9 @@ export const marketingEn = {
         'If something is hard to use, or you need the accessibility report, write to us from the contact page and tell us the page and what happened.',
     },
     acceptableUse: {
+      metaDescription:
+        'What TeacherHubPro may and may not be used for: use it for teaching, what is not allowed, and what happens if the rules are broken.',
+      metaTitle: 'Acceptable use policy',
       title: 'Acceptable use',
       description: 'What TeacherHubPro may and may not be used for.',
       s1Title: 'Use it for teaching',
@@ -803,6 +862,9 @@ export const marketingEn = {
       s3Text: 'We may suspend access that puts students, schools or the service at risk.',
     },
     ferpa: {
+      metaDescription:
+        'How TeacherHubPro handles student education records under FERPA: who can access them, and why they are never used for anything else.',
+      metaTitle: 'FERPA and student education records',
       title: 'FERPA',
       description: 'How TeacherHubPro handles education records.',
       s1Title: 'Education records',
@@ -815,6 +877,9 @@ export const marketingEn = {
       s3Text: 'We do not sell education records or use them for advertising.',
     },
     coppa: {
+      metaDescription:
+        'How TeacherHubPro protects children’s information under COPPA: no student accounts, only the data each feature needs, and parents’ rights.',
+      metaTitle: 'Children’s privacy (COPPA)',
       title: 'Children’s privacy (COPPA)',
       description: 'How TeacherHubPro protects children’s information.',
       s1Title: 'No student accounts',
@@ -828,6 +893,9 @@ export const marketingEn = {
         'Parents can ask their child’s teacher or school to review or delete their child’s information, or write to us from the contact page.',
     },
     aiGovernance: {
+      metaDescription:
+        'The rules for TeacherHubPro’s AI: drafts only, the least data needed, no invented facts, honesty about AI, and the providers it uses.',
+      metaTitle: 'AI governance and responsible AI rules',
       title: 'AI governance',
       description: 'The rules TeacherHubPro’s AI features follow.',
       s1Title: 'Drafts only',
@@ -846,6 +914,9 @@ export const marketingEn = {
         'AI drafts are made with Anthropic’s Claude; read-aloud audio with OpenAI. Under their business terms, these companies do not use what we send them to train their models, and delete it within 30 days, unless they must keep it longer to look into misuse or by law.',
     },
     trust: {
+      metaDescription:
+        'How TeacherHubPro protects schools, teachers, students and families: minors’ data, each school kept apart, safe passwords, AI limits and agreements.',
+      metaTitle: 'Trust center: security and student privacy',
       title: 'Trust center',
       description: 'How TeacherHubPro protects schools, teachers, students and families.',
       s1Title: 'Built for minors’ data',

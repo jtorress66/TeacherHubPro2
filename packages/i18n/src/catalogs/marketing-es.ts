@@ -7,7 +7,8 @@ export const marketingEs: MarketingMessages = {
   marketing: {
     marketplace: {
       badgeAlt: 'Disponible en Google Workspace Marketplace',
-      trademark: 'Google Workspace Marketplace y el logotipo de Google Workspace Marketplace son marcas comerciales de Google LLC.',
+      trademark:
+        'Google Workspace Marketplace y el logotipo de Google Workspace Marketplace son marcas comerciales de Google LLC.',
     },
     nav: {
       label: 'Principal',
@@ -39,7 +40,7 @@ export const marketingEs: MarketingMessages = {
     landing: {
       metaTitle: 'TeacherHubPro: tu espacio de enseñanza con IA',
       metaDescription:
-        'Planifique clases, tome asistencia, califique, cree presentaciones, juegos y pruebas, y comparta el progreso con las familias, con una IA que prepara borradores y usted decide. Prueba gratis de 7 días.',
+        'Planifique clases, tome asistencia, califique, cree diapositivas, juegos y pruebas, y comparta el progreso con las familias. La IA prepara, usted decide.',
       featuresTitle: 'Todo lo que necesita una semana de clases',
       featuresIntro:
         'Un solo espacio para planificar, enseñar, calificar y comunicarse con las familias.',
@@ -88,9 +89,9 @@ export const marketingEs: MarketingMessages = {
       ctaText: 'Prepare una clase en minutos y deje que la IA prepare su próxima semana.',
     },
     freeTools: {
-      metaTitle: 'Herramientas gratis para docentes: calculadora de notas, grupos y rúbricas',
+      metaTitle: 'Herramientas gratis: notas, grupos y rúbricas',
       metaDescription:
-        'Herramientas gratis para docentes, sin registro: calculadora de notas ponderadas, generador de grupos al azar y selector de nombres, y creador de rúbricas para imprimir.',
+        'Herramientas gratis para docentes, sin registro: calculadora de notas ponderadas, grupos al azar, selector de nombres y creador de rúbricas.',
       title: 'Herramientas gratis para docentes',
       intro: 'Úsalas ya, sin crear una cuenta.',
       open: 'Abrir',
@@ -99,7 +100,8 @@ export const marketingEs: MarketingMessages = {
       more: 'Más herramientas gratis',
       gradeName: 'Calculadora de notas',
       gradeMetaTitle: 'Calculadora de notas ponderadas para maestros: gratis',
-      gradeMetaDescription: 'Calculadora gratuita de promedio ponderado: escriba el peso de cada categoría y las notas (18/20, 85 o 92%) para ver el porcentaje final, la letra y el GPA. Nada sale de su computadora.',
+      gradeMetaDescription:
+        'Calculadora gratis de promedio ponderado: ponga el peso de cada categoría y las notas, y vea el porcentaje final, la letra y el GPA. Todo queda en su equipo.',
       gradeSummary: 'Categorías con su peso; sale el porcentaje final, la letra y el GPA.',
       gradeIntro:
         'Añade cada categoría con su peso y escribe las puntuaciones. La nota final se actualiza mientras escribes.',
@@ -123,7 +125,8 @@ export const marketingEs: MarketingMessages = {
         'El registro de notas de TeacherHubPro calcula esto para cada estudiante mientras anotas las notas, y llena las boletas.',
       groupName: 'Generador de grupos al azar',
       groupMetaTitle: 'Generador de grupos aleatorios y selector de nombres: gratis',
-      groupMetaDescription: 'Pegue su lista de clase para formar grupos al azar por número de grupos o de personas por grupo, o elegir un estudiante al azar. Gratis, sin registro, y los nombres no salen de su computadora.',
+      groupMetaDescription:
+        'Pegue su lista de clase para formar grupos al azar o elegir un estudiante al azar. Gratis, sin registro, y los nombres no salen de su computadora.',
       groupSummary: 'Pega una lista de clase y forma grupos al azar o elige un nombre.',
       groupIntro:
         'Pega los nombres, elige cómo dividirlos y pulsa el botón. Púlsalo otra vez para nuevos grupos.',
@@ -142,7 +145,8 @@ export const marketingEs: MarketingMessages = {
         'En TeacherHubPro tus listas de clase ya están ahí para la asistencia, las notas y los juegos en vivo.',
       rubricName: 'Creador de rúbricas',
       rubricMetaTitle: 'Creador de rúbricas gratis para maestros',
-      rubricMetaDescription: 'Cree una rúbrica de evaluación con sus propios criterios y niveles, y luego imprímala o cópiela en un documento. Gratis, sin registro.',
+      rubricMetaDescription:
+        'Cree una rúbrica de evaluación con sus propios criterios y niveles, y luego imprímala o cópiela en un documento. Gratis, sin registro.',
       rubricSummary: 'Criterios y niveles en una tabla que puedes imprimir o copiar.',
       rubricIntro:
         'Nombra tus criterios y niveles, describe cada casilla y luego imprime o copia la rúbrica.',
@@ -156,23 +160,31 @@ export const marketingEs: MarketingMessages = {
       faqTitle: 'Preguntas de los maestros',
       relatedTitle: 'Más herramientas gratis para maestros',
       gradeFaq1Q: '¿Cómo se calcula una nota ponderada?',
-      gradeFaq1A: 'El promedio de cada categoría es los puntos obtenidos entre los puntos posibles. Cada promedio se multiplica por su peso y el total se divide entre la suma de los pesos. Una categoría sin notas todavía no cuenta, y las demás cuentan en proporción a su peso.',
+      gradeFaq1A:
+        'El promedio de cada categoría es los puntos obtenidos entre los puntos posibles. Cada promedio se multiplica por su peso y el total se divide entre la suma de los pesos. Una categoría sin notas todavía no cuenta, y las demás cuentan en proporción a su peso.',
       gradeFaq2Q: '¿Qué letras y qué GPA usa?',
-      gradeFaq2A: 'A es 90% o más, B 80%, C 70% y D 60%; menos de 60% es F. El GPA está en escala de 4.0: 90% o más es 4.0 y, dentro de cada banda, cada punto cuenta una décima, así que 85% es 3.5.',
+      gradeFaq2A:
+        'A es 90% o más, B 80%, C 70% y D 60%; menos de 60% es F. El GPA está en escala de 4.0: 90% o más es 4.0 y, dentro de cada banda, cada punto cuenta una décima, así que 85% es 3.5.',
       gradeFaq3Q: '¿Los pesos tienen que sumar 100%?',
-      gradeFaq3A: 'No. Si suman más o menos, cada categoría cuenta igual en proporción a su peso, y la calculadora le muestra el total.',
+      gradeFaq3A:
+        'No. Si suman más o menos, cada categoría cuenta igual en proporción a su peso, y la calculadora le muestra el total.',
       groupFaq1Q: '¿Cuántos nombres puedo usar?',
       groupFaq1A: 'Hasta 200, uno por línea o separados por comas.',
       groupFaq2Q: '¿Puedo formar grupos de un tamaño fijo?',
-      groupFaq2A: 'Sí. Elija «Personas por grupo» para grupos de cierto tamaño, o «Número de grupos» para dividir la clase en esa cantidad de grupos. Pulse el botón otra vez para una mezcla nueva.',
+      groupFaq2A:
+        'Sí. Elija «Personas por grupo» para grupos de cierto tamaño, o «Número de grupos» para dividir la clase en esa cantidad de grupos. Pulse el botón otra vez para una mezcla nueva.',
       groupFaq3Q: '¿Se guardan los nombres en algún sitio?',
-      groupFaq3A: 'No. Los grupos se forman en su navegador; nada de lo que pega se nos envía ni se guarda.',
+      groupFaq3A:
+        'No. Los grupos se forman en su navegador; nada de lo que pega se nos envía ni se guarda.',
       rubricFaq1Q: '¿Qué es una rúbrica?',
-      rubricFaq1A: 'Una guía de evaluación: una tabla con los criterios que evalúa en un lado, los niveles de desempeño arriba y una descripción de cada nivel para cada criterio.',
+      rubricFaq1A:
+        'Una guía de evaluación: una tabla con los criterios que evalúa en un lado, los niveles de desempeño arriba y una descripción de cada nivel para cada criterio.',
       rubricFaq2Q: '¿Cómo creo una rúbrica aquí?',
-      rubricFaq2A: 'Póngale un título, nombre los criterios y los niveles, y describa cada casilla. Luego pulse Imprimir, o Copiar como texto para pegarla en un documento.',
+      rubricFaq2A:
+        'Póngale un título, nombre los criterios y los niveles, y describa cada casilla. Luego pulse Imprimir, o Copiar como texto para pegarla en un documento.',
       rubricFaq3Q: '¿La IA puede escribir la rúbrica por mí?',
-      rubricFaq3A: 'En TeacherHubPro, sí: la IA hace un borrador de la rúbrica y usted lo edita antes de usarlo. Esta herramienta gratis es la versión manual, sin necesidad de cuenta.',
+      rubricFaq3A:
+        'En TeacherHubPro, sí: la IA hace un borrador de la rúbrica y usted lo edita antes de usarlo. Esta herramienta gratis es la versión manual, sin necesidad de cuenta.',
     },
     home: {
       seeItWork: 'Míralo en acción',
@@ -336,7 +348,7 @@ export const marketingEs: MarketingMessages = {
       },
     },
     featuresPage: {
-      metaTitle: 'Funciones | TeacherHubPro',
+      metaTitle: 'Funciones: planes, notas e IA | TeacherHubPro',
       metaDescription:
         'Planificación de clases, herramientas de IA, registro de notas, asistencia, presentaciones y un flujo de trabajo pensado para maestros.',
       title: 'Funciones',
@@ -392,6 +404,9 @@ export const marketingEs: MarketingMessages = {
     },
     features: {
       'lesson-planning': {
+        metaDescription:
+          'Planes semanales con estándares Common Core, preparados por la IA y editados por usted.',
+        metaTitle: 'Planificador de clases con IA y estándares',
         title: 'Planificación de clases',
         description:
           'Planes semanales con estándares Common Core, preparados por la IA y editados por usted.',
@@ -410,6 +425,9 @@ export const marketingEs: MarketingMessages = {
           'Guarde plantillas, organice planes en carpetas, duplique una semana, vea un calendario e imprima o guarde en PDF.',
       },
       gradebook: {
+        metaDescription:
+          'Un registro de notas con categorías ponderadas y tareas que convierte las notas confirmadas por el maestro en boletas en PDF para cada estudiante.',
+        metaTitle: 'Registro de notas y boletas para maestros',
         title: 'Registro de notas y boletas',
         description: 'Categorías con peso, tareas, notas y boletas en PDF.',
         intro: 'Notas que se calculan como su escuela las cuenta.',
@@ -425,6 +443,9 @@ export const marketingEs: MarketingMessages = {
           'Las notas sugeridas por la IA son borradores; las boletas y las familias ven solo las notas que usted confirmó.',
       },
       attendance: {
+        metaDescription:
+          'Asistencia diaria con presente, ausente, tardanza y ausencia justificada, e informes.',
+        metaTitle: 'Control de asistencia diaria para maestros',
         title: 'Asistencia',
         description:
           'Asistencia diaria con presente, ausente, tardanza y ausencia justificada, e informes.',
@@ -442,6 +463,9 @@ export const marketingEs: MarketingMessages = {
           'Las ausencias y tardanzas cuentan para la lista de estudiantes en riesgo de su panel.',
       },
       'ai-tools': {
+        metaDescription:
+          'Hojas de trabajo, pruebas, resúmenes, actividades, diapositivas, juegos y sugerencias de calificación.',
+        metaTitle: 'Herramientas de IA para fichas, pruebas y diapositivas',
         title: 'Herramientas de IA',
         description:
           'Hojas de trabajo, pruebas, resúmenes, actividades, diapositivas, juegos y sugerencias de calificación.',
@@ -461,6 +485,9 @@ export const marketingEs: MarketingMessages = {
           'Haga que el texto se lea en voz alta para los estudiantes que aprenden mejor escuchando.',
       },
       presentations: {
+        metaDescription:
+          'Diapositivas preparadas por la IA, editadas, presentadas, impresas o enviadas a Google Classroom.',
+        metaTitle: 'Presentaciones y diapositivas con IA para clases',
         title: 'Presentaciones',
         description:
           'Diapositivas preparadas por la IA, editadas, presentadas, impresas o enviadas a Google Classroom.',
@@ -476,6 +503,9 @@ export const marketingEs: MarketingMessages = {
           'Envíe una presentación a un curso de Google Classroom como Google Slides que los estudiantes pueden ver.',
       },
       workflow: {
+        metaDescription:
+          'Clases, listas, un panel diario, Estudiante 360 y el agente de preparación.',
+        metaTitle: 'Un flujo pensado para maestros',
         title: 'Un flujo pensado para maestros',
         description: 'Clases, listas, un panel diario, Estudiante 360 y el agente de preparación.',
         intro: 'Menos clics, más enseñanza.',
@@ -519,11 +549,17 @@ export const marketingEs: MarketingMessages = {
       governance: 'Lea nuestra página de gobernanza de la IA',
     },
     useCasesPage: {
+      metaDescription:
+        'Cómo usan TeacherHubPro los maestros de aula, las familias que educan en casa, los tutores y las escuelas para planificar, evaluar y compartir el progreso.',
+      metaTitle: 'Para quién es TeacherHubPro: maestros, escuelas y familias',
       title: 'Para quién',
       intro: 'TeacherHubPro para su forma de enseñar.',
     },
     useCases: {
       'classroom-teachers': {
+        metaDescription:
+          'Planes de clase, asistencia, registro de notas con boletas, calificación con borradores de IA que usted confirma y enlaces para las familias, todo en un lugar.',
+        metaTitle: 'TeacherHubPro para maestros de aula',
         title: 'Maestros de aula',
         description: 'Planes, asistencia, notas y familias para maestros de aula.',
         intro: 'Termine la planificación y el papeleo, y dedique su energía a enseñar.',
@@ -537,6 +573,9 @@ export const marketingEs: MarketingMessages = {
         n3Text: 'Los enlaces familiares privados muestran notas confirmadas y asistencia.',
       },
       homeschool: {
+        metaDescription:
+          'Planifique clases, lleve registros de asistencia y notas, cree rutas de aprendizaje y siga el progreso, en un espacio pensado para educar en casa.',
+        metaTitle: 'TeacherHubPro para la educación en casa',
         title: 'Educación en casa',
         description:
           'Planes, registros, rutas de aprendizaje y progreso para familias que educan en casa.',
@@ -550,6 +589,9 @@ export const marketingEs: MarketingMessages = {
           'Rutas de aprendizaje y juegos preparados por la IA que sus hijos abren desde un enlace privado.',
       },
       tutors: {
+        metaDescription:
+          'Cree hojas de trabajo, pruebas y juegos con IA, comparta práctica con sus estudiantes por enlace, sin cuentas, y siga el progreso de cada uno.',
+        metaTitle: 'Materiales y práctica para tutores',
         title: 'Tutores',
         description: 'Materiales, práctica y progreso para tutores.',
         intro: 'Prepare sus sesiones rápido y muestre el progreso con claridad.',
@@ -562,6 +604,9 @@ export const marketingEs: MarketingMessages = {
         n3Text: 'Comparta un enlace familiar de solo lectura con resultados confirmados.',
       },
       schools: {
+        metaDescription:
+          'Un espacio para todos los maestros, con páginas de administración, importación masiva, planes por maestro y exportación de los datos de la escuela.',
+        metaTitle: 'TeacherHubPro para escuelas y distritos',
         title: 'Escuelas',
         description:
           'Un solo espacio para todos los maestros, con páginas de administración e importación masiva.',
@@ -577,7 +622,7 @@ export const marketingEs: MarketingMessages = {
       },
     },
     pricingPage: {
-      metaTitle: 'Precios | TeacherHubPro',
+      metaTitle: 'Precios para maestros y escuelas | TeacherHubPro',
       metaDescription:
         'Planes Individual, Escuela y Distrito, con una prueba gratis de 7 días y sin tarjeta.',
       title: 'Precios',
@@ -597,7 +642,7 @@ export const marketingEs: MarketingMessages = {
       faq3A: 'Los pagos los procesa Stripe. TeacherHubPro nunca ve ni guarda números de tarjeta.',
     },
     integrationsPage: {
-      metaTitle: 'Integraciones | TeacherHubPro',
+      metaTitle: 'Integraciones con Google, Canva y Microsoft | TeacherHubPro',
       metaDescription:
         'Inicio de sesión con Google, Google Classroom, Forms, Drive y Slides, Canva, Microsoft OneDrive, Stripe y correo.',
       title: 'Integraciones',
@@ -625,7 +670,7 @@ export const marketingEs: MarketingMessages = {
       cta: 'Hable con nosotros sobre su escuela',
     },
     contactPage: {
-      metaTitle: 'Contacto | TeacherHubPro',
+      metaTitle: 'Contacto: preguntas, demos y ayuda | TeacherHubPro',
       metaDescription:
         'Preguntas, una demostración para su escuela o ayuda: escriba al equipo de TeacherHubPro.',
       title: 'Contáctenos',
@@ -662,7 +707,7 @@ export const marketingEs: MarketingMessages = {
       other: 'Otra cosa',
     },
     helpPage: {
-      metaTitle: 'Ayuda | TeacherHubPro',
+      metaTitle: 'Centro de ayuda y preguntas frecuentes | TeacherHubPro',
       metaDescription: 'Empiece con TeacherHubPro y encuentre respuestas a preguntas frecuentes.',
       title: 'Ayuda',
       intro: 'Empiece aquí o escríbanos desde la página de contacto.',
@@ -733,6 +778,9 @@ export const marketingEs: MarketingMessages = {
     updated: 'Última actualización: {date}',
     contact: '¿Preguntas sobre esta página? Escríbanos desde la página de contacto.',
     privacy: {
+      metaDescription:
+        'Qué datos guarda TeacherHubPro, para qué los guarda y cómo se protege y se elimina la información de maestros, estudiantes y familias.',
+      metaTitle: 'Política de privacidad: cómo protegemos sus datos',
       title: 'Política de privacidad',
       description: 'Qué datos guarda TeacherHubPro, para qué y cómo se protegen.',
       s1Title: 'A quién aplica',
@@ -770,6 +818,9 @@ export const marketingEs: MarketingMessages = {
         'Preguntas de privacidad, acuerdos y solicitudes de datos: privacy@teacherhubpro.com.',
     },
     terms: {
+      metaDescription:
+        'Los términos para usar TeacherHubPro: el servicio, su cuenta, los borradores de IA, planes y pagos, su contenido y cómo cambian estos términos.',
+      metaTitle: 'Términos de uso para maestros y escuelas',
       title: 'Términos de uso',
       description: 'Los términos para usar TeacherHubPro.',
       s1Title: 'El servicio',
@@ -792,6 +843,9 @@ export const marketingEs: MarketingMessages = {
         'Podemos actualizar estos términos; en esta página mostraremos la fecha de la versión más reciente.',
     },
     cookies: {
+      metaDescription:
+        'Qué cookies usa TeacherHubPro y por qué: solo las que la aplicación necesita para funcionar, y qué guarda el chat del sitio web.',
+      metaTitle: 'Cookies: solo las que la aplicación necesita',
       title: 'Cookies',
       description: 'Las cookies que usa TeacherHubPro.',
       s1Title: 'Solo lo necesario',
@@ -805,6 +859,9 @@ export const marketingEs: MarketingMessages = {
         'El chat del sitio guarda su clave de conversación solo en la pestaña de su navegador, y termina al cerrar la pestaña.',
     },
     accessibility: {
+      metaDescription:
+        'Cómo TeacherHubPro cumple las normas de accesibilidad y qué falta por hacer.',
+      metaTitle: 'Declaración de accesibilidad de TeacherHubPro',
       title: 'Accesibilidad',
       description: 'Cómo TeacherHubPro cumple las normas de accesibilidad y qué falta por hacer.',
       s1Title: 'Nuestra norma',
@@ -824,6 +881,9 @@ export const marketingEs: MarketingMessages = {
         'Si algo es difícil de usar, o necesita el informe de accesibilidad, escríbanos desde la página de contacto e indíquenos la página y lo que pasó.',
     },
     acceptableUse: {
+      metaDescription:
+        'Para qué se puede usar TeacherHubPro y para qué no: úselo para enseñar, lo que no está permitido y qué pasa si se rompen las reglas.',
+      metaTitle: 'Política de uso aceptable',
       title: 'Uso aceptable',
       description: 'Para qué se puede usar TeacherHubPro y para qué no.',
       s1Title: 'Úselo para enseñar',
@@ -836,6 +896,9 @@ export const marketingEs: MarketingMessages = {
         'Podemos suspender un acceso que ponga en riesgo a estudiantes, escuelas o el servicio.',
     },
     ferpa: {
+      metaDescription:
+        'Cómo maneja TeacherHubPro los registros educativos de los estudiantes según FERPA: quién puede verlos y por qué nunca se usan para otra cosa.',
+      metaTitle: 'FERPA y los registros educativos de los estudiantes',
       title: 'FERPA',
       description: 'Cómo maneja TeacherHubPro los registros educativos.',
       s1Title: 'Registros educativos',
@@ -848,6 +911,9 @@ export const marketingEs: MarketingMessages = {
       s3Text: 'No vendemos registros educativos ni los usamos para publicidad.',
     },
     coppa: {
+      metaDescription:
+        'Cómo protege TeacherHubPro la información de los niños según COPPA: sin cuentas de estudiantes, solo los datos necesarios y los derechos de los padres.',
+      metaTitle: 'Privacidad infantil (COPPA)',
       title: 'Privacidad infantil (COPPA)',
       description: 'Cómo protege TeacherHubPro la información de los niños.',
       s1Title: 'Sin cuentas de estudiantes',
@@ -861,6 +927,9 @@ export const marketingEs: MarketingMessages = {
         'Las familias pueden pedir al maestro o a la escuela de su hijo que revise o elimine su información, o escribirnos desde la página de contacto.',
     },
     aiGovernance: {
+      metaDescription:
+        'Las reglas de la IA de TeacherHubPro: solo borradores, los mínimos datos, ningún dato inventado, transparencia sobre la IA y los proveedores que usa.',
+      metaTitle: 'Gobernanza de la IA y uso responsable',
       title: 'Gobernanza de la IA',
       description: 'Las reglas que siguen las funciones de IA de TeacherHubPro.',
       s1Title: 'Solo borradores',
@@ -879,6 +948,9 @@ export const marketingEs: MarketingMessages = {
         'Los borradores de IA se hacen con Claude, de Anthropic; el audio de lectura en voz alta, con OpenAI. Según sus condiciones para empresas, ninguna de las dos lo usa para entrenar sus modelos y ambas lo borran en un plazo de 30 días, salvo que deban conservarlo más tiempo para investigar un mal uso o por ley.',
     },
     trust: {
+      metaDescription:
+        'Cómo protege TeacherHubPro a escuelas, maestros, estudiantes y familias: datos de menores, cada escuela por separado, contraseñas, límites a la IA y acuerdos.',
+      metaTitle: 'Centro de confianza: seguridad y privacidad',
       title: 'Centro de confianza',
       description: 'Cómo protege TeacherHubPro a escuelas, maestros, estudiantes y familias.',
       s1Title: 'Hecho para datos de menores',

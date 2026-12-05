@@ -6,7 +6,8 @@ export const marketingZh: MarketingMessages = {
   marketing: {
     marketplace: {
       badgeAlt: '前往 Google Workspace Marketplace 即可获取',
-      trademark: 'Google Workspace Marketplace 和 Google Workspace Marketplace 徽标是 Google LLC 的商标。',
+      trademark:
+        'Google Workspace Marketplace 和 Google Workspace Marketplace 徽标是 Google LLC 的商标。',
     },
     nav: {
       label: '主导航',
@@ -88,7 +89,8 @@ export const marketingZh: MarketingMessages = {
       more: '更多免费工具',
       gradeName: '成绩计算器',
       gradeMetaTitle: '教师加权成绩计算器：免费，无需注册',
-      gradeMetaDescription: '免费加权成绩计算器：输入每个类别的权重和分数（18/20、85 或 92%），即可得到最终百分比、字母等级和 GPA。数据不会离开您的电脑。',
+      gradeMetaDescription:
+        '免费加权成绩计算器：输入每个类别的权重和分数（18/20、85 或 92%），即可得到最终百分比、字母等级和 GPA。数据不会离开您的电脑。',
       gradeSummary: '输入带权重的类别，得到总评百分比、等级和 GPA。',
       gradeIntro: '添加每个类别及其权重并输入分数。总评会随输入实时更新。',
       category: '类别 {n}',
@@ -109,7 +111,8 @@ export const marketingZh: MarketingMessages = {
       gradeCta: 'TeacherHubPro 的成绩册会在你录入成绩时为每个学生算好，并自动填写成绩单。',
       groupName: '随机分组工具',
       groupMetaTitle: '随机分组生成器和点名器：免费',
-      groupMetaDescription: '粘贴班级名单，按组数或每组人数随机分组，或随机抽取一名学生。免费，无需注册，名字不会离开您的电脑。',
+      groupMetaDescription:
+        '粘贴班级名单，按组数或每组人数随机分组，或随机抽取一名学生。免费，无需注册，名字不会离开您的电脑。',
       groupSummary: '粘贴班级名单，然后随机分组或抽取一个名字。',
       groupIntro: '粘贴名字，选择分组方式并按下按钮。再按一次可重新分组。',
       names: '名字',
@@ -126,7 +129,8 @@ export const marketingZh: MarketingMessages = {
       groupCta: '在 TeacherHubPro 中，你的班级名单已经就绪，可用于考勤、成绩和实时游戏。',
       rubricName: '评分量规制作器',
       rubricMetaTitle: '教师免费评分量规生成器',
-      rubricMetaDescription: '用您自己的评分标准和等级制作评分量规，然后打印或复制到文档中。免费，无需注册。',
+      rubricMetaDescription:
+        '用您自己的评分标准和等级制作评分量规，然后打印或复制到文档中。免费，无需注册。',
       rubricSummary: '把标准和等级做成可打印或复制的表格。',
       rubricIntro: '为标准和等级命名，填写每个格子，然后打印或复制量规。',
       rubricTitle: '量规标题',
@@ -138,23 +142,29 @@ export const marketingZh: MarketingMessages = {
       faqTitle: '教师常见问题',
       relatedTitle: '更多教师免费工具',
       gradeFaq1Q: '加权成绩是怎么计算的？',
-      gradeFaq1A: '每个类别的平均分是所得分数除以满分。每个平均分乘以它的权重，总和再除以权重之和。还没有分数的类别不计入，其他类别按权重比例计算。',
+      gradeFaq1A:
+        '每个类别的平均分是所得分数除以满分。每个平均分乘以它的权重，总和再除以权重之和。还没有分数的类别不计入，其他类别按权重比例计算。',
       gradeFaq2Q: '它使用哪些字母等级和 GPA？',
-      gradeFaq2A: '90% 及以上为 A，80% 为 B，70% 为 C，60% 为 D；低于 60% 为 F。GPA 采用 4.0 制：90% 及以上为 4.0，在每个分段内每 1 分算 0.1，所以 85% 是 3.5。',
+      gradeFaq2A:
+        '90% 及以上为 A，80% 为 B，70% 为 C，60% 为 D；低于 60% 为 F。GPA 采用 4.0 制：90% 及以上为 4.0，在每个分段内每 1 分算 0.1，所以 85% 是 3.5。',
       gradeFaq3Q: '权重加起来必须是 100% 吗？',
       gradeFaq3A: '不必。如果多于或少于 100%，每个类别仍按权重比例计算，计算器会显示总和。',
       groupFaq1Q: '最多可以输入多少个名字？',
       groupFaq1A: '最多 200 个，每行一个或用逗号分隔。',
       groupFaq2Q: '可以按固定人数分组吗？',
-      groupFaq2A: '可以。选择“每组人数”来设定每组的人数，或选择“组数”把全班分成相应数量的组。再按一次按钮即可重新分组。',
+      groupFaq2A:
+        '可以。选择“每组人数”来设定每组的人数，或选择“组数”把全班分成相应数量的组。再按一次按钮即可重新分组。',
       groupFaq3Q: '名字会保存在任何地方吗？',
       groupFaq3A: '不会。分组在您的浏览器中完成；您粘贴的内容不会发送给我们，也不会被保存。',
       rubricFaq1Q: '什么是评分量规？',
-      rubricFaq1A: '一种评分指南：表格一侧是评估的标准，顶部是表现等级，每个格子描述该标准在该等级的表现。',
+      rubricFaq1A:
+        '一种评分指南：表格一侧是评估的标准，顶部是表现等级，每个格子描述该标准在该等级的表现。',
       rubricFaq2Q: '如何在这里制作量规？',
-      rubricFaq2A: '输入标题，命名评分标准和等级，并描述每个格子。然后点击“打印”，或点击“复制为文本”粘贴到文档中。',
+      rubricFaq2A:
+        '输入标题，命名评分标准和等级，并描述每个格子。然后点击“打印”，或点击“复制为文本”粘贴到文档中。',
       rubricFaq3Q: 'AI 可以帮我写量规吗？',
-      rubricFaq3A: '在 TeacherHubPro 中可以：AI 起草量规，您在使用前进行编辑。这个免费工具是手动版本，无需账户。',
+      rubricFaq3A:
+        '在 TeacherHubPro 中可以：AI 起草量规，您在使用前进行编辑。这个免费工具是手动版本，无需账户。',
     },
     home: {
       seeItWork: '看看实际效果',
@@ -356,6 +366,8 @@ export const marketingZh: MarketingMessages = {
     },
     features: {
       'lesson-planning': {
+        metaDescription: '包含 Common Core 标准的每周教案，由 AI 起草，由您修改。',
+        metaTitle: 'AI 备课与课程标准',
         title: '备课',
         description: '包含 Common Core 标准的每周教案，由 AI 起草，由您修改。',
         intro: '几分钟内规划一周，并把所有计划放在同一个地方。',
@@ -369,6 +381,8 @@ export const marketingZh: MarketingMessages = {
         p4Text: '保存模板、用文件夹整理计划、复制一周、查看日历，以及打印或另存为 PDF。',
       },
       gradebook: {
+        metaDescription: '带加权类别和作业的成绩册，把教师确认的成绩生成每位学生的 PDF 成绩单。',
+        metaTitle: '成绩册和成绩单',
         title: '成绩册和成绩单',
         description: '加权类别、作业、成绩和成绩单 PDF。',
         intro: '成绩按照您学校的计算方式累计。',
@@ -382,6 +396,9 @@ export const marketingZh: MarketingMessages = {
         p4Text: 'AI 建议的分数一直是草稿；成绩单和家庭只能看到您确认过的成绩。',
       },
       attendance: {
+        metaDescription:
+          '每日考勤，标记出勤、缺勤、迟到和请假，并生成考勤报告，方便教师随时查看出勤情况。',
+        metaTitle: '每日考勤记录',
         title: '考勤',
         description: '每日考勤，包括出勤、缺勤、迟到和请假，以及报告。',
         intro: '几秒钟完成考勤，并查看一段时间内的规律。',
@@ -395,6 +412,9 @@ export const marketingZh: MarketingMessages = {
         p4Text: '缺勤和迟到会计入您仪表板上的风险名单。',
       },
       'ai-tools': {
+        metaDescription:
+          'AI 起草练习题、测验、摘要、活动、幻灯片、游戏和评分建议，所有内容都由教师审核后再使用。',
+        metaTitle: 'AI 工具：练习题、测验和幻灯片',
         title: 'AI 工具',
         description: '练习题、测验、摘要、活动、幻灯片、游戏和评分建议。',
         intro: 'AI 为您节省起草时间，并把每个决定都留给您。',
@@ -408,6 +428,8 @@ export const marketingZh: MarketingMessages = {
         p4Text: '为通过听更容易学习的学生朗读文本。',
       },
       presentations: {
+        metaDescription: '由 AI 起草的幻灯片，可编辑、演示、打印或发送到 Google Classroom。',
+        metaTitle: 'AI 演示文稿和课堂幻灯片',
         title: '演示文稿',
         description: '由 AI 起草的幻灯片，可编辑、演示、打印或发送到 Google Classroom。',
         intro: '几分钟内为明天的课制作一套幻灯片。',
@@ -421,6 +443,9 @@ export const marketingZh: MarketingMessages = {
         p4Text: '将演示文稿以学生可查看的 Google Slides 形式发送到 Google Classroom 课程。',
       },
       workflow: {
+        metaDescription:
+          '班级和学生名单、每日仪表板、学生 360，以及能把一句话变成一周教案和材料的备课助手。',
+        metaTitle: '教师友好的工作流程',
         title: '教师友好的工作流程',
         description: '班级、学生名单、每日仪表板、学生 360 和备课助手。',
         intro: '少点击，多教学。',
@@ -458,11 +483,17 @@ export const marketingZh: MarketingMessages = {
       governance: '阅读我们的 AI 治理页面',
     },
     useCasesPage: {
+      metaDescription:
+        '了解课堂教师、在家教育家庭、家教和学校如何用 TeacherHubPro 备课、记录考勤和成绩，并分享学习进度。',
+      metaTitle: 'TeacherHubPro 适合谁：教师、学校和家庭',
       title: '使用场景',
       intro: '适合您教学方式的 TeacherHubPro。',
     },
     useCases: {
       'classroom-teachers': {
+        metaDescription:
+          '为课堂教师集中提供教案、考勤、成绩册和成绩单、由您确认的 AI 评分建议，以及家长门户链接。',
+        metaTitle: '适合课堂教师的 TeacherHubPro',
         title: '课堂教师',
         description: '为课堂教师提供计划、考勤、成绩和家校沟通。',
         intro: '完成备课和文书工作，把精力用在教学上。',
@@ -474,6 +505,9 @@ export const marketingZh: MarketingMessages = {
         n3Text: '私人家庭链接显示已确认的成绩和考勤。',
       },
       homeschool: {
+        metaDescription:
+          '为在家教育家庭准备的工作空间：备课、记录考勤和成绩、创建学习路径并跟踪学习进度。',
+        metaTitle: '适合在家教育家庭的 TeacherHubPro',
         title: '在家教育家庭',
         description: '为在家教育家庭提供计划、记录、学习路径和进度。',
         intro: '为您的在家教育提供条理，免去繁琐事务。',
@@ -485,6 +519,9 @@ export const marketingZh: MarketingMessages = {
         n3Text: '由 AI 起草的学习路径和游戏，孩子通过私人链接打开。',
       },
       tutors: {
+        metaDescription:
+          '用 AI 制作练习题、测验和游戏，通过链接把练习发给学生，无需账户，并跟踪每位学生的进度。',
+        metaTitle: '家教的教学材料和练习',
         title: '家教',
         description: '为家教提供教学材料、练习和进度。',
         intro: '快速准备课程，清楚展示进度。',
@@ -496,6 +533,9 @@ export const marketingZh: MarketingMessages = {
         n3Text: '分享一个显示已确认结果的只读家庭链接。',
       },
       schools: {
+        metaDescription:
+          '为全校教师提供同一个工作空间，配有管理页面、批量导入、按教师计费的方案和学校数据导出。',
+        metaTitle: '适合学校和学区的 TeacherHubPro',
         title: '学校',
         description: '为每位教师提供同一个工作空间，并配有管理页面和批量导入。',
         intro: '为每位教师提供相同的工具，并将学生数据保留在一所学校内。',
@@ -509,7 +549,8 @@ export const marketingZh: MarketingMessages = {
     },
     pricingPage: {
       metaTitle: '价格 | TeacherHubPro',
-      metaDescription: '个人、学校和学区方案，提供 7 天免费试用，无需支付卡。',
+      metaDescription:
+        '个人、学校和学区方案，学校和学区按教师计费，提供 7 天免费试用，无需支付卡。',
       title: '价格',
       intro: '每个方案都包含全部功能。从 {days} 天免费试用开始；无需支付卡。',
       minimum: '{count} 位教师起',
@@ -526,7 +567,7 @@ export const marketingZh: MarketingMessages = {
     integrationsPage: {
       metaTitle: '集成 | TeacherHubPro',
       metaDescription:
-        'Google 登录、Google Classroom、Forms、Drive 和 Slides、Canva、Microsoft OneDrive、Stripe 以及电子邮件。',
+        '连接 Google 登录、Google Classroom、Drive 和 Slides、Canva 以及 Microsoft OneDrive。',
       title: '集成',
       intro: 'TeacherHubPro 目前通过官方 API 配合使用的服务。',
     },
@@ -583,7 +624,7 @@ export const marketingZh: MarketingMessages = {
     },
     helpPage: {
       metaTitle: '帮助 | TeacherHubPro',
-      metaDescription: '开始使用 TeacherHubPro，并查找常见问题的答案。',
+      metaDescription: '快速上手 TeacherHubPro，并查找教师、学校和家庭最常问的问题的答案。',
       title: '帮助',
       intro: '从这里开始，或通过联系页面写信给我们。',
       startTitle: '入门',
@@ -647,6 +688,9 @@ export const marketingZh: MarketingMessages = {
     updated: '最后更新：{date}',
     contact: '对本页面有疑问？请通过联系页面写信给我们。',
     privacy: {
+      metaDescription:
+        'TeacherHubPro 保存哪些数据、为什么保存，以及如何保护和删除教师、学生和家庭的信息。',
+      metaTitle: '隐私政策：我们如何保护您的数据',
       title: '隐私政策',
       description: 'TeacherHubPro 保存哪些数据、为什么保存，以及如何保护这些数据。',
       s1Title: '适用范围',
@@ -683,6 +727,9 @@ export const marketingZh: MarketingMessages = {
       s11Text: '隐私问题、协议和数据请求：privacy@teacherhubpro.com。',
     },
     terms: {
+      metaDescription:
+        '使用 TeacherHubPro 的条款：服务内容、您的账户、AI 草稿、方案与付款、您的内容，以及条款如何变更。',
+      metaTitle: '教师和学校使用条款',
       title: '使用条款',
       description: '使用 TeacherHubPro 的条款。',
       s1Title: '服务',
@@ -703,6 +750,9 @@ export const marketingZh: MarketingMessages = {
       s6Text: '我们可能会更新这些条款；我们会在本页面上显示最新版本的日期。',
     },
     cookies: {
+      metaDescription:
+        'TeacherHubPro 使用哪些 Cookie 以及原因：只使用应用运行所需的 Cookie，并说明网站聊天会保存什么。',
+      metaTitle: 'Cookie 政策',
       title: 'Cookie',
       description: 'TeacherHubPro 使用的 Cookie。',
       s1Title: '只使用应用所需的 Cookie',
@@ -714,6 +764,9 @@ export const marketingZh: MarketingMessages = {
       s3Text: '网站聊天只在您的浏览器标签页中保存其对话密钥，关闭标签页时对话即结束。',
     },
     accessibility: {
+      metaDescription:
+        'TeacherHubPro 如何符合无障碍标准、我们如何检查、哪些功能有帮助，以及尚未完成的部分。',
+      metaTitle: '无障碍声明',
       title: '无障碍',
       description: 'TeacherHubPro 如何符合无障碍标准，以及尚未完成的部分。',
       s1Title: '我们的标准',
@@ -733,6 +786,9 @@ export const marketingZh: MarketingMessages = {
         '如果有什么不好用，或者您需要无障碍报告，请通过联系页面写信给我们，并说明是哪个页面以及发生了什么。',
     },
     acceptableUse: {
+      metaDescription:
+        'TeacherHubPro 可以和不可以用于什么：用于教学，哪些行为不被允许，以及违反规则时会发生什么。',
+      metaTitle: '可接受使用政策',
       title: '可接受使用',
       description: 'TeacherHubPro 可以和不可以用于什么。',
       s1Title: '用于教学',
@@ -744,6 +800,9 @@ export const marketingZh: MarketingMessages = {
       s3Text: '对于使学生、学校或服务面临风险的访问，我们可能会暂停。',
     },
     ferpa: {
+      metaDescription:
+        'TeacherHubPro 如何依照 FERPA 处理学生教育记录：谁可以查看，以及为什么绝不用于其他用途。',
+      metaTitle: 'FERPA 与学生教育记录',
       title: 'FERPA',
       description: 'TeacherHubPro 如何处理教育记录。',
       s1Title: '教育记录',
@@ -756,6 +815,9 @@ export const marketingZh: MarketingMessages = {
       s3Text: '我们不出售教育记录，也不将其用于广告。',
     },
     coppa: {
+      metaDescription:
+        'TeacherHubPro 如何依照 COPPA 保护儿童信息：没有学生账户，只收集功能所需的数据，并说明家长的权利。',
+      metaTitle: '儿童隐私（COPPA）',
       title: '儿童隐私（COPPA）',
       description: 'TeacherHubPro 如何保护儿童的信息。',
       s1Title: '没有学生账户',
@@ -768,6 +830,9 @@ export const marketingZh: MarketingMessages = {
       s3Text: '家长可以要求孩子的教师或学校查看或删除孩子的信息，也可以通过联系页面写信给我们。',
     },
     aiGovernance: {
+      metaDescription:
+        'TeacherHubPro AI 遵循的规则：只起草、使用最少的数据、不编造事实、坦诚说明是 AI，以及所用的服务商。',
+      metaTitle: 'AI 治理与负责任使用',
       title: 'AI 治理',
       description: 'TeacherHubPro 的 AI 功能遵循的规则。',
       s1Title: '只生成草稿',
@@ -786,6 +851,9 @@ export const marketingZh: MarketingMessages = {
         'AI 草稿由 Anthropic 的 Claude 生成；朗读音频由 OpenAI 生成。根据两家公司的企业条款，它们都不会用这些数据训练模型，并会在 30 天内删除，除非为调查滥用或依法需要保留更久。',
     },
     trust: {
+      metaDescription:
+        'TeacherHubPro 如何保护学校、教师、学生和家庭：未成年人数据、学校数据相互隔离、密码安全、AI 限制和协议。',
+      metaTitle: '信任中心：安全与学生隐私',
       title: '信任中心',
       description: 'TeacherHubPro 如何保护学校、教师、学生和家庭。',
       s1Title: '为未成年人数据而构建',

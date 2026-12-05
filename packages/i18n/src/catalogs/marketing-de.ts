@@ -7,7 +7,8 @@ export const marketingDe: MarketingMessages = {
   marketing: {
     marketplace: {
       badgeAlt: 'Erhältlich im Google Workspace Marketplace',
-      trademark: 'Google Workspace Marketplace und das Google Workspace Marketplace-Logo sind Marken von Google LLC.',
+      trademark:
+        'Google Workspace Marketplace und das Google Workspace Marketplace-Logo sind Marken von Google LLC.',
     },
     nav: {
       label: 'Hauptmenü',
@@ -39,7 +40,7 @@ export const marketingDe: MarketingMessages = {
     landing: {
       metaTitle: 'TeacherHubPro: Ihr KI-Arbeitsbereich für den Unterricht',
       metaDescription:
-        'Planen Sie Unterricht, erfassen Sie die Anwesenheit, bewerten Sie, erstellen Sie Folien, Spiele und Quizze und teilen Sie Fortschritte mit Familien – die KI entwirft, Sie entscheiden. 7 Tage kostenlos testen.',
+        'Unterricht planen, Anwesenheit erfassen, bewerten, Folien, Spiele und Quizze erstellen und Fortschritte mit Familien teilen. Die KI entwirft, Sie entscheiden.',
       featuresTitle: 'Alles, was eine Unterrichtswoche braucht',
       featuresIntro: 'Ein Arbeitsbereich für Planung, Unterricht, Bewertung und Familien.',
       howTitle: 'So funktioniert es',
@@ -91,9 +92,9 @@ export const marketingDe: MarketingMessages = {
         'Richten Sie in wenigen Minuten eine Klasse ein und lassen Sie die KI Ihre nächste Woche entwerfen.',
     },
     freeTools: {
-      metaTitle: 'Kostenlose Lehrer-Tools: Notenrechner, Gruppengenerator und Bewertungsraster',
+      metaTitle: 'Kostenlose Tools: Noten, Gruppen, Raster',
       metaDescription:
-        'Kostenlose Tools für Lehrkräfte, ohne Anmeldung: ein Rechner für gewichtete Noten, ein Zufallsgruppen-Generator mit Namensauswahl und ein druckbares Bewertungsraster.',
+        'Kostenlose Tools für Lehrkräfte, ohne Anmeldung: Rechner für gewichtete Noten, Zufallsgruppen, Namensauswahl und druckbare Bewertungsraster.',
       title: 'Kostenlose Tools für Lehrkräfte',
       intro: 'Sofort nutzbar, ohne Konto.',
       open: 'Öffnen',
@@ -102,7 +103,8 @@ export const marketingDe: MarketingMessages = {
       more: 'Weitere kostenlose Tools',
       gradeName: 'Notenrechner',
       gradeMetaTitle: 'Notenrechner mit Gewichtung für Lehrkräfte: kostenlos',
-      gradeMetaDescription: 'Kostenloser Rechner für gewichtete Noten: Gewichtung je Kategorie und Punkte (18/20, 85 oder 92 %) eingeben und Endprozent, Buchstabennote und GPA sehen. Nichts verlässt Ihren Computer.',
+      gradeMetaDescription:
+        'Kostenloser Rechner für gewichtete Noten: Gewichtungen und Punkte eingeben, Endprozent, Buchstabennote und GPA sehen. Nichts verlässt Ihren Computer.',
       gradeSummary: 'Gewichtete Kategorien rein; Endprozent, Buchstabennote und GPA raus.',
       gradeIntro:
         'Fügen Sie jede Kategorie mit ihrem Gewicht hinzu und tippen Sie die Punkte ein. Die Endnote aktualisiert sich beim Tippen.',
@@ -126,7 +128,8 @@ export const marketingDe: MarketingMessages = {
         'Das Notenbuch von TeacherHubPro rechnet das für jeden Schüler beim Eintragen aus und füllt die Zeugnisse.',
       groupName: 'Zufallsgruppen-Generator',
       groupMetaTitle: 'Zufallsgruppen-Generator und Namensauswahl: kostenlos',
-      groupMetaDescription: 'Klassenliste einfügen und Zufallsgruppen nach Gruppenanzahl oder Gruppengröße bilden oder eine Person zufällig auswählen. Kostenlos, ohne Anmeldung, und die Namen bleiben auf Ihrem Computer.',
+      groupMetaDescription:
+        'Klassenliste einfügen, Zufallsgruppen bilden oder eine Person zufällig auswählen. Kostenlos, ohne Anmeldung, die Namen bleiben auf Ihrem Computer.',
       groupSummary: 'Klassenliste einfügen, dann Zufallsgruppen bilden oder einen Namen ziehen.',
       groupIntro:
         'Fügen Sie die Namen ein, wählen Sie die Aufteilung und drücken Sie den Knopf. Erneut drücken für neue Gruppen.',
@@ -145,7 +148,8 @@ export const marketingDe: MarketingMessages = {
         'In TeacherHubPro sind Ihre Klassenlisten schon da: für Anwesenheit, Noten und Live-Spiele.',
       rubricName: 'Bewertungsraster erstellen',
       rubricMetaTitle: 'Kostenloser Bewertungsraster-Generator für Lehrkräfte',
-      rubricMetaDescription: 'Erstellen Sie ein Bewertungsraster mit eigenen Kriterien und Stufen und drucken oder kopieren Sie es in ein Dokument. Kostenlos, ohne Anmeldung.',
+      rubricMetaDescription:
+        'Erstellen Sie ein Bewertungsraster mit eigenen Kriterien und Stufen und drucken oder kopieren Sie es in ein Dokument. Kostenlos, ohne Anmeldung.',
       rubricSummary: 'Kriterien und Stufen in einem Raster zum Drucken oder Kopieren.',
       rubricIntro:
         'Benennen Sie Kriterien und Stufen, beschreiben Sie jedes Feld und drucken oder kopieren Sie dann das Raster.',
@@ -159,23 +163,31 @@ export const marketingDe: MarketingMessages = {
       faqTitle: 'Fragen von Lehrkräften',
       relatedTitle: 'Weitere kostenlose Tools für Lehrkräfte',
       gradeFaq1Q: 'Wie wird eine gewichtete Note berechnet?',
-      gradeFaq1A: 'Der Durchschnitt jeder Kategorie ist die erreichte Punktzahl geteilt durch die mögliche. Jeder Durchschnitt wird mit seiner Gewichtung multipliziert, und die Summe wird durch die Summe der Gewichtungen geteilt. Eine Kategorie ohne Noten zählt noch nicht; die anderen zählen im Verhältnis ihrer Gewichtung.',
+      gradeFaq1A:
+        'Der Durchschnitt jeder Kategorie ist die erreichte Punktzahl geteilt durch die mögliche. Jeder Durchschnitt wird mit seiner Gewichtung multipliziert, und die Summe wird durch die Summe der Gewichtungen geteilt. Eine Kategorie ohne Noten zählt noch nicht; die anderen zählen im Verhältnis ihrer Gewichtung.',
       gradeFaq2Q: 'Welche Buchstabennoten und welchen GPA verwendet er?',
-      gradeFaq2A: 'A ist ab 90 %, B ab 80 %, C ab 70 % und D ab 60 %; unter 60 % ist F. Der GPA nutzt die 4,0-Skala: ab 90 % ist er 4,0, und innerhalb jeder Stufe zählt jeder Punkt ein Zehntel, also ergibt 85 % den Wert 3,5.',
+      gradeFaq2A:
+        'A ist ab 90 %, B ab 80 %, C ab 70 % und D ab 60 %; unter 60 % ist F. Der GPA nutzt die 4,0-Skala: ab 90 % ist er 4,0, und innerhalb jeder Stufe zählt jeder Punkt ein Zehntel, also ergibt 85 % den Wert 3,5.',
       gradeFaq3Q: 'Müssen die Gewichtungen 100 % ergeben?',
-      gradeFaq3A: 'Nein. Ergeben sie mehr oder weniger, zählt jede Kategorie trotzdem im Verhältnis ihrer Gewichtung, und der Rechner zeigt Ihnen die Summe.',
+      gradeFaq3A:
+        'Nein. Ergeben sie mehr oder weniger, zählt jede Kategorie trotzdem im Verhältnis ihrer Gewichtung, und der Rechner zeigt Ihnen die Summe.',
       groupFaq1Q: 'Wie viele Namen kann ich verwenden?',
       groupFaq1A: 'Bis zu 200, einer pro Zeile oder durch Kommas getrennt.',
       groupFaq2Q: 'Kann ich Gruppen mit fester Größe bilden?',
-      groupFaq2A: 'Ja. Wählen Sie „Personen pro Gruppe“ für Gruppen einer bestimmten Größe oder „Anzahl der Gruppen“, um die Klasse in so viele Gruppen aufzuteilen. Drücken Sie die Taste erneut für eine neue Mischung.',
+      groupFaq2A:
+        'Ja. Wählen Sie „Personen pro Gruppe“ für Gruppen einer bestimmten Größe oder „Anzahl der Gruppen“, um die Klasse in so viele Gruppen aufzuteilen. Drücken Sie die Taste erneut für eine neue Mischung.',
       groupFaq3Q: 'Werden die Namen irgendwo gespeichert?',
-      groupFaq3A: 'Nein. Die Gruppen entstehen in Ihrem Browser; nichts, was Sie einfügen, wird an uns gesendet oder gespeichert.',
+      groupFaq3A:
+        'Nein. Die Gruppen entstehen in Ihrem Browser; nichts, was Sie einfügen, wird an uns gesendet oder gespeichert.',
       rubricFaq1Q: 'Was ist ein Bewertungsraster?',
-      rubricFaq1A: 'Eine Bewertungshilfe: eine Tabelle mit den bewerteten Kriterien an der Seite, den Leistungsstufen oben und einer Beschreibung jeder Stufe für jedes Kriterium.',
+      rubricFaq1A:
+        'Eine Bewertungshilfe: eine Tabelle mit den bewerteten Kriterien an der Seite, den Leistungsstufen oben und einer Beschreibung jeder Stufe für jedes Kriterium.',
       rubricFaq2Q: 'Wie erstelle ich hier ein Raster?',
-      rubricFaq2A: 'Geben Sie einen Titel ein, benennen Sie Kriterien und Stufen und beschreiben Sie jedes Feld. Drücken Sie dann Drucken oder Als Text kopieren, um es in ein Dokument einzufügen.',
+      rubricFaq2A:
+        'Geben Sie einen Titel ein, benennen Sie Kriterien und Stufen und beschreiben Sie jedes Feld. Drücken Sie dann Drucken oder Als Text kopieren, um es in ein Dokument einzufügen.',
       rubricFaq3Q: 'Kann die KI das Raster für mich schreiben?',
-      rubricFaq3A: 'In TeacherHubPro ja: Die KI entwirft ein Raster, und Sie bearbeiten es, bevor Sie es verwenden. Dieses kostenlose Tool ist die manuelle Version, ohne Konto.',
+      rubricFaq3A:
+        'In TeacherHubPro ja: Die KI entwirft ein Raster, und Sie bearbeiten es, bevor Sie es verwenden. Dieses kostenlose Tool ist die manuelle Version, ohne Konto.',
     },
     home: {
       seeItWork: 'In Aktion ansehen',
@@ -339,7 +351,7 @@ export const marketingDe: MarketingMessages = {
       },
     },
     featuresPage: {
-      metaTitle: 'Funktionen | TeacherHubPro',
+      metaTitle: 'Funktionen: Planung, Noten und KI | TeacherHubPro',
       metaDescription:
         'Unterrichtsplanung, KI-Werkzeuge, Notenbuch, Anwesenheit, Präsentationen und ein lehrkraftfreundlicher Arbeitsablauf in einem Arbeitsbereich.',
       title: 'Funktionen',
@@ -393,6 +405,9 @@ export const marketingDe: MarketingMessages = {
     },
     features: {
       'lesson-planning': {
+        metaDescription:
+          'Wöchentliche Unterrichtspläne mit Common-Core-Standards, von der KI entworfen und von Ihnen bearbeitet.',
+        metaTitle: 'Unterrichtsplanung mit KI und Standards',
         title: 'Unterrichtsplanung',
         description:
           'Wöchentliche Unterrichtspläne mit Common-Core-Standards, von der KI entworfen und von Ihnen bearbeitet.',
@@ -411,6 +426,9 @@ export const marketingDe: MarketingMessages = {
           'Speichern Sie Vorlagen, ordnen Sie Pläne in Ordnern, duplizieren Sie eine Woche, sehen Sie einen Kalender und drucken Sie oder speichern Sie als PDF.',
       },
       gradebook: {
+        metaDescription:
+          'Ein Notenbuch mit gewichteten Kategorien und Aufgaben, das die von der Lehrkraft bestätigten Noten in Zeugnisse als PDF umwandelt.',
+        metaTitle: 'Notenbuch und Zeugnisse für Lehrkräfte',
         title: 'Notenbuch und Zeugnisse',
         description: 'Gewichtete Kategorien, Aufgaben, Noten und Zeugnisse als PDF.',
         intro: 'Noten, die so zusammengerechnet werden, wie Ihre Schule sie zählt.',
@@ -428,6 +446,9 @@ export const marketingDe: MarketingMessages = {
           'Von der KI vorgeschlagene Noten bleiben Entwürfe; Zeugnisse und Familien sehen nur Noten, die Sie bestätigt haben.',
       },
       attendance: {
+        metaDescription:
+          'Tägliche Anwesenheit mit anwesend, abwesend, verspätet und entschuldigt, sowie Berichte.',
+        metaTitle: 'Tägliche Anwesenheit einfach erfassen',
         title: 'Anwesenheit',
         description:
           'Tägliche Anwesenheit mit anwesend, abwesend, verspätet und entschuldigt, sowie Berichte.',
@@ -445,6 +466,9 @@ export const marketingDe: MarketingMessages = {
           'Fehltage und Verspätungen zählen für die Liste gefährdeter Schülerinnen und Schüler auf Ihrem Dashboard.',
       },
       'ai-tools': {
+        metaDescription:
+          'Arbeitsblätter, Quizze, Zusammenfassungen, Aktivitäten, Folien, Spiele und Bewertungsvorschläge.',
+        metaTitle: 'KI-Werkzeuge für Arbeitsblätter, Quizze und Folien',
         title: 'KI-Werkzeuge',
         description:
           'Arbeitsblätter, Quizze, Zusammenfassungen, Aktivitäten, Folien, Spiele und Bewertungsvorschläge.',
@@ -463,6 +487,9 @@ export const marketingDe: MarketingMessages = {
           'Lassen Sie Texte vorlesen, für Schülerinnen und Schüler, die besser durch Zuhören lernen.',
       },
       presentations: {
+        metaDescription:
+          'Von der KI entworfene Folien, bearbeitet, präsentiert, gedruckt oder an Google Classroom gesendet.',
+        metaTitle: 'KI-Präsentationen und Folien für den Unterricht',
         title: 'Präsentationen',
         description:
           'Von der KI entworfene Folien, bearbeitet, präsentiert, gedruckt oder an Google Classroom gesendet.',
@@ -479,6 +506,9 @@ export const marketingDe: MarketingMessages = {
           'Senden Sie eine Präsentation als Google-Slides-Foliensatz, den Schülerinnen und Schüler ansehen können, an einen Google-Classroom-Kurs.',
       },
       workflow: {
+        metaDescription:
+          'Klassen, Klassenlisten, ein tägliches Dashboard, Schüler 360 und der Vorbereitungsagent.',
+        metaTitle: 'Lehrkraftfreundlicher Arbeitsablauf',
         title: 'Lehrkraftfreundlicher Arbeitsablauf',
         description:
           'Klassen, Klassenlisten, ein tägliches Dashboard, Schüler 360 und der Vorbereitungsagent.',
@@ -498,7 +528,7 @@ export const marketingDe: MarketingMessages = {
       },
     },
     ai: {
-      metaTitle: 'KI-Funktionen | TeacherHubPro',
+      metaTitle: 'KI-Funktionen für Lehrkräfte | TeacherHubPro',
       metaDescription:
         'Was die KI von TeacherHubPro entwirft, was sie erhält und warum immer die Lehrkraft entscheidet.',
       title: 'Die KI entwirft, Lehrkräfte entscheiden',
@@ -525,11 +555,17 @@ export const marketingDe: MarketingMessages = {
       governance: 'Lesen Sie unsere Seite zur KI-Governance',
     },
     useCasesPage: {
+      metaDescription:
+        'Wie Lehrkräfte, Homeschooling-Familien, Nachhilfelehrkräfte und Schulen mit TeacherHubPro planen, bewerten und Fortschritte teilen.',
+      metaTitle: 'Für wen ist TeacherHubPro? Lehrkräfte, Schulen, Familien',
       title: 'Anwendungsfälle',
       intro: 'TeacherHubPro für die Art, wie Sie unterrichten.',
     },
     useCases: {
       'classroom-teachers': {
+        metaDescription:
+          'Unterrichtspläne, Anwesenheit, Notenbuch und Zeugnisse, KI-Bewertungsvorschläge, die Sie bestätigen, und Links für Familien – alles an einem Ort.',
+        metaTitle: 'TeacherHubPro für Lehrkräfte im Klassenzimmer',
         title: 'Lehrkräfte im Klassenzimmer',
         description: 'Pläne, Anwesenheit, Noten und Familien für Lehrkräfte im Klassenzimmer.',
         intro:
@@ -544,6 +580,9 @@ export const marketingDe: MarketingMessages = {
         n3Text: 'Private Familienlinks zeigen bestätigte Noten und die Anwesenheit.',
       },
       homeschool: {
+        metaDescription:
+          'Unterricht planen, Anwesenheit und Noten festhalten, Lernpfade erstellen und Fortschritte verfolgen – in einem Arbeitsbereich für Homeschooling-Familien.',
+        metaTitle: 'TeacherHubPro für Homeschooling-Familien',
         title: 'Homeschooling-Familien',
         description: 'Pläne, Nachweise, Lernpfade und Fortschritt für Homeschooling-Familien.',
         intro: 'Struktur für Ihr Homeschooling, ohne Fleißarbeit.',
@@ -556,6 +595,9 @@ export const marketingDe: MarketingMessages = {
           'Von der KI entworfene Lernpfade und Spiele, die Ihre Kinder über einen privaten Link öffnen.',
       },
       tutors: {
+        metaDescription:
+          'Arbeitsblätter, Quizze und Spiele mit KI erstellen, Übungen per Link teilen, ganz ohne Schülerkonten, und den Fortschritt aller Lernenden verfolgen.',
+        metaTitle: 'Materialien und Übungen für Nachhilfe',
         title: 'Nachhilfelehrkräfte',
         description: 'Materialien, Übung und Fortschritt für Nachhilfelehrkräfte.',
         intro: 'Bereiten Sie Stunden schnell vor und zeigen Sie Fortschritte klar.',
@@ -567,6 +609,9 @@ export const marketingDe: MarketingMessages = {
         n3Text: 'Teilen Sie einen Familienlink mit Lesezugriff und bestätigten Ergebnissen.',
       },
       schools: {
+        metaDescription:
+          'Ein Arbeitsbereich für alle Lehrkräfte, mit Verwaltungsseiten, Massenimport, Tarifen pro Lehrkraft und Export der Schuldaten.',
+        metaTitle: 'TeacherHubPro für Schulen und Schulbezirke',
         title: 'Schulen',
         description:
           'Ein Arbeitsbereich für alle Lehrkräfte, mit Verwaltungsseiten und Massenimport.',
@@ -582,7 +627,7 @@ export const marketingDe: MarketingMessages = {
       },
     },
     pricingPage: {
-      metaTitle: 'Preise | TeacherHubPro',
+      metaTitle: 'Preise für Lehrkräfte und Schulen | TeacherHubPro',
       metaDescription:
         'Tarife „Einzelperson“, „Schule“ und „Bezirk“, mit einer kostenlosen 7-tägigen Testphase und ohne Zahlungskarte.',
       title: 'Preise',
@@ -603,7 +648,7 @@ export const marketingDe: MarketingMessages = {
         'Zahlungen werden von Stripe abgewickelt. TeacherHubPro sieht oder speichert niemals Kartennummern.',
     },
     integrationsPage: {
-      metaTitle: 'Integrationen | TeacherHubPro',
+      metaTitle: 'Integrationen: Google, Canva, Microsoft | TeacherHubPro',
       metaDescription:
         'Google-Anmeldung, Google Classroom, Forms, Drive und Slides, Canva, Microsoft OneDrive, Stripe und E-Mail.',
       title: 'Integrationen',
@@ -631,7 +676,7 @@ export const marketingDe: MarketingMessages = {
       cta: 'Sprechen Sie mit uns über Ihre Schule',
     },
     contactPage: {
-      metaTitle: 'Kontakt | TeacherHubPro',
+      metaTitle: 'Kontakt: Fragen, Demos und Hilfe | TeacherHubPro',
       metaDescription:
         'Fragen, eine Demo für Ihre Schule oder Hilfe: Schreiben Sie dem TeacherHubPro-Team.',
       title: 'Kontakt',
@@ -668,7 +713,7 @@ export const marketingDe: MarketingMessages = {
       other: 'Etwas anderes',
     },
     helpPage: {
-      metaTitle: 'Hilfe | TeacherHubPro',
+      metaTitle: 'Hilfe-Center und häufige Fragen | TeacherHubPro',
       metaDescription: 'Starten Sie mit TeacherHubPro und finden Sie Antworten auf häufige Fragen.',
       title: 'Hilfe',
       intro: 'Beginnen Sie hier, oder schreiben Sie uns über die Kontaktseite.',
@@ -745,6 +790,9 @@ export const marketingDe: MarketingMessages = {
     updated: 'Zuletzt aktualisiert: {date}',
     contact: 'Fragen zu dieser Seite? Schreiben Sie uns über die Kontaktseite.',
     privacy: {
+      metaDescription:
+        'Welche Daten TeacherHubPro speichert, warum, und wie Informationen von Lehrkräften, Lernenden und Familien geschützt und gelöscht werden.',
+      metaTitle: 'Datenschutzerklärung: so schützen wir Ihre Daten',
       title: 'Datenschutzerklärung',
       description: 'Welche Daten TeacherHubPro speichert, warum und wie sie geschützt werden.',
       s1Title: 'Für wen sie gilt',
@@ -782,6 +830,9 @@ export const marketingDe: MarketingMessages = {
         'Fragen zum Datenschutz, Vereinbarungen und Datenanfragen: privacy@teacherhubpro.com.',
     },
     terms: {
+      metaDescription:
+        'Die Bedingungen für TeacherHubPro: der Dienst, Ihr Konto, KI-Entwürfe, Tarife und Zahlung, Ihre Inhalte und wie sich diese Bedingungen ändern.',
+      metaTitle: 'Nutzungsbedingungen für Lehrkräfte und Schulen',
       title: 'Nutzungsbedingungen',
       description: 'Die Bedingungen für die Nutzung von TeacherHubPro.',
       s1Title: 'Der Dienst',
@@ -804,6 +855,9 @@ export const marketingDe: MarketingMessages = {
         'Wir können diese Bedingungen aktualisieren; das Datum der neuesten Fassung zeigen wir auf dieser Seite an.',
     },
     cookies: {
+      metaDescription:
+        'Welche Cookies TeacherHubPro verwendet und warum: nur die, die die App zum Funktionieren braucht, und was der Website-Chat speichert.',
+      metaTitle: 'Cookies: nur was die App braucht',
       title: 'Cookies',
       description: 'Die Cookies, die TeacherHubPro verwendet.',
       s1Title: 'Nur, was die App braucht',
@@ -817,6 +871,9 @@ export const marketingDe: MarketingMessages = {
         'Der Website-Chat speichert seinen Gesprächsschlüssel nur in Ihrem Browser-Tab, und er endet, wenn Sie den Tab schließen.',
     },
     accessibility: {
+      metaDescription:
+        'Wie TeacherHubPro die Standards für Barrierefreiheit erfüllt und was noch fehlt.',
+      metaTitle: 'Erklärung zur Barrierefreiheit',
       title: 'Barrierefreiheit',
       description:
         'Wie TeacherHubPro die Standards für Barrierefreiheit erfüllt und was noch fehlt.',
@@ -837,6 +894,9 @@ export const marketingDe: MarketingMessages = {
         'Wenn etwas schwer zu bedienen ist oder Sie den Bericht zur Barrierefreiheit brauchen, schreiben Sie uns über die Kontaktseite und nennen Sie die Seite und was passiert ist.',
     },
     acceptableUse: {
+      metaDescription:
+        'Wofür TeacherHubPro verwendet werden darf: für den Unterricht. Was nicht erlaubt ist und was passiert, wenn Regeln gebrochen werden.',
+      metaTitle: 'Richtlinie zur zulässigen Nutzung',
       title: 'Zulässige Nutzung',
       description: 'Wofür TeacherHubPro verwendet werden darf und wofür nicht.',
       s1Title: 'Nutzen Sie es für den Unterricht',
@@ -850,6 +910,9 @@ export const marketingDe: MarketingMessages = {
         'Wir können den Zugang sperren, wenn er Schülerinnen und Schüler, Schulen oder den Dienst gefährdet.',
     },
     ferpa: {
+      metaDescription:
+        'Wie TeacherHubPro Bildungsunterlagen nach FERPA behandelt: wer Zugriff hat und warum sie für nichts anderes verwendet werden.',
+      metaTitle: 'FERPA und Bildungsunterlagen von Lernenden',
       title: 'FERPA',
       description: 'Wie TeacherHubPro mit Bildungsunterlagen umgeht.',
       s1Title: 'Bildungsunterlagen',
@@ -862,6 +925,9 @@ export const marketingDe: MarketingMessages = {
       s3Text: 'Wir verkaufen keine Bildungsunterlagen und verwenden sie nicht für Werbung.',
     },
     coppa: {
+      metaDescription:
+        'Wie TeacherHubPro die Daten von Kindern nach COPPA schützt: keine Schülerkonten, nur die nötigen Daten und die Rechte der Eltern.',
+      metaTitle: 'Datenschutz für Kinder (COPPA)',
       title: 'Datenschutz für Kinder (COPPA)',
       description: 'Wie TeacherHubPro die Daten von Kindern schützt.',
       s1Title: 'Keine Schülerkonten',
@@ -875,6 +941,9 @@ export const marketingDe: MarketingMessages = {
         'Eltern können die Lehrkraft oder Schule ihres Kindes bitten, die Daten ihres Kindes einzusehen oder zu löschen, oder uns über die Kontaktseite schreiben.',
     },
     aiGovernance: {
+      metaDescription:
+        'Die Regeln für die KI von TeacherHubPro: nur Entwürfe, so wenig Daten wie nötig, keine erfundenen Fakten, Offenheit über KI und ihre Anbieter.',
+      metaTitle: 'KI-Governance und verantwortungsvolle KI',
       title: 'KI-Governance',
       description: 'Die Regeln, denen die KI-Funktionen von TeacherHubPro folgen.',
       s1Title: 'Nur Entwürfe',
@@ -893,6 +962,9 @@ export const marketingDe: MarketingMessages = {
         'KI-Entwürfe werden mit Claude von Anthropic erstellt; vorgelesene Audioinhalte mit OpenAI. Nach ihren Geschäftsbedingungen nutzt keines der beiden Unternehmen diese Daten zum Training seiner Modelle, und beide löschen sie innerhalb von 30 Tagen, außer sie müssen sie zur Prüfung von Missbrauch oder von Gesetzes wegen länger aufbewahren.',
     },
     trust: {
+      metaDescription:
+        'Wie TeacherHubPro Schulen, Lehrkräfte, Lernende und Familien schützt: Daten Minderjähriger, getrennte Schulen, Passwörter, KI-Grenzen und Verträge.',
+      metaTitle: 'Trust Center: Sicherheit und Datenschutz',
       title: 'Trust Center',
       description:
         'Wie TeacherHubPro Schulen, Lehrkräfte, Schülerinnen und Schüler und Familien schützt.',
