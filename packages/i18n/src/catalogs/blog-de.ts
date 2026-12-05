@@ -2,6 +2,25 @@ import type { BlogMessages } from './marketing-types.ts';
 
 export const blogDe: BlogMessages = {
   blog: {
+    faq6Q: 'Kann ich ein Thema vorschlagen?',
+    faq6A:
+      'Ja. Senden Sie es über die Kontaktseite und schreiben Sie uns, was Ihnen im Unterricht helfen würde.',
+    faq5Q: 'Brauche ich ein Konto, um den Blog zu lesen?',
+    faq5A:
+      'Nein. Alle Beiträge sind kostenlos, und Sie können den Link zu jedem Beitrag mit Kolleginnen, Kollegen und Familien teilen.',
+    faqTitle: 'Häufige Fragen',
+    faq1Q: 'Worum geht es im Blog?',
+    faq1A:
+      'Um Unterrichtsplanung, Bewertung und Feedback, die Zusammenarbeit mit Familien, KI im Unterricht, die Standards von Puerto Rico und die Leitung einer Schule. Wählen Sie oben ein Thema, um nur diese Beiträge zu sehen.',
+    faq2Q: 'Wer schreibt die Beiträge?',
+    faq2A:
+      'Das Team von TeacherHubPro. Wir lesen und überarbeiten jeden Beitrag, bevor er erscheint.',
+    faq3Q: 'Wie erhalte ich neue Beiträge?',
+    faq3A:
+      'Nutzen Sie die Schaltflächen unten: Folgen Sie uns auf Feedly oder LinkedIn, oder fügen Sie den Feed-Link in eine beliebige Feedreader-App ein.',
+    faq4Q: 'Warum gibt es in meiner Sprache weniger Beiträge?',
+    faq4A:
+      'Ein Beitrag erscheint in jeder Sprache, sobald seine Übersetzung fertig ist. Deshalb haben manche Sprachen vorerst weniger Beiträge.',
     nav: 'Blog',
     metaTitle: 'TeacherHubPro-Blog: Ideen für Lehrkräfte und Familien',
     metaDescription:
@@ -38,6 +57,27 @@ export const blogDe: BlogMessages = {
       resource: 'Kostenloses Material',
     },
     resources: {
+      faq7Q: 'Kann ich ein Material vorschlagen?',
+      faq7A:
+        'Ja. Senden Sie Ihre Idee über die Kontaktseite und schreiben Sie uns, was Ihnen im Unterricht helfen würde.',
+      faq6Q: 'Wo finde ich weitere Ideen?',
+      faq6A:
+        'Im Blog finden Sie praktische Ideen zu Unterrichtsplanung, Bewertung und der Arbeit mit Familien. Oder probieren Sie die kostenlosen Werkzeuge aus: einen Notenrechner, einen Zufallsgruppen-Generator und ein Werkzeug zum Erstellen von Bewertungsrastern.',
+      faqTitle: 'Häufige Fragen',
+      faq1Q: 'Was finde ich hier?',
+      faq1A:
+        'Druckbare Checklisten, Vorlagen und Leitfäden für Unterrichtsplanung, Bewertung, die Arbeit mit Familien und die Klassenführung.',
+      faq2Q: 'Brauche ich ein Konto?',
+      faq2A: 'Nein. Öffnen Sie eine beliebige Vorlage und nutzen Sie sie sofort, kostenlos.',
+      faq3Q: 'Wie drucke ich eine Vorlage?',
+      faq3A:
+        'Öffnen Sie sie und klicken Sie auf „Drucken oder als PDF speichern“. Ihr Browser lässt Sie sie dann drucken oder als PDF speichern.',
+      faq4Q: 'Darf ich sie an meiner Schule nutzen?',
+      faq4A:
+        'Ja. Nutzen Sie sie in Ihrem Unterricht, teilen Sie sie mit Kolleginnen und Kollegen oder verteilen Sie sie in einer Konferenz.',
+      faq5Q: 'Warum gibt es in meiner Sprache weniger Materialien?',
+      faq5A:
+        'Ein Material erscheint in jeder Sprache, sobald seine Übersetzung fertig ist. Deshalb haben manche Sprachen vorerst weniger.',
       nav: 'Kostenlose Materialien',
       title: 'Kostenlose Materialien',
       intro: 'Checklisten, Vorlagen und Leitfäden zum Ausdrucken, kostenlos für Lehrkräfte.',

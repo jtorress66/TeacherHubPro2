@@ -89,6 +89,18 @@ export const marketingEs: MarketingMessages = {
       ctaText: 'Prepare una clase en minutos y deje que la IA prepare su próxima semana.',
     },
     freeTools: {
+      faq1Q: '¿De verdad son gratis estas herramientas?',
+      faq1A:
+        'Sí. Usa la calculadora de notas, el generador de grupos al azar y el creador de rúbricas tantas veces como quieras, sin cuenta y sin prueba.',
+      faq2Q: '¿Guardan lo que escribo?',
+      faq2A:
+        'No. Cada herramienta funciona en tu navegador, así que los nombres, las notas y el texto de las rúbricas nunca nos llegan. Al cerrar la página se borra, así que imprime o copia lo que quieras conservar.',
+      faq3Q: '¿Puedo usarlas con mi clase?',
+      faq3A:
+        'Sí. Elige nombres o forma grupos en la pizarra, imprime una rúbrica para repartir o calcula una nota ponderada durante una reunión con padres.',
+      faq4Q: '¿Qué añade TeacherHubPro?',
+      faq4A:
+        'El espacio de trabajo completo reúne tus clases, el registro de notas, la asistencia y las boletas, y su IA redacta planes de clase, hojas de trabajo y pruebas para que los revises. Empieza una prueba gratis para conocerlo.',
       metaTitle: 'Herramientas gratis: notas, grupos y rúbricas',
       metaDescription:
         'Herramientas gratis para docentes, sin registro: calculadora de notas ponderadas, grupos al azar, selector de nombres y creador de rúbricas.',
@@ -157,7 +169,7 @@ export const marketingEs: MarketingMessages = {
       copied: 'Copiado.',
       rubricCta:
         'TeacherHubPro redacta rúbricas con IA, las guarda y las usa al calificar ensayos.',
-      faqTitle: 'Preguntas de los maestros',
+      faqTitle: 'Preguntas frecuentes',
       relatedTitle: 'Más herramientas gratis para maestros',
       gradeFaq1Q: '¿Cómo se calcula una nota ponderada?',
       gradeFaq1A:

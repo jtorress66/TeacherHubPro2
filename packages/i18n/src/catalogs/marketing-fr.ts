@@ -93,6 +93,18 @@ export const marketingFr: MarketingMessages = {
         "Créez une classe en quelques minutes et laissez l'IA préparer un brouillon de votre semaine prochaine.",
     },
     freeTools: {
+      faq1Q: 'Ces outils sont-ils vraiment gratuits ?',
+      faq1A:
+        'Oui. Utilisez le calculateur de notes, le générateur de groupes aléatoires et le créateur de grilles d’évaluation autant que vous voulez, sans compte et sans essai.',
+      faq2Q: 'Enregistrez-vous ce que je saisis ?',
+      faq2A:
+        'Non. Chaque outil fonctionne dans votre navigateur : les noms, les notes et le texte des grilles ne nous parviennent jamais. Quand vous fermez la page, tout disparaît ; imprimez ou copiez ce que vous voulez garder.',
+      faq3Q: 'Puis-je les utiliser avec ma classe ?',
+      faq3A:
+        'Oui. Tirez des noms ou formez des groupes au tableau, imprimez une grille à distribuer ou calculez une moyenne pondérée pendant une réunion avec les parents.',
+      faq4Q: 'Qu’apporte TeacherHubPro en plus ?',
+      faq4A:
+        'L’espace de travail complet réunit vos classes, votre carnet de notes, les présences et les bulletins, et son IA rédige des plans de cours, des fiches d’exercices et des quiz que vous relisez. Commencez un essai gratuit pour le découvrir.',
       metaTitle: 'Outils gratuits : notes, groupes et grilles',
       metaDescription:
         'Outils gratuits pour enseignants, sans inscription : moyenne pondérée, groupes aléatoires, tirage de noms et grilles d’évaluation à imprimer.',
@@ -163,7 +175,7 @@ export const marketingFr: MarketingMessages = {
       copied: 'Copié.',
       rubricCta:
         'TeacherHubPro rédige des grilles avec l’IA, les enregistre et s’en sert pour corriger les rédactions.',
-      faqTitle: 'Questions des enseignants',
+      faqTitle: 'Questions fréquentes',
       relatedTitle: 'Autres outils gratuits pour enseignants',
       gradeFaq1Q: 'Comment calcule-t-on une moyenne pondérée ?',
       gradeFaq1A:

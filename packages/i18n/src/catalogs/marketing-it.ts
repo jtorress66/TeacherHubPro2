@@ -91,6 +91,18 @@ export const marketingIt: MarketingMessages = {
         "Configuri una classe in pochi minuti e lasci che l'IA prepari la bozza della Sua prossima settimana.",
     },
     freeTools: {
+      faq1Q: 'Questi strumenti sono davvero gratuiti?',
+      faq1A:
+        'Sì. Usa il calcolatore di voti, il generatore di gruppi casuali e il creatore di rubriche quante volte vuoi, senza account e senza prova.',
+      faq2Q: 'Salvate quello che scrivo?',
+      faq2A:
+        'No. Ogni strumento funziona nel tuo browser, quindi nomi, voti e testi delle rubriche non ci arrivano mai. Quando chiudi la pagina tutto sparisce: stampa o copia ciò che vuoi conservare.',
+      faq3Q: 'Posso usarli con la mia classe?',
+      faq3A:
+        'Sì. Estrai nomi o forma gruppi alla lavagna, stampa una rubrica da distribuire o controlla una media ponderata durante un colloquio con i genitori.',
+      faq4Q: 'Cosa aggiunge TeacherHubPro?',
+      faq4A:
+        'Lo spazio di lavoro completo riunisce classi, registro dei voti, presenze e pagelle, e la sua IA prepara bozze di piani di lezione, schede di esercizi e quiz da rivedere. Inizia una prova gratuita per scoprirlo.',
       metaTitle: 'Strumenti gratuiti: voti, gruppi e rubriche',
       metaDescription:
         'Strumenti gratuiti per insegnanti, senza registrazione: media ponderata, gruppi casuali, estrazione di nomi e rubriche da stampare.',
@@ -159,7 +171,7 @@ export const marketingIt: MarketingMessages = {
       copy: 'Copia come testo',
       copied: 'Copiato.',
       rubricCta: 'TeacherHubPro scrive rubriche con l’IA, le salva e le usa per valutare i temi.',
-      faqTitle: 'Domande degli insegnanti',
+      faqTitle: 'Domande frequenti',
       relatedTitle: 'Altri strumenti gratuiti per insegnanti',
       gradeFaq1Q: 'Come si calcola la media ponderata?',
       gradeFaq1A:
