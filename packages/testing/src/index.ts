@@ -85,3 +85,5 @@ export * from './fakes/blog.ts';
 export * from './contracts/blog.contract.ts';
 export * from './fakes/seo.ts';
 export * from './contracts/seo.contract.ts';
+export * from './fakes/inbox.ts';
+export * from './contracts/inbox.contract.ts';

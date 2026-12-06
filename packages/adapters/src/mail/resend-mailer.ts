@@ -58,6 +58,9 @@ export class ResendMailer implements Mailer {
           subject: message.subject,
           html: message.html,
           text: message.text,
+          ...(message.inReplyTo === undefined
+            ? {}
+            : { headers: { 'In-Reply-To': message.inReplyTo, References: message.inReplyTo } }),
         }),
       });
     } catch {

@@ -17,6 +17,7 @@ import {
   LocalMailer,
   loggedMailer,
   ResendMailer,
+  ResendWebhookVerifier,
   AesGcmCipher,
   CryptoSeedSource,
   HmacTicketSigner,
@@ -216,6 +217,10 @@ import {
   RequestSeoRefresh,
   RequestSiteAudit,
   ApplySnippetFix,
+  AcceptInboundEmail,
+  DismissInboxMessage,
+  ListInbox,
+  SendInboxReply,
   DismissSnippetFix,
   ListSnippetFixes,
   RequestSnippetFixes,
@@ -617,6 +622,11 @@ export interface AppContainer {
   readonly superAdminSetupAvailable: boolean;
   /** The owner's sign-in email (OWNER_EMAIL), or null when not set. */
   readonly ownerEmail: string | null;
+  /** Null while RESEND_INBOUND_SECRET is not set: the inbox's webhook is off. */
+  readonly acceptInboundEmail: AcceptInboundEmail | null;
+  readonly listInbox: ListInbox;
+  readonly sendInboxReply: SendInboxReply;
+  readonly dismissInboxMessage: DismissInboxMessage;
   readonly setUpFirstSuperAdmin: SetUpFirstSuperAdmin;
   readonly requestPasswordReset: RequestPasswordReset;
   readonly setPassword: SetPassword;
@@ -1293,6 +1303,17 @@ export function createAppContainer(
     requestSnippetFixes: new RequestSnippetFixes({ ...deps, capCents: config.businessCapCents }),
     applySnippetFix: new ApplySnippetFix(deps),
     dismissSnippetFix: new DismissSnippetFix(deps),
+    // The founder's inbox: Resend tells the app an email arrived; the worker reads and drafts.
+    acceptInboundEmail:
+      config.inboundSecret === null
+        ? null
+        : new AcceptInboundEmail({
+            ...deps,
+            verifier: new ResendWebhookVerifier(config.inboundSecret),
+          }),
+    listInbox: new ListInbox(deps),
+    sendInboxReply: new SendInboxReply(deps),
+    dismissInboxMessage: new DismissInboxMessage(deps),
     blog: {
       create: new CreateBlogPost(deps),
       save: new SaveBlogPost(deps),

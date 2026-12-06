@@ -549,6 +549,14 @@ export {
   SetFollowUpSwitch,
   UnsubscribeFromFollowUps,
 } from './marketing/follow-ups.ts';
+export {
+  AcceptInboundEmail,
+  DismissInboxMessage,
+  InboxEmailHandler,
+  ListInbox,
+  SendInboxReply,
+  type InboxList,
+} from './marketing/inbox.ts';
 export { ListActivity, RecordActivity, Throttle, maxListedActivity } from './security/hardening.ts';
 export {
   ListApprovals,

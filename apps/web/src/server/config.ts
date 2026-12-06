@@ -87,6 +87,11 @@ export interface WebConfig {
    * and no one else changes the owner's account. Null (not set) means no one can.
    */
   readonly ownerEmail: string | null;
+  /**
+   * The signing secret of the Resend webhook that tells the app an email arrived for the inbox
+   * (RESEND_INBOUND_SECRET); null turns the inbox's webhook off.
+   */
+  readonly inboundSecret: string | null;
   /** The business assistant's monthly AI budget in US cents (BUSINESS_AI_MONTHLY_CAP_CENTS). */
   readonly businessCapCents: number;
   /** Optional integrations turned off because their settings are wrong; logged, never fatal. */
@@ -437,6 +442,10 @@ export function parseWebConfig(
     superAdminSetupKey: setupKeyFrom(env),
     leadsNotifyEmail: leadsNotifyFrom(env),
     ownerEmail: ownerFrom(env),
+    inboundSecret:
+      (env.RESEND_INBOUND_SECRET?.trim() ?? '') === ''
+        ? null
+        : (env.RESEND_INBOUND_SECRET?.trim() ?? null),
     businessCapCents: businessCapCents(env.BUSINESS_AI_MONTHLY_CAP_CENTS),
     warnings,
   });

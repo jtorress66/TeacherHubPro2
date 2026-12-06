@@ -599,6 +599,32 @@ export function followUpEmail(input: FollowUpEmailInput, site = ''): EmailConten
   });
 }
 
+export interface InboxReplyEmailInput {
+  readonly language: Locale;
+  readonly subject: string;
+  /** The founder's reply, as written: paragraphs separated by blank lines. */
+  readonly body: string;
+}
+
+/** The founder's own reply to a lead's or customer's email, ending with the founder's signature. */
+export function inboxReplyEmail(input: InboxReplyEmailInput, site = ''): EmailContent {
+  const paragraphs = input.body
+    .replace(/\r\n?/gu, '\n')
+    .split(/\n\s*\n/u)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph !== '');
+  return render({
+    locale: input.language,
+    subject: input.subject,
+    paragraphs,
+    button: null,
+    footer: [],
+    signed: 'founder',
+    linkify: true,
+    site,
+  });
+}
+
 /** Every email, branded with the logo and a link to `site` (the app's address, or '' for none). */
 export function emailTemplates(site: string) {
   return {
@@ -616,5 +642,6 @@ export function emailTemplates(site: string) {
     leadNotice: (input: LeadNoticeInput) => leadNoticeEmail(input, site),
     businessBrief: (input: BusinessBriefEmailInput) => businessBriefEmail(input, site),
     followUp: (input: FollowUpEmailInput) => followUpEmail(input, site),
+    inboxReply: (input: InboxReplyEmailInput) => inboxReplyEmail(input, site),
   };
 }

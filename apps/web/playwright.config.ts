@@ -40,6 +40,8 @@ export default defineConfig({
         SUPER_ADMIN_SETUP_KEY: 'e2e-super-admin-setup-key',
         // The platform owner (only they make super admins); owner.spec.ts takes this address.
         OWNER_EMAIL: 'owner@e2e-owner.test',
+        // The inbox webhook's signing secret; inbox.spec.ts signs with the same key.
+        RESEND_INBOUND_SECRET: `whsec_${Buffer.from('e2e inbound signing key, 32 bytes').toString('base64')}`,
         // School systems over LTI, with the pretend course system at /test-lms.
         LTI_PROVIDER: 'local',
       },

@@ -6,6 +6,7 @@ import {
   familyMessageNoticeEmail,
   familyReplyNoticeEmail,
   followUpEmail,
+  inboxReplyEmail,
   confirmEmailEmail,
   emailTemplates,
   portalLinkEmail,
@@ -346,6 +347,28 @@ describe('businessBriefEmail', () => {
 
   it('escapes what the AI wrote', () => {
     expect(businessBriefEmail({ language: 'en', ...brief }).html).toContain('&lt;signed up&gt;');
+  });
+});
+
+describe('inboxReplyEmail', () => {
+  const site = 'https://teacherhubpro.com';
+
+  it('sends the founder’s reply as written, in paragraphs, with the signature in its language', () => {
+    const mail = inboxReplyEmail(
+      {
+        language: 'es',
+        subject: 'Re: Precios',
+        body: 'Hola, Ana:\n\nEl plan escolar cuesta $6 por maestro.\nVea https://teacherhubpro.com/es/pricing <b>',
+      },
+      site,
+    );
+    expect(mail.subject).toBe('Re: Precios');
+    expect(mail.text).toContain('Hola, Ana:\n\nEl plan escolar cuesta $6 por maestro.');
+    expect(mail.text).toContain('Fundador y CEO · TeacherHubPro');
+    expect(mail.html).toContain('<p style="margin:0 0 16px">Hola, Ana:</p>');
+    expect(mail.html).toContain('href="https://teacherhubpro.com/es/pricing"');
+    expect(mail.html).toContain('&lt;b&gt;');
+    expect(mail.html).not.toContain('<b>');
   });
 });
 

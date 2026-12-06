@@ -28,6 +28,7 @@ const config: WebConfig = {
   superAdminSetupKey: null,
   leadsNotifyEmail: null,
   ownerEmail: null,
+  inboundSecret: null,
   businessCapCents: 2500,
   warnings: [],
 };

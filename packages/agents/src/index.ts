@@ -87,3 +87,8 @@ export {
   resourceTopicSystemPrompt,
   resourceWriterSystemPrompt,
 } from './blog-writer/resource-writers.ts';
+export {
+  InboxReplyAgent,
+  inboxSystemPrompt,
+  reviewInboxReply,
+} from './inbox-writer/inbox-writer.ts';

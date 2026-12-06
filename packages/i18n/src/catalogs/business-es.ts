@@ -183,4 +183,37 @@ export const businessEs: BusinessMessages = {
         'Las imágenes necesitan una descripción breve (texto alternativo) para los lectores de pantalla y la búsqueda de imágenes.',
     },
   },
+  inbox: {
+    nav: 'Bandeja de entrada',
+    title: 'Bandeja de entrada',
+    intro:
+      'Correos de sus prospectos y clientes, cada uno con una respuesta que el asistente redactó para usted. Léala, cambie lo que quiera y envíela, o descarte el correo. Los correos de cualquier otra persona se quedan solo en su buzón.',
+    studentRule:
+      'Un correo que podría tratar de un estudiante en particular se marca y nunca se le muestra a la IA: respóndalo usted.',
+    notConnected:
+      'La bandeja de entrada aún no está conectada. Cuando su buzón reenvíe una copia de sus correos a Resend y el webhook de Resend esté configurado, los correos nuevos aparecerán aquí.',
+    empty: 'No hay correos esperando respuesta.',
+    from: 'De {name} <{email}>',
+    sender_lead: 'Prospecto',
+    sender_customer: 'Cliente',
+    received: 'Recibido el {date}',
+    theirEmail: 'Su correo',
+    flagged:
+      'Podría tratar de un estudiante, así que la IA no lo leyó. Escriba usted la respuesta.',
+    waiting:
+      'Sin borrador: el asistente no estaba disponible o se agotó el presupuesto de IA de este mes. Escriba su respuesta abajo.',
+    drafted: 'Redactado por el asistente. Revíselo antes de enviarlo.',
+    language: 'Idioma de la firma',
+    subject: 'Asunto',
+    reply: 'Su respuesta',
+    replyHint: 'Su firma se añade debajo de la respuesta. Las respuestas llegan a su buzón.',
+    send: 'Enviar respuesta',
+    dismiss: 'Descartar',
+    sent: 'Respuesta enviada.',
+    failed: 'No se pudo enviar la respuesta. Inténtelo de nuevo en un minuto.',
+    emptyBody: 'Escriba una respuesta antes de enviar.',
+    closedTitle: 'Respondidos recientemente',
+    status_replied: 'Respondido el {date}',
+    status_dismissed: 'Descartado el {date}',
+  },
 };

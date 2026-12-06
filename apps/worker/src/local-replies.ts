@@ -20,6 +20,7 @@ import {
   slidesSystemPrompt,
   translatorSystemPrompt,
   snippetSystemPrompt,
+  inboxSystemPrompt,
 } from '@thp/agents';
 import type { ContentKind, Language } from '@thp/domain';
 import type { LlmRequest } from '@thp/ports';
@@ -509,6 +510,32 @@ function snippetReply(request: LlmRequest): string {
   return JSON.stringify({ fixes });
 }
 
+/**
+ * A short reply to an inbox email, in Spanish when the email looks Spanish and English otherwise,
+ * greeting the sender by the first name the prompt gives.
+ */
+function inboxReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const firstName = /^First name: (.*)$/mu.exec(prompt)?.[1]?.trim() ?? '';
+  const subject = /^Subject: (.*)$/mu.exec(prompt)?.[1]?.trim() ?? '';
+  const email = prompt.slice(prompt.indexOf('Their email:'));
+  const spanish = /[¿¡ñáéíóú]|\b(el|la|los|las|para|que|cuánto)\b/iu.test(email);
+  const name = firstName === '(unknown)' ? '' : firstName;
+  return JSON.stringify(
+    spanish
+      ? {
+          language: 'es',
+          subject: `Re: ${subject}`,
+          body: `Hola, ${name}:\n\nGracias por escribirnos. Puede ver los planes y precios en la página de precios, y la prueba gratis no necesita tarjeta.\n\n¿Le gustaría ver la demo de 5 minutos?`,
+        }
+      : {
+          language: 'en',
+          subject: `Re: ${subject}`,
+          body: `Hi ${name},\n\nThanks for writing. You can see the plans and prices on the Pricing page, and the free trial needs no card.\n\nWould you like to see the 5-minute demo?`,
+        },
+  );
+}
+
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([
   [contentSystemPrompt, contentReply],
   [slidesSystemPrompt, slidesReply],
@@ -529,6 +556,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],
+  [inboxSystemPrompt, inboxReply],
 ]);
 
 export function localReply(request: LlmRequest): string {
