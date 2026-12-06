@@ -69,5 +69,12 @@
     "honest": 1,
     "language": 1,
     "brief": 1
+  },
+  "seo-writer": {
+    "structure": 1,
+    "count": 0.9,
+    "fits": 1,
+    "language": 1,
+    "grounded": 1
   }
 }

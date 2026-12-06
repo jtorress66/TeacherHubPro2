@@ -123,7 +123,7 @@ export class SnippetAgent implements SnippetWriter {
       system: snippetSystemPrompt,
       prompt: `${shape}The posts:\n${JSON.stringify(request.candidates.map(brief))}`,
       stablePrefix: shape,
-      maxTokens: 400 * request.candidates.length + 200,
+      maxTokens: 1000 * request.candidates.length + 1000,
       review: (reply) => reviewSnippets(reply, request.candidates, request.facts),
       retry: snippetRetry,
     });

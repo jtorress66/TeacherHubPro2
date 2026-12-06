@@ -81,6 +81,7 @@ export {
   localizeLinks,
 } from './blog-writer/blog-writers.ts';
 export { SnippetAgent, reviewSnippets, snippetSystemPrompt } from './seo-writer/snippet-writer.ts';
+export * from './seo-writer/snippet-scorecard.ts';
 export {
   ResourceTopicAgent,
   ResourceWriterAgent,
