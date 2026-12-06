@@ -9,6 +9,7 @@ import type {
   InsightMetric,
   QuizMetric,
   ChatMetric,
+  SnippetMetric,
   GraderMetric,
   PlanMetric,
   PresentationMetric,
@@ -25,6 +26,7 @@ import { chooseSuites } from './evals/choose-suites.ts';
 import { runExtractorEvals, runGraderEvals } from './evals/grading-evals.ts';
 import { runPlannerEvals } from './evals/planner-evals.ts';
 import { runPresentationEvals } from './evals/presentation-evals.ts';
+import { runSnippetEvals } from './evals/snippet-evals.ts';
 
 /**
  * CLI: `pnpm eval` (or `pnpm eval -- grader game` for some suites). Runs the agents against real
@@ -51,6 +53,7 @@ const thresholds = JSON.parse(
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
   chatbot: Record<ChatMetric, number>;
+  'seo-writer': Record<SnippetMetric, number>;
 };
 
 const llm = new AnthropicLlmClient({
@@ -72,14 +75,12 @@ const suites: readonly [string, () => Promise<EvalReport<string>>][] = [
   ['Question extractor evals', () => runExtractorEvals(llm, thresholds['question-extractor'])],
   ['Grader evals', () => runGraderEvals(llm, thresholds.grader)],
   ['Game writer evals', () => runGameEvals(llm, thresholds['game-writer'])],
-  [
-    'Explanation writer evals',
-    () => runExplanationEvals(llm, thresholds['explanation-writer']),
-  ],
+  ['Explanation writer evals', () => runExplanationEvals(llm, thresholds['explanation-writer'])],
   ['Path writer evals', () => runPathEvals(llm, thresholds['path-writer'])],
   ['Insight writer evals', () => runInsightEvals(llm, thresholds['insight-writer'])],
   ['Quiz writer evals', () => runQuizEvals(llm, thresholds['quiz-writer'])],
   ['Chatbot evals', () => runChatbotEvals(llm, thresholds.chatbot)],
+  ['SEO writer evals', () => runSnippetEvals(llm, thresholds['seo-writer'])],
 ];
 
 let failed = false;
