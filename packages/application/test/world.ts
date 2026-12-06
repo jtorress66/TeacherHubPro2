@@ -11,6 +11,9 @@ import {
   InMemoryPortalLinkRepository,
   InMemoryTrialReminderRepository,
   InMemoryLeadRepository,
+  InMemoryFollowUpLog,
+  InMemoryEmailOptOuts,
+  InMemoryFollowUpSwitch,
   InMemoryLearningPathRepository,
   InMemoryLessonAttemptRepository,
   FakeTicketSigner,
@@ -100,6 +103,7 @@ export const makeWorld = () => {
   const jobs = new InMemoryJobQueue(clock, new SequentialIdGenerator('job'));
   const schoolDeletions = new InMemorySchoolDeletionRepository();
   const sampleSchools = new InMemorySampleSchoolRepository();
+  const leads = new InMemoryLeadRepository();
   return {
     clock,
     ids: new SequentialIdGenerator(),
@@ -177,7 +181,10 @@ export const makeWorld = () => {
     pathWriter: new FakePathWriter(),
     portalLinks: new InMemoryPortalLinkRepository(),
     trialReminders: new InMemoryTrialReminderRepository(),
-    leads: new InMemoryLeadRepository(),
+    leads,
+    followUps: new InMemoryFollowUpLog(leads),
+    emailOptOuts: new InMemoryEmailOptOuts(),
+    followUpSwitch: new InMemoryFollowUpSwitch(),
     mailer: new FakeMailer(),
     mailTemplates: fakeMailTemplates,
     files: new InMemoryFileStore(),

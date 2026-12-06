@@ -39,6 +39,9 @@ import type {
   PrepBatchRepository,
   PasswordTokenRepository,
   LeadRepository,
+  FollowUpLog,
+  EmailOptOuts,
+  FollowUpSwitch,
   ChatSessionRepository,
   ChatTurnQueue,
   PlatformStats,
@@ -178,6 +181,9 @@ import {
 } from './repositories/postgres-admin-repositories.ts';
 import {
   PostgresChat,
+  PostgresEmailOptOuts,
+  PostgresFollowUpLog,
+  PostgresFollowUpSwitch,
   PostgresLeadRepository,
 } from './repositories/postgres-marketing-repositories.ts';
 import {
@@ -260,6 +266,9 @@ export interface PostgresRepositories {
   readonly platformStats: PlatformStats;
   readonly passwordTokens: PasswordTokenRepository;
   readonly leads: LeadRepository;
+  readonly followUps: FollowUpLog;
+  readonly emailOptOuts: EmailOptOuts;
+  readonly followUpSwitch: FollowUpSwitch;
   readonly chatSessions: ChatSessionRepository;
   readonly chatTurns: ChatTurnQueue;
   readonly gradeCategories: GradeCategoryRepository;
@@ -347,6 +356,9 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     platformStats: new PostgresPlatformStats(db),
     passwordTokens: new PostgresPasswordTokenRepository(db),
     leads: new PostgresLeadRepository(db),
+    followUps: new PostgresFollowUpLog(db),
+    emailOptOuts: new PostgresEmailOptOuts(db),
+    followUpSwitch: new PostgresFollowUpSwitch(db),
     chatSessions: chat,
     chatTurns: chat,
     gradeCategories: new PostgresGradeCategoryRepository(db),

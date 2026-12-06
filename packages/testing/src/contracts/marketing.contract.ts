@@ -5,15 +5,26 @@ import {
   type ChatSessionId,
   type ChatTurn,
   type ChatTurnId,
+  type Email,
   type Lead,
   type LeadId,
 } from '@thp/domain';
-import type { ChatSessionRepository, ChatTurnQueue, LeadRepository } from '@thp/ports';
+import type {
+  ChatSessionRepository,
+  ChatTurnQueue,
+  EmailOptOuts,
+  FollowUpLog,
+  FollowUpSwitch,
+  LeadRepository,
+} from '@thp/ports';
 
 export interface MarketingStores {
   readonly leads: LeadRepository;
   readonly chatSessions: ChatSessionRepository;
   readonly chatTurns: ChatTurnQueue;
+  readonly followUps: FollowUpLog;
+  readonly emailOptOuts: EmailOptOuts;
+  readonly followUpSwitch: FollowUpSwitch;
 }
 
 const aLead = (id: string, overrides: Partial<Parameters<typeof createLead>[0]> = {}): Lead => {
@@ -88,6 +99,63 @@ export function marketingContract(name: string, make: () => MarketingStores): vo
       ]);
       expect(await leads.findById('lead-1' as LeadId)).toMatchObject({ status: 'contacted' });
       expect(await leads.countByScore()).toEqual({ high: 1, medium: 1, low: 0 });
+    });
+
+    it('lists the leads that came in since a time, oldest first', async () => {
+      const { leads } = make();
+      await leads.save(aLead('lead-new', { now: new Date('2026-11-05T00:00:00Z') }));
+      await leads.save(aLead('lead-old', { now: new Date('2026-10-01T00:00:00Z') }));
+      await leads.save(aLead('lead-mid', { now: new Date('2026-11-02T00:00:00Z') }));
+
+      const since = await leads.listReceivedSince(new Date('2026-11-02T00:00:00Z'));
+      expect(since.map((l) => l.id)).toEqual(['lead-mid', 'lead-new']);
+    });
+  });
+
+  describe(`${name} (FollowUpLog, EmailOptOuts and FollowUpSwitch)`, () => {
+    it('keeps which emails each lead got and finds the address behind an unsubscribe link', async () => {
+      const { leads, followUps } = make();
+      await leads.save(aLead('lead-1'));
+      await leads.save(aLead('lead-2'));
+      const thanked = new Date('2026-11-06T12:05:00Z');
+      await followUps.record({
+        leadId: 'lead-1' as LeadId,
+        kind: 'lead_thanks',
+        sentAt: thanked,
+        unsubscribeTokenHash: null,
+      });
+      await followUps.record({
+        leadId: 'lead-1' as LeadId,
+        kind: 'lead_follow_up',
+        sentAt: new Date('2026-11-10T12:00:00Z'),
+        unsubscribeTokenHash: 'hash-1',
+      });
+
+      expect(await followUps.sentFor('lead-1' as LeadId)).toEqual([
+        { kind: 'lead_thanks', sentAt: thanked },
+        { kind: 'lead_follow_up', sentAt: new Date('2026-11-10T12:00:00Z') },
+      ]);
+      expect(await followUps.sentFor('lead-2' as LeadId)).toEqual([]);
+      expect(await followUps.emailForUnsubscribe('hash-1')).toBe('lead-1@school.edu');
+      expect(await followUps.emailForUnsubscribe('nope')).toBeNull();
+    });
+
+    it('remembers an opt-out by address, whatever its case, once', async () => {
+      const { emailOptOuts } = make();
+      const email = 'ana@school.edu' as Email;
+      expect(await emailOptOuts.has(email)).toBe(false);
+      await emailOptOuts.add(email, new Date('2026-11-06T12:00:00Z'));
+      await emailOptOuts.add(email, new Date('2026-11-07T12:00:00Z'));
+      expect(await emailOptOuts.has('ANA@School.edu' as Email)).toBe(true);
+    });
+
+    it('starts with the automatic emails off and keeps the switch', async () => {
+      const { followUpSwitch } = make();
+      expect(await followUpSwitch.isOn()).toBe(false);
+      await followUpSwitch.set(true);
+      expect(await followUpSwitch.isOn()).toBe(true);
+      await followUpSwitch.set(false);
+      expect(await followUpSwitch.isOn()).toBe(false);
     });
   });
 

@@ -1,3 +1,4 @@
+import { createHash, randomUUID } from 'node:crypto';
 import { createDatabase } from '@thp/adapters';
 
 const databaseUrl =
@@ -159,6 +160,50 @@ export async function makeScheduledPostDue(postId: string): Promise<void> {
       .set({ scheduled_for: new Date(Date.now() - 60_000) })
       .where('id', '=', postId)
       .execute();
+  } finally {
+    await db.destroy();
+  }
+}
+
+/**
+ * Test-only: records a check-in email to the sign-up lead of this address, as the worker would,
+ * and returns the token of its unsubscribe link (only the token's hash is stored).
+ */
+export async function checkInUnsubscribeToken(email: string): Promise<string> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const lead = await db
+      .selectFrom('leads')
+      .select('id')
+      .where('email', '=', email.toLowerCase())
+      .where('source', '=', 'signup')
+      .executeTakeFirstOrThrow();
+    const token = `e2e-${randomUUID()}`;
+    await db
+      .insertInto('lead_follow_ups')
+      .values({
+        lead_id: lead.id,
+        kind: 'trial_check_in',
+        sent_at: new Date(),
+        unsubscribe_token_hash: createHash('sha256').update(token).digest('hex'),
+      })
+      .execute();
+    return token;
+  } finally {
+    await db.destroy();
+  }
+}
+
+/** Test-only: whether this address asked for no more check-in emails. */
+export async function isOptedOut(email: string): Promise<boolean> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const row = await db
+      .selectFrom('email_opt_outs')
+      .select('email')
+      .where('email', '=', email.toLowerCase())
+      .executeTakeFirst();
+    return row !== undefined;
   } finally {
     await db.destroy();
   }

@@ -921,7 +921,8 @@ export const marketingEs: MarketingMessages = {
     },
     leads: {
       title: 'Contactos',
-      intro: 'Personas que dejaron sus datos en el chat del sitio o en el formulario de contacto.',
+      intro:
+        'Personas que dejaron sus datos en el chat del sitio o en el formulario de contacto, y maestros que crearon una cuenta.',
       score_high: 'Alta',
       score_medium: 'Media',
       score_low: 'Baja',

@@ -9,6 +9,7 @@ import type { contactsEn } from './contacts-en.ts';
 import type { businessEn } from './business-en.ts';
 import type { blogEn } from './blog-en.ts';
 import type { lunchMenuEn } from './lunch-menu-en.ts';
+import type { followUpsEn } from './follow-ups-en.ts';
 
 type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Strings<T[K]> };
 
@@ -44,3 +45,6 @@ export type BusinessMessages = Strings<typeof businessEn>;
 
 /** The blog and its editor; English defines it, every language must match. */
 export type BlogMessages = Strings<typeof blogEn>;
+
+/** The automatic emails to leads and new accounts; English defines it, every language must match. */
+export type FollowUpsMessages = Strings<typeof followUpsEn>;

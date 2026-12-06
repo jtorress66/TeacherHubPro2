@@ -6,10 +6,13 @@ import {
   type ChatSessionId,
   type ChatTurn,
   type ChatTurnId,
+  type Email,
+  type FollowUpKind,
   type Lead,
   type LeadId,
   type LeadScore,
   type Result,
+  type SentFollowUp,
 } from '@thp/domain';
 import type {
   ChatbotRequest,
@@ -17,6 +20,9 @@ import type {
   ChatSessionRepository,
   ChatTurnQueue,
   DraftError,
+  EmailOptOuts,
+  FollowUpLog,
+  FollowUpSwitch,
   LeadQuery,
   LeadRepository,
 } from '@thp/ports';
@@ -47,6 +53,14 @@ export class InMemoryLeadRepository implements LeadRepository {
         .filter((l) => query.status === undefined || l.status === query.status)
         .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
         .slice(0, query.limit),
+    );
+  }
+
+  listReceivedSince(since: Date): Promise<readonly Lead[]> {
+    return Promise.resolve(
+      [...this.rows.values()]
+        .filter((l) => l.createdAt >= since)
+        .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()),
     );
   }
 
@@ -163,3 +177,56 @@ export class FakeChatbotWriter implements ChatbotWriter {
 
 /** A writer that is down, for failure tests. */
 export const unavailableChatbot = () => new FakeChatbotWriter(err({ code: 'ai_unavailable' }));
+
+export class InMemoryFollowUpLog implements FollowUpLog {
+  readonly rows: {
+    readonly leadId: LeadId;
+    readonly kind: FollowUpKind;
+    readonly sentAt: Date;
+    readonly unsubscribeTokenHash: string | null;
+  }[] = [];
+
+  constructor(private readonly leads: InMemoryLeadRepository) {}
+
+  sentFor(leadId: LeadId): Promise<readonly SentFollowUp[]> {
+    return Promise.resolve(
+      this.rows.filter((r) => r.leadId === leadId).map((r) => ({ kind: r.kind, sentAt: r.sentAt })),
+    );
+  }
+
+  record(entry: InMemoryFollowUpLog['rows'][number]): Promise<void> {
+    this.rows.push(entry);
+    return Promise.resolve();
+  }
+
+  async emailForUnsubscribe(tokenHash: string): Promise<Email | null> {
+    const row = this.rows.find((r) => r.unsubscribeTokenHash === tokenHash);
+    return row === undefined ? null : ((await this.leads.findById(row.leadId))?.email ?? null);
+  }
+}
+
+export class InMemoryEmailOptOuts implements EmailOptOuts {
+  private readonly emails = new Set<string>();
+
+  has(email: Email): Promise<boolean> {
+    return Promise.resolve(this.emails.has(email.toLowerCase()));
+  }
+
+  add(email: Email): Promise<void> {
+    this.emails.add(email.toLowerCase());
+    return Promise.resolve();
+  }
+}
+
+export class InMemoryFollowUpSwitch implements FollowUpSwitch {
+  private on = false;
+
+  isOn(): Promise<boolean> {
+    return Promise.resolve(this.on);
+  }
+
+  set(on: boolean): Promise<void> {
+    this.on = on;
+    return Promise.resolve();
+  }
+}

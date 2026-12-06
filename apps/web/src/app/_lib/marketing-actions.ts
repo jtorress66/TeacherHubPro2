@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { leadStatuses, type LeadId, type LeadStatus } from '@thp/domain';
 import { isLocale, type Locale } from '@thp/i18n';
 import { callerAddress, throttle } from './limits.ts';
@@ -67,4 +68,24 @@ export async function updateLeadStatusAction(data: FormData): Promise<void> {
     status: status as LeadStatus,
   });
   revalidatePath(`/${locale}/app/super-admin/leads`);
+}
+
+/** A super admin turns the automatic emails to leads and new accounts on or off. */
+export async function setFollowUpSwitchAction(data: FormData): Promise<void> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale, { needsAccess: false });
+  await getAppContainer().setFollowUpSwitch.execute({
+    actor: user,
+    on: text(data, 'on') === 'true',
+  });
+  revalidatePath(`/${locale}/app/super-admin/leads`);
+}
+
+/** The unsubscribe link's button: that address gets no more check-in emails. */
+export async function unsubscribeAction(data: FormData): Promise<void> {
+  const locale = localeOf(data);
+  const done = await getAppContainer().unsubscribeFromFollowUps.execute({
+    token: text(data, 'token'),
+  });
+  redirect(`/${locale}/unsubscribe?${done.ok ? 'done=1' : 'invalid=1'}`);
 }

@@ -3,11 +3,14 @@ import type {
   ChatSessionId,
   ChatTurn,
   ChatTurnId,
+  Email,
+  FollowUpKind,
   Lead,
   LeadId,
   LeadScore,
   LeadSource,
   LeadStatus,
+  SentFollowUp,
 } from '@thp/domain';
 
 export interface LeadQuery {
@@ -26,6 +29,34 @@ export interface LeadRepository {
   /** Newest first. */
   search(query: LeadQuery): Promise<readonly Lead[]>;
   countByScore(): Promise<Readonly<Record<LeadScore, number>>>;
+  /** Leads that came in at or after a time, oldest first, for the automatic emails. */
+  listReceivedSince(since: Date): Promise<readonly Lead[]>;
+}
+
+/** Which automatic emails each lead got, and where each check-in's unsubscribe link points. */
+export interface FollowUpLog {
+  sentFor(leadId: LeadId): Promise<readonly SentFollowUp[]>;
+  record(entry: {
+    readonly leadId: LeadId;
+    readonly kind: FollowUpKind;
+    readonly sentAt: Date;
+    /** The hash of the email's unsubscribe link token; null when it has no link. */
+    readonly unsubscribeTokenHash: string | null;
+  }): Promise<void>;
+  /** The address an unsubscribe link went to, from the hash of its token. */
+  emailForUnsubscribe(tokenHash: string): Promise<Email | null>;
+}
+
+/** Addresses that asked for no more check-in emails. */
+export interface EmailOptOuts {
+  has(email: Email): Promise<boolean>;
+  add(email: Email, at: Date): Promise<void>;
+}
+
+/** The super admin's switch for the automatic emails; off until they turn it on. */
+export interface FollowUpSwitch {
+  isOn(): Promise<boolean>;
+  set(on: boolean): Promise<void>;
 }
 
 export interface ChatSessionRepository {

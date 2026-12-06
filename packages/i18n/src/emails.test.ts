@@ -5,6 +5,7 @@ import {
   applicationReceivedEmail,
   familyMessageNoticeEmail,
   familyReplyNoticeEmail,
+  followUpEmail,
   confirmEmailEmail,
   emailTemplates,
   portalLinkEmail,
@@ -345,5 +346,116 @@ describe('businessBriefEmail', () => {
 
   it('escapes what the AI wrote', () => {
     expect(businessBriefEmail({ language: 'en', ...brief }).html).toContain('&lt;signed up&gt;');
+  });
+});
+
+describe('followUpEmail', () => {
+  const site = 'https://teacherhubpro.com';
+  const links = {
+    demo: `${site}/es/demo`,
+    freeTools: `${site}/es/free-tools`,
+    pricing: `${site}/es/pricing`,
+    signup: `${site}/es/signup`,
+    help: `${site}/es/help`,
+    billing: `${site}/es/app/billing`,
+    login: `${site}/es/login`,
+    resources: `${site}/es/resources`,
+    privacy: `${site}/es/privacy`,
+  };
+  const prices = {
+    monthly: '$9.99',
+    yearly: '$79',
+    school: '$6',
+    schoolMinimum: 10,
+    district: '$4',
+    districtMinimum: 100,
+  };
+  const input = {
+    kind: 'lead_thanks' as const,
+    language: 'es' as const,
+    firstName: 'Mía <3',
+    trialDays: 7,
+    links,
+    prices,
+    unsubscribeUrl: null,
+  };
+
+  it('thanks a lead in their language, with the demo, free tools and pricing as links', () => {
+    const mail = followUpEmail(input, site);
+    expect(mail.subject).toBe('Gracias por comunicarse con TeacherHubPro');
+    expect(mail.text).toContain('Hola, Mía <3:');
+    expect(mail.html).toContain('Hola, Mía &lt;3:');
+    for (const url of [links.demo, links.freeTools, links.pricing]) {
+      expect(mail.text).toContain(url);
+      expect(mail.html).toContain(`href="${url}"`);
+    }
+  });
+
+  it('ends with the founder’s signature in the email’s language', () => {
+    const spanish = followUpEmail(input, site);
+    expect(spanish.text).toContain('Juan H. Torres');
+    expect(spanish.text).toContain('Fundador y CEO · TeacherHubPro');
+    expect(spanish.text).toContain('(939) 459-0145 · jtorres@teacherhubpro.com');
+    expect(spanish.html).toContain('Vea la demo en 5 minutos');
+    expect(spanish.html).toContain('href="mailto:jtorres@teacherhubpro.com"');
+    expect(spanish.html).toContain('IA para maestros y escuelas');
+    const english = followUpEmail({ ...input, language: 'en' }, site);
+    expect(english.text).toContain('Founder and CEO · TeacherHubPro');
+    expect(english.html).toContain(`href="${site}/en/demo"`);
+    expect(english.text).not.toContain('The TeacherHubPro team');
+  });
+
+  it('puts the unsubscribe link only on emails that have one', () => {
+    expect(followUpEmail(input, site).text).not.toContain('Darse de baja');
+    const checkIn = followUpEmail(
+      { ...input, kind: 'trial_check_in', unsubscribeUrl: `${site}/es/unsubscribe?token=abc` },
+      site,
+    );
+    expect(checkIn.subject).toBe('¿Cómo le va con TeacherHubPro?');
+    expect(checkIn.text).toContain(
+      `¿No desea recibir estos correos? Darse de baja: ${site}/es/unsubscribe?token=abc`,
+    );
+    expect(checkIn.html).toContain(`href="${site}/es/unsubscribe?token=abc"`);
+    expect(checkIn.text).toContain(links.help);
+  });
+
+  it('writes each email with its own subject and the trial length', () => {
+    const subjects = (
+      ['lead_thanks', 'lead_follow_up', 'welcome', 'trial_check_in', 'after_trial'] as const
+    ).map((kind) => followUpEmail({ ...input, kind, language: 'en', firstName: 'Mia' }, site));
+    expect(subjects.map((m) => m.subject)).toEqual([
+      'Thanks for reaching out to TeacherHubPro',
+      'Any questions about TeacherHubPro?',
+      'Welcome to TeacherHubPro, Mia!',
+      'How is TeacherHubPro going?',
+      'How was your TeacherHubPro trial?',
+    ]);
+    expect(subjects[1]?.text).toContain(`free for 7 days: ${links.signup}`);
+    expect(subjects[4]?.text).toContain(links.billing);
+    // A link at the end of a sentence keeps its full stop outside the link.
+    expect(subjects[4]?.html).toContain(`href="${links.billing}"`);
+  });
+
+  it('welcomes every educator with the founder’s letter: features, links and the catalog’s prices', () => {
+    const welcome = followUpEmail(
+      { ...input, kind: 'welcome', language: 'en', firstName: 'Mia' },
+      site,
+    );
+    expect(welcome.text.startsWith('Dear Educator,')).toBe(true);
+    expect(welcome.text).toContain('I’m Juan Torres, the founder.');
+    expect(welcome.text).toContain('Your free trial lasts 7 days, with every feature included');
+    expect(welcome.text).toContain('• Prep Agent: type one sentence');
+    for (const url of [links.demo, links.login, links.help, links.resources, links.privacy]) {
+      expect(welcome.html).toContain(`href="${url}"`);
+    }
+    expect(welcome.text).toContain(
+      'TeacherHubPro is $6 per teacher per month for schools (billed yearly, 10 teachers minimum) and $4 per teacher per month for districts (billed yearly, 100 teachers minimum). Individual teachers pay $9.99 a month or $79 a year.',
+    );
+    expect(welcome.html).toContain(`href="${links.pricing}"`);
+    expect(welcome.text).toContain('Thank you again, and welcome!');
+    expect(welcome.text).not.toContain('Unsubscribe');
+    const spanish = followUpEmail({ ...input, kind: 'welcome' }, site);
+    expect(spanish.text.startsWith('Estimado educador:')).toBe(true);
+    expect(spanish.text).toContain('$6 por maestro al mes');
   });
 });
