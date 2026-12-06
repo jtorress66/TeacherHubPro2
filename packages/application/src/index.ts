@@ -743,6 +743,15 @@ export {
   SiteAuditHandler,
 } from './seo/site-audit.ts';
 export {
+  ApplySnippetFix,
+  DismissSnippetFix,
+  ListSnippetFixes,
+  RequestSnippetFixes,
+  ScheduleSnippetFixes,
+  SnippetFixesHandler,
+  type SnippetFixList,
+} from './seo/snippet-fixes.ts';
+export {
   CreateBlogPost,
   DeleteBlogPost,
   GetBlogCover,

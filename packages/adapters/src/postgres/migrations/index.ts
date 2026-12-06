@@ -58,6 +58,7 @@ import * as seoReports from './0056_seo_reports.ts';
 import * as siteAudits from './0057_site_audits.ts';
 import * as signupLeads from './0058_signup_leads.ts';
 import * as followUps from './0059_follow_ups.ts';
+import * as snippetFixes from './0060_snippet_fixes.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -120,6 +121,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0057_site_audits': siteAudits,
   '0058_signup_leads': signupLeads,
   '0059_follow_ups': followUps,
+  '0060_snippet_fixes': snippetFixes,
 };
 
 export const migrationProvider: MigrationProvider = {
