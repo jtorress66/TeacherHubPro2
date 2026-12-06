@@ -115,6 +115,7 @@ describe('parseMailConfig', () => {
         provider: 'local',
         appUrl: 'https://teacherhubpro-web.onrender.com',
         delivers: true,
+        briefTo: null,
       },
     });
   });
@@ -158,6 +159,7 @@ describe('parseMailConfig', () => {
         from: 'TeacherHubPro <hello@teacherhubpro.com>',
         appUrl: 'https://teacherhubpro-web.onrender.com',
         delivers: true,
+        briefTo: null,
       },
     });
   });
@@ -165,7 +167,23 @@ describe('parseMailConfig', () => {
   it('without the site address, starts anyway with reminders off (links need it)', () => {
     expect(parseMailConfig({})).toEqual({
       ok: true,
-      value: { provider: 'local', appUrl: '', delivers: false },
+      value: { provider: 'local', appUrl: '', delivers: false, briefTo: null },
+    });
+  });
+
+  it('emails the morning brief to BUSINESS_BRIEF_EMAIL, or else the owner’s reply-to inbox', () => {
+    expect(parseMailConfig({ ...base, MAIL_REPLY_TO: 'jtorres@teacherhubpro.com' })).toMatchObject({
+      value: { briefTo: 'jtorres@teacherhubpro.com' },
+    });
+    expect(
+      parseMailConfig({
+        ...base,
+        MAIL_REPLY_TO: 'jtorres@teacherhubpro.com',
+        BUSINESS_BRIEF_EMAIL: ' founder@teacherhubpro.com ',
+      }),
+    ).toMatchObject({ value: { briefTo: 'founder@teacherhubpro.com' } });
+    expect(parseMailConfig({ ...base, BUSINESS_BRIEF_EMAIL: 'nope' })).toMatchObject({
+      value: { briefTo: null },
     });
   });
 
@@ -181,12 +199,17 @@ describe('parseMailConfig', () => {
 describe('emailLinksLine', () => {
   it('names the address email links use, for the start-up log', () => {
     expect(
-      emailLinksLine({ provider: 'local', appUrl: 'https://teacherhubpro.com', delivers: true }),
+      emailLinksLine({
+        provider: 'local',
+        appUrl: 'https://teacherhubpro.com',
+        delivers: true,
+        briefTo: null,
+      }),
     ).toBe('Email links use https://teacherhubpro.com');
   });
 
   it('says so when no address is set', () => {
-    expect(emailLinksLine({ provider: 'local', appUrl: '', delivers: false })).toBe(
+    expect(emailLinksLine({ provider: 'local', appUrl: '', delivers: false, briefTo: null })).toBe(
       'Email links: APP_URL is not set, so no email is sent.',
     );
   });
