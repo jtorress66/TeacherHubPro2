@@ -105,7 +105,20 @@ export type MailConfig = (
    * production (where the development mail page shows it). Reminders wait until it does.
    */
   readonly delivers: boolean;
+  /**
+   * The one address the business assistant's morning brief is emailed to: BUSINESS_BRIEF_EMAIL,
+   * or else MAIL_REPLY_TO (the owner's inbox); null when neither is a valid email.
+   */
+  readonly briefTo: string | null;
 };
+
+const validEmail = (value: string | undefined): string | null => {
+  const email = value?.trim() ?? '';
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email) ? email : null;
+};
+
+const briefToFrom = (env: Readonly<Record<string, string | undefined>>): string | null =>
+  validEmail(env.BUSINESS_BRIEF_EMAIL) ?? validEmail(env.MAIL_REPLY_TO);
 
 /**
  * How email goes out. `MAIL_PROVIDER=local` (the default until go-live) keeps mail in the
@@ -116,11 +129,17 @@ export function parseMailConfig(
 ): Result<MailConfig, string> {
   const appUrl = (env.APP_URL?.trim() ?? '').replace(/\/$/u, '');
   // Without the site address emails would carry broken links: start anyway, sending nothing.
-  if (appUrl === '') return ok({ provider: 'local', appUrl, delivers: false });
+  const briefTo = briefToFrom(env);
+  if (appUrl === '') return ok({ provider: 'local', appUrl, delivers: false, briefTo });
   const chosen = env.MAIL_PROVIDER?.trim().toLowerCase() ?? '';
   const provider = chosen === '' ? 'local' : chosen;
   if (provider === 'local') {
-    return ok({ provider, appUrl, delivers: env.APP_ENV?.trim().toLowerCase() !== 'production' });
+    return ok({
+      provider,
+      appUrl,
+      delivers: env.APP_ENV?.trim().toLowerCase() !== 'production',
+      briefTo,
+    });
   }
   if (provider !== 'resend') return err('MAIL_PROVIDER must be "resend" or "local".');
   const apiKey = env.RESEND_API_KEY?.trim() ?? '';
@@ -130,7 +149,7 @@ export function parseMailConfig(
   }
   const replyTo = env.MAIL_REPLY_TO?.trim() ?? '';
   const replies = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(replyTo) ? { replyTo } : {};
-  return ok({ provider, apiKey, from, ...replies, appUrl, delivers: true });
+  return ok({ provider, apiKey, from, ...replies, appUrl, delivers: true, briefTo });
 }
 
 /** For the start-up log: the address links in emails use, so a stale APP_URL shows at once. */

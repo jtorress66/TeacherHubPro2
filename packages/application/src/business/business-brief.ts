@@ -5,6 +5,7 @@ import {
   ok,
   writingIsStale,
   type BusinessBrief,
+  type Email,
   type LocalDate,
   type Result,
   type User,
@@ -31,7 +32,8 @@ export type DailyBriefRun = 'not_due' | 'done' | 'over_budget' | 'written' | 'fa
 
 /**
  * The worker's once-a-minute check: from 7:00 (Puerto Rico) it writes the day's brief once, or
- * one asked for earlier, records what the AI cost, and emails it to every super admin. A brief
+ * one asked for earlier, records what the AI cost, and emails it to the owner's brief address
+ * only (never to the other super admins, who read it on the page). A brief
  * that fails stays failed until someone asks again, so a broken AI never spends in a loop.
  */
 export class RunDailyBrief {
@@ -46,6 +48,8 @@ export class RunDailyBrief {
       readonly mailer: Mailer;
       readonly mailTemplates: MailTemplates;
       readonly appUrl: string;
+      /** The one address the brief is emailed to (the owner's); null emails no one. */
+      readonly briefTo: string | null;
     },
   ) {}
 
@@ -64,7 +68,10 @@ export class RunDailyBrief {
     if (!(await deps.briefs.claim(day, now))) return 'done';
 
     const supers = await deps.userDirectory.listByRole('super_admin');
-    const language = supers[0]?.language ?? 'en';
+    const briefTo = deps.briefTo?.trim().toLowerCase() ?? '';
+    // Written in the owner's language when the owner has an account here.
+    const owner = supers.find((person) => person.email.toLowerCase() === briefTo);
+    const language = owner?.language ?? supers[0]?.language ?? 'en';
     deps.meter.start();
     const [snapshot, seo] = await Promise.all([
       deps.businessMetrics.snapshot(now),
@@ -81,15 +88,15 @@ export class RunDailyBrief {
       return 'failed';
     }
     await deps.briefs.finish(day, { ...draft.value, costMicros }, finished);
-    for (const person of supers) {
+    if (briefTo !== '') {
       await deps.mailer.send({
-        to: person.email,
+        to: briefTo as Email,
         ...deps.mailTemplates.businessBrief({
-          language: person.language,
+          language,
           day,
           summary: draft.value.summary,
           actions: draft.value.actions,
-          url: `${deps.appUrl}/${person.language}/app/super-admin/assistant`,
+          url: `${deps.appUrl}/${language}/app/super-admin/assistant`,
         }),
       });
     }

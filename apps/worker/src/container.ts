@@ -405,6 +405,7 @@ export function createJobRunner(
     clock,
     capCents: businessCapCents,
     appUrl: mail.appUrl,
+    briefTo: mail.briefTo,
   });
   // The blog's content plan: approved posts go out when their slot comes, and once a day (or
   // when a super admin asks) the assistant starts drafting the posts missing from the week.
