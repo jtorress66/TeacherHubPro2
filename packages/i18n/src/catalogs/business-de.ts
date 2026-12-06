@@ -74,6 +74,31 @@ export const businessDe: BusinessMessages = {
       'Suchanfragen auf Position 8 bis 20: Ein klarerer Titel, eine bessere Beschreibung oder ein paar hilfreiche Wörter mehr auf der Seite können sie auf Seite 1 oder dort nach oben bringen.',
     nothing: 'Noch nichts.',
     noPositions: 'Bing liefert hier noch keine Positionen.',
+    suggested: {
+      title: 'Vorgeschlagene Verbesserungen',
+      intro:
+        'Einmal pro Woche, nach der Website-Prüfung, entwirft der Assistent bessere Suchtitel und -beschreibungen für Blogbeiträge und kostenlose Materialien, die sie brauchen. Auf der Website ändert sich nichts, bis Sie auf Übernehmen klicken, und die Adresse eines Beitrags ändert sich nie. Jeder Durchlauf kostet etwa 2 Cent vom KI-Budget des Assistenten.',
+      suggest: 'Jetzt Verbesserungen vorschlagen',
+      started: 'Angefragt. Die Entwürfe erscheinen hier in wenigen Minuten.',
+      drafting: 'Der Assistent schreibt gerade. Diese Seite aktualisiert sich von selbst.',
+      overBudget:
+        'Das KI-Budget dieses Monats ist aufgebraucht. Entwürfe gibt es wieder im nächsten Monat.',
+      none: 'Keine Entwürfe offen. Die nächsten kommen nach der wöchentlichen Website-Prüfung, oder klicken Sie auf Jetzt Verbesserungen vorschlagen.',
+      now: 'Jetzt',
+      suggested: 'Vorschlag',
+      titleLabel: 'Titel',
+      descriptionLabel: 'Beschreibung',
+      characters: '{count} Zeichen',
+      why: 'Warum: {why}',
+      use: 'Übernehmen',
+      dismiss: 'Verwerfen',
+      reason_title_short: 'Titel zu kurz',
+      reason_title_long: 'Titel zu lang',
+      reason_description_missing: 'Keine Beschreibung',
+      reason_description_short: 'Beschreibung zu kurz',
+      reason_description_long: 'Beschreibung zu lang',
+      reason_low_clicks: 'Oft in Google gesehen, selten angeklickt',
+    },
     audit: {
       title: 'Website-Prüfung',
       intro:

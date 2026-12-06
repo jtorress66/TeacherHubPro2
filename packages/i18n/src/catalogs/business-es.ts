@@ -66,6 +66,31 @@ export const businessEs: BusinessMessages = {
       'Búsquedas en las posiciones 8 a 20: un título más claro, una mejor descripción o unas palabras útiles más en la página pueden subirlas a la página 1 o dentro de ella.',
     nothing: 'Nada todavía.',
     noPositions: 'Bing aún no da posiciones aquí.',
+    suggested: {
+      title: 'Mejoras sugeridas',
+      intro:
+        'Una vez por semana, después de la auditoría del sitio, el asistente redacta mejores títulos y descripciones de búsqueda para las publicaciones del blog y los recursos gratis que los necesitan. Nada cambia en el sitio hasta que pulse Usar esta, y la dirección de una publicación nunca cambia. Cada vez cuesta unos 2 centavos del presupuesto de IA del asistente.',
+      suggest: 'Sugerir mejoras ahora',
+      started: 'Solicitado. Las propuestas aparecerán aquí en unos minutos.',
+      drafting: 'El asistente está redactando. Esta página se actualiza sola.',
+      overBudget:
+        'El presupuesto de IA de este mes se agotó. Las propuestas vuelven el próximo mes.',
+      none: 'No hay propuestas pendientes. Las próximas llegan después de la auditoría semanal, o pulse Sugerir mejoras ahora.',
+      now: 'Ahora',
+      suggested: 'Sugerido',
+      titleLabel: 'Título',
+      descriptionLabel: 'Descripción',
+      characters: '{count} caracteres',
+      why: 'Por qué: {why}',
+      use: 'Usar esta',
+      dismiss: 'Descartar',
+      reason_title_short: 'Título demasiado corto',
+      reason_title_long: 'Título demasiado largo',
+      reason_description_missing: 'Sin descripción',
+      reason_description_short: 'Descripción demasiado corta',
+      reason_description_long: 'Descripción demasiado larga',
+      reason_low_clicks: 'Se ve mucho en Google, pero recibe pocos clics',
+    },
     audit: {
       title: 'Revisión del sitio',
       intro:

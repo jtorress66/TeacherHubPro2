@@ -72,6 +72,8 @@ const tables = [
   'chat_turns',
   'chat_sessions',
   'lead_follow_ups',
+  'snippet_fixes',
+  'snippet_fix_runs',
   'email_opt_outs',
   'follow_up_settings',
   'leads',

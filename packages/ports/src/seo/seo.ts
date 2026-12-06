@@ -1,4 +1,8 @@
 import type {
+  BlogPostId,
+  ChatFacts,
+  Language,
+  LocalDate,
   PageRead,
   PageSpeedScores,
   Result,
@@ -9,7 +13,11 @@ import type {
   SeoWindows,
   SiteAudit,
   SitemapError,
+  SnippetCandidate,
+  SnippetFix,
+  SnippetHold,
 } from '@thp/domain';
+import type { DraftError } from '../ai/lesson-plan-drafter.ts';
 
 /** A search engine's numbers for the site; each engine is one adapter (Google, Bing). */
 export interface SearchPerformanceSource {
@@ -51,4 +59,38 @@ export interface SiteAuditRepository {
   save(audit: SiteAudit): Promise<void>;
   /** The newest audit, or null when none was ever run. */
   latest(): Promise<SiteAudit | null>;
+}
+
+/** The SEO agent's drafts, and the audit each weekly run drafted for. */
+export interface SnippetFixRepository {
+  /** Keeps the drafts, replacing ones with the same id. */
+  saveAll(fixes: readonly SnippetFix[]): Promise<void>;
+  findById(id: string): Promise<SnippetFix | null>;
+  /** Drafts waiting for a decision, oldest first. */
+  listPending(): Promise<readonly SnippetFix[]>;
+  /** Post versions with a draft waiting, or decided on at or after `since`. */
+  holds(since: Date): Promise<readonly SnippetHold[]>;
+  /** The day of the audit the last weekly run drafted for, or null before the first run. */
+  lastRunAuditDay(): Promise<LocalDate | null>;
+  markRun(auditDay: LocalDate): Promise<void>;
+}
+
+/** One drafted title and description, for a post version the writer was given. */
+export interface SnippetDraft {
+  readonly postId: BlogPostId;
+  readonly locale: Language;
+  readonly title: string;
+  readonly description: string;
+  readonly why: string;
+}
+
+/**
+ * Drafts better search titles and descriptions for the post versions given, each in its own
+ * language, saying only what the post says. Drafts that do not fit are left out.
+ */
+export interface SnippetWriter {
+  write(request: {
+    readonly candidates: readonly SnippetCandidate[];
+    readonly facts: ChatFacts;
+  }): Promise<Result<readonly SnippetDraft[], DraftError>>;
 }

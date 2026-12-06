@@ -161,6 +161,7 @@ export * from './blog/branded-cover.ts';
 export * from './blog/blog-plan.ts';
 export * from './seo/seo.ts';
 export * from './seo/site-audit.ts';
+export * from './seo/snippet-fixes.ts';
 export * from './standards/puerto-rico.ts';
 export * from './standards/standard-info.ts';
 export * from './security/audit-event.ts';

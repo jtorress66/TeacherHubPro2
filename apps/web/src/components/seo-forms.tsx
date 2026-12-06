@@ -6,6 +6,7 @@ import { createTranslator, type Locale } from '@thp/i18n';
 import {
   refreshSeoAction,
   runSiteAuditAction,
+  suggestSnippetFixesAction,
   type SeoRefreshState,
 } from '../app/_lib/seo-actions.ts';
 import { Submit } from './forms.tsx';
@@ -44,6 +45,30 @@ export function SiteAuditForm({ locale }: { readonly locale: Locale }) {
       {state.outcome === 'started' ? (
         <p role="status" className="notice">
           {t('seo.audit.started')}
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
+/** "Suggest fixes now": the SEO agent drafts better search titles and descriptions. */
+export function SuggestFixesForm({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
+  const [state, action] = useActionState(suggestSnippetFixesAction, initial);
+  return (
+    <form action={action} className="stack" aria-label={t('seo.suggested.suggest')}>
+      <input type="hidden" name="locale" value={locale} />
+      <div className="button-row">
+        <Submit label={t('seo.suggested.suggest')} />
+      </div>
+      {state.outcome === 'started' ? (
+        <p role="status" className="notice">
+          {t('seo.suggested.started')}
+        </p>
+      ) : null}
+      {state.outcome === 'over_budget' ? (
+        <p role="alert" className="notice">
+          {t('seo.suggested.overBudget')}
         </p>
       ) : null}
     </form>

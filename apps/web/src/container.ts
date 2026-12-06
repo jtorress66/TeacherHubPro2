@@ -215,6 +215,10 @@ import {
   GetSeoOverview,
   RequestSeoRefresh,
   RequestSiteAudit,
+  ApplySnippetFix,
+  DismissSnippetFix,
+  ListSnippetFixes,
+  RequestSnippetFixes,
   CreateBlogPost,
   DeleteBlogPost,
   GetBlogCover,
@@ -633,6 +637,10 @@ export interface AppContainer {
   readonly getSeoOverview: GetSeoOverview;
   readonly requestSeoRefresh: RequestSeoRefresh;
   readonly requestSiteAudit: RequestSiteAudit;
+  readonly listSnippetFixes: ListSnippetFixes;
+  readonly requestSnippetFixes: RequestSnippetFixes;
+  readonly applySnippetFix: ApplySnippetFix;
+  readonly dismissSnippetFix: DismissSnippetFix;
   readonly blog: {
     readonly create: CreateBlogPost;
     readonly save: SaveBlogPost;
@@ -1281,6 +1289,10 @@ export function createAppContainer(
     getSeoOverview: new GetSeoOverview(deps),
     requestSeoRefresh: new RequestSeoRefresh(deps),
     requestSiteAudit: new RequestSiteAudit(deps),
+    listSnippetFixes: new ListSnippetFixes(deps),
+    requestSnippetFixes: new RequestSnippetFixes({ ...deps, capCents: config.businessCapCents }),
+    applySnippetFix: new ApplySnippetFix(deps),
+    dismissSnippetFix: new DismissSnippetFix(deps),
     blog: {
       create: new CreateBlogPost(deps),
       save: new SaveBlogPost(deps),

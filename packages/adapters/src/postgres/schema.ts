@@ -941,7 +941,31 @@ export interface FollowUpSettingsTable {
   enabled: boolean;
 }
 
+export interface SnippetFixesTable {
+  id: string;
+  post_id: string;
+  locale: string;
+  path: string;
+  current_title: string;
+  current_description: string;
+  title: string;
+  description: string;
+  why: string;
+  reasons: string[];
+  status: string;
+  created_at: Date;
+  decided_at: Date | null;
+}
+
+export interface SnippetFixRunsTable {
+  id: number;
+  /** YYYY-MM-DD; Postgres returns a date column as text here (see database.ts). */
+  last_audit_day: ColumnType<string, string, string>;
+}
+
 export interface Database {
+  snippet_fixes: SnippetFixesTable;
+  snippet_fix_runs: SnippetFixRunsTable;
   lead_follow_ups: LeadFollowUpsTable;
   email_opt_outs: EmailOptOutsTable;
   follow_up_settings: FollowUpSettingsTable;

@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { maxSeoRows, seoWindows, type LocalDate } from '@thp/domain';
+import { maxSeoRows, seoWindows, type LocalDate, type SnippetFix } from '@thp/domain';
 import type {
   PageSpeedSource,
   SearchPerformanceSource,
   SeoReportRepository,
   SiteAuditRepository,
   SiteReader,
+  SnippetFixRepository,
 } from '@thp/ports';
-import { anSeoReport, aSiteAudit } from '../fakes/seo.ts';
+import { anSeoReport, aSiteAudit, aSnippetFix } from '../fakes/seo.ts';
 
 const day = (d: string) => d as LocalDate;
 
@@ -176,6 +177,72 @@ export function pageSpeedSourceContract(
 
     it('says the key was refused instead of throwing', async () => {
       expect(await refused().check(url)).toEqual({ ok: false, error: 'unauthorized' });
+    });
+  });
+}
+
+export function snippetFixRepositoryContract(
+  name: string,
+  make: () => Promise<SnippetFixRepository>,
+): void {
+  describe(`${name} (SnippetFixRepository contract)`, () => {
+    it('keeps drafts, finds one, and lists those waiting, oldest first', async () => {
+      const fixes = await make();
+      const older = aSnippetFix({ id: 'fix-a', createdAt: new Date('2026-12-01T10:00:00Z') });
+      const newer = aSnippetFix({
+        id: 'fix-b',
+        postId: 'post-2' as SnippetFix['postId'],
+        locale: 'zh',
+        reasons: ['low_clicks'],
+        createdAt: new Date('2026-12-02T10:00:00Z'),
+      });
+      const done = aSnippetFix({
+        id: 'fix-c',
+        status: 'applied',
+        decidedAt: new Date('2026-12-02T11:00:00Z'),
+      });
+      await fixes.saveAll([newer, older, done]);
+      expect(await fixes.findById('fix-b')).toEqual(newer);
+      expect(await fixes.findById('nope')).toBeNull();
+      expect((await fixes.listPending()).map((f) => f.id)).toEqual(['fix-a', 'fix-b']);
+
+      await fixes.saveAll([
+        { ...older, status: 'dismissed', decidedAt: new Date('2026-12-03T00:00:00Z') },
+      ]);
+      expect((await fixes.listPending()).map((f) => f.id)).toEqual(['fix-b']);
+    });
+
+    it('holds post versions waiting for a decision or decided on lately', async () => {
+      const fixes = await make();
+      await fixes.saveAll([
+        aSnippetFix({ id: 'waiting', postId: 'p1' as SnippetFix['postId'] }),
+        aSnippetFix({
+          id: 'lately',
+          postId: 'p2' as SnippetFix['postId'],
+          locale: 'es',
+          status: 'dismissed',
+          decidedAt: new Date('2026-12-10T00:00:00Z'),
+        }),
+        aSnippetFix({
+          id: 'long-ago',
+          postId: 'p3' as SnippetFix['postId'],
+          status: 'applied',
+          decidedAt: new Date('2026-10-01T00:00:00Z'),
+        }),
+      ]);
+      const holds = await fixes.holds(new Date('2026-11-15T00:00:00Z'));
+      expect([...holds].sort((a, b) => a.postId.localeCompare(b.postId))).toEqual([
+        { postId: 'p1', locale: 'en' },
+        { postId: 'p2', locale: 'es' },
+      ]);
+    });
+
+    it('remembers the audit the last run drafted for', async () => {
+      const fixes = await make();
+      expect(await fixes.lastRunAuditDay()).toBeNull();
+      await fixes.markRun(day('2026-12-01'));
+      await fixes.markRun(day('2026-12-08'));
+      expect(await fixes.lastRunAuditDay()).toBe('2026-12-08');
     });
   });
 }

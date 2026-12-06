@@ -66,7 +66,13 @@ class CountingMeter implements AiCostMeter {
 }
 
 const setup = (
-  options: { now?: Date; fails?: boolean; supers?: User[]; capCents?: number } = {},
+  options: {
+    now?: Date;
+    fails?: boolean;
+    supers?: User[];
+    capCents?: number;
+    briefTo?: string | null;
+  } = {},
 ) => {
   const clock = new FixedClock(options.now ?? afterSeven);
   const briefs = new InMemoryBusinessBriefRepository();
@@ -92,6 +98,7 @@ const setup = (
     clock,
     capCents: options.capCents ?? 2500,
     appUrl: 'https://teacherhubpro.com',
+    briefTo: options.briefTo === undefined ? 'owner@thp.com' : options.briefTo,
   };
   return {
     clock,
@@ -123,8 +130,9 @@ describe('RunDailyBrief (the worker, once a minute)', () => {
     expect(world.writer.requests).toEqual([]);
   });
 
-  it('writes the day’s brief once, in the owner’s language, and emails every super admin', async () => {
-    const world = setup();
+  it('writes the day’s brief once, in the owner’s language, and emails only the owner', async () => {
+    // The owner is not the first super admin; other super admins never get the brief.
+    const world = setup({ supers: [partner, owner] });
     expect(await world.run.execute()).toBe('written');
     expect(await world.run.execute()).toBe('done');
     expect(world.writer.requests).toHaveLength(1);
@@ -136,10 +144,16 @@ describe('RunDailyBrief (the worker, once a minute)', () => {
       actions,
       costMicros: 16_000,
     });
-    expect(world.mailer.outbox.map((m) => m.to)).toEqual(['owner@thp.com', 'partner@thp.com']);
+    expect(world.mailer.outbox.map((m) => m.to)).toEqual(['owner@thp.com']);
     expect(world.mailer.outbox[0]?.text).toContain(
       'https://teacherhubpro.com/es/app/super-admin/assistant',
     );
+  });
+
+  it('emails no one when no brief address is set, but still writes the brief', async () => {
+    const world = setup({ briefTo: null });
+    expect(await world.run.execute()).toBe('written');
+    expect(world.mailer.outbox).toEqual([]);
   });
 
   it('records what the AI cost against the month', async () => {

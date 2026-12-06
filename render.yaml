@@ -157,6 +157,8 @@ services:
         sync: false
       - key: MAIL_REPLY_TO # where people's replies to emails go
         value: jtorres@teacherhubpro.com
+      # The morning brief is emailed only to MAIL_REPLY_TO (the owner), never to other super
+      # admins. To send it elsewhere, add BUSINESS_BRIEF_EMAIL here.
       # Listen with OpenAI text-to-speech: TTS_PROVIDER=openai here and on the web service.
       - key: TTS_PROVIDER
         sync: false

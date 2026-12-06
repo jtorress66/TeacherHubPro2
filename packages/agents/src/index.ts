@@ -80,6 +80,7 @@ export {
   blogTranslationSystemPrompt,
   localizeLinks,
 } from './blog-writer/blog-writers.ts';
+export { SnippetAgent, reviewSnippets, snippetSystemPrompt } from './seo-writer/snippet-writer.ts';
 export {
   ResourceTopicAgent,
   ResourceWriterAgent,
