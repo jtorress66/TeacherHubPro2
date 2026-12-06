@@ -409,6 +409,8 @@ export const ptAppA = {
     editUser: 'Editar {name}',
     saveUser: 'Salvar usuário',
     userSaved: 'Usuário salvo.',
+    owner: 'Proprietário',
+    ownerOnly: 'Somente o proprietário pode alterar esta conta.',
     deleteUser: 'Excluir usuário',
     deleteUserHint:
       'Os planos, apresentações e textos de IA dessa pessoa são excluídos junto. Transfira as turmas dela primeiro.',

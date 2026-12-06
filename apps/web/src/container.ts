@@ -615,6 +615,8 @@ export interface AppContainer {
   readonly listApprovals: ListApprovals;
   /** Whether the first super admin setup page is on (a key is set). */
   readonly superAdminSetupAvailable: boolean;
+  /** The owner's sign-in email (OWNER_EMAIL), or null when not set. */
+  readonly ownerEmail: string | null;
   readonly setUpFirstSuperAdmin: SetUpFirstSuperAdmin;
   readonly requestPasswordReset: RequestPasswordReset;
   readonly setPassword: SetPassword;
@@ -1066,6 +1068,7 @@ export function createAppContainer(
     appUrl: config.appUrl,
     setupKey: config.superAdminSetupKey,
     leadsNotifyEmail: config.leadsNotifyEmail,
+    ownerEmail: config.ownerEmail,
     // Nothing is sent to addresses that can never receive mail, such as a sample school's teacher.
     mailer: new SkipUndeliverableMail(
       config.mail.provider === 'resend'
@@ -1264,6 +1267,7 @@ export function createAppContainer(
     listActivity: new ListActivity(deps),
     listApprovals: new ListApprovals(deps),
     superAdminSetupAvailable: config.superAdminSetupKey !== null,
+    ownerEmail: config.ownerEmail,
     setUpFirstSuperAdmin: new SetUpFirstSuperAdmin(deps),
     requestPasswordReset: new RequestPasswordReset(deps),
     setPassword: new SetPassword(deps),

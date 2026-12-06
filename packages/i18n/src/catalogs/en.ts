@@ -427,6 +427,8 @@ export const en = {
     editUser: 'Edit {name}',
     saveUser: 'Save user',
     userSaved: 'User saved.',
+    owner: 'Owner',
+    ownerOnly: 'Only the owner can change this account.',
     deleteUser: 'Delete user',
     deleteUserHint:
       'Their own plans, presentations and AI writing are deleted with them. Hand over their classes first.',

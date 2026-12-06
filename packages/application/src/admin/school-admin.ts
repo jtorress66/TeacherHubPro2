@@ -48,7 +48,12 @@ export class ListSchoolUsers {
 
 /** An admin gives a user of their school a role they are allowed to give. */
 export class ChangeUserRole {
-  constructor(private readonly deps: Pick<Deps, 'users'>) {}
+  constructor(
+    private readonly deps: Pick<Deps, 'users'> & {
+      /** The owner's address (OWNER_EMAIL): only the owner makes super admins. */
+      readonly ownerEmail: string | null;
+    },
+  ) {}
 
   async execute(input: {
     actor: User;
@@ -58,7 +63,7 @@ export class ChangeUserRole {
   }): Promise<Result<User, UseCaseError>> {
     const user = await findManagedUser(this.deps.users, input.actor, input.userId, input.schoolId);
     if (!user.ok) return user;
-    const allowed = checkRoleChange(input.actor, user.value, input.role);
+    const allowed = checkRoleChange(input.actor, user.value, input.role, this.deps.ownerEmail);
     if (!allowed.ok) return fail(allowed.error.code);
     const changed: User = { ...user.value, role: input.role };
     await this.deps.users.save(changed);

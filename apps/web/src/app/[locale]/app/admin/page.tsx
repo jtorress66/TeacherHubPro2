@@ -18,7 +18,7 @@ export default async function SchoolUsersPage(props: LocaleParams) {
   const { user, school } = await requireUser(locale, { needsAccess: false });
   const rows = await getAppContainer().listSchoolUsers.execute({ actor: user });
   if (!rows.ok) notFound();
-  const allowed = assignableRoles(user);
+  const allowed = assignableRoles(user, getAppContainer().ownerEmail);
   const ltiOn = getAppContainer().lti !== null;
 
   return (

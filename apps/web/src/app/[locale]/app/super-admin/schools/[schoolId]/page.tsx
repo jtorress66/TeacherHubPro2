@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { SchoolId } from '@thp/domain';
+import { assignableRoles, type SchoolId } from '@thp/domain';
 import type { SchoolTrial } from '@thp/application';
 import { createTranslator } from '@thp/i18n';
 import { ActivityLog } from '../../../../../../components/activity-log.tsx';
@@ -99,7 +99,11 @@ export default async function SchoolPage(props: Props) {
           ))}
         </ul>
         <h3>{t('superAdmin.newUser')}</h3>
-        <NewUserForm locale={locale} schoolId={school.id} />
+        <NewUserForm
+          locale={locale}
+          schoolId={school.id}
+          roles={assignableRoles(user, getAppContainer().ownerEmail)}
+        />
       </section>
       <section className="card stack" aria-labelledby="school-classes-heading">
         <h2 id="school-classes-heading">{t('superAdmin.schoolClasses')}</h2>

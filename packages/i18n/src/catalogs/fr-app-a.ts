@@ -413,6 +413,8 @@ export const frAppA = {
     editUser: 'Modifier {name}',
     saveUser: "Enregistrer l'utilisateur",
     userSaved: 'Utilisateur enregistré.',
+    owner: 'Propriétaire',
+    ownerOnly: 'Seul le propriétaire peut modifier ce compte.',
     deleteUser: "Supprimer l'utilisateur",
     deleteUserHint:
       "Ses propres plans, présentations et textes rédigés avec l'IA sont supprimés avec lui. Transférez d'abord ses classes.",

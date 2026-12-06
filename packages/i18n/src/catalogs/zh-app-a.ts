@@ -400,6 +400,8 @@ export const zhAppA = {
     editUser: '编辑 {name}',
     saveUser: '保存用户',
     userSaved: '用户已保存。',
+    owner: '所有者',
+    ownerOnly: '只有所有者可以更改此账户。',
     deleteUser: '删除用户',
     deleteUserHint: '其本人的教案、演示文稿和 AI 写作内容将一并删除。请先移交其班级。',
     importTeachers: '导入教师',

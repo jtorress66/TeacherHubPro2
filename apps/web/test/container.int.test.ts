@@ -27,6 +27,7 @@ const config: WebConfig = {
   mail: { provider: 'local', delivers: true },
   superAdminSetupKey: null,
   leadsNotifyEmail: null,
+  ownerEmail: null,
   businessCapCents: 2500,
   warnings: [],
 };

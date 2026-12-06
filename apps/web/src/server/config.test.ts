@@ -59,6 +59,7 @@ describe('parseWebConfig', () => {
         mail: { provider: 'local', delivers: true },
         superAdminSetupKey: null,
         leadsNotifyEmail: null,
+        ownerEmail: null,
         businessCapCents: 2500,
         warnings: [],
       },
@@ -70,6 +71,13 @@ describe('parseWebConfig', () => {
     expect(team.ok && team.value.leadsNotifyEmail).toBe('team@teacherhubpro.com');
     const bad = parseWebConfig({ ...local, LEADS_NOTIFY_EMAIL: 'not-an-email' });
     expect(bad.ok && bad.value.leadsNotifyEmail).toBeNull();
+  });
+
+  it('reads the owner’s sign-in email, lower case; no owner when it is not a valid email', () => {
+    const owner = parseWebConfig({ ...local, OWNER_EMAIL: ' Founder@Live.com ' });
+    expect(owner.ok && owner.value.ownerEmail).toBe('founder@live.com');
+    const bad = parseWebConfig({ ...local, OWNER_EMAIL: 'founder' });
+    expect(bad.ok && bad.value.ownerEmail).toBeNull();
   });
 
   it('reads the business assistant’s monthly AI budget, $25 unless set', () => {
@@ -216,6 +224,7 @@ describe('parseWebConfig', () => {
         mail: { provider: 'local', delivers: false },
         superAdminSetupKey: null,
         leadsNotifyEmail: null,
+        ownerEmail: null,
         businessCapCents: 2500,
         warnings: [],
       },

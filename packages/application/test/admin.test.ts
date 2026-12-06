@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SchoolId, UserId } from '@thp/domain';
+import type { SchoolId, User, UserId } from '@thp/domain';
 import {
   InMemoryPasswordTokenRepository,
   InMemoryPlatformStats,
@@ -55,6 +55,8 @@ function adminWorld(setupKey: string | null = 'right-key') {
     platformStats: new InMemoryPlatformStats(stores),
     passwordTokens: new InMemoryPasswordTokenRepository(),
     setupKey,
+    // The first super admin below is the owner (OWNER_EMAIL).
+    ownerEmail: 'root@platform.edu' as string | null,
   };
 }
 type AdminWorld = ReturnType<typeof adminWorld>;
@@ -280,6 +282,104 @@ describe('Super admin: schools and users', () => {
       await new DeleteUser(world).execute({ actor: root, schoolId: school.id, userId: other.id }),
     );
     expect(await world.users.findById(school.id, other.id)).toBeNull();
+  });
+
+  it('lets only the owner make or unmake a super admin, and no one else change the owner', async () => {
+    const world = adminWorld();
+    const { root, school, teacher } = await schoolWithStaff(world);
+    const asSuper = (details: { name: string; email: string; role: 'super_admin' }) =>
+      new CreateUser(world).execute({
+        actor: root,
+        schoolId: school.id,
+        details: { ...details, language: 'en' },
+      });
+    // The owner adds a second super admin.
+    const partner = valueOf(
+      await asSuper({ name: 'Nora Partner', email: 'nora@platform.edu', role: 'super_admin' }),
+    );
+
+    // The second super admin cannot add, make or edit a super admin, nor touch the owner.
+    expect(
+      await new CreateUser(world).execute({
+        actor: partner,
+        schoolId: school.id,
+        details: { name: 'Sam', email: 'sam@lincoln.edu', role: 'super_admin', language: 'en' },
+      }),
+    ).toEqual(forbidden);
+    expect(
+      await new ChangeUserRole(world).execute({
+        actor: partner,
+        userId: teacher.id,
+        role: 'super_admin',
+        schoolId: school.id,
+      }),
+    ).toEqual(forbidden);
+    const editRoot = (actor: User) =>
+      new UpdateUser(world).execute({
+        actor,
+        schoolId: root.schoolId,
+        userId: root.id,
+        details: {
+          name: 'Root',
+          email: 'taken-over@platform.edu',
+          role: 'teacher',
+          schoolId: root.schoolId,
+        },
+      });
+    expect(await editRoot(partner)).toEqual(forbidden);
+    expect(
+      await new DeleteUser(world).execute({
+        actor: partner,
+        schoolId: root.schoolId,
+        userId: root.id,
+      }),
+    ).toEqual(forbidden);
+    expect((await world.users.findById(root.schoolId, root.id))?.email).toBe('root@platform.edu');
+
+    // They still manage everyone else.
+    expect(
+      valueOf(
+        await new ChangeUserRole(world).execute({
+          actor: partner,
+          userId: teacher.id,
+          role: 'school_admin',
+          schoolId: school.id,
+        }),
+      ).role,
+    ).toBe('school_admin');
+
+    // The owner makes and unmakes super admins.
+    const made = valueOf(
+      await new ChangeUserRole(world).execute({
+        actor: root,
+        userId: teacher.id,
+        role: 'super_admin',
+        schoolId: school.id,
+      }),
+    );
+    expect(made.role).toBe('super_admin');
+    expect(
+      valueOf(
+        await new ChangeUserRole(world).execute({
+          actor: root,
+          userId: partner.id,
+          role: 'teacher',
+          schoolId: school.id,
+        }),
+      ).role,
+    ).toBe('teacher');
+  });
+
+  it('lets no one make a super admin while no owner address is set', async () => {
+    const world = { ...adminWorld(), ownerEmail: null };
+    const { root, school } = await schoolWithStaff(world);
+    expect(
+      await new CreateUser(world).execute({
+        actor: root,
+        schoolId: school.id,
+        details: { name: 'Sam', email: 'sam@lincoln.edu', role: 'super_admin', language: 'en' },
+      }),
+    ).toEqual(forbidden);
   });
 });
 

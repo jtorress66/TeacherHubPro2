@@ -82,6 +82,11 @@ export interface WebConfig {
   readonly superAdminSetupKey: string | null;
   /** Where high-priority website leads are emailed; null sends none. */
   readonly leadsNotifyEmail: string | null;
+  /**
+   * The platform owner's sign-in email (OWNER_EMAIL): only the owner makes or unmakes super admins,
+   * and no one else changes the owner's account. Null (not set) means no one can.
+   */
+  readonly ownerEmail: string | null;
   /** The business assistant's monthly AI budget in US cents (BUSINESS_AI_MONTHLY_CAP_CENTS). */
   readonly businessCapCents: number;
   /** Optional integrations turned off because their settings are wrong; logged, never fatal. */
@@ -344,6 +349,12 @@ const leadsNotifyFrom = (env: Readonly<Record<string, string | undefined>>): str
   return isEmail(address) ? address : null;
 };
 
+/** The owner's sign-in email, when it is a valid email; otherwise no one is the owner. */
+const ownerFrom = (env: Readonly<Record<string, string | undefined>>): string | null => {
+  const address = env.OWNER_EMAIL?.trim() ?? '';
+  return isEmail(address) ? address.toLowerCase() : null;
+};
+
 /** The first super admin setup key; blank means the setup page is off. */
 const setupKeyFrom = (env: Readonly<Record<string, string | undefined>>): string | null => {
   const key = env.SUPER_ADMIN_SETUP_KEY?.trim() ?? '';
@@ -425,6 +436,7 @@ export function parseWebConfig(
     mail: mail.value,
     superAdminSetupKey: setupKeyFrom(env),
     leadsNotifyEmail: leadsNotifyFrom(env),
+    ownerEmail: ownerFrom(env),
     businessCapCents: businessCapCents(env.BUSINESS_AI_MONTHLY_CAP_CENTS),
     warnings,
   });
