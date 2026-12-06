@@ -58,6 +58,50 @@ describe('InboxReplyAgent', () => {
     expect(llm.requests[1]?.messages.at(-1)?.content).toContain('$3');
   });
 
+  it('accepts correct totals: a catalog price times a number of teachers, a month or a year', async () => {
+    const llm = new FakeLlmClient().replyWith(
+      reply({
+        body: 'Hola, Ana:\n\nPara 15 maestros el plan School cuesta $90 al mes, o $1,080 al año.',
+      }),
+    );
+    expect((await new InboxReplyAgent(llm).draft(request())).ok).toBe(true);
+  });
+
+  it('asks again for an amount that is no multiple of a catalog price', async () => {
+    const bad = reply({ body: 'Hola, Ana:\n\nPara su escuela son $95 al mes.' });
+    const llm = new FakeLlmClient().replyWith(bad).replyWith(bad);
+    expect((await new InboxReplyAgent(llm).draft(request())).ok).toBe(false);
+    expect(llm.requests[1]?.messages.at(-1)?.content).toContain('$95');
+  });
+
+  it('asks again for a price written without its $ sign', async () => {
+    const bare = reply({
+      body: 'Hola, Ana:\n\nEl plan School cuesta 6 por maestro al mes, o 1,080 al año para 15 maestros.',
+    });
+    const llm = new FakeLlmClient().replyWith(bare).replyWith(reply());
+    expect((await new InboxReplyAgent(llm).draft(request())).ok).toBe(true);
+    expect(llm.requests[1]?.messages.at(-1)?.content).toContain('$ sign');
+  });
+
+  it('checks amounts written with the sign after them, as French and German write them', async () => {
+    const french = (body: string) => reply({ language: 'fr', subject: 'Re: Prix', body });
+    const ask = (body: string) =>
+      new InboxReplyAgent(
+        new FakeLlmClient().replyWith(french(body)).replyWith(french(body)),
+      ).draft(
+        request({
+          subject: 'Prix',
+          body: 'Combien coûte le plan pour notre école et nos enseignants ?',
+        }),
+      );
+    expect(
+      (await ask('Bonjour Ana,\n\nLe plan École coûte 6 $ par enseignant et par mois.')).ok,
+    ).toBe(true);
+    expect(
+      (await ask('Bonjour Ana,\n\nLe plan École coûte 7 $ par enseignant et par mois.')).ok,
+    ).toBe(false);
+  });
+
   it('refuses a reply that is signed, empty, in an unknown language or cut off', async () => {
     for (const bad of [
       reply({ body: 'Hola, Ana:\n\nGracias.\n\nJuan H. Torres' }),
