@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { BlogPostId, SnippetCandidate } from '@thp/domain';
 import type { SnippetDraft } from '@thp/ports';
-import { scoreSnippets } from './snippet-scorecard.ts';
+import { snippetInventedNumbers, scoreSnippets } from './snippet-scorecard.ts';
 
 const candidate = (overrides: Partial<SnippetCandidate> = {}): SnippetCandidate => ({
   postId: 'p1' as BlogPostId,
@@ -68,6 +68,31 @@ describe('scoreSnippets', () => {
         '92% of teachers save time when they pick one goal for the week and plan each day around it.',
     });
     expect(scoreSnippets([candidate()], [invented]).grounded).toBe(0);
+  });
+
+  it('counts a number the post spells out in words as stated by the post', () => {
+    const rubricas = candidate({
+      locale: 'es',
+      title: 'Rúbricas',
+      excerpt: 'Use cuatro niveles y compártala el primer día del proyecto.',
+    });
+    const fourLevels = draft({
+      locale: 'es',
+      title: 'Cómo hacer una rúbrica clara con 4 niveles',
+      description:
+        'Cree una rúbrica con 4 niveles y verbos observables, y compártala el primer día del proyecto.',
+    });
+    expect(scoreSnippets([rubricas], [fourLevels]).grounded).toBe(1);
+    expect(
+      scoreSnippets([rubricas], [{ ...fourLevels, title: 'Cómo hacer una rúbrica con 5 niveles' }])
+        .grounded,
+    ).toBe(0);
+  });
+
+  it('names what a fix invented, for the report', () => {
+    const invented = draft({ title: 'How 92% of teachers plan a week of lessons' });
+    expect(snippetInventedNumbers(candidate(), invented)).toEqual(['92']);
+    expect(snippetInventedNumbers(candidate(), draft())).toEqual([]);
   });
 
   it('judges a Chinese fix by its Chinese lengths', () => {

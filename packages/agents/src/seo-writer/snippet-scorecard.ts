@@ -6,7 +6,40 @@ export const snippetMetrics = ['structure', 'count', 'fits', 'language', 'ground
 export type SnippetMetric = (typeof snippetMetrics)[number];
 export type SnippetScores = Readonly<Record<SnippetMetric, number>>;
 
-const numbersIn = (text: string) => text.match(/\d+(?:[.,]\d+)?/g) ?? [];
+const numbersIn = (text: string) => text.match(/\d+(?:[.,]\d+)?/gu) ?? [];
+
+/** One to ten in words, in each language, so "cuatro niveles" in a post allows "4 niveles". */
+const numberWords: Readonly<Record<string, string>> = Object.fromEntries(
+  [
+    ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
+    ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'],
+    ['un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'],
+    ['um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'],
+    ['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'],
+    ['uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci'],
+    ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'],
+  ].flatMap((words) => words.map((word, index) => [word, String(index + 1)])),
+);
+
+/** The numbers a post states, in digits or as words. */
+function statedNumbers(text: string): Set<string> {
+  const words = text.toLowerCase().split(/[^\p{L}]+/u);
+  const spelled = words.flatMap((word) => {
+    const value = numberWords[word];
+    return value === undefined ? [] : [value];
+  });
+  const han = (text.match(/\p{Script=Han}/gu) ?? []).flatMap((char) => {
+    const value = numberWords[char];
+    return value === undefined ? [] : [value];
+  });
+  return new Set([...numbersIn(text), ...spelled, ...han]);
+}
+
+/** The numbers a fix states that its post does not: invented statistics, prices or counts. */
+export function snippetInventedNumbers(candidate: SnippetCandidate, draft: SnippetDraft): string[] {
+  const stated = statedNumbers(`${candidate.title} ${candidate.description} ${candidate.excerpt}`);
+  return numbersIn(`${draft.title} ${draft.description}`).filter((n) => !stated.has(n));
+}
 
 /**
  * Scores one eval case: a usable fix for every post, each within the search lengths, in the post's
@@ -37,9 +70,6 @@ export function scoreSnippets(
       const evidence = languageEvidence(`${draft.title} ${draft.description}`);
       return evidence.hits === 0 || evidence.language === candidate.locale;
     }),
-    grounded: share((draft, candidate) => {
-      const source = `${candidate.title} ${candidate.description} ${candidate.excerpt}`;
-      return numbersIn(`${draft.title} ${draft.description}`).every((n) => source.includes(n));
-    }),
+    grounded: share((draft, candidate) => snippetInventedNumbers(candidate, draft).length === 0),
   };
 }

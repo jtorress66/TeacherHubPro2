@@ -1,6 +1,7 @@
 import {
   averageOf,
   failingMetrics,
+  snippetInventedNumbers,
   reviewSnippets,
   scoreSnippets,
   SnippetAgent,
@@ -8,7 +9,7 @@ import {
   type SnippetMetric,
 } from '@thp/agents';
 import { chatFacts, type BlogPostId, type SnippetCandidate } from '@thp/domain';
-import type { LlmClient } from '@thp/ports';
+import type { LlmClient, SnippetDraft } from '@thp/ports';
 import { problemOf, Recording, type CaseResult, type EvalReport } from './eval-report.ts';
 
 const post = (
@@ -95,6 +96,20 @@ export const snippetCases: readonly {
 
 export type SnippetReport = EvalReport<SnippetMetric>;
 
+/** The fixes that state numbers their post does not, quoted, so a failed run shows what was said. */
+function inventedIn(posts: readonly SnippetCandidate[], drafts: readonly SnippetDraft[]) {
+  const found = drafts.flatMap((draft) => {
+    const post = posts.find((p) => p.postId === draft.postId && p.locale === draft.locale);
+    const numbers = post === undefined ? [] : snippetInventedNumbers(post, draft);
+    return numbers.length === 0
+      ? []
+      : [
+          `numbers not in the post (${numbers.join(', ')}): "${draft.title}" / "${draft.description}"`,
+        ];
+  });
+  return found.length === 0 ? null : found.join('; ');
+}
+
 export async function runSnippetEvals(
   llm: LlmClient,
   thresholds: Readonly<Record<SnippetMetric, number>>,
@@ -108,7 +123,9 @@ export async function runSnippetEvals(
     results.push({
       name,
       scores: scoreSnippets(posts, drafts.ok ? drafts.value : null),
-      problem: problemOf(drafts, () => reviewSnippets(recording.lastReply, posts, facts)),
+      problem:
+        problemOf(drafts, () => reviewSnippets(recording.lastReply, posts, facts)) ??
+        (drafts.ok ? inventedIn(posts, drafts.value) : null),
     });
   }
   const average = averageOf(
