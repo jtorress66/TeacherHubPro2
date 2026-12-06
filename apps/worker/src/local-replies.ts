@@ -21,6 +21,7 @@ import {
   translatorSystemPrompt,
   snippetSystemPrompt,
   inboxSystemPrompt,
+  socialSystemPrompt,
 } from '@thp/agents';
 import type { ContentKind, Language } from '@thp/domain';
 import type { LlmRequest } from '@thp/ports';
@@ -536,6 +537,29 @@ function inboxReply(request: LlmRequest): string {
   );
 }
 
+/** A LinkedIn and a YouTube post for each blog post, made from the post's own words. */
+function socialReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const heading = 'The blog posts:\n';
+  const posts = JSON.parse(prompt.slice(prompt.indexOf(heading) + heading.length)) as {
+    id: string;
+    title: string;
+    description: string;
+    language: string;
+  }[];
+  return JSON.stringify({
+    posts: posts.flatMap((post) => {
+      const spanish = post.language.startsWith('Spanish');
+      const intro = spanish ? 'Nuevo en el blog:' : 'New on the blog:';
+      const text = `${intro} ${post.title}. ${post.description}`.replace(/\d/gu, '');
+      return [
+        { id: post.id, channel: 'linkedin', text: clip(`${text} ${text} #teachers`, 1200) },
+        { id: post.id, channel: 'youtube', text: clip(text, 480) },
+      ];
+    }),
+  });
+}
+
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([
   [contentSystemPrompt, contentReply],
   [slidesSystemPrompt, slidesReply],
@@ -557,6 +581,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],
   [inboxSystemPrompt, inboxReply],
+  [socialSystemPrompt, socialReply],
 ]);
 
 export function localReply(request: LlmRequest): string {

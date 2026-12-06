@@ -20,6 +20,7 @@ import {
   SubmissionGrader,
   SnippetAgent,
   InboxReplyAgent,
+  SocialAgent,
 } from '@thp/agents';
 import { LocalLlmClient } from '@thp/adapters';
 import {
@@ -364,5 +365,39 @@ describe('the SEO agent’s local reply', () => {
       await ask('Precios', '¿Cuánto cuesta el plan para la escuela y los maestros?'),
     );
     expect(spanish).toMatchObject({ language: 'es', subject: 'Re: Precios' });
+  });
+
+  it('drafts LinkedIn and YouTube posts the social writer accepts, in English and Spanish', async () => {
+    const source = (locale: 'en' | 'es', title: string, description: string) => ({
+      postId: 'p1' as BlogPostId,
+      locale,
+      path: `/${locale}/blog/p1`,
+      title,
+      description,
+      excerpt: description,
+    });
+    const drafts = unwrap(
+      await new SocialAgent(local()).write({
+        sources: [
+          source(
+            'en',
+            'Plan a week of lessons around one goal',
+            'A practical way to plan a full week of lessons in one sitting, with a checklist you can print.',
+          ),
+          source(
+            'es',
+            'Planificar la semana de clases',
+            'Una forma práctica de planificar toda una semana de clases de una vez, con una lista para imprimir.',
+          ),
+        ],
+        facts: snippetFacts(),
+      }),
+    );
+    expect(drafts.map((d) => `${d.locale}/${d.channel}`)).toEqual([
+      'en/linkedin',
+      'en/youtube',
+      'es/linkedin',
+      'es/youtube',
+    ]);
   });
 });

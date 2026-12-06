@@ -75,6 +75,8 @@ const tables = [
   'snippet_fixes',
   'snippet_fix_runs',
   'inbox_messages',
+  'social_posts',
+  'social_post_runs',
   'email_opt_outs',
   'follow_up_settings',
   'leads',

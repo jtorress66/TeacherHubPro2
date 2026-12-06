@@ -47,7 +47,9 @@ describe('assistant evals', () => {
 
   it('has a 75-question English quiz, written in parts, scored on its numbering', async () => {
     const long = assistantCases.filter((c) => (c.questionCount ?? 0) > 25);
-    expect(long).toEqual([expect.objectContaining({ type: 'quiz', questionCount: 75, language: 'en' })]);
+    expect(long).toEqual([
+      expect.objectContaining({ type: 'quiz', questionCount: 75, language: 'en' }),
+    ]);
     const report = await runAssistantEvals(local(), thresholds, long);
     expect(report.cases[0]?.scores).toMatchObject({ questionCount: 1, numbering: 1 });
   });

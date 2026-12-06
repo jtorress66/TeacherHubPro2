@@ -213,4 +213,25 @@ export const businessEn = {
     status_replied: 'Replied {date}',
     status_dismissed: 'Dismissed {date}',
   },
+  social: {
+    nav: 'Marketing',
+    title: 'Marketing',
+    intro:
+      'Every Monday from 8:00 (Puerto Rico time) the assistant drafts a LinkedIn post and a YouTube community post about the week’s blog posts, in English and Spanish. It says only what the posts say. About 3 cents a week.',
+    howTo:
+      'LinkedIn and YouTube do not let small companies post automatically: copy a post, paste it on the network, then mark it as posted.',
+    draftNow: 'Draft now',
+    started: 'Asked for. The drafts appear here within a few minutes.',
+    overBudget: 'This month’s AI budget is used up. Drafts start again next month.',
+    drafting: 'The assistant is drafting this week’s posts…',
+    empty: 'No drafts yet. The first ones are written on Monday after 8:00, or press Draft now.',
+    week: 'Week of {date}',
+    copy: 'Copy text and link',
+    copied: 'Copied',
+    markPosted: 'Mark as posted',
+    dismiss: 'Dismiss',
+    status_pending: 'Waiting',
+    status_posted: 'Posted',
+    status_dismissed: 'Dismissed',
+  },
 };

@@ -227,4 +227,27 @@ export const businessDe: BusinessMessages = {
     status_replied: 'Beantwortet am {date}',
     status_dismissed: 'Verworfen am {date}',
   },
+  social: {
+    nav: 'Marketing',
+    title: 'Marketing',
+    intro:
+      'Jeden Montag ab 8:00 Uhr (Zeit in Puerto Rico) entwirft der Assistent einen LinkedIn-Beitrag und einen YouTube-Community-Beitrag zu den Blogartikeln der Woche, auf Englisch und Spanisch. Er sagt nur, was in den Artikeln steht. Etwa 3 Cent pro Woche.',
+    howTo:
+      'LinkedIn und YouTube lassen kleine Unternehmen nicht automatisch posten: Kopieren Sie einen Beitrag, fügen Sie ihn im Netzwerk ein und markieren Sie ihn dann als gepostet.',
+    draftNow: 'Jetzt entwerfen',
+    started: 'Angefordert. Die Entwürfe erscheinen in wenigen Minuten hier.',
+    overBudget:
+      'Das KI-Budget dieses Monats ist aufgebraucht. Entwürfe gibt es wieder nächsten Monat.',
+    drafting: 'Der Assistent entwirft die Beiträge dieser Woche…',
+    empty:
+      'Noch keine Entwürfe. Die ersten entstehen am Montag nach 8:00 Uhr, oder klicken Sie auf Jetzt entwerfen.',
+    week: 'Woche vom {date}',
+    copy: 'Text und Link kopieren',
+    copied: 'Kopiert',
+    markPosted: 'Als gepostet markieren',
+    dismiss: 'Verwerfen',
+    status_pending: 'Wartet',
+    status_posted: 'Gepostet',
+    status_dismissed: 'Verworfen',
+  },
 };

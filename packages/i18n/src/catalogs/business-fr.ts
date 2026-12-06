@@ -223,4 +223,26 @@ export const businessFr: BusinessMessages = {
     status_replied: 'Répondu le {date}',
     status_dismissed: 'Écarté le {date}',
   },
+  social: {
+    nav: 'Marketing',
+    title: 'Marketing',
+    intro:
+      'Chaque lundi dès 8 h (heure de Porto Rico), l’assistant rédige une publication LinkedIn et une publication pour la communauté YouTube sur les articles de blog de la semaine, en anglais et en espagnol. Il ne dit que ce que disent les articles. Environ 3 cents par semaine.',
+    howTo:
+      'LinkedIn et YouTube ne permettent pas aux petites entreprises de publier automatiquement : copiez une publication, collez-la sur le réseau, puis marquez-la comme publiée.',
+    draftNow: 'Rédiger maintenant',
+    started: 'Demandé. Les brouillons apparaîtront ici d’ici quelques minutes.',
+    overBudget: 'Le budget IA du mois est épuisé. Les brouillons reprennent le mois prochain.',
+    drafting: 'L’assistant rédige les publications de la semaine…',
+    empty:
+      'Pas encore de brouillons. Les premiers sont rédigés le lundi après 8 h, ou cliquez sur Rédiger maintenant.',
+    week: 'Semaine du {date}',
+    copy: 'Copier le texte et le lien',
+    copied: 'Copié',
+    markPosted: 'Marquer comme publiée',
+    dismiss: 'Écarter',
+    status_pending: 'En attente',
+    status_posted: 'Publiée',
+    status_dismissed: 'Écartée',
+  },
 };

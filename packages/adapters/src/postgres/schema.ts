@@ -957,6 +957,25 @@ export interface SnippetFixesTable {
   decided_at: Date | null;
 }
 
+export interface SocialPostsTable {
+  id: string;
+  /** YYYY-MM-DD; Postgres returns a date column as text here (see database.ts). */
+  week: ColumnType<string, string, string>;
+  channel: string;
+  locale: string;
+  post_id: string;
+  path: string;
+  text: string;
+  status: string;
+  created_at: Date;
+  decided_at: Date | null;
+}
+
+export interface SocialPostRunsTable {
+  id: number;
+  last_week: ColumnType<string, string, string>;
+}
+
 export interface InboxMessagesTable {
   id: string;
   provider_id: string;
@@ -988,6 +1007,8 @@ export interface Database {
   snippet_fixes: SnippetFixesTable;
   snippet_fix_runs: SnippetFixRunsTable;
   inbox_messages: InboxMessagesTable;
+  social_posts: SocialPostsTable;
+  social_post_runs: SocialPostRunsTable;
   lead_follow_ups: LeadFollowUpsTable;
   email_opt_outs: EmailOptOutsTable;
   follow_up_settings: FollowUpSettingsTable;
