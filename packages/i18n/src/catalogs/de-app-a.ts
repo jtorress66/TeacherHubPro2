@@ -415,6 +415,8 @@ export const deAppA = {
     editUser: '{name} bearbeiten',
     saveUser: 'Nutzer speichern',
     userSaved: 'Nutzer gespeichert.',
+    owner: 'Inhaber',
+    ownerOnly: 'Nur der Inhaber kann dieses Konto ändern.',
     deleteUser: 'Nutzer löschen',
     deleteUserHint:
       'Eigene Pläne, Präsentationen und KI-Texte werden mitgelöscht. Übergeben Sie zuerst die Klassen.',

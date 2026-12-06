@@ -1,6 +1,8 @@
 import {
   aiUsageSince,
   checkMove,
+  assignableRoles,
+  checkAccountEdit,
   checkRemoval,
   checkRoleChange,
   createSchool,
@@ -286,7 +288,7 @@ export async function welcomeSchoolUsers(
 
 /** A super admin adds an account to a school; it gets an email to choose its password. */
 export class CreateUser {
-  constructor(private readonly deps: SchoolStaffDeps) {}
+  constructor(private readonly deps: SchoolStaffDeps & { readonly ownerEmail: string | null }) {}
 
   async execute(input: {
     actor: User;
@@ -295,6 +297,10 @@ export class CreateUser {
   }): Promise<Result<User, UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
+    // Only the owner adds a super admin.
+    if (!assignableRoles(input.actor, this.deps.ownerEmail).includes(input.details.role)) {
+      return fail('forbidden');
+    }
     if ((await this.deps.schools.findById(input.schoolId)) === null) return fail('not_found');
     const user = await newSchoolUser(this.deps, input.schoolId, input.details);
     if (!user.ok) return user;
@@ -303,10 +309,14 @@ export class CreateUser {
   }
 }
 
-/** A super admin edits a user; changing school is allowed only for someone without classes. */
+/**
+ * A super admin edits a user; changing school is allowed only for someone without classes. Only
+ * the owner edits another super admin, and no one else edits the owner.
+ */
 export class UpdateUser {
   constructor(
     private readonly deps: {
+      readonly ownerEmail: string | null;
       readonly users: UserRepository;
       readonly schools: SchoolRepository;
       readonly classes: ClassRepository;
@@ -324,8 +334,10 @@ export class UpdateUser {
     if (!allowed.ok) return allowed;
     const user = await this.deps.users.findById(input.schoolId, input.userId);
     if (user === null) return fail('not_found');
+    const editable = checkAccountEdit(input.actor, user, this.deps.ownerEmail);
+    if (!editable.ok) return fail(editable.error.code);
     if (input.details.role !== user.role) {
-      const role = checkRoleChange(input.actor, user, input.details.role);
+      const role = checkRoleChange(input.actor, user, input.details.role, this.deps.ownerEmail);
       if (!role.ok) return fail(role.error.code);
     }
     const edited = createUser({
@@ -359,6 +371,7 @@ export class UpdateUser {
 export class DeleteUser {
   constructor(
     private readonly deps: {
+      readonly ownerEmail: string | null;
       readonly users: UserRepository;
       readonly classes: ClassRepository;
       readonly userDirectory: UserDirectory;
@@ -377,7 +390,7 @@ export class DeleteUser {
     const owned = await this.deps.classes.listByTeacher(user.schoolId, user.id, {
       includeArchived: true,
     });
-    const removal = checkRemoval(input.actor, user, owned.length);
+    const removal = checkRemoval(input.actor, user, owned.length, this.deps.ownerEmail);
     if (!removal.ok) return fail(removal.error.code);
     const deleted = await this.deps.userDirectory.delete(user.id);
     return deleted === 'deleted' ? ok(true) : fail(deleted);

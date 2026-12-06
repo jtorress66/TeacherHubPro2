@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { SchoolId } from '@thp/domain';
+import { isOwner, type SchoolId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { AccountStatusForm } from '../../../../../components/protection-forms.tsx';
 import { SuperAdminNav } from '../../../../../components/super-admin-nav.tsx';
@@ -22,6 +22,7 @@ export default async function UsersPage(props: Props) {
   const { q, school } = await props.searchParams;
   const { user } = await requireUser(locale, { needsAccess: false });
   const app = getAppContainer();
+  const { ownerEmail } = app;
   const [users, schools] = await Promise.all([
     app.listAllUsers.execute({
       actor: user,
@@ -79,6 +80,9 @@ export default async function UsersPage(props: Props) {
                     })}
               </span>{' '}
               {heavyAiUse ? <span className="chip">{t('superAdmin.heavyAiUse')}</span> : null}
+              {isOwner(person, ownerEmail) ? (
+                <span className="chip">{t('superAdmin.owner')}</span>
+              ) : null}
               {person.role === 'super_admin' || person.id === user.id ? null : (
                 <AccountStatusForm
                   locale={locale}

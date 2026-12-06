@@ -433,6 +433,8 @@ export const es: Messages = {
     editUser: 'Editar a {name}',
     saveUser: 'Guardar usuario',
     userSaved: 'Usuario guardado.',
+    owner: 'Propietario',
+    ownerOnly: 'Solo el propietario puede cambiar esta cuenta.',
     deleteUser: 'Eliminar usuario',
     deleteUserHint:
       'Sus planes, presentaciones y textos de IA se eliminan con la cuenta. Primero pase sus clases.',

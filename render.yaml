@@ -87,6 +87,10 @@ services:
         sync: false
       - key: MAIL_REPLY_TO # where people's replies to emails go
         value: jtorres@teacherhubpro.com
+      # The platform owner's sign-in email: only this account makes or unmakes super admins,
+      # and no one else can change it. Until it is set, no one can make a super admin.
+      - key: OWNER_EMAIL
+        sync: false
       # Turns on /setup for the first super admin; remove it once you are set up.
       - key: SUPER_ADMIN_SETUP_KEY
         sync: false

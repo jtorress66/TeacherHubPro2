@@ -208,3 +208,28 @@ export async function isOptedOut(email: string): Promise<boolean> {
     await db.destroy();
   }
 }
+
+/** The platform owner's address in E2E runs (OWNER_EMAIL in playwright.config.ts). */
+export const e2eOwnerEmail = 'owner@e2e-owner.test';
+
+/**
+ * Test-only: gives this account the owner's address (taking it from any earlier run's account)
+ * and makes it a super admin, so it is the platform owner. Its session stays signed in.
+ */
+export async function becomeOwner(email: string): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    await db
+      .updateTable('users')
+      .set({ email: `former-owner-${randomUUID()}@e2e-owner.test` })
+      .where('email', '=', e2eOwnerEmail)
+      .execute();
+    await db
+      .updateTable('users')
+      .set({ email: e2eOwnerEmail, role: 'super_admin' })
+      .where('email', '=', email.toLowerCase())
+      .execute();
+  } finally {
+    await db.destroy();
+  }
+}

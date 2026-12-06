@@ -315,7 +315,12 @@ export function DeleteForm(props: {
   );
 }
 
-export function NewUserForm(props: { readonly locale: Locale; readonly schoolId: string }) {
+export function NewUserForm(props: {
+  readonly locale: Locale;
+  readonly schoolId: string;
+  /** The roles the viewer may give (super admin only for the owner). */
+  readonly roles: readonly Role[];
+}) {
   const t = createTranslator(props.locale);
   const [state, action] = useActionState(createUserAction, initial);
   const errors = state.errors ?? {};
@@ -359,7 +364,7 @@ export function NewUserForm(props: { readonly locale: Locale; readonly schoolId:
           id="new-user-role"
           name="role"
           label={t('admin.role')}
-          options={roleOptions(props.locale, ['teacher', 'school_admin', 'super_admin'])}
+          options={roleOptions(props.locale, props.roles)}
           defaultValue={sent.text('role', 'teacher')}
         />
         <Select
@@ -385,6 +390,8 @@ export function EditUserForm(props: {
     readonly schoolId: string;
   };
   readonly schools: readonly Option[];
+  /** The roles the viewer may give (super admin only for the owner). */
+  readonly roles: readonly Role[];
 }) {
   const t = createTranslator(props.locale);
   const [state, action] = useActionState(updateUserAction, initial);
@@ -423,7 +430,7 @@ export function EditUserForm(props: {
           id="edit-user-role"
           name="role"
           label={t('admin.role')}
-          options={roleOptions(props.locale, ['teacher', 'school_admin', 'super_admin'])}
+          options={roleOptions(props.locale, props.roles)}
           defaultValue={sent.text('role', user.role)}
         />
         <Select

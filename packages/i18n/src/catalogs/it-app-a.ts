@@ -414,6 +414,8 @@ export const itAppA = {
     editUser: 'Modifica {name}',
     saveUser: 'Salva utente',
     userSaved: 'Utente salvato.',
+    owner: 'Proprietario',
+    ownerOnly: 'Solo il proprietario può modificare questo account.',
     deleteUser: 'Elimina utente',
     deleteUserHint:
       "I suoi piani, presentazioni e testi scritti con l'IA vengono eliminati insieme all'utente. Trasferisca prima le sue classi.",

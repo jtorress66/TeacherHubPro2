@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { SchoolId } from '@thp/domain';
+import { assignableRoles, checkAccountEdit, type SchoolId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import {
   DeleteForm,
@@ -35,6 +35,9 @@ export default async function UserPage(props: Props) {
   if (!users.ok || !schools.ok) notFound();
   const person = users.value.find((row) => row.user.id === userId)?.user;
   if (person === undefined) notFound();
+  // Only the owner changes a super admin's account (or the super admin their own).
+  const editable = checkAccountEdit(user, person, app.ownerEmail).ok;
+  const roles = [...new Set([...assignableRoles(user, app.ownerEmail), person.role])];
 
   return (
     <section className="stack">
@@ -50,18 +53,25 @@ export default async function UserPage(props: Props) {
           {t('superAdmin.userSaved')}
         </p>
       ) : null}
-      <EditUserForm
-        locale={locale}
-        user={person}
-        schools={schools.value.map(({ school }) => ({ id: school.id, name: school.name }))}
-      />
-      <SendLinkForm
-        locale={locale}
-        userId={person.id}
-        email={person.email}
-        schoolId={person.schoolId}
-      />
-      <DeleteForm locale={locale} kind="user" schoolId={person.schoolId} userId={person.id} />
+      {editable ? (
+        <>
+          <EditUserForm
+            locale={locale}
+            user={person}
+            roles={roles}
+            schools={schools.value.map(({ school }) => ({ id: school.id, name: school.name }))}
+          />
+          <SendLinkForm
+            locale={locale}
+            userId={person.id}
+            email={person.email}
+            schoolId={person.schoolId}
+          />
+          <DeleteForm locale={locale} kind="user" schoolId={person.schoolId} userId={person.id} />
+        </>
+      ) : (
+        <p className="notice">{t('superAdmin.ownerOnly')}</p>
+      )}
     </section>
   );
 }
