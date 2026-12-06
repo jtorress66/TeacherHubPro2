@@ -2,6 +2,19 @@ import type { FollowUpsMessages } from './marketing-types.ts';
 
 export const followUpsZh: FollowUpsMessages = {
   followUps: {
+    welcomeHello: '尊敬的教育工作者：',
+    welcomeIntro:
+      '感谢您试用 TeacherHubPro！我是创始人 Juan Torres。我想亲自欢迎您，并确保您的第一周一切顺利。',
+    welcomeTrial: '您的免费试用期为 {days} 天，包含全部功能，无需绑定银行卡。以下几项值得先试试：',
+    welcomeFeatures:
+      '• 备课助手：输入一句话，例如“下周四年级的分数”。它会为您起草整整一周的内容：教案、幻灯片、练习单、周五测验和一封家长邮件。所有内容都由您审阅和批准。\n• 支持 Common Core 标准和可直接打印格式的备课工具。\n• 用于练习单、测验和评分量规的 AI 助手。演示文稿可导出到 Google Slides、Canva 或 OneDrive。\n• 班级、考勤和成绩册，并可生成成绩单。\n• 作业支持 AI 草拟评分。AI 给出建议分数，由您确认。学生通过链接加入，无需账户。\n• 教育游戏和课堂实时游戏，帮助复习所学内容。\n• 家长门户链接，让家长随时了解情况。\n• 与 Google Classroom 集成，整个应用支持 7 种语言。',
+    welcomeLinks:
+      '实用链接：\n▶ 5 分钟演示：{demo}\n• 登录：{login}\n• 帮助中心：{help}\n• 免费课堂资源：{resources}\n• 学生隐私（FERPA 和 COPPA）：{privacy}',
+    welcomeSchools:
+      '学校或学区方案：学校版每位教师每月 {school}（按年计费，至少 {schoolMinimum} 位教师），学区版每位教师每月 {district}（按年计费，至少 {districtMinimum} 位教师）。个人教师每月 {monthly} 或每年 {yearly}。完整详情请见 {pricing}。',
+    welcomeWalkthrough:
+      '我很乐意为您或您的团队做一次简短的在线演示。只需回复您方便的日期和时间。如有任何问题，直接回复这封邮件，会直接送到我这里。',
+    welcomeThanks: '再次感谢，欢迎加入！',
     hello: '{name}，您好：',
     leadThanksSubject: '感谢您联系 TeacherHubPro',
     leadThanksBody: '感谢您对 TeacherHubPro 的关注。我们已收到您的留言，我会尽快亲自回复您。',
@@ -12,11 +25,6 @@ export const followUpsZh: FollowUpsMessages = {
     leadFollowUpBody: '想问候您一下。您有什么问题需要我解答吗？直接回复这封邮件即可。',
     leadFollowUpTrial: '准备好后，您可以免费试用全部功能 {days} 天：{signup}',
     welcomeSubject: '欢迎加入 TeacherHubPro，{name}！',
-    welcomeBody:
-      '感谢您加入 TeacherHubPro！您的 {days} 天免费试用已经开始。以下是三个不错的起步操作：',
-    welcomeSteps:
-      '1. 添加您的班级和学生。\n2. 试试备课助手：输入一句话，即可获得一周的教案、幻灯片、练习单和一份测验。\n3. 分享家长链接，让家长随时了解情况。',
-    welcomeClose: '如需帮助或有任何问题，直接回复这封邮件即可。每封邮件我都会阅读。',
     checkInSubject: 'TeacherHubPro 用得怎么样？',
     checkInBody: '您使用 TeacherHubPro 的头几天感觉如何？有什么需要我帮您设置的吗？',
     checkInHelp: '帮助页面有简短的指南：{help}。或者直接回复这封邮件。',

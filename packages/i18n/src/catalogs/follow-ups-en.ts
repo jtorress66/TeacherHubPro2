@@ -3,6 +3,20 @@
 
 export const followUpsEn = {
   followUps: {
+    welcomeHello: 'Dear Educator,',
+    welcomeIntro:
+      'Thank you for trying TeacherHubPro! I’m Juan Torres, the founder. I wanted to welcome you personally and make sure your first week goes well.',
+    welcomeTrial:
+      'Your free trial lasts {days} days, with every feature included and no card needed. Here are a few things worth trying first:',
+    welcomeFeatures:
+      '• Prep Agent: type one sentence, like “Fractions for 4th grade next week.” It drafts a full week for you: lesson plans, slides, worksheets, a Friday quiz and a parent email. You review and approve everything.\n• Lesson planner with Common Core standards and print-ready formats.\n• AI assistant for worksheets, quizzes and rubrics. Presentations export to Google Slides, Canva or OneDrive.\n• Classes, attendance and gradebook, with report cards.\n• Assignments with AI-drafted grading. The AI suggests a grade and you confirm it. Students join with a link, no accounts needed.\n• Educational games and live classroom games to review what you’ve taught.\n• Family portal links so parents can follow along.\n• Google Classroom integration, and the whole app works in 7 languages.',
+    welcomeLinks:
+      'Helpful links:\n▶ 5-minute demo: {demo}\n• Sign in: {login}\n• Help center: {help}\n• Free classroom resources: {resources}\n• Student privacy (FERPA and COPPA): {privacy}',
+    welcomeSchools:
+      'For your school or district: TeacherHubPro is {school} per teacher per month for schools (billed yearly, {schoolMinimum} teachers minimum) and {district} per teacher per month for districts (billed yearly, {districtMinimum} teachers minimum). Individual teachers pay {monthly} a month or {yearly} a year. Full details are at {pricing}.',
+    welcomeWalkthrough:
+      'I’d be happy to give you or your team a short live walkthrough. Just reply with a day and time that suit you. If you have any questions, reply to this email and it comes straight to me.',
+    welcomeThanks: 'Thank you again, and welcome!',
     hello: 'Hi {name},',
     leadThanksSubject: 'Thanks for reaching out to TeacherHubPro',
     leadThanksBody:
@@ -15,12 +29,6 @@ export const followUpsEn = {
       'I wanted to check in. Do you have any questions I can answer? Just reply to this email.',
     leadFollowUpTrial: 'When you’re ready, you can try everything free for {days} days: {signup}',
     welcomeSubject: 'Welcome to TeacherHubPro, {name}!',
-    welcomeBody:
-      'Thank you for joining TeacherHubPro! Your {days}-day free trial has started. Here are three good first steps:',
-    welcomeSteps:
-      '1. Add your class and students.\n2. Try the Prep Agent: type one sentence and get a week of plans, slides, worksheets and a quiz.\n3. Share parent links so families can follow along.',
-    welcomeClose:
-      'If you need help or have a question, just reply to this email. I read every message.',
     checkInSubject: 'How is TeacherHubPro going?',
     checkInBody:
       'How are your first days with TeacherHubPro going? Is there anything I can help you set up?',

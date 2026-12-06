@@ -4,6 +4,7 @@ import {
   followUpHasUnsubscribe,
   isLanguage,
   ok,
+  planCatalog,
   trialDays,
   type Email,
   type FollowUpFacts,
@@ -16,6 +17,7 @@ import type {
   Clock,
   EmailOptOuts,
   FollowUpLinks,
+  FollowUpPrices,
   FollowUpLog,
   FollowUpSwitch,
   LeadRepository,
@@ -50,6 +52,20 @@ export interface SendFollowUpsDeps {
 }
 
 const firstName = (name: string): string => name.trim().split(/\s+/u)[0] ?? name;
+
+/** US dollars as written in an email: "$79", or "$9.99" when there are cents. */
+const dollars = (cents: number): string =>
+  `$${cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2)}`;
+
+/** The plan catalog's prices, so an email never states a price the catalog does not have. */
+const prices: FollowUpPrices = {
+  monthly: dollars(planCatalog.individual_monthly.priceCents),
+  yearly: dollars(planCatalog.individual_yearly.priceCents),
+  school: dollars(planCatalog.school.priceCents),
+  schoolMinimum: planCatalog.school.minimumSeats,
+  district: dollars(planCatalog.district.priceCents),
+  districtMinimum: planCatalog.district.minimumSeats,
+};
 
 /**
  * Sends each recent lead the automatic email due now (thank-you, follow-up, welcome, trial
@@ -93,6 +109,7 @@ export class SendFollowUps {
         firstName: firstName(lead.name),
         trialDays,
         links: this.links(language),
+        prices,
         unsubscribeUrl:
           token === null
             ? null
@@ -127,6 +144,9 @@ export class SendFollowUps {
       signup: page('/signup'),
       help: page('/help'),
       billing: page('/app/billing'),
+      login: page('/login'),
+      resources: page('/resources'),
+      privacy: page('/privacy'),
     };
   }
 }

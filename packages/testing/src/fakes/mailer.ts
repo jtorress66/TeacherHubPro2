@@ -43,6 +43,10 @@ export const fakeMailTemplates: MailTemplates = {
       input.links.signup,
       input.links.help,
       input.links.billing,
+      input.links.login,
+      input.links.resources,
+      input.links.privacy,
+      `${input.prices.monthly} ${input.prices.yearly} ${input.prices.school}/${String(input.prices.schoolMinimum)} ${input.prices.district}/${String(input.prices.districtMinimum)}`,
       input.unsubscribeUrl ?? '',
     ]
       .join('\n')

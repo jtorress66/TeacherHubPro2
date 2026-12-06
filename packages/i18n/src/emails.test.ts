@@ -358,6 +358,17 @@ describe('followUpEmail', () => {
     signup: `${site}/es/signup`,
     help: `${site}/es/help`,
     billing: `${site}/es/app/billing`,
+    login: `${site}/es/login`,
+    resources: `${site}/es/resources`,
+    privacy: `${site}/es/privacy`,
+  };
+  const prices = {
+    monthly: '$9.99',
+    yearly: '$79',
+    school: '$6',
+    schoolMinimum: 10,
+    district: '$4',
+    districtMinimum: 100,
   };
   const input = {
     kind: 'lead_thanks' as const,
@@ -365,6 +376,7 @@ describe('followUpEmail', () => {
     firstName: 'Mía <3',
     trialDays: 7,
     links,
+    prices,
     unsubscribeUrl: null,
   };
 
@@ -419,10 +431,31 @@ describe('followUpEmail', () => {
       'How was your TeacherHubPro trial?',
     ]);
     expect(subjects[1]?.text).toContain(`free for 7 days: ${links.signup}`);
-    expect(subjects[2]?.text).toContain('Your 7-day free trial has started.');
-    expect(subjects[2]?.text).toContain('2. Try the Prep Agent');
     expect(subjects[4]?.text).toContain(links.billing);
     // A link at the end of a sentence keeps its full stop outside the link.
     expect(subjects[4]?.html).toContain(`href="${links.billing}"`);
+  });
+
+  it('welcomes every educator with the founder’s letter: features, links and the catalog’s prices', () => {
+    const welcome = followUpEmail(
+      { ...input, kind: 'welcome', language: 'en', firstName: 'Mia' },
+      site,
+    );
+    expect(welcome.text.startsWith('Dear Educator,')).toBe(true);
+    expect(welcome.text).toContain('I’m Juan Torres, the founder.');
+    expect(welcome.text).toContain('Your free trial lasts 7 days, with every feature included');
+    expect(welcome.text).toContain('• Prep Agent: type one sentence');
+    for (const url of [links.demo, links.login, links.help, links.resources, links.privacy]) {
+      expect(welcome.html).toContain(`href="${url}"`);
+    }
+    expect(welcome.text).toContain(
+      'TeacherHubPro is $6 per teacher per month for schools (billed yearly, 10 teachers minimum) and $4 per teacher per month for districts (billed yearly, 100 teachers minimum). Individual teachers pay $9.99 a month or $79 a year.',
+    );
+    expect(welcome.html).toContain(`href="${links.pricing}"`);
+    expect(welcome.text).toContain('Thank you again, and welcome!');
+    expect(welcome.text).not.toContain('Unsubscribe');
+    const spanish = followUpEmail({ ...input, kind: 'welcome' }, site);
+    expect(spanish.text.startsWith('Estimado educador:')).toBe(true);
+    expect(spanish.text).toContain('$6 por maestro al mes');
   });
 });

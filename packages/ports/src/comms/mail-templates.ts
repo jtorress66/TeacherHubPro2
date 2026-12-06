@@ -59,6 +59,8 @@ export interface MailTemplates {
     /** How long the free trial lasts, from the plan catalog. */
     readonly trialDays: number;
     readonly links: FollowUpLinks;
+    /** The plan catalog's prices, for the welcome email. */
+    readonly prices: FollowUpPrices;
     /** Only check-ins have one. */
     readonly unsubscribeUrl: string | null;
   }): MailContent;
@@ -126,4 +128,17 @@ export interface FollowUpLinks {
   readonly signup: string;
   readonly help: string;
   readonly billing: string;
+  readonly login: string;
+  readonly resources: string;
+  readonly privacy: string;
+}
+
+/** Plan prices as written in an email (such as "$9.99"), and the seat minimums. */
+export interface FollowUpPrices {
+  readonly monthly: string;
+  readonly yearly: string;
+  readonly school: string;
+  readonly schoolMinimum: number;
+  readonly district: string;
+  readonly districtMinimum: number;
 }

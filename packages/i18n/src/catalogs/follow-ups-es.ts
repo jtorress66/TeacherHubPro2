@@ -2,6 +2,20 @@ import type { FollowUpsMessages } from './marketing-types.ts';
 
 export const followUpsEs: FollowUpsMessages = {
   followUps: {
+    welcomeHello: 'Estimado educador:',
+    welcomeIntro:
+      '¡Gracias por probar TeacherHubPro! Soy Juan Torres, el fundador. Quería darle la bienvenida personalmente y asegurarme de que su primera semana vaya bien.',
+    welcomeTrial:
+      'Su prueba gratis dura {days} días, con todas las funciones incluidas y sin tarjeta. Estas son algunas cosas que vale la pena probar primero:',
+    welcomeFeatures:
+      '• Agente de preparación: escriba una oración, como “Fracciones para 4.º grado la próxima semana”. Prepara una semana completa: planes de clase, presentaciones, hojas de trabajo, una prueba para el viernes y un correo para los padres. Usted revisa y aprueba todo.\n• Planificador de clases con estándares Common Core y formatos listos para imprimir.\n• Asistente de IA para hojas de trabajo, pruebas y rúbricas. Las presentaciones se exportan a Google Slides, Canva u OneDrive.\n• Clases, asistencia y registro de notas, con boletas.\n• Tareas con calificación sugerida por IA. La IA sugiere una nota y usted la confirma. Los estudiantes entran con un enlace, sin cuentas.\n• Juegos educativos y juegos en vivo en el salón para repasar lo que ha enseñado.\n• Enlaces al portal de familias para que los padres puedan seguir el progreso.\n• Integración con Google Classroom, y toda la aplicación funciona en 7 idiomas.',
+    welcomeLinks:
+      'Enlaces útiles:\n▶ Demo de 5 minutos: {demo}\n• Iniciar sesión: {login}\n• Centro de ayuda: {help}\n• Recursos gratis para el salón: {resources}\n• Privacidad de los estudiantes (FERPA y COPPA): {privacy}',
+    welcomeSchools:
+      'Para su escuela o distrito: TeacherHubPro cuesta {school} por maestro al mes para escuelas (facturado anualmente, mínimo {schoolMinimum} maestros) y {district} por maestro al mes para distritos (facturado anualmente, mínimo {districtMinimum} maestros). Los maestros individuales pagan {monthly} al mes o {yearly} al año. Todos los detalles en {pricing}.',
+    welcomeWalkthrough:
+      'Con gusto le doy a usted o a su equipo un breve recorrido en vivo. Solo responda con el día y la hora que le convengan. Si tiene alguna pregunta, responda a este correo y me llega directamente.',
+    welcomeThanks: '¡Gracias de nuevo, y bienvenido!',
     hello: 'Hola, {name}:',
     leadThanksSubject: 'Gracias por comunicarse con TeacherHubPro',
     leadThanksBody:
@@ -14,12 +28,6 @@ export const followUpsEs: FollowUpsMessages = {
       'Quería saber de usted. ¿Tiene alguna pregunta que pueda contestarle? Solo responda a este correo.',
     leadFollowUpTrial: 'Cuando esté listo, puede probarlo todo gratis por {days} días: {signup}',
     welcomeSubject: '¡Bienvenido a TeacherHubPro, {name}!',
-    welcomeBody:
-      '¡Gracias por unirse a TeacherHubPro! Su prueba gratis de {days} días ya comenzó. Estos son tres buenos primeros pasos:',
-    welcomeSteps:
-      '1. Añada su clase y sus estudiantes.\n2. Pruebe el Agente de preparación: escriba una oración y reciba una semana de planes, presentaciones, hojas de trabajo y una prueba.\n3. Comparta los enlaces para padres para que las familias puedan seguir el progreso.',
-    welcomeClose:
-      'Si necesita ayuda o tiene alguna pregunta, solo responda a este correo. Leo cada mensaje.',
     checkInSubject: '¿Cómo le va con TeacherHubPro?',
     checkInBody:
       '¿Cómo van sus primeros días con TeacherHubPro? ¿Hay algo que pueda ayudarle a configurar?',

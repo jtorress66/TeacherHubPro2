@@ -512,6 +512,17 @@ export interface FollowUpEmailInput {
     readonly signup: string;
     readonly help: string;
     readonly billing: string;
+    readonly login: string;
+    readonly resources: string;
+    readonly privacy: string;
+  };
+  readonly prices: {
+    readonly monthly: string;
+    readonly yearly: string;
+    readonly school: string;
+    readonly schoolMinimum: number;
+    readonly district: string;
+    readonly districtMinimum: number;
   };
   readonly unsubscribeUrl: string | null;
 }
@@ -541,9 +552,13 @@ export function followUpEmail(input: FollowUpEmailInput, site = ''): EmailConten
     welcome: {
       subject: t('followUps.welcomeSubject', name),
       paragraphs: [
-        t('followUps.welcomeBody', days),
-        t('followUps.welcomeSteps'),
-        t('followUps.welcomeClose'),
+        t('followUps.welcomeIntro'),
+        t('followUps.welcomeTrial', days),
+        t('followUps.welcomeFeatures'),
+        t('followUps.welcomeLinks', links),
+        t('followUps.welcomeSchools', { ...input.prices, pricing: links.pricing }),
+        t('followUps.welcomeWalkthrough'),
+        t('followUps.welcomeThanks'),
       ],
     },
     trial_check_in: {
@@ -562,7 +577,11 @@ export function followUpEmail(input: FollowUpEmailInput, site = ''): EmailConten
   return render({
     locale: input.language,
     subject,
-    paragraphs: [t('followUps.hello', name), ...paragraphs],
+    // The welcome is the founder's own letter to every educator; the others greet by name.
+    paragraphs: [
+      input.kind === 'welcome' ? t('followUps.welcomeHello') : t('followUps.hello', name),
+      ...paragraphs,
+    ],
     button: null,
     footer: [],
     signed: 'founder',

@@ -90,6 +90,9 @@ describe('SendFollowUps', () => {
 
     expect(await send(world).execute()).toBe(1);
     expect(subjects(world)).toEqual(['ana@school.edu [es] welcome Ana']);
+    // Prices come from the plan catalog, never from the email's text.
+    expect(world.mailer.outbox[0]?.text).toContain('$9.99 $79 $6/10 $4/100');
+    expect(world.mailer.outbox[0]?.text).toContain('https://app.teacherhub.test/es/privacy');
     advanceDays(world, 2);
     expect(await send(world).execute()).toBe(1);
     expect(subjects(world).at(-1)).toBe('ana@school.edu [es] trial_check_in Ana');
