@@ -187,7 +187,7 @@ export const businessPt: BusinessMessages = {
     intro:
       'E-mails dos seus contatos e clientes, cada um com uma resposta que o assistente redigiu para você. Leia, altere o que quiser e envie, ou descarte o e-mail. E-mails de qualquer outra pessoa ficam apenas na sua caixa postal.',
     studentRule:
-      'Um e-mail que possa tratar de um aluno em particular é sinalizado e nunca é mostrado à IA: responda você mesmo.',
+      'E-mails que possam tratar de um aluno em particular, ou que perguntem sobre privacidade, dados pessoais, reembolsos ou cancelamentos, são sinalizados e nunca são mostrados à IA: responda você mesmo.',
     notConnected:
       'A caixa de entrada ainda não está conectada. Quando sua caixa postal encaminhar uma cópia dos seus e-mails para a Resend e o webhook da Resend estiver configurado, os novos e-mails aparecerão aqui.',
     empty: 'Nenhum e-mail aguardando resposta.',
@@ -197,6 +197,10 @@ export const businessPt: BusinessMessages = {
     received: 'Recebido em {date}',
     theirEmail: 'O e-mail recebido',
     flagged: 'Pode tratar de um aluno, por isso a IA não o leu. Escreva você mesmo a resposta.',
+    flagged_privacy:
+      'Pergunta sobre privacidade ou dados pessoais, por isso a IA não o leu. Escreva você mesmo a resposta.',
+    flagged_refund:
+      'Pergunta sobre reembolso ou cancelamento, por isso a IA não o leu. Escreva você mesmo a resposta.',
     waiting:
       'Sem rascunho: o assistente estava indisponível ou o orçamento de IA deste mês acabou. Escreva sua resposta abaixo.',
     drafted: 'Redigido pelo assistente. Revise antes de enviar.',

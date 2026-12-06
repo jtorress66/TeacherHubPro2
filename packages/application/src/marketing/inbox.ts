@@ -7,7 +7,7 @@ import {
   languages,
   maxInboxBodyLength,
   maxInboxReplyLength,
-  mentionsAStudent,
+  personalReplyReason,
   ok,
   err,
   parseMailbox,
@@ -131,9 +131,10 @@ export class InboxEmailHandler implements JobHandler {
     const subject = mail.value.subject.trim().slice(0, 300);
     const body = withoutQuotedReply(mail.value.text).slice(0, maxInboxBodyLength);
     const name = known.name.trim() === '' ? from.name : known.name.trim();
-    const draft = mentionsAStudent(`${subject}\n${body}`)
-      ? 'flagged'
-      : await this.draft({ sender: known.sender, name, subject, body });
+    const draft =
+      personalReplyReason(`${subject}\n${body}`) !== null
+        ? 'flagged'
+        : await this.draft({ sender: known.sender, name, subject, body });
     const message: InboxMessage = {
       id: deps.ids.next() as InboxMessageId,
       providerId: emailId,

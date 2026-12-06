@@ -205,6 +205,28 @@ describe('InboxEmailHandler', () => {
     expect(kept).toMatchObject({ status: 'flagged', draft: null });
   });
 
+  it('flags a privacy or refund question for the founder himself, unread by the AI', async () => {
+    const { world, deps, writer } = setup({
+      'email-8': aReceivedMail({
+        subject: 'Refund',
+        text: 'I was charged twice, I want a refund.',
+      }),
+      'email-9': aReceivedMail({ subject: 'Data', text: 'Please delete my data.' }),
+    });
+    await contactLead(world, 'ana@school.edu');
+    const handler = new InboxEmailHandler(deps);
+
+    expect(await handler.handle(job('email-8'))).toEqual({
+      ok: true,
+      value: { stored: 'flagged' },
+    });
+    expect(await handler.handle(job('email-9'))).toEqual({
+      ok: true,
+      value: { stored: 'flagged' },
+    });
+    expect(writer.requests).toEqual([]);
+  });
+
   it('keeps the email without a draft when the AI is down or the budget is spent', async () => {
     const down = setup(
       { 'email-5': aReceivedMail() },

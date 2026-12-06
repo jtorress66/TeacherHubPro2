@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   isOpenInboxMessage,
   mentionsAStudent,
+  personalReplyReason,
   parseMailbox,
   replySubject,
   withoutQuotedReply,
@@ -37,6 +38,29 @@ describe('mentionsAStudent', () => {
     '我们学校有二十位老师，价格是多少？',
   ])('does not flag "%s"', (text) => {
     expect(mentionsAStudent(text)).toBe(false);
+  });
+});
+
+describe('personalReplyReason', () => {
+  it.each([
+    ['Please delete my data and my account.', 'privacy'],
+    ['¿Cómo protegen la privacidad de los datos de mis estudiantes?', 'privacy'],
+    ['Is TeacherHubPro FERPA compliant?', 'privacy'],
+    ['Je veux supprimer mes données.', 'privacy'],
+    ['Bitte meine Daten löschen (DSGVO).', 'privacy'],
+    ['I was charged twice, I want a refund.', 'refund'],
+    ['Quiero cancelar mi suscripción y un reembolso.', 'refund'],
+    ['Como faço para cancelar minha assinatura?', 'refund'],
+    ['Vorrei un rimborso.', 'refund'],
+    ['我想要退款。', 'refund'],
+    ['My son cannot open his homework.', 'student'],
+  ] as const)('needs Juan himself for "%s" (%s)', (text, reason) => {
+    expect(personalReplyReason(text)).toBe(reason);
+  });
+
+  it('lets the AI draft ordinary questions', () => {
+    expect(personalReplyReason('How much is the school plan for 12 teachers?')).toBeNull();
+    expect(personalReplyReason('¿Funciona con Google Classroom?')).toBeNull();
   });
 });
 

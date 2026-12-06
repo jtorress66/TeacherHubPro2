@@ -189,7 +189,7 @@ export const businessEs: BusinessMessages = {
     intro:
       'Correos de sus prospectos y clientes, cada uno con una respuesta que el asistente redactó para usted. Léala, cambie lo que quiera y envíela, o descarte el correo. Los correos de cualquier otra persona se quedan solo en su buzón.',
     studentRule:
-      'Un correo que podría tratar de un estudiante en particular se marca y nunca se le muestra a la IA: respóndalo usted.',
+      'Los correos que podrían tratar de un estudiante en particular, o que preguntan sobre privacidad, datos personales, reembolsos o cancelaciones, se marcan y nunca se le muestran a la IA: respóndalos usted.',
     notConnected:
       'La bandeja de entrada aún no está conectada. Cuando su buzón reenvíe una copia de sus correos a Resend y el webhook de Resend esté configurado, los correos nuevos aparecerán aquí.',
     empty: 'No hay correos esperando respuesta.',
@@ -200,6 +200,10 @@ export const businessEs: BusinessMessages = {
     theirEmail: 'Su correo',
     flagged:
       'Podría tratar de un estudiante, así que la IA no lo leyó. Escriba usted la respuesta.',
+    flagged_privacy:
+      'Pregunta sobre privacidad o datos personales, así que la IA no lo leyó. Escriba usted la respuesta.',
+    flagged_refund:
+      'Pregunta sobre un reembolso o una cancelación, así que la IA no lo leyó. Escriba usted la respuesta.',
     waiting:
       'Sin borrador: el asistente no estaba disponible o se agotó el presupuesto de IA de este mes. Escriba su respuesta abajo.',
     drafted: 'Redactado por el asistente. Revíselo antes de enviarlo.',
