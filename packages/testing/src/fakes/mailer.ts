@@ -31,6 +31,11 @@ export const fakeMailTemplates: MailTemplates = {
     html: `<p>${input.summary}</p>`,
     text: [input.summary, ...input.actions.map((a) => a.title), input.url].join('\n'),
   }),
+  inboxReply: (input): MailContent => ({
+    subject: input.subject,
+    html: `<p>[${input.language}] ${input.body}</p>`,
+    text: `[${input.language}] ${input.body}`,
+  }),
   followUp: (input): MailContent => ({
     subject: `[${input.language}] ${input.kind} ${input.firstName}`,
     html: `<p>${input.kind}</p>`,

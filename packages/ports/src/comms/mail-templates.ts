@@ -64,6 +64,12 @@ export interface MailTemplates {
     /** Only check-ins have one. */
     readonly unsubscribeUrl: string | null;
   }): MailContent;
+  /** The founder's reply to a lead's or customer's email, with the founder's signature. */
+  inboxReply(input: {
+    readonly language: Language;
+    readonly subject: string;
+    readonly body: string;
+  }): MailContent;
   /** Tells the team about a high-priority lead from the website. */
   leadNotice(input: { readonly lead: Lead }): MailContent;
   /** Tells a family their application arrived; never what it says. */

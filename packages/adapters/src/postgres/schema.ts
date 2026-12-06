@@ -957,6 +957,27 @@ export interface SnippetFixesTable {
   decided_at: Date | null;
 }
 
+export interface InboxMessagesTable {
+  id: string;
+  provider_id: string;
+  from_email: string;
+  from_name: string;
+  sender: string;
+  subject: string;
+  body: string;
+  message_id: string | null;
+  received_at: Date;
+  status: string;
+  draft_language: string | null;
+  draft_subject: string | null;
+  draft_body: string | null;
+  reply_language: string | null;
+  reply_subject: string | null;
+  reply_body: string | null;
+  replied_at: Date | null;
+  closed_at: Date | null;
+}
+
 export interface SnippetFixRunsTable {
   id: number;
   /** YYYY-MM-DD; Postgres returns a date column as text here (see database.ts). */
@@ -966,6 +987,7 @@ export interface SnippetFixRunsTable {
 export interface Database {
   snippet_fixes: SnippetFixesTable;
   snippet_fix_runs: SnippetFixRunsTable;
+  inbox_messages: InboxMessagesTable;
   lead_follow_ups: LeadFollowUpsTable;
   email_opt_outs: EmailOptOutsTable;
   follow_up_settings: FollowUpSettingsTable;

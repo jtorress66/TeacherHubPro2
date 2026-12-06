@@ -73,6 +73,7 @@ import type {
   SeoReportRepository,
   SiteAuditRepository,
   SnippetFixRepository,
+  InboxRepository,
   BlogPostRepository,
   GradeCategoryRepository,
   GradeRepository,
@@ -152,6 +153,7 @@ import {
 import { PostgresSeoReportRepository } from './repositories/postgres-seo.ts';
 import { PostgresSiteAuditRepository } from './repositories/postgres-site-audits.ts';
 import { PostgresSnippetFixRepository } from './repositories/postgres-snippet-fixes.ts';
+import { PostgresInboxRepository } from './repositories/postgres-inbox.ts';
 import {
   PostgresPortalLinkRepository,
   PostgresTrialReminderRepository,
@@ -302,6 +304,7 @@ export interface PostgresRepositories {
   readonly seoReports: SeoReportRepository;
   readonly siteAudits: SiteAuditRepository;
   readonly snippetFixes: SnippetFixRepository;
+  readonly inbox: InboxRepository;
 }
 
 /** Every repository on one connection pool; wired in each app's composition root. */
@@ -393,5 +396,6 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     seoReports: new PostgresSeoReportRepository(db),
     siteAudits: new PostgresSiteAuditRepository(db),
     snippetFixes: new PostgresSnippetFixRepository(db),
+    inbox: new PostgresInboxRepository(db),
   };
 }

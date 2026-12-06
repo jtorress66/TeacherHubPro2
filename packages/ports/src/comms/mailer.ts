@@ -5,6 +5,8 @@ export interface MailMessage {
   readonly subject: string;
   readonly html: string;
   readonly text: string;
+  /** The Message-ID of the email this one answers, so it lands in the same conversation. */
+  readonly inReplyTo?: string;
 }
 
 export interface MailerError {

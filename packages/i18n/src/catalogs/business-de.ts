@@ -190,4 +190,37 @@ export const businessDe: BusinessMessages = {
         'Bilder brauchen eine kurze Beschreibung (Alt-Text) für Screenreader und die Bildersuche.',
     },
   },
+  inbox: {
+    nav: 'Posteingang',
+    title: 'Posteingang',
+    intro:
+      'E-Mails Ihrer Interessenten und Kunden, jede mit einer Antwort, die der Assistent für Sie entworfen hat. Lesen Sie sie, ändern Sie, was Sie möchten, und senden Sie sie, oder verwerfen Sie die E-Mail. E-Mails aller anderen bleiben nur in Ihrem Postfach.',
+    studentRule:
+      'Eine E-Mail, die einen bestimmten Schüler betreffen könnte, wird markiert und der KI nie gezeigt: Beantworten Sie sie selbst.',
+    notConnected:
+      'Der Posteingang ist noch nicht verbunden. Sobald Ihr Postfach eine Kopie Ihrer E-Mails an Resend weiterleitet und der Resend-Webhook eingerichtet ist, erscheinen neue E-Mails hier.',
+    empty: 'Keine E-Mails warten auf eine Antwort.',
+    from: 'Von {name} <{email}>',
+    sender_lead: 'Interessent',
+    sender_customer: 'Kunde',
+    received: 'Empfangen am {date}',
+    theirEmail: 'Die E-Mail',
+    flagged:
+      'Könnte einen Schüler betreffen, daher hat die KI sie nicht gelesen. Schreiben Sie die Antwort selbst.',
+    waiting:
+      'Kein Entwurf: Der Assistent war nicht erreichbar oder das KI-Budget dieses Monats ist aufgebraucht. Schreiben Sie Ihre Antwort unten.',
+    drafted: 'Vom Assistenten entworfen. Prüfen Sie ihn vor dem Senden.',
+    language: 'Sprache der Signatur',
+    subject: 'Betreff',
+    reply: 'Ihre Antwort',
+    replyHint: 'Ihre Signatur wird unter der Antwort eingefügt. Antworten kommen in Ihr Postfach.',
+    send: 'Antwort senden',
+    dismiss: 'Verwerfen',
+    sent: 'Antwort gesendet.',
+    failed: 'Die Antwort konnte nicht gesendet werden. Versuchen Sie es in einer Minute erneut.',
+    emptyBody: 'Schreiben Sie vor dem Senden eine Antwort.',
+    closedTitle: 'Kürzlich beantwortet',
+    status_replied: 'Beantwortet am {date}',
+    status_dismissed: 'Verworfen am {date}',
+  },
 };

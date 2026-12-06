@@ -16,6 +16,7 @@ export function SuperAdminNav({ locale }: { readonly locale: Locale }) {
       <Link href={`${base}/import`}>{t('superAdmin.import')}</Link>
       <Link href={`${base}/blocked-domains`}>{t('superAdmin.blockedDomains')}</Link>
       <Link href={`${base}/leads`}>{t('marketing.leads.title')}</Link>
+      <Link href={`${base}/inbox`}>{t('inbox.nav')}</Link>
     </nav>
   );
 }

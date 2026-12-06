@@ -177,4 +177,36 @@ export const businessEn = {
         'Pictures need a short description (alt text) for screen readers and image search.',
     },
   },
+  inbox: {
+    nav: 'Inbox',
+    title: 'Inbox',
+    intro:
+      'Emails from your leads and customers, each with a reply the assistant drafted for you. Read it, change anything, and send it, or dismiss the email. Emails from anyone else stay only in your mailbox.',
+    studentRule:
+      'An email that may be about a particular student is flagged and never shown to the AI: answer it yourself.',
+    notConnected:
+      'The inbox is not connected yet. Once your mailbox forwards a copy of your email to Resend and the Resend webhook is set up, new emails appear here.',
+    empty: 'No emails waiting for a reply.',
+    from: 'From {name} <{email}>',
+    sender_lead: 'Lead',
+    sender_customer: 'Customer',
+    received: 'Received {date}',
+    theirEmail: 'Their email',
+    flagged: 'May be about a student, so the AI did not read it. Write your reply yourself.',
+    waiting:
+      'No draft: the assistant was unavailable or this month’s AI budget is used up. Write your reply below.',
+    drafted: 'Drafted by the assistant. Check it before you send it.',
+    language: 'Signature language',
+    subject: 'Subject',
+    reply: 'Your reply',
+    replyHint: 'Your signature is added below the reply. Answers come back to your mailbox.',
+    send: 'Send reply',
+    dismiss: 'Dismiss',
+    sent: 'Reply sent.',
+    failed: 'The reply could not be sent. Try again in a minute.',
+    emptyBody: 'Write a reply before sending.',
+    closedTitle: 'Recently answered',
+    status_replied: 'Replied {date}',
+    status_dismissed: 'Dismissed {date}',
+  },
 };

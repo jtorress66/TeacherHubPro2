@@ -60,6 +60,7 @@ describe('parseWebConfig', () => {
         superAdminSetupKey: null,
         leadsNotifyEmail: null,
         ownerEmail: null,
+        inboundSecret: null,
         businessCapCents: 2500,
         warnings: [],
       },
@@ -78,6 +79,13 @@ describe('parseWebConfig', () => {
     expect(owner.ok && owner.value.ownerEmail).toBe('founder@live.com');
     const bad = parseWebConfig({ ...local, OWNER_EMAIL: 'founder' });
     expect(bad.ok && bad.value.ownerEmail).toBeNull();
+  });
+
+  it('reads the inbox webhook’s signing secret; without one the inbox receives nothing', () => {
+    const set = parseWebConfig({ ...local, RESEND_INBOUND_SECRET: ' whsec_abc ' });
+    expect(set.ok && set.value.inboundSecret).toBe('whsec_abc');
+    const unset = parseWebConfig(local);
+    expect(unset.ok && unset.value.inboundSecret).toBeNull();
   });
 
   it('reads the business assistant’s monthly AI budget, $25 unless set', () => {
@@ -225,6 +233,7 @@ describe('parseWebConfig', () => {
         superAdminSetupKey: null,
         leadsNotifyEmail: null,
         ownerEmail: null,
+        inboundSecret: null,
         businessCapCents: 2500,
         warnings: [],
       },

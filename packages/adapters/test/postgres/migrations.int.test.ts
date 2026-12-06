@@ -66,6 +66,7 @@ describe('migrations', () => {
       'games',
       'grade_categories',
       'grades',
+      'inbox_messages',
       'jobs',
       'lead_follow_ups',
       'leads',
@@ -131,6 +132,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0061_inbox',
           '0060_snippet_fixes',
           '0059_follow_ups',
           '0058_signup_leads',
@@ -260,10 +262,11 @@ describe('migrations', () => {
           '0058_signup_leads',
           '0059_follow_ups',
           '0060_snippet_fixes',
+          '0061_inbox',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(88);
+    expect(await tableNames()).toHaveLength(89);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

@@ -74,6 +74,11 @@ export { DocxDocumentWriter } from './documents/docx-document-writer.ts';
 export { JsZipWriter } from './documents/jszip-writer.ts';
 export { MetadataPictureCleaner } from './images/metadata-picture-cleaner.ts';
 export { ResendMailer, type ResendConfig } from './mail/resend-mailer.ts';
+export {
+  ResendReceivedMailReader,
+  ResendWebhookVerifier,
+  textFromHtml,
+} from './mail/resend-inbound.ts';
 export { LocalMailer } from './mail/local-mailer.ts';
 export { loggedMailer } from './mail/logged-mailer.ts';
 export {

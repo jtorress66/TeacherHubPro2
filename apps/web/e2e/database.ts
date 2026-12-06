@@ -307,3 +307,49 @@ export async function flaggedBlogPost(locale: string, stamp: string): Promise<st
     await db.destroy();
   }
 }
+
+/**
+ * Test-only: an email in the founder's inbox, as the worker keeps it after reading it: with a
+ * draft reply, or flagged (no draft) when `flagged`. Returns its subject.
+ */
+export async function inboxEmail(
+  from: string,
+  subject: string,
+  options: { readonly flagged?: boolean; readonly locale?: 'en' | 'es' } = {},
+): Promise<string> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const spanish = options.locale === 'es';
+    await db
+      .insertInto('inbox_messages')
+      .values({
+        id: `e2e-inbox-${randomUUID()}`,
+        provider_id: `e2e-${randomUUID()}`,
+        from_email: from.toLowerCase(),
+        from_name: 'Ana Ruiz',
+        sender: 'lead',
+        subject,
+        body:
+          options.flagged === true
+            ? 'Mi hija Sofía no puede entrar a su tarea.'
+            : spanish
+              ? '¿Cuánto cuesta el plan escolar para 12 maestros?'
+              : 'How much is the school plan for 12 teachers?',
+        message_id: `<${randomUUID()}@mail.school.test>`,
+        received_at: new Date(),
+        status: options.flagged === true ? 'flagged' : 'drafted',
+        draft_language: options.flagged === true ? null : (options.locale ?? 'en'),
+        draft_subject: options.flagged === true ? null : `Re: ${subject}`,
+        draft_body:
+          options.flagged === true
+            ? null
+            : spanish
+              ? 'Hola, Ana:\n\nEl plan School cuesta $6 por maestro al mes.'
+              : 'Hi Ana,\n\nThe School plan is $6 per teacher per month.',
+      })
+      .execute();
+    return subject;
+  } finally {
+    await db.destroy();
+  }
+}

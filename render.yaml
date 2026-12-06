@@ -91,6 +91,10 @@ services:
       # and no one else can change it. Until it is set, no one can make a super admin.
       - key: OWNER_EMAIL
         sync: false
+      # The inbox: the signing secret (whsec_…) of the Resend webhook for "email received",
+      # pointed at https://<site>/api/inbox/webhook. Until it is set, the inbox receives nothing.
+      - key: RESEND_INBOUND_SECRET
+        sync: false
       # Turns on /setup for the first super admin; remove it once you are set up.
       - key: SUPER_ADMIN_SETUP_KEY
         sync: false

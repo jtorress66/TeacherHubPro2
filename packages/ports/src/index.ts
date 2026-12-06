@@ -66,6 +66,7 @@ export type * from './admin/admin-directories.ts';
 export type * from './admin/school-deletion.ts';
 export type * from './admin/school-usage.ts';
 export type * from './marketing/marketing.ts';
+export type * from './marketing/inbox.ts';
 export type * from './ai/chatbot-writer.ts';
 export type { RateLimiter } from './security/rate-limiter.ts';
 export type { UsedTicketRepository } from './security/used-tickets.ts';

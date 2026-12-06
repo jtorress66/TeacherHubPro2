@@ -33,10 +33,11 @@ import {
   loggedMailer,
   PostgresJobQueue,
   ResendMailer,
+  ResendReceivedMailReader,
   SystemClock,
   UuidIdGenerator,
 } from '@thp/adapters';
-import { aiPrices } from '@thp/domain';
+import { aiPrices, err } from '@thp/domain';
 import { emailTemplates } from '@thp/i18n';
 import {
   ContentWriter,
@@ -56,6 +57,7 @@ import {
   BlogPostAgent,
   BlogTopicAgent,
   SnippetAgent,
+  InboxReplyAgent,
   ResourceTopicAgent,
   ResourceWriterAgent,
   BlogTranslationAgent,
@@ -97,6 +99,7 @@ import {
   BlogTopicsHandler,
   ScheduleSnippetFixes,
   SnippetFixesHandler,
+  InboxEmailHandler,
   BlogTranslateHandler,
   CollectSeoData,
   SeoCollectHandler,
@@ -110,6 +113,7 @@ import type {
   LlmClient,
   Mailer,
   MailTemplates,
+  ReceivedMailReader,
   SearchPerformanceSource,
   PageSpeedSource,
   SiteReader,
@@ -172,6 +176,16 @@ export const mailTemplatesFor = (appUrl: string): MailTemplates => emailTemplate
 /** The configured mailer; nothing is sent to addresses that can never receive mail. */
 function mailerFor(config: MailConfig, db: ReturnType<typeof createDatabase>): Mailer {
   return new SkipUndeliverableMail(deliveringMailer(config, db));
+}
+
+/**
+ * Reads forwarded emails from Resend; with the stand-in mailer there is nothing to read, so every
+ * notice is skipped.
+ */
+function receivedMailFor(config: MailConfig): ReceivedMailReader {
+  return config.provider === 'resend'
+    ? new ResendReceivedMailReader({ apiKey: config.apiKey })
+    : { read: () => Promise.resolve(err('not_found' as const)) };
 }
 
 function deliveringMailer(config: MailConfig, db: ReturnType<typeof createDatabase>): Mailer {
@@ -311,10 +325,23 @@ export function createJobRunner(
     snippetWriter: new SnippetAgent(new UsageReportingLlmClient(model, seoMeter.add)),
   };
   const scheduleSnippetFixes = new ScheduleSnippetFixes(snippetDeps);
+  // The founder's inbox: each email from a lead or customer gets a draft reply (about 1 cent),
+  // priced against the business assistant's cap; one that may be about a student is not drafted.
+  const inboxMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
+  const inboxHandler = new InboxEmailHandler({
+    ...repos,
+    ids,
+    clock,
+    capCents: businessCapCents,
+    meter: inboxMeter,
+    reader: receivedMailFor(mail),
+    inboxWriter: new InboxReplyAgent(new UsageReportingLlmClient(model, inboxMeter.add)),
+  });
   const handlers = new JobHandlerRegistry([
     new SeoCollectHandler({ collect: collectSeo }),
     new SiteAuditHandler({ run: new RunSiteAudit(auditDeps) }),
     new SnippetFixesHandler(snippetDeps),
+    inboxHandler,
     new BlogTopicsHandler(blogDeps),
     new BlogDraftHandler(blogDeps),
     new BlogTranslateHandler(blogDeps),

@@ -19,6 +19,7 @@ import {
   ChatbotAgent,
   SubmissionGrader,
   SnippetAgent,
+  InboxReplyAgent,
 } from '@thp/agents';
 import { LocalLlmClient } from '@thp/adapters';
 import {
@@ -345,5 +346,23 @@ describe('the SEO agent’s local reply', () => {
       await new SnippetAgent(local()).write({ candidates, facts: snippetFacts() }),
     );
     expect(drafts.map((d) => d.postId)).toEqual(['en-post', 'es-post', 'zh-post']);
+  });
+
+  it('drafts an inbox reply the inbox writer accepts, in English or Spanish', async () => {
+    const ask = (subject: string, body: string) =>
+      new InboxReplyAgent(local()).draft({
+        facts: snippetFacts(),
+        sender: 'lead',
+        firstName: 'Ana',
+        subject,
+        body,
+      });
+    const english = unwrap(await ask('Pricing', 'How much is the school plan for our teachers?'));
+    expect(english).toMatchObject({ language: 'en', subject: 'Re: Pricing' });
+    expect(english.body).toContain('Ana');
+    const spanish = unwrap(
+      await ask('Precios', '¿Cuánto cuesta el plan para la escuela y los maestros?'),
+    );
+    expect(spanish).toMatchObject({ language: 'es', subject: 'Re: Precios' });
   });
 });

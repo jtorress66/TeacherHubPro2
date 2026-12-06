@@ -186,4 +186,37 @@ export const businessFr: BusinessMessages = {
         'Les images ont besoin d’une courte description (texte alternatif) pour les lecteurs d’écran et la recherche d’images.',
     },
   },
+  inbox: {
+    nav: 'Boîte de réception',
+    title: 'Boîte de réception',
+    intro:
+      'Les courriels de vos prospects et clients, chacun avec une réponse rédigée pour vous par l’assistant. Lisez-la, modifiez ce que vous voulez et envoyez-la, ou écartez le courriel. Les courriels de toute autre personne restent uniquement dans votre boîte aux lettres.',
+    studentRule:
+      'Un courriel qui pourrait concerner un élève en particulier est signalé et n’est jamais montré à l’IA : répondez-y vous-même.',
+    notConnected:
+      'La boîte de réception n’est pas encore connectée. Dès que votre boîte aux lettres transfère une copie de vos courriels à Resend et que le webhook Resend est configuré, les nouveaux courriels apparaissent ici.',
+    empty: 'Aucun courriel en attente de réponse.',
+    from: 'De {name} <{email}>',
+    sender_lead: 'Prospect',
+    sender_customer: 'Client',
+    received: 'Reçu le {date}',
+    theirEmail: 'Son courriel',
+    flagged: 'Pourrait concerner un élève : l’IA ne l’a donc pas lu. Rédigez vous-même la réponse.',
+    waiting:
+      'Pas de brouillon : l’assistant était indisponible ou le budget IA du mois est épuisé. Rédigez votre réponse ci-dessous.',
+    drafted: 'Rédigé par l’assistant. Vérifiez-le avant de l’envoyer.',
+    language: 'Langue de la signature',
+    subject: 'Objet',
+    reply: 'Votre réponse',
+    replyHint:
+      'Votre signature est ajoutée sous la réponse. Les réponses arrivent dans votre boîte aux lettres.',
+    send: 'Envoyer la réponse',
+    dismiss: 'Écarter',
+    sent: 'Réponse envoyée.',
+    failed: 'La réponse n’a pas pu être envoyée. Réessayez dans une minute.',
+    emptyBody: 'Écrivez une réponse avant d’envoyer.',
+    closedTitle: 'Traités récemment',
+    status_replied: 'Répondu le {date}',
+    status_dismissed: 'Écarté le {date}',
+  },
 };

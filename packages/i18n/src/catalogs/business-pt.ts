@@ -181,4 +181,37 @@ export const businessPt: BusinessMessages = {
         'As imagens precisam de uma descrição curta (texto alternativo) para leitores de tela e busca de imagens.',
     },
   },
+  inbox: {
+    nav: 'Caixa de entrada',
+    title: 'Caixa de entrada',
+    intro:
+      'E-mails dos seus contatos e clientes, cada um com uma resposta que o assistente redigiu para você. Leia, altere o que quiser e envie, ou descarte o e-mail. E-mails de qualquer outra pessoa ficam apenas na sua caixa postal.',
+    studentRule:
+      'Um e-mail que possa tratar de um aluno em particular é sinalizado e nunca é mostrado à IA: responda você mesmo.',
+    notConnected:
+      'A caixa de entrada ainda não está conectada. Quando sua caixa postal encaminhar uma cópia dos seus e-mails para a Resend e o webhook da Resend estiver configurado, os novos e-mails aparecerão aqui.',
+    empty: 'Nenhum e-mail aguardando resposta.',
+    from: 'De {name} <{email}>',
+    sender_lead: 'Contato',
+    sender_customer: 'Cliente',
+    received: 'Recebido em {date}',
+    theirEmail: 'O e-mail recebido',
+    flagged: 'Pode tratar de um aluno, por isso a IA não o leu. Escreva você mesmo a resposta.',
+    waiting:
+      'Sem rascunho: o assistente estava indisponível ou o orçamento de IA deste mês acabou. Escreva sua resposta abaixo.',
+    drafted: 'Redigido pelo assistente. Revise antes de enviar.',
+    language: 'Idioma da assinatura',
+    subject: 'Assunto',
+    reply: 'Sua resposta',
+    replyHint:
+      'Sua assinatura é adicionada abaixo da resposta. As respostas chegam à sua caixa postal.',
+    send: 'Enviar resposta',
+    dismiss: 'Descartar',
+    sent: 'Resposta enviada.',
+    failed: 'Não foi possível enviar a resposta. Tente de novo em um minuto.',
+    emptyBody: 'Escreva uma resposta antes de enviar.',
+    closedTitle: 'Respondidos recentemente',
+    status_replied: 'Respondido em {date}',
+    status_dismissed: 'Descartado em {date}',
+  },
 };

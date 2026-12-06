@@ -184,4 +184,37 @@ export const businessIt: BusinessMessages = {
         'Le immagini hanno bisogno di una breve descrizione (testo alternativo) per gli screen reader e la ricerca di immagini.',
     },
   },
+  inbox: {
+    nav: 'Posta in arrivo',
+    title: 'Posta in arrivo',
+    intro:
+      'Le email dei tuoi contatti e clienti, ciascuna con una risposta che l’assistente ha scritto per te. Leggila, cambia ciò che vuoi e inviala, oppure scarta l’email. Le email di chiunque altro restano solo nella tua casella.',
+    studentRule:
+      'Un’email che potrebbe riguardare uno studente in particolare viene segnalata e non viene mai mostrata all’IA: rispondi tu.',
+    notConnected:
+      'La posta in arrivo non è ancora collegata. Quando la tua casella inoltrerà una copia delle email a Resend e il webhook di Resend sarà configurato, le nuove email appariranno qui.',
+    empty: 'Nessuna email in attesa di risposta.',
+    from: 'Da {name} <{email}>',
+    sender_lead: 'Contatto',
+    sender_customer: 'Cliente',
+    received: 'Ricevuta il {date}',
+    theirEmail: 'La sua email',
+    flagged: 'Potrebbe riguardare uno studente, quindi l’IA non l’ha letta. Scrivi tu la risposta.',
+    waiting:
+      'Nessuna bozza: l’assistente non era disponibile o il budget IA di questo mese è esaurito. Scrivi la risposta qui sotto.',
+    drafted: 'Scritta dall’assistente. Controllala prima di inviarla.',
+    language: 'Lingua della firma',
+    subject: 'Oggetto',
+    reply: 'La tua risposta',
+    replyHint:
+      'La tua firma viene aggiunta sotto la risposta. Le risposte arrivano nella tua casella.',
+    send: 'Invia risposta',
+    dismiss: 'Scarta',
+    sent: 'Risposta inviata.',
+    failed: 'Non è stato possibile inviare la risposta. Riprova tra un minuto.',
+    emptyBody: 'Scrivi una risposta prima di inviare.',
+    closedTitle: 'Gestite di recente',
+    status_replied: 'Risposta il {date}',
+    status_dismissed: 'Scartata il {date}',
+  },
 };

@@ -86,6 +86,20 @@ describe('ResendMailer', () => {
     expect(body).toMatchObject({ reply_to: 'teacher@teacherhub.test' });
   });
 
+  it('threads a reply under the email it answers', async () => {
+    let body: unknown;
+    server.use(
+      http.post(endpoint, async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json({ id: 'email-125' });
+      }),
+    );
+    await mailer().send({ ...message, inReplyTo: '<abc@mail.school.edu>' });
+    expect(body).toMatchObject({
+      headers: { 'In-Reply-To': '<abc@mail.school.edu>', References: '<abc@mail.school.edu>' },
+    });
+  });
+
   it("keeps Resend's reason for a refusal, with email addresses blanked out", async () => {
     server.use(
       http.post(endpoint, () =>
