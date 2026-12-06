@@ -5,6 +5,7 @@ import {
   FixedSiteReader,
   InMemorySeoReportRepository,
   InMemorySiteAuditRepository,
+  InMemorySnippetFixRepository,
   somePageFacts,
 } from './seo.ts';
 import {
@@ -13,6 +14,7 @@ import {
   seoReportRepositoryContract,
   siteAuditRepositoryContract,
   siteReaderContract,
+  snippetFixRepositoryContract,
 } from '../contracts/seo.contract.ts';
 
 seoReportRepositoryContract('InMemorySeoReportRepository', () =>
@@ -27,6 +29,10 @@ searchPerformanceSourceContract(
 
 siteAuditRepositoryContract('InMemorySiteAuditRepository', () =>
   Promise.resolve(new InMemorySiteAuditRepository()),
+);
+
+snippetFixRepositoryContract('InMemorySnippetFixRepository', () =>
+  Promise.resolve(new InMemorySnippetFixRepository()),
 );
 
 siteReaderContract(

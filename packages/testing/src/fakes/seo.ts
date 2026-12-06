@@ -13,6 +13,7 @@ import {
   type SeoWindows,
   type SiteAudit,
   type SitemapError,
+  type SnippetFix,
 } from '@thp/domain';
 import type {
   PageSpeedSource,
@@ -20,6 +21,7 @@ import type {
   SeoReportRepository,
   SiteAuditRepository,
   SiteReader,
+  SnippetFixRepository,
 } from '@thp/ports';
 
 export class InMemorySeoReportRepository implements SeoReportRepository {
@@ -182,3 +184,61 @@ export class FixedPageSpeed implements PageSpeedSource {
     return Promise.resolve(this.answer);
   }
 }
+
+export class InMemorySnippetFixRepository implements SnippetFixRepository {
+  private readonly fixes = new Map<string, SnippetFix>();
+  private lastDay: LocalDate | null = null;
+
+  saveAll(fixes: readonly SnippetFix[]) {
+    for (const fix of fixes) this.fixes.set(fix.id, fix);
+    return Promise.resolve();
+  }
+
+  findById(id: string) {
+    return Promise.resolve(this.fixes.get(id) ?? null);
+  }
+
+  listPending() {
+    return Promise.resolve(
+      [...this.fixes.values()]
+        .filter((f) => f.status === 'pending')
+        .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id)),
+    );
+  }
+
+  holds(since: Date) {
+    return Promise.resolve(
+      [...this.fixes.values()]
+        .filter((f) => f.status === 'pending' || (f.decidedAt !== null && f.decidedAt >= since))
+        .map((f) => ({ postId: f.postId, locale: f.locale })),
+    );
+  }
+
+  lastRunAuditDay() {
+    return Promise.resolve(this.lastDay);
+  }
+
+  markRun(auditDay: LocalDate) {
+    this.lastDay = auditDay;
+    return Promise.resolve();
+  }
+}
+
+/** A drafted fix waiting for a decision, with any fields replaced. */
+export const aSnippetFix = (overrides: Partial<SnippetFix> = {}): SnippetFix => ({
+  id: 'fix-1',
+  postId: 'post-1' as SnippetFix['postId'],
+  locale: 'en',
+  path: '/en/blog/plan-a-week',
+  currentTitle: 'Planning',
+  currentDescription: 'How to plan.',
+  title: 'How to plan a week of lessons around one clear goal',
+  description:
+    'Pick one goal for the week and plan each day around it, with a simple routine you can use on Monday.',
+  why: 'Names what teachers search for.',
+  reasons: ['title_short', 'description_short'],
+  status: 'pending',
+  createdAt: new Date('2026-12-01T10:00:00Z'),
+  decidedAt: null,
+  ...overrides,
+});

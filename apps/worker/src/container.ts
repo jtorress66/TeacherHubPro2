@@ -55,6 +55,7 @@ import {
   BriefWriter,
   BlogPostAgent,
   BlogTopicAgent,
+  SnippetAgent,
   ResourceTopicAgent,
   ResourceWriterAgent,
   BlogTranslationAgent,
@@ -94,6 +95,8 @@ import {
   FillBlogQueue,
   PublishDueBlogPosts,
   BlogTopicsHandler,
+  ScheduleSnippetFixes,
+  SnippetFixesHandler,
   BlogTranslateHandler,
   CollectSeoData,
   SeoCollectHandler,
@@ -295,9 +298,23 @@ export function createJobRunner(
     userDirectory: repos.userDirectory,
   };
   const scheduleSiteAudit = new ScheduleSiteAudit(auditDeps);
+  // The SEO agent: after each audit (or "Suggest fixes now") it drafts better search titles and
+  // descriptions for blog posts, priced as it runs against the business assistant's cap.
+  const seoMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
+  const snippetDeps = {
+    ...repos,
+    jobs,
+    ids,
+    clock,
+    capCents: businessCapCents,
+    meter: seoMeter,
+    snippetWriter: new SnippetAgent(new UsageReportingLlmClient(model, seoMeter.add)),
+  };
+  const scheduleSnippetFixes = new ScheduleSnippetFixes(snippetDeps);
   const handlers = new JobHandlerRegistry([
     new SeoCollectHandler({ collect: collectSeo }),
     new SiteAuditHandler({ run: new RunSiteAudit(auditDeps) }),
+    new SnippetFixesHandler(snippetDeps),
     new BlogTopicsHandler(blogDeps),
     new BlogDraftHandler(blogDeps),
     new BlogTranslateHandler(blogDeps),
@@ -434,7 +451,7 @@ export function createJobRunner(
     /**
      * Once a minute: stale jobs, old chats, schools whose deletion hold is over, sample schools
      * that have ended, applications past their keeping time, trial reminders and the automatic emails to leads (each goes out once, when mail reaches people), the website's search
-     * numbers, the weekly site audit, the day's business brief, then the blog's scheduled posts and the assistant's week of drafts.
+     * numbers, the weekly site audit and the SEO agent's drafts for it, the day's business brief, then the blog's scheduled posts and the assistant's week of drafts.
      */
     housekeeping: async () => {
       const swept = await sweep.execute();
@@ -446,6 +463,7 @@ export function createJobRunner(
       if (mail.delivers) await followUps.execute();
       await collectSeo.execute();
       await scheduleSiteAudit.execute();
+      await scheduleSnippetFixes.execute();
       // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).
       await dailyBrief.execute();
       await publishDuePosts.execute();

@@ -117,6 +117,21 @@ function lengthIssues(
   return [];
 }
 
+/** Whether a title or description is missing, too short or too long for search results. */
+export function snippetLength(
+  part: 'title' | 'description',
+  text: string,
+  lang: string | null,
+): 'missing' | 'short' | 'long' | null {
+  const [problem] = lengthIssues(text.trim(), limits[part], lengthScale(lang), [
+    'missing_title',
+    'short_title',
+    'long_title',
+  ]);
+  if (problem === undefined) return null;
+  return problem === 'missing_title' ? 'missing' : problem === 'short_title' ? 'short' : 'long';
+}
+
 /**
  * The page title with the brand after it ("Lesson planning | TeacherHubPro"), unless it already
  * names the brand or would then be too long for search results.

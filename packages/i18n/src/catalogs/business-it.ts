@@ -69,6 +69,31 @@ export const businessIt: BusinessMessages = {
       'Ricerche nelle posizioni da 8 a 20: un titolo più chiaro, una descrizione migliore o qualche parola utile in più nella pagina possono portarle in prima pagina o farle salire.',
     nothing: 'Ancora niente.',
     noPositions: 'Bing non fornisce ancora le posizioni qui.',
+    suggested: {
+      title: 'Miglioramenti suggeriti',
+      intro:
+        'Una volta a settimana, dopo il controllo del sito, l’assistente prepara titoli e descrizioni di ricerca migliori per gli articoli del blog e le risorse gratuite che ne hanno bisogno. Sul sito non cambia nulla finché non premi Usa questa, e l’indirizzo di un articolo non cambia mai. Ogni esecuzione costa circa 2 centesimi del budget IA dell’assistente.',
+      suggest: 'Suggerisci miglioramenti ora',
+      started: 'Richiesta inviata. Le proposte compaiono qui tra pochi minuti.',
+      drafting: 'L’assistente sta scrivendo. Questa pagina si aggiorna da sola.',
+      overBudget:
+        'Il budget IA di questo mese è esaurito. Le proposte riprendono il mese prossimo.',
+      none: 'Nessuna proposta in attesa. Le prossime arrivano dopo il controllo settimanale, oppure premi Suggerisci miglioramenti ora.',
+      now: 'Ora',
+      suggested: 'Suggerito',
+      titleLabel: 'Titolo',
+      descriptionLabel: 'Descrizione',
+      characters: '{count} caratteri',
+      why: 'Perché: {why}',
+      use: 'Usa questa',
+      dismiss: 'Scarta',
+      reason_title_short: 'Titolo troppo corto',
+      reason_title_long: 'Titolo troppo lungo',
+      reason_description_missing: 'Nessuna descrizione',
+      reason_description_short: 'Descrizione troppo corta',
+      reason_description_long: 'Descrizione troppo lunga',
+      reason_low_clicks: 'Visto spesso su Google, cliccato raramente',
+    },
     audit: {
       title: 'Controllo del sito',
       intro:

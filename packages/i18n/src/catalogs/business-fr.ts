@@ -70,6 +70,31 @@ export const businessFr: BusinessMessages = {
       'Recherches aux positions 8 à 20 : un titre plus clair, une meilleure description ou quelques mots utiles de plus sur la page peuvent les faire passer en page 1 ou y monter.',
     nothing: 'Rien pour l’instant.',
     noPositions: 'Bing ne donne pas encore de positions ici.',
+    suggested: {
+      title: 'Améliorations suggérées',
+      intro:
+        'Une fois par semaine, après l’audit du site, l’assistant rédige de meilleurs titres et descriptions de recherche pour les articles du blog et les ressources gratuites qui en ont besoin. Rien ne change sur le site tant que vous n’appuyez pas sur Utiliser, et l’adresse d’un article ne change jamais. Chaque passage coûte environ 2 centimes du budget IA de l’assistant.',
+      suggest: 'Suggérer des améliorations',
+      started: 'Demandé. Les propositions apparaissent ici dans quelques minutes.',
+      drafting: 'L’assistant rédige. Cette page se met à jour toute seule.',
+      overBudget:
+        'Le budget IA de ce mois est épuisé. Les propositions reprennent le mois prochain.',
+      none: 'Aucune proposition en attente. Les prochaines arrivent après l’audit hebdomadaire, ou appuyez sur Suggérer des améliorations.',
+      now: 'Actuel',
+      suggested: 'Suggéré',
+      titleLabel: 'Titre',
+      descriptionLabel: 'Description',
+      characters: '{count} caractères',
+      why: 'Pourquoi : {why}',
+      use: 'Utiliser',
+      dismiss: 'Écarter',
+      reason_title_short: 'Titre trop court',
+      reason_title_long: 'Titre trop long',
+      reason_description_missing: 'Pas de description',
+      reason_description_short: 'Description trop courte',
+      reason_description_long: 'Description trop longue',
+      reason_low_clicks: 'Souvent vu dans Google, rarement cliqué',
+    },
     audit: {
       title: 'Audit du site',
       intro:

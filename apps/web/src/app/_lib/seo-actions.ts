@@ -7,7 +7,7 @@ import { requireUser } from './auth.ts';
 
 export interface SeoRefreshState {
   /** What the last press of "Refresh now" did. */
-  readonly outcome?: 'started' | 'running';
+  readonly outcome?: 'started' | 'running' | 'over_budget';
 }
 
 const localeOf = (data: FormData): Locale => {
@@ -39,4 +39,29 @@ export async function runSiteAuditAction(
   if (!done.ok) return {};
   revalidatePath(`/${locale}/app/super-admin/seo`);
   return { outcome: done.value };
+}
+
+/** "Suggest fixes now": the worker drafts better search titles and descriptions within minutes. */
+export async function suggestSnippetFixesAction(
+  _state: SeoRefreshState,
+  data: FormData,
+): Promise<SeoRefreshState> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale, { needsAccess: false });
+  const done = await getAppContainer().requestSnippetFixes.execute({ actor: user });
+  if (!done.ok) return done.error.code === 'over_budget' ? { outcome: 'over_budget' } : {};
+  revalidatePath(`/${locale}/app/super-admin/seo`);
+  return { outcome: done.value };
+}
+
+/** "Use this" or "Dismiss" on a drafted search title and description. */
+export async function decideSnippetFixAction(data: FormData): Promise<void> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale, { needsAccess: false });
+  const fixId = data.get('fixId');
+  if (typeof fixId !== 'string') return;
+  const app = getAppContainer();
+  const decide = data.get('decision') === 'use' ? app.applySnippetFix : app.dismissSnippetFix;
+  await decide.execute({ actor: user, fixId });
+  revalidatePath(`/${locale}/app/super-admin/seo`);
 }

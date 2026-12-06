@@ -19,6 +19,7 @@ import {
   rubricSystemPrompt,
   slidesSystemPrompt,
   translatorSystemPrompt,
+  snippetSystemPrompt,
 } from '@thp/agents';
 import type { ContentKind, Language } from '@thp/domain';
 import type { LlmRequest } from '@thp/ports';
@@ -476,6 +477,38 @@ function translationReply(request: LlmRequest): string {
   return JSON.stringify({ subject: words.subject, body });
 }
 
+/** Text cut at a word boundary to at most `max` characters. */
+const clip = (text: string, max: number): string => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  return (space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,.:;…-]+$/u, '');
+};
+
+/** A new search title and description for each post, made from the post's own words. */
+function snippetReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const heading = 'The posts:\n';
+  const listed = prompt.slice(prompt.indexOf(heading) + heading.length);
+  const posts = JSON.parse(listed) as {
+    id: string;
+    title: string;
+    description: string;
+    start: string;
+    language: string;
+  }[];
+  const fixes = posts.map((post) => {
+    const chinese = post.language.startsWith('Simplified Chinese');
+    return {
+      id: post.id,
+      title: clip(`${post.title}: ${post.start}`, chinese ? 28 : 58),
+      description: clip(`${post.description} ${post.start}`, chinese ? 78 : 155),
+      why: post.start.split(' ').slice(0, 8).join(' '),
+    };
+  });
+  return JSON.stringify({ fixes });
+}
+
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([
   [contentSystemPrompt, contentReply],
   [slidesSystemPrompt, slidesReply],
@@ -495,6 +528,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [explanationSystemPrompt, explanationReply],
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
+  [snippetSystemPrompt, snippetReply],
 ]);
 
 export function localReply(request: LlmRequest): string {

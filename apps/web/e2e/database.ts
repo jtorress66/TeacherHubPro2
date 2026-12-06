@@ -208,3 +208,77 @@ export async function isOptedOut(email: string): Promise<boolean> {
     await db.destroy();
   }
 }
+
+/**
+ * Test-only: a published blog post in one language with a title too short for search results,
+ * flagged as such in today's site audit (kept with any other problems it found). Returns its
+ * address on the site, e.g. /en/blog/plan-1a2b3c4d.
+ */
+export async function flaggedBlogPost(locale: string, stamp: string): Promise<string> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const id = `e2e-post-${stamp}`;
+    const slug = `plan-${stamp}`;
+    const now = new Date();
+    await db
+      .insertInto('blog_posts')
+      .values({ id, category: 'lesson-planning', cover_key: null, author: 'E2E', created_at: now })
+      .execute();
+    await db
+      .insertInto('blog_translations')
+      .values({
+        post_id: id,
+        locale,
+        slug,
+        title: `Plan ${stamp}`,
+        description:
+          locale === 'es'
+            ? 'Cómo planificar una semana de clases alrededor de una meta clara, día por día.'
+            : 'How to plan a week of lessons around one clear goal, one day at a time.',
+        body:
+          locale === 'es'
+            ? 'Elija una meta para la semana y planifique cada día de clases con la lista de los pasos para el salón.'
+            : 'Pick one goal for the week and plan each day of lessons around it, with the checklist for the class.',
+        cover_alt: '',
+        status: 'published',
+        published_at: now,
+        updated_at: now,
+      })
+      .execute();
+    const path = `/${locale}/blog/${slug}`;
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Puerto_Rico' }).format(now);
+    const today = await db
+      .selectFrom('site_audits')
+      .selectAll()
+      .where('day', '=', day)
+      .executeTakeFirst();
+    const pages = (today?.pages ?? { ok: true, value: { checked: 0, issues: [] } }) as {
+      ok: boolean;
+      value?: { checked: number; issues: { issue: string; urls: string[] }[] };
+    };
+    const value = pages.ok && pages.value !== undefined ? pages.value : { checked: 0, issues: [] };
+    const others = value.issues.filter((i) => i.issue !== 'short_title');
+    const short = value.issues.find((i) => i.issue === 'short_title')?.urls ?? [];
+    const flagged = {
+      ok: true,
+      value: {
+        checked: value.checked + 1,
+        issues: [...others, { issue: 'short_title', urls: [...short, `http://localhost${path}`] }],
+      },
+    };
+    await db
+      .insertInto('site_audits')
+      .values({
+        day,
+        fetched_at: now,
+        sample: true,
+        pages: JSON.stringify(flagged),
+        speed: JSON.stringify(today?.speed ?? { ok: false, error: 'not_connected' }),
+      })
+      .onConflict((c) => c.column('day').doUpdateSet({ pages: JSON.stringify(flagged) }))
+      .execute();
+    return path;
+  } finally {
+    await db.destroy();
+  }
+}

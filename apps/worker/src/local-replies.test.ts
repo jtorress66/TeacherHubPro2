@@ -18,6 +18,7 @@ import {
   ResourceWriterAgent,
   ChatbotAgent,
   SubmissionGrader,
+  SnippetAgent,
 } from '@thp/agents';
 import { LocalLlmClient } from '@thp/adapters';
 import {
@@ -32,6 +33,9 @@ import {
   chatFacts,
   languages,
   type QuestionId,
+  chatFacts as snippetFacts,
+  type BlogPostId,
+  type SnippetCandidate,
 } from '@thp/domain';
 import { aBusinessSnapshot, aContentRequest, unwrap } from '@thp/testing';
 import { localReply } from './local-replies.ts';
@@ -152,7 +156,11 @@ describe('the local stand-in replies', () => {
 
   it('writes a morning brief that passes the writer’s checks, inventing no numbers', async () => {
     const brief = unwrap(
-      await new BriefWriter(local()).write({ language: 'es', snapshot: aBusinessSnapshot(), seo: [] }),
+      await new BriefWriter(local()).write({
+        language: 'es',
+        snapshot: aBusinessSnapshot(),
+        seo: [],
+      }),
     );
     expect(brief.summary).toMatch(/local/i);
     expect(brief.actions.length).toBeGreaterThan(0);
@@ -300,5 +308,42 @@ describe('the local stand-in replies', () => {
     expect(JSON.parse(localReply({ system: 'planner', messages: [], maxTokens: 1 }))).toMatchObject(
       { standards: [] },
     );
+  });
+});
+
+describe('the SEO agent’s local reply', () => {
+  it('passes the agent’s checks for posts in English, Spanish and Chinese', async () => {
+    const candidate = (postId: string, locale: SnippetCandidate['locale'], words: string) =>
+      ({
+        postId: postId as BlogPostId,
+        locale,
+        path: `/${locale}/blog/${postId}`,
+        title: words.split(' ').slice(0, 3).join(' '),
+        description: words.slice(0, 40),
+        excerpt: words,
+        reasons: ['title_short'],
+        search: null,
+      }) satisfies SnippetCandidate;
+    const candidates = [
+      candidate(
+        'en-post',
+        'en',
+        'Pick one goal for the week and plan each day of lessons around it, with the checklist for the class.',
+      ),
+      candidate(
+        'es-post',
+        'es',
+        'Elija una meta para la semana y planifique cada día de clases con la lista de los pasos para el salón.',
+      ),
+      candidate(
+        'zh-post',
+        'zh',
+        '为一周选定一个目标，然后围绕这个目标安排每天的课程，并使用可打印的清单检查每一步的进度和结果。',
+      ),
+    ];
+    const drafts = unwrap(
+      await new SnippetAgent(local()).write({ candidates, facts: snippetFacts() }),
+    );
+    expect(drafts.map((d) => d.postId)).toEqual(['en-post', 'es-post', 'zh-post']);
   });
 });
