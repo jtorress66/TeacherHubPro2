@@ -127,6 +127,31 @@ describe('ResendReceivedMailReader', () => {
     expect(read.ok && read.value.text).toBe('Hello & thanks\nAna\nTeacher');
   });
 
+  it('logs why Resend refused, such as a key with sending access only', async () => {
+    const lines: string[] = [];
+    const logging = new ResendReceivedMailReader({
+      apiKey: 're_test',
+      baseURL,
+      log: (line) => lines.push(line),
+    });
+    server.use(
+      http.get(`${baseURL}/emails/receiving/locked`, () =>
+        HttpResponse.json(
+          {
+            statusCode: 401,
+            name: 'restricted_api_key',
+            message: 'This API key is restricted to only send emails',
+          },
+          { status: 401 },
+        ),
+      ),
+    );
+    expect(await logging.read('locked')).toEqual({ ok: false, error: 'unavailable' });
+    expect(lines).toEqual([
+      'Reading a received email failed: 401 restricted_api_key: This API key is restricted to only send emails. The worker needs a Resend key with full access.\n',
+    ]);
+  });
+
   it('is not_found for an unknown email and unavailable when Resend is down', async () => {
     server.use(
       http.get(`${baseURL}/emails/receiving/gone`, () => new HttpResponse(null, { status: 404 })),

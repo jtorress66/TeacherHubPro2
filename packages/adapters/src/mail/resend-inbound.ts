@@ -6,6 +6,7 @@ import type {
   ReceivedMail,
   ReceivedMailReader,
 } from '@thp/ports';
+import { reasonOf } from './resend-mailer.ts';
 
 /** Notices older or newer than this are refused, so a captured one cannot be replayed later. */
 const toleranceSeconds = 5 * 60;
@@ -93,7 +94,14 @@ const field = (body: Record<string, unknown>, key: string): string | null =>
 export class ResendReceivedMailReader implements ReceivedMailReader {
   private readonly baseURL: string;
 
-  constructor(private readonly config: { readonly apiKey: string; readonly baseURL?: string }) {
+  constructor(
+    private readonly config: {
+      readonly apiKey: string;
+      readonly baseURL?: string;
+      /** Gets one line when Resend refuses or fails, with its reason; never the email. */
+      readonly log?: (line: string) => void;
+    },
+  ) {
     this.baseURL = config.baseURL ?? 'https://api.resend.com';
   }
 
@@ -107,7 +115,15 @@ export class ResendReceivedMailReader implements ReceivedMailReader {
       return err('unavailable');
     }
     if (response.status === 404) return err('not_found');
-    if (!response.ok) return err('unavailable');
+    if (!response.ok) {
+      const reason = await reasonOf(response);
+      const hint =
+        response.status === 401 || response.status === 403
+          ? ' The worker needs a Resend key with full access.'
+          : '';
+      this.config.log?.(`Reading a received email failed: ${reason}.${hint}\n`);
+      return err('unavailable');
+    }
     const body = (await response.json().catch(() => null)) as Record<string, unknown> | null;
     if (body === null) return err('unavailable');
     const from = field(body, 'from');

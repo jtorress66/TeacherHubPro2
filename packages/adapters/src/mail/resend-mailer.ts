@@ -13,7 +13,7 @@ export interface ResendConfig {
 const maxReasonLength = 300;
 
 /** "403 validation_error: …" from Resend's error body, with any email address blanked out. */
-async function reasonOf(response: Response): Promise<string> {
+export async function reasonOf(response: Response): Promise<string> {
   const body: unknown = await response.json().catch(() => null);
   const field = (key: string) =>
     typeof body === 'object' &&

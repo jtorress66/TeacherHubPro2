@@ -184,7 +184,10 @@ function mailerFor(config: MailConfig, db: ReturnType<typeof createDatabase>): M
  */
 function receivedMailFor(config: MailConfig): ReceivedMailReader {
   return config.provider === 'resend'
-    ? new ResendReceivedMailReader({ apiKey: config.apiKey })
+    ? new ResendReceivedMailReader({
+        apiKey: config.apiKey,
+        log: (line) => process.stdout.write(line),
+      })
     : { read: () => Promise.resolve(err('not_found' as const)) };
 }
 
