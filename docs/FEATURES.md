@@ -357,6 +357,7 @@ Added at the teacher's request, between steps 14 and 15 (not in the old app).
   - Claims: only features that exist; no testimonials or usage numbers until real ones are provided.
   - Chatbot "Ed": an AI assistant that says so when asked; facts and prices from the plan catalog; replies checked for invented prices and plan names; answered by the worker; limits per chat and per visitor; chats deleted after 30 days.
   - Leads: from the chat's form, the contact form and every new account (marked Sign-up; 0058 added earlier sign-ups once); scored high/medium/low; super admins only; high ones emailed to `LEADS_NOTIFY_EMAIL`.
+  - Automatic emails (off until a super admin turns them on, on the Leads page): a thank-you to website leads and a day-4 follow-up while they have no account; a welcome to new accounts, a day-2 trial check-in and one 2 days after the trial ends unless they subscribed. One email a day at most, none once a lead is closed; check-ins carry an unsubscribe link (button on `/unsubscribe`, token stored hashed). Signed by the founder in the person's language; replies go to `MAIL_REPLY_TO`.
   - SEO: per-page title, description, canonical, en/es alternates and Open Graph; `sitemap.xml` and `robots.txt`.
 - **Fixed from the old app:**
   - The bot was told to hide that it is an AI: it says it is.

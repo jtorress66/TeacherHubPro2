@@ -31,6 +31,23 @@ export const fakeMailTemplates: MailTemplates = {
     html: `<p>${input.summary}</p>`,
     text: [input.summary, ...input.actions.map((a) => a.title), input.url].join('\n'),
   }),
+  followUp: (input): MailContent => ({
+    subject: `[${input.language}] ${input.kind} ${input.firstName}`,
+    html: `<p>${input.kind}</p>`,
+    text: [
+      input.kind,
+      input.firstName,
+      input.links.demo,
+      input.links.freeTools,
+      input.links.pricing,
+      input.links.signup,
+      input.links.help,
+      input.links.billing,
+      input.unsubscribeUrl ?? '',
+    ]
+      .join('\n')
+      .trim(),
+  }),
   leadNotice: ({ lead }): MailContent => ({
     subject: `Lead: ${lead.name}`,
     html: `<p>${lead.email}</p>`,

@@ -58,13 +58,16 @@ describe('migrations', () => {
       'classroom_connections',
       'curriculum_guides',
       'email_confirmations',
+      'email_opt_outs',
       'family_messages',
+      'follow_up_settings',
       'forms_exports',
       'game_plays',
       'games',
       'grade_categories',
       'grades',
       'jobs',
+      'lead_follow_ups',
       'leads',
       'learning_paths',
       'lesson_attempts',
@@ -126,6 +129,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0059_follow_ups',
           '0058_signup_leads',
           '0057_site_audits',
           '0056_seo_reports',
@@ -251,10 +255,11 @@ describe('migrations', () => {
           '0056_seo_reports',
           '0057_site_audits',
           '0058_signup_leads',
+          '0059_follow_ups',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(83);
+    expect(await tableNames()).toHaveLength(86);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

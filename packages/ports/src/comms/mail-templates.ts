@@ -1,4 +1,4 @@
-import type { BriefAction, Language, Lead } from '@thp/domain';
+import type { BriefAction, FollowUpKind, Language, Lead } from '@thp/domain';
 
 export interface MailContent {
   readonly subject: string;
@@ -50,6 +50,17 @@ export interface MailTemplates {
     readonly summary: string;
     readonly actions: readonly BriefAction[];
     readonly url: string;
+  }): MailContent;
+  /** An automatic email to a lead or a new account, signed by the founder. */
+  followUp(input: {
+    readonly kind: FollowUpKind;
+    readonly language: Language;
+    readonly firstName: string;
+    /** How long the free trial lasts, from the plan catalog. */
+    readonly trialDays: number;
+    readonly links: FollowUpLinks;
+    /** Only check-ins have one. */
+    readonly unsubscribeUrl: string | null;
   }): MailContent;
   /** Tells the team about a high-priority lead from the website. */
   leadNotice(input: { readonly lead: Lead }): MailContent;
@@ -105,4 +116,14 @@ export interface SentMail {
 
 export interface SentMailbox {
   list(limit: number): Promise<readonly SentMail[]>;
+}
+
+/** The site's pages the automatic emails link to, in the person's language. */
+export interface FollowUpLinks {
+  readonly demo: string;
+  readonly freeTools: string;
+  readonly pricing: string;
+  readonly signup: string;
+  readonly help: string;
+  readonly billing: string;
 }

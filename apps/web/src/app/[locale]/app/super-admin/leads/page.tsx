@@ -11,7 +11,10 @@ import {
 import { createTranslator } from '@thp/i18n';
 import { SuperAdminNav } from '../../../../../components/super-admin-nav.tsx';
 import { getAppContainer } from '../../../../../container.ts';
-import { updateLeadStatusAction } from '../../../../_lib/marketing-actions.ts';
+import {
+  setFollowUpSwitchAction,
+  updateLeadStatusAction,
+} from '../../../../_lib/marketing-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 
@@ -24,7 +27,10 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 const pick = <T extends string>(list: readonly T[], value: string | undefined) =>
   value !== undefined && (list as readonly string[]).includes(value) ? (value as T) : undefined;
 
-/** Leads from the website chat and contact form, for super admins: stats, search and status. */
+/**
+ * Leads from the website chat, the contact form and new accounts, for super admins: the
+ * automatic emails' switch, stats, search and status.
+ */
 export default async function LeadsPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
@@ -33,7 +39,9 @@ export default async function LeadsPage(props: Props) {
   const score = pick<LeadScore>(leadScores, search.score);
   const source = pick<LeadSource>(leadSources, search.source);
   const status = pick<LeadStatus>(leadStatuses, search.status);
-  const listed = await getAppContainer().listLeads.execute({
+  const app = getAppContainer();
+  const followUpsOn = await app.getFollowUpSwitch.execute({ actor: user });
+  const listed = await app.listLeads.execute({
     actor: user,
     query: {
       ...(search.q === undefined || search.q === '' ? {} : { text: search.q }),
@@ -42,7 +50,7 @@ export default async function LeadsPage(props: Props) {
       ...(status === undefined ? {} : { status }),
     },
   });
-  if (!listed.ok) notFound();
+  if (!listed.ok || !followUpsOn.ok) notFound();
   const { leads, counts } = listed.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -51,6 +59,20 @@ export default async function LeadsPage(props: Props) {
       <h1>{t('marketing.leads.title')}</h1>
       <SuperAdminNav locale={locale} />
       <p>{t('marketing.leads.intro')}</p>
+      <section className="card stack" aria-labelledby="follow-ups-heading">
+        <h2 id="follow-ups-heading">
+          {t('followUps.switchTitle')}:{' '}
+          {followUpsOn.value ? t('followUps.switchOn') : t('followUps.switchOff')}
+        </h2>
+        <p className="hint">{t('followUps.switchIntro')}</p>
+        <form action={setFollowUpSwitchAction}>
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="on" value={followUpsOn.value ? 'false' : 'true'} />
+          <button type="submit" className={followUpsOn.value ? 'button secondary' : 'button'}>
+            {followUpsOn.value ? t('followUps.turnOff') : t('followUps.turnOn')}
+          </button>
+        </form>
+      </section>
       <dl className="stats" aria-label={t('marketing.leads.score')}>
         {leadScores.map((s) => (
           <div key={s}>

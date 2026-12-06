@@ -931,7 +931,7 @@ export const marketingDe: MarketingMessages = {
     leads: {
       title: 'Interessenten',
       intro:
-        'Personen, die ihre Angaben im Website-Chat oder im Kontaktformular hinterlassen haben.',
+        'Personen, die ihre Daten im Website-Chat oder im Kontaktformular hinterlassen haben, und Lehrkräfte, die ein Konto angelegt haben.',
       score_high: 'Hoch',
       score_medium: 'Mittel',
       score_low: 'Niedrig',

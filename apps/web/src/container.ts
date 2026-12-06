@@ -184,7 +184,10 @@ import {
   SendChatMessage,
   GetChat,
   CaptureLead,
+  GetFollowUpSwitch,
   ListLeads,
+  SetFollowUpSwitch,
+  UnsubscribeFromFollowUps,
   UpdateLeadStatus,
   Throttle,
   CopyStudents,
@@ -599,6 +602,9 @@ export interface AppContainer {
   readonly captureLead: CaptureLead;
   readonly listLeads: ListLeads;
   readonly updateLeadStatus: UpdateLeadStatus;
+  readonly getFollowUpSwitch: GetFollowUpSwitch;
+  readonly setFollowUpSwitch: SetFollowUpSwitch;
+  readonly unsubscribeFromFollowUps: UnsubscribeFromFollowUps;
   readonly throttle: Throttle;
   readonly recordActivity: RecordActivity;
   readonly listActivity: ListActivity;
@@ -1242,6 +1248,9 @@ export function createAppContainer(
     captureLead: new CaptureLead(deps),
     listLeads: new ListLeads(deps),
     updateLeadStatus: new UpdateLeadStatus(deps),
+    getFollowUpSwitch: new GetFollowUpSwitch(deps),
+    setFollowUpSwitch: new SetFollowUpSwitch(deps),
+    unsubscribeFromFollowUps: new UnsubscribeFromFollowUps(deps),
     throttle: new Throttle(deps),
     recordActivity: new RecordActivity(deps),
     listActivity: new ListActivity(deps),

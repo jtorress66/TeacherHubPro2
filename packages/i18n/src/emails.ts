@@ -22,8 +22,12 @@ interface Layout {
   readonly paragraphs: readonly string[];
   readonly button: { readonly label: string; readonly url: string } | null;
   readonly footer: readonly string[];
-  /** Ends with the team's signature beside the logo. */
-  readonly signed: boolean;
+  /** Ends with the team's signature beside the logo, or the founder's own signature. */
+  readonly signed: boolean | 'founder';
+  /** Web addresses in the paragraphs become links. */
+  readonly linkify?: boolean;
+  /** A line under the signature with a link to stop these emails. */
+  readonly unsubscribe?: { readonly line: string; readonly label: string; readonly url: string };
   /** The site's address, for the logo and the link; empty where none is configured. */
   readonly site: string;
 }
@@ -65,12 +69,71 @@ function buttonHtml(button: Layout['button']): string[] {
   ];
 }
 
+// A web address, without a full stop or comma that ends the sentence after it.
+const webAddress = /https?:\/\/[^\s<]*[^\s<.,;:!?)]/gu;
+const linked = (html: string): string =>
+  html.replace(webAddress, (url) => `<a href="${url}" style="color:#1d4ed8">${url}</a>`);
+
+/** The founder, who signs the automatic emails to leads and new accounts. */
+const founder = {
+  name: 'Juan H. Torres',
+  phone: '(939) 459-0145',
+  email: 'jtorres@teacherhubpro.com',
+} as const;
+
+/** The founder's signature lines, as plain text. */
+function founderLines(locale: Locale, site: string): string[] {
+  const t = createTranslator(locale);
+  const demo =
+    site === '' ? [] : [`${site} · ${t('followUps.signatureDemo')}: ${site}/${locale}/demo`];
+  return [
+    founder.name,
+    `${t('followUps.signatureTitle')} · ${brandName}`,
+    `${founder.phone} · ${founder.email}`,
+    ...demo,
+    t('followUps.signatureTagline'),
+  ];
+}
+
+const blueLink = 'color:#1d4ed8;text-decoration:none';
+
+/** The founder's signature: the logo, then name, title, phone, email, site and demo beside a green bar. */
+function founderSignature(locale: Locale, site: string): string {
+  const t = createTranslator(locale);
+  const link = (url: string, label: string, style: string) =>
+    `<a href="${escapeHtml(url)}" style="${style}">${escapeHtml(label)}</a>`;
+  const brand =
+    site === ''
+      ? `<strong>${brandName}</strong>`
+      : link(site, brandName, `${blueLink};font-weight:bold`);
+  const web =
+    site === ''
+      ? ''
+      : `<br>${link(site, new URL(site).host, blueLink)} &nbsp;·&nbsp; ${link(
+          `${site}/${locale}/demo`,
+          `▶ ${t('followUps.signatureDemo')}`,
+          `${blueLink};font-weight:bold`,
+        )}`;
+  const lines = [
+    `<strong style="font-size:16px">${escapeHtml(founder.name)}</strong>`,
+    `<span style="color:#475569">${escapeHtml(t('followUps.signatureTitle'))} · </span>${brand}`,
+    `${escapeHtml(founder.phone)} &nbsp;·&nbsp; ${link(`mailto:${founder.email}`, founder.email, 'color:#0f172a;text-decoration:none')}${web}`,
+    `<span style="font-size:12px;color:#64748b">${escapeHtml(t('followUps.signatureTagline'))}</span>`,
+  ];
+  return `<table role="presentation" cellpadding="0" cellspacing="0"><tr>${
+    site === '' ? '' : `<td style="padding-right:14px;vertical-align:top">${logo(site, 48)}</td>`
+  }<td style="border-left:3px solid #84cc16;padding-left:12px;font-size:14px;color:#0f172a;line-height:1.6">${lines.join('<br>')}</td></tr></table>`;
+}
+
 /** One simple, accessible layout for every email: the brand, text, an optional button, and a footer. */
 function render(layout: Layout): EmailContent {
   const { locale, subject, paragraphs, button, footer, signed, site } = layout;
   const t = createTranslator(locale);
-  const p = (text: string) =>
-    `<p style="margin:0 0 16px">${escapeHtml(text).replace(/\n/gu, '<br>')}</p>`;
+  const p = (text: string) => {
+    const html = escapeHtml(text).replace(/\n/gu, '<br>');
+    return `<p style="margin:0 0 16px">${layout.linkify === true ? linked(html) : html}</p>`;
+  };
+  const stop = layout.unsubscribe;
   const link = siteLink(site);
   const html = [
     `<!doctype html><html lang="${locale}"><body style="font-family:Arial,sans-serif;color:#0f172a;line-height:1.5;max-width:560px;margin:0 auto;padding:24px">`,
@@ -79,18 +142,27 @@ function render(layout: Layout): EmailContent {
     ...buttonHtml(button),
     '<hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 16px">',
     ...footer.map((line) => `<p style="margin:0 0 8px;${muted}">${escapeHtml(line)}</p>`),
-    ...(signed
-      ? [signature(t('emails.signature'), site)]
-      : link === ''
-        ? []
-        : [`<p style="margin:0;${muted}">${link}</p>`]),
+    ...(signed === 'founder'
+      ? [founderSignature(locale, site)]
+      : signed
+        ? [signature(t('emails.signature'), site)]
+        : link === ''
+          ? []
+          : [`<p style="margin:0;${muted}">${link}</p>`]),
+    ...(stop === undefined
+      ? []
+      : [
+          `<p style="margin:24px 0 0;font-size:12px;color:#64748b">${escapeHtml(stop.line)} <a href="${escapeHtml(stop.url)}" style="color:#64748b">${escapeHtml(stop.label)}</a></p>`,
+        ]),
     '</body></html>',
   ].join('\n');
   const buttonText = button === null ? [] : ['', `${button.label}: ${button.url}`];
   const closing = [
     ...footer,
-    ...(signed ? [t('emails.signature')] : []),
-    ...(site === '' ? [] : [site]),
+    ...(signed === 'founder'
+      ? founderLines(locale, site)
+      : [...(signed ? [t('emails.signature')] : []), ...(site === '' ? [] : [site])]),
+    ...(stop === undefined ? [] : ['', `${stop.line} ${stop.label}: ${stop.url}`]),
   ];
   const text = [paragraphs.join('\n\n'), ...buttonText, '', ...closing].join('\n');
   return { subject, html, text };
@@ -425,6 +497,89 @@ export function leadNoticeEmail({ lead }: LeadNoticeInput, site = ''): EmailCont
   });
 }
 
+export type FollowUpEmailKind =
+  'lead_thanks' | 'lead_follow_up' | 'welcome' | 'trial_check_in' | 'after_trial';
+
+export interface FollowUpEmailInput {
+  readonly kind: FollowUpEmailKind;
+  readonly language: Locale;
+  readonly firstName: string;
+  readonly trialDays: number;
+  readonly links: {
+    readonly demo: string;
+    readonly freeTools: string;
+    readonly pricing: string;
+    readonly signup: string;
+    readonly help: string;
+    readonly billing: string;
+  };
+  readonly unsubscribeUrl: string | null;
+}
+
+/** An automatic email to a lead or a new account (text the owner approved), signed by the founder. */
+export function followUpEmail(input: FollowUpEmailInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  const { links } = input;
+  const name = { name: input.firstName };
+  const days = { days: input.trialDays };
+  const content: Record<FollowUpEmailKind, { subject: string; paragraphs: string[] }> = {
+    lead_thanks: {
+      subject: t('followUps.leadThanksSubject'),
+      paragraphs: [
+        t('followUps.leadThanksBody'),
+        t('followUps.leadThanksLinks', links),
+        t('followUps.leadThanksClose'),
+      ],
+    },
+    lead_follow_up: {
+      subject: t('followUps.leadFollowUpSubject'),
+      paragraphs: [
+        t('followUps.leadFollowUpBody'),
+        t('followUps.leadFollowUpTrial', { ...days, signup: links.signup }),
+      ],
+    },
+    welcome: {
+      subject: t('followUps.welcomeSubject', name),
+      paragraphs: [
+        t('followUps.welcomeBody', days),
+        t('followUps.welcomeSteps'),
+        t('followUps.welcomeClose'),
+      ],
+    },
+    trial_check_in: {
+      subject: t('followUps.checkInSubject'),
+      paragraphs: [t('followUps.checkInBody'), t('followUps.checkInHelp', { help: links.help })],
+    },
+    after_trial: {
+      subject: t('followUps.afterTrialSubject'),
+      paragraphs: [
+        t('followUps.afterTrialBody'),
+        t('followUps.afterTrialPlan', { billing: links.billing }),
+      ],
+    },
+  };
+  const { subject, paragraphs } = content[input.kind];
+  return render({
+    locale: input.language,
+    subject,
+    paragraphs: [t('followUps.hello', name), ...paragraphs],
+    button: null,
+    footer: [],
+    signed: 'founder',
+    linkify: true,
+    ...(input.unsubscribeUrl === null
+      ? {}
+      : {
+          unsubscribe: {
+            line: t('followUps.unsubscribeLine'),
+            label: t('followUps.unsubscribeLink'),
+            url: input.unsubscribeUrl,
+          },
+        }),
+    site,
+  });
+}
+
 /** Every email, branded with the logo and a link to `site` (the app's address, or '' for none). */
 export function emailTemplates(site: string) {
   return {
@@ -441,5 +596,6 @@ export function emailTemplates(site: string) {
     schoolDeletionRequested: (input: SchoolDeletionEmailInput) => schoolDeletionEmail(input, site),
     leadNotice: (input: LeadNoticeInput) => leadNoticeEmail(input, site),
     businessBrief: (input: BusinessBriefEmailInput) => businessBriefEmail(input, site),
+    followUp: (input: FollowUpEmailInput) => followUpEmail(input, site),
   };
 }

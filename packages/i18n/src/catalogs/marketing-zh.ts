@@ -798,7 +798,7 @@ export const marketingZh: MarketingMessages = {
     },
     leads: {
       title: '潜在客户',
-      intro: '在网站聊天或联系表单中留下联系方式的人。',
+      intro: '在网站聊天或联系表单中留下联系方式的人，以及注册了账户的教师。',
       score_high: '高',
       score_medium: '中',
       score_low: '低',

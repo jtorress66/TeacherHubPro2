@@ -887,7 +887,8 @@ export const marketingEn = {
     },
     leads: {
       title: 'Leads',
-      intro: 'People who left their details in the website chat or the contact form.',
+      intro:
+        'People who left their details in the website chat or the contact form, and teachers who made an account.',
       score_high: 'High',
       score_medium: 'Medium',
       score_low: 'Low',
