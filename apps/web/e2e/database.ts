@@ -229,6 +229,10 @@ export async function becomeOwner(email: string): Promise<void> {
       .set({ email: e2eOwnerEmail, role: 'super_admin' })
       .where('email', '=', email.toLowerCase())
       .execute();
+  } finally {
+    await db.destroy();
+  }
+}
 
 /**
  * Test-only: a published blog post in one language with a title too short for search results,
