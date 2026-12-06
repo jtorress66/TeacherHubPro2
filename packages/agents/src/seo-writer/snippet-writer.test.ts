@@ -105,6 +105,12 @@ describe('SnippetAgent', () => {
     });
   });
 
+  it('leaves room for a full reply, even for one post (real Claude was cut off at 600 tokens)', async () => {
+    const llm = new FakeLlmClient().replyWith(reply(fix()));
+    await new SnippetAgent(llm).write({ candidates: [candidate()], facts });
+    expect(llm.requests[0]?.maxTokens).toBeGreaterThanOrEqual(2000);
+  });
+
   it('asks nothing when there is nothing to fix', async () => {
     const llm = new FakeLlmClient();
     expect(await new SnippetAgent(llm).write({ candidates: [], facts })).toEqual({
