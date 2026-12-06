@@ -214,4 +214,26 @@ export const businessPt: BusinessMessages = {
     status_replied: 'Respondido em {date}',
     status_dismissed: 'Descartado em {date}',
   },
+  social: {
+    nav: 'Marketing',
+    title: 'Marketing',
+    intro:
+      'Toda segunda-feira a partir das 8:00 (horário de Porto Rico), o assistente redige uma publicação para o LinkedIn e outra para a comunidade do YouTube sobre os artigos do blog da semana, em inglês e em espanhol. Ele só diz o que os artigos dizem. Cerca de 3 centavos por semana.',
+    howTo:
+      'O LinkedIn e o YouTube não permitem que pequenas empresas publiquem automaticamente: copie uma publicação, cole-a na rede e depois marque-a como publicada.',
+    draftNow: 'Redigir agora',
+    started: 'Solicitado. Os rascunhos aparecerão aqui em alguns minutos.',
+    overBudget: 'O orçamento de IA deste mês acabou. Os rascunhos voltam no próximo mês.',
+    drafting: 'O assistente está redigindo as publicações desta semana…',
+    empty:
+      'Ainda não há rascunhos. Os primeiros são escritos na segunda-feira depois das 8:00, ou clique em Redigir agora.',
+    week: 'Semana de {date}',
+    copy: 'Copiar texto e link',
+    copied: 'Copiado',
+    markPosted: 'Marcar como publicada',
+    dismiss: 'Descartar',
+    status_pending: 'Aguardando',
+    status_posted: 'Publicada',
+    status_dismissed: 'Descartada',
+  },
 };

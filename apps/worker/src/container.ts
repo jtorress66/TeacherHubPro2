@@ -58,6 +58,7 @@ import {
   BlogTopicAgent,
   SnippetAgent,
   InboxReplyAgent,
+  SocialAgent,
   ResourceTopicAgent,
   ResourceWriterAgent,
   BlogTranslationAgent,
@@ -100,6 +101,8 @@ import {
   ScheduleSnippetFixes,
   SnippetFixesHandler,
   InboxEmailHandler,
+  ScheduleSocialPosts,
+  SocialPostsHandler,
   BlogTranslateHandler,
   CollectSeoData,
   SeoCollectHandler,
@@ -331,6 +334,19 @@ export function createJobRunner(
   // The founder's inbox: each email from a lead or customer gets a draft reply (about 1 cent),
   // priced against the business assistant's cap; one that may be about a student is not drafted.
   const inboxMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
+  // Weekly social posts: each Monday from 8:00, a LinkedIn and a YouTube draft per language
+  // about the week's blog posts (about 3 cents), priced against the business assistant's cap.
+  const socialMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
+  const socialDeps = {
+    ...repos,
+    jobs,
+    ids,
+    clock,
+    capCents: businessCapCents,
+    meter: socialMeter,
+    socialWriter: new SocialAgent(new UsageReportingLlmClient(model, socialMeter.add)),
+  };
+  const scheduleSocialPosts = new ScheduleSocialPosts(socialDeps);
   const inboxHandler = new InboxEmailHandler({
     ...repos,
     ids,
@@ -345,6 +361,7 @@ export function createJobRunner(
     new SiteAuditHandler({ run: new RunSiteAudit(auditDeps) }),
     new SnippetFixesHandler(snippetDeps),
     inboxHandler,
+    new SocialPostsHandler(socialDeps),
     new BlogTopicsHandler(blogDeps),
     new BlogDraftHandler(blogDeps),
     new BlogTranslateHandler(blogDeps),
@@ -495,6 +512,7 @@ export function createJobRunner(
       await collectSeo.execute();
       await scheduleSiteAudit.execute();
       await scheduleSnippetFixes.execute();
+      await scheduleSocialPosts.execute();
       // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).
       await dailyBrief.execute();
       await publishDuePosts.execute();

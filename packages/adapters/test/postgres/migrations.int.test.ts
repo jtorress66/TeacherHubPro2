@@ -111,6 +111,8 @@ describe('migrations', () => {
       'site_audits',
       'snippet_fix_runs',
       'snippet_fixes',
+      'social_post_runs',
+      'social_posts',
       'stored_files',
       'student_contacts',
       'student_insights',
@@ -132,6 +134,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0062_social_posts',
           '0061_inbox',
           '0060_snippet_fixes',
           '0059_follow_ups',
@@ -263,10 +266,11 @@ describe('migrations', () => {
           '0059_follow_ups',
           '0060_snippet_fixes',
           '0061_inbox',
+          '0062_social_posts',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(89);
+    expect(await tableNames()).toHaveLength(91);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

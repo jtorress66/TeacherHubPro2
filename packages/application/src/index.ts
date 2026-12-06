@@ -557,6 +557,14 @@ export {
   SendInboxReply,
   type InboxList,
 } from './marketing/inbox.ts';
+export {
+  DecideSocialPost,
+  ListSocialPosts,
+  RequestSocialPosts,
+  ScheduleSocialPosts,
+  SocialPostsHandler,
+  type SocialPostList,
+} from './marketing/social-posts.ts';
 export { ListActivity, RecordActivity, Throttle, maxListedActivity } from './security/hardening.ts';
 export {
   ListApprovals,

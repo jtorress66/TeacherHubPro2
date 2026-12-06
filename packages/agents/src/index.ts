@@ -93,3 +93,9 @@ export {
   inboxSystemPrompt,
   reviewInboxReply,
 } from './inbox-writer/inbox-writer.ts';
+export {
+  SocialAgent,
+  reviewSocialPosts,
+  socialSystemPrompt,
+} from './social-writer/social-writer.ts';
+export * from './social-writer/social-scorecard.ts';

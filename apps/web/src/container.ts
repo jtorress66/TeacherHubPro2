@@ -220,6 +220,9 @@ import {
   AcceptInboundEmail,
   DismissInboxMessage,
   ListInbox,
+  ListSocialPosts,
+  RequestSocialPosts,
+  DecideSocialPost,
   SendInboxReply,
   DismissSnippetFix,
   ListSnippetFixes,
@@ -627,6 +630,9 @@ export interface AppContainer {
   readonly listInbox: ListInbox;
   readonly sendInboxReply: SendInboxReply;
   readonly dismissInboxMessage: DismissInboxMessage;
+  readonly listSocialPosts: ListSocialPosts;
+  readonly requestSocialPosts: RequestSocialPosts;
+  readonly decideSocialPost: DecideSocialPost;
   readonly setUpFirstSuperAdmin: SetUpFirstSuperAdmin;
   readonly requestPasswordReset: RequestPasswordReset;
   readonly setPassword: SetPassword;
@@ -1314,6 +1320,10 @@ export function createAppContainer(
     listInbox: new ListInbox(deps),
     sendInboxReply: new SendInboxReply(deps),
     dismissInboxMessage: new DismissInboxMessage(deps),
+    // Weekly social posts: the worker drafts on Mondays; the founder copies and marks them.
+    listSocialPosts: new ListSocialPosts(deps),
+    requestSocialPosts: new RequestSocialPosts({ ...deps, capCents: config.businessCapCents }),
+    decideSocialPost: new DecideSocialPost(deps),
     blog: {
       create: new CreateBlogPost(deps),
       save: new SaveBlogPost(deps),
