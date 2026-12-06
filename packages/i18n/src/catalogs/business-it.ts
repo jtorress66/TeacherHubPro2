@@ -190,7 +190,7 @@ export const businessIt: BusinessMessages = {
     intro:
       'Le email dei tuoi contatti e clienti, ciascuna con una risposta che l’assistente ha scritto per te. Leggila, cambia ciò che vuoi e inviala, oppure scarta l’email. Le email di chiunque altro restano solo nella tua casella.',
     studentRule:
-      'Un’email che potrebbe riguardare uno studente in particolare viene segnalata e non viene mai mostrata all’IA: rispondi tu.',
+      'Le email che potrebbero riguardare uno studente in particolare, o che chiedono di privacy, dati personali, rimborsi o disdette, vengono segnalate e non vengono mai mostrate all’IA: rispondi tu.',
     notConnected:
       'La posta in arrivo non è ancora collegata. Quando la tua casella inoltrerà una copia delle email a Resend e il webhook di Resend sarà configurato, le nuove email appariranno qui.',
     empty: 'Nessuna email in attesa di risposta.',
@@ -200,6 +200,10 @@ export const businessIt: BusinessMessages = {
     received: 'Ricevuta il {date}',
     theirEmail: 'La sua email',
     flagged: 'Potrebbe riguardare uno studente, quindi l’IA non l’ha letta. Scrivi tu la risposta.',
+    flagged_privacy:
+      'Chiede di privacy o dati personali, quindi l’IA non l’ha letta. Scrivi tu la risposta.',
+    flagged_refund:
+      'Chiede un rimborso o una disdetta, quindi l’IA non l’ha letta. Scrivi tu la risposta.',
     waiting:
       'Nessuna bozza: l’assistente non era disponibile o il budget IA di questo mese è esaurito. Scrivi la risposta qui sotto.',
     drafted: 'Scritta dall’assistente. Controllala prima di inviarla.',

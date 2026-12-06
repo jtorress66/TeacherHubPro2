@@ -196,7 +196,7 @@ export const businessDe: BusinessMessages = {
     intro:
       'E-Mails Ihrer Interessenten und Kunden, jede mit einer Antwort, die der Assistent für Sie entworfen hat. Lesen Sie sie, ändern Sie, was Sie möchten, und senden Sie sie, oder verwerfen Sie die E-Mail. E-Mails aller anderen bleiben nur in Ihrem Postfach.',
     studentRule:
-      'Eine E-Mail, die einen bestimmten Schüler betreffen könnte, wird markiert und der KI nie gezeigt: Beantworten Sie sie selbst.',
+      'E-Mails, die einen bestimmten Schüler betreffen könnten oder nach Datenschutz, personenbezogenen Daten, Erstattungen oder Kündigungen fragen, werden markiert und der KI nie gezeigt: Beantworten Sie sie selbst.',
     notConnected:
       'Der Posteingang ist noch nicht verbunden. Sobald Ihr Postfach eine Kopie Ihrer E-Mails an Resend weiterleitet und der Resend-Webhook eingerichtet ist, erscheinen neue E-Mails hier.',
     empty: 'Keine E-Mails warten auf eine Antwort.',
@@ -207,6 +207,10 @@ export const businessDe: BusinessMessages = {
     theirEmail: 'Die E-Mail',
     flagged:
       'Könnte einen Schüler betreffen, daher hat die KI sie nicht gelesen. Schreiben Sie die Antwort selbst.',
+    flagged_privacy:
+      'Fragt nach Datenschutz oder personenbezogenen Daten, daher hat die KI sie nicht gelesen. Schreiben Sie die Antwort selbst.',
+    flagged_refund:
+      'Fragt nach einer Erstattung oder Kündigung, daher hat die KI sie nicht gelesen. Schreiben Sie die Antwort selbst.',
     waiting:
       'Kein Entwurf: Der Assistent war nicht erreichbar oder das KI-Budget dieses Monats ist aufgebraucht. Schreiben Sie Ihre Antwort unten.',
     drafted: 'Vom Assistenten entworfen. Prüfen Sie ihn vor dem Senden.',

@@ -183,7 +183,7 @@ export const businessEn = {
     intro:
       'Emails from your leads and customers, each with a reply the assistant drafted for you. Read it, change anything, and send it, or dismiss the email. Emails from anyone else stay only in your mailbox.',
     studentRule:
-      'An email that may be about a particular student is flagged and never shown to the AI: answer it yourself.',
+      'Emails that may be about a particular student, or that ask about privacy, personal data, refunds or cancelling, are flagged and never shown to the AI: answer them yourself.',
     notConnected:
       'The inbox is not connected yet. Once your mailbox forwards a copy of your email to Resend and the Resend webhook is set up, new emails appear here.',
     empty: 'No emails waiting for a reply.',
@@ -193,6 +193,10 @@ export const businessEn = {
     received: 'Received {date}',
     theirEmail: 'Their email',
     flagged: 'May be about a student, so the AI did not read it. Write your reply yourself.',
+    flagged_privacy:
+      'Asks about privacy or personal data, so the AI did not read it. Write your reply yourself.',
+    flagged_refund:
+      'Asks about a refund or cancelling, so the AI did not read it. Write your reply yourself.',
     waiting:
       'No draft: the assistant was unavailable or this month’s AI budget is used up. Write your reply below.',
     drafted: 'Drafted by the assistant. Check it before you send it.',

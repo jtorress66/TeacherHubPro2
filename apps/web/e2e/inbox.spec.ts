@@ -23,6 +23,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const lead = `ana-${stamp}@school.test`;
     const drafted = await inboxEmail(lead, `Pricing ${stamp}`, { locale });
     const flagged = await inboxEmail(lead, `Sofia ${stamp}`, { flagged: true });
+    const refund = await inboxEmail(lead, `Refund ${stamp}`, {
+      flagged: true,
+      body: 'I was charged twice, I want a refund.',
+    });
 
     await page.goto(`/${locale}/app/super-admin`);
     await page.getByRole('link', { name: t('inbox.nav') }).click();
@@ -34,6 +38,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(email(drafted)).toContainText(t('inbox.drafted'));
     await expect(email(drafted).getByLabel(t('inbox.reply'))).toHaveValue(/\$6/u);
     await expect(email(flagged)).toContainText(t('inbox.flagged'));
+    await expect(email(refund)).toContainText(t('inbox.flagged_refund'));
     await expect(email(flagged).getByLabel(t('inbox.reply'))).toHaveValue('');
     expect(await axe(page)).toEqual([]);
 

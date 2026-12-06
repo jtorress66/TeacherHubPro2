@@ -192,7 +192,7 @@ export const businessFr: BusinessMessages = {
     intro:
       'Les courriels de vos prospects et clients, chacun avec une réponse rédigée pour vous par l’assistant. Lisez-la, modifiez ce que vous voulez et envoyez-la, ou écartez le courriel. Les courriels de toute autre personne restent uniquement dans votre boîte aux lettres.',
     studentRule:
-      'Un courriel qui pourrait concerner un élève en particulier est signalé et n’est jamais montré à l’IA : répondez-y vous-même.',
+      'Les courriels qui pourraient concerner un élève en particulier, ou qui portent sur la confidentialité, les données personnelles, un remboursement ou une résiliation, sont signalés et ne sont jamais montrés à l’IA : répondez-y vous-même.',
     notConnected:
       'La boîte de réception n’est pas encore connectée. Dès que votre boîte aux lettres transfère une copie de vos courriels à Resend et que le webhook Resend est configuré, les nouveaux courriels apparaissent ici.',
     empty: 'Aucun courriel en attente de réponse.',
@@ -202,6 +202,10 @@ export const businessFr: BusinessMessages = {
     received: 'Reçu le {date}',
     theirEmail: 'Son courriel',
     flagged: 'Pourrait concerner un élève : l’IA ne l’a donc pas lu. Rédigez vous-même la réponse.',
+    flagged_privacy:
+      'Porte sur la confidentialité ou les données personnelles : l’IA ne l’a donc pas lu. Rédigez vous-même la réponse.',
+    flagged_refund:
+      'Porte sur un remboursement ou une résiliation : l’IA ne l’a donc pas lu. Rédigez vous-même la réponse.',
     waiting:
       'Pas de brouillon : l’assistant était indisponible ou le budget IA du mois est épuisé. Rédigez votre réponse ci-dessous.',
     drafted: 'Rédigé par l’assistant. Vérifiez-le avant de l’envoyer.',

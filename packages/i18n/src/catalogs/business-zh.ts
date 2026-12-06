@@ -167,7 +167,8 @@ export const businessZh: BusinessMessages = {
     title: '收件箱',
     intro:
       '来自潜在客户和客户的邮件，每封都附有助手为您起草的回复。阅读并按需修改后发送，或忽略这封邮件。其他人的邮件只保留在您的邮箱中。',
-    studentRule: '可能涉及某位学生的邮件会被标记，并且绝不会给 AI 看：请您亲自回复。',
+    studentRule:
+      '可能涉及某位学生，或询问隐私、个人数据、退款或取消的邮件会被标记，并且绝不会给 AI 看：请您亲自回复。',
     notConnected:
       '收件箱尚未连接。当您的邮箱把邮件副本转发到 Resend 并设置好 Resend 的 webhook 后，新邮件会显示在这里。',
     empty: '没有等待回复的邮件。',
@@ -177,6 +178,8 @@ export const businessZh: BusinessMessages = {
     received: '收到于 {date}',
     theirEmail: '对方的邮件',
     flagged: '可能涉及学生，因此 AI 没有读取。请您亲自撰写回复。',
+    flagged_privacy: '询问隐私或个人数据，因此 AI 没有读取。请您亲自撰写回复。',
+    flagged_refund: '询问退款或取消，因此 AI 没有读取。请您亲自撰写回复。',
     waiting: '没有草稿：助手暂时不可用，或本月的 AI 预算已用完。请在下方撰写回复。',
     drafted: '由助手起草。发送前请检查。',
     language: '签名语言',

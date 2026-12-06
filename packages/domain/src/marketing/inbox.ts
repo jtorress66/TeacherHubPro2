@@ -116,6 +116,31 @@ function namedStudent(text: string): boolean {
   return [...text.matchAll(keyword)].some((match) => /^\p{Lu}/u.test(match[1] ?? ''));
 }
 
+const privacyPattern = new RegExp(
+  word(
+    'privacy|private data|personal data|personal information|delete my data|delete my account|data deletion|ferpa|coppa|gdpr|privacidad|datos personales|borrar mis datos|eliminar mis datos|eliminar mi cuenta|borrar mi cuenta|confidentialité|données personnelles|supprimer mes données|supprimer mon compte|rgpd|privacidade|dados pessoais|excluir meus dados|apagar meus dados|excluir minha conta|lgpd|datenschutz|personenbezogene daten|meine daten löschen|konto löschen|dsgvo|dati personali|cancellare i miei dati|eliminare il mio account',
+  ),
+  'iu',
+);
+const refundPattern = new RegExp(
+  word(
+    "refund|refunded|chargeback|money back|charged twice|cancel my subscription|cancel my account|cancel the subscription|reembolso|devolución del dinero|cobraron dos veces|cancelar mi suscripción|cancelar la suscripción|remboursement|annuler mon abonnement|cancelar minha assinatura|cancelar a assinatura|rückerstattung|erstattung|abo kündigen|abonnement kündigen|rimborso|annullare l'abbonamento|disdire l'abbonamento",
+  ),
+  'iu',
+);
+
+/**
+ * Why an email must be answered by the founder himself, never drafted by the AI: it may be about
+ * a student, it asks about privacy or personal data, or it asks for a refund or to cancel.
+ */
+export function personalReplyReason(text: string): 'student' | 'privacy' | 'refund' | null {
+  if (mentionsAStudent(text)) return 'student';
+  if (privacyPattern.test(text) || /隐私|个人数据|删除我的数据|删除账户/u.test(text))
+    return 'privacy';
+  if (refundPattern.test(text) || /退款|取消订阅/u.test(text)) return 'refund';
+  return null;
+}
+
 const quoteHeaders: readonly RegExp[] = [
   /^On .+wrote:\s*$/u,
   /^El .+escribió:\s*$/u,

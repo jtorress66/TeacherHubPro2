@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { languages, replySubject, type InboxMessage } from '@thp/domain';
+import { languages, personalReplyReason, replySubject, type InboxMessage } from '@thp/domain';
 import { createTranslator, localeInfo, type Locale } from '@thp/i18n';
 import { SuperAdminNav } from '../../../../../components/super-admin-nav.tsx';
 import { getAppContainer } from '../../../../../container.ts';
@@ -14,6 +14,12 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 
 const notices = ['sent', 'failed', 'emptyBody'] as const;
 
+const flagKeys = {
+  student: 'inbox.flagged',
+  privacy: 'inbox.flagged_privacy',
+  refund: 'inbox.flagged_refund',
+} as const;
+
 function Email(props: {
   readonly message: InboxMessage;
   readonly locale: Locale;
@@ -22,9 +28,10 @@ function Email(props: {
   const { message, locale } = props;
   const t = createTranslator(locale);
   const heading = `email-${message.id}`;
+  const reason = personalReplyReason(`${message.subject}\n${message.body}`) ?? 'student';
   const note =
     message.status === 'flagged'
-      ? t('inbox.flagged')
+      ? t(flagKeys[reason])
       : message.status === 'waiting'
         ? t('inbox.waiting')
         : t('inbox.drafted');

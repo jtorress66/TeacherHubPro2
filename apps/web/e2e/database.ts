@@ -315,7 +315,12 @@ export async function flaggedBlogPost(locale: string, stamp: string): Promise<st
 export async function inboxEmail(
   from: string,
   subject: string,
-  options: { readonly flagged?: boolean; readonly locale?: 'en' | 'es' } = {},
+  options: {
+    readonly flagged?: boolean;
+    readonly locale?: 'en' | 'es';
+    /** A flagged email's text; a student mention unless given. */
+    readonly body?: string;
+  } = {},
 ): Promise<string> {
   const db = createDatabase(databaseUrl);
   try {
@@ -331,7 +336,7 @@ export async function inboxEmail(
         subject,
         body:
           options.flagged === true
-            ? 'Mi hija Sofía no puede entrar a su tarea.'
+            ? (options.body ?? 'Mi hija Sofía no puede entrar a su tarea.')
             : spanish
               ? '¿Cuánto cuesta el plan escolar para 12 maestros?'
               : 'How much is the school plan for 12 teachers?',
