@@ -543,6 +543,12 @@ export {
   maxListedLeads,
   type LeadList,
 } from './marketing/leads.ts';
+export {
+  GetFollowUpSwitch,
+  SendFollowUps,
+  SetFollowUpSwitch,
+  UnsubscribeFromFollowUps,
+} from './marketing/follow-ups.ts';
 export { ListActivity, RecordActivity, Throttle, maxListedActivity } from './security/hardening.ts';
 export {
   ListApprovals,

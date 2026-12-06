@@ -13,6 +13,7 @@ import {
   HttpLtiGradesClient,
   localLtiSealKey,
   NodeRandomTokenGenerator,
+  Sha256TokenHasher,
   PostgresToolKeyStore,
   createDatabase,
   createPostgresRepositories,
@@ -83,6 +84,7 @@ import {
   EraseEndedSampleSchools,
   EraseExpiredApplications,
   SkipUndeliverableMail,
+  SendFollowUps,
   SendTrialReminders,
   SweepStaleJobs,
   LtiGradeSendHandler,
@@ -377,6 +379,16 @@ export function createJobRunner(
     clock,
     appUrl: mail.appUrl,
   });
+  // The automatic emails to leads and new accounts, while a super admin has them switched on.
+  const followUps = new SendFollowUps({
+    ...repos,
+    mailer: mailerFor(mail, db),
+    mailTemplates: mailTemplatesFor(mail.appUrl),
+    tokens: new NodeRandomTokenGenerator(),
+    tokenHasher: new Sha256TokenHasher(),
+    clock,
+    appUrl: mail.appUrl,
+  });
   // The morning brief's AI calls are priced as they come back, against its monthly cap. Prices
   // are Sonnet 5.5's, the model the app uses.
   const briefMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
@@ -421,7 +433,7 @@ export function createJobRunner(
     },
     /**
      * Once a minute: stale jobs, old chats, schools whose deletion hold is over, sample schools
-     * that have ended, applications past their keeping time, trial reminders (each goes out once, when mail reaches people), the website's search
+     * that have ended, applications past their keeping time, trial reminders and the automatic emails to leads (each goes out once, when mail reaches people), the website's search
      * numbers, the weekly site audit, the day's business brief, then the blog's scheduled posts and the assistant's week of drafts.
      */
     housekeeping: async () => {
@@ -431,6 +443,7 @@ export function createJobRunner(
       await eraseSamples.execute();
       await eraseApplications.execute();
       if (mail.delivers) await reminders.execute();
+      if (mail.delivers) await followUps.execute();
       await collectSeo.execute();
       await scheduleSiteAudit.execute();
       // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).

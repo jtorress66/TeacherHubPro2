@@ -2,6 +2,9 @@ import type { Kysely, Selectable } from 'kysely';
 import {
   leadScores,
   leadSources,
+  followUpKinds,
+  type FollowUpKind,
+  type SentFollowUp,
   type ChatSession,
   type ChatSessionId,
   type ChatTurn,
@@ -13,7 +16,15 @@ import {
   type LeadSource,
   type LeadStatus,
 } from '@thp/domain';
-import type { ChatSessionRepository, ChatTurnQueue, LeadQuery, LeadRepository } from '@thp/ports';
+import type {
+  ChatSessionRepository,
+  ChatTurnQueue,
+  EmailOptOuts,
+  FollowUpLog,
+  FollowUpSwitch,
+  LeadQuery,
+  LeadRepository,
+} from '@thp/ports';
 import { oneOf } from '../mappers/columns.ts';
 import type { ChatSessionsTable, ChatTurnsTable, Database, LeadsTable } from '../schema.ts';
 
@@ -90,6 +101,17 @@ export class PostgresLeadRepository implements LeadRepository {
       .orderBy('received_at', 'desc')
       .orderBy('id', 'desc')
       .limit(query.limit)
+      .execute();
+    return rows.map(leadFromRow);
+  }
+
+  async listReceivedSince(since: Date): Promise<readonly Lead[]> {
+    const rows = await this.db
+      .selectFrom('leads')
+      .selectAll()
+      .where('received_at', '>=', since)
+      .orderBy('received_at', 'asc')
+      .orderBy('id', 'asc')
       .execute();
     return rows.map(leadFromRow);
   }
@@ -249,5 +271,87 @@ export class PostgresChat implements ChatSessionRepository, ChatTurnQueue {
       .orderBy('id')
       .execute();
     return rows.map(turnFromRow);
+  }
+}
+
+export class PostgresFollowUpLog implements FollowUpLog {
+  constructor(private readonly db: Kysely<Database>) {}
+
+  async sentFor(leadId: LeadId): Promise<readonly SentFollowUp[]> {
+    const rows = await this.db
+      .selectFrom('lead_follow_ups')
+      .select(['kind', 'sent_at'])
+      .where('lead_id', '=', leadId)
+      .orderBy('sent_at', 'asc')
+      .execute();
+    return rows.map((row) => ({
+      kind: oneOf<FollowUpKind>(followUpKinds, row.kind, 'lead_follow_ups.kind'),
+      sentAt: row.sent_at,
+    }));
+  }
+
+  async record(entry: Parameters<FollowUpLog['record']>[0]): Promise<void> {
+    await this.db
+      .insertInto('lead_follow_ups')
+      .values({
+        lead_id: entry.leadId,
+        kind: entry.kind,
+        sent_at: entry.sentAt,
+        unsubscribe_token_hash: entry.unsubscribeTokenHash,
+      })
+      .onConflict((conflict) => conflict.columns(['lead_id', 'kind']).doNothing())
+      .execute();
+  }
+
+  async emailForUnsubscribe(tokenHash: string): Promise<Email | null> {
+    const row = await this.db
+      .selectFrom('lead_follow_ups')
+      .innerJoin('leads', 'leads.id', 'lead_follow_ups.lead_id')
+      .select('leads.email')
+      .where('lead_follow_ups.unsubscribe_token_hash', '=', tokenHash)
+      .executeTakeFirst();
+    return row === undefined ? null : (row.email as Email);
+  }
+}
+
+export class PostgresEmailOptOuts implements EmailOptOuts {
+  constructor(private readonly db: Kysely<Database>) {}
+
+  async has(email: Email): Promise<boolean> {
+    const row = await this.db
+      .selectFrom('email_opt_outs')
+      .select('email')
+      .where('email', '=', email.toLowerCase())
+      .executeTakeFirst();
+    return row !== undefined;
+  }
+
+  async add(email: Email, at: Date): Promise<void> {
+    await this.db
+      .insertInto('email_opt_outs')
+      .values({ email: email.toLowerCase(), opted_out_at: at })
+      .onConflict((conflict) => conflict.column('email').doNothing())
+      .execute();
+  }
+}
+
+export class PostgresFollowUpSwitch implements FollowUpSwitch {
+  constructor(private readonly db: Kysely<Database>) {}
+
+  async isOn(): Promise<boolean> {
+    const row = await this.db
+      .selectFrom('follow_up_settings')
+      .select('enabled')
+      .where('id', '=', 1)
+      .executeTakeFirst();
+    return row?.enabled ?? false;
+  }
+
+  async set(on: boolean): Promise<void> {
+    await this.db
+      .insertInto('follow_up_settings')
+      .values({ id: 1, enabled: on })
+      .onConflict((conflict) => conflict.column('id').doUpdateSet({ enabled: on }))
+      .execute();
   }
 }

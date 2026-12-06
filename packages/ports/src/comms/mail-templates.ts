@@ -1,4 +1,4 @@
-import type { BriefAction, Language, Lead } from '@thp/domain';
+import type { BriefAction, FollowUpKind, Language, Lead } from '@thp/domain';
 
 export interface MailContent {
   readonly subject: string;
@@ -50,6 +50,19 @@ export interface MailTemplates {
     readonly summary: string;
     readonly actions: readonly BriefAction[];
     readonly url: string;
+  }): MailContent;
+  /** An automatic email to a lead or a new account, signed by the founder. */
+  followUp(input: {
+    readonly kind: FollowUpKind;
+    readonly language: Language;
+    readonly firstName: string;
+    /** How long the free trial lasts, from the plan catalog. */
+    readonly trialDays: number;
+    readonly links: FollowUpLinks;
+    /** The plan catalog's prices, for the welcome email. */
+    readonly prices: FollowUpPrices;
+    /** Only check-ins have one. */
+    readonly unsubscribeUrl: string | null;
   }): MailContent;
   /** Tells the team about a high-priority lead from the website. */
   leadNotice(input: { readonly lead: Lead }): MailContent;
@@ -105,4 +118,27 @@ export interface SentMail {
 
 export interface SentMailbox {
   list(limit: number): Promise<readonly SentMail[]>;
+}
+
+/** The site's pages the automatic emails link to, in the person's language. */
+export interface FollowUpLinks {
+  readonly demo: string;
+  readonly freeTools: string;
+  readonly pricing: string;
+  readonly signup: string;
+  readonly help: string;
+  readonly billing: string;
+  readonly login: string;
+  readonly resources: string;
+  readonly privacy: string;
+}
+
+/** Plan prices as written in an email (such as "$9.99"), and the seat minimums. */
+export interface FollowUpPrices {
+  readonly monthly: string;
+  readonly yearly: string;
+  readonly school: string;
+  readonly schoolMinimum: number;
+  readonly district: string;
+  readonly districtMinimum: number;
 }

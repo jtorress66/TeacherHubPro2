@@ -924,7 +924,27 @@ export interface SiteAuditsTable {
   speed: Json;
 }
 
+export interface LeadFollowUpsTable {
+  lead_id: string;
+  kind: string;
+  sent_at: Date;
+  unsubscribe_token_hash: string | null;
+}
+
+export interface EmailOptOutsTable {
+  email: string;
+  opted_out_at: Date;
+}
+
+export interface FollowUpSettingsTable {
+  id: number;
+  enabled: boolean;
+}
+
 export interface Database {
+  lead_follow_ups: LeadFollowUpsTable;
+  email_opt_outs: EmailOptOutsTable;
+  follow_up_settings: FollowUpSettingsTable;
   blog_posts: BlogPostsTable;
   blog_translations: BlogTranslationsTable;
   blog_plan: BlogPlanTable;

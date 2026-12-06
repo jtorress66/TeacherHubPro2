@@ -10,6 +10,7 @@ import { familyMessagesIt } from './family-messages-it.ts';
 import { admissionsIt } from './admissions-it.ts';
 import { contactsIt } from './contacts-it.ts';
 import { businessIt } from './business-it.ts';
+import { followUpsIt } from './follow-ups-it.ts';
 import { blogIt } from './blog-it.ts';
 import { marketingIt } from './marketing-it.ts';
 
@@ -23,6 +24,7 @@ export const it: Messages = {
   ...admissionsIt,
   ...contactsIt,
   ...businessIt,
+  ...followUpsIt,
   ...blogIt,
   ...lunchMenuIt,
   ...itAppA,
