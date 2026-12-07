@@ -223,6 +223,10 @@ import {
   ListSocialPosts,
   RequestSocialPosts,
   DecideSocialPost,
+  DismissOutreachLetter,
+  ListLeadOutreach,
+  RequestOutreachLetter,
+  SendOutreachLetter,
   SendInboxReply,
   DismissSnippetFix,
   ListSnippetFixes,
@@ -633,6 +637,10 @@ export interface AppContainer {
   readonly listSocialPosts: ListSocialPosts;
   readonly requestSocialPosts: RequestSocialPosts;
   readonly decideSocialPost: DecideSocialPost;
+  readonly requestOutreachLetter: RequestOutreachLetter;
+  readonly listLeadOutreach: ListLeadOutreach;
+  readonly sendOutreachLetter: SendOutreachLetter;
+  readonly dismissOutreachLetter: DismissOutreachLetter;
   readonly setUpFirstSuperAdmin: SetUpFirstSuperAdmin;
   readonly requestPasswordReset: RequestPasswordReset;
   readonly setPassword: SetPassword;
@@ -1324,6 +1332,14 @@ export function createAppContainer(
     listSocialPosts: new ListSocialPosts(deps),
     requestSocialPosts: new RequestSocialPosts({ ...deps, capCents: config.businessCapCents }),
     decideSocialPost: new DecideSocialPost(deps),
+    // Outreach letters to leads: the worker drafts; the founder edits and sends.
+    requestOutreachLetter: new RequestOutreachLetter({
+      ...deps,
+      capCents: config.businessCapCents,
+    }),
+    listLeadOutreach: new ListLeadOutreach(deps),
+    sendOutreachLetter: new SendOutreachLetter(deps),
+    dismissOutreachLetter: new DismissOutreachLetter(deps),
     blog: {
       create: new CreateBlogPost(deps),
       save: new SaveBlogPost(deps),

@@ -120,6 +120,7 @@ export const aBusinessSnapshot = (overrides: Partial<BusinessSnapshot> = {}): Bu
   totals: { schools: 0, teachers: 0 },
   subscriptions: noSubscriptions,
   trialsEndingSoon: 0,
+  quotesWaiting: 0,
   newLeads: [],
   chatQuestions: [],
   blog: { draftsWaiting: 0, nextPostAt: null },

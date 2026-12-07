@@ -3,6 +3,9 @@ import {
   briefTargets,
   briefWritingTimeoutMs,
   businessTimeZone,
+  quoteInterests,
+  quoteRoles,
+  quoteWaitDays,
   redactContact,
   subscriptionStatuses,
   type BriefAction,
@@ -214,6 +217,7 @@ export class PostgresBusinessMetrics implements BusinessMetrics {
       totals,
       subscriptions,
       trialsEndingSoon,
+      quotesWaiting,
       newLeads,
       chatQuestions,
       blog,
@@ -223,6 +227,7 @@ export class PostgresBusinessMetrics implements BusinessMetrics {
       this.totals(),
       this.subscriptions(),
       this.trialsEnding(now, weekAhead),
+      this.quotesWaiting(now),
       this.leads(dayAgo, now),
       this.visitorQuestions(dayAgo, maxListed, now),
       this.blog(now),
@@ -233,6 +238,7 @@ export class PostgresBusinessMetrics implements BusinessMetrics {
       totals,
       subscriptions,
       trialsEndingSoon,
+      quotesWaiting,
       newLeads,
       chatQuestions,
       blog,
@@ -380,6 +386,23 @@ export class PostgresBusinessMetrics implements BusinessMetrics {
         .where('status', '=', 'trialing')
         .where('trial_ends_at', '>', from)
         .where('trial_ends_at', '<=', to)
+        .executeTakeFirst(),
+    );
+  }
+
+  /** Quote leads (see isQuoteLead) still "new" after `quoteWaitDays`. */
+  private quotesWaiting(now: Date): Promise<number> {
+    const before = new Date(now.getTime() - quoteWaitDays * dayMs);
+    return this.count(
+      this.db
+        .selectFrom('leads')
+        .select((eb) => eb.fn.countAll().as('count'))
+        .where('status', '=', 'new')
+        .where('source', '<>', 'signup')
+        .where('received_at', '<=', before)
+        .where((eb) =>
+          eb.or([eb('interest', 'in', [...quoteInterests]), eb('role', 'in', [...quoteRoles])]),
+        )
         .executeTakeFirst(),
     );
   }

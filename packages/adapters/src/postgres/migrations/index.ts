@@ -61,6 +61,7 @@ import * as followUps from './0059_follow_ups.ts';
 import * as snippetFixes from './0060_snippet_fixes.ts';
 import * as inbox from './0061_inbox.ts';
 import * as socialPosts from './0062_social_posts.ts';
+import * as outreachLetters from './0063_outreach_letters.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -126,6 +127,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0060_snippet_fixes': snippetFixes,
   '0061_inbox': inbox,
   '0062_social_posts': socialPosts,
+  '0063_outreach_letters': outreachLetters,
 };
 
 export const migrationProvider: MigrationProvider = {

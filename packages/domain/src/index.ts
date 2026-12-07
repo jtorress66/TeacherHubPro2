@@ -156,6 +156,7 @@ export * from './marketing/chat.ts';
 export * from './marketing/facts.ts';
 export * from './marketing/inbox.ts';
 export * from './marketing/social.ts';
+export * from './marketing/outreach.ts';
 export * from './business/business.ts';
 export * from './blog/blog.ts';
 export * from './blog/blog-ai.ts';

@@ -242,4 +242,27 @@ export const businessEs: BusinessMessages = {
     status_posted: 'Publicada',
     status_dismissed: 'Descartada',
   },
+  outreach: {
+    waitingCount:
+      '{count} prospectos de escuelas, distritos o empresas llevan 3 días o más esperando respuesta.',
+    waiting: 'Esperando por usted',
+    draft: 'Redactar carta de contacto',
+    drafting: 'El asistente está redactando la carta…',
+    drafted:
+      'Redactada por el asistente a partir de su nombre, organización, puesto y lo que preguntó. Revísela antes de enviarla.',
+    failed: 'El asistente no pudo redactar esta carta. Escríbala abajo.',
+    letterFor: 'Carta para {name}',
+    subject: 'Asunto',
+    language: 'Idioma de la firma',
+    letter: 'Su carta',
+    hint: 'Su firma se añade debajo de la carta. Al enviarla, el prospecto queda como contactado.',
+    send: 'Enviar carta',
+    dismiss: 'Descartar',
+    sentOn: 'Carta enviada el {date}',
+    notice_sent: 'Carta enviada.',
+    notice_failed: 'No se pudo enviar la carta. Inténtelo de nuevo en un minuto.',
+    notice_emptyBody: 'Escriba un asunto y una carta antes de enviar.',
+    notice_overBudget:
+      'Se agotó el presupuesto de IA de este mes. Escriba la carta usted o inténtelo el próximo mes.',
+  },
 };

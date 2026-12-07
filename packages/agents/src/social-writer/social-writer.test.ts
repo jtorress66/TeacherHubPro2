@@ -84,6 +84,28 @@ describe('SocialAgent', () => {
     expect(llm.requests[1]?.messages.at(-1)?.content).toContain('between 150 and 1300');
   });
 
+  it('refuses an unknown network, a price, a repeat, a cut-off reply and one that is not JSON', async () => {
+    const llm = new FakeLlmClient().replyWith(
+      reply(
+        item('p1/en', 'tiktok', linkedin),
+        item('p1/en', 'youtube', `${youtube} Only $6 a month.`),
+        item('p1/en', 'linkedin', linkedin),
+        item('p1/en', 'linkedin', `${linkedin} Again.`),
+      ),
+    );
+    const drafts = await new SocialAgent(llm).write({ sources: [source()], facts });
+    expect(drafts.ok && drafts.value.map((d) => d.channel)).toEqual(['linkedin']);
+
+    for (const [text, stop] of [
+      ['not json', 'end'],
+      [reply(item('p1/en', 'linkedin', linkedin)), 'max_tokens'],
+      [reply(item('p9/en', 'linkedin', linkedin)), 'end'],
+    ] as const) {
+      const failing = new FakeLlmClient().replyWith(text, stop).replyWith(text, stop);
+      expect((await new SocialAgent(failing).write({ sources: [source()], facts })).ok).toBe(false);
+    }
+  });
+
   it('asks nothing when there is nothing to share', async () => {
     const llm = new FakeLlmClient();
     expect(await new SocialAgent(llm).write({ sources: [], facts })).toEqual({

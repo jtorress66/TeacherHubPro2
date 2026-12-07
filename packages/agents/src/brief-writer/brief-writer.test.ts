@@ -18,6 +18,7 @@ const request: BriefRequest = {
     totals: { schools: 40, teachers: 95 },
     subscriptions: { trialing: 9, active: 31, past_due: 1, canceled: 2, expired: 4 },
     trialsEndingSoon: 5,
+    quotesWaiting: 2,
     newLeads: [
       {
         organization: 'Colegio San Juan',

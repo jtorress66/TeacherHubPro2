@@ -21,6 +21,7 @@ import {
   SnippetAgent,
   InboxReplyAgent,
   SocialAgent,
+  OutreachAgent,
 } from '@thp/agents';
 import { LocalLlmClient } from '@thp/adapters';
 import {
@@ -365,6 +366,20 @@ describe('the SEO agent’s local reply', () => {
       await ask('Precios', '¿Cuánto cuesta el plan para la escuela y los maestros?'),
     );
     expect(spanish).toMatchObject({ language: 'es', subject: 'Re: Precios' });
+  });
+
+  it('drafts an outreach letter the outreach writer accepts, in English or Spanish', async () => {
+    const ask = (language: 'en' | 'es') =>
+      new OutreachAgent(local()).draft({
+        facts: snippetFacts(),
+        language,
+        firstName: 'Ana',
+        organization: 'Colegio San José',
+        role: 'principal',
+        interest: 'school',
+      });
+    expect(unwrap(await ask('en')).body).toContain('Hi Ana');
+    expect(unwrap(await ask('es')).body).toContain('Hola, Ana');
   });
 
   it('drafts LinkedIn and YouTube posts the social writer accepts, in English and Spanish', async () => {

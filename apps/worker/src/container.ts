@@ -59,6 +59,7 @@ import {
   SnippetAgent,
   InboxReplyAgent,
   SocialAgent,
+  OutreachAgent,
   ResourceTopicAgent,
   ResourceWriterAgent,
   BlogTranslationAgent,
@@ -103,6 +104,7 @@ import {
   InboxEmailHandler,
   ScheduleSocialPosts,
   SocialPostsHandler,
+  OutreachLetterHandler,
   BlogTranslateHandler,
   CollectSeoData,
   SeoCollectHandler,
@@ -347,6 +349,7 @@ export function createJobRunner(
     socialWriter: new SocialAgent(new UsageReportingLlmClient(model, socialMeter.add)),
   };
   const scheduleSocialPosts = new ScheduleSocialPosts(socialDeps);
+  const outreachMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
   const inboxHandler = new InboxEmailHandler({
     ...repos,
     ids,
@@ -362,6 +365,14 @@ export function createJobRunner(
     new SnippetFixesHandler(snippetDeps),
     inboxHandler,
     new SocialPostsHandler(socialDeps),
+    // Outreach letters to leads, on the founder's request (about 1 cent each).
+    new OutreachLetterHandler({
+      ...repos,
+      clock,
+      capCents: businessCapCents,
+      meter: outreachMeter,
+      outreachWriter: new OutreachAgent(new UsageReportingLlmClient(model, outreachMeter.add)),
+    }),
     new BlogTopicsHandler(blogDeps),
     new BlogDraftHandler(blogDeps),
     new BlogTranslateHandler(blogDeps),

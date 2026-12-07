@@ -565,6 +565,13 @@ export {
   SocialPostsHandler,
   type SocialPostList,
 } from './marketing/social-posts.ts';
+export {
+  DismissOutreachLetter,
+  ListLeadOutreach,
+  OutreachLetterHandler,
+  RequestOutreachLetter,
+  SendOutreachLetter,
+} from './marketing/outreach.ts';
 export { ListActivity, RecordActivity, Throttle, maxListedActivity } from './security/hardening.ts';
 export {
   ListApprovals,

@@ -37,6 +37,8 @@ export interface BusinessSnapshot {
   readonly subscriptions: Readonly<Record<SubscriptionStatus, number>>;
   /** Trials that end in the next 7 days. */
   readonly trialsEndingSoon: number;
+  /** Schools, districts or companies that asked 3 or more days ago and nobody has answered. */
+  readonly quotesWaiting: number;
   /** The last day's leads, newest first, at most 20. */
   readonly newLeads: readonly BriefLead[];
   /** What website visitors asked Chat with Ed in the last day, contact details removed, at most 20. */
