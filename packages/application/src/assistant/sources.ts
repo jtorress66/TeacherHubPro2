@@ -59,7 +59,8 @@ export class RequestGenerationSources {
     if (!generation.ok) return generation;
     const now = deps.clock.now();
     const existing = await deps.sourceStore.find(generation.value.id);
-    if (existing?.status === 'found') return ok('found');
+    // A search that found no trusted page may be tried again.
+    if (existing?.status === 'found' && existing.sources.length > 0) return ok('found');
     const stillFinding =
       existing?.status === 'finding' &&
       now.getTime() - existing.createdAt.getTime() < sourcesFindingTimeoutMs;

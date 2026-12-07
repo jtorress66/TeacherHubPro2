@@ -44,6 +44,28 @@ describe('SourceAgent', () => {
     expect(sent?.prompt).toContain('Topic: Photosynthesis');
   });
 
+  it('lists the returned pages the model names as supporting, never a link it typed itself', async () => {
+    const nasa = { url: 'https://science.nasa.gov/photosynthesis', title: 'Photosynthesis | NASA' };
+    const web = new FakeWebSearchClient().replyWith(
+      JSON.stringify({
+        supporting: [nasa.url, 'https://www.britannica.com/made-up-page', britannica.url],
+        unconfirmed: [],
+      }),
+      [britannica],
+      2,
+      [britannica, nasa, { url: 'https://www.ck12.org/unused', title: 'Not named' }],
+    );
+
+    const found = await new SourceAgent(web).find(request());
+
+    // The cited page first, then the named ones the search returned; the made-up link is dropped.
+    expect(found.ok && found.value.sources).toEqual([
+      { ...britannica, site: 'britannica.com' },
+      { ...nasa, site: 'nasa.gov' },
+    ]);
+    expect(sourceSystemPrompt).toContain('"supporting"');
+  });
+
   it('keeps at most five short unconfirmed statements and ignores anything else in the reply', async () => {
     const long = 'x'.repeat(400);
     const web = new FakeWebSearchClient().replyWith(

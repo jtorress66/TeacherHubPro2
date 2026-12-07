@@ -42,7 +42,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     expect(await axe(page)).toEqual([]);
     await page.getByRole('button', { name: t('sources.add') }).click();
 
-    const sources = page.getByRole('region', { name: t('sources.title') });
+    const sources = page.getByRole('region', { name: t('sources.title'), exact: true });
     await expect(async () => {
       await page.reload();
       await expect(sources).toBeVisible({ timeout: 1000 });
@@ -58,14 +58,14 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // They print with the worksheet.
     await page.goto(`${path}/print`);
-    await expect(page.getByRole('region', { name: t('sources.title') })).toBeVisible();
+    await expect(page.getByRole('region', { name: t('sources.title'), exact: true })).toBeVisible();
 
     // A second worksheet on the same topic gets the same sources at once, without a search.
     await writeWorksheet(page, locale, topic);
     await page.getByRole('button', { name: t('sources.add') }).click();
-    await expect(page.getByRole('region', { name: t('sources.title') })).toBeVisible();
+    await expect(page.getByRole('region', { name: t('sources.title'), exact: true })).toBeVisible();
     await expect(
-      page.getByRole('region', { name: t('sources.title') }).getByRole('link'),
+      page.getByRole('region', { name: t('sources.title'), exact: true }).getByRole('link'),
     ).toHaveCount(2);
   });
 }

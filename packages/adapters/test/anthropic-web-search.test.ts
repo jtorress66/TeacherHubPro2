@@ -97,6 +97,7 @@ describe('AnthropicWebSearchClient', () => {
         name: 'web_search',
         allowed_domains: ['britannica.com', 'nasa.gov'],
         max_uses: 2,
+        allowed_callers: ['direct'],
       },
     ]);
     expect(found).toEqual({
@@ -109,11 +110,42 @@ describe('AnthropicWebSearchClient', () => {
             title: 'Photosynthesis | Britannica',
           },
         ],
+        results: [
+          {
+            url: 'https://www.britannica.com/science/photosynthesis',
+            title: 'Photosynthesis | Britannica',
+          },
+        ],
         searches: 1,
         stopReason: 'end',
         usage: { inputTokens: 9000, outputTokens: 300, cacheReadTokens: 0, cacheWriteTokens: 0 },
       },
     });
+  });
+
+  it('skips a search that failed, keeping the pages other searches returned', async () => {
+    server.use(
+      http.post(endpoint, () =>
+        HttpResponse.json({
+          ...reply,
+          content: [
+            {
+              type: 'web_search_tool_result',
+              tool_use_id: 'srvtoolu_0',
+              content: { type: 'web_search_tool_result_error', error_code: 'too_many_requests' },
+            },
+            ...reply.content,
+          ],
+        }),
+      ),
+    );
+    const found = await client().search(request);
+    expect(found.ok && found.value.results).toEqual([
+      {
+        url: 'https://www.britannica.com/science/photosynthesis',
+        title: 'Photosynthesis | Britannica',
+      },
+    ]);
   });
 
   it('reports a refusal, a rate limit, a bad request and an outage as codes', async () => {
@@ -142,6 +174,13 @@ describe('LocalWebSearchClient', () => {
       value: {
         text: '{"unconfirmed": []}',
         citations: [
+          {
+            url: 'https://www.britannica.com/photosynthesis',
+            title: 'Photosynthesis | britannica.com',
+          },
+          { url: 'https://www.nasa.gov/photosynthesis', title: 'Photosynthesis | nasa.gov' },
+        ],
+        results: [
           {
             url: 'https://www.britannica.com/photosynthesis',
             title: 'Photosynthesis | britannica.com',

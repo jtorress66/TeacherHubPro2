@@ -20,6 +20,8 @@ export interface WebCitation {
 export interface WebSearchResponse {
   readonly text: string;
   readonly citations: readonly WebCitation[];
+  /** Every page the search tool returned, cited or not. */
+  readonly results: readonly WebCitation[];
   /** Searches run, which are billed apart from tokens. */
   readonly searches: number;
   readonly stopReason: 'end' | 'max_tokens';

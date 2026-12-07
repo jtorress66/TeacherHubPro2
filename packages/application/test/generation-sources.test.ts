@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   err,
+  ok,
   sourcesJobKind,
   sourcesMonthlyAllowance,
   type AiGeneration,
@@ -156,6 +157,20 @@ describe('RequestGenerationSources and GenerationSourcesHandler', () => {
     expect(
       await new GetGenerationSources(deps).execute({ actor: colleague, generationId: gen1 }),
     ).toEqual(notFound);
+  });
+
+  it('lets the teacher search again when a search found no trusted page', async () => {
+    const deps = await setup(new FakeSourceFinder(ok({ sources: [], unconfirmed: [] })));
+    const request = new RequestGenerationSources(deps);
+    await request.execute({ actor: teacher, generationId: gen1 });
+    await new GenerationSourcesHandler(deps).handle(job('gen-1'));
+    expect(await deps.sourceStore.find(gen1)).toMatchObject({ status: 'found', sources: [] });
+
+    expect(await request.execute({ actor: teacher, generationId: gen1 })).toEqual({
+      ok: true,
+      value: 'started',
+    });
+    expect(await deps.sourceStore.find(gen1)).toMatchObject({ status: 'finding' });
   });
 
   it('refuses a new search once the month’s allowance is used', async () => {

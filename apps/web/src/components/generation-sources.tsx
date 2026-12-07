@@ -56,14 +56,19 @@ export function GenerationSourcesCard(props: {
 }) {
   const { record, locale } = props;
   const t = createTranslator(locale);
-  if (record?.status === 'found') return <SourceList record={record} locale={locale} />;
+  if (record?.status === 'found' && record.sources.length > 0) {
+    return <SourceList record={record} locale={locale} />;
+  }
   if (record?.status === 'finding') {
     return <SeoRefreshProgress locale={locale} refreshing message={t('sources.finding')} />;
   }
+  // A failed search, or one that found no trusted page, may be tried again.
+  const tryAgain = record?.status === 'failed' || record?.status === 'found';
   return (
     <section className="card stack" aria-label={t('sources.add')}>
       <p>{t('sources.ready')}</p>
       {record?.status === 'failed' ? <p className="notice">{t('sources.failed')}</p> : null}
+      {record?.status === 'found' ? <p className="notice">{t('sources.none')}</p> : null}
       {props.limitReached ? (
         <p role="alert" className="notice">
           {t('sources.limit', { total: sourcesMonthlyAllowance })}
@@ -73,7 +78,7 @@ export function GenerationSourcesCard(props: {
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="generationId" value={props.generationId} />
         <button type="submit" className="button secondary">
-          {record?.status === 'failed' ? t('sources.tryAgain') : t('sources.add')}
+          {tryAgain ? t('sources.tryAgain') : t('sources.add')}
         </button>
       </form>
       <p className="hint">

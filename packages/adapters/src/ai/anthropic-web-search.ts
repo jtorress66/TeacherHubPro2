@@ -41,13 +41,19 @@ export class AnthropicWebSearchClient implements WebSearchClient {
             name: 'web_search',
             allowed_domains: [...request.allowedDomains],
             max_uses: request.maxSearches,
+            // Plain results Claude can cite and we can read, not searches run from a sandbox.
+            allowed_callers: ['direct'],
           },
         ],
       });
       if (response.stop_reason === 'refusal') return err({ code: 'refused' });
       const citations: WebCitation[] = [];
+      const results: WebCitation[] = [];
       const text: string[] = [];
       for (const block of response.content) {
+        if (block.type === 'web_search_tool_result' && Array.isArray(block.content)) {
+          for (const page of block.content) results.push({ url: page.url, title: page.title });
+        }
         if (block.type !== 'text') continue;
         text.push(block.text);
         for (const citation of block.citations ?? []) {
@@ -60,6 +66,7 @@ export class AnthropicWebSearchClient implements WebSearchClient {
       return ok({
         text: text.join(''),
         citations,
+        results,
         searches: usage.server_tool_use?.web_search_requests ?? 0,
         stopReason: response.stop_reason === 'max_tokens' ? 'max_tokens' : 'end',
         usage: {

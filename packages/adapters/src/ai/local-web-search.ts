@@ -14,7 +14,13 @@ export class LocalWebSearchClient implements WebSearchClient {
       title: `${topic} | ${domain}`,
     }));
     return Promise.resolve(
-      ok({ text: '{"unconfirmed": []}', citations, searches: 1, stopReason: 'end' }),
+      ok({
+        text: '{"unconfirmed": []}',
+        citations,
+        results: citations,
+        searches: 1,
+        stopReason: 'end',
+      }),
     );
   }
 }
