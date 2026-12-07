@@ -7,6 +7,17 @@ export interface AnthropicCostReportConfig {
   readonly adminKey: string;
   readonly baseUrl?: string;
   readonly timeoutMs?: number;
+  /** Gets one line when Anthropic refuses, with its reason; never the key. */
+  readonly log?: (line: string) => void;
+}
+
+/** Anthropic's error message from a refused request, or nothing. */
+async function reasonOf(response: Response): Promise<string> {
+  const body = (await response.json().catch(() => null)) as {
+    error?: { message?: unknown };
+  } | null;
+  const message = body?.error?.message;
+  return typeof message === 'string' ? `, ${message.slice(0, 300)}` : '';
 }
 
 const report = z.object({
@@ -47,7 +58,13 @@ export class AnthropicCostReport implements AiCostSource {
           headers: { 'x-api-key': this.config.adminKey, 'anthropic-version': '2023-06-01' },
           signal: AbortSignal.timeout(this.config.timeoutMs ?? 30_000),
         });
-        if (!response.ok) return err('unavailable');
+        if (!response.ok) {
+          const reason = await reasonOf(response);
+          this.config.log?.(
+            `Reading the Claude bill failed: HTTP ${String(response.status)}${reason}.\n`,
+          );
+          return err('unavailable');
+        }
         body = await response.json();
       } catch {
         return err('unavailable');

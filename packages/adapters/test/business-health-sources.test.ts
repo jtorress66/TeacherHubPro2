@@ -133,6 +133,24 @@ describe('AnthropicCostReport', () => {
     expect(seen[1]?.query.get('page')).toBe('page-2');
   });
 
+  it('logs why Anthropic refused, with its message and never the key', async () => {
+    server.use(
+      http.get(costApi, () =>
+        HttpResponse.json(
+          { type: 'error', error: { type: 'invalid_request_error', message: 'bad ending_at' } },
+          { status: 400 },
+        ),
+      ),
+    );
+    const lines: string[] = [];
+    const report = new AnthropicCostReport({
+      adminKey: 'sk-ant-admin01-secret',
+      log: (line) => lines.push(line),
+    });
+    expect(await report.costCentsBetween(from, to)).toEqual({ ok: false, error: 'unavailable' });
+    expect(lines).toEqual(['Reading the Claude bill failed: HTTP 400, bad ending_at.\n']);
+  });
+
   it('reports a refused key or an outage as unavailable', async () => {
     server.use(http.get(costApi, () => HttpResponse.json({ error: {} }, { status: 401 })));
     const report = new AnthropicCostReport({ adminKey: 'sk-ant-admin01-bad' });
@@ -158,6 +176,18 @@ describe('BunnyMonthBill', () => {
       value: 124,
     });
     expect(key).toBe('bunny-key');
+  });
+
+  it('logs why Bunny refused, never the key', async () => {
+    server.use(
+      http.get(bunnyApi, () => HttpResponse.json({ Message: 'Unauthorized' }, { status: 401 })),
+    );
+    const lines: string[] = [];
+    const bill = new BunnyMonthBill({ apiKey: 'bunny-secret', log: (line) => lines.push(line) });
+    expect(await bill.monthToDateCents()).toEqual({ ok: false, error: 'unavailable' });
+    expect(lines).toEqual([
+      'Reading the Bunny bill failed: HTTP 401, Unauthorized. BUNNY_API_KEY must be the account API key.\n',
+    ]);
   });
 
   it('reports a refused key or an odd answer as unavailable', async () => {
