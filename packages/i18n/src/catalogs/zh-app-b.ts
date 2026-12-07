@@ -143,6 +143,19 @@ export const zhAppB = {
     level_intermediate: '初中',
     level_high: '高中',
   },
+  sources: {
+    ready: '✅ 可以直接使用。',
+    add: '添加来源（可选）',
+    hint: '添加支持此内容的可信网站链接。本月还剩 {left} 次（共 {total} 次）；同一主题已找到的来源免费。',
+    finding: '正在查找可信来源……大约需要一分钟。',
+    title: '来源',
+    intro: '支持此内容的可信网站。',
+    unconfirmedTitle: '未经证实，请核对',
+    none: '没有为此内容找到可信网站。',
+    failed: '暂时无法找到来源。您可以重试。',
+    tryAgain: '重试',
+    limit: '您已用完本月的 {total} 次来源查找。每月 1 日恢复。',
+  },
   assistant: {
     prefilled: '已根据您的标准覆盖情况填写。请检查并按需修改，然后点击“开始生成”。',
     blank: '空白',
@@ -1407,6 +1420,7 @@ export const zhAppB = {
     email_unconfirmed:
       '请确认您的邮箱后再使用 AI 工具。如需新链接，请使用页面顶部提示中的“重新发送”。',
     resend_limit: '每天最多可重新发送 5 次邮件。请明天再试。',
+    sources_limit: '您已用完本月的来源查找次数。每月 1 日恢复。',
     name_mismatch: '名称不匹配。请按显示的内容准确输入学校名称。',
     ai_off_for_school: '你的学校已关闭 AI 功能。如有需要，请联系学校管理员。',
     student_flags_off: '你的学校已关闭学生分析。',

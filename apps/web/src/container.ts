@@ -224,6 +224,8 @@ import {
   RequestSocialPosts,
   DecideSocialPost,
   DismissOutreachLetter,
+  GetGenerationSources,
+  RequestGenerationSources,
   ListLeadOutreach,
   RequestOutreachLetter,
   SendOutreachLetter,
@@ -641,6 +643,8 @@ export interface AppContainer {
   readonly listLeadOutreach: ListLeadOutreach;
   readonly sendOutreachLetter: SendOutreachLetter;
   readonly dismissOutreachLetter: DismissOutreachLetter;
+  readonly requestGenerationSources: RequestGenerationSources;
+  readonly getGenerationSources: GetGenerationSources;
   readonly setUpFirstSuperAdmin: SetUpFirstSuperAdmin;
   readonly requestPasswordReset: RequestPasswordReset;
   readonly setPassword: SetPassword;
@@ -1340,6 +1344,9 @@ export function createAppContainer(
     listLeadOutreach: new ListLeadOutreach(deps),
     sendOutreachLetter: new SendOutreachLetter(deps),
     dismissOutreachLetter: new DismissOutreachLetter(deps),
+    // "Add sources (optional)" on AI Assistant content; the worker searches trusted sites.
+    requestGenerationSources: new RequestGenerationSources(deps),
+    getGenerationSources: new GetGenerationSources(deps),
     blog: {
       create: new CreateBlogPost(deps),
       save: new SaveBlogPost(deps),

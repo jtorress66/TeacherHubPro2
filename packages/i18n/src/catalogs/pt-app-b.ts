@@ -62,7 +62,8 @@ export const ptAppB = {
       'Não foi possível abrir este PDF. Verifique se ele não está protegido por senha.',
     failed_course_system_refused:
       'O seu sistema de cursos não deixou o TeacherHubPro enviar notas para este curso. Peça à equipe de TI da sua escola que ative o Assignment and Grade Services (AGS) para o TeacherHubPro.',
-    failed_over_budget: 'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
+    failed_over_budget:
+      'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
     failed_course_system_unavailable: 'O seu sistema de cursos não respondeu. Tente novamente.',
     tryAgain: 'Tentar novamente',
     open: 'Abrir o rascunho',
@@ -152,6 +153,19 @@ export const ptAppB = {
     pr_social_studies: 'Estudos sociais',
     level_intermediate: 'Ensino fundamental II',
     level_high: 'Ensino médio',
+  },
+  sources: {
+    ready: '✅ Pronto para usar como está.',
+    add: 'Adicionar fontes (opcional)',
+    hint: 'Adiciona links para sites confiáveis que apoiam este conteúdo. Restam {left} de {total} neste mês; fontes já encontradas para o mesmo tema são grátis.',
+    finding: 'Procurando fontes confiáveis… Leva cerca de um minuto.',
+    title: 'Fontes',
+    intro: 'Sites confiáveis que apoiam este conteúdo.',
+    unconfirmedTitle: 'Não confirmado, verifique',
+    none: 'Nenhum site confiável foi encontrado para este conteúdo.',
+    failed: 'Não foi possível encontrar fontes agora. Você pode tentar de novo.',
+    tryAgain: 'Tentar de novo',
+    limit: 'Você já usou as {total} buscas de fontes deste mês. Elas voltam no dia 1.',
   },
   assistant: {
     prefilled:
@@ -1388,7 +1402,8 @@ export const ptAppB = {
   },
   errors: {
     nothing_to_explain: 'Todos os cartões já têm uma explicação.',
-    over_budget: 'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
+    over_budget:
+      'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
     sample_school:
       'Disponível no seu teste grátis. Uma escola de exemplo não envia e-mails, não recebe pagamentos nem se conecta a outros aplicativos.',
     sample_ai_used_up:
@@ -1487,6 +1502,7 @@ export const ptAppB = {
     email_unconfirmed:
       'Confirme seu e-mail para usar as ferramentas de IA. Use Reenviar no aviso no topo da página se precisar de um novo link.',
     resend_limit: 'Você pode reenviar o e-mail até 5 vezes por dia. Tente novamente amanhã.',
+    sources_limit: 'Você já usou as buscas de fontes deste mês. Elas voltam no dia 1.',
     name_mismatch: 'O nome não confere. Digite o nome da escola exatamente como aparece.',
     ai_off_for_school:
       'A sua escola desligou as funções de IA. Se precisar delas, fale com o administrador da escola.',

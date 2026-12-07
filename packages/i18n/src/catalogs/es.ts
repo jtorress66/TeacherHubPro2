@@ -1440,6 +1440,19 @@ export const es: Messages = {
     level_intermediate: 'Escuela intermedia',
     level_high: 'Escuela superior',
   },
+  sources: {
+    ready: '✅ Listo para usar tal como está.',
+    add: 'Añadir fuentes (opcional)',
+    hint: 'Añade enlaces a sitios web confiables que respaldan este contenido. Le quedan {left} de {total} este mes; las fuentes ya encontradas para el mismo tema son gratis.',
+    finding: 'Buscando fuentes confiables… Tarda alrededor de un minuto.',
+    title: 'Fuentes',
+    intro: 'Sitios web confiables que respaldan este contenido.',
+    unconfirmedTitle: 'No confirmado, por favor verifique',
+    none: 'No se encontró ningún sitio web confiable para este contenido.',
+    failed: 'No se pudieron encontrar fuentes en este momento. Puede intentarlo de nuevo.',
+    tryAgain: 'Intentar de nuevo',
+    limit: 'Ya usó las {total} búsquedas de fuentes de este mes. Vuelven el día 1.',
+  },
   assistant: {
     prefilled:
       'Completado a partir de su cobertura de estándares. Revíselo y cambie lo que quiera; luego pulse “Escribirlo”.',
@@ -2779,6 +2792,7 @@ export const es: Messages = {
     email_unconfirmed:
       'Confirme su correo para usar las herramientas de IA. Use Reenviar en el aviso de la parte superior de la página si necesita un enlace nuevo.',
     resend_limit: 'Puede reenviar el correo hasta 5 veces al día. Inténtelo de nuevo mañana.',
+    sources_limit: 'Ya usó las búsquedas de fuentes de este mes. Vuelven el día 1.',
     name_mismatch: 'El nombre no coincide. Escriba el nombre de la escuela tal como aparece.',
     ai_off_for_school:
       'Su escuela ha apagado las funciones de IA. Si las necesita, pregunte al administrador de su escuela.',

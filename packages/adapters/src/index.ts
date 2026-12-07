@@ -26,6 +26,8 @@ export {
   defaultClaudeModel,
   type AnthropicConfig,
 } from './ai/anthropic-llm-client.ts';
+export { AnthropicWebSearchClient } from './ai/anthropic-web-search.ts';
+export { LocalWebSearchClient } from './ai/local-web-search.ts';
 export { LocalLlmClient } from './ai/local-llm-client.ts';
 export { formatUsage, UsageReportingLlmClient } from './ai/usage-reporting-llm-client.ts';
 export { TokenCostMeter } from './ai/token-cost-meter.ts';

@@ -957,6 +957,23 @@ export interface SnippetFixesTable {
   decided_at: Date | null;
 }
 
+export interface GenerationSourcesTable {
+  generation_id: string;
+  school_id: string;
+  teacher_id: string;
+  status: string;
+  sources: Json;
+  unconfirmed: Json;
+  fresh: boolean;
+  created_at: Date;
+}
+
+export interface SourceCacheTable {
+  key: string;
+  sources: Json;
+  found_at: Date;
+}
+
 export interface OutreachLettersTable {
   id: string;
   lead_id: string;
@@ -1021,6 +1038,8 @@ export interface Database {
   social_posts: SocialPostsTable;
   social_post_runs: SocialPostRunsTable;
   outreach_letters: OutreachLettersTable;
+  generation_sources: GenerationSourcesTable;
+  source_cache: SourceCacheTable;
   lead_follow_ups: LeadFollowUpsTable;
   email_opt_outs: EmailOptOutsTable;
   follow_up_settings: FollowUpSettingsTable;

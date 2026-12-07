@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import {
+  isTrustedSourceUrl,
+  sourceCacheKey,
+  sourcesLeftThisMonth,
+  trustedSourceDomains,
+  trustedSources,
+} from './sources.ts';
+
+describe('isTrustedSourceUrl', () => {
+  it('accepts the approved sites and their subdomains, over https', () => {
+    expect(isTrustedSourceUrl('https://www.britannica.com/science/photosynthesis')).toBe(true);
+    expect(isTrustedSourceUrl('https://climate.nasa.gov/evidence/')).toBe(true);
+    expect(isTrustedSourceUrl('https://www.khanacademy.org/science/biology')).toBe(true);
+  });
+
+  it('refuses other sites, look-alikes and anything not https', () => {
+    expect(isTrustedSourceUrl('https://www.example.com/photosynthesis')).toBe(false);
+    expect(isTrustedSourceUrl('https://britannica.com.evil.example/page')).toBe(false);
+    expect(isTrustedSourceUrl('https://notnasa.gov/page')).toBe(false);
+    expect(isTrustedSourceUrl('http://www.britannica.com/page')).toBe(false);
+    expect(isTrustedSourceUrl('not a url')).toBe(false);
+  });
+
+  it('lists only plain domain names, which the search tool accepts', () => {
+    for (const domain of trustedSourceDomains) expect(domain).toMatch(/^[a-z0-9.-]+\.[a-z]+$/u);
+  });
+});
+
+describe('trustedSources', () => {
+  it('keeps trusted links once each, at most six, with a site name and a title', () => {
+    const found = trustedSources([
+      { url: 'https://www.britannica.com/science/photosynthesis', title: 'Photosynthesis' },
+      { url: 'https://www.britannica.com/science/photosynthesis', title: 'Again' },
+      { url: 'https://www.example.com/x', title: 'Not trusted' },
+      { url: 'https://www.nasa.gov/plants', title: '' },
+      ...Array.from({ length: 8 }, (_, i) => ({
+        url: `https://www.khanacademy.org/page-${String(i)}`,
+        title: `Page ${String(i)}`,
+      })),
+    ]);
+    expect(found).toHaveLength(6);
+    expect(found[0]).toEqual({
+      url: 'https://www.britannica.com/science/photosynthesis',
+      title: 'Photosynthesis',
+      site: 'britannica.com',
+    });
+    expect(found[1]).toEqual({
+      url: 'https://www.nasa.gov/plants',
+      title: 'nasa.gov',
+      site: 'nasa.gov',
+    });
+  });
+});
+
+describe('sourceCacheKey', () => {
+  it('is the same for the same topic whatever its case, spacing or accents', () => {
+    const key = sourceCacheKey({
+      topic: '  La Fotosíntesis ',
+      subject: 'science',
+      grade: '4',
+      language: 'es',
+      type: 'worksheet',
+    });
+    expect(
+      sourceCacheKey({
+        topic: 'la   fotosintesis',
+        subject: 'science',
+        grade: '4',
+        language: 'es',
+        type: 'worksheet',
+      }),
+    ).toBe(key);
+    expect(
+      sourceCacheKey({
+        topic: 'la fotosintesis',
+        subject: 'science',
+        grade: '5',
+        language: 'es',
+        type: 'worksheet',
+      }),
+    ).not.toBe(key);
+  });
+});
+
+describe('sourcesLeftThisMonth', () => {
+  it('counts down from the monthly allowance, never below zero', () => {
+    expect(sourcesLeftThisMonth(0)).toBe(20);
+    expect(sourcesLeftThisMonth(19)).toBe(1);
+    expect(sourcesLeftThisMonth(25)).toBe(0);
+  });
+});

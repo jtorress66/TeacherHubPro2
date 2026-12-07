@@ -76,6 +76,8 @@ import type {
   InboxRepository,
   SocialPostRepository,
   OutreachLetterRepository,
+  GenerationSourcesRepository,
+  SourceCache,
   BlogPostRepository,
   GradeCategoryRepository,
   GradeRepository,
@@ -158,6 +160,7 @@ import { PostgresSnippetFixRepository } from './repositories/postgres-snippet-fi
 import { PostgresInboxRepository } from './repositories/postgres-inbox.ts';
 import { PostgresSocialPostRepository } from './repositories/postgres-social-posts.ts';
 import { PostgresOutreachLetterRepository } from './repositories/postgres-outreach.ts';
+import { PostgresSourceStore } from './repositories/postgres-sources.ts';
 import {
   PostgresPortalLinkRepository,
   PostgresTrialReminderRepository,
@@ -311,6 +314,7 @@ export interface PostgresRepositories {
   readonly inbox: InboxRepository;
   readonly socialPosts: SocialPostRepository;
   readonly outreachLetters: OutreachLetterRepository;
+  readonly sourceStore: GenerationSourcesRepository & SourceCache;
 }
 
 /** Every repository on one connection pool; wired in each app's composition root. */
@@ -405,5 +409,6 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     inbox: new PostgresInboxRepository(db),
     socialPosts: new PostgresSocialPostRepository(db),
     outreachLetters: new PostgresOutreachLetterRepository(db),
+    sourceStore: new PostgresSourceStore(db),
   };
 }
