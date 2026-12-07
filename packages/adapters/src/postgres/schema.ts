@@ -692,6 +692,33 @@ export interface GamePlaysTable {
   played_at: Date;
 }
 
+type Cents = ColumnType<string, number, number>;
+
+export interface BusinessHealthWeeksTable {
+  week: ColumnType<string, string, string>;
+  gross_cents: ColumnType<string | null, number | null, number | null>;
+  fee_cents: ColumnType<string | null, number | null, number | null>;
+  refund_cents: ColumnType<string | null, number | null, number | null>;
+  claude_cents: ColumnType<string | null, number | null, number | null>;
+  bunny_cents: ColumnType<string | null, number | null, number | null>;
+  income_status: string;
+  claude_status: string;
+  bunny_status: string;
+  updated_at: Date;
+}
+
+export interface BillReadingsTable {
+  day: ColumnType<string, string, string>;
+  month_cents: Cents;
+}
+
+export interface FixedCostsTable {
+  id: string;
+  name: string;
+  monthly_cents: Cents;
+  created_at: Date;
+}
+
 export interface SubscriptionsTable {
   id: string;
   school_id: string;
@@ -1051,6 +1078,9 @@ export interface Database {
   blog_translations: BlogTranslationsTable;
   blog_plan: BlogPlanTable;
   business_briefs: BusinessBriefsTable;
+  business_health_weeks: BusinessHealthWeeksTable;
+  bill_readings: BillReadingsTable;
+  fixed_costs: FixedCostsTable;
   ai_spend: AiSpendTable;
   seo_reports: SeoReportsTable;
   site_audits: SiteAuditsTable;

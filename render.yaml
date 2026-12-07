@@ -177,6 +177,12 @@ services:
       # The site audit's phone speeds: a Google Cloud API key allowed to call PageSpeed Insights.
       - key: PAGESPEED_API_KEY
         sync: false
+      # Business health: the Claude bill, read with an Admin API key (sk-ant-admin…) from the
+      # Claude Console, and the Bunny bill, read with the Bunny account API key.
+      - key: ANTHROPIC_ADMIN_KEY
+        sync: false
+      - key: BUNNY_API_KEY
+        sync: false
 
   - type: web
     name: teacherhubpro-realtime

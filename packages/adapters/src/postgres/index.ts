@@ -69,6 +69,8 @@ import type {
   AiSpendLedger,
   BusinessBriefRepository,
   BusinessMetrics,
+  BusinessHealthRepository,
+  GrowthMetrics,
   BlogPlanRepository,
   SeoReportRepository,
   SiteAuditRepository,
@@ -154,6 +156,10 @@ import {
   PostgresBusinessBriefRepository,
   PostgresBusinessMetrics,
 } from './repositories/postgres-business.ts';
+import {
+  PostgresBusinessHealthRepository,
+  PostgresGrowthMetrics,
+} from './repositories/postgres-health.ts';
 import { PostgresSeoReportRepository } from './repositories/postgres-seo.ts';
 import { PostgresSiteAuditRepository } from './repositories/postgres-site-audits.ts';
 import { PostgresSnippetFixRepository } from './repositories/postgres-snippet-fixes.ts';
@@ -306,6 +312,8 @@ export interface PostgresRepositories {
   readonly businessBriefs: BusinessBriefRepository;
   readonly aiSpend: AiSpendLedger;
   readonly businessMetrics: BusinessMetrics;
+  readonly businessHealth: BusinessHealthRepository;
+  readonly growth: GrowthMetrics;
   readonly blogPosts: BlogPostRepository;
   readonly blogPlans: BlogPlanRepository;
   readonly seoReports: SeoReportRepository;
@@ -401,6 +409,8 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     businessBriefs: new PostgresBusinessBriefRepository(db),
     aiSpend: new PostgresAiSpendLedger(db),
     businessMetrics: new PostgresBusinessMetrics(db),
+    businessHealth: new PostgresBusinessHealthRepository(db),
+    growth: new PostgresGrowthMetrics(db),
     blogPosts: new PostgresBlogPostRepository(db),
     blogPlans: new PostgresBlogPlanRepository(db),
     seoReports: new PostgresSeoReportRepository(db),

@@ -45,11 +45,13 @@ describe('migrations', () => {
       'attendance_entries',
       'attendance_sessions',
       'audit_events',
+      'bill_readings',
       'blocked_domains',
       'blog_plan',
       'blog_posts',
       'blog_translations',
       'business_briefs',
+      'business_health_weeks',
       'calendar_feeds',
       'canva_connections',
       'chat_sessions',
@@ -60,6 +62,7 @@ describe('migrations', () => {
       'email_confirmations',
       'email_opt_outs',
       'family_messages',
+      'fixed_costs',
       'follow_up_settings',
       'forms_exports',
       'game_plays',
@@ -137,6 +140,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0066_business_health',
           '0065_lead_arrivals',
           '0064_generation_sources',
           '0063_outreach_letters',
@@ -276,10 +280,11 @@ describe('migrations', () => {
           '0063_outreach_letters',
           '0064_generation_sources',
           '0065_lead_arrivals',
+          '0066_business_health',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(94);
+    expect(await tableNames()).toHaveLength(97);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

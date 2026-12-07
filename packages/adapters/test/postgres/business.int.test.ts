@@ -4,6 +4,7 @@ import {
   aBlogTranslation,
   aiSpendLedgerContract,
   businessBriefRepositoryContract,
+  businessHealthRepositoryContract,
 } from '@thp/testing';
 import type { BlogPostId } from '@thp/domain';
 import { PostgresBlogPostRepository } from '../../src/postgres/repositories/postgres-blog.ts';
@@ -12,6 +13,10 @@ import {
   PostgresBusinessBriefRepository,
   PostgresBusinessMetrics,
 } from '../../src/postgres/repositories/postgres-business.ts';
+import {
+  PostgresBusinessHealthRepository,
+  PostgresGrowthMetrics,
+} from '../../src/postgres/repositories/postgres-health.ts';
 import { connect, truncateAll } from './test-db.ts';
 
 const db = connect();
@@ -20,6 +25,11 @@ afterAll(() => db.destroy());
 businessBriefRepositoryContract('PostgresBusinessBriefRepository', async () => {
   await truncateAll(db);
   return new PostgresBusinessBriefRepository(db);
+});
+
+businessHealthRepositoryContract('PostgresBusinessHealthRepository', async () => {
+  await truncateAll(db);
+  return new PostgresBusinessHealthRepository(db);
 });
 
 aiSpendLedgerContract('PostgresAiSpendLedger', async () => {
@@ -246,5 +256,76 @@ describe('PostgresBusinessMetrics', () => {
       draftsWaiting: 0,
       nextPostAt: null,
     });
+  });
+});
+
+describe('PostgresGrowthMetrics', () => {
+  beforeEach(() => truncateAll(db));
+
+  const lead = (id: string, email: string, channel: string | null, at: Date, source = 'signup') =>
+    db
+      .insertInto('leads')
+      .values({
+        id,
+        name: id,
+        email,
+        organization: null,
+        role: 'teacher',
+        phone: null,
+        interest: 'trial',
+        source,
+        message: null,
+        locale: 'en',
+        page: null,
+        score: 'medium',
+        status: 'new',
+        received_at: at,
+        arrival_channel: channel,
+        arrival_site: null,
+        arrival_campaign: null,
+        arrival_landing: channel === null ? null : '/en',
+      })
+      .execute();
+
+  it('counts sign-ups and paying customers by how they found the website', async () => {
+    await school('s1', hoursAgo(100));
+    await user('paying', 's1', 'teacher', hoursAgo(100));
+    await user('trying', 's1', 'teacher', hoursAgo(100));
+    await db
+      .insertInto('subscriptions')
+      .values([
+        {
+          id: 'sub-paying',
+          school_id: 's1',
+          owner_id: 'paying',
+          plan_id: 'school',
+          quantity: 12,
+          status: 'active',
+          trial_ends_at: hoursAgo(50),
+        },
+        {
+          id: 'sub-trying',
+          school_id: 's1',
+          owner_id: 'trying',
+          plan_id: 'individual_monthly',
+          quantity: 1,
+          status: 'trialing',
+          trial_ends_at: daysAhead(5),
+        },
+      ])
+      .execute();
+    await lead('l1', 'PAYING@x.edu', 'linkedin', hoursAgo(5));
+    await lead('l2', 'trying@x.edu', 'linkedin', hoursAgo(4));
+    await lead('l3', 'other@x.edu', null, hoursAgo(3));
+    await lead('l4', 'old@x.edu', 'google', hoursAgo(24 * 40));
+    await lead('l5', 'chat@x.edu', 'google', hoursAgo(2), 'chat');
+
+    const growth = new PostgresGrowthMetrics(db);
+    expect(await growth.signupsByChannel(hoursAgo(24), now)).toEqual([
+      { channel: 'linkedin', count: 2 },
+      { channel: null, count: 1 },
+    ]);
+    expect(await growth.customersByChannel()).toEqual([{ channel: 'linkedin', count: 1 }]);
+    expect(await growth.activeSubscriptions()).toEqual([{ planId: 'school', quantity: 12 }]);
   });
 });

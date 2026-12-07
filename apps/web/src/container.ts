@@ -215,6 +215,10 @@ import {
   RequestBusinessBrief,
   GetSeoOverview,
   RequestSeoRefresh,
+  GetBusinessHealth,
+  RemoveFixedCost,
+  RequestHealthRefresh,
+  SaveFixedCost,
   RequestSiteAudit,
   ApplySnippetFix,
   AcceptInboundEmail,
@@ -664,6 +668,10 @@ export interface AppContainer {
   readonly requestBusinessBrief: RequestBusinessBrief;
   readonly getSeoOverview: GetSeoOverview;
   readonly requestSeoRefresh: RequestSeoRefresh;
+  readonly getBusinessHealth: GetBusinessHealth;
+  readonly requestHealthRefresh: RequestHealthRefresh;
+  readonly saveFixedCost: SaveFixedCost;
+  readonly removeFixedCost: RemoveFixedCost;
   readonly requestSiteAudit: RequestSiteAudit;
   readonly listSnippetFixes: ListSnippetFixes;
   readonly requestSnippetFixes: RequestSnippetFixes;
@@ -1137,6 +1145,7 @@ export function createAppContainer(
           }),
         };
   // The business assistant: the worker writes the brief; the web only shows it and asks for one.
+  const healthDeps = { health: deps.businessHealth, growth: deps.growth, clock: deps.clock };
   const businessDeps = {
     briefs: deps.businessBriefs,
     aiSpend: deps.aiSpend,
@@ -1316,6 +1325,11 @@ export function createAppContainer(
     // The SEO page: the worker collects the search numbers; the web shows them and asks again.
     getSeoOverview: new GetSeoOverview(deps),
     requestSeoRefresh: new RequestSeoRefresh(deps),
+    // Business health: the worker reads Stripe, Anthropic and Bunny; the page adds fixed costs.
+    getBusinessHealth: new GetBusinessHealth(healthDeps),
+    requestHealthRefresh: new RequestHealthRefresh(deps),
+    saveFixedCost: new SaveFixedCost({ ...healthDeps, ids: deps.ids }),
+    removeFixedCost: new RemoveFixedCost(healthDeps),
     requestSiteAudit: new RequestSiteAudit(deps),
     listSnippetFixes: new ListSnippetFixes(deps),
     requestSnippetFixes: new RequestSnippetFixes({ ...deps, capCents: config.businessCapCents }),
