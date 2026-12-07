@@ -83,5 +83,12 @@
     "fits": 1,
     "language": 1,
     "grounded": 1
+  },
+  "outreach-writer": {
+    "structure": 1,
+    "language": 1,
+    "grounded": 1,
+    "brief": 1,
+    "personal": 0.9
   }
 }

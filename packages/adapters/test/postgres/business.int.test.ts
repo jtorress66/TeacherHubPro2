@@ -125,6 +125,31 @@ describe('PostgresBusinessMetrics', () => {
         received_at: hoursAgo(1),
       })
       .execute();
+    // Two older leads: a district nobody answered for 4 days (waiting), and one already contacted.
+    for (const [id, status] of [
+      ['lead-old', 'new'],
+      ['lead-done', 'contacted'],
+    ] as const) {
+      await db
+        .insertInto('leads')
+        .values({
+          id,
+          name: 'Luis Ortiz',
+          email: `${id}@distrito.pr`,
+          organization: 'Distrito Norte',
+          role: 'district',
+          phone: null,
+          interest: 'pricing',
+          source: 'contact',
+          message: null,
+          locale: 'es',
+          page: null,
+          score: 'high',
+          status,
+          received_at: hoursAgo(96),
+        })
+        .execute();
+    }
     await db
       .insertInto('chat_sessions')
       .values({
@@ -171,6 +196,7 @@ describe('PostgresBusinessMetrics', () => {
       expired: 0,
     });
     expect(snapshot.trialsEndingSoon).toBe(1);
+    expect(snapshot.quotesWaiting).toBe(1);
     expect(snapshot.newLeads).toEqual([
       {
         organization: 'Colegio San Juan',

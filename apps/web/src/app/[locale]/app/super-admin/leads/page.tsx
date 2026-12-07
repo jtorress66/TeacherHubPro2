@@ -4,11 +4,15 @@ import {
   leadScores,
   leadSources,
   leadStatuses,
+  quoteIsWaiting,
   type LeadScore,
   type LeadSource,
+  type Lead,
   type LeadStatus,
 } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
+import { LeadOutreach } from '../../../../../components/lead-outreach.tsx';
+import { SeoRefreshProgress } from '../../../../../components/seo-forms.tsx';
 import { SuperAdminNav } from '../../../../../components/super-admin-nav.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import {
@@ -19,10 +23,18 @@ import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 
 type Props = LocaleParams & {
-  readonly searchParams: Promise<{ q?: string; score?: string; source?: string; status?: string }>;
+  readonly searchParams: Promise<{
+    q?: string;
+    score?: string;
+    source?: string;
+    status?: string;
+    notice?: string;
+  }>;
 };
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
+
+const notices = ['sent', 'failed', 'emptyBody', 'overBudget'] as const;
 
 const pick = <T extends string>(list: readonly T[], value: string | undefined) =>
   value !== undefined && (list as readonly string[]).includes(value) ? (value as T) : undefined;
@@ -52,6 +64,15 @@ export default async function LeadsPage(props: Props) {
   });
   if (!listed.ok || !followUpsOn.ok) notFound();
   const { leads, counts } = listed.value;
+  const outreach = await app.listLeadOutreach.execute({
+    actor: user,
+    leadIds: leads.map((lead) => lead.id),
+  });
+  const letters = outreach.ok ? outreach.value : [];
+  const letterOf = (lead: Lead) => letters.find((letter) => letter.leadId === lead.id) ?? null;
+  const now = new Date();
+  const waiting = leads.filter((lead) => quoteIsWaiting(lead, now)).length;
+  const notice = notices.find((n) => n === search.notice);
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
 
   return (
@@ -59,6 +80,22 @@ export default async function LeadsPage(props: Props) {
       <h1>{t('marketing.leads.title')}</h1>
       <SuperAdminNav locale={locale} />
       <p>{t('marketing.leads.intro')}</p>
+      {waiting === 0 ? null : (
+        <p className="notice">{t('outreach.waitingCount', { count: waiting })}</p>
+      )}
+      {notice === undefined ? null : (
+        <p
+          role={notice === 'sent' ? 'status' : 'alert'}
+          className={notice === 'sent' ? 'notice' : 'alert'}
+        >
+          {t(`outreach.notice_${notice}`)}
+        </p>
+      )}
+      <SeoRefreshProgress
+        locale={locale}
+        refreshing={letters.some((letter) => letter.status === 'drafting')}
+        message={t('outreach.drafting')}
+      />
       <section className="card stack" aria-labelledby="follow-ups-heading">
         <h2 id="follow-ups-heading">
           {t('followUps.switchTitle')}:{' '}
@@ -131,6 +168,11 @@ export default async function LeadsPage(props: Props) {
                 <span className={`badge priority-${lead.score}`}>
                   {t(`marketing.leads.score_${lead.score}`)}
                 </span>{' '}
+                {quoteIsWaiting(lead, now) ? (
+                  <>
+                    <span className="chip">{t('outreach.waiting')}</span>{' '}
+                  </>
+                ) : null}
                 {t(`marketing.leads.source_${lead.source}`)} · {lead.role} · {lead.interest} ·{' '}
                 {t('marketing.leads.received')} {day.format(lead.createdAt)}
               </p>
@@ -152,6 +194,7 @@ export default async function LeadsPage(props: Props) {
                   {t('marketing.leads.saveStatus')}
                 </button>
               </form>
+              <LeadOutreach lead={lead} letter={letterOf(lead)} locale={locale} when={day} />
             </li>
           ))}
         </ul>

@@ -245,4 +245,27 @@ export const businessFr: BusinessMessages = {
     status_posted: 'Publiée',
     status_dismissed: 'Écartée',
   },
+  outreach: {
+    waitingCount:
+      '{count} prospects d’écoles, de districts ou d’entreprises attendent une réponse depuis 3 jours ou plus.',
+    waiting: 'Vous attend',
+    draft: 'Rédiger une lettre de prise de contact',
+    drafting: 'L’assistant rédige la lettre…',
+    drafted:
+      'Rédigée par l’assistant à partir du prénom, de l’organisation, du rôle et de la demande. Vérifiez-la avant de l’envoyer.',
+    failed: 'L’assistant n’a pas pu rédiger cette lettre. Écrivez-la ci-dessous.',
+    letterFor: 'Lettre pour {name}',
+    subject: 'Objet',
+    language: 'Langue de la signature',
+    letter: 'Votre lettre',
+    hint: 'Votre signature est ajoutée sous la lettre. L’envoi marque le prospect comme contacté.',
+    send: 'Envoyer la lettre',
+    dismiss: 'Écarter',
+    sentOn: 'Lettre envoyée le {date}',
+    notice_sent: 'Lettre envoyée.',
+    notice_failed: 'La lettre n’a pas pu être envoyée. Réessayez dans une minute.',
+    notice_emptyBody: 'Écrivez un objet et une lettre avant d’envoyer.',
+    notice_overBudget:
+      'Le budget IA du mois est épuisé. Écrivez la lettre vous-même ou réessayez le mois prochain.',
+  },
 };

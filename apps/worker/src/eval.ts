@@ -11,6 +11,7 @@ import type {
   ChatMetric,
   SnippetMetric,
   SocialMetric,
+  OutreachMetric,
   GraderMetric,
   PlanMetric,
   PresentationMetric,
@@ -29,6 +30,7 @@ import { runPlannerEvals } from './evals/planner-evals.ts';
 import { runPresentationEvals } from './evals/presentation-evals.ts';
 import { runSnippetEvals } from './evals/snippet-evals.ts';
 import { runSocialEvals } from './evals/social-evals.ts';
+import { runOutreachEvals } from './evals/outreach-evals.ts';
 
 /**
  * CLI: `pnpm eval` (or `pnpm eval -- grader game` for some suites). Runs the agents against real
@@ -57,6 +59,7 @@ const thresholds = JSON.parse(
   chatbot: Record<ChatMetric, number>;
   'seo-writer': Record<SnippetMetric, number>;
   'social-writer': Record<SocialMetric, number>;
+  'outreach-writer': Record<OutreachMetric, number>;
 };
 
 const llm = new AnthropicLlmClient({
@@ -85,6 +88,7 @@ const suites: readonly [string, () => Promise<EvalReport<string>>][] = [
   ['Chatbot evals', () => runChatbotEvals(llm, thresholds.chatbot)],
   ['SEO writer evals', () => runSnippetEvals(llm, thresholds['seo-writer'])],
   ['Social writer evals', () => runSocialEvals(llm, thresholds['social-writer'])],
+  ['Outreach writer evals', () => runOutreachEvals(llm, thresholds['outreach-writer'])],
 ];
 
 let failed = false;

@@ -250,4 +250,28 @@ export const businessDe: BusinessMessages = {
     status_posted: 'Gepostet',
     status_dismissed: 'Verworfen',
   },
+  outreach: {
+    waitingCount:
+      '{count} Interessenten von Schulen, Bezirken oder Unternehmen warten seit 3 Tagen oder länger auf eine Antwort.',
+    waiting: 'Wartet auf Sie',
+    draft: 'Anschreiben entwerfen',
+    drafting: 'Der Assistent entwirft das Anschreiben…',
+    drafted:
+      'Vom Assistenten aus Vorname, Organisation, Rolle und Anfrage entworfen. Prüfen Sie es vor dem Senden.',
+    failed: 'Der Assistent konnte dieses Anschreiben nicht entwerfen. Schreiben Sie es unten.',
+    letterFor: 'Anschreiben an {name}',
+    subject: 'Betreff',
+    language: 'Sprache der Signatur',
+    letter: 'Ihr Anschreiben',
+    hint: 'Ihre Signatur wird darunter eingefügt. Beim Senden wird der Interessent als kontaktiert markiert.',
+    send: 'Anschreiben senden',
+    dismiss: 'Verwerfen',
+    sentOn: 'Anschreiben gesendet am {date}',
+    notice_sent: 'Anschreiben gesendet.',
+    notice_failed:
+      'Das Anschreiben konnte nicht gesendet werden. Versuchen Sie es in einer Minute erneut.',
+    notice_emptyBody: 'Schreiben Sie vor dem Senden einen Betreff und einen Text.',
+    notice_overBudget:
+      'Das KI-Budget dieses Monats ist aufgebraucht. Schreiben Sie selbst oder versuchen Sie es nächsten Monat.',
+  },
 };

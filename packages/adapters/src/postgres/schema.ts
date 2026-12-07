@@ -957,6 +957,17 @@ export interface SnippetFixesTable {
   decided_at: Date | null;
 }
 
+export interface OutreachLettersTable {
+  id: string;
+  lead_id: string;
+  status: string;
+  language: string;
+  subject: string;
+  body: string;
+  created_at: Date;
+  closed_at: Date | null;
+}
+
 export interface SocialPostsTable {
   id: string;
   /** YYYY-MM-DD; Postgres returns a date column as text here (see database.ts). */
@@ -1009,6 +1020,7 @@ export interface Database {
   inbox_messages: InboxMessagesTable;
   social_posts: SocialPostsTable;
   social_post_runs: SocialPostRunsTable;
+  outreach_letters: OutreachLettersTable;
   lead_follow_ups: LeadFollowUpsTable;
   email_opt_outs: EmailOptOutsTable;
   follow_up_settings: FollowUpSettingsTable;

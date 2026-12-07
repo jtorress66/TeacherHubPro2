@@ -358,3 +358,36 @@ export async function inboxEmail(
     await db.destroy();
   }
 }
+
+/**
+ * Test-only: a school's quote request from the contact form that nobody answered for 4 days.
+ * Returns its email, which the Leads page search finds.
+ */
+export async function waitingQuoteLead(stamp: string, locale: 'en' | 'es'): Promise<string> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const email = `quote-${stamp}@school.test`;
+    await db
+      .insertInto('leads')
+      .values({
+        id: `e2e-lead-${randomUUID()}`,
+        name: 'Ana Ruiz',
+        email,
+        organization: `Colegio ${stamp}`,
+        role: 'principal',
+        phone: null,
+        interest: 'school',
+        source: 'contact',
+        message: null,
+        locale,
+        page: null,
+        score: 'high',
+        status: 'new',
+        received_at: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+      })
+      .execute();
+    return email;
+  } finally {
+    await db.destroy();
+  }
+}

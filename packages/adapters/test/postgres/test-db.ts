@@ -71,6 +71,7 @@ const tables = [
   'audit_events',
   'chat_turns',
   'chat_sessions',
+  'outreach_letters',
   'lead_follow_ups',
   'snippet_fixes',
   'snippet_fix_runs',

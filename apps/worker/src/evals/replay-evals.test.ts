@@ -11,6 +11,7 @@ import type {
   ChatMetric,
   SnippetMetric,
   SocialMetric,
+  OutreachMetric,
   GraderMetric,
   PlanMetric,
   PresentationMetric,
@@ -28,6 +29,7 @@ import { plannerCases, runPlannerEvals } from './planner-evals.ts';
 import { presentationCases, runPresentationEvals } from './presentation-evals.ts';
 import { runSnippetEvals, snippetCases } from './snippet-evals.ts';
 import { runSocialEvals, socialCases } from './social-evals.ts';
+import { outreachCases, runOutreachEvals } from './outreach-evals.ts';
 import { loadReplays, ReplayLlmClient } from './replay-llm-client.ts';
 
 // The evals, scored on saved model replies instead of calling Claude: free, so they run on every
@@ -50,6 +52,7 @@ const thresholds = JSON.parse(
   chatbot: Record<ChatMetric, number>;
   'seo-writer': Record<SnippetMetric, number>;
   'social-writer': Record<SocialMetric, number>;
+  'outreach-writer': Record<OutreachMetric, number>;
 };
 
 const replay = (suite: string) => new ReplayLlmClient(loadReplays(suite));
@@ -149,6 +152,19 @@ describe('replay evals (saved replies, no API calls)', () => {
     const report = await runSocialEvals(replay('social'), thresholds['social-writer']);
     expect(report.failing, formatReport(report)).toEqual([]);
     expect(report.average).toEqual({ structure: 1, count: 1, fits: 1, language: 1, grounded: 1 });
+  });
+
+  it('the outreach writer has a saved reply for every case and meets its thresholds', async () => {
+    expect(Object.keys(loadReplays('outreach'))).toHaveLength(outreachCases.length);
+    const report = await runOutreachEvals(replay('outreach'), thresholds['outreach-writer']);
+    expect(report.failing, formatReport(report)).toEqual([]);
+    expect(report.average).toEqual({
+      structure: 1,
+      language: 1,
+      grounded: 1,
+      brief: 1,
+      personal: 1,
+    });
   });
 
   it('presentations meet their thresholds', async () => {

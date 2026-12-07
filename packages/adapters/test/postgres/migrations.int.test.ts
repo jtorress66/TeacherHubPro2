@@ -85,6 +85,7 @@ describe('migrations', () => {
       'lunch_days',
       'lunch_menu_pdfs',
       'microsoft_connections',
+      'outreach_letters',
       'password_credentials',
       'password_tokens',
       'plan_folders',
@@ -134,6 +135,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0063_outreach_letters',
           '0062_social_posts',
           '0061_inbox',
           '0060_snippet_fixes',
@@ -267,10 +269,11 @@ describe('migrations', () => {
           '0060_snippet_fixes',
           '0061_inbox',
           '0062_social_posts',
+          '0063_outreach_letters',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(91);
+    expect(await tableNames()).toHaveLength(92);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

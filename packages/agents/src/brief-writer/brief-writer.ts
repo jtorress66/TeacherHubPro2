@@ -38,7 +38,7 @@ const stablePrefix = `Reply with JSON in this shape:
 { "summary": string, "actions": [{ "title": string, "why": string, "target": ${briefTargets.map((t) => `"${t}"`).join(' | ')} }] }
 The summary is under ${String(maxBriefSummaryLength)} characters; each title and why under ${String(maxBriefActionLength)}.
 Pages: leads (website leads and contact messages), schools (every school, its subscription and its applications), users (everyone who signed up), blog (blog posts: drafts to review and the publishing schedule), seo (how the website does in Google and Bing search).
-"lastDay" covers the last 24 hours and "lastWeek" the last 7 days; "trialsEndingSoon" counts trials ending in the next 7 days.
+"lastDay" covers the last 24 hours and "lastWeek" the last 7 days; "trialsEndingSoon" counts trials ending in the next 7 days. "quotesWaiting" counts schools, districts or companies that asked about TeacherHubPro 3 or more days ago and have not been answered: when it is above 0, suggest answering them on the leads page first.
 "blog.draftsWaiting" counts blog drafts waiting for the team's review; "blog.nextPostAt" is when the next approved post goes out (Puerto Rico time), or null when none is scheduled.
 "seo" lists each search engine connected: "last28Days" are the website's clicks, impressions and average position (1 is the top) in its search results over the last 28 days with settled numbers; "changePercent" compares them with the 28 days before (null when there was nothing before); "almostPageOne" are searches at positions 8 to 20, the easiest to move onto or up page 1. "sample": true means made-up test numbers. An empty list means no search numbers today; then say nothing about search.
 

@@ -234,4 +234,27 @@ export const businessEn = {
     status_posted: 'Posted',
     status_dismissed: 'Dismissed',
   },
+  outreach: {
+    waitingCount:
+      '{count} school, district or company leads have waited 3 days or more for an answer.',
+    waiting: 'Waiting for you',
+    draft: 'Draft outreach letter',
+    drafting: 'The assistant is drafting the letter…',
+    drafted:
+      'Drafted by the assistant from their first name, organization, role and what they asked about. Check it before you send it.',
+    failed: 'The assistant could not draft this letter. Write it below.',
+    letterFor: 'Letter to {name}',
+    subject: 'Subject',
+    language: 'Signature language',
+    letter: 'Your letter',
+    hint: 'Your signature is added below the letter. Sending marks the lead as contacted.',
+    send: 'Send letter',
+    dismiss: 'Dismiss',
+    sentOn: 'Letter sent {date}',
+    notice_sent: 'Letter sent.',
+    notice_failed: 'The letter could not be sent. Try again in a minute.',
+    notice_emptyBody: 'Write a subject and a letter before sending.',
+    notice_overBudget:
+      'This month’s AI budget is used up. Write the letter yourself or try next month.',
+  },
 };

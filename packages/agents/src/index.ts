@@ -99,3 +99,9 @@ export {
   socialSystemPrompt,
 } from './social-writer/social-writer.ts';
 export * from './social-writer/social-scorecard.ts';
+export {
+  OutreachAgent,
+  outreachSystemPrompt,
+  reviewOutreach,
+} from './outreach-writer/outreach-writer.ts';
+export * from './outreach-writer/outreach-scorecard.ts';

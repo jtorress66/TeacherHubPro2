@@ -22,6 +22,7 @@ import {
   snippetSystemPrompt,
   inboxSystemPrompt,
   socialSystemPrompt,
+  outreachSystemPrompt,
 } from '@thp/agents';
 import type { ContentKind, Language } from '@thp/domain';
 import type { LlmRequest } from '@thp/ports';
@@ -560,6 +561,25 @@ function socialReply(request: LlmRequest): string {
   });
 }
 
+/** A short outreach letter, in Spanish when asked for Spanish and English otherwise. */
+function outreachReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const firstName = /^First name: (.*)$/mu.exec(prompt)?.[1]?.trim() ?? '';
+  const name = firstName === '(unknown)' ? '' : firstName;
+  const spanish = prompt.includes('Write in Spanish');
+  return JSON.stringify(
+    spanish
+      ? {
+          subject: 'TeacherHubPro para su escuela',
+          body: `Hola, ${name}:\n\nGracias por escribirnos sobre TeacherHubPro. Puede ver los planes para escuelas en la página de precios, y la prueba gratis no necesita tarjeta.\n\n¿Le gustaría una llamada corta esta semana?`,
+        }
+      : {
+          subject: 'TeacherHubPro for your school',
+          body: `Hi ${name},\n\nThanks for reaching out about TeacherHubPro. You can see the school plans on the Pricing page, and the free trial needs no card.\n\nWould a short call this week help?`,
+        },
+  );
+}
+
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([
   [contentSystemPrompt, contentReply],
   [slidesSystemPrompt, slidesReply],
@@ -582,6 +602,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [snippetSystemPrompt, snippetReply],
   [inboxSystemPrompt, inboxReply],
   [socialSystemPrompt, socialReply],
+  [outreachSystemPrompt, outreachReply],
 ]);
 
 export function localReply(request: LlmRequest): string {

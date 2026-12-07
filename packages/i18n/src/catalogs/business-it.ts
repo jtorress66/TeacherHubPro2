@@ -243,4 +243,27 @@ export const businessIt: BusinessMessages = {
     status_posted: 'Pubblicato',
     status_dismissed: 'Scartato',
   },
+  outreach: {
+    waitingCount:
+      '{count} contatti di scuole, distretti o aziende aspettano una risposta da 3 giorni o più.',
+    waiting: 'Ti aspetta',
+    draft: 'Scrivi lettera di contatto',
+    drafting: 'L’assistente sta scrivendo la lettera…',
+    drafted:
+      'Scritta dall’assistente a partire da nome, organizzazione, ruolo e richiesta. Controllala prima di inviarla.',
+    failed: 'L’assistente non è riuscito a scrivere questa lettera. Scrivila qui sotto.',
+    letterFor: 'Lettera per {name}',
+    subject: 'Oggetto',
+    language: 'Lingua della firma',
+    letter: 'La tua lettera',
+    hint: 'La tua firma viene aggiunta sotto la lettera. Inviandola, il contatto risulta contattato.',
+    send: 'Invia lettera',
+    dismiss: 'Scarta',
+    sentOn: 'Lettera inviata il {date}',
+    notice_sent: 'Lettera inviata.',
+    notice_failed: 'Non è stato possibile inviare la lettera. Riprova tra un minuto.',
+    notice_emptyBody: 'Scrivi un oggetto e una lettera prima di inviare.',
+    notice_overBudget:
+      'Il budget IA di questo mese è esaurito. Scrivi tu la lettera o riprova il mese prossimo.',
+  },
 };
