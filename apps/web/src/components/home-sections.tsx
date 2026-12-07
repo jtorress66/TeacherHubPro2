@@ -28,7 +28,23 @@ export function HeroFacts({ locale }: { readonly locale: Locale }) {
         {check}
         {t('marketing.home.factLanguages')}
       </li>
+      <li>
+        {check}
+        {t('marketing.home.factSources')}
+      </li>
     </ul>
+  );
+}
+
+/** Above the headline: the AI is backed by trusted sources; leads to the section that says how. */
+export function SourcesBadge({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
+  return (
+    <a href="#sources" className="hero-trust-badge">
+      {check}
+      <span>{t('marketing.landing.sourcesTitle')}</span>
+      <span aria-hidden="true">→</span>
+    </a>
   );
 }
 
