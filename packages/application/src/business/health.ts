@@ -75,24 +75,35 @@ export class RefreshBusinessHealth {
     if (bill.ok) await deps.health.saveBillReading({ day: today, monthCents: bill.value });
     const readings = await deps.health.billReadingsSince(addDays(lastWeek, -1));
 
+    // Anthropic reports only finished UTC days: up to the start of today in UTC.
+    const utcToday = utcDay(localDateIn(now, 'UTC'));
+    let claudeStatus: HealthSourceStatus = 'starting';
     for (const week of [lastWeek, thisWeek]) {
       const sunday = addDays(week, 6);
       const lastDay = compareDates(sunday, today) < 0 ? sunday : today;
       const to = week === thisWeek ? now : startOf(addDays(week, 7));
+      const weekEnd = utcDay(addDays(lastDay, 1));
+      const claudeTo = weekEnd < utcToday ? weekEnd : utcToday;
       const [income, claude] = await Promise.all([
         deps.income.incomeBetween(startOf(week), to),
-        deps.aiCost.costCentsBetween(utcDay(week), utcDay(addDays(lastDay, 1))),
+        // A week with no finished day yet (a Monday) has nothing to ask; it keeps last week's
+        // status when that one failed, and otherwise starts counting tomorrow.
+        claudeTo > utcDay(week)
+          ? deps.aiCost.costCentsBetween(utcDay(week), claudeTo)
+          : Promise.resolve(null),
       ]);
+      if (claude !== null) claudeStatus = statusOf(claude, deps.aiCost);
+      else if (claudeStatus === 'live' || claudeStatus === 'sample') claudeStatus = 'starting';
       const bunnyCents = bill.ok ? billCentsBetween(readings, week, lastDay) : null;
       const bunnyStatus = statusOf(bill, deps.hostingBill);
       await deps.health.saveWeek({
         week,
         income: income.ok ? income.value : null,
-        claudeCents: claude.ok ? claude.value : null,
+        claudeCents: claude?.ok === true ? claude.value : null,
         bunnyCents,
         sources: {
           income: statusOf(income, deps.income),
-          claude: statusOf(claude, deps.aiCost),
+          claude: claudeStatus,
           bunny: bunnyStatus === 'live' && bunnyCents === null ? 'starting' : bunnyStatus,
         },
         updatedAt: now,

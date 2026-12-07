@@ -59,10 +59,11 @@ describe('RefreshBusinessHealth', () => {
     expect(weeks.map((w) => w.week)).toEqual(['2026-12-07', '2026-11-30']);
     expect(weeks[0]).toMatchObject({
       income: { grossCents: 4995, feeCents: 175, refundCents: 0 },
-      claudeCents: 312,
+      // Anthropic reports only finished UTC days, and Monday has none yet.
+      claudeCents: null,
       // The first Bunny reading has nothing before it to compare with.
       bunnyCents: null,
-      sources: { income: 'live', claude: 'live', bunny: 'starting' },
+      sources: { income: 'live', claude: 'starting', bunny: 'starting' },
       updatedAt: now,
     });
     // This week runs from Monday 00:00 Puerto Rico time until now; last week is whole.
@@ -70,11 +71,24 @@ describe('RefreshBusinessHealth', () => {
       { from: new Date('2026-11-30T04:00:00Z'), to: new Date('2026-12-07T04:00:00Z') },
       { from: new Date('2026-12-07T04:00:00Z'), to: now },
     ]);
-    // Anthropic's cost report counts whole UTC days: the same calendar days, up to the end of today.
+    // Anthropic's cost report counts finished UTC days: last week's seven, none yet this Monday.
     expect(deps.aiCost instanceof FakeAiCostSource && deps.aiCost.asked).toEqual([
       { from: new Date('2026-11-30T00:00:00Z'), to: new Date('2026-12-07T00:00:00Z') },
-      { from: new Date('2026-12-07T00:00:00Z'), to: new Date('2026-12-08T00:00:00Z') },
     ]);
+  });
+
+  it('asks for the Claude bill up to the last finished UTC day of the week', async () => {
+    const deps = setup();
+    deps.clock.advanceBy(2 * 24 * 60 * 60 * 1000); // Wednesday 2026-12-09, 10:30 in Puerto Rico
+    await new RefreshBusinessHealth(deps).execute();
+    expect(deps.aiCost instanceof FakeAiCostSource && deps.aiCost.asked).toEqual([
+      { from: new Date('2026-11-30T00:00:00Z'), to: new Date('2026-12-07T00:00:00Z') },
+      { from: new Date('2026-12-07T00:00:00Z'), to: new Date('2026-12-09T00:00:00Z') },
+    ]);
+    expect((await deps.health.recentWeeks(1))[0]).toMatchObject({
+      claudeCents: 312,
+      sources: { claude: 'live' },
+    });
   });
 
   it('counts what a month-to-date bill grew by since the day before the week', async () => {
@@ -176,8 +190,8 @@ describe('GetBusinessHealth', () => {
     expect(view.value.fixedWeeklyCents).toBe(1200);
     expect(view.value.weeks[0]).toMatchObject({
       week: { week: '2026-12-07' },
-      // 4995 - 175 paid in, less 312 for Claude, 0 known for Bunny, 1200 fixed.
-      profit: { cents: 4995 - 175 - 312 - 1200, complete: false },
+      // Nothing known yet this Monday for Claude or Bunny.
+      profit: { cents: 4995 - 175 - 1200, complete: false },
     });
     expect(view.value.monthlyRecurringCents).toBe(999 + 6000);
     expect(view.value.payingSubscriptions).toBe(2);
