@@ -143,6 +143,7 @@ export class PostgresUserDirectory implements UserDirectory {
       for (const table of [
         'plan_templates',
         'plan_folders',
+        'generation_sources',
         'ai_generations',
         'presentations',
       ] as const) {

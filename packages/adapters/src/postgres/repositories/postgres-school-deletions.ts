@@ -93,6 +93,7 @@ export const schoolTables = [
   'lesson_plans',
   'plan_folders',
   'plan_templates',
+  'generation_sources',
   'ai_generations',
   'presentations',
   'rubrics',
