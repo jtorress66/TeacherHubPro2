@@ -26,8 +26,13 @@ export class FakeWebSearchClient implements WebSearchClient {
   readonly requests: WebSearchRequest[] = [];
   private readonly replies: Result<WebSearchResponse, LlmError>[] = [];
 
-  replyWith(text: string, citations: readonly WebCitation[], searches = 1): this {
-    this.replies.push(ok({ text, citations, searches, stopReason: 'end' }));
+  replyWith(
+    text: string,
+    citations: readonly WebCitation[],
+    searches = 1,
+    results: readonly WebCitation[] = citations,
+  ): this {
+    this.replies.push(ok({ text, citations, results, searches, stopReason: 'end' }));
     return this;
   }
 
