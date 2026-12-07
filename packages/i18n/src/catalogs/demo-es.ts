@@ -172,6 +172,11 @@ export const demoEs: DemoMessages = {
         text: 'El borrador está listo en segundos. Cópielo, imprímalo, escúchelo en voz alta, ábralo en Canva o guárdelo en OneDrive.',
         alt: 'Una hoja de trabajo redactada por el asistente de IA.',
       },
+      assistantSources: {
+        title: 'Respaldada por fuentes confiables',
+        text: 'Cada borrador está listo para usar tal como está. Si lo desea, añada enlaces a sitios web confiables y seguros para niños, como NASA, Britannica y National Geographic, que lo respaldan; lo que no confirman aparece en una lista para que lo revise.',
+        alt: 'Una hoja de trabajo con sus fuentes de sitios web confiables y las afirmaciones por verificar.',
+      },
       rubric: {
         title: 'Cree rúbricas',
         text: 'Empiece una rúbrica desde cero o pida a la IA un borrador, y luego edite cada criterio y nivel. Úsela para calificar respuestas escritas.',

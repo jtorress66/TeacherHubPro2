@@ -53,6 +53,15 @@ export const marketingDe: MarketingMessages = {
       how3Title: 'Prüfen und verwenden',
       how3Text:
         'Bearbeiten Sie alles; dann unterrichten Sie, weisen zu, bewerten und teilen. Nichts erreicht Schülerinnen und Schüler oder Familien, bevor Sie es freigeben.',
+      sourcesTitle: 'KI, der Sie vertrauen können – mit Quellen belegt',
+      sources1Title: 'Durch vertrauenswürdige Quellen belegt',
+      sources1Text:
+        'Mit einem Klick erhält ein Arbeitsblatt Links zu vertrauenswürdigen, kindgerechten Websites wie NASA, Britannica, National Geographic und Khan Academy, die seine Fakten belegen.',
+      sources2Title: 'Zeigt, was sich nicht bestätigen lässt',
+      sources2Text:
+        'Jede Aussage, die diese Websites nicht belegen, wird Ihnen zur Prüfung aufgelistet.',
+      sources3Title: 'Sie haben das letzte Wort',
+      sources3Text: 'Nichts erreicht die Lernenden, bevor Sie es freigeben.',
       whoTitle: 'Gemacht für',
       whoIntro:
         'Lehrkräfte im Klassenzimmer, Homeschooling-Familien, Nachhilfelehrkräfte und ganze Schulen.',
@@ -87,6 +96,9 @@ export const marketingDe: MarketingMessages = {
       faq5Q: 'Kann meine ganze Schule es nutzen?',
       faq5A:
         'Ja. Mit den Tarifen „Schule“ und „Bezirk“ fügen Sie einer Schule Lehrkräfte hinzu, mit Verwaltungsseiten und Massenimport.',
+      faq6Q: 'Kann ich dem vertrauen, was die KI schreibt?',
+      faq6A:
+        'Sie können es prüfen. Mit einem Klick wird ein Arbeitsblatt durch Links zu vertrauenswürdigen, kindgerechten Websites belegt, die seine Fakten stützen, und was sie nicht bestätigen, wird markiert. Nichts erreicht die Lernenden, bevor Sie es freigeben.',
       ctaTitle: 'Probieren Sie es mit Ihren eigenen Klassen aus',
       ctaText:
         'Richten Sie in wenigen Minuten eine Klasse ein und lassen Sie die KI Ihre nächste Woche entwerfen.',
@@ -536,7 +548,7 @@ export const marketingDe: MarketingMessages = {
         intro: 'KI, die Ihnen Zeit beim Entwerfen spart und jede Entscheidung Ihnen überlässt.',
         p1Title: 'KI-Assistent',
         p1Text:
-          'Arbeitsblätter, Quizze, Themenzusammenfassungen, Aktivitäten und Unterrichtspläne in der Sprache Ihrer Wahl.',
+          'Arbeitsblätter, Quizze, Themenzusammenfassungen, Aktivitäten und Unterrichtspläne in der Sprache Ihrer Wahl. Belegen Sie jedes Arbeitsblatt mit einem Klick durch vertrauenswürdige Quellen.',
         p2Title: 'Vom PDF zum Online-Test',
         p2Text:
           'Laden Sie einen Test als PDF hoch; die KI teilt ihn in Fragen auf, die Sie prüfen, bevor Schülerinnen und Schüler sie sehen.',
@@ -589,7 +601,7 @@ export const marketingDe: MarketingMessages = {
           'Eine Seite pro Kind mit Durchschnitt, Anwesenheit, fehlenden Arbeiten, einer Zeitleiste und Ihren privaten Notizen.',
         faq4Q: 'Was macht der Vorbereitungsagent?',
         faq4A:
-          'Sie schreiben einen Satz über die nächste Woche. Er entwirft Pläne, Folien, Arbeitsblätter, ein Freitagsquiz und eine E-Mail an die Familien, und nichts wird veröffentlicht, bevor Sie es geprüft haben.',
+          'Sie schreiben einen Satz über die nächste Woche. Er entwirft Pläne, Folien, Arbeitsblätter, ein Freitagsquiz und eine E-Mail an die Familien, und nichts wird veröffentlicht, bevor Sie es geprüft haben. Jedes Arbeitsblatt lässt sich mit einem Klick durch vertrauenswürdige Quellen belegen.',
         metaDescription:
           'Klassen, Klassenlisten, ein tägliches Dashboard, Schüler 360 und der Vorbereitungsagent.',
         metaTitle: 'Lehrkraftfreundlicher Arbeitsablauf',
@@ -636,6 +648,8 @@ export const marketingDe: MarketingMessages = {
       principle3:
         'Prompts, Schülerarbeiten und personenbezogene Daten werden nicht in Logs geschrieben.',
       principle4: 'Die KI schreibt in der Sprache, die die Lehrkraft wählt.',
+      principle5:
+        'Mit Quellen belegt: Arbeitsblätter des KI-Assistenten und des Vorbereitungsagenten können Links zu vertrauenswürdigen, kindgerechten Websites zeigen, die ihre Fakten belegen, und jede Aussage markieren, die diese Websites nicht bestätigen.',
       governance: 'Lesen Sie unsere Seite zur KI-Governance',
     },
     useCasesPage: {

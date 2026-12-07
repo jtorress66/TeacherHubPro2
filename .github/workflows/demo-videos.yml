@@ -128,7 +128,7 @@ jobs:
       - name: Make the videos
         id: make
         if: always() && steps.capture.outcome == 'success'
-        timeout-minutes: 45
+        timeout-minutes: 50
         run: pnpm --filter @thp/tour-video make
       - name: Publish the finished videos to Bunny
         if: always() && steps.make.outcome == 'success' && env.BUNNY_STORAGE_PASSWORD != ''

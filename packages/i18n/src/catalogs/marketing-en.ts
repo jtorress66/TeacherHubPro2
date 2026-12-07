@@ -49,6 +49,14 @@ export const marketingEn = {
       how3Title: 'Review and use it',
       how3Text:
         'Edit anything, then teach, assign, grade and share. Nothing reaches students or families until you approve it.',
+      sourcesTitle: 'AI you can trust, backed by sources',
+      sources1Title: 'Backed by trusted sources',
+      sources1Text:
+        'With one click, a worksheet gets links to trusted, child-safe websites such as NASA, Britannica, National Geographic and Khan Academy that support its facts.',
+      sources2Title: 'Flags what it can’t confirm',
+      sources2Text: 'Any statement those sites don’t support is listed for you to double-check.',
+      sources3Title: 'You have the final say',
+      sources3Text: 'Nothing reaches students until you approve it.',
       whoTitle: 'Made for',
       whoIntro: 'Classroom teachers, homeschool families, tutors and whole schools.',
       trustTitle: 'Student data, handled carefully',
@@ -78,6 +86,9 @@ export const marketingEn = {
       faq5Q: 'Can my whole school use it?',
       faq5A:
         'Yes. The School and District plans add teachers to one school with admin pages and bulk import.',
+      faq6Q: 'Can I trust what the AI writes?',
+      faq6A:
+        'You can check it. One click backs up a worksheet with links to trusted, child-safe websites that support its facts, and flags anything they don’t confirm. Nothing reaches students until you approve it.',
       ctaTitle: 'Try it with your own classes',
       ctaText: 'Set up a class in minutes and let the AI draft your next week.',
     },
@@ -515,7 +526,7 @@ export const marketingEn = {
         intro: 'AI that saves you drafting time and leaves every decision to you.',
         p1Title: 'AI assistant',
         p1Text:
-          'Worksheets, quizzes, topic summaries, activities and lesson plans in the language you choose.',
+          'Worksheets, quizzes, topic summaries, activities and lesson plans in the language you choose. Back any worksheet with trusted sources in one click.',
         p2Title: 'PDF to online test',
         p2Text:
           'Upload a test as a PDF; the AI splits it into questions you review before students see them.',
@@ -566,7 +577,7 @@ export const marketingEn = {
           'One page per student with their average, attendance, missing work, a timeline and your private notes.',
         faq4Q: 'What does the Prep Agent do?',
         faq4A:
-          'You type one sentence about next week. It drafts plans, slides, worksheets, a Friday quiz and a parent email, and nothing is published until you review it.',
+          'You type one sentence about next week. It drafts plans, slides, worksheets, a Friday quiz and a parent email, and nothing is published until you review it. Each worksheet can be backed by trusted sources in one click.',
         metaDescription:
           'Classes and rosters, a daily dashboard, Student 360 and the Prep Agent, which turns one sentence into a week of plans and materials.',
         metaTitle: 'Teacher-friendly workflow',
@@ -609,6 +620,8 @@ export const marketingEn = {
         'The AI is sent only the fields a task needs; student names are not sent when they are not needed.',
       principle3: 'Prompts, student work and personal data are not written to logs.',
       principle4: 'The AI writes in the language the teacher chooses.',
+      principle5:
+        'Backed by sources: AI Assistant and Prep Agent worksheets can show links to trusted, child-safe websites that support their facts, and flag any statement those sites don’t confirm.',
       governance: 'Read our AI governance page',
     },
     useCasesPage: {

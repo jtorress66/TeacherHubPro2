@@ -170,6 +170,11 @@ export const demoDe: DemoMessages = {
         text: 'Der Entwurf ist in Sekunden fertig. Kopieren, drucken oder vorlesen lassen, in Canva öffnen oder in OneDrive speichern.',
         alt: 'Ein vom KI-Assistenten entworfenes Arbeitsblatt.',
       },
+      assistantSources: {
+        title: 'Durch vertrauenswürdige Quellen belegt',
+        text: 'Jeder Entwurf ist sofort einsetzbar. Wenn Sie möchten, fügen Sie Links zu vertrauenswürdigen, kindgerechten Websites wie NASA, Britannica und National Geographic hinzu, die ihn belegen; was sie nicht bestätigen, wird Ihnen zur Prüfung aufgelistet.',
+        alt: 'Ein Arbeitsblatt mit seinen Quellen von vertrauenswürdigen Websites und den zu prüfenden Aussagen.',
+      },
       rubric: {
         title: 'Bewertungsraster erstellen',
         text: 'Beginnen Sie ein Bewertungsraster von Grund auf oder lassen Sie die KI eines entwerfen, und bearbeiten Sie dann jedes Kriterium und jede Stufe. Damit bewerten Sie schriftliche Antworten.',

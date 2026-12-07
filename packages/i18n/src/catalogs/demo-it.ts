@@ -169,6 +169,11 @@ export const demoIt: DemoMessages = {
         text: 'La bozza è pronta in pochi secondi. La copi, la stampi, la faccia leggere ad alta voce, la apra in Canva o la salvi su OneDrive.',
         alt: 'Una scheda preparata dall’assistente IA.',
       },
+      assistantSources: {
+        title: 'Supportata da fonti affidabili',
+        text: 'Ogni bozza è pronta all’uso così com’è. Se vuole, aggiunga link a siti web affidabili e adatti ai bambini, come NASA, Britannica e National Geographic, che la confermano; ciò che non confermano viene elencato perché Lei lo controlli.',
+        alt: 'Una scheda con le fonti da siti web affidabili e le affermazioni da controllare.',
+      },
       rubric: {
         title: 'Crei rubriche',
         text: 'Inizi una rubrica da zero o la faccia preparare all’IA, poi modifichi ogni criterio e livello. La usi per valutare le risposte scritte.',

@@ -251,6 +251,8 @@ export const deAppA = {
     openPresentation: 'Folien {number} öffnen',
     openWorksheet: 'Arbeitsblatt {number} öffnen',
     openQuiz: 'Test im Notenbuch öffnen',
+    sourcesHint:
+      'Jedes Arbeitsblatt ist sofort einsetzbar. Um vertrauenswürdige Websites zu sehen, die es belegen, öffnen Sie es und klicken Sie auf „Quellen hinzufügen (optional)“.',
     emailsSent: 'Gesendete E-Mails: {count}',
     emailsFailed: 'Nicht gesendete E-Mails: {count}',
     emailSubject: 'Diese Woche in {className}',

@@ -243,6 +243,8 @@ export const zhAppA = {
     openPresentation: '打开幻灯片 {number}',
     openWorksheet: '打开练习单 {number}',
     openQuiz: '在成绩册中打开小测',
+    sourcesHint:
+      '每份练习单都可以直接使用。如需查看支持其内容的可信网站，请打开练习单并点击“添加来源（可选）”。',
     emailsSent: '已发送邮件：{count}',
     emailsFailed: '未发送邮件：{count}',
     emailSubject: '{className} 本周内容',

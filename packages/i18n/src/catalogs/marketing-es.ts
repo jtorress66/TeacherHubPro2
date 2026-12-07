@@ -54,6 +54,15 @@ export const marketingEs: MarketingMessages = {
       how3Title: 'Revise y úselo',
       how3Text:
         'Edite lo que quiera; luego enseñe, asigne, califique y comparta. Nada llega a los estudiantes ni a las familias hasta que usted lo apruebe.',
+      sourcesTitle: 'IA confiable, respaldada por fuentes',
+      sources1Title: 'Respaldada por fuentes confiables',
+      sources1Text:
+        'Con un clic, una hoja de trabajo recibe enlaces a sitios web confiables y seguros para niños, como NASA, Britannica, National Geographic y Khan Academy, que respaldan sus datos.',
+      sources2Title: 'Señala lo que no puede confirmar',
+      sources2Text:
+        'Cualquier afirmación que esos sitios no respalden aparece en una lista para que usted la verifique.',
+      sources3Title: 'Usted tiene la última palabra',
+      sources3Text: 'Nada llega a los estudiantes hasta que usted lo aprueba.',
       whoTitle: 'Hecho para',
       whoIntro: 'Maestros de aula, familias que educan en casa, tutores y escuelas completas.',
       trustTitle: 'Datos de estudiantes, con cuidado',
@@ -85,6 +94,9 @@ export const marketingEs: MarketingMessages = {
       faq5Q: '¿Puede usarlo toda mi escuela?',
       faq5A:
         'Sí. Los planes Escuela y Distrito agregan maestros a una escuela, con páginas de administración e importación masiva.',
+      faq6Q: '¿Puedo confiar en lo que escribe la IA?',
+      faq6A:
+        'Puede comprobarlo. Con un clic, una hoja de trabajo queda respaldada por enlaces a sitios web confiables y seguros para niños que respaldan sus datos, y se señala lo que no confirman. Nada llega a los estudiantes hasta que usted lo aprueba.',
       ctaTitle: 'Pruébelo con sus propias clases',
       ctaText: 'Prepare una clase en minutos y deje que la IA prepare su próxima semana.',
     },
@@ -534,7 +546,7 @@ export const marketingEs: MarketingMessages = {
           'Una IA que le ahorra tiempo preparando borradores y le deja todas las decisiones a usted.',
         p1Title: 'Asistente de IA',
         p1Text:
-          'Hojas de trabajo, pruebas, resúmenes, actividades y planes de clase en el idioma que elija.',
+          'Hojas de trabajo, pruebas, resúmenes, actividades y planes de clase en el idioma que elija. Respalde cualquier hoja de trabajo con fuentes confiables en un clic.',
         p2Title: 'De PDF a prueba en línea',
         p2Text:
           'Suba una prueba en PDF; la IA la divide en preguntas que usted revisa antes de que las vean los estudiantes.',
@@ -587,7 +599,7 @@ export const marketingEs: MarketingMessages = {
           'Una página por estudiante con su promedio, asistencia, trabajos pendientes, una línea de tiempo y sus notas privadas.',
         faq4Q: '¿Qué hace el agente de preparación?',
         faq4A:
-          'Usted escribe una frase sobre la próxima semana. El agente prepara planes, diapositivas, hojas de trabajo, una prueba del viernes y un correo para las familias, y nada se publica hasta que usted lo revisa.',
+          'Usted escribe una frase sobre la próxima semana. El agente prepara planes, diapositivas, hojas de trabajo, una prueba del viernes y un correo para las familias, y nada se publica hasta que usted lo revisa. Cada hoja de trabajo puede respaldarse con fuentes confiables en un clic.',
         metaDescription:
           'Clases, listas, un panel diario, Estudiante 360 y el agente de preparación.',
         metaTitle: 'Un flujo pensado para maestros',
@@ -631,6 +643,8 @@ export const marketingEs: MarketingMessages = {
       principle3:
         'Las instrucciones, el trabajo de los estudiantes y los datos personales no se guardan en los registros.',
       principle4: 'La IA escribe en el idioma que el maestro elige.',
+      principle5:
+        'Respaldada por fuentes: las hojas de trabajo del Asistente de IA y del Agente de preparación pueden mostrar enlaces a sitios web confiables y seguros para niños que respaldan sus datos, y señalar cualquier afirmación que esos sitios no confirmen.',
       governance: 'Lea nuestra página de gobernanza de la IA',
     },
     useCasesPage: {

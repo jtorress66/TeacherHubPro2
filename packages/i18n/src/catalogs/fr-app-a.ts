@@ -251,6 +251,8 @@ export const frAppA = {
     openPresentation: 'Ouvrir les diapositives {number}',
     openWorksheet: "Ouvrir la fiche d'exercices {number}",
     openQuiz: 'Ouvrir le quiz dans le carnet de notes',
+    sourcesHint:
+      'Chaque fiche est prête à l’emploi. Pour voir des sites web fiables qui l’appuient, ouvrez-la et cliquez sur « Ajouter des sources (facultatif) ».',
     emailsSent: 'E-mails envoyés : {count}',
     emailsFailed: 'E-mails non envoyés : {count}',
     emailSubject: 'Cette semaine en {className}',

@@ -24,6 +24,8 @@ export const productFeatures = [
   'command_center',
   'student_360',
   'prep_agent',
+  /** One click backs up a worksheet with links to trusted, child-safe websites. */
+  'trusted_sources',
   'school_admin',
   'languages',
 ] as const;

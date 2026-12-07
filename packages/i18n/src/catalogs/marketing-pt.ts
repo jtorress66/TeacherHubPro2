@@ -53,6 +53,15 @@ export const marketingPt: MarketingMessages = {
       how3Title: 'Revise e use',
       how3Text:
         'Edite o que quiser e depois ensine, atribua, avalie e compartilhe. Nada chega aos alunos ou às famílias até você aprovar.',
+      sourcesTitle: 'IA confiável, respaldada por fontes',
+      sources1Title: 'Respaldada por fontes confiáveis',
+      sources1Text:
+        'Com um clique, uma ficha recebe links para sites confiáveis e seguros para crianças, como NASA, Britannica, National Geographic e Khan Academy, que confirmam seus fatos.',
+      sources2Title: 'Aponta o que não consegue confirmar',
+      sources2Text:
+        'Qualquer afirmação que esses sites não confirmem aparece numa lista para você verificar.',
+      sources3Title: 'A palavra final é sua',
+      sources3Text: 'Nada chega aos alunos até você aprovar.',
       whoTitle: 'Feito para',
       whoIntro:
         'Professores em sala de aula, famílias que educam em casa, tutores e escolas inteiras.',
@@ -85,6 +94,9 @@ export const marketingPt: MarketingMessages = {
       faq5Q: 'A escola inteira pode usar?',
       faq5A:
         'Sim. Os planos Escola e Rede adicionam professores a uma mesma escola, com páginas de administração e importação em massa.',
+      faq6Q: 'Posso confiar no que a IA escreve?',
+      faq6A:
+        'Você pode conferir. Com um clique, uma ficha fica respaldada por links para sites confiáveis e seguros para crianças que confirmam seus fatos, e o que eles não confirmam é apontado. Nada chega aos alunos até você aprovar.',
       ctaTitle: 'Experimente com suas próprias turmas',
       ctaText:
         'Configure uma turma em minutos e deixe a IA fazer o rascunho da sua próxima semana.',
@@ -529,7 +541,7 @@ export const marketingPt: MarketingMessages = {
         intro: 'Uma IA que economiza seu tempo de rascunho e deixa todas as decisões com você.',
         p1Title: 'Assistente de IA',
         p1Text:
-          'Folhas de atividades, quizzes, resumos de temas, atividades e planos de aula no idioma que você escolher.',
+          'Folhas de atividades, quizzes, resumos de temas, atividades e planos de aula no idioma que você escolher. Respalde qualquer ficha com fontes confiáveis em um clique.',
         p2Title: 'De PDF para prova on-line',
         p2Text:
           'Envie uma prova em PDF; a IA a divide em questões que você revisa antes que os alunos as vejam.',
@@ -581,7 +593,7 @@ export const marketingPt: MarketingMessages = {
           'Uma página por aluno com a média, a frequência, os trabalhos pendentes, uma linha do tempo e suas anotações privadas.',
         faq4Q: 'O que o Agente de Preparação faz?',
         faq4A:
-          'Você escreve uma frase sobre a próxima semana. Ele prepara planos, slides, folhas de atividades, um quiz de sexta-feira e um e-mail para as famílias, e nada é publicado antes da sua revisão.',
+          'Você escreve uma frase sobre a próxima semana. Ele prepara planos, slides, folhas de atividades, um quiz de sexta-feira e um e-mail para as famílias, e nada é publicado antes da sua revisão. Cada ficha pode ser respaldada por fontes confiáveis em um clique.',
         metaDescription:
           'Turmas, listas de alunos, um painel diário, o Aluno 360 e o Agente de Preparação.',
         metaTitle: 'Fluxo de trabalho pensado para professores',
@@ -626,6 +638,8 @@ export const marketingPt: MarketingMessages = {
         'A IA recebe apenas os campos de que uma tarefa precisa; os nomes dos alunos não são enviados quando não são necessários.',
       principle3: 'Prompts, trabalhos dos alunos e dados pessoais não são gravados em logs.',
       principle4: 'A IA escreve no idioma que o professor escolher.',
+      principle5:
+        'Respaldada por fontes: as fichas do Assistente de IA e do Agente de preparação podem mostrar links para sites confiáveis e seguros para crianças que confirmam seus fatos, e apontar qualquer afirmação que esses sites não confirmem.',
       governance: 'Leia nossa página de governança da IA',
     },
     useCasesPage: {

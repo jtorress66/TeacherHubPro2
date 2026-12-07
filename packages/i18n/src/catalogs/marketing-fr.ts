@@ -54,6 +54,15 @@ export const marketingFr: MarketingMessages = {
       how3Title: 'Relisez et utilisez',
       how3Text:
         "Modifiez ce que vous voulez, puis enseignez, attribuez, notez et partagez. Rien n'arrive aux élèves ni aux familles avant que vous ne l'approuviez.",
+      sourcesTitle: 'Une IA digne de confiance, appuyée par des sources',
+      sources1Title: 'Appuyée par des sources fiables',
+      sources1Text:
+        'En un clic, une fiche reçoit des liens vers des sites web fiables et adaptés aux enfants, comme la NASA, Britannica, National Geographic et Khan Academy, qui appuient ses faits.',
+      sources2Title: 'Signale ce qu’elle ne peut pas confirmer',
+      sources2Text:
+        'Toute affirmation que ces sites n’appuient pas est listée pour que vous la vérifiiez.',
+      sources3Title: 'Vous avez le dernier mot',
+      sources3Text: 'Rien n’arrive aux élèves avant que vous l’approuviez.',
       whoTitle: 'Conçu pour',
       whoIntro:
         "Les enseignants en classe, les familles qui font l'école à la maison, les tuteurs et des écoles entières.",
@@ -88,6 +97,9 @@ export const marketingFr: MarketingMessages = {
       faq5Q: "Toute mon école peut-elle l'utiliser ?",
       faq5A:
         "Oui. Les formules École et District ajoutent des enseignants à une même école, avec des pages d'administration et l'import en masse.",
+      faq6Q: 'Puis-je faire confiance à ce que l’IA écrit ?',
+      faq6A:
+        'Vous pouvez le vérifier. En un clic, une fiche est appuyée par des liens vers des sites web fiables et adaptés aux enfants qui confirment ses faits, et ce qu’ils ne confirment pas est signalé. Rien n’arrive aux élèves avant que vous l’approuviez.',
       ctaTitle: 'Essayez-la avec vos propres classes',
       ctaText:
         "Créez une classe en quelques minutes et laissez l'IA préparer un brouillon de votre semaine prochaine.",
@@ -542,7 +554,7 @@ export const marketingFr: MarketingMessages = {
           'Une IA qui vous fait gagner du temps de rédaction et vous laisse toutes les décisions.',
         p1Title: 'Assistant IA',
         p1Text:
-          "Fiches d'exercices, quiz, résumés de thèmes, activités et plans de cours dans la langue de votre choix.",
+          "Fiches d'exercices, quiz, résumés de thèmes, activités et plans de cours dans la langue de votre choix. Appuyez n’importe quelle fiche sur des sources fiables en un clic.",
         p2Title: "Du PDF à l'évaluation en ligne",
         p2Text:
           "Téléversez une évaluation en PDF ; l'IA la découpe en questions que vous relisez avant que les élèves ne les voient.",
@@ -596,7 +608,7 @@ export const marketingFr: MarketingMessages = {
           'Une page par élève avec sa moyenne, ses présences, les travaux manquants, une chronologie et vos notes privées.',
         faq4Q: "Que fait l'Agent de préparation ?",
         faq4A:
-          "Vous tapez une phrase sur la semaine prochaine. Il prépare plans, diapositives, fiches, un quiz du vendredi et un e-mail aux familles, et rien n'est publié avant votre relecture.",
+          "Vous tapez une phrase sur la semaine prochaine. Il prépare plans, diapositives, fiches, un quiz du vendredi et un e-mail aux familles, et rien n'est publié avant votre relecture. Chaque fiche peut être appuyée par des sources fiables en un clic.",
         metaDescription:
           "Classes, listes d'élèves, un tableau de bord quotidien, Élève 360 et l'Agent de préparation.",
         metaTitle: 'Un fonctionnement pensé pour les enseignants',
@@ -643,6 +655,8 @@ export const marketingFr: MarketingMessages = {
       principle3:
         'Les prompts, les travaux des élèves et les données personnelles ne sont pas enregistrés dans les journaux.',
       principle4: "L'IA écrit dans la langue choisie par l'enseignant.",
+      principle5:
+        'Appuyée par des sources : les fiches de l’Assistant IA et de l’Agent de préparation peuvent afficher des liens vers des sites web fiables et adaptés aux enfants qui appuient leurs faits, et signaler toute affirmation que ces sites ne confirment pas.',
       governance: "Lire notre page sur la gouvernance de l'IA",
     },
     useCasesPage: {

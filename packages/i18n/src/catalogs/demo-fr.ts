@@ -171,6 +171,11 @@ export const demoFr: DemoMessages = {
         text: 'Le brouillon est prêt en quelques secondes. Copiez-le, imprimez-le, faites-le lire à voix haute, ouvrez-le dans Canva ou enregistrez-le sur OneDrive.',
         alt: 'Une fiche d’exercices rédigée par l’assistant IA.',
       },
+      assistantSources: {
+        title: 'Appuyée par des sources fiables',
+        text: 'Chaque brouillon est prêt à l’emploi tel quel. Si vous le souhaitez, ajoutez des liens vers des sites web fiables et adaptés aux enfants, comme la NASA, Britannica et National Geographic, qui l’appuient ; ce qu’ils ne confirment pas est listé pour que vous le vérifiiez.',
+        alt: 'Une fiche avec ses sources issues de sites web fiables et les affirmations à vérifier.',
+      },
       rubric: {
         title: 'Créez des grilles d’évaluation',
         text: 'Partez de zéro ou laissez l’IA rédiger une grille, puis modifiez chaque critère et chaque niveau. Utilisez-la pour corriger les réponses écrites.',

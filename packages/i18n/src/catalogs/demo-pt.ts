@@ -169,6 +169,11 @@ export const demoPt: DemoMessages = {
         text: 'O rascunho fica pronto em segundos. Copie, imprima, ouça em voz alta, abra no Canva ou salve no OneDrive.',
         alt: 'Uma ficha criada pelo assistente de IA.',
       },
+      assistantSources: {
+        title: 'Respaldada por fontes confiáveis',
+        text: 'Cada rascunho está pronto para usar como está. Se quiser, adicione links para sites confiáveis e seguros para crianças, como NASA, Britannica e National Geographic, que o confirmam; o que eles não confirmam aparece numa lista para você verificar.',
+        alt: 'Uma ficha com as fontes de sites confiáveis e as afirmações a verificar.',
+      },
       rubric: {
         title: 'Crie rubricas',
         text: 'Comece uma rubrica do zero ou peça um rascunho à IA, e depois edite cada critério e nível. Use-a para corrigir respostas escritas.',

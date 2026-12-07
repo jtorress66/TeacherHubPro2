@@ -31,7 +31,7 @@ const chapters = [
   { id: 'planning', steps: ['planner', 'planPrint', 'curriculum', 'templates'], hero: 'planner' },
   {
     id: 'assistant',
-    steps: ['assistantForm', 'assistantResult', 'rubric'],
+    steps: ['assistantForm', 'assistantResult', 'assistantSources', 'rubric'],
     hero: 'assistantResult',
   },
   { id: 'presentations', steps: ['presentation', 'presentationExport'], hero: 'presentation' },

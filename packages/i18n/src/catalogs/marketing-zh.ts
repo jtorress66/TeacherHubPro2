@@ -49,6 +49,14 @@ export const marketingZh: MarketingMessages = {
       how3Title: '审阅后使用',
       how3Text:
         '您可以修改任何内容，然后用于教学、布置、评分和分享。在您批准之前，任何内容都不会发送给学生或家庭。',
+      sourcesTitle: '值得信赖的 AI，有来源支持',
+      sources1Title: '有可信来源支持',
+      sources1Text:
+        '只需一键，练习单就会附上支持其内容的可信、适合儿童的网站链接，例如 NASA、大英百科全书、国家地理和可汗学院。',
+      sources2Title: '标出无法证实的内容',
+      sources2Text: '这些网站未能支持的任何陈述都会列出来供您核对。',
+      sources3Title: '最终由您决定',
+      sources3Text: '在您批准之前，任何内容都不会发给学生。',
       whoTitle: '适用对象',
       whoIntro: '课堂教师、在家教育家庭、家教老师以及整个学校。',
       trustTitle: '谨慎处理学生数据',
@@ -75,6 +83,9 @@ export const marketingZh: MarketingMessages = {
         '可以。您可以导入学生名单、发布作业和 Word 文档、将演示文稿以 Google Slides 形式发送，并制作 Google Forms 测验。',
       faq5Q: '我们全校都可以使用吗？',
       faq5A: '可以。学校方案和学区方案可以把教师添加到同一所学校，并提供管理页面和批量导入功能。',
+      faq6Q: '我能相信 AI 写的内容吗？',
+      faq6A:
+        '您可以核实。只需一键，练习单就会附上支持其内容的可信、适合儿童的网站链接，并标出这些网站未能证实的内容。在您批准之前，任何内容都不会发给学生。',
       ctaTitle: '用您自己的班级试一试',
       ctaText: '几分钟内设置好一个班级，让 AI 为您起草下周的内容。',
     },
@@ -467,7 +478,8 @@ export const marketingZh: MarketingMessages = {
         description: '练习题、测验、摘要、活动、幻灯片、游戏和评分建议。',
         intro: 'AI 为您节省起草时间，并把每个决定都留给您。',
         p1Title: 'AI 助手',
-        p1Text: '用您选择的语言生成练习题、测验、主题摘要、活动和教案。',
+        p1Text:
+          '用您选择的语言生成练习题、测验、主题摘要、活动和教案。一键为任何练习单添加可信来源支持。',
         p2Title: '从 PDF 到在线测试',
         p2Text: '上传 PDF 格式的试卷；AI 会将其拆分成题目，您在学生看到之前先进行审阅。',
         p3Title: '评分建议',
@@ -510,7 +522,7 @@ export const marketingZh: MarketingMessages = {
         faq3A: '每位学生一个页面，显示平均分、出勤、缺交作业、时间线和您的私人笔记。',
         faq4Q: '备课助手能做什么？',
         faq4A:
-          '您写一句关于下周的话，它会起草教案、幻灯片、练习题、周五测验和给家长的邮件，在您审核前不会发布任何内容。',
+          '您写一句关于下周的话，它会起草教案、幻灯片、练习题、周五测验和给家长的邮件，在您审核前不会发布任何内容。每份练习单都可以一键添加可信来源支持。',
         metaDescription:
           '班级和学生名单、每日仪表板、学生 360，以及能把一句话变成一周教案和材料的备课助手。',
         metaTitle: '教师友好的工作流程',
@@ -548,6 +560,8 @@ export const marketingZh: MarketingMessages = {
       principle2: 'AI 只会收到任务所需的字段；不需要学生姓名时，不会发送学生姓名。',
       principle3: '提示词、学生作业和个人数据不会写入日志。',
       principle4: 'AI 使用教师选择的语言写作。',
+      principle5:
+        '有来源支持：AI 助手和备课助手生成的练习单可以显示支持其内容的可信、适合儿童的网站链接，并标出这些网站未能证实的任何陈述。',
       governance: '阅读我们的 AI 治理页面',
     },
     useCasesPage: {
