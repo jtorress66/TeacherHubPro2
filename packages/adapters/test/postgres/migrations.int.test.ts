@@ -137,6 +137,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0065_lead_arrivals',
           '0064_generation_sources',
           '0063_outreach_letters',
           '0062_social_posts',
@@ -274,6 +275,7 @@ describe('migrations', () => {
           '0062_social_posts',
           '0063_outreach_letters',
           '0064_generation_sources',
+          '0065_lead_arrivals',
         ],
       },
     });

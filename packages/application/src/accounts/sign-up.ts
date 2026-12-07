@@ -6,6 +6,7 @@ import {
   ok,
   parseEmail,
   requiredText,
+  type Arrival,
   type Email,
   type Result,
 } from '@thp/domain';
@@ -39,6 +40,8 @@ export interface SignUpInput {
   readonly userAgent: string | null;
   /** The invite code from the link the teacher came through, if any. */
   readonly referralCode?: string | null;
+  /** How the teacher first found the website, when their browser kept it. */
+  readonly arrival?: Arrival | null;
 }
 
 export interface SignedIn extends Account {
@@ -101,7 +104,7 @@ export class SignUp {
     if (!account.ok) return account;
     const passwordHash = await this.deps.passwordHasher.hash(password.value);
     await this.deps.credentials.save({ userId: account.value.user.id, passwordHash });
-    await recordSignupLead(this.deps, account.value.user);
+    await recordSignupLead(this.deps, account.value.user, input.arrival ?? null);
     // A failed email does not undo the account: the banner in the app can resend it.
     await this.confirmations.send(account.value.user);
     // A new account has no other sign-in to ask about.

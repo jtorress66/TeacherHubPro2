@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { sessionLifetimeDays } from '@thp/domain';
+import { decodeArrival, sessionLifetimeDays } from '@thp/domain';
 import { createTranslator, defaultLocale } from '@thp/i18n';
 import { getAppContainer } from '../../../../../container.ts';
 import {
@@ -10,6 +10,7 @@ import {
 } from '../../../../../server/cookies.ts';
 import { afterLogInPath, LTI_LINK_COOKIE } from '../../../../../server/lti.ts';
 import { REFERRAL_COOKIE } from '../../../../../server/referral.ts';
+import { ARRIVAL_COOKIE } from '../../../../../server/arrival.ts';
 import {
   confirmSignInPath,
   SIGN_IN_CONFIRM_COOKIE,
@@ -42,6 +43,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       userAgent: request.headers.get('user-agent'),
     },
     referralCode: request.cookies.get(REFERRAL_COOKIE)?.value ?? null,
+    arrival: decodeArrival(request.cookies.get(ARRIVAL_COOKIE)?.value),
   });
   if (!result.ok) return failed(result.error.code);
 
