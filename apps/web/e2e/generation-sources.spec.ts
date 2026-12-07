@@ -47,11 +47,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await page.reload();
       await expect(sources).toBeVisible({ timeout: 1000 });
     }).toPass({ timeout: findWaitMs, intervals: [5000] });
-    // The stand-in finds two pages on the first approved sites, with real links.
+    // The stand-in finds two pages, on Britannica and Khan Academy, with real links.
     await expect(sources.getByRole('link')).toHaveCount(2);
     await expect(sources.getByRole('link').first()).toHaveAttribute(
       'href',
-      /^https:\/\/www\.nasa\.gov\//u,
+      /^https:\/\/www\.britannica\.com\//u,
     );
     await expect(page.getByRole('button', { name: t('sources.add') })).toHaveCount(0);
     expect(await axe(page)).toEqual([]);

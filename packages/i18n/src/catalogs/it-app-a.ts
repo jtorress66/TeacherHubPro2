@@ -252,6 +252,8 @@ export const itAppA = {
     openPresentation: 'Apri le slide {number}',
     openWorksheet: 'Apri la scheda {number}',
     openQuiz: 'Apri il quiz nel registro dei voti',
+    sourcesHint:
+      'Ogni scheda è pronta all’uso. Per vedere siti web affidabili che la confermano, la apra e faccia clic su «Aggiungi fonti (facoltativo)».',
     emailsSent: 'Email inviate: {count}',
     emailsFailed: 'Email non inviate: {count}',
     emailSubject: 'Questa settimana in {className}',

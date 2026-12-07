@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { catalogs } from '@thp/i18n';
+import { catalogs, createTranslator } from '@thp/i18n';
 
 test.describe('home page languages', () => {
   test('/es renders the Spanish title and html lang=es', async ({ page }) => {
@@ -179,5 +179,25 @@ for (const locale of ['en', 'es'] as const) {
         text.factTrial.replace('{days}', '7'),
       );
     });
+  });
+}
+
+for (const locale of ['en', 'es'] as const) {
+  test(`the home page and the AI page say the AI is backed by trusted sources (${locale})`, async ({
+    page,
+  }) => {
+    const t = createTranslator(locale);
+    await page.goto(`/${locale}`);
+    const section = page.getByRole('region', { name: t('marketing.landing.sourcesTitle') });
+    await expect(section).toBeVisible();
+    for (const n of ['1', '2', '3'] as const) {
+      await expect(
+        section.getByRole('heading', { name: t(`marketing.landing.sources${n}Title`) }),
+      ).toBeVisible();
+    }
+    await expect(page.getByText(t('marketing.landing.faq6Q'))).toBeVisible();
+
+    await page.goto(`/${locale}/ai`);
+    await expect(page.getByText(t('marketing.ai.principle5'))).toBeVisible();
   });
 }

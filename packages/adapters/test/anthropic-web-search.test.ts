@@ -167,6 +167,24 @@ describe('AnthropicWebSearchClient', () => {
 });
 
 describe('LocalWebSearchClient', () => {
+  it('prefers the encyclopedia and the lesson site that fit any school topic', async () => {
+    const found = await new LocalWebSearchClient().search({
+      ...request,
+      prompt: 'Topic: Fractions on a number line',
+      allowedDomains: ['nasa.gov', 'noaa.gov', 'britannica.com', 'khanacademy.org'],
+    });
+    expect(found.ok && found.value.citations).toEqual([
+      {
+        url: 'https://www.britannica.com/fractions-on-a-number-line',
+        title: 'Fractions on a number line | Britannica',
+      },
+      {
+        url: 'https://www.khanacademy.org/fractions-on-a-number-line',
+        title: 'Fractions on a number line | Khan Academy',
+      },
+    ]);
+  });
+
   it('cites two pages about the topic on the first allowed sites, for free', async () => {
     const found = await new LocalWebSearchClient().search(request);
     expect(found).toEqual({
@@ -176,14 +194,14 @@ describe('LocalWebSearchClient', () => {
         citations: [
           {
             url: 'https://www.britannica.com/photosynthesis',
-            title: 'Photosynthesis | britannica.com',
+            title: 'Photosynthesis | Britannica',
           },
           { url: 'https://www.nasa.gov/photosynthesis', title: 'Photosynthesis | nasa.gov' },
         ],
         results: [
           {
             url: 'https://www.britannica.com/photosynthesis',
-            title: 'Photosynthesis | britannica.com',
+            title: 'Photosynthesis | Britannica',
           },
           { url: 'https://www.nasa.gov/photosynthesis', title: 'Photosynthesis | nasa.gov' },
         ],

@@ -256,6 +256,15 @@ async function assistant(tour: Tour) {
   await expect(page).not.toHaveURL(/\/jobs\//u);
   await take(tour, 'assistantResult');
 
+  await page.getByRole('button', { name: t('sources.add') }).click();
+  const sources = page.getByRole('region', { name: t('sources.title'), exact: true });
+  await expect(async () => {
+    await page.reload();
+    await expect(sources).toBeVisible({ timeout: 1000 });
+  }).toPass({ ...worker, intervals: [5000] });
+  await scrollTo(page, '.generation-sources');
+  await take(tour, 'assistantSources');
+
   await page.goto(`/${locale}/app/rubrics`);
   const draft = page.getByRole('form', { name: t('rubrics.aiDraft') });
   await draft.getByLabel(t('rubrics.topic')).fill(t('sample.explainPrompt'));

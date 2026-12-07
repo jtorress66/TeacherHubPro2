@@ -249,6 +249,8 @@ export const ptAppA = {
     openPresentation: 'Abrir slides {number}',
     openWorksheet: 'Abrir folha de exercícios {number}',
     openQuiz: 'Abrir o teste no diário de notas',
+    sourcesHint:
+      'Cada ficha está pronta para usar. Para ver sites confiáveis que a confirmam, abra-a e clique em “Adicionar fontes (opcional)”.',
     emailsSent: 'E-mails enviados: {count}',
     emailsFailed: 'E-mails não enviados: {count}',
     emailSubject: 'Esta semana em {className}',

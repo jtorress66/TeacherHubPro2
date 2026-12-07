@@ -90,6 +90,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(
       page.getByRole('link', { name: t('prep.openWorksheet', { number: 2 }) }),
     ).toBeHidden();
+    // Each worksheet is ready as it is; sources are added on its own page, if wanted.
+    await expect(page.getByText(t('prep.sourcesHint'))).toBeVisible();
+    await page.getByRole('link', { name: t('prep.openWorksheet', { number: 1 }) }).click();
+    await expect(page.getByRole('button', { name: t('sources.add') })).toBeVisible();
+    await page.goBack();
     await expect(page.getByTestId('nav-badge')).toBeHidden();
 
     // The weekly plan and the Friday quiz are saved.

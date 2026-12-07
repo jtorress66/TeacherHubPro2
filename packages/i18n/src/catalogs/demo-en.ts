@@ -165,6 +165,11 @@ export const demoEn = {
         text: 'The draft is ready in seconds. Copy it, print it, have it read aloud, open it in Canva or save it to OneDrive.',
         alt: 'A worksheet drafted by the AI assistant.',
       },
+      assistantSources: {
+        title: 'Backed by trusted sources',
+        text: 'Every draft is ready to use as it is. If you want, add links to trusted, child-safe websites such as NASA, Britannica and National Geographic that support it; anything they don’t confirm is listed for you to check.',
+        alt: 'A worksheet with its sources from trusted websites and the statements to check.',
+      },
       rubric: {
         title: 'Build rubrics',
         text: 'Start a rubric from scratch or have the AI draft one, then edit every criterion and level. Use it to grade written answers.',

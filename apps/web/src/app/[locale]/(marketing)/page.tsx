@@ -85,7 +85,8 @@ export async function generateMetadata({
   );
 }
 
-const faqNumbers = ['1', '2', '3', '4', '5'] as const;
+const faqNumbers = ['1', '2', '3', '4', '5', '6'] as const;
+const sourcePoints = ['1', '2', '3'] as const;
 const trustNumbers = ['1', '2', '3'] as const;
 const steps = ['1', '2', '3'] as const;
 
@@ -196,6 +197,19 @@ export default async function HomePage({
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="m-section" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">{t('marketing.landing.sourcesTitle')}</h2>
+        <ul className="m-grid home-trust">
+          {sourcePoints.map((n) => (
+            <li key={n} className="card m-card m-trust">
+              <MarketingArt name={n === '1' ? 'link' : n === '2' ? 'shield' : 'ai_assistant'} />
+              <h3>{t(`marketing.landing.sources${n}Title`)}</h3>
+              <p>{t(`marketing.landing.sources${n}Text`)}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="m-section" aria-labelledby="who-heading">

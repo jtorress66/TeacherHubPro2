@@ -150,6 +150,7 @@ describe('chatFacts', () => {
   it('lists only features the app has', () => {
     expect(productFeatures).toContain('lesson_planner');
     expect(productFeatures).toContain('prep_agent');
+    expect(productFeatures).toContain('trusted_sources');
     expect(productFeatures).not.toContain('sso');
     expect(chatFacts().features).toEqual(productFeatures);
   });

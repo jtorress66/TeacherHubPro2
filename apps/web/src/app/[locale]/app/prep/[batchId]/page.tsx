@@ -106,6 +106,9 @@ function Published({ batch, locale }: { readonly batch: PrepBatch; readonly loca
           </li>
         )}
       </ul>
+      {published.generationIds.length === 0 ? null : (
+        <p className="hint">{t('prep.sourcesHint')}</p>
+      )}
       {batch.parentEmail === null ? null : (
         <p data-testid="prep-emails">
           {t('prep.emailsSent', { count: published.emailsSent })}

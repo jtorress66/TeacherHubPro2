@@ -54,6 +54,15 @@ export const marketingIt: MarketingMessages = {
       how3Title: 'Rivedere e usare',
       how3Text:
         'Modifichi ciò che vuole, poi insegni, assegni, valuti e condivida. Nulla raggiunge studenti o famiglie finché Lei non lo approva.',
+      sourcesTitle: 'Un’IA di cui fidarsi, supportata da fonti',
+      sources1Title: 'Supportata da fonti affidabili',
+      sources1Text:
+        'Con un clic, una scheda riceve link a siti web affidabili e adatti ai bambini, come NASA, Britannica, National Geographic e Khan Academy, che ne confermano i fatti.',
+      sources2Title: 'Segnala ciò che non può confermare',
+      sources2Text:
+        'Ogni affermazione che quei siti non confermano viene elencata perché Lei la controlli.',
+      sources3Title: 'L’ultima parola è Sua',
+      sources3Text: 'Niente arriva agli studenti finché Lei non lo approva.',
       whoTitle: 'Pensato per',
       whoIntro: 'Docenti in classe, famiglie con istruzione parentale, tutor e intere scuole.',
       trustTitle: 'Dati degli studenti, trattati con cura',
@@ -86,6 +95,9 @@ export const marketingIt: MarketingMessages = {
       faq5Q: 'Può usarla tutta la mia scuola?',
       faq5A:
         "Sì. I piani Scuola e Distretto aggiungono i docenti a un'unica scuola, con pagine di amministrazione e importazione in blocco.",
+      faq6Q: 'Posso fidarmi di ciò che scrive l’IA?',
+      faq6A:
+        'Può verificarlo. Con un clic, una scheda viene supportata da link a siti web affidabili e adatti ai bambini che ne confermano i fatti, e ciò che non confermano viene segnalato. Niente arriva agli studenti finché Lei non lo approva.',
       ctaTitle: 'La provi con le Sue classi',
       ctaText:
         "Configuri una classe in pochi minuti e lasci che l'IA prepari la bozza della Sua prossima settimana.",
@@ -532,7 +544,7 @@ export const marketingIt: MarketingMessages = {
         intro: "Un'IA che Le fa risparmiare tempo nelle bozze e lascia a Lei ogni decisione.",
         p1Title: 'Assistente IA',
         p1Text:
-          'Schede di esercizi, quiz, riassunti di argomenti, attività e piani di lezione nella lingua che sceglie.',
+          'Schede di esercizi, quiz, riassunti di argomenti, attività e piani di lezione nella lingua che sceglie. Supporti qualsiasi scheda con fonti affidabili in un clic.',
         p2Title: 'Da PDF a verifica online',
         p2Text:
           "Carichi una verifica in PDF; l'IA la divide in domande che Lei rivede prima che gli studenti le vedano.",
@@ -586,7 +598,7 @@ export const marketingIt: MarketingMessages = {
           'Una pagina per ogni studente con media, presenze, lavori mancanti, una cronologia e le Sue note private.',
         faq4Q: "Cosa fa l'Agente di preparazione?",
         faq4A:
-          "Lei scrive una frase sulla prossima settimana. L'agente prepara piani, diapositive, schede, un quiz del venerdì e un'email per le famiglie, e nulla viene pubblicato prima della Sua revisione.",
+          "Lei scrive una frase sulla prossima settimana. L'agente prepara piani, diapositive, schede, un quiz del venerdì e un'email per le famiglie, e nulla viene pubblicato prima della Sua revisione. Ogni scheda può essere supportata da fonti affidabili in un clic.",
         metaDescription:
           "Classi, elenchi degli studenti, una dashboard giornaliera, Studente 360 e l'Agente di preparazione.",
         metaTitle: 'Flusso di lavoro pensato per i docenti',
@@ -630,6 +642,8 @@ export const marketingIt: MarketingMessages = {
         "All'IA vengono inviati solo i campi necessari a un compito; i nomi degli studenti non vengono inviati quando non servono.",
       principle3: 'Prompt, lavori degli studenti e dati personali non vengono scritti nei log.',
       principle4: "L'IA scrive nella lingua scelta dal docente.",
+      principle5:
+        'Supportata da fonti: le schede dell’Assistente IA e dell’Agente di preparazione possono mostrare link a siti web affidabili e adatti ai bambini che ne confermano i fatti, e segnalare ogni affermazione che quei siti non confermano.',
       governance: "Legga la nostra pagina sulla governance dell'IA",
     },
     useCasesPage: {

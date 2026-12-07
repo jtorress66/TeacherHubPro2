@@ -27,7 +27,7 @@ const drafts = [
   'insight',
   'prep',
 ] as const;
-const principles = ['1', '2', '3', '4'] as const;
+const principles = ['1', '2', '3', '4', '5'] as const;
 
 /** What the AI drafts and the rules it follows. */
 export default async function AiPage(props: LocaleParams) {

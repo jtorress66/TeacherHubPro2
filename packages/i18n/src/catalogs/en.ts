@@ -268,6 +268,8 @@ export const en = {
     openPresentation: 'Open slides {number}',
     openWorksheet: 'Open worksheet {number}',
     openQuiz: 'Open the quiz in the gradebook',
+    sourcesHint:
+      'Each worksheet is ready to use. To list trusted websites that support one, open it and click “Add sources (optional)”.',
     emailsSent: 'Emails sent: {count}',
     emailsFailed: 'Emails not sent: {count}',
     emailSubject: 'This week in {className}',

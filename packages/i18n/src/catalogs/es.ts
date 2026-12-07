@@ -273,6 +273,8 @@ export const es: Messages = {
     openPresentation: 'Abrir diapositivas {number}',
     openWorksheet: 'Abrir hoja de trabajo {number}',
     openQuiz: 'Abrir la prueba en el registro',
+    sourcesHint:
+      'Cada hoja de trabajo está lista para usar. Para ver sitios web confiables que la respaldan, ábrala y haga clic en «Añadir fuentes (opcional)».',
     emailsSent: 'Correos enviados: {count}',
     emailsFailed: 'Correos no enviados: {count}',
     emailSubject: 'Esta semana en {className}',
