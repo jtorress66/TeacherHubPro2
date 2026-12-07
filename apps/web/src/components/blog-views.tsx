@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   blogCategories,
   businessTimeZone,
+  imageCreditParts,
   parseInline,
   readingMinutes,
   type BlogCategory,
@@ -13,6 +14,17 @@ import type { PublishedPostItem } from '@thp/application';
 import { postCoverPath, postPath } from '../server/blog.ts';
 import { Inlines, Markdown } from './markdown.tsx';
 import { PrintButton } from './print-button.tsx';
+
+/**
+ * The cover's credit in the reader's language: "Photo by" or "Image by" (as typed in any
+ * language) in their words, then the person and the photo site; any other credit as typed.
+ */
+function creditLine(typed: string, t: ReturnType<typeof createTranslator>): string {
+  const { kind, credit } = imageCreditParts(typed);
+  return kind === null
+    ? credit
+    : t(kind === 'photo' ? 'blog.credit.photo' : 'blog.credit.image', { credit });
+}
 
 const dateOf = (date: Date | null, locale: Locale): string | null =>
   date === null
@@ -131,7 +143,7 @@ export function BlogArticle(props: {
       {post.coverKey !== null && post.imageCredit !== '' ? (
         <p className="hint blog-credit">
           <Inlines
-            items={parseInline(post.imageCredit, { links: true })}
+            items={parseInline(creditLine(post.imageCredit, t), { links: true })}
             blank={t('assistant.blank')}
           />
         </p>

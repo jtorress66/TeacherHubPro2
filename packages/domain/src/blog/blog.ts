@@ -120,6 +120,35 @@ export function validateBlogTranslation(text: BlogText): Result<BlogText, Valida
 }
 
 /** A cover photo's credit as typed, trimmed and checked. */
+/** "Photo by", "Foto de", "Foto:"… at the start of a credit, in the seven languages. */
+const photoPrefix =
+  /^(?:photo\s+(?:by|courtesy of|de|par)|(?:foto|fotografía|fotografia)\s+(?:por|de|di|da|von|cortesía de)|(?:photo|foto|fotografía|fotografia)\s*[:：]|照片\s*[:：])\s*/iu;
+/** "Image by", "Imagen por", "Bild von"… at the start of a credit, in the seven languages. */
+const imagePrefix =
+  /^(?:(?:image|picture)\s+(?:by|courtesy of|de|par)|(?:imagen|imagem)\s+(?:por|de|cortesía de)|bild\s+von|immagine\s+(?:di|da)|(?:image|picture|imagen|imagem|bild|immagine|credit|crédito|crédit|credito|bildnachweis)\s*[:：]|图片(?:来源)?\s*[:：])\s*/iu;
+/** "from Pixabay", "en [Pixabay](…)", "auf Unsplash"…: the word before the photo site. */
+const creditSource =
+  /\s+(?:from|on|via|de|en|por|sur|von|auf|bei|di|da|su|no|na|来自)\s+(?=\[|pixabay|unsplash|pexels|wikimedia|freepik|canva)/giu;
+
+/**
+ * An image credit as typed, read as a photo or an image credit and the words every language
+ * shares (the person and the photo site), so the page can say "Photo by" or "Imagen por" in the
+ * reader's language. A credit without such words keeps its kind as null and is shown as typed.
+ */
+export function imageCreditParts(text: string): {
+  readonly kind: 'photo' | 'image' | null;
+  readonly credit: string;
+} {
+  const typed = text.trim();
+  const kind = photoPrefix.test(typed) ? 'photo' : imagePrefix.test(typed) ? 'image' : null;
+  if (kind === null) return { kind, credit: typed };
+  const credit = typed
+    .replace(kind === 'photo' ? photoPrefix : imagePrefix, '')
+    .replace(creditSource, ' · ')
+    .trim();
+  return { kind, credit };
+}
+
 export function validateImageCredit(text: string): Result<string, ValidationError> {
   const credit = text.trim();
   if (credit.length > maxImageCreditLength) return invalid('imageCredit', 'too_long');

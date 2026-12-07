@@ -133,6 +133,10 @@ export const blogZh: BlogMessages = {
       assistantDraft: '助手的草稿',
       problem_status: '此版本已发布。',
     },
+    credit: {
+      photo: '照片：{credit}',
+      image: '图片：{credit}',
+    },
     admin: {
       title: '博客文章',
       intro: '为公开博客撰写文章。每个语言版本在您发布前都是草稿。',
@@ -167,7 +171,8 @@ export const blogZh: BlogMessages = {
       coverAltHint: '供使用屏幕阅读器的人使用。',
       kind: '类型',
       imageCredit: '图片来源',
-      imageCreditHint: '以所有语言显示在封面照片下方。链接写法：[Pixabay](https://pixabay.com)。',
+      imageCreditHint:
+        '以“照片：”或“图片：”开头，后面写名字；每种语言会显示自己的说法。链接这样写：[Pixabay](https://pixabay.com)。',
       save: '保存',
       saved: '已保存。',
       publish: '发布',

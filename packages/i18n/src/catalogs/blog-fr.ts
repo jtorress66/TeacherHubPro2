@@ -150,6 +150,10 @@ export const blogFr: BlogMessages = {
       assistantDraft: 'Brouillon de l’assistant',
       problem_status: 'Cette version est déjà publiée.',
     },
+    credit: {
+      photo: 'Photo de {credit}',
+      image: 'Image de {credit}',
+    },
     admin: {
       title: 'Articles du blog',
       intro:
@@ -190,7 +194,7 @@ export const blogFr: BlogMessages = {
       kind: 'Type',
       imageCredit: 'Crédit de l’image',
       imageCreditHint:
-        'Affiché sous la photo de couverture dans toutes les langues. Les liens s’écrivent ainsi : [Pixabay](https://pixabay.com).',
+        'Commencez par « Photo de » ou « Image de » et le nom ; chaque langue affiche ses propres mots. Les liens s’écrivent ainsi : [Pixabay](https://pixabay.com).',
       save: 'Enregistrer',
       saved: 'Enregistré.',
       publish: 'Publier',

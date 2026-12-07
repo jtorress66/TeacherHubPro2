@@ -150,6 +150,10 @@ export const blogDe: BlogMessages = {
       assistantDraft: 'Entwurf des Assistenten',
       problem_status: 'Diese Version ist bereits veröffentlicht.',
     },
+    credit: {
+      photo: 'Foto von {credit}',
+      image: 'Bild von {credit}',
+    },
     admin: {
       title: 'Blogbeiträge',
       intro:
@@ -190,7 +194,7 @@ export const blogDe: BlogMessages = {
       kind: 'Art',
       imageCredit: 'Bildnachweis',
       imageCreditHint:
-        'Wird in jeder Sprache unter dem Titelbild angezeigt. Links schreiben Sie so: [Pixabay](https://pixabay.com).',
+        'Beginnen Sie mit „Foto von“ oder „Bild von“ und dem Namen; jede Sprache zeigt ihre eigenen Wörter. Links schreiben Sie so: [Pixabay](https://pixabay.com).',
       save: 'Speichern',
       saved: 'Gespeichert.',
       publish: 'Veröffentlichen',

@@ -9,6 +9,7 @@ import {
   readingMinutes,
   slugify,
   validateBlogTranslation,
+  imageCreditParts,
   validateImageCredit,
   type BlogTranslation,
 } from '../index.ts';
@@ -115,6 +116,45 @@ describe('kinds of posts', () => {
     expect(blogSection('resource')).toBe('resources');
     expect(isBlogKind('resource')).toBe(true);
     expect(isBlogKind('video')).toBe(false);
+  });
+});
+
+describe('imageCreditParts', () => {
+  it.each([
+    ['Imagen por Ricardo Oliveira', 'image', 'Ricardo Oliveira'],
+    [
+      'Image by Ana from [Pixabay](https://pixabay.com)',
+      'image',
+      'Ana · [Pixabay](https://pixabay.com)',
+    ],
+    ['Photo by Ana Ruiz on Unsplash', 'photo', 'Ana Ruiz · Unsplash'],
+    [
+      'Foto de [Ana](https://pixabay.com/users/ana) en Pixabay',
+      'photo',
+      '[Ana](https://pixabay.com/users/ana) · Pixabay',
+    ],
+    ['Fotografía por Ana Ruiz', 'photo', 'Ana Ruiz'],
+    ['Foto: Ana Ruiz', 'photo', 'Ana Ruiz'],
+    ['Photo de Ana Ruiz sur Pixabay', 'photo', 'Ana Ruiz · Pixabay'],
+    ['Image de Ana Ruiz', 'image', 'Ana Ruiz'],
+    ['Bild von Ana Ruiz auf Pixabay', 'image', 'Ana Ruiz · Pixabay'],
+    ['Immagine di Ana Ruiz da Pixabay', 'image', 'Ana Ruiz · Pixabay'],
+    ['Imagem de Ana Ruiz', 'image', 'Ana Ruiz'],
+    ['图片来源：Ana Ruiz', 'image', 'Ana Ruiz'],
+    ['照片：Ana Ruiz', 'photo', 'Ana Ruiz'],
+  ] as const)('reads "%s" as a %s credit to "%s"', (typed, kind, credit) => {
+    expect(imageCreditParts(typed)).toEqual({ kind, credit });
+  });
+
+  it('keeps a credit with no "photo by" or "image by" as typed', () => {
+    expect(imageCreditParts(' Ricardo Oliveira ')).toEqual({
+      kind: null,
+      credit: 'Ricardo Oliveira',
+    });
+    expect(imageCreditParts('Fotografía Estudio Rivera')).toEqual({
+      kind: null,
+      credit: 'Fotografía Estudio Rivera',
+    });
   });
 });
 
