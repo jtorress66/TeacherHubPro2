@@ -48,11 +48,36 @@ describe('signupLead', () => {
       score: 'medium',
       status: 'new',
       createdAt: now,
+      arrival: null,
     });
+  });
+
+  it('keeps how the teacher first found the website', () => {
+    const arrival = {
+      channel: 'linkedin',
+      site: null,
+      campaign: 'launch',
+      landing: '/en',
+    } as const;
+    const created = signupLead({
+      id: 'l3' as LeadId,
+      name: 'Mia Homan',
+      email: 'mia@longviewschools.org',
+      locale: 'en',
+      now,
+      arrival,
+    });
+    expect(created.ok && created.value.arrival).toEqual(arrival);
   });
 });
 
 describe('createLead', () => {
+  it('keeps how a chat or contact lead first found the website, or nothing when unknown', () => {
+    const arrival = { channel: 'google', site: null, campaign: null, landing: '/es' } as const;
+    expect(lead({ arrival }).ok && lead({ arrival })).toMatchObject({ value: { arrival } });
+    expect(lead().ok && lead()).toMatchObject({ value: { arrival: null } });
+  });
+
   it('keeps a trimmed lead with a normalised email and its score', () => {
     const created = lead();
     expect(created.ok && created.value).toMatchObject({

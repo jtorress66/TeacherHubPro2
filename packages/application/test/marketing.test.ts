@@ -166,6 +166,15 @@ describe('leads', () => {
     page: '/en/contact',
   };
 
+  it('keeps how a contact or chat lead first found the website', async () => {
+    const world = marketingWorld();
+    const arrival = { channel: 'google', site: null, campaign: null, landing: '/en' } as const;
+    expect(valueOf(await new CaptureLead(world).execute({ ...input, arrival })).arrival).toEqual(
+      arrival,
+    );
+    expect(valueOf(await new CaptureLead(world).execute(input)).arrival).toBeNull();
+  });
+
   it('emails the team about every contact form message, whatever its priority', async () => {
     const world = marketingWorld();
     const high = valueOf(await new CaptureLead(world).execute(input));

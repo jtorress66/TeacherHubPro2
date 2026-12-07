@@ -1,14 +1,16 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { leadStatuses, type LeadId, type LeadStatus } from '@thp/domain';
+import { decodeArrival, leadStatuses, type LeadId, type LeadStatus } from '@thp/domain';
 import { isLocale, type Locale } from '@thp/i18n';
 import { callerAddress, throttle } from './limits.ts';
 import type { SubmittedValues } from '../../server/form-values.ts';
 import { getAppContainer } from '../../container.ts';
 import { rejectedForm } from '../../server/error-messages.ts';
 import { requireUser } from './auth.ts';
+import { ARRIVAL_COOKIE } from '../../server/arrival.ts';
 
 export interface LeadFormState {
   /** What the teacher sent, when it was refused, so the form shows it again. */
@@ -51,6 +53,7 @@ export async function captureLeadAction(
     message: optional(data, 'message'),
     locale,
     page: optional(data, 'page'),
+    arrival: decodeArrival((await cookies()).get(ARRIVAL_COOKIE)?.value),
   });
   if (!captured.ok) return rejectedForm(captured.error, locale, data);
   return { sent: true };

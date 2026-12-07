@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { decodeArrival } from '@thp/domain';
 import { createTranslator, isLocale, type Locale } from '@thp/i18n';
 import { submittedValues, type SubmittedValues } from '../../server/form-values.ts';
 import { getAppContainer } from '../../container.ts';
@@ -18,6 +19,7 @@ import {
 } from '../../server/forms.ts';
 import { afterLogInPath, LTI_LINK_COOKIE } from '../../server/lti.ts';
 import { REFERRAL_COOKIE } from '../../server/referral.ts';
+import { ARRIVAL_COOKIE } from '../../server/arrival.ts';
 import {
   safeNextPath,
   SIGN_IN_CONFIRM_COOKIE,
@@ -69,6 +71,7 @@ export async function signUpAction(_state: FormState, data: FormData): Promise<F
     defaultSchoolName: createTranslator(locale)('defaults.schoolName'),
     userAgent: (await signInBrowser()).userAgent,
     referralCode: (await cookies()).get(REFERRAL_COOKIE)?.value ?? null,
+    arrival: decodeArrival((await cookies()).get(ARRIVAL_COOKIE)?.value),
   });
   if (!result.ok) return rejectedForm(result.error, locale, data);
   await setSessionCookie(result.value.sessionToken);

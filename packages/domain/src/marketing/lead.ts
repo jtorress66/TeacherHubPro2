@@ -1,5 +1,6 @@
 import { parseEmail, type Email } from '../shared/email.ts';
 import type { LeadId } from '../shared/ids.ts';
+import type { Arrival } from './arrival.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 
@@ -53,6 +54,8 @@ export interface Lead {
   readonly score: LeadScore;
   readonly status: LeadStatus;
   readonly createdAt: Date;
+  /** How they first found the website, when their browser kept it. */
+  readonly arrival: Arrival | null;
 }
 
 export interface LeadInput {
@@ -68,6 +71,7 @@ export interface LeadInput {
   readonly locale: string;
   readonly page: string | null;
   readonly now: Date;
+  readonly arrival?: Arrival | null;
 }
 
 const highRoles: readonly string[] = ['district', 'school_admin', 'principal'];
@@ -122,6 +126,7 @@ export function createLead(input: LeadInput): Result<Lead, ValidationError> {
     score: scoreLead({ role: role.value, interest: interest.value, email: email.value }),
     status: 'new',
     createdAt: input.now,
+    arrival: input.arrival ?? null,
   });
 }
 
@@ -132,6 +137,7 @@ export function signupLead(input: {
   readonly email: string;
   readonly locale: string;
   readonly now: Date;
+  readonly arrival?: Arrival | null;
 }): Result<Lead, ValidationError> {
   return createLead({
     ...input,

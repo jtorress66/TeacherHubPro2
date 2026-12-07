@@ -35,6 +35,18 @@ describe('SignInWithGoogle', () => {
     ]);
   });
 
+  it('keeps how a new Google user first found the website with their sign-up lead', async () => {
+    const world = makeWorld();
+    const arrival = {
+      channel: 'linkedin',
+      site: null,
+      campaign: 'launch',
+      landing: '/es',
+    } as const;
+    await new SignInWithGoogle(world).execute({ ...input(), arrival });
+    expect((await world.leads.search({ limit: 10 }))[0]?.arrival).toEqual(arrival);
+  });
+
   it('signs an existing user with the same verified email into the same account', async () => {
     const world = makeWorld();
     const existing = await signedUp(world, googleProfile.email);

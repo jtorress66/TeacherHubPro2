@@ -1,4 +1,4 @@
-import { confirmEmail, ok, type Result } from '@thp/domain';
+import { confirmEmail, ok, type Arrival, type Result } from '@thp/domain';
 import type { BlockedDomainRepository, GoogleIdentity, GoogleProfile } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { recordSignupLead, type SignupLeadDeps } from '../marketing/leads.ts';
@@ -25,6 +25,8 @@ export interface GoogleSignInInput {
   readonly browser: SignInBrowser;
   /** The invite code from the link the teacher came through; used only for a new account. */
   readonly referralCode?: string | null;
+  /** How the teacher first found the website, when their browser kept it. */
+  readonly arrival?: Arrival | null;
 }
 
 export interface GoogleSignedIn extends Account {
@@ -88,7 +90,7 @@ export class SignInWithGoogle {
       emailConfirmedAt: this.deps.clock.now(),
       referralCode: input.referralCode,
     });
-    if (account.ok) await recordSignupLead(this.deps, account.value.user);
+    if (account.ok) await recordSignupLead(this.deps, account.value.user, input.arrival ?? null);
     return account;
   }
 }

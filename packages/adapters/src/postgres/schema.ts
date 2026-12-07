@@ -499,6 +499,10 @@ export interface LeadsTable {
   score: string;
   status: string;
   received_at: Date;
+  arrival_channel: string | null;
+  arrival_site: string | null;
+  arrival_campaign: string | null;
+  arrival_landing: string | null;
 }
 
 export interface ChatSessionsTable {

@@ -101,6 +101,20 @@ export function marketingContract(name: string, make: () => MarketingStores): vo
       expect(await leads.countByScore()).toEqual({ high: 1, medium: 1, low: 0 });
     });
 
+    it('keeps how a lead first found the website, and that it is unknown', async () => {
+      const { leads } = make();
+      const arrival = {
+        channel: 'other_site',
+        site: 'edutopia.org',
+        campaign: 'fall',
+        landing: '/es/pricing',
+      } as const;
+      await leads.save(aLead('lead-a', { arrival }));
+      await leads.save(aLead('lead-b'));
+      expect((await leads.findById('lead-a' as LeadId))?.arrival).toEqual(arrival);
+      expect((await leads.findById('lead-b' as LeadId))?.arrival).toBeNull();
+    });
+
     it('lists the leads that came in since a time, oldest first', async () => {
       const { leads } = make();
       await leads.save(aLead('lead-new', { now: new Date('2026-11-05T00:00:00Z') }));

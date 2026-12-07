@@ -2,6 +2,7 @@ import {
   createLead,
   signupLead,
   ok,
+  type Arrival,
   type Lead,
   type LeadId,
   type LeadScore,
@@ -50,6 +51,8 @@ export class CaptureLead {
     message: string | null;
     locale: string;
     page: string | null;
+    /** How they first found the website, when their browser kept it. */
+    arrival?: Arrival | null;
   }): Promise<Result<Lead, UseCaseError>> {
     const lead = createLead({
       ...input,
@@ -118,13 +121,18 @@ export interface SignupLeadDeps {
 }
 
 /** Keeps a teacher who just made an account as a sign-up lead, for the team to follow up. */
-export async function recordSignupLead(deps: SignupLeadDeps, user: User): Promise<void> {
+export async function recordSignupLead(
+  deps: SignupLeadDeps,
+  user: User,
+  arrival: Arrival | null = null,
+): Promise<void> {
   const lead = signupLead({
     id: deps.ids.next() as LeadId,
     name: user.name,
     email: user.email,
     locale: user.language,
     now: deps.clock.now(),
+    arrival,
   });
   if (lead.ok) await deps.leads.save(lead.value);
 }

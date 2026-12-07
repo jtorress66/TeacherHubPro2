@@ -5,12 +5,13 @@ import {
   leadSources,
   leadStatuses,
   quoteIsWaiting,
+  type Arrival,
   type LeadScore,
   type LeadSource,
   type Lead,
   type LeadStatus,
 } from '@thp/domain';
-import { createTranslator } from '@thp/i18n';
+import { createTranslator, type Translate } from '@thp/i18n';
 import { LeadOutreach } from '../../../../../components/lead-outreach.tsx';
 import { SeoRefreshProgress } from '../../../../../components/seo-forms.tsx';
 import { SuperAdminNav } from '../../../../../components/super-admin-nav.tsx';
@@ -43,6 +44,22 @@ const pick = <T extends string>(list: readonly T[], value: string | undefined) =
  * Leads from the website chat, the contact form and new accounts, for super admins: the
  * automatic emails' switch, stats, search and status.
  */
+/** "Found us through: LinkedIn · campaign "launch" · first page /en/pricing". */
+function arrivalLine(arrival: Arrival, t: Translate): string {
+  const channel = t(`marketing.leads.channel_${arrival.channel}`);
+  return [
+    t('marketing.leads.foundVia', {
+      channel: arrival.site === null ? channel : `${channel} (${arrival.site})`,
+    }),
+    arrival.campaign === null
+      ? null
+      : t('marketing.leads.arrivalCampaign', { name: arrival.campaign }),
+    t('marketing.leads.arrivalPage', { page: arrival.landing }),
+  ]
+    .filter((part) => part !== null)
+    .join(' · ');
+}
+
 export default async function LeadsPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
@@ -175,6 +192,11 @@ export default async function LeadsPage(props: Props) {
                 ) : null}
                 {t(`marketing.leads.source_${lead.source}`)} · {lead.role} · {lead.interest} ·{' '}
                 {t('marketing.leads.received')} {day.format(lead.createdAt)}
+              </p>
+              <p className="hint" data-testid="lead-arrival">
+                {lead.arrival === null
+                  ? t('marketing.leads.foundUnknown')
+                  : arrivalLine(lead.arrival, t)}
               </p>
               {lead.message === null ? null : <p>{lead.message}</p>}
               <form action={updateLeadStatusAction} className="inline-form">

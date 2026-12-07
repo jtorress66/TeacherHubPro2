@@ -42,6 +42,19 @@ describe('SignUp', () => {
     });
   });
 
+  it('keeps with the sign-up lead how the teacher first found the website', async () => {
+    const world = makeWorld();
+    const arrival = {
+      channel: 'linkedin',
+      site: null,
+      campaign: 'launch',
+      landing: '/es',
+    } as const;
+    await new SignUp(world).execute({ ...signUpInput(), arrival });
+    const leads = await world.leads.search({ limit: 10 });
+    expect(leads[0]?.arrival).toEqual(arrival);
+  });
+
   it('uses the language of the page the teacher signed up on', async () => {
     const { user } = await signedUp(makeWorld());
     expect(user.language).toBe('es');

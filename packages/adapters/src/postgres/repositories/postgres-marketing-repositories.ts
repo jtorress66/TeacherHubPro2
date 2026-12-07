@@ -1,8 +1,11 @@
 import type { Kysely, Selectable } from 'kysely';
 import {
+  arrivalChannels,
   leadScores,
   leadSources,
   followUpKinds,
+  type Arrival,
+  type ArrivalChannel,
   type FollowUpKind,
   type SentFollowUp,
   type ChatSession,
@@ -28,6 +31,17 @@ import type {
 import { oneOf } from '../mappers/columns.ts';
 import type { ChatSessionsTable, ChatTurnsTable, Database, LeadsTable } from '../schema.ts';
 
+/** The lead's arrival, or null when it came in before arrivals were kept or none was known. */
+function arrivalFromRow(row: Selectable<LeadsTable>): Arrival | null {
+  if (row.arrival_channel === null || row.arrival_landing === null) return null;
+  return {
+    channel: oneOf<ArrivalChannel>(arrivalChannels, row.arrival_channel, 'leads.arrival_channel'),
+    site: row.arrival_site,
+    campaign: row.arrival_campaign,
+    landing: row.arrival_landing,
+  };
+}
+
 const leadFromRow = (row: Selectable<LeadsTable>): Lead => ({
   id: row.id as LeadId,
   name: row.name,
@@ -43,6 +57,7 @@ const leadFromRow = (row: Selectable<LeadsTable>): Lead => ({
   score: oneOf<LeadScore>(leadScores, row.score, 'leads.score'),
   status: oneOf<LeadStatus>(['new', 'contacted', 'closed'], row.status, 'leads.status'),
   createdAt: row.received_at,
+  arrival: arrivalFromRow(row),
 });
 
 export class PostgresLeadRepository implements LeadRepository {
@@ -64,6 +79,10 @@ export class PostgresLeadRepository implements LeadRepository {
       score: lead.score,
       status: lead.status,
       received_at: lead.createdAt,
+      arrival_channel: lead.arrival?.channel ?? null,
+      arrival_site: lead.arrival?.site ?? null,
+      arrival_campaign: lead.arrival?.campaign ?? null,
+      arrival_landing: lead.arrival?.landing ?? null,
     };
     await this.db
       .insertInto('leads')

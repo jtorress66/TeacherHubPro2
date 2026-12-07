@@ -22,6 +22,7 @@ const lead = (overrides: Partial<Lead> = {}): Lead => ({
   score: 'high',
   status: 'new',
   createdAt: daysAgo(4),
+  arrival: null,
   ...overrides,
 });
 
