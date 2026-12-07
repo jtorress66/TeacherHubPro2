@@ -105,3 +105,4 @@ export {
   reviewOutreach,
 } from './outreach-writer/outreach-writer.ts';
 export * from './outreach-writer/outreach-scorecard.ts';
+export { SourceAgent, sourceSystemPrompt } from './source-finder/source-finder.ts';

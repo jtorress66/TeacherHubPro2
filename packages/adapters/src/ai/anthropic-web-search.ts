@@ -1,0 +1,79 @@
+import Anthropic from '@anthropic-ai/sdk';
+import { err, ok, type Result } from '@thp/domain';
+import type {
+  LlmError,
+  WebCitation,
+  WebSearchClient,
+  WebSearchRequest,
+  WebSearchResponse,
+} from '@thp/ports';
+import { defaultClaudeModel, type AnthropicConfig } from './anthropic-llm-client.ts';
+
+/**
+ * Claude with Anthropic's web search tool, limited to the allowed sites and a number of
+ * searches. The citations are the pages the tool returned that Claude cited, so a link is never
+ * made up. Nothing is logged.
+ */
+export class AnthropicWebSearchClient implements WebSearchClient {
+  private readonly client: Anthropic;
+  private readonly model: string;
+
+  constructor(config: AnthropicConfig) {
+    this.client = new Anthropic({
+      apiKey: config.apiKey,
+      timeout: config.timeoutMs ?? 120_000,
+      maxRetries: config.maxRetries ?? 2,
+      ...(config.baseURL === undefined ? {} : { baseURL: config.baseURL }),
+    });
+    this.model = config.model ?? defaultClaudeModel;
+  }
+
+  async search(request: WebSearchRequest): Promise<Result<WebSearchResponse, LlmError>> {
+    try {
+      const response = await this.client.beta.messages.create({
+        model: this.model,
+        max_tokens: request.maxTokens,
+        system: request.system,
+        messages: [{ role: 'user', content: request.prompt }],
+        tools: [
+          {
+            type: 'web_search_20260209',
+            name: 'web_search',
+            allowed_domains: [...request.allowedDomains],
+            max_uses: request.maxSearches,
+          },
+        ],
+      });
+      if (response.stop_reason === 'refusal') return err({ code: 'refused' });
+      const citations: WebCitation[] = [];
+      const text: string[] = [];
+      for (const block of response.content) {
+        if (block.type !== 'text') continue;
+        text.push(block.text);
+        for (const citation of block.citations ?? []) {
+          if (citation.type === 'web_search_result_location') {
+            citations.push({ url: citation.url, title: citation.title ?? '' });
+          }
+        }
+      }
+      const usage = response.usage;
+      return ok({
+        text: text.join(''),
+        citations,
+        searches: usage.server_tool_use?.web_search_requests ?? 0,
+        stopReason: response.stop_reason === 'max_tokens' ? 'max_tokens' : 'end',
+        usage: {
+          inputTokens: usage.input_tokens,
+          outputTokens: usage.output_tokens,
+          cacheReadTokens: usage.cache_read_input_tokens ?? 0,
+          cacheWriteTokens: usage.cache_creation_input_tokens ?? 0,
+        },
+      });
+    } catch (error) {
+      if (error instanceof Anthropic.RateLimitError) return err({ code: 'rate_limited' });
+      const status: unknown = error instanceof Anthropic.APIError ? error.status : undefined;
+      const retryable = typeof status !== 'number' || status >= 500 || [408, 409].includes(status);
+      return err({ code: retryable ? 'unavailable' : 'invalid_request' });
+    }
+  }
+}

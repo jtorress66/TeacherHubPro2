@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { GenerationId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { CopyButton } from '../../../../../components/assistant-forms.tsx';
+import { GenerationSourcesCard } from '../../../../../components/generation-sources.tsx';
 import { OpenInCanvaForm } from '../../../../../components/canva-forms.tsx';
 import { SaveToOneDriveForm } from '../../../../../components/microsoft-forms.tsx';
 import { ListenButton } from '../../../../../components/listen-button.tsx';
@@ -13,7 +14,10 @@ import { deleteGenerationAction } from '../../../../_lib/assistant-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 
-type Props = LocaleParams & { readonly params: Promise<{ locale: string; generationId: string }> };
+type Props = LocaleParams & {
+  readonly params: Promise<{ locale: string; generationId: string }>;
+  readonly searchParams: Promise<{ sources?: string }>;
+};
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
 
@@ -30,6 +34,11 @@ export default async function GenerationPage(props: Props) {
   });
   if (!found.ok) notFound();
   const generation = found.value;
+  const sources = await app.getGenerationSources.execute({
+    actor: user,
+    generationId: generation.id,
+  });
+  const { sources: asked } = await props.searchParams;
   const assistant = `/${locale}/app/assistant`;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 
@@ -62,6 +71,15 @@ export default async function GenerationPage(props: Props) {
       <article className="card generated" lang={generation.language}>
         <Markdown source={generation.content} locale={locale} />
       </article>
+      {sources.ok ? (
+        <GenerationSourcesCard
+          generationId={generation.id}
+          record={sources.value.record}
+          left={sources.value.left}
+          limitReached={asked === 'limit'}
+          locale={locale}
+        />
+      ) : null}
       {app.canva === null ? null : (
         <section className="card stack" aria-labelledby="generation-canva-heading">
           <h2 id="generation-canva-heading">{t('canva.title')}</h2>

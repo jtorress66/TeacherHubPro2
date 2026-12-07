@@ -1422,6 +1422,19 @@ export const en = {
     level_intermediate: 'Middle school',
     level_high: 'High school',
   },
+  sources: {
+    ready: '✅ Ready to use as it is.',
+    add: 'Add sources (optional)',
+    hint: 'Adds links to trusted websites that support this content. {left} of {total} left this month; sources found before for the same topic are free.',
+    finding: 'Looking for trusted sources… This takes about a minute.',
+    title: 'Sources',
+    intro: 'Trusted websites that support this content.',
+    unconfirmedTitle: 'Not confirmed, please check',
+    none: 'No trusted website was found for this content.',
+    failed: 'Sources could not be found right now. You can try again.',
+    tryAgain: 'Try again',
+    limit: 'You have used this month’s {total} source searches. They come back on the 1st.',
+  },
   assistant: {
     prefilled:
       'Filled in from your standards coverage. Check it and change anything you like, then press “Write it”.',
@@ -2746,6 +2759,7 @@ export const en = {
     email_unconfirmed:
       'Confirm your email to use the AI tools. Use Resend in the banner at the top of the page if you need a new link.',
     resend_limit: 'You can resend the email up to 5 times a day. Please try again tomorrow.',
+    sources_limit: 'You have used this month’s source searches. They come back on the 1st.',
     name_mismatch: 'The name does not match. Type the school’s name exactly as shown.',
     ai_off_for_school:
       'Your school has turned off AI features. Ask your school admin if you need them.',

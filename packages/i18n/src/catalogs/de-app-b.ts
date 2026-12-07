@@ -64,7 +64,8 @@ export const deAppB = {
       'Dieses PDF konnte nicht geöffnet werden. Prüfen Sie, ob es passwortgeschützt ist.',
     failed_course_system_refused:
       'Ihr Kurssystem hat TeacherHubPro nicht erlaubt, Noten an diesen Kurs zu senden. Bitten Sie das IT-Team Ihrer Schule, Assignment and Grade Services (AGS) für TeacherHubPro einzuschalten.',
-    failed_over_budget: 'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
+    failed_over_budget:
+      'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
     failed_course_system_unavailable:
       'Ihr Kurssystem hat nicht geantwortet. Bitte versuchen Sie es erneut.',
     tryAgain: 'Erneut versuchen',
@@ -155,6 +156,20 @@ export const deAppB = {
     pr_social_studies: 'Gesellschaftskunde',
     level_intermediate: 'Mittelstufe',
     level_high: 'Oberstufe',
+  },
+  sources: {
+    ready: '✅ So wie es ist einsatzbereit.',
+    add: 'Quellen hinzufügen (optional)',
+    hint: 'Fügt Links zu vertrauenswürdigen Websites hinzu, die diesen Inhalt stützen. Noch {left} von {total} in diesem Monat; schon gefundene Quellen zum selben Thema sind kostenlos.',
+    finding: 'Vertrauenswürdige Quellen werden gesucht… Das dauert etwa eine Minute.',
+    title: 'Quellen',
+    intro: 'Vertrauenswürdige Websites, die diesen Inhalt stützen.',
+    unconfirmedTitle: 'Nicht bestätigt, bitte prüfen',
+    none: 'Für diesen Inhalt wurde keine vertrauenswürdige Website gefunden.',
+    failed: 'Quellen konnten gerade nicht gefunden werden. Sie können es erneut versuchen.',
+    tryAgain: 'Erneut versuchen',
+    limit:
+      'Sie haben die {total} Quellensuchen dieses Monats genutzt. Sie stehen ab dem 1. wieder zur Verfügung.',
   },
   assistant: {
     prefilled:
@@ -1406,7 +1421,8 @@ export const deAppB = {
   },
   errors: {
     nothing_to_explain: 'Jede Karte hat bereits eine Erklärung.',
-    over_budget: 'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
+    over_budget:
+      'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
     sample_school:
       'In Ihrer kostenlosen Testphase verfügbar. Eine Beispielschule sendet keine E-Mails, nimmt keine Zahlungen an und verbindet keine anderen Apps.',
     sample_ai_used_up:
@@ -1515,6 +1531,8 @@ export const deAppB = {
       'Bestätigen Sie Ihre E-Mail, um die KI-Werkzeuge zu nutzen. Mit „Erneut senden“ im Hinweis oben auf der Seite erhalten Sie bei Bedarf einen neuen Link.',
     resend_limit:
       'Sie können die E-Mail bis zu 5-mal am Tag erneut senden. Bitte versuchen Sie es morgen wieder.',
+    sources_limit:
+      'Sie haben die Quellensuchen dieses Monats genutzt. Sie stehen ab dem 1. wieder zur Verfügung.',
     name_mismatch:
       'Der Name stimmt nicht überein. Geben Sie den Namen der Schule genau wie angezeigt ein.',
     ai_off_for_school:

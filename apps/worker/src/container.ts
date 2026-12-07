@@ -34,6 +34,8 @@ import {
   PostgresJobQueue,
   ResendMailer,
   ResendReceivedMailReader,
+  AnthropicWebSearchClient,
+  LocalWebSearchClient,
   SystemClock,
   UuidIdGenerator,
 } from '@thp/adapters';
@@ -60,6 +62,7 @@ import {
   InboxReplyAgent,
   SocialAgent,
   OutreachAgent,
+  SourceAgent,
   ResourceTopicAgent,
   ResourceWriterAgent,
   BlogTranslationAgent,
@@ -105,6 +108,7 @@ import {
   ScheduleSocialPosts,
   SocialPostsHandler,
   OutreachLetterHandler,
+  GenerationSourcesHandler,
   BlogTranslateHandler,
   CollectSeoData,
   SeoCollectHandler,
@@ -119,6 +123,7 @@ import type {
   Mailer,
   MailTemplates,
   ReceivedMailReader,
+  WebSearchClient,
   SearchPerformanceSource,
   PageSpeedSource,
   SiteReader,
@@ -167,6 +172,15 @@ function llmClient(config: LlmConfig): LlmClient {
   const claude = claudeClient(config);
   return new UsageReportingLlmClient(claude, (usage) => {
     process.stdout.write(`${formatUsage(usage)}\n`);
+  });
+}
+
+/** Web search for "Add sources": Claude's search tool, or a free stand-in with the local model. */
+function webSearchClient(config: LlmConfig): WebSearchClient {
+  if (config.provider === 'local') return new LocalWebSearchClient();
+  return new AnthropicWebSearchClient({
+    apiKey: config.apiKey,
+    ...(config.model === null ? {} : { model: config.model }),
   });
 }
 
@@ -365,6 +379,12 @@ export function createJobRunner(
     new SnippetFixesHandler(snippetDeps),
     inboxHandler,
     new SocialPostsHandler(socialDeps),
+    // "Add sources" on AI Assistant content: trusted sites only, on the teacher's request.
+    new GenerationSourcesHandler({
+      ...repos,
+      clock,
+      sourceFinder: new SourceAgent(webSearchClient(llm)),
+    }),
     // Outreach letters to leads, on the founder's request (about 1 cent each).
     new OutreachLetterHandler({
       ...repos,

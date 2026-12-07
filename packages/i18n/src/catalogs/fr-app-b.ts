@@ -63,7 +63,8 @@ export const frAppB = {
       "Ce PDF n'a pas pu être ouvert. Vérifiez qu'il n'est pas protégé par un mot de passe.",
     failed_course_system_refused:
       'Votre plateforme de cours n’a pas permis à TeacherHubPro d’envoyer les notes à ce cours. Demandez à l’équipe informatique de votre établissement d’activer Assignment and Grade Services (AGS) pour TeacherHubPro.',
-    failed_over_budget: 'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
+    failed_over_budget:
+      'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
     failed_course_system_unavailable:
       'Votre plateforme de cours n’a pas répondu. Veuillez réessayer.',
     tryAgain: 'Réessayer',
@@ -154,6 +155,20 @@ export const frAppB = {
     pr_social_studies: 'Sciences sociales',
     level_intermediate: 'Collège',
     level_high: 'Lycée',
+  },
+  sources: {
+    ready: '✅ Prêt à l’emploi tel quel.',
+    add: 'Ajouter des sources (facultatif)',
+    hint: 'Ajoute des liens vers des sites fiables qui appuient ce contenu. Il vous en reste {left} sur {total} ce mois-ci ; les sources déjà trouvées pour le même sujet sont gratuites.',
+    finding: 'Recherche de sources fiables… Cela prend environ une minute.',
+    title: 'Sources',
+    intro: 'Des sites fiables qui appuient ce contenu.',
+    unconfirmedTitle: 'Non confirmé, à vérifier',
+    none: 'Aucun site fiable n’a été trouvé pour ce contenu.',
+    failed: 'Impossible de trouver des sources pour le moment. Vous pouvez réessayer.',
+    tryAgain: 'Réessayer',
+    limit:
+      'Vous avez utilisé les {total} recherches de sources de ce mois. Elles reviennent le 1er.',
   },
   assistant: {
     prefilled:
@@ -1407,7 +1422,8 @@ export const frAppB = {
   },
   errors: {
     nothing_to_explain: 'Toutes les cartes ont déjà une explication.',
-    over_budget: 'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
+    over_budget:
+      'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
     sample_school:
       'Disponible dans votre essai gratuit. Une école d’exemple n’envoie pas d’e-mails, ne prend pas de paiements et ne se connecte pas à d’autres applications.',
     sample_ai_used_up:
@@ -1511,6 +1527,8 @@ export const frAppB = {
       "Confirmez votre e-mail pour utiliser les outils d'IA. Utilisez Renvoyer dans le bandeau en haut de la page si vous avez besoin d'un nouveau lien.",
     resend_limit:
       "Vous pouvez renvoyer l'e-mail jusqu'à 5 fois par jour. Veuillez réessayer demain.",
+    sources_limit:
+      'Vous avez utilisé les recherches de sources de ce mois. Elles reviennent le 1er.',
     name_mismatch:
       'Le nom ne correspond pas. Saisissez le nom de l’école exactement comme il est affiché.',
     ai_off_for_school:

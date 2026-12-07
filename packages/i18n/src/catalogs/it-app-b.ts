@@ -62,7 +62,8 @@ export const itAppB = {
       'Non è stato possibile aprire questo PDF. Verifichi che non sia protetto da password.',
     failed_course_system_refused:
       'La tua piattaforma dei corsi non ha permesso a TeacherHubPro di inviare i voti a questo corso. Chiedi al team informatico della tua scuola di attivare Assignment and Grade Services (AGS) per TeacherHubPro.',
-    failed_over_budget: 'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
+    failed_over_budget:
+      'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
     failed_course_system_unavailable: 'La tua piattaforma dei corsi non ha risposto. Riprova.',
     tryAgain: 'Riprova',
     open: 'Apri la bozza',
@@ -152,6 +153,19 @@ export const itAppB = {
     pr_social_studies: 'Studi sociali',
     level_intermediate: 'Scuola media',
     level_high: 'Scuola superiore',
+  },
+  sources: {
+    ready: '✅ Pronto all’uso così com’è.',
+    add: 'Aggiungi fonti (facoltativo)',
+    hint: 'Aggiunge link a siti affidabili che supportano questo contenuto. Ne restano {left} su {total} questo mese; le fonti già trovate per lo stesso argomento sono gratuite.',
+    finding: 'Ricerca di fonti affidabili… Ci vuole circa un minuto.',
+    title: 'Fonti',
+    intro: 'Siti affidabili che supportano questo contenuto.',
+    unconfirmedTitle: 'Non confermato, da verificare',
+    none: 'Non è stato trovato nessun sito affidabile per questo contenuto.',
+    failed: 'Non è stato possibile trovare fonti ora. Puoi riprovare.',
+    tryAgain: 'Riprova',
+    limit: 'Hai usato le {total} ricerche di fonti di questo mese. Tornano il giorno 1.',
   },
   assistant: {
     prefilled:
@@ -1394,7 +1408,8 @@ export const itAppB = {
   },
   errors: {
     nothing_to_explain: 'Ogni scheda ha già una spiegazione.',
-    over_budget: 'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
+    over_budget:
+      'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
     sample_school:
       'Disponibile nella tua prova gratuita. Una scuola di esempio non invia e-mail, non accetta pagamenti e non si collega ad altre app.',
     sample_ai_used_up:
@@ -1494,6 +1509,7 @@ export const itAppB = {
     email_unconfirmed:
       'Confermi la Sua email per usare gli strumenti di IA. Usi Invia di nuovo nel banner in cima alla pagina se le serve un nuovo link.',
     resend_limit: "Può inviare di nuovo l'email fino a 5 volte al giorno. Riprovi domani.",
+    sources_limit: 'Hai usato le ricerche di fonti di questo mese. Tornano il giorno 1.',
     name_mismatch: 'Il nome non corrisponde. Scrivi il nome della scuola esattamente come appare.',
     ai_off_for_school:
       'La tua scuola ha spento le funzioni dell’IA. Se ti servono, chiedi all’amministratore della scuola.',

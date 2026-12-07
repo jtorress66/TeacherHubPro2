@@ -70,7 +70,8 @@ export type ApplicationErrorCode =
   | 'sample_school'
   | 'over_budget'
   | 'sample_ai_used_up'
-  | 'sample_schools_full';
+  | 'sample_schools_full'
+  | 'sources_limit';
 
 /**
  * What a use case can report: a broken validation rule (with its field) or an application-level

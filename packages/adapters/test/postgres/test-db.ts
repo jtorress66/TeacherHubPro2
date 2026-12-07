@@ -98,6 +98,8 @@ const tables = [
   'student_links',
   'assignment_attachments',
   'classroom_connections',
+  'generation_sources',
+  'source_cache',
   'ai_generations',
   'presentations',
   'sub_packets',

@@ -233,6 +233,12 @@ export {
   type GenerationJobResult,
 } from './assistant/assistant.ts';
 export {
+  GenerationSourcesHandler,
+  GetGenerationSources,
+  RequestGenerationSources,
+  type GenerationSourcesView,
+} from './assistant/sources.ts';
+export {
   RequestPresentationDraft,
   PresentationDraftHandler,
   CreatePresentation,

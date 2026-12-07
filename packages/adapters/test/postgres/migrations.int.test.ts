@@ -64,6 +64,7 @@ describe('migrations', () => {
       'forms_exports',
       'game_plays',
       'games',
+      'generation_sources',
       'grade_categories',
       'grades',
       'inbox_messages',
@@ -114,6 +115,7 @@ describe('migrations', () => {
       'snippet_fixes',
       'social_post_runs',
       'social_posts',
+      'source_cache',
       'stored_files',
       'student_contacts',
       'student_insights',
@@ -135,6 +137,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0064_generation_sources',
           '0063_outreach_letters',
           '0062_social_posts',
           '0061_inbox',
@@ -270,10 +273,11 @@ describe('migrations', () => {
           '0061_inbox',
           '0062_social_posts',
           '0063_outreach_letters',
+          '0064_generation_sources',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(92);
+    expect(await tableNames()).toHaveLength(94);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {
