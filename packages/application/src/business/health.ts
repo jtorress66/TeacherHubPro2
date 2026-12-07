@@ -42,6 +42,8 @@ import type { JobHandler } from '../jobs/jobs.ts';
 // the founder's fixed monthly costs and shows sign-ups by how people found the website.
 
 const startOf = (day: LocalDate) => instantIn(day, 0, 0, businessTimeZone);
+/** Midnight UTC of a calendar day: Anthropic's cost report counts whole UTC days. */
+const utcDay = (day: LocalDate) => new Date(`${day}T00:00:00Z`);
 
 const statusOf = (
   answer: Result<unknown, HealthSourceError>,
@@ -79,7 +81,7 @@ export class RefreshBusinessHealth {
       const to = week === thisWeek ? now : startOf(addDays(week, 7));
       const [income, claude] = await Promise.all([
         deps.income.incomeBetween(startOf(week), to),
-        deps.aiCost.costCentsBetween(startOf(week), to),
+        deps.aiCost.costCentsBetween(utcDay(week), utcDay(addDays(lastDay, 1))),
       ]);
       const bunnyCents = bill.ok ? billCentsBetween(readings, week, lastDay) : null;
       const bunnyStatus = statusOf(bill, deps.hostingBill);

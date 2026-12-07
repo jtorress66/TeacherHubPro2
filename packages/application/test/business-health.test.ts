@@ -70,6 +70,11 @@ describe('RefreshBusinessHealth', () => {
       { from: new Date('2026-11-30T04:00:00Z'), to: new Date('2026-12-07T04:00:00Z') },
       { from: new Date('2026-12-07T04:00:00Z'), to: now },
     ]);
+    // Anthropic's cost report counts whole UTC days: the same calendar days, up to the end of today.
+    expect(deps.aiCost instanceof FakeAiCostSource && deps.aiCost.asked).toEqual([
+      { from: new Date('2026-11-30T00:00:00Z'), to: new Date('2026-12-07T00:00:00Z') },
+      { from: new Date('2026-12-07T00:00:00Z'), to: new Date('2026-12-08T00:00:00Z') },
+    ]);
   });
 
   it('counts what a month-to-date bill grew by since the day before the week', async () => {

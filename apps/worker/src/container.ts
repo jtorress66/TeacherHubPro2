@@ -299,6 +299,10 @@ export function siteAuditSources(config: SeoConfig): {
   };
 }
 
+const writeLine = (line: string) => {
+  process.stdout.write(line);
+};
+
 /** Where Business health reads its numbers: the real accounts, made-up samples, or none yet. */
 export function healthSources(config: HealthConfig): {
   readonly income: IncomeSource;
@@ -316,13 +320,13 @@ export function healthSources(config: HealthConfig): {
           : off,
     aiCost:
       anthropic.provider === 'anthropic'
-        ? new AnthropicCostReport({ adminKey: anthropic.adminKey })
+        ? new AnthropicCostReport({ adminKey: anthropic.adminKey, log: writeLine })
         : anthropic.provider === 'sample'
           ? new SampleAiCostSource()
           : off,
     hostingBill:
       bunny.provider === 'bunny'
-        ? new BunnyMonthBill({ apiKey: bunny.apiKey })
+        ? new BunnyMonthBill({ apiKey: bunny.apiKey, log: writeLine })
         : bunny.provider === 'sample'
           ? new SampleMonthToDateBill()
           : off,
