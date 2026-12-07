@@ -318,6 +318,7 @@ describe('migrations', () => {
         score: 'medium',
         status: 'new',
         createdAt: new Date('2026-12-04T17:00:00Z'),
+        arrival: null,
       },
     ]);
     await truncateAll(db);
