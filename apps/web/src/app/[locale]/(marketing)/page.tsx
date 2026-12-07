@@ -15,6 +15,7 @@ import {
   ApprovalPath,
   FeatureBento,
   HeroFacts,
+  SourcesBadge,
   ToolGroups,
 } from '../../../components/home-sections.tsx';
 import { HomeSticky } from '../../../components/home-sticky.tsx';
@@ -132,6 +133,7 @@ export default async function HomePage({
       <div className="home-hero-band">
         <section className="hero" id="hero">
           <div className="hero-copy">
+            <SourcesBadge locale={locale} />
             <h1>{t('home.title')}</h1>
             <p className="tagline">{t('home.tagline')}</p>
             <p className="actions">
@@ -199,7 +201,7 @@ export default async function HomePage({
         </ol>
       </section>
 
-      <section className="m-section" aria-labelledby="sources-heading">
+      <section className="m-section" id="sources" aria-labelledby="sources-heading">
         <h2 id="sources-heading">{t('marketing.landing.sourcesTitle')}</h2>
         <ul className="m-grid home-trust">
           {sourcePoints.map((n) => (

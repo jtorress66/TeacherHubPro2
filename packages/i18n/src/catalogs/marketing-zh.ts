@@ -193,6 +193,7 @@ export const marketingZh: MarketingMessages = {
       factTrial: '{days} 天免费试用',
       factNoCard: '无需付款卡',
       factLanguages: '7 种语言',
+      factSources: 'AI 有可信来源支持',
       demoEyebrow: '看看实际效果',
       demoTitle: '一句话，一整周。',
       demoIntro:

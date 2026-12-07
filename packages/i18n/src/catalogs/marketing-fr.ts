@@ -222,6 +222,7 @@ export const marketingFr: MarketingMessages = {
       factTrial: 'Essai gratuit de {days} jours',
       factNoCard: 'Aucune carte de paiement',
       factLanguages: '7 langues',
+      factSources: 'IA appuyée par des sources fiables',
       demoEyebrow: 'Voir en action',
       demoTitle: 'Une phrase. Une semaine entière.',
       demoIntro:

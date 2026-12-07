@@ -207,6 +207,7 @@ export const marketingEn = {
       factTrial: '{days}-day free trial',
       factNoCard: 'No payment card needed',
       factLanguages: '7 languages',
+      factSources: 'AI backed by trusted sources',
       demoEyebrow: 'See it work',
       demoTitle: 'One sentence in. A whole week out.',
       demoIntro:

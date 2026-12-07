@@ -218,6 +218,7 @@ export const marketingIt: MarketingMessages = {
       factTrial: 'Prova gratuita di {days} giorni',
       factNoCard: 'Nessuna carta di pagamento',
       factLanguages: '7 lingue',
+      factSources: 'IA supportata da fonti affidabili',
       demoEyebrow: 'Guardalo all’opera',
       demoTitle: 'Una frase. Un’intera settimana.',
       demoIntro:

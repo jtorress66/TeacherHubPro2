@@ -188,8 +188,15 @@ for (const locale of ['en', 'es'] as const) {
   }) => {
     const t = createTranslator(locale);
     await page.goto(`/${locale}`);
+    // Among the first things a visitor sees: a badge above the headline and a checkmark under it.
+    const hero = page.locator('#hero');
+    await expect(hero.getByText(t('marketing.home.factSources'))).toBeVisible();
+    const badge = hero.getByRole('link', { name: t('marketing.landing.sourcesTitle') });
+    await expect(badge).toBeInViewport();
+    await badge.click();
+    await expect(page).toHaveURL(/#sources$/u);
     const section = page.getByRole('region', { name: t('marketing.landing.sourcesTitle') });
-    await expect(section).toBeVisible();
+    await expect(section).toBeInViewport();
     for (const n of ['1', '2', '3'] as const) {
       await expect(
         section.getByRole('heading', { name: t(`marketing.landing.sources${n}Title`) }),
