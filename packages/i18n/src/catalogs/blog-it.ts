@@ -148,6 +148,10 @@ export const blogIt: BlogMessages = {
       assistantDraft: 'Bozza dell’assistente',
       problem_status: 'Questa versione è già pubblicata.',
     },
+    credit: {
+      photo: 'Foto di {credit}',
+      image: 'Immagine di {credit}',
+    },
     admin: {
       title: 'Articoli del blog',
       intro:
@@ -188,7 +192,7 @@ export const blogIt: BlogMessages = {
       kind: 'Tipo',
       imageCredit: 'Credito dell’immagine',
       imageCreditHint:
-        'Appare sotto la foto di copertina in ogni lingua. I link si scrivono così: [Pixabay](https://pixabay.com).',
+        'Inizia con “Foto di” o “Immagine di” e il nome; ogni lingua mostra le proprie parole. I link si scrivono così: [Pixabay](https://pixabay.com).',
       save: 'Salva',
       saved: 'Salvato.',
       publish: 'Pubblica',

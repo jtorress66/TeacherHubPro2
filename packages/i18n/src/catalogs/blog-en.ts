@@ -147,6 +147,10 @@ export const blogEn = {
       assistantDraft: 'Assistant’s draft',
       problem_status: 'This version is already published.',
     },
+    credit: {
+      photo: 'Photo by {credit}',
+      image: 'Image by {credit}',
+    },
     admin: {
       title: 'Blog posts',
       intro:
@@ -186,7 +190,7 @@ export const blogEn = {
       kind: 'Kind',
       imageCredit: 'Image credit',
       imageCreditHint:
-        'Shown under the cover photo in every language. Links work like this: [Pixabay](https://pixabay.com).',
+        'Start with “Photo by” or “Image by” and the name; each language shows its own words. Links work like this: [Pixabay](https://pixabay.com).',
       save: 'Save',
       saved: 'Saved.',
       publish: 'Publish',
