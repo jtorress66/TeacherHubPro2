@@ -756,6 +756,15 @@ export {
   type DailyBriefRun,
 } from './business/business-brief.ts';
 export {
+  GetBusinessHealth,
+  HealthRefreshHandler,
+  RefreshBusinessHealth,
+  RemoveFixedCost,
+  RequestHealthRefresh,
+  SaveFixedCost,
+  type BusinessHealthView,
+} from './business/health.ts';
+export {
   CollectSeoData,
   GetSeoOverview,
   RequestSeoRefresh,

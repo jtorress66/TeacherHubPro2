@@ -5,6 +5,7 @@ import {
   parseLtiConfig,
   parseMailConfig,
   parseSeoConfig,
+  parseHealthConfig,
   parseStripeConfig,
   parseTtsConfig,
   emailLinksLine,
@@ -368,6 +369,53 @@ describe('parseSeoConfig', () => {
     expect(parseSeoConfig({ GOOGLE_SEARCH_CONSOLE_KEY: '{"client_email":"a@b.c"}' })).toEqual({
       ok: false,
       error,
+    });
+  });
+});
+
+describe('parseHealthConfig', () => {
+  it('uses sample numbers outside production and "not connected" in production without keys', () => {
+    expect(parseHealthConfig({ APP_ENV: 'test' })).toEqual({
+      ok: true,
+      value: {
+        stripe: { provider: 'sample' },
+        anthropic: { provider: 'sample' },
+        bunny: { provider: 'sample' },
+      },
+    });
+    expect(parseHealthConfig({ APP_ENV: 'production' })).toEqual({
+      ok: true,
+      value: {
+        stripe: { provider: 'off' },
+        anthropic: { provider: 'off' },
+        bunny: { provider: 'off' },
+      },
+    });
+  });
+
+  it('reads the Stripe key, the Anthropic Admin key and the Bunny account key', () => {
+    expect(
+      parseHealthConfig({
+        APP_ENV: 'production',
+        STRIPE_SECRET_KEY: ' sk_live_abc ',
+        ANTHROPIC_ADMIN_KEY: 'sk-ant-admin01-xyz',
+        BUNNY_API_KEY: 'bunny-account-key',
+      }),
+    ).toEqual({
+      ok: true,
+      value: {
+        stripe: { provider: 'stripe', secretKey: 'sk_live_abc' },
+        anthropic: { provider: 'anthropic', adminKey: 'sk-ant-admin01-xyz' },
+        bunny: { provider: 'bunny', apiKey: 'bunny-account-key' },
+      },
+    });
+  });
+
+  it('refuses an ordinary Claude key where the Admin key goes', () => {
+    expect(parseHealthConfig({ ANTHROPIC_ADMIN_KEY: 'sk-ant-api03-abc' })).toEqual({
+      ok: false,
+      error:
+        'ANTHROPIC_ADMIN_KEY must be an Admin API key (it starts with sk-ant-admin), from the Claude Console.',
     });
   });
 });

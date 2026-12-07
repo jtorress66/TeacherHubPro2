@@ -23,6 +23,13 @@ import {
   UnpdfTextExtractor,
   DocxTextExtractor,
   createStripeClient,
+  AnthropicCostReport,
+  BunnyMonthBill,
+  SampleAiCostSource,
+  SampleIncomeSource,
+  SampleMonthToDateBill,
+  StripeIncome,
+  UnconnectedHealthSource,
   ensureStripePrices,
   LocalLlmClient,
   UsageReportingLlmClient,
@@ -116,10 +123,15 @@ import {
   ScheduleSiteAudit,
   SiteAuditHandler,
   type JobHandler,
+  HealthRefreshHandler,
+  RefreshBusinessHealth,
 } from '@thp/application';
 import type {
+  AiCostSource,
   Clock,
+  IncomeSource,
   LlmClient,
+  MonthToDateBill,
   Mailer,
   MailTemplates,
   ReceivedMailReader,
@@ -131,6 +143,7 @@ import type {
 } from '@thp/ports';
 import type {
   DatabaseConfig,
+  HealthConfig,
   LlmConfig,
   LtiConfig,
   MailConfig,
@@ -286,6 +299,42 @@ export function siteAuditSources(config: SeoConfig): {
   };
 }
 
+/** Where Business health reads its numbers: the real accounts, made-up samples, or none yet. */
+export function healthSources(config: HealthConfig): {
+  readonly income: IncomeSource;
+  readonly aiCost: AiCostSource;
+  readonly hostingBill: MonthToDateBill;
+} {
+  const off = new UnconnectedHealthSource();
+  const { stripe, anthropic, bunny } = config;
+  return {
+    income:
+      stripe.provider === 'stripe'
+        ? new StripeIncome(createStripeClient(stripe.secretKey))
+        : stripe.provider === 'sample'
+          ? new SampleIncomeSource()
+          : off,
+    aiCost:
+      anthropic.provider === 'anthropic'
+        ? new AnthropicCostReport({ adminKey: anthropic.adminKey })
+        : anthropic.provider === 'sample'
+          ? new SampleAiCostSource()
+          : off,
+    hostingBill:
+      bunny.provider === 'bunny'
+        ? new BunnyMonthBill({ apiKey: bunny.apiKey })
+        : bunny.provider === 'sample'
+          ? new SampleMonthToDateBill()
+          : off,
+  };
+}
+
+const sampleHealth: HealthConfig = {
+  stripe: { provider: 'sample' },
+  anthropic: { provider: 'sample' },
+  bunny: { provider: 'sample' },
+};
+
 /** The job runner: every job kind the worker handles is registered here. */
 export function createJobRunner(
   database: DatabaseConfig,
@@ -296,6 +345,7 @@ export function createJobRunner(
   /** The business assistant's monthly AI budget, in US cents. */
   businessCapCents: number,
   seo: SeoConfig,
+  health: HealthConfig = sampleHealth,
 ) {
   const db = createDatabase(database.databaseUrl);
   const ids = new UuidIdGenerator();
@@ -373,7 +423,11 @@ export function createJobRunner(
     reader: receivedMailFor(mail),
     inboxWriter: new InboxReplyAgent(new UsageReportingLlmClient(model, inboxMeter.add)),
   });
+  // Business health: what customers paid, the Claude and Bunny bills, read once a day or on request.
+  const healthDeps = { health: repos.businessHealth, clock, ...healthSources(health) };
+  const refreshHealth = new RefreshBusinessHealth(healthDeps);
   const handlers = new JobHandlerRegistry([
+    new HealthRefreshHandler(healthDeps),
     new SeoCollectHandler({ collect: collectSeo }),
     new SiteAuditHandler({ run: new RunSiteAudit(auditDeps) }),
     new SnippetFixesHandler(snippetDeps),
@@ -544,6 +598,8 @@ export function createJobRunner(
       await scheduleSiteAudit.execute();
       await scheduleSnippetFixes.execute();
       await scheduleSocialPosts.execute();
+      // From 6:00 Puerto Rico time, once a day: free reads of Stripe, Anthropic and Bunny.
+      await refreshHealth.execute();
       // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).
       await dailyBrief.execute();
       await publishDuePosts.execute();

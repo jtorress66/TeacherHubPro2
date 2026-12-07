@@ -285,3 +285,49 @@ export function parseSeoConfig(
     speedKey === '' ? unset : { provider: 'google', apiKey: speedKey };
   return ok({ google, bing, site, pageSpeed });
 }
+
+export type StripeHealthConfig =
+  | { readonly provider: 'sample' }
+  | { readonly provider: 'off' }
+  | { readonly provider: 'stripe'; readonly secretKey: string };
+
+export type AnthropicCostConfig =
+  | { readonly provider: 'sample' }
+  | { readonly provider: 'off' }
+  | { readonly provider: 'anthropic'; readonly adminKey: string };
+
+export type BunnyBillConfig =
+  | { readonly provider: 'sample' }
+  | { readonly provider: 'off' }
+  | { readonly provider: 'bunny'; readonly apiKey: string };
+
+export interface HealthConfig {
+  readonly stripe: StripeHealthConfig;
+  readonly anthropic: AnthropicCostConfig;
+  readonly bunny: BunnyBillConfig;
+}
+
+const adminKeyError =
+  'ANTHROPIC_ADMIN_KEY must be an Admin API key (it starts with sk-ant-admin), from the Claude Console.';
+
+/**
+ * Where the Business health page's numbers come from: STRIPE_SECRET_KEY (what customers paid),
+ * ANTHROPIC_ADMIN_KEY (an Admin API key, for the Claude bill) and BUNNY_API_KEY (the Bunny
+ * account key, for its bill). Without a key: sample numbers outside production, and "Not
+ * connected" in production.
+ */
+export function parseHealthConfig(
+  env: Readonly<Record<string, string | undefined>>,
+): Result<HealthConfig, string> {
+  const production = env.APP_ENV?.trim().toLowerCase() === 'production';
+  const unset = production ? ({ provider: 'off' } as const) : ({ provider: 'sample' } as const);
+  const stripeKey = env.STRIPE_SECRET_KEY?.trim() ?? '';
+  const adminKey = env.ANTHROPIC_ADMIN_KEY?.trim() ?? '';
+  const bunnyKey = env.BUNNY_API_KEY?.trim() ?? '';
+  if (adminKey !== '' && !adminKey.startsWith('sk-ant-admin')) return err(adminKeyError);
+  return ok({
+    stripe: stripeKey === '' ? unset : { provider: 'stripe', secretKey: stripeKey },
+    anthropic: adminKey === '' ? unset : { provider: 'anthropic', adminKey },
+    bunny: bunnyKey === '' ? unset : { provider: 'bunny', apiKey: bunnyKey },
+  });
+}

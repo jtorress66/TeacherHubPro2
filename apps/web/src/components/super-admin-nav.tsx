@@ -18,6 +18,7 @@ export function SuperAdminNav({ locale }: { readonly locale: Locale }) {
       <Link href={`${base}/leads`}>{t('marketing.leads.title')}</Link>
       <Link href={`${base}/inbox`}>{t('inbox.nav')}</Link>
       <Link href={`${base}/marketing`}>{t('social.nav')}</Link>
+      <Link href={`${base}/health`}>{t('health.nav')}</Link>
     </nav>
   );
 }

@@ -160,6 +160,7 @@ export * from './marketing/inbox.ts';
 export * from './marketing/social.ts';
 export * from './marketing/outreach.ts';
 export * from './business/business.ts';
+export * from './business/health.ts';
 export * from './blog/blog.ts';
 export * from './blog/blog-ai.ts';
 export * from './blog/branded-cover.ts';

@@ -25,6 +25,7 @@ export type * from './ai/quiz-writer.ts';
 export type * from './ai/brief-writer.ts';
 export type * from './ai/blog-writers.ts';
 export type * from './business/business.ts';
+export type * from './business/health.ts';
 export type * from './seo/seo.ts';
 export type * from './blog/blog.ts';
 export type * from './files/file-store.ts';
