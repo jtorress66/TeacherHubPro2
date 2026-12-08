@@ -50,6 +50,23 @@ export async function postConsentAction(
   return { saved: true, version: (state.version ?? 0) + 1 };
 }
 
+/** Saves what families must agree to first; an unticked box means off. */
+export async function setConsentRulesAction(
+  _state: ConsentFormState,
+  data: FormData,
+): Promise<ConsentFormState> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale);
+  const saved = await getAppContainer().setConsentRules.execute({
+    actor: user,
+    studentLinks: data.get('studentLinks') === 'on',
+    aiUse: text(data, 'aiUse'),
+  });
+  if (!saved.ok) return { errors: formErrors(saved.error, locale) };
+  revalidatePath(`/${locale}/app/consent`);
+  return { saved: true };
+}
+
 /** Deletes a request with its answers, then shows the list with a note. */
 export async function deleteConsentAction(data: FormData): Promise<void> {
   const locale = localeOf(data);

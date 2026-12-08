@@ -84,5 +84,38 @@ export const consentDe = {
     emailButton: 'Familienportal öffnen',
     emailNewLink:
       'Dies ist ein neuer Link zu Ihrem Familienportal. Frühere Links funktionieren nicht mehr.',
+    rulesHeading: 'Regeln der Schule',
+    rulesIntro:
+      'Legen Sie fest, wozu Familien zuerst zustimmen müssen. Nur wer die Schule leitet, kann das ändern. Beide Regeln sind aus, bis jemand sie einschaltet.',
+    rulesLinks: 'Schülerinnen und Schüler brauchen zuerst die Zustimmung der Familie',
+    rulesLinksHint:
+      'Der Link und Live-Spiele öffnen sich erst, wenn die Familie einer Anfrage „Nutzung von Schülerdaten“ zugestimmt hat.',
+    rulesAi: 'KI-Nutzung bei Schülerarbeiten',
+    rulesAi_off: 'Hängt nicht von den Familien ab',
+    rulesAi_opt_in: 'Nur Kinder, deren Familie der KI-Nutzung zugestimmt hat',
+    rulesAi_opt_out: 'Alle Kinder, außer denen, deren Familie die KI-Nutzung abgelehnt hat',
+    rulesAiHint:
+      'Gilt für KI-Notenvorschläge, Lernpfade und KI-Einschätzungen. Familien beantworten eine Anfrage „Nutzung von KI-Werkzeugen“. Die KI erhält nie den Namen eines Kindes.',
+    rulesSave: 'Regeln speichern',
+    rulesSaved: 'Regeln gespeichert.',
+    rulesLinksOn: 'Schülerlinks und Live-Spiele öffnen sich erst mit Zustimmung der Familie.',
+    rulesLinksOff: 'Schülerlinks und Live-Spiele öffnen sich ohne Zustimmung der Familie.',
+    rulesAiNow: 'KI-Nutzung bei Schülerarbeiten: {rule}.',
+    templateHeading: 'Fertiger Text',
+    templateHint:
+      'Füllt das Formular unten aus. Lesen Sie ihn und ändern Sie, was Sie möchten, bevor Sie ihn senden.',
+    template_data_consent: 'Nutzung von Schülerdaten',
+    template_ai_use: 'Nutzung von KI-Werkzeugen',
+    template_data_consent_title: 'Nutzung von Schülerdaten in TeacherHubPro',
+    template_data_consent_details:
+      'Unsere Schule nutzt TeacherHubPro für Unterrichtsarbeit, Noten, Anwesenheit und Nachrichten an Familien. Es speichert Name, Klasse, Noten, Anwesenheit und Arbeiten Ihres Kindes, damit Lehrkräfte unterrichten und über Fortschritte berichten können. Ihr Kind öffnet seine Aufgaben mit einem privaten Link, ohne Konto oder Passwort. Die Schule kann diese Daten jederzeit herunterladen oder löschen. Wenn Sie nicht zustimmen, sprechen Sie bitte mit der Lehrkraft über andere Wege, wie Ihr Kind die Aufgaben erledigen kann.',
+    template_ai_use_title: 'Nutzung von KI-Werkzeugen bei Schularbeiten',
+    template_ai_use_details:
+      'Lehrkräfte können KI-Werkzeuge in TeacherHubPro nutzen, um Noten und Rückmeldungen zu schriftlichen Antworten vorzuschlagen, Übungen auf dem Niveau Ihres Kindes zu erstellen und Fortschritte zusammenzufassen. Die KI erhält nie den Namen Ihres Kindes. Die Lehrkraft prüft jeden Vorschlag, und nichts zählt, bevor sie ihn bestätigt. Wenn Sie nicht zustimmen, erledigt die Lehrkraft diese Arbeit für Ihr Kind ohne KI.',
+    linkWaiting: 'Öffnet sich nach Zustimmung der Familie',
+    studentBlocked:
+      'Deine Familie muss zuerst zustimmen, bevor sich diese Seite öffnet. Bitte frag deine Lehrkraft.',
+    noAiPermission: 'Keine KI-Erlaubnis: von Hand bewerten',
+    changeAnswer: 'Meine Antwort ändern',
   },
 };

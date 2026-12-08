@@ -16,6 +16,7 @@ import {
   type Language,
   type Result,
   type Student,
+  type StudentId,
   type Submission,
   type SubmissionError,
   type SubmissionId,
@@ -35,6 +36,7 @@ import type {
   SampleSchoolRepository,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
+import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 import { recordApproval, type ApprovalLogDeps } from '../security/approvals.ts';
 import { fail, submissionFailure, type UseCaseError } from '../errors.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
@@ -50,25 +52,35 @@ export const gradingJobKind = 'submission.ai_grade';
 interface GradingPayload {
   readonly assignmentId: AssignmentId;
   readonly language: Language;
+  /** Only these students' work, when the school's AI use depends on families; else everyone's. */
+  readonly studentIds?: readonly StudentId[];
 }
 
 const byName = (a: Student, b: Student) =>
   a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName);
 
+/** A student, their submission (or none yet), and whether the AI may draft its grade. */
+export interface SubmissionRow {
+  readonly student: Student;
+  readonly submission: Submission | null;
+  readonly aiAllowed: boolean;
+}
+
 /** Every student in the class with their submission (or none yet), by name. */
 export class ListSubmissions {
   constructor(
-    private readonly deps: AssignmentAccessDeps & {
-      readonly students: StudentRepository;
-      readonly submissions: SubmissionRepository;
-    },
+    private readonly deps: AssignmentAccessDeps &
+      ConsentGateDeps & {
+        readonly students: StudentRepository;
+        readonly submissions: SubmissionRepository;
+      },
   ) {}
 
   async execute(input: AssignmentRef): Promise<
     Result<
       {
         readonly assignment: Assignment;
-        readonly rows: readonly { student: Student; submission: Submission | null }[];
+        readonly rows: readonly SubmissionRow[];
       },
       UseCaseError
     >
@@ -78,11 +90,13 @@ export class ListSubmissions {
     const { cls, assignment } = found.value;
     const roster = await this.deps.students.listByClass(cls.schoolId, cls.id);
     const submissions = await this.deps.submissions.listByAssignment(cls.schoolId, assignment.id);
+    const gate = await consentGate(this.deps, cls.schoolId);
     return ok({
       assignment,
       rows: [...roster].sort(byName).map((student) => ({
         student,
         submission: submissions.find((s) => s.studentId === student.id) ?? null,
+        aiAllowed: gate.aiAllowedFor(student),
       })),
     });
   }
@@ -94,14 +108,16 @@ export class ListSubmissions {
  */
 export class RequestAiGrading {
   constructor(
-    private readonly deps: AssignmentAccessDeps & {
-      readonly submissions: SubmissionRepository;
-      readonly jobs: JobQueue;
-      readonly subscriptions: SubscriptionRepository;
-      readonly schools: SchoolRepository;
-      readonly sampleSchools: SampleSchoolRepository;
-      readonly clock: Clock;
-    },
+    private readonly deps: AssignmentAccessDeps &
+      ConsentGateDeps & {
+        readonly students: StudentRepository;
+        readonly submissions: SubmissionRepository;
+        readonly jobs: JobQueue;
+        readonly subscriptions: SubscriptionRepository;
+        readonly schools: SchoolRepository;
+        readonly sampleSchools: SampleSchoolRepository;
+        readonly clock: Clock;
+      },
   ) {}
 
   async execute(input: AssignmentRef): Promise<Result<Job | null, UseCaseError>> {
@@ -114,15 +130,27 @@ export class RequestAiGrading {
       await this.deps.submissions.listByAssignment(assignment.schoolId, assignment.id)
     ).filter((s) => s.status === 'submitted' && pendingOpenQuestions(assignment, s).length > 0);
     if (waiting.length === 0) return ok(null);
+    const gate = await consentGate(this.deps, assignment.schoolId);
     const payload: GradingPayload = { assignmentId: assignment.id, language: input.actor.language };
-    return ok(
-      await this.deps.jobs.enqueue({
-        schoolId: input.actor.schoolId,
-        ownerId: input.actor.id,
-        kind: gradingJobKind,
-        payload,
-      }),
-    );
+    if (gate.rules.aiUse !== 'off') {
+      const roster = await this.deps.students.listByClass(assignment.schoolId, assignment.classId);
+      const studentIds = roster
+        .filter((student) => waiting.some((s) => s.studentId === student.id))
+        .filter((student) => gate.aiAllowedFor(student))
+        .map((student) => student.id);
+      if (studentIds.length === 0) return fail('no_ai_permission');
+      return ok(await this.enqueue(input, { ...payload, studentIds }));
+    }
+    return ok(await this.enqueue(input, payload));
+  }
+
+  private enqueue(input: AssignmentRef, payload: GradingPayload): Promise<Job> {
+    return this.deps.jobs.enqueue({
+      schoolId: input.actor.schoolId,
+      ownerId: input.actor.id,
+      kind: gradingJobKind,
+      payload,
+    });
   }
 }
 
@@ -155,7 +183,8 @@ export class GradingHandler implements JobHandler {
     for (const submission of submissions) {
       if (
         submission.status !== 'submitted' ||
-        pendingOpenQuestions(assignment, submission).length === 0
+        pendingOpenQuestions(assignment, submission).length === 0 ||
+        (payload.studentIds !== undefined && !payload.studentIds.includes(submission.studentId))
       ) {
         continue;
       }

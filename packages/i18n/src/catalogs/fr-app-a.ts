@@ -302,6 +302,7 @@ export const frAppA = {
     action_curriculum_uploaded: 'A ajouté un guide de programme',
     action_curriculum_removed: 'A retiré un guide de programme',
     action_school_student_flags_turned_on: 'A activé les alertes et analyses sur les élèves',
+    action_consent_rules_changed: 'A modifié les règles de consentement des familles',
     seeApprovals: 'Voir toutes les approbations',
   },
   approvals: {

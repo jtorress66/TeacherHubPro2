@@ -36,6 +36,7 @@ import type {
   SampleSchoolRepository,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
+import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { recordApproval, type ApprovalLogDeps } from '../security/approvals.ts';
@@ -101,14 +102,15 @@ export interface LearningPathInput {
  */
 export class RequestLearningPath {
   constructor(
-    private readonly deps: PathDeps & {
-      readonly students: StudentRepository;
-      readonly jobs: JobQueue;
-      readonly subscriptions: SubscriptionRepository;
-      readonly schools: SchoolRepository;
-      readonly sampleSchools: SampleSchoolRepository;
-      readonly clock: Clock;
-    },
+    private readonly deps: PathDeps &
+      ConsentGateDeps & {
+        readonly students: StudentRepository;
+        readonly jobs: JobQueue;
+        readonly subscriptions: SubscriptionRepository;
+        readonly schools: SchoolRepository;
+        readonly sampleSchools: SampleSchoolRepository;
+        readonly clock: Clock;
+      },
   ) {}
 
   async execute(input: LearningPathInput): Promise<Result<readonly Job[], UseCaseError>> {
@@ -128,11 +130,14 @@ export class RequestLearningPath {
     const access = await checkAiAccess(this.deps, actor);
     if (!access.ok) return access;
     const roster = await this.deps.students.listByClass(actor.schoolId, cls.value.id);
-    const students =
+    const asked =
       input.studentId === undefined
         ? [...roster].sort(byName)
         : roster.filter((student) => student.id === input.studentId);
-    if (students.length === 0) return fail('not_found');
+    if (asked.length === 0) return fail('not_found');
+    const gate = await consentGate(this.deps, actor.schoolId);
+    const students = asked.filter((student) => gate.aiAllowedFor(student));
+    if (students.length === 0) return fail('no_ai_permission');
     const jobs: Job[] = [];
     for (const student of students) {
       const { paths, attempts } = await historyOf(this.deps, actor, student.id, input.subject);

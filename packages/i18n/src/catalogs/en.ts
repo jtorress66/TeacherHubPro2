@@ -321,6 +321,7 @@ export const en = {
     action_curriculum_uploaded: 'Added a curriculum guide',
     action_curriculum_removed: 'Removed a curriculum guide',
     action_school_student_flags_turned_on: 'Turned on student flags and insights',
+    action_consent_rules_changed: 'Changed the family consent rules',
     seeApprovals: 'See all approvals',
   },
   approvals: {
@@ -2351,7 +2352,7 @@ export const en = {
     open: 'Family portal',
     title: 'Family portal links',
     intro:
-      'Each family gets a private, read-only link to their child’s confirmed grades, attendance, learning and games. No accounts or passwords. A link works until the end of the semester, or until you revoke it or make a new one.',
+      'Each family gets a private link to their child’s confirmed grades, attendance, learning and games. Families can also answer requests, return forms and write to you. No accounts or passwords. A link works until the end of the semester, or until you revoke it or make a new one.',
     student: 'Student',
     status: 'Link',
     status_active: 'Working until {date}',
@@ -2764,6 +2765,9 @@ export const en = {
       'Confirm your email to use the AI tools. Use Resend in the banner at the top of the page if you need a new link.',
     resend_limit: 'You can resend the email up to 5 times a day. Please try again tomorrow.',
     sources_limit: 'You have used this month’s source searches. They come back on the 1st.',
+    consent_needed: 'This student’s family has not given consent yet.',
+    no_ai_permission:
+      'No family permission for AI use for these students. You can still do this by hand.',
     name_mismatch: 'The name does not match. Type the school’s name exactly as shown.',
     ai_off_for_school:
       'Your school has turned off AI features. Ask your school admin if you need them.',

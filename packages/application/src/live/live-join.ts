@@ -23,6 +23,7 @@ import type {
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { playerTicket, readTicket, type LiveActor } from './live-tickets.ts';
+import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 
 // What a student does without an account: enter the session's PIN, then tap their own name.
 
@@ -52,13 +53,17 @@ export interface LiveLobby {
   }[];
 }
 
-interface RosterDeps extends PinDeps {
+interface RosterDeps extends PinDeps, ConsentGateDeps {
   readonly students: StudentRepository;
   readonly livePlayers: LivePlayerRepository;
 }
 
+/** The class's students who may play: all, unless the school needs family consent first. */
 async function rosterOf(deps: RosterDeps, session: LiveSession) {
-  const students = await deps.students.listByClass(session.schoolId, session.classId);
+  const gate = await consentGate(deps, session.schoolId);
+  const students = (await deps.students.listByClass(session.schoolId, session.classId)).filter(
+    (student) => gate.opensFor(student),
+  );
   const players = await deps.livePlayers.listBySessions(session.schoolId, [session.id]);
   const active = players.filter((p) => p.removedAt === null);
   return { names: rosterNames(students), active };

@@ -303,6 +303,7 @@ export const itAppA = {
     action_curriculum_uploaded: 'Ha aggiunto una guida al curricolo',
     action_curriculum_removed: 'Ha rimosso una guida al curricolo',
     action_school_student_flags_turned_on: 'Ha acceso avvisi e analisi sugli studenti',
+    action_consent_rules_changed: 'Ha cambiato le regole sul consenso delle famiglie',
     seeApprovals: 'Vedi tutte le approvazioni',
   },
   approvals: {

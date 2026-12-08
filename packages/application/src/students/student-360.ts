@@ -40,6 +40,7 @@ import type {
   SampleSchoolRepository,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
+import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
@@ -222,13 +223,14 @@ async function studentFlagsOn(schools: SchoolRepository, schoolId: SchoolId): Pr
 /** Starts an AI insight on a student for the actor. Needs AI access. */
 export class RequestStudentInsight {
   constructor(
-    private readonly deps: Pick<RecordDeps, 'classes' | 'students'> & {
-      readonly jobs: JobQueue;
-      readonly subscriptions: SubscriptionRepository;
-      readonly schools: SchoolRepository;
-      readonly sampleSchools: SampleSchoolRepository;
-      readonly clock: Clock;
-    },
+    private readonly deps: Pick<RecordDeps, 'classes' | 'students'> &
+      ConsentGateDeps & {
+        readonly jobs: JobQueue;
+        readonly subscriptions: SubscriptionRepository;
+        readonly schools: SchoolRepository;
+        readonly sampleSchools: SampleSchoolRepository;
+        readonly clock: Clock;
+      },
   ) {}
 
   async execute(
@@ -239,6 +241,8 @@ export class RequestStudentInsight {
     if (!(await studentFlagsOn(this.deps.schools, input.actor.schoolId))) {
       return fail('student_flags_off');
     }
+    const gate = await consentGate(this.deps, input.actor.schoolId);
+    if (!gate.aiAllowedFor(found.value.student)) return fail('no_ai_permission');
     const access = await checkAiAccess(this.deps, input.actor);
     if (!access.ok) return access;
     const payload: InsightPayload = {

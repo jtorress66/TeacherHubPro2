@@ -50,6 +50,8 @@ const school = (id: string, createdAt: Date) =>
       plan_format: 'simple',
       ai_enabled: true,
       student_flags_enabled: true,
+      student_links_need_consent: false,
+      ai_use_rule: 'off',
       created_at: createdAt,
     })
     .execute();

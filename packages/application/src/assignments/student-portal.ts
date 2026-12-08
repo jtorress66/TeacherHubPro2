@@ -32,6 +32,7 @@ import type {
   TicketSigner,
   TokenHasher,
 } from '@thp/ports';
+import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 import { fail, submissionFailure, type UseCaseError } from '../errors.ts';
 import { readStudentPass } from './student-pass.ts';
 
@@ -39,7 +40,7 @@ import { readStudentPass } from './student-pass.ts';
 // token is the key, and everything it opens is limited to that student and their class. A student
 // who opened one item from their course system holds a pass instead, which opens only that item.
 
-export interface LinkDeps {
+export interface LinkDeps extends ConsentGateDeps {
   readonly studentLinks: StudentLinkRepository;
   readonly tokenHasher: TokenHasher;
   readonly students: StudentRepository;
@@ -64,6 +65,12 @@ export interface Holder {
 /** How a student gets in: their personal link's token, or a pass for one item. */
 export type StudentKey = { readonly token: string } | { readonly pass: string };
 
+/** Lets the holder in, unless the school needs their family's consent first and lacks it. */
+async function admit(deps: LinkDeps, holder: Holder): Promise<Result<Holder, UseCaseError>> {
+  const gate = await consentGate(deps, holder.student.schoolId);
+  return gate.opensFor(holder.student) ? ok(holder) : fail('consent_needed');
+}
+
 /** The student behind a working link; anything else is simply not found. */
 export async function openLink(
   deps: LinkDeps,
@@ -72,7 +79,8 @@ export async function openLink(
   const link = await deps.studentLinks.findByTokenHash(await deps.tokenHasher.hash(token));
   if (link === null || !isUsable(link, deps.clock.now())) return fail('not_found');
   const student = await deps.students.findById(link.schoolId, link.studentId);
-  return student?.classId === link.classId ? ok({ student, only: null }) : fail('not_found');
+  if (student?.classId !== link.classId) return fail('not_found');
+  return admit(deps, { student, only: null });
 }
 
 /** The student behind a working link or pass; anything else is simply not found. */
@@ -82,7 +90,9 @@ export async function openStudent(
 ): Promise<Result<Holder, UseCaseError>> {
   if ('token' in key) return openLink(deps, key.token);
   const pass = await readStudentPass(deps, key.pass);
-  return pass === null ? fail('not_found') : ok({ student: pass.student, only: pass.item });
+  return pass === null
+    ? fail('not_found')
+    : admit(deps, { student: pass.student, only: pass.item });
 }
 
 /** Whether the holder may open this item: any of their class's with a link, one with a pass. */

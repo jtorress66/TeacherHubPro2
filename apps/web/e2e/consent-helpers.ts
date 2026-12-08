@@ -41,7 +41,16 @@ export async function answerRequest(
   { title, name, approve }: { title: string; name: string; approve: boolean },
 ): Promise<void> {
   const t = createTranslator(locale);
-  const form = page.getByRole('form', { name: title });
+  const item = page.getByTestId('family-consent').filter({ hasText: title });
+  const change = item.getByRole('button', { name: t('consent.changeAnswer') });
+  const form = item.getByRole('form', { name: title });
+  if (await change.isVisible()) {
+    // The button works once the page has loaded its scripts; try again until the form opens.
+    await expect(async () => {
+      await change.click();
+      await expect(form).toBeVisible({ timeout: 1_000 });
+    }).toPass();
+  }
   await form.getByLabel(t('consent.signedName')).fill(name);
   await form
     .getByRole('button', {
@@ -49,5 +58,6 @@ export async function answerRequest(
       exact: true,
     })
     .click();
-  await expect(form.getByRole('status')).toHaveText(t('consent.portalSaved'));
+  await expect(item.getByRole('status')).toHaveText(t('consent.portalSaved'));
+  await expect(change).toBeVisible();
 }

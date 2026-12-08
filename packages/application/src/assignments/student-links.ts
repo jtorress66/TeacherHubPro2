@@ -24,6 +24,7 @@ import type {
   TokenHasher,
 } from '@thp/ports';
 import { findManagedClass } from '../classes/managed-class.ts';
+import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { findEditableClass } from '../gradebook/gradebook-access.ts';
 
@@ -89,24 +90,34 @@ export class IssueLinks {
 }
 
 /** Every student with their current link (never its token) and whether it still works. */
-export class ListLinks {
-  constructor(private readonly deps: Deps) {}
+/** A student's newest link, and whether it opens only after their family's consent. */
+export interface LinkRow {
+  readonly student: Student;
+  readonly link: StudentLink | null;
+  readonly usable: boolean;
+  readonly waitingForConsent: boolean;
+}
 
-  async execute(
-    input: ClassRef,
-  ): Promise<
-    Result<readonly { student: Student; link: StudentLink | null; usable: boolean }[], UseCaseError>
-  > {
+export class ListLinks {
+  constructor(private readonly deps: Deps & ConsentGateDeps) {}
+
+  async execute(input: ClassRef): Promise<Result<readonly LinkRow[], UseCaseError>> {
     const cls = await findManagedClass(this.deps.classes, input.actor, input.classId);
     if (!cls.ok) return cls;
     const now = this.deps.clock.now();
     const links = await this.deps.studentLinks.listByClass(cls.value.schoolId, cls.value.id);
     const roster = await this.deps.students.listByClass(cls.value.schoolId, cls.value.id);
+    const gate = await consentGate(this.deps, cls.value.schoolId);
     return ok(
       [...roster].sort(byName).map((student) => {
         const mine = links.filter((l) => l.studentId === student.id);
         const link = mine.find((l) => isUsable(l, now)) ?? mine.at(-1) ?? null;
-        return { student, link, usable: link !== null && isUsable(link, now) };
+        return {
+          student,
+          link,
+          usable: link !== null && isUsable(link, now),
+          waitingForConsent: !gate.opensFor(student),
+        };
       }),
     );
   }

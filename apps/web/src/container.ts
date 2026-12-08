@@ -397,6 +397,7 @@ import {
   PostConsentRequest,
   DeleteConsentRequest,
   ListConsentRequests,
+  SetConsentRules,
   GetConsentAnswers,
   RemindConsentFamilies,
   AnswerConsent,
@@ -811,6 +812,7 @@ export interface AppContainer {
   readonly postConsentRequest: PostConsentRequest;
   readonly deleteConsentRequest: DeleteConsentRequest;
   readonly listConsentRequests: ListConsentRequests;
+  readonly setConsentRules: SetConsentRules;
   readonly getConsentAnswers: GetConsentAnswers;
   readonly remindConsentFamilies: RemindConsentFamilies;
   readonly answerConsent: AnswerConsent;
@@ -1501,6 +1503,7 @@ export function createAppContainer(
     postConsentRequest: new PostConsentRequest(deps),
     deleteConsentRequest: new DeleteConsentRequest(deps),
     listConsentRequests: new ListConsentRequests(deps),
+    setConsentRules: new SetConsentRules(deps),
     getConsentAnswers: new GetConsentAnswers(deps),
     remindConsentFamilies: new RemindConsentFamilies(deps),
     answerConsent: new AnswerConsent(deps),

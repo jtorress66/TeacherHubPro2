@@ -326,6 +326,7 @@ export const es: Messages = {
     action_curriculum_uploaded: 'Añadió una guía curricular',
     action_curriculum_removed: 'Quitó una guía curricular',
     action_school_student_flags_turned_on: 'Encendió los avisos y la información sobre estudiantes',
+    action_consent_rules_changed: 'Cambió las reglas de consentimiento familiar',
     seeApprovals: 'Ver todas las aprobaciones',
   },
   approvals: {
@@ -2381,7 +2382,7 @@ export const es: Messages = {
     open: 'Portal familiar',
     title: 'Enlaces del portal familiar',
     intro:
-      'Cada familia recibe un enlace privado y de solo lectura con las calificaciones confirmadas, la asistencia, el aprendizaje y los juegos de su hijo o hija. Sin cuentas ni contraseñas. El enlace funciona hasta el final del semestre, o hasta que usted lo revoque o cree uno nuevo.',
+      'Cada familia recibe un enlace privado con las calificaciones confirmadas, la asistencia, el aprendizaje y los juegos de su hijo o hija. Las familias también pueden responder solicitudes, devolver formularios y escribirle. Sin cuentas ni contraseñas. El enlace funciona hasta el final del semestre, o hasta que usted lo revoque o cree uno nuevo.',
     student: 'Estudiante',
     status: 'Enlace',
     status_active: 'Funciona hasta el {date}',
@@ -2798,6 +2799,9 @@ export const es: Messages = {
       'Confirme su correo para usar las herramientas de IA. Use Reenviar en el aviso de la parte superior de la página si necesita un enlace nuevo.',
     resend_limit: 'Puede reenviar el correo hasta 5 veces al día. Inténtelo de nuevo mañana.',
     sources_limit: 'Ya usó las búsquedas de fuentes de este mes. Vuelven el día 1.',
+    consent_needed: 'La familia de este estudiante aún no ha dado su consentimiento.',
+    no_ai_permission:
+      'Las familias de estos estudiantes no han dado permiso para usar IA. Puede hacerlo a mano.',
     name_mismatch: 'El nombre no coincide. Escriba el nombre de la escuela tal como aparece.',
     ai_off_for_school:
       'Su escuela ha apagado las funciones de IA. Si las necesita, pregunte al administrador de su escuela.',

@@ -304,6 +304,7 @@ export const deAppA = {
     action_curriculum_removed: 'Hat einen Lehrplan entfernt',
     action_school_student_flags_turned_on:
       'Hat Hinweise und Einschätzungen zu Schülern eingeschaltet',
+    action_consent_rules_changed: 'Hat die Regeln zur Zustimmung der Familien geändert',
     seeApprovals: 'Alle Freigaben ansehen',
   },
   approvals: {

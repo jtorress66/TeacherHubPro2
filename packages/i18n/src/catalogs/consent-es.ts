@@ -83,5 +83,39 @@ export const consentEs = {
     emailButton: 'Abrir el portal familiar',
     emailNewLink:
       'Este es un enlace nuevo a su portal familiar. Los enlaces anteriores ya no funcionan.',
+    rulesHeading: 'Reglas de la escuela',
+    rulesIntro:
+      'Elija lo que las familias deben aprobar primero. Solo quienes dirigen la escuela pueden cambiarlo. Ambas reglas están apagadas hasta que alguien las active.',
+    rulesLinks: 'Los estudiantes necesitan primero el consentimiento de la familia',
+    rulesLinksHint:
+      'El enlace del estudiante y los juegos en vivo se abren solo después de que su familia apruebe una solicitud de “Uso de información del estudiante”.',
+    rulesAi: 'Uso de IA en el trabajo de los estudiantes',
+    rulesAi_off: 'No depende de las familias',
+    rulesAi_opt_in: 'Solo estudiantes cuya familia aprobó el uso de IA',
+    rulesAi_opt_out: 'Todos los estudiantes, excepto aquellos cuya familia rechazó el uso de IA',
+    rulesAiHint:
+      'Incluye las sugerencias de notas de IA, las rutas de aprendizaje y la información sobre estudiantes. Las familias responden una solicitud de “Uso de herramientas de IA”. La IA nunca recibe el nombre del estudiante.',
+    rulesSave: 'Guardar reglas',
+    rulesSaved: 'Reglas guardadas.',
+    rulesLinksOn:
+      'Los enlaces de estudiantes y los juegos en vivo se abren solo con el consentimiento de la familia.',
+    rulesLinksOff:
+      'Los enlaces de estudiantes y los juegos en vivo se abren sin consentimiento de la familia.',
+    rulesAiNow: 'Uso de IA en el trabajo de los estudiantes: {rule}.',
+    templateHeading: 'Texto listo para usar',
+    templateHint: 'Llena el formulario de abajo. Léalo y cambie lo que quiera antes de enviarlo.',
+    template_data_consent: 'Uso de información del estudiante',
+    template_ai_use: 'Uso de herramientas de IA',
+    template_data_consent_title: 'Uso de información del estudiante en TeacherHubPro',
+    template_data_consent_details:
+      'Nuestra escuela usa TeacherHubPro para el trabajo de clase, las notas, la asistencia y los mensajes a las familias. Guarda el nombre, la clase, las notas, la asistencia y los trabajos de su hijo o hija para que los maestros puedan enseñar e informar el progreso. Su hijo o hija abre sus trabajos con un enlace privado, sin cuenta ni contraseña. La escuela puede descargar o borrar esta información en cualquier momento. Si no lo aprueba, hable con el maestro sobre otras formas de que su hijo o hija haga el trabajo de clase.',
+    template_ai_use_title: 'Uso de herramientas de IA en los trabajos escolares',
+    template_ai_use_details:
+      'Los maestros pueden usar herramientas de IA en TeacherHubPro para sugerir notas y comentarios sobre respuestas escritas, preparar práctica al nivel de su hijo o hija y resumir su progreso. La IA nunca recibe el nombre de su hijo o hija. El maestro revisa cada sugerencia y nada cuenta hasta que el maestro lo confirma. Si no lo aprueba, el maestro hace este trabajo para su hijo o hija sin IA.',
+    linkWaiting: 'Se abre con el consentimiento de la familia',
+    studentBlocked:
+      'Tu familia debe dar su consentimiento antes de que esta página se abra. Pregúntale a tu maestro.',
+    noAiPermission: 'Sin permiso de IA: califique a mano',
+    changeAnswer: 'Cambiar mi respuesta',
   },
 };

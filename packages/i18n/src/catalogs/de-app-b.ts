@@ -1107,7 +1107,7 @@ export const deAppB = {
     open: 'Familienportal',
     title: 'Links zum Familienportal',
     intro:
-      'Jede Familie erhält einen privaten, schreibgeschützten Link zu den bestätigten Noten, der Anwesenheit, dem Lernen und den Spielen ihres Kindes. Keine Konten, keine Passwörter. Ein Link funktioniert bis zum Ende des Halbjahrs oder bis Sie ihn widerrufen oder einen neuen erstellen.',
+      'Jede Familie erhält einen privaten Link zu den bestätigten Noten, der Anwesenheit, dem Lernen und den Spielen ihres Kindes. Familien können auch Anfragen beantworten, Formulare zurücksenden und Ihnen schreiben. Keine Konten, keine Passwörter. Ein Link funktioniert bis zum Ende des Halbjahrs oder bis Sie ihn widerrufen oder einen neuen erstellen.',
     student: 'Schüler/in',
     status: 'Link',
     status_active: 'Gültig bis {date}',
@@ -1534,6 +1534,9 @@ export const deAppB = {
       'Sie können die E-Mail bis zu 5-mal am Tag erneut senden. Bitte versuchen Sie es morgen wieder.',
     sources_limit:
       'Sie haben die Quellensuchen dieses Monats genutzt. Sie stehen ab dem 1. wieder zur Verfügung.',
+    consent_needed: 'Die Familie hat noch nicht zugestimmt.',
+    no_ai_permission:
+      'Die Familien dieser Kinder haben der KI-Nutzung nicht zugestimmt. Sie können es von Hand erledigen.',
     name_mismatch:
       'Der Name stimmt nicht überein. Geben Sie den Namen der Schule genau wie angezeigt ein.',
     ai_off_for_school:

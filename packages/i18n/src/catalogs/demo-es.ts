@@ -304,7 +304,7 @@ export const demoEs: DemoMessages = {
       },
       familyConsent: {
         title: 'Consentimiento familiar con firma escrita',
-        text: 'Pide a las familias un sí o un no: una excursión, fotos, o el uso de la información de los estudiantes y de herramientas de IA. Las familias firman en su portal escribiendo su nombre; tú ves quién respondió, recuerdas a quienes faltan y descargas el registro.',
+        text: 'Pide a las familias un sí o un no: una excursión, fotos, o el uso de la información de los estudiantes y de herramientas de IA. Las familias firman en su portal escribiendo su nombre; tú ves quién respondió, recuerdas a quienes faltan y descargas el registro. Tu escuela también puede exigir el consentimiento antes de que se abran los enlaces de los estudiantes, o antes de que la IA trabaje con sus tareas.',
         alt: 'Las respuestas a una solicitud de uso de fotos, con la respuesta y la firma de cada familia.',
       },
       pickupList: {

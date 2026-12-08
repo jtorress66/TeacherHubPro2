@@ -20,6 +20,8 @@ export interface SchoolsTable {
   plan_format: string;
   ai_enabled: boolean;
   student_flags_enabled: boolean;
+  student_links_need_consent: boolean;
+  ai_use_rule: string;
   created_at: CreatedAt;
 }
 

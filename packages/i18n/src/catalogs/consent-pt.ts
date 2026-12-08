@@ -82,5 +82,37 @@ export const consentPt = {
     emailButton: 'Abrir o portal da família',
     emailNewLink:
       'Este é um novo link para o portal da família. Os links anteriores não funcionam mais.',
+    rulesHeading: 'Regras da escola',
+    rulesIntro:
+      'Escolha o que as famílias devem aprovar primeiro. Somente quem dirige a escola pode alterar isso. As duas regras ficam desligadas até alguém ligá-las.',
+    rulesLinks: 'Os alunos precisam primeiro do consentimento da família',
+    rulesLinksHint:
+      'O link do aluno e os jogos ao vivo só abrem depois que a família aprova uma solicitação de “Uso de informações do aluno”.',
+    rulesAi: 'Uso de IA no trabalho dos alunos',
+    rulesAi_off: 'Não depende das famílias',
+    rulesAi_opt_in: 'Somente alunos cuja família aprovou o uso de IA',
+    rulesAi_opt_out: 'Todos os alunos, exceto aqueles cuja família recusou o uso de IA',
+    rulesAiHint:
+      'Inclui as sugestões de notas da IA, as trilhas de aprendizagem e as análises dos alunos. As famílias respondem a uma solicitação de “Uso de ferramentas de IA”. A IA nunca recebe o nome do aluno.',
+    rulesSave: 'Salvar regras',
+    rulesSaved: 'Regras salvas.',
+    rulesLinksOn: 'Os links dos alunos e os jogos ao vivo só abrem com o consentimento da família.',
+    rulesLinksOff: 'Os links dos alunos e os jogos ao vivo abrem sem consentimento da família.',
+    rulesAiNow: 'Uso de IA no trabalho dos alunos: {rule}.',
+    templateHeading: 'Texto pronto',
+    templateHint: 'Preenche o formulário abaixo. Leia e altere o que quiser antes de enviar.',
+    template_data_consent: 'Uso de informações do aluno',
+    template_ai_use: 'Uso de ferramentas de IA',
+    template_data_consent_title: 'Uso de informações do aluno no TeacherHubPro',
+    template_data_consent_details:
+      'Nossa escola usa o TeacherHubPro para as atividades de aula, as notas, a frequência e as mensagens às famílias. Ele guarda o nome, a turma, as notas, a frequência e os trabalhos do seu filho para que os professores possam ensinar e informar o progresso. Seu filho abre os trabalhos com um link privado, sem conta nem senha. A escola pode baixar ou apagar essas informações a qualquer momento. Se você não aprovar, converse com o professor sobre outras formas de seu filho fazer as atividades.',
+    template_ai_use_title: 'Uso de ferramentas de IA nos trabalhos escolares',
+    template_ai_use_details:
+      'Os professores podem usar ferramentas de IA no TeacherHubPro para sugerir notas e comentários sobre respostas escritas, preparar exercícios no nível do seu filho e resumir o progresso. A IA nunca recebe o nome do seu filho. O professor revisa cada sugestão, e nada vale até o professor confirmar. Se você não aprovar, o professor faz esse trabalho para o seu filho sem IA.',
+    linkWaiting: 'Abre após o consentimento da família',
+    studentBlocked:
+      'Sua família precisa dar o consentimento antes de esta página abrir. Fale com seu professor.',
+    noAiPermission: 'Sem permissão de IA: corrija à mão',
+    changeAnswer: 'Mudar minha resposta',
   },
 };

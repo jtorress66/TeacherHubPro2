@@ -6,6 +6,7 @@ import {
   consentStatus,
   createConsentAnswer,
   createConsentRequest,
+  familyAgrees,
   latestAnswer,
   maxConsentDetailsLength,
   maxSignedNameLength,
@@ -152,5 +153,111 @@ describe('the status of a request for one student', () => {
       declined: 1,
       waiting: 1,
     });
+  });
+});
+
+describe('whether a family agrees', () => {
+  const student = { id: 'student-1' as StudentId, classId: 'class-1' as ClassId };
+  const ask = (id: string, kind: 'data_consent' | 'ai_use', classId: string | null = null) =>
+    valueOf(request({ id: id as ConsentRequestId, kind, classId: classId as ClassId | null }));
+  const said = (
+    requestId: string,
+    decision: 'approved' | 'declined',
+    minute = 0,
+    studentId = 'student-1',
+  ) =>
+    valueOf(
+      answer({
+        id: `${requestId}-${String(minute)}` as ConsentAnswerId,
+        requestId: requestId as ConsentRequestId,
+        studentId: studentId as StudentId,
+        decision,
+        answeredAt: new Date(at.getTime() + minute * 60_000),
+      }),
+    );
+
+  it('needs a yes when families must opt in, and only counts requests that ask this family', () => {
+    const school = ask('data', 'data_consent');
+    const otherClass = ask('other', 'data_consent', 'class-2');
+    expect(familyAgrees('opt_in', 'data_consent', student, [school], [])).toBe(false);
+    expect(
+      familyAgrees(
+        'opt_in',
+        'data_consent',
+        student,
+        [school, otherClass],
+        [said('data', 'approved')],
+      ),
+    ).toBe(true);
+    expect(
+      familyAgrees('opt_in', 'data_consent', student, [otherClass], [said('other', 'approved')]),
+    ).toBe(false);
+    expect(
+      familyAgrees(
+        'opt_in',
+        'data_consent',
+        student,
+        [school],
+        [said('data', 'approved', 0, 'student-2')],
+      ),
+    ).toBe(false);
+  });
+
+  it("follows the family's newest answer, and a newest no on any request wins", () => {
+    const data = ask('data', 'data_consent');
+    const classData = ask('class', 'data_consent', 'class-1');
+    expect(
+      familyAgrees(
+        'opt_in',
+        'data_consent',
+        student,
+        [data],
+        [said('data', 'approved'), said('data', 'declined', 5)],
+      ),
+    ).toBe(false);
+    expect(
+      familyAgrees(
+        'opt_in',
+        'data_consent',
+        student,
+        [data],
+        [said('data', 'declined'), said('data', 'approved', 5)],
+      ),
+    ).toBe(true);
+    expect(
+      familyAgrees(
+        'opt_in',
+        'data_consent',
+        student,
+        [data, classData],
+        [said('data', 'approved'), said('class', 'declined')],
+      ),
+    ).toBe(false);
+  });
+
+  it('allows everyone when families opt out, except a family whose newest answer is no', () => {
+    const ai = ask('ai', 'ai_use');
+    expect(familyAgrees('opt_out', 'ai_use', student, [], [])).toBe(true);
+    expect(familyAgrees('opt_out', 'ai_use', student, [ai], [])).toBe(true);
+    expect(familyAgrees('opt_out', 'ai_use', student, [ai], [said('ai', 'declined')])).toBe(false);
+    expect(
+      familyAgrees(
+        'opt_out',
+        'ai_use',
+        student,
+        [ai],
+        [said('ai', 'declined'), said('ai', 'approved', 5)],
+      ),
+    ).toBe(true);
+  });
+
+  it('only looks at requests of the kind asked about', () => {
+    const data = ask('data', 'data_consent');
+    expect(familyAgrees('opt_in', 'ai_use', student, [data], [said('data', 'approved')])).toBe(
+      false,
+    );
+    expect(familyAgrees('opt_out', 'ai_use', student, [data], [said('data', 'declined')])).toBe(
+      true,
+    );
   });
 });

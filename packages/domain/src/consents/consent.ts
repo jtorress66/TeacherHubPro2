@@ -135,3 +135,33 @@ export function consentCounts(statuses: readonly ConsentStatus[]): ConsentCounts
   for (const status of statuses) counts[status] += 1;
   return counts;
 }
+
+/** Whether a request asks this student's family: a whole-school request, or one to their class. */
+export const asksFamilyOf = (
+  request: Pick<ConsentRequest, 'classId'>,
+  student: { readonly classId: ClassId },
+): boolean => request.classId === null || request.classId === student.classId;
+
+/**
+ * Whether a student's family agrees to one kind of request. A newest "no" to any request of that
+ * kind for them always wins. Opting in also needs a newest "yes" to one; opting out needs nothing.
+ */
+export function familyAgrees(
+  rule: 'opt_in' | 'opt_out',
+  kind: ConsentKind,
+  student: { readonly id: StudentId; readonly classId: ClassId },
+  requests: readonly ConsentRequest[],
+  answers: readonly ConsentAnswer[],
+): boolean {
+  const statuses = requests
+    .filter((request) => request.kind === kind && asksFamilyOf(request, student))
+    .map((request) =>
+      consentStatus(
+        latestAnswer(
+          answers.filter((a) => a.requestId === request.id && a.studentId === student.id),
+        ),
+      ),
+    );
+  if (statuses.includes('declined')) return false;
+  return rule === 'opt_out' || statuses.includes('approved');
+}
