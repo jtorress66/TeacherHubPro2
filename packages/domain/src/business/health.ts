@@ -152,3 +152,26 @@ export function weekProfit(
 }
 
 export const healthJobKind = 'business.health';
+
+/** The hour on Monday (Puerto Rico time) last week's numbers are emailed, after the 6:00 read. */
+export const weeklyReportHour = 7;
+
+/**
+ * The week whose numbers are due by email: last week, from Monday at `weeklyReportHour` until
+ * it has been sent (a missed Monday sends later in the week); null when nothing is due.
+ */
+export function weeklyReportDue(
+  now: Date,
+  lastSentWeek: LocalDate | null,
+  timeZone: string = businessTimeZone,
+): LocalDate | null {
+  const thisWeek = healthWeekOf(now, timeZone);
+  const week = addDays(thisWeek, -7);
+  if (lastSentWeek !== null && compareDates(lastSentWeek, week) >= 0) return null;
+  const sendFrom = instantIn(thisWeek, weeklyReportHour, 0, timeZone);
+  return now.getTime() >= sendFrom.getTime() ? week : null;
+}
+
+/** The AI's notes on a week's numbers: at most this many, each this long at most. */
+export const maxHealthNotes = 3;
+export const maxHealthNoteLength = 280;

@@ -765,6 +765,10 @@ export {
   type BusinessHealthView,
 } from './business/health.ts';
 export {
+  SendWeeklyHealthReport,
+  type WeeklyHealthRun,
+} from './business/weekly-health-report.ts';
+export {
   CollectSeoData,
   GetSeoOverview,
   RequestSeoRefresh,

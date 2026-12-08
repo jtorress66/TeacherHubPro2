@@ -31,6 +31,11 @@ export const fakeMailTemplates: MailTemplates = {
     html: `<p>${input.summary}</p>`,
     text: [input.summary, ...input.actions.map((a) => a.title), input.url].join('\n'),
   }),
+  weeklyHealth: (input): MailContent => ({
+    subject: `[${input.language}] weekly numbers ${input.report.week}`,
+    html: `<p>${String(input.report.leftOverCents)}</p>`,
+    text: [`left over ${String(input.report.leftOverCents)}`, ...input.notes, input.url].join('\n'),
+  }),
   inboxReply: (input): MailContent => ({
     subject: input.subject,
     html: `<p>[${input.language}] ${input.body}</p>`,

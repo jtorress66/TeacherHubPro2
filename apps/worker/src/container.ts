@@ -63,6 +63,7 @@ import {
   ChatbotAgent,
   SubmissionGrader,
   BriefWriter,
+  HealthNotesAgent,
   BlogPostAgent,
   BlogTopicAgent,
   SnippetAgent,
@@ -125,6 +126,7 @@ import {
   type JobHandler,
   HealthRefreshHandler,
   RefreshBusinessHealth,
+  SendWeeklyHealthReport,
 } from '@thp/application';
 import type {
   AiCostSource,
@@ -560,6 +562,23 @@ export function createJobRunner(
     appUrl: mail.appUrl,
     briefTo: mail.briefTo,
   });
+  // Monday's email of last week's numbers, with 2 or 3 short AI notes (about 2 cents), priced
+  // against the business assistant's cap like the brief.
+  const healthMeter = new TokenCostMeter(aiPrices['claude-sonnet-5-5']);
+  const weeklyHealth = new SendWeeklyHealthReport({
+    health: repos.businessHealth,
+    growth: repos.growth,
+    notesWriter: new HealthNotesAgent(new UsageReportingLlmClient(model, healthMeter.add)),
+    meter: healthMeter,
+    aiSpend: repos.aiSpend,
+    capCents: businessCapCents,
+    userDirectory: repos.userDirectory,
+    mailer: mailerFor(mail, db),
+    mailTemplates: mailTemplatesFor(mail.appUrl),
+    clock,
+    appUrl: mail.appUrl,
+    briefTo: mail.briefTo,
+  });
   // The blog's content plan: approved posts go out when their slot comes, and once a day (or
   // when a super admin asks) the assistant starts drafting the posts missing from the week.
   const publishDuePosts = new PublishDueBlogPosts({ blogPosts: repos.blogPosts, clock });
@@ -604,6 +623,8 @@ export function createJobRunner(
       await scheduleSocialPosts.execute();
       // From 6:00 Puerto Rico time, once a day: free reads of Stripe, Anthropic and Bunny.
       await refreshHealth.execute();
+      // From Monday 7:00, once a week: last week's numbers by email.
+      if (mail.delivers) await weeklyHealth.execute();
       // From 7:00 Puerto Rico time, once a day (about 20 seconds of AI writing).
       await dailyBrief.execute();
       await publishDuePosts.execute();

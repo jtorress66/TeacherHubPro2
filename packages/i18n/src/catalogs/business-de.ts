@@ -275,6 +275,14 @@ export const businessDe: BusinessMessages = {
       'Das KI-Budget dieses Monats ist aufgebraucht. Schreiben Sie selbst oder versuchen Sie es nächsten Monat.',
   },
   health: {
+    emailSubject: 'Wochenzahlen von TeacherHubPro: Woche ab {week}',
+    emailIntro:
+      'Hier sind die Zahlen der letzten Woche, aus Stripe, Anthropic, Bunny und Ihren Fixkosten.',
+    emailNotKnown: 'unbekannt',
+    emailWeekBefore: 'In der Woche davor blieben {amount} übrig.',
+    emailSignups: 'Registrierungen letzte Woche',
+    emailNotes: 'Hinweise des Geschäftsassistenten',
+    emailButton: 'Geschäftslage öffnen',
     nav: 'Geschäftslage',
     title: 'Geschäftslage',
     intro:

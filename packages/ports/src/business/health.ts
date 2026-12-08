@@ -1,5 +1,6 @@
 import type {
   ArrivalChannel,
+  Language,
   BillReading,
   FixedCost,
   HealthWeek,
@@ -8,6 +9,7 @@ import type {
   PlanId,
   Result,
 } from '@thp/domain';
+import type { DraftError } from '../ai/lesson-plan-drafter.ts';
 
 /** Why a source gave no number: no key yet, or the service did not answer. */
 export type HealthSourceError = 'not_connected' | 'unavailable';
@@ -44,6 +46,10 @@ export interface BusinessHealthRepository {
   listFixedCosts(): Promise<readonly FixedCost[]>;
   saveFixedCost(cost: FixedCost): Promise<void>;
   removeFixedCost(id: string): Promise<void>;
+  /** The newest week whose numbers were emailed, or null. */
+  lastSentReport(): Promise<LocalDate | null>;
+  /** Marks a week's email as sent, atomically: true only for the first caller. */
+  claimReport(week: LocalDate, at: Date): Promise<boolean>;
 }
 
 /** How many came through each channel; null is "not known" (before channels were kept). */
@@ -59,4 +65,33 @@ export interface GrowthMetrics {
   customersByChannel(): Promise<readonly ChannelCount[]>;
   /** The plan and seats of every paying subscription. */
   activeSubscriptions(): Promise<readonly { readonly planId: PlanId; readonly quantity: number }[]>;
+}
+
+/** One week's numbers as emailed on Monday, with the week before to compare. */
+export interface WeeklyHealthReport {
+  readonly week: LocalDate;
+  /** Null when the numbers could not be read that week. */
+  readonly numbers: HealthWeek | null;
+  readonly fixedWeeklyCents: number;
+  readonly leftOverCents: number;
+  /** False when a source was not connected, so the left-over is not the whole story. */
+  readonly complete: boolean;
+  readonly weekBefore: {
+    readonly numbers: HealthWeek;
+    readonly leftOverCents: number;
+  } | null;
+  readonly monthlyRecurringCents: number;
+  readonly payingSubscriptions: number;
+  /** Last week's sign-ups by channel. */
+  readonly signups: readonly ChannelCount[];
+  /** Paying customers by the channel they first came from. */
+  readonly customers: readonly ChannelCount[];
+}
+
+/** Writes 2 or 3 short notes on a week's numbers, using only those numbers. */
+export interface HealthNotesWriter {
+  write(request: {
+    readonly language: Language;
+    readonly report: WeeklyHealthReport;
+  }): Promise<Result<readonly string[], DraftError>>;
 }

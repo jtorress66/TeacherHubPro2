@@ -1,4 +1,5 @@
 import type { Locale } from './locales.ts';
+import type { MessageKey } from './messages.ts';
 import { createTranslator } from './translator.ts';
 
 /** An email's content: a subject, an HTML body and the same in plain text. */
@@ -242,6 +243,87 @@ export function businessBriefEmail(input: BusinessBriefEmailInput, site = ''): E
       ].join('\n'),
     ],
     button: { label: t('businessAssistant.emailButton'), url: input.url },
+    footer: [],
+    signed: false,
+    site,
+  });
+}
+
+export interface WeeklyHealthEmailInput {
+  readonly language: Locale;
+  readonly report: {
+    /** YYYY-MM-DD, the Monday. */
+    readonly week: string;
+    readonly numbers: {
+      readonly income: {
+        readonly grossCents: number;
+        readonly feeCents: number;
+        readonly refundCents: number;
+      } | null;
+      readonly claudeCents: number | null;
+      readonly bunnyCents: number | null;
+    } | null;
+    readonly fixedWeeklyCents: number;
+    readonly leftOverCents: number;
+    readonly complete: boolean;
+    readonly weekBefore: { readonly leftOverCents: number } | null;
+    readonly monthlyRecurringCents: number;
+    readonly payingSubscriptions: number;
+    readonly signups: readonly { readonly channel: string | null; readonly count: number }[];
+  };
+  /** The business assistant's notes; none leaves the section out. */
+  readonly notes: readonly string[];
+  readonly url: string;
+}
+
+/** Monday's email to the founder: last week's money, sign-ups by channel, and the AI's notes. */
+export function weeklyHealthEmail(input: WeeklyHealthEmailInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  const { report } = input;
+  const usd = new Intl.NumberFormat(input.language, { style: 'currency', currency: 'USD' });
+  const money = (cents: number | null | undefined) =>
+    cents === null || cents === undefined ? t('health.emailNotKnown') : usd.format(cents / 100);
+  const income = report.numbers?.income ?? null;
+  const kept = income === null ? null : income.grossCents - income.feeCents - income.refundCents;
+  const rows = [
+    `${t('health.paid')}: ${money(income?.grossCents)}`,
+    `${t('health.fees')}: ${money(income?.feeCents)}`,
+    `${t('health.refunds')}: ${money(income?.refundCents)}`,
+    `${t('health.kept')}: ${money(kept)}`,
+    `${t('health.claude')}: ${money(report.numbers?.claudeCents)}`,
+    `${t('health.bunny')}: ${money(report.numbers?.bunnyCents)}`,
+    `${t('health.fixed')}: ${money(report.fixedWeeklyCents)}`,
+    `${t('health.profit')}: ${money(report.leftOverCents)}${report.complete ? '' : ' *'}`,
+  ];
+  const channel = (name: string | null) =>
+    name === null ? t('health.channelUnknown') : t(`marketing.leads.channel_${name}` as MessageKey);
+  const signups =
+    report.signups.length === 0
+      ? t('health.noSignups')
+      : [
+          t('health.emailSignups'),
+          ...report.signups.map((c) => `• ${channel(c.channel)}: ${String(c.count)}`),
+        ].join('\n');
+  return render({
+    locale: input.language,
+    subject: t('health.emailSubject', { week: report.week }),
+    paragraphs: [
+      t('health.emailIntro'),
+      rows.join('\n'),
+      ...(report.complete ? [] : [t('health.profitIncomplete')]),
+      ...(report.weekBefore === null
+        ? []
+        : [t('health.emailWeekBefore', { amount: money(report.weekBefore.leftOverCents) })]),
+      t('health.recurring', {
+        amount: money(report.monthlyRecurringCents),
+        count: report.payingSubscriptions,
+      }),
+      signups,
+      ...(input.notes.length === 0
+        ? []
+        : [[t('health.emailNotes'), ...input.notes.map((note) => `• ${note}`)].join('\n')]),
+    ],
+    button: { label: t('health.emailButton'), url: input.url },
     footer: [],
     signed: false,
     site,
@@ -641,6 +723,7 @@ export function emailTemplates(site: string) {
     schoolDeletionRequested: (input: SchoolDeletionEmailInput) => schoolDeletionEmail(input, site),
     leadNotice: (input: LeadNoticeInput) => leadNoticeEmail(input, site),
     businessBrief: (input: BusinessBriefEmailInput) => businessBriefEmail(input, site),
+    weeklyHealth: (input: WeeklyHealthEmailInput) => weeklyHealthEmail(input, site),
     followUp: (input: FollowUpEmailInput) => followUpEmail(input, site),
     inboxReply: (input: InboxReplyEmailInput) => inboxReplyEmail(input, site),
   };

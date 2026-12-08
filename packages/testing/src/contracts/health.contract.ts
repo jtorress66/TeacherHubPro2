@@ -62,6 +62,15 @@ export function businessHealthRepositoryContract(
       ]);
     });
 
+    it('sends each week’s email once, and remembers the newest week sent', async () => {
+      const health = await make();
+      expect(await health.lastSentReport()).toBeNull();
+      expect(await health.claimReport('2026-11-30' as LocalDate, at(11))).toBe(true);
+      expect(await health.claimReport('2026-11-30' as LocalDate, at(12))).toBe(false);
+      expect(await health.claimReport('2026-11-23' as LocalDate, at(12))).toBe(true);
+      expect(await health.lastSentReport()).toBe('2026-11-30');
+    });
+
     it('keeps the fixed costs, oldest first, and removes one', async () => {
       const health = await make();
       await health.saveFixedCost(aFixedCost());

@@ -13,6 +13,8 @@ import {
 } from '@thp/domain';
 import type {
   AiCostSource,
+  DraftError,
+  HealthNotesWriter,
   BusinessHealthRepository,
   ChannelCount,
   GrowthMetrics,
@@ -25,6 +27,7 @@ export class InMemoryBusinessHealthRepository implements BusinessHealthRepositor
   private readonly weeks = new Map<LocalDate, HealthWeek>();
   private readonly readings = new Map<LocalDate, BillReading>();
   private readonly costs = new Map<string, FixedCost>();
+  private readonly sent = new Set<LocalDate>();
 
   saveWeek(week: HealthWeek) {
     this.weeks.set(week.week, week);
@@ -68,6 +71,17 @@ export class InMemoryBusinessHealthRepository implements BusinessHealthRepositor
   removeFixedCost(id: string) {
     this.costs.delete(id);
     return Promise.resolve();
+  }
+
+  lastSentReport() {
+    const weeks = [...this.sent].sort(compareDates);
+    return Promise.resolve(weeks.at(-1) ?? null);
+  }
+
+  claimReport(week: LocalDate) {
+    if (this.sent.has(week)) return Promise.resolve(false);
+    this.sent.add(week);
+    return Promise.resolve(true);
   }
 }
 
@@ -137,5 +151,20 @@ export class FakeGrowthMetrics implements GrowthMetrics {
 
   activeSubscriptions() {
     return Promise.resolve(this.data.subscriptions ?? []);
+  }
+}
+
+/** Answers with the notes it is told (or fails), and keeps what it was asked. */
+export class FakeHealthNotesWriter implements HealthNotesWriter {
+  readonly requests: Parameters<HealthNotesWriter['write']>[0][] = [];
+  constructor(
+    private readonly answer: Result<readonly string[], DraftError> = ok([
+      'Two teachers signed up from LinkedIn.',
+    ]),
+  ) {}
+
+  write(request: Parameters<HealthNotesWriter['write']>[0]) {
+    this.requests.push(request);
+    return Promise.resolve(this.answer);
   }
 }

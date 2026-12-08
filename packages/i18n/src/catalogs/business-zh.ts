@@ -236,6 +236,13 @@ export const businessZh: BusinessMessages = {
     notice_overBudget: '本月的 AI 预算已用完。请自己撰写，或下个月再试。',
   },
   health: {
+    emailSubject: 'TeacherHubPro 每周数据：{week} 起的一周',
+    emailIntro: '以下是上周的数据，来自 Stripe、Anthropic、Bunny 和您的固定成本。',
+    emailNotKnown: '未知',
+    emailWeekBefore: '前一周的结余为 {amount}。',
+    emailSignups: '上周注册',
+    emailNotes: '业务助手的备注',
+    emailButton: '打开业务健康',
     nav: '业务健康',
     title: '业务健康',
     intro:
