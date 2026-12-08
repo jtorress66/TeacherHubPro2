@@ -136,6 +136,23 @@ export class PostgresBusinessHealthRepository implements BusinessHealthRepositor
   async removeFixedCost(id: string): Promise<void> {
     await this.db.deleteFrom('fixed_costs').where('id', '=', id).execute();
   }
+
+  async lastSentReport(): Promise<LocalDate | null> {
+    const row = await this.db
+      .selectFrom('health_reports')
+      .select((eb) => eb.fn.max('week').as('week'))
+      .executeTakeFirst();
+    return (row?.week ?? null) as LocalDate | null;
+  }
+
+  async claimReport(week: LocalDate, at: Date): Promise<boolean> {
+    const inserted = await this.db
+      .insertInto('health_reports')
+      .values({ week, sent_at: at })
+      .onConflict((conflict) => conflict.column('week').doNothing())
+      .executeTakeFirst();
+    return Number(inserted.numInsertedOrUpdatedRows ?? 0) > 0;
+  }
 }
 
 const channelOf = (value: string | null): ArrivalChannel | null =>

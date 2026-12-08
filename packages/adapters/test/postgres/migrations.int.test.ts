@@ -70,6 +70,7 @@ describe('migrations', () => {
       'generation_sources',
       'grade_categories',
       'grades',
+      'health_reports',
       'inbox_messages',
       'jobs',
       'lead_follow_ups',
@@ -140,6 +141,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0067_health_reports',
           '0066_business_health',
           '0065_lead_arrivals',
           '0064_generation_sources',
@@ -281,10 +283,11 @@ describe('migrations', () => {
           '0064_generation_sources',
           '0065_lead_arrivals',
           '0066_business_health',
+          '0067_health_reports',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(97);
+    expect(await tableNames()).toHaveLength(98);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

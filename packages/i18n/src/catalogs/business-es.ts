@@ -266,6 +266,14 @@ export const businessEs: BusinessMessages = {
       'Se agotó el presupuesto de IA de este mes. Escriba la carta usted o inténtelo el próximo mes.',
   },
   health: {
+    emailSubject: 'Números semanales de TeacherHubPro: semana del {week}',
+    emailIntro:
+      'Estos son los números de la semana pasada, de Stripe, Anthropic, Bunny y sus costos fijos.',
+    emailNotKnown: 'no se sabe',
+    emailWeekBefore: 'La semana anterior, el sobrante fue {amount}.',
+    emailSignups: 'Registros de la semana pasada',
+    emailNotes: 'Notas del asistente de negocio',
+    emailButton: 'Abrir Salud del negocio',
     nav: 'Salud del negocio',
     title: 'Salud del negocio',
     intro:

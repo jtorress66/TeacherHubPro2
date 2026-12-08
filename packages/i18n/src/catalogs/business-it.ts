@@ -267,6 +267,14 @@ export const businessIt: BusinessMessages = {
       'Il budget IA di questo mese è esaurito. Scrivi tu la lettera o riprova il mese prossimo.',
   },
   health: {
+    emailSubject: 'Numeri settimanali di TeacherHubPro: settimana del {week}',
+    emailIntro:
+      'Ecco i numeri della settimana scorsa, da Stripe, Anthropic, Bunny e dai Suoi costi fissi.',
+    emailNotKnown: 'non si sa',
+    emailWeekBefore: 'La settimana prima, l’avanzo è stato {amount}.',
+    emailSignups: 'Registrazioni della settimana scorsa',
+    emailNotes: 'Note dell’assistente aziendale',
+    emailButton: 'Apri Salute dell’azienda',
     nav: 'Salute dell’azienda',
     title: 'Salute dell’azienda',
     intro:

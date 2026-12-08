@@ -5,6 +5,7 @@ import {
   checkFixedCost,
   healthRefreshIsDue,
   healthWeekOf,
+  weeklyReportDue,
   monthlyValueCents,
   netIncomeCents,
   weekProfit,
@@ -118,5 +119,22 @@ describe('weekProfit', () => {
       cents: -412 - 150 - 100,
       complete: false,
     });
+  });
+});
+
+describe('weeklyReportDue', () => {
+  const at = (iso: string) => new Date(iso);
+
+  it('is last week, from Monday 7:00 Puerto Rico time, until it has been sent', () => {
+    // Monday 2026-12-07 6:59 and 7:00 in Puerto Rico.
+    expect(weeklyReportDue(at('2026-12-07T10:59:00Z'), null)).toBeNull();
+    expect(weeklyReportDue(at('2026-12-07T11:00:00Z'), null)).toBe('2026-11-30');
+    // Still due on Tuesday if Monday's was missed; not once sent.
+    expect(weeklyReportDue(at('2026-12-08T15:00:00Z'), null)).toBe('2026-11-30');
+    expect(weeklyReportDue(at('2026-12-08T15:00:00Z'), '2026-11-30' as LocalDate)).toBeNull();
+    // The next Monday asks for the next week.
+    expect(weeklyReportDue(at('2026-12-14T12:00:00Z'), '2026-11-30' as LocalDate)).toBe(
+      '2026-12-07',
+    );
   });
 });

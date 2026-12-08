@@ -72,6 +72,11 @@ export {
   reviewBrief,
 } from './brief-writer/brief-writer.ts';
 export {
+  HealthNotesAgent,
+  healthNotesData,
+  healthNotesSystemPrompt,
+} from './health-notes/health-notes.ts';
+export {
   BlogPostAgent,
   BlogTopicAgent,
   BlogTranslationAgent,

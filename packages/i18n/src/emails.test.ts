@@ -15,6 +15,7 @@ import {
   setPasswordEmail,
   trialReminderEmail,
   businessBriefEmail,
+  weeklyHealthEmail,
   weeklyUpdateEmail,
 } from './emails.ts';
 import { locales } from './locales.ts';
@@ -480,5 +481,63 @@ describe('followUpEmail', () => {
     const spanish = followUpEmail({ ...input, kind: 'welcome' }, site);
     expect(spanish.text.startsWith('Estimado educador:')).toBe(true);
     expect(spanish.text).toContain('$6 por maestro al mes');
+  });
+});
+
+describe('weeklyHealthEmail', () => {
+  const report = {
+    week: '2026-11-30',
+    numbers: {
+      income: { grossCents: 2997, feeCents: 177, refundCents: 0 },
+      claudeCents: 900,
+      bunnyCents: null,
+    },
+    fixedWeeklyCents: 705,
+    leftOverCents: 1215,
+    complete: false,
+    weekBefore: { leftOverCents: -300 },
+    monthlyRecurringCents: 2997,
+    payingSubscriptions: 3,
+    signups: [
+      { channel: 'linkedin' as const, count: 4 },
+      { channel: null, count: 1 },
+    ],
+    customers: [],
+  };
+  const url = 'https://teacherhubpro.com/en/app/super-admin/health';
+
+  it('lists last week’s money, what is not known, sign-ups by channel and the notes', () => {
+    const mail = weeklyHealthEmail({
+      language: 'en',
+      report,
+      notes: ['LinkedIn brought 4 sign-ups <wow>.'],
+      url,
+    });
+    expect(mail.subject).toBe('TeacherHubPro weekly numbers: week of 2026-11-30');
+    expect(mail.text).toContain('Customers paid: $29.97');
+    expect(mail.text).toContain('Claude (AI): $9.00');
+    expect(mail.text).toContain('Bunny (videos): not known');
+    expect(mail.text).toContain('Left over: $12.15');
+    expect(mail.text).toContain('Not every cost is connected yet');
+    expect(mail.text).toContain('The week before, the left over was -$3.00.');
+    expect(mail.text).toContain('$29.97 a month from 3 paying subscriptions');
+    expect(mail.text).toContain('• LinkedIn: 4');
+    expect(mail.text).toContain('• Not known: 1');
+    expect(mail.text).toContain('LinkedIn brought 4 sign-ups <wow>.');
+    expect(mail.html).toContain('&lt;wow&gt;');
+    expect(mail.html).toContain(`href="${url}"`);
+  });
+
+  it('is written in the owner’s language, and leaves the notes out when there are none', () => {
+    const mail = weeklyHealthEmail({
+      language: 'es',
+      report: { ...report, numbers: null, weekBefore: null, signups: [] },
+      notes: [],
+      url,
+    });
+    expect(mail.subject).toBe('Números semanales de TeacherHubPro: semana del 2026-11-30');
+    expect(mail.text).toContain('Pagado por clientes: no se sabe');
+    expect(mail.text).toContain('Aún no hay registros.');
+    expect(mail.text).not.toContain('Notas del asistente');
   });
 });

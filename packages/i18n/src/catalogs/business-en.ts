@@ -258,6 +258,13 @@ export const businessEn = {
       'This month’s AI budget is used up. Write the letter yourself or try next month.',
   },
   health: {
+    emailSubject: 'TeacherHubPro weekly numbers: week of {week}',
+    emailIntro: 'Here are last week’s numbers, from Stripe, Anthropic, Bunny and your fixed costs.',
+    emailNotKnown: 'not known',
+    emailWeekBefore: 'The week before, the left over was {amount}.',
+    emailSignups: 'Sign-ups last week',
+    emailNotes: 'Notes from the business assistant',
+    emailButton: 'Open Business health',
     nav: 'Business health',
     title: 'Business health',
     intro:

@@ -712,6 +712,11 @@ export interface BillReadingsTable {
   month_cents: Cents;
 }
 
+export interface HealthReportsTable {
+  week: ColumnType<string, string, string>;
+  sent_at: Date;
+}
+
 export interface FixedCostsTable {
   id: string;
   name: string;
@@ -1081,6 +1086,7 @@ export interface Database {
   business_health_weeks: BusinessHealthWeeksTable;
   bill_readings: BillReadingsTable;
   fixed_costs: FixedCostsTable;
+  health_reports: HealthReportsTable;
   ai_spend: AiSpendTable;
   seo_reports: SeoReportsTable;
   site_audits: SiteAuditsTable;

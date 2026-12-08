@@ -1,4 +1,5 @@
 import type { BriefAction, FollowUpKind, Language, Lead } from '@thp/domain';
+import type { WeeklyHealthReport } from '../business/health.ts';
 
 export interface MailContent {
   readonly subject: string;
@@ -49,6 +50,14 @@ export interface MailTemplates {
     readonly day: string;
     readonly summary: string;
     readonly actions: readonly BriefAction[];
+    readonly url: string;
+  }): MailContent;
+  /** Monday's email to the owner: last week's money, sign-ups by channel, and the AI's notes. */
+  weeklyHealth(input: {
+    readonly language: Language;
+    readonly report: WeeklyHealthReport;
+    /** The AI's notes; empty when none could be written. */
+    readonly notes: readonly string[];
     readonly url: string;
   }): MailContent;
   /** An automatic email to a lead or a new account, signed by the founder. */
