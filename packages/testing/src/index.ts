@@ -21,6 +21,8 @@ export * from './fakes/lunch-menu.ts';
 export * from './contracts/lunch-menu.contract.ts';
 export * from './fakes/school-documents.ts';
 export * from './contracts/school-documents.contract.ts';
+export * from './fakes/consents.ts';
+export * from './contracts/consents.contract.ts';
 export * from './fakes/family-messages.ts';
 export * from './contracts/family-messages.contract.ts';
 export * from './fakes/admissions.ts';

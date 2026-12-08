@@ -1141,7 +1141,8 @@ export const deAppB = {
   },
   family: {
     title: 'Fortschritte von {name}',
-    readOnly: 'Schreibgeschützt. Fragen? Wenden Sie sich an die Lehrkraft.',
+    readOnly:
+      'Noten und Anwesenheit können Sie hier nur ansehen. Fragen? Schreiben Sie der Lehrkraft weiter unten.',
     notFound: 'Dieser Link funktioniert nicht. Bitten Sie die Lehrkraft um einen neuen.',
     overall: 'Klassendurchschnitt',
     noGrades: 'Noch keine Noten.',

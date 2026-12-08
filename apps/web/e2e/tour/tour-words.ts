@@ -17,6 +17,10 @@ export interface TourWords {
   readonly familyEvent: string;
   /** A permission slip posted to the sample class. */
   readonly slipTitle: string;
+  /** A photo-release request to every family, and the name a parent signs with. */
+  readonly consentTitle: string;
+  readonly consentDetails: string;
+  readonly parentName: string;
   /** A family's message to the teacher, and the teacher's reply. */
   readonly familyQuestion: string;
   readonly teacherReply: string;
@@ -43,6 +47,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Teacher training day',
     familyEvent: 'Family science night',
     slipTitle: 'Science museum permission slip',
+    consentTitle: 'Photos on the school website',
+    consentDetails:
+      'May we share class photos that show your child on the school website and newsletter? Names are never shown with photos. If you say no, your child is left out of shared photos.',
+    parentName: 'Laura Ortiz',
     familyQuestion:
       'Hello! We have a dentist appointment on Thursday at 10. Can the morning work be done at home?',
     teacherReply:
@@ -82,6 +90,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Día de capacitación docente',
     familyEvent: 'Noche de ciencias en familia',
     slipTitle: 'Permiso para el museo de ciencias',
+    consentTitle: 'Fotos en la página de la escuela',
+    consentDetails:
+      '¿Podemos compartir fotos de la clase en las que aparece su hijo o hija en la página web y el boletín de la escuela? Nunca se muestran nombres con las fotos. Si dice que no, su hijo o hija no aparecerá en las fotos que se compartan.',
+    parentName: 'Laura Ortiz',
     familyQuestion:
       '¡Hola! Tenemos cita con el dentista el jueves a las 10. ¿Se puede hacer en casa el trabajo de la mañana?',
     teacherReply:
@@ -121,6 +133,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Journée pédagogique',
     familyEvent: 'Soirée des sciences en famille',
     slipTitle: 'Autorisation pour le musée des sciences',
+    consentTitle: 'Photos sur le site de l’école',
+    consentDetails:
+      'Pouvons-nous publier des photos de classe où apparaît votre enfant sur le site et dans la lettre d’information de l’école ? Les noms ne sont jamais indiqués avec les photos. Si vous refusez, votre enfant n’apparaîtra pas sur les photos publiées.',
+    parentName: 'Laura Ortiz',
     familyQuestion:
       'Bonjour ! Nous avons rendez-vous chez le dentiste jeudi à 10 h. Le travail du matin peut-il être fait à la maison ?',
     teacherReply:
@@ -160,6 +176,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Dia de formação de professores',
     familyEvent: 'Noite de ciências em família',
     slipTitle: 'Autorização para o museu de ciências',
+    consentTitle: 'Fotos no site da escola',
+    consentDetails:
+      'Podemos compartilhar fotos da turma em que seu filho ou filha aparece no site e no boletim da escola? Os nomes nunca aparecem com as fotos. Se você disser não, seu filho ou filha ficará de fora das fotos compartilhadas.',
+    parentName: 'Laura Ortiz',
     familyQuestion:
       'Olá! Temos dentista na quinta às 10h. As atividades da manhã podem ser feitas em casa?',
     teacherReply:
@@ -199,6 +219,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Fortbildungstag',
     familyEvent: 'Familien-Wissenschaftsabend',
     slipTitle: 'Einverständniserklärung Wissenschaftsmuseum',
+    consentTitle: 'Fotos auf der Schulwebsite',
+    consentDetails:
+      'Dürfen wir Klassenfotos, auf denen Ihr Kind zu sehen ist, auf der Schulwebsite und im Newsletter zeigen? Namen werden nie zu Fotos genannt. Wenn Sie Nein sagen, ist Ihr Kind auf veröffentlichten Fotos nicht zu sehen.',
+    parentName: 'Laura Ortiz',
     familyQuestion:
       'Hallo! Wir haben am Donnerstag um 10 Uhr einen Zahnarzttermin. Können die Aufgaben vom Vormittag zu Hause erledigt werden?',
     teacherReply:
@@ -238,6 +262,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: 'Giornata di formazione docenti',
     familyEvent: 'Serata della scienza in famiglia',
     slipTitle: 'Autorizzazione per il museo della scienza',
+    consentTitle: 'Foto sul sito della scuola',
+    consentDetails:
+      'Possiamo pubblicare sul sito e nella newsletter della scuola foto di classe in cui compare Suo figlio o Sua figlia? I nomi non vengono mai indicati con le foto. Se risponde di no, Suo figlio o Sua figlia non comparirà nelle foto pubblicate.',
+    parentName: 'Laura Ortiz',
     familyQuestion:
       'Buongiorno! Abbiamo il dentista giovedì alle 10. Il lavoro della mattina si può fare a casa?',
     teacherReply:
@@ -275,6 +303,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     noSchoolDay: '教师培训日',
     familyEvent: '家庭科学之夜',
     slipTitle: '科学博物馆参观同意书',
+    consentTitle: '学校网站上的照片',
+    consentDetails:
+      '我们可以在学校网站和简报上分享有您孩子出现的班级照片吗？照片旁从不显示姓名。如果您不同意，您的孩子将不会出现在分享的照片中。',
+    parentName: '劳拉·奥尔蒂斯',
     familyQuestion: '您好！我们星期四上午 10 点要去看牙医。上午的功课可以在家完成吗？',
     teacherReply: '谢谢告知。我星期三会把练习单带回家，星期五交回来就可以。',
     applicant: {

@@ -3,6 +3,7 @@ import { sampleSchoolEn } from './sample-school-en.ts';
 import { schoolNewsEn } from './school-news-en.ts';
 import { lunchMenuEn } from './lunch-menu-en.ts';
 import { documentsEn } from './documents-en.ts';
+import { consentEn } from './consent-en.ts';
 import { familyMessagesEn } from './family-messages-en.ts';
 import { admissionsEn } from './admissions-en.ts';
 import { contactsEn } from './contacts-en.ts';
@@ -17,6 +18,7 @@ export const en = {
   ...sampleSchoolEn,
   ...schoolNewsEn,
   ...documentsEn,
+  ...consentEn,
   ...familyMessagesEn,
   ...admissionsEn,
   ...contactsEn,
@@ -2383,7 +2385,7 @@ export const en = {
   },
   family: {
     title: '{name}’s progress',
-    readOnly: 'Read-only. Questions? Contact the teacher.',
+    readOnly: 'Grades and attendance here are for viewing. Questions? Write to the teacher below.',
     notFound: 'This link isn’t working. Ask the teacher for a new one.',
     overall: 'Class average',
     noGrades: 'No grades yet.',

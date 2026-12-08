@@ -63,6 +63,7 @@ import {
   lunchMenuRepositoryContract,
   schoolDocumentRepositoryContract,
   returnedFormRepositoryContract,
+  consentRepositoryContract,
   returnedFormsParentDocument,
   familyMessageRepositoryContract,
   admissionSettingsRepositoryContract,
@@ -132,6 +133,12 @@ withParents(parentsFor.grading, () => {
 
 withParents(parentsFor.teacher, () => {
   calendarFeedRepositoryContract('Postgres', () => repos.calendarFeeds);
+});
+
+withParents(['schools', 'teacher', 'class', 'students'], () => {
+  consentRepositoryContract('PostgresConsentRequestRepository', () =>
+    Promise.resolve({ requests: repos.consentRequests, answers: repos.consentAnswers }),
+  );
 });
 
 withParents(parentsFor.accounts, () => {

@@ -4,6 +4,7 @@ import { sampleSchoolEs } from './sample-school-es.ts';
 import { schoolNewsEs } from './school-news-es.ts';
 import { lunchMenuEs } from './lunch-menu-es.ts';
 import { documentsEs } from './documents-es.ts';
+import { consentEs } from './consent-es.ts';
 import { familyMessagesEs } from './family-messages-es.ts';
 import { admissionsEs } from './admissions-es.ts';
 import { contactsEs } from './contacts-es.ts';
@@ -18,6 +19,7 @@ export const es: Messages = {
   ...sampleSchoolEs,
   ...schoolNewsEs,
   ...documentsEs,
+  ...consentEs,
   ...familyMessagesEs,
   ...admissionsEs,
   ...contactsEs,
@@ -2413,7 +2415,8 @@ export const es: Messages = {
   },
   family: {
     title: 'Progreso de {name}',
-    readOnly: 'Solo lectura. ¿Preguntas? Contacte al maestro.',
+    readOnly:
+      'Las notas y la asistencia son solo para consultar. ¿Preguntas? Escriba al maestro más abajo.',
     notFound: 'Este enlace no funciona. Pida un enlace nuevo al maestro.',
     overall: 'Promedio de la clase',
     noGrades: 'Todavía no hay calificaciones.',

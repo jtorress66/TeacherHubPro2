@@ -295,6 +295,11 @@ export const demoEn = {
         text: 'Post the handbook, forms and permission slips. Families download them and send back signed copies from their phone; you approve each one or ask for changes, and every opening is logged.',
         alt: 'The returns checklist with each student’s status for a permission slip.',
       },
+      familyConsent: {
+        title: 'Family consent with a typed signature',
+        text: 'Ask families for a yes or no: a trip, photos, or how student information and AI tools are used. Families sign in their portal by typing their name; you see who answered, remind those still waiting, and download the record.',
+        alt: 'The answers to a photo-release request, with each family’s answer and signature.',
+      },
       pickupList: {
         title: 'Contacts and the pickup list',
         text: 'Keep each child’s parents and emergency contacts, and print who may pick them up. Families check theirs in the portal, with numbers partly hidden.',

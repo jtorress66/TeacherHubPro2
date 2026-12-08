@@ -1056,7 +1056,7 @@ export const zhAppB = {
   },
   family: {
     title: '{name} 的学习进展',
-    readOnly: '只读。如有问题，请联系老师。',
+    readOnly: '成绩和出勤仅供查看。如有问题，请在下方给老师留言。',
     notFound: '此链接无效。请向老师索取新链接。',
     overall: '班级平均分',
     noGrades: '暂无成绩。',

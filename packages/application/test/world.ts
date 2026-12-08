@@ -71,6 +71,8 @@ import {
   InMemoryLunchMenuRepository,
   InMemorySchoolDocumentRepository,
   InMemoryReturnedFormRepository,
+  InMemoryConsentAnswerRepository,
+  InMemoryConsentRequestRepository,
   InMemoryFamilyMessageRepository,
   InMemoryAdmissionSettingsRepository,
   InMemoryStudentContactsRepository,
@@ -104,6 +106,7 @@ export const makeWorld = () => {
   const schoolDeletions = new InMemorySchoolDeletionRepository();
   const sampleSchools = new InMemorySampleSchoolRepository();
   const leads = new InMemoryLeadRepository();
+  const consentAnswers = new InMemoryConsentAnswerRepository();
   return {
     clock,
     ids: new SequentialIdGenerator(),
@@ -119,6 +122,8 @@ export const makeWorld = () => {
     lunchMenus: new InMemoryLunchMenuRepository(),
     schoolDocuments: new InMemorySchoolDocumentRepository(),
     returnedForms: new InMemoryReturnedFormRepository(),
+    consentAnswers,
+    consentRequests: new InMemoryConsentRequestRepository(consentAnswers),
     familyMessages: new InMemoryFamilyMessageRepository(),
     admissionSettings: new InMemoryAdmissionSettingsRepository(),
     applications: new InMemoryApplicationRepository(),

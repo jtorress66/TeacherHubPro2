@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { QuestionId } from '@thp/domain';
 import {
   AddSchoolEvent,
+  AnswerConsent,
+  PostConsentRequest,
   ArchiveClass,
   CreateSampleClass,
   ExportSchoolData,
@@ -348,6 +350,55 @@ describe('ExportSchoolData', () => {
     ]);
   });
 
+  it('includes every consent answer families gave, with the name they signed', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    const trip = valueOf(
+      await new PostConsentRequest(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        kind: 'permission',
+        title: 'Museum trip',
+        details: 'We visit the museum on Friday.',
+        dueDate: null,
+      }),
+    );
+    const { url } = valueOf(
+      await new IssuePortalLink(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        studentId: room.ana.id,
+      }),
+    );
+    const token = url.split('/p/')[1] ?? '';
+    for (const decision of ['approved', 'declined']) {
+      valueOf(
+        await new AnswerConsent(world).execute({
+          token,
+          requestId: trip.id,
+          decision,
+          signedName: 'Laura Zayas',
+        }),
+      );
+    }
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    const row = {
+      request: 'Museum trip',
+      kind: 'permission',
+      audience: 'Ciencias 5',
+      className: 'Ciencias 5',
+      student: 'Ana Zayas',
+      signedName: 'Laura Zayas',
+      answeredAt: world.clock.now(),
+    };
+    expect(data.consents).toEqual([
+      { ...row, decision: 'approved' },
+      { ...row, decision: 'declined' },
+    ]);
+  });
+
   it('includes the messages between families and teachers', async () => {
     const world = makeWorld();
     const room = await gradedClass(world);
@@ -547,6 +598,7 @@ describe('ExportSchoolData', () => {
     expect(data.lunch).toEqual([]);
     expect(data.documents).toEqual([]);
     expect(data.returns).toEqual([]);
+    expect(data.consents).toEqual([]);
     expect(data.files).toEqual([]);
     expect(data.messages).toEqual([]);
     expect(data.applications).toEqual([]);

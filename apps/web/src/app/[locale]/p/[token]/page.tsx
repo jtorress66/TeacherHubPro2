@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../components/browser-helpers.tsx';
+import { ConsentAnswerForm } from '../../../../components/consent-forms.tsx';
 import { ReturnUploadForm } from '../../../../components/document-forms.tsx';
 import { LunchDayItems } from '../../../../components/lunch-menu.tsx';
 import { FamilyMessageForm } from '../../../../components/message-forms.tsx';
@@ -27,10 +28,8 @@ export default async function FamilyPortalPage(props: Props) {
   const t = createTranslator(locale);
   const { token } = await props.params;
   const app = getAppContainer();
-  const found = await app.openFamilyPortal.execute({
-    token,
-    timeZone: await teacherTimeZone(),
-  });
+  const timeZone = await teacherTimeZone();
+  const found = await app.openFamilyPortal.execute({ token, timeZone });
   if (!found.ok) {
     return (
       <main className="student-page">
@@ -52,9 +51,11 @@ export default async function FamilyPortalPage(props: Props) {
     documents,
     logoKey,
     contacts,
+    consents,
   } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
+  const answeredOn = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone });
   const { attendance, games } = report;
   const conversation = await app.readFamilyMessages.execute({ token });
   const messages = conversation.ok ? conversation.value : [];
@@ -82,6 +83,48 @@ export default async function FamilyPortalPage(props: Props) {
       <p className="no-print">
         <PrintButton locale={locale} label={t('family.print')} />
       </p>
+
+      <section className="stack" aria-labelledby="family-consent-heading">
+        <h2 id="family-consent-heading">{t('consent.portalHeading')}</h2>
+        {consents.length === 0 ? (
+          <p>{t('consent.portalNone')}</p>
+        ) : (
+          <>
+            <p className="no-print">{t('consent.portalIntro')}</p>
+            <ul className="list" aria-label={t('consent.portalHeading')}>
+              {consents.map(({ request, latest }) => (
+                <li key={request.id} data-testid="family-consent" className="stack">
+                  <p>
+                    <strong>{request.title}</strong>{' '}
+                    <span className="badge">{t(`consent.badge_${request.kind}`)}</span>
+                  </p>
+                  <p className="announcement-body">{request.details}</p>
+                  {request.dueDate === null ? null : (
+                    <p className="hint">{t('consent.dueOn', { date: date(request.dueDate) })}</p>
+                  )}
+                  {latest === null ? null : (
+                    <p data-testid="family-consent-answer">
+                      {t('consent.portalAnswer', {
+                        status: t(`consent.status_${latest.decision}`),
+                        name: latest.signedName,
+                        date: answeredOn.format(latest.answeredAt),
+                      })}
+                      <br />
+                      <span className="hint no-print">{t('consent.portalChange')}</span>
+                    </p>
+                  )}
+                  <ConsentAnswerForm
+                    locale={locale}
+                    token={token}
+                    requestId={request.id}
+                    title={request.title}
+                  />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
 
       <section className="stack" aria-labelledby="family-news-heading">
         <h2 id="family-news-heading">{t('schoolNews.portalAnnouncements')}</h2>

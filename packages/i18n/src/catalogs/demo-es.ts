@@ -302,6 +302,11 @@ export const demoEs: DemoMessages = {
         text: 'Publica el manual, los formularios y los permisos. Las familias los descargan y devuelven copias firmadas desde su teléfono; tú apruebas cada una o pides cambios, y cada apertura queda registrada.',
         alt: 'La lista de devoluciones con el estado de cada estudiante para un permiso.',
       },
+      familyConsent: {
+        title: 'Consentimiento familiar con firma escrita',
+        text: 'Pide a las familias un sí o un no: una excursión, fotos, o el uso de la información de los estudiantes y de herramientas de IA. Las familias firman en su portal escribiendo su nombre; tú ves quién respondió, recuerdas a quienes faltan y descargas el registro.',
+        alt: 'Las respuestas a una solicitud de uso de fotos, con la respuesta y la firma de cada familia.',
+      },
       pickupList: {
         title: 'Contactos y lista de recogida',
         text: 'Guarda los padres y los contactos de emergencia de cada estudiante, e imprime quién puede recogerlo. Las familias revisan los suyos en el portal, con los números parcialmente ocultos.',

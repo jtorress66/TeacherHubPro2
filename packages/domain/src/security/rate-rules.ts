@@ -28,6 +28,8 @@ export const rateRules = {
   familyUpload: { limit: 20, windowMs: 24 * hour },
   /** Messages one family link may send each day. */
   familyMessage: { limit: 30, windowMs: 24 * hour },
+  /** Consent answers one family link may give each day (they may change their mind). */
+  familyConsent: { limit: 30, windowMs: 24 * hour },
   /** Applications sent from one address each day. */
   admissionAddress: { limit: 5, windowMs: 24 * hour },
   /** Applications one school takes each day, against floods. */

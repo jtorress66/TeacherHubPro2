@@ -66,6 +66,7 @@ import * as generationSources from './0064_generation_sources.ts';
 import * as leadArrivals from './0065_lead_arrivals.ts';
 import * as businessHealth from './0066_business_health.ts';
 import * as healthReports from './0067_health_reports.ts';
+import * as familyConsents from './0068_family_consents.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -136,6 +137,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0065_lead_arrivals': leadArrivals,
   '0066_business_health': businessHealth,
   '0067_health_reports': healthReports,
+  '0068_family_consents': familyConsents,
 };
 
 export const migrationProvider: MigrationProvider = {

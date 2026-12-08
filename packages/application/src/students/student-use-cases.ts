@@ -16,6 +16,7 @@ import type {
   FileStore,
   IdGenerator,
   ReturnedFormRepository,
+  ConsentAnswerRepository,
   StudentRepository,
 } from '@thp/ports';
 import { findManagedClass } from '../classes/managed-class.ts';
@@ -93,11 +94,15 @@ export class UpdateStudent {
   }
 }
 
-/** Deletes a student, the forms their family sent back (with their files) and their messages. */
+/**
+ * Deletes a student, the forms their family sent back (with their files), their family's consent
+ * answers and their messages.
+ */
 export class DeleteStudent {
   constructor(
     private readonly deps: RosterDeps & {
       readonly returnedForms: ReturnedFormRepository;
+      readonly consentAnswers: ConsentAnswerRepository;
       readonly familyMessages: FamilyMessageRepository;
       readonly studentContacts: StudentContactsRepository;
       readonly files: FileStore;
@@ -108,6 +113,7 @@ export class DeleteStudent {
     const found = await findManagedStudent(this.deps, input.actor, input.studentId);
     if (!found.ok) return found;
     await removeStudentReturns(this.deps, found.value);
+    await this.deps.consentAnswers.removeByStudent(found.value.schoolId, found.value.id);
     await this.deps.familyMessages.removeByStudent(found.value.schoolId, found.value.id);
     await this.deps.studentContacts.remove(found.value.schoolId, found.value.id);
     await this.deps.students.delete(found.value.schoolId, found.value.id);

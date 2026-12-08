@@ -35,7 +35,7 @@ import { fail, type UseCaseError } from '../errors.ts';
 import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 import { byName } from '../students/roster-order.ts';
 
-interface PortalDeps {
+export interface PortalDeps {
   readonly classes: ClassRepository;
   readonly students: StudentRepository;
   readonly semesters: SemesterRepository;
@@ -73,7 +73,7 @@ async function classStudent(
 }
 
 /** A new link for the student's family; their earlier links stop working. */
-async function issue(
+export async function issueFamilyLink(
   deps: PortalDeps,
   cls: Class,
   student: Student,
@@ -111,7 +111,9 @@ export class IssuePortalLink {
     const found = await classStudent(this.deps, input);
     if (!found.ok) return found;
     const language = isLanguage(input.language) ? input.language : input.actor.language;
-    return ok(await issue(this.deps, found.value.cls, found.value.student, language, null));
+    return ok(
+      await issueFamilyLink(this.deps, found.value.cls, found.value.student, language, null),
+    );
   }
 }
 
@@ -138,7 +140,7 @@ export class EmailPortalLink {
     if (!to.ok) return to;
     const language = isLanguage(input.language) ? input.language : input.actor.language;
     const school = await this.deps.schools.findById(cls.schoolId);
-    const issued = await issue(this.deps, cls, student, language, to.value);
+    const issued = await issueFamilyLink(this.deps, cls, student, language, to.value);
     const sent = await this.deps.mailer.send({
       to: to.value,
       ...this.deps.mailTemplates.portalLink({

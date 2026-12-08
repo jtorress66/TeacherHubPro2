@@ -301,6 +301,11 @@ export const demoFr: DemoMessages = {
         text: 'Publiez le règlement, les formulaires et les autorisations. Les familles les téléchargent et renvoient des copies signées depuis leur téléphone ; vous approuvez chacune ou demandez des modifications, et chaque ouverture est enregistrée.',
         alt: 'La liste des retours avec le statut de chaque élève pour une autorisation.',
       },
+      familyConsent: {
+        title: 'Le consentement des familles, signé en ligne',
+        text: 'Demandez aux familles un oui ou un non : une sortie, des photos, ou l’utilisation des informations des élèves et des outils d’IA. Les familles signent dans leur portail en tapant leur nom ; vous voyez qui a répondu, relancez celles qui n’ont pas répondu et téléchargez le registre.',
+        alt: 'Les réponses à une demande d’autorisation de photos, avec la réponse et la signature de chaque famille.',
+      },
       pickupList: {
         title: 'Contacts et liste de sortie',
         text: 'Gardez les parents et les contacts d’urgence de chaque élève, et imprimez qui peut venir le chercher. Les familles vérifient les leurs dans le portail, numéros en partie masqués.',

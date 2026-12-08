@@ -1137,7 +1137,8 @@ export const frAppB = {
   },
   family: {
     title: 'Les progrès de {name}',
-    readOnly: "Lecture seule. Des questions ? Contactez l'enseignant(e).",
+    readOnly:
+      "Les notes et les présences sont en consultation seule. Des questions ? Écrivez à l'enseignant(e) plus bas.",
     notFound: "Ce lien ne fonctionne pas. Demandez un nouveau lien à l'enseignant(e).",
     overall: 'Moyenne de la classe',
     noGrades: "Aucune note pour l'instant.",

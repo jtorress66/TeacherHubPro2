@@ -14,6 +14,8 @@ import type {
   LunchMenuRepository,
   SchoolDocumentRepository,
   ReturnedFormRepository,
+  ConsentRequestRepository,
+  ConsentAnswerRepository,
   FamilyMessageRepository,
   AdmissionSettingsRepository,
   ApplicationRepository,
@@ -113,6 +115,10 @@ import {
   PostgresSchoolDocumentRepository,
 } from './repositories/postgres-school-documents.ts';
 import { PostgresFamilyMessageRepository } from './repositories/postgres-family-messages.ts';
+import {
+  PostgresConsentAnswerRepository,
+  PostgresConsentRequestRepository,
+} from './repositories/postgres-consents.ts';
 import {
   PostgresAdmissionSettingsRepository,
   PostgresApplicationRepository,
@@ -241,6 +247,8 @@ export interface PostgresRepositories {
   readonly lunchMenus: LunchMenuRepository;
   readonly schoolDocuments: SchoolDocumentRepository;
   readonly returnedForms: ReturnedFormRepository;
+  readonly consentRequests: ConsentRequestRepository;
+  readonly consentAnswers: ConsentAnswerRepository;
   readonly familyMessages: FamilyMessageRepository;
   readonly admissionSettings: AdmissionSettingsRepository;
   readonly applications: ApplicationRepository;
@@ -338,6 +346,8 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     lunchMenus: new PostgresLunchMenuRepository(db),
     schoolDocuments: new PostgresSchoolDocumentRepository(db),
     returnedForms: new PostgresReturnedFormRepository(db),
+    consentRequests: new PostgresConsentRequestRepository(db),
+    consentAnswers: new PostgresConsentAnswerRepository(db),
     familyMessages: new PostgresFamilyMessageRepository(db),
     admissionSettings: new PostgresAdmissionSettingsRepository(db),
     applications: new PostgresApplicationRepository(db),

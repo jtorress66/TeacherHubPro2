@@ -5,7 +5,11 @@ import {
   createApplication,
   createFamilyMessage,
   createLunchDay,
+  createConsentAnswer,
+  createConsentRequest,
   createReturnedForm,
+  type ConsentAnswerId,
+  type ConsentRequestId,
   createSchoolDocument,
   createLunchMenuPdf,
   lunchPdfKey,
@@ -215,6 +219,30 @@ async function seed(schoolId: SchoolId): Promise<void> {
     for (const key of [form.value.key, signed.value.key]) {
       await files.put(key, { bytes: menuPdf, contentType: 'application/pdf' });
     }
+  }
+  const consent = createConsentRequest({
+    id: id('consent') as ConsentRequestId,
+    schoolId,
+    classId,
+    authorId: teacherId,
+    kind: 'permission',
+    title: 'Museum trip',
+    details: 'We visit the museum.',
+    dueDate: null,
+    postedAt: new Date('2026-12-01T00:00:00Z'),
+  });
+  const consentAnswer = createConsentAnswer({
+    id: id('consent-answer') as ConsentAnswerId,
+    schoolId,
+    requestId: id('consent') as ConsentRequestId,
+    studentId,
+    decision: 'approved',
+    signedName: 'Ana Rivera',
+    answeredAt: new Date('2026-12-02T00:00:00Z'),
+  });
+  if (consent.ok && consentAnswer.ok) {
+    await repos.consentRequests.save(consent.value);
+    await repos.consentAnswers.save(consentAnswer.value);
   }
   await repos.auditLog.record({
     id: id('event') as AuditEventId,
