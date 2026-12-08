@@ -721,6 +721,20 @@ export {
   type ReturnRow,
 } from './school-documents/school-documents.ts';
 export {
+  AnswerConsent,
+  DeleteConsentRequest,
+  GetConsentAnswers,
+  ListConsentRequests,
+  PostConsentRequest,
+  RemindConsentFamilies,
+  type ConsentAnswers,
+  type ConsentList,
+  type ConsentListRow,
+  type ConsentRow,
+  type FamilyConsent,
+  type Reminded,
+} from './consents/consents.ts';
+export {
   CountUnreadFamilyMessages,
   GetFamilyConversation,
   ListFamilyConversations,
@@ -764,10 +778,7 @@ export {
   SaveFixedCost,
   type BusinessHealthView,
 } from './business/health.ts';
-export {
-  SendWeeklyHealthReport,
-  type WeeklyHealthRun,
-} from './business/weekly-health-report.ts';
+export { SendWeeklyHealthReport, type WeeklyHealthRun } from './business/weekly-health-report.ts';
 export {
   CollectSeoData,
   GetSeoOverview,

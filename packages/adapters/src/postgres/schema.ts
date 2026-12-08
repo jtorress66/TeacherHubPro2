@@ -844,6 +844,28 @@ export interface ReturnedFormsTable {
   reviewed_by: string | null;
 }
 
+export interface ConsentRequestsTable {
+  id: string;
+  school_id: string;
+  class_id: string | null;
+  author_id: string;
+  kind: string;
+  title: string;
+  details: string;
+  due_date: DateText | null;
+  posted_at: Date;
+}
+
+export interface ConsentAnswersTable {
+  id: string;
+  school_id: string;
+  request_id: string;
+  student_id: string;
+  decision: string;
+  signed_name: string;
+  answered_at: Date;
+}
+
 export interface FamilyMessagesTable {
   id: string;
   school_id: string;
@@ -1162,6 +1184,8 @@ export interface Database {
   lunch_menu_pdfs: LunchMenuPdfsTable;
   school_documents: SchoolDocumentsTable;
   returned_forms: ReturnedFormsTable;
+  consent_requests: ConsentRequestsTable;
+  consent_answers: ConsentAnswersTable;
   family_messages: FamilyMessagesTable;
   admission_settings: AdmissionSettingsTable;
   applications: ApplicationsTable;

@@ -70,6 +70,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
         },
         { href: `${base}/lunch-menu`, label: t('lunchMenu.navLink'), icon: 'lunchMenu' },
         { href: `${base}/documents`, label: t('documents.navLink'), icon: 'documents' },
+        { href: `${base}/consent`, label: t('consent.navLink'), icon: 'consent' },
         {
           href: `${base}/messages`,
           label: t('familyMessages.navLink'),

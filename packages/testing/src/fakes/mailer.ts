@@ -21,6 +21,11 @@ export const fakeMailTemplates: MailTemplates = {
     html: `<a href="${input.url}">${input.className}</a>`,
     text: `${input.className}: ${input.url}`,
   }),
+  consentReminder: (input): MailContent => ({
+    subject: `[${input.language}] ${input.title} · ${input.firstName}`,
+    html: `<a href="${input.url}">${input.schoolName}</a>`,
+    text: `${input.schoolName}: ${input.url}`,
+  }),
   trialReminder: (input): MailContent => ({
     subject: `[${input.language}] ${String(input.daysLeft)} days left`,
     html: `<a href="${input.billingUrl}">${input.name}</a>`,

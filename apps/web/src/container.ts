@@ -394,6 +394,12 @@ import {
   CountReturnsToReview,
   ReadFamilyDocument,
   UploadReturnedForm,
+  PostConsentRequest,
+  DeleteConsentRequest,
+  ListConsentRequests,
+  GetConsentAnswers,
+  RemindConsentFamilies,
+  AnswerConsent,
   SendFamilyMessage,
   ReadFamilyMessages,
   ListFamilyConversations,
@@ -802,6 +808,12 @@ export interface AppContainer {
   readonly countReturnsToReview: CountReturnsToReview;
   readonly readFamilyDocument: ReadFamilyDocument;
   readonly uploadReturnedForm: UploadReturnedForm;
+  readonly postConsentRequest: PostConsentRequest;
+  readonly deleteConsentRequest: DeleteConsentRequest;
+  readonly listConsentRequests: ListConsentRequests;
+  readonly getConsentAnswers: GetConsentAnswers;
+  readonly remindConsentFamilies: RemindConsentFamilies;
+  readonly answerConsent: AnswerConsent;
   readonly sendFamilyMessage: SendFamilyMessage;
   readonly readFamilyMessages: ReadFamilyMessages;
   readonly listFamilyConversations: ListFamilyConversations;
@@ -1486,6 +1498,12 @@ export function createAppContainer(
     countReturnsToReview: new CountReturnsToReview(deps),
     readFamilyDocument: new ReadFamilyDocument(deps),
     uploadReturnedForm: new UploadReturnedForm(deps),
+    postConsentRequest: new PostConsentRequest(deps),
+    deleteConsentRequest: new DeleteConsentRequest(deps),
+    listConsentRequests: new ListConsentRequests(deps),
+    getConsentAnswers: new GetConsentAnswers(deps),
+    remindConsentFamilies: new RemindConsentFamilies(deps),
+    answerConsent: new AnswerConsent(deps),
     sendFamilyMessage: new SendFamilyMessage(deps),
     readFamilyMessages: new ReadFamilyMessages(deps),
     listFamilyConversations: new ListFamilyConversations(deps),

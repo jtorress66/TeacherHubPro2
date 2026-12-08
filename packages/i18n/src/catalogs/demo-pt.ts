@@ -299,6 +299,11 @@ export const demoPt: DemoMessages = {
         text: 'Publique o regulamento, os formulários e as autorizações. As famílias baixam e devolvem cópias assinadas pelo celular; você aprova cada uma ou pede alterações, e cada abertura fica registrada.',
         alt: 'A lista de devoluções com a situação de cada aluno para uma autorização.',
       },
+      familyConsent: {
+        title: 'Consentimento das famílias com assinatura digitada',
+        text: 'Peça às famílias um sim ou um não: um passeio, fotos, ou o uso das informações dos alunos e de ferramentas de IA. As famílias assinam no portal digitando o nome; você vê quem respondeu, lembra quem falta e baixa o registro.',
+        alt: 'As respostas a um pedido de uso de fotos, com a resposta e a assinatura de cada família.',
+      },
       pickupList: {
         title: 'Contatos e lista de saída',
         text: 'Guarde os pais e os contatos de emergência de cada aluno e imprima quem pode buscá-lo. As famílias conferem os seus no portal, com os números parcialmente ocultos.',

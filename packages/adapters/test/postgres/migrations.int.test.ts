@@ -58,6 +58,8 @@ describe('migrations', () => {
       'chat_turns',
       'classes',
       'classroom_connections',
+      'consent_answers',
+      'consent_requests',
       'curriculum_guides',
       'email_confirmations',
       'email_opt_outs',
@@ -141,6 +143,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0068_family_consents',
           '0067_health_reports',
           '0066_business_health',
           '0065_lead_arrivals',
@@ -284,10 +287,11 @@ describe('migrations', () => {
           '0065_lead_arrivals',
           '0066_business_health',
           '0067_health_reports',
+          '0068_family_consents',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(98);
+    expect(await tableNames()).toHaveLength(100);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

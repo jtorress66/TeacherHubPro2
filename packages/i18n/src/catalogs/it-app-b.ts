@@ -1128,7 +1128,7 @@ export const itAppB = {
   },
   family: {
     title: 'I progressi di {name}',
-    readOnly: "Sola lettura. Domande? Contatti l'insegnante.",
+    readOnly: "Voti e presenze sono solo da consultare. Domande? Scriva all'insegnante qui sotto.",
     notFound: "Questo link non funziona. Chieda all'insegnante un link nuovo.",
     overall: 'Media della classe',
     noGrades: 'Ancora nessun voto.',

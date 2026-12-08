@@ -300,6 +300,11 @@ export const demoDe: DemoMessages = {
         text: 'Veröffentlichen Sie Schulordnung, Formulare und Einverständniserklärungen. Familien laden sie herunter und schicken unterschriebene Kopien vom Handy zurück; Sie genehmigen jede oder erbitten Änderungen, und jedes Öffnen wird protokolliert.',
         alt: 'Die Rücklaufliste mit dem Status jedes Kindes für eine Einverständniserklärung.',
       },
+      familyConsent: {
+        title: 'Einverständnis der Familien mit getippter Unterschrift',
+        text: 'Bitten Sie Familien um ein Ja oder Nein: ein Ausflug, Fotos oder die Nutzung von Schülerdaten und KI-Werkzeugen. Familien unterschreiben im Portal, indem sie ihren Namen eingeben; Sie sehen, wer geantwortet hat, erinnern die übrigen und laden das Protokoll herunter.',
+        alt: 'Die Antworten auf eine Foto-Einverständnisanfrage mit der Antwort und Unterschrift jeder Familie.',
+      },
       pickupList: {
         title: 'Kontakte und Abholliste',
         text: 'Hinterlegen Sie Eltern und Notfallkontakte jedes Kindes und drucken Sie, wer es abholen darf. Familien prüfen ihre Angaben im Portal, mit teilweise verborgenen Nummern.',

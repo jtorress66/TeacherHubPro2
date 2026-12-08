@@ -1125,7 +1125,8 @@ export const ptAppB = {
   },
   family: {
     title: 'O progresso de {name}',
-    readOnly: 'Somente leitura. Dúvidas? Fale com o professor.',
+    readOnly:
+      'As notas e a frequência são apenas para consulta. Dúvidas? Escreva ao professor mais abaixo.',
     notFound: 'Este link não está funcionando. Peça um novo ao professor.',
     overall: 'Média na turma',
     noGrades: 'Nenhuma nota ainda.',

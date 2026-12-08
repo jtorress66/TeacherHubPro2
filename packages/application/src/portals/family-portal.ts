@@ -17,6 +17,8 @@ import {
 import type {
   StudentContactsRepository,
   AnnouncementRepository,
+  ConsentAnswerRepository,
+  ConsentRequestRepository,
   LunchMenuRepository,
   ReturnedFormRepository,
   SchoolDocumentRepository,
@@ -37,6 +39,7 @@ import type {
   StudentRepository,
   TokenHasher,
 } from '@thp/ports';
+import { familyConsents, type FamilyConsent } from '../consents/consents.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { familyLunch, type FamilyLunch } from '../lunch/lunch-menu.ts';
 import { familyDocuments, type FamilyDocument } from '../school-documents/school-documents.ts';
@@ -60,6 +63,8 @@ export interface FamilyPortal {
   readonly documents: readonly FamilyDocument[];
   /** The child's guardians and emergency contacts, so the family can check them. */
   readonly contacts: FamilyContacts | null;
+  /** The school's and the class's consent requests, newest first, with the family's answer. */
+  readonly consents: readonly FamilyConsent[];
 }
 
 /**
@@ -100,6 +105,8 @@ export class OpenFamilyPortal {
       readonly schoolDocuments: SchoolDocumentRepository;
       readonly returnedForms: ReturnedFormRepository;
       readonly studentContacts: StudentContactsRepository;
+      readonly consentRequests: ConsentRequestRepository;
+      readonly consentAnswers: ConsentAnswerRepository;
     },
   ) {}
 
@@ -161,6 +168,7 @@ export class OpenFamilyPortal {
       lunch: await familyLunch(deps.lunchMenus, schoolId, today),
       documents: await familyDocuments(deps, schoolId, { classId: cls.id, studentId }),
       contacts: await familyContacts(deps.studentContacts, schoolId, studentId),
+      consents: await familyConsents(deps, schoolId, { classId: cls.id, studentId }),
     });
   }
 }

@@ -299,6 +299,11 @@ export const demoIt: DemoMessages = {
         text: 'Pubblica il regolamento, i moduli e le autorizzazioni. Le famiglie li scaricano e rimandano copie firmate dal telefono; tu approvi ognuna o chiedi modifiche, e ogni apertura viene registrata.',
         alt: 'L’elenco delle restituzioni con lo stato di ogni studente per un’autorizzazione.',
       },
+      familyConsent: {
+        title: 'Il consenso delle famiglie con firma digitata',
+        text: 'Chieda alle famiglie un sì o un no: una gita, delle foto, o l’uso delle informazioni degli studenti e degli strumenti di IA. Le famiglie firmano nel portale scrivendo il proprio nome; Lei vede chi ha risposto, ricorda a chi manca e scarica il registro.',
+        alt: 'Le risposte a una richiesta di consenso per le foto, con la risposta e la firma di ogni famiglia.',
+      },
       pickupList: {
         title: 'Contatti ed elenco per l’uscita',
         text: 'Registra i genitori e i contatti di emergenza di ogni studente e stampa chi può ritirarlo. Le famiglie controllano i propri nel portale, con i numeri in parte nascosti.',

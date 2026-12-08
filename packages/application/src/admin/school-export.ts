@@ -13,6 +13,8 @@ import {
   type LocalDate,
   type SchoolEventKind,
   type ReturnStatus,
+  type ConsentDecision,
+  type ConsentKind,
   type MessageSide,
   type AdmissionGrade,
   type ApplicationStatus,
@@ -34,6 +36,8 @@ import type {
   LunchMenuRepository,
   SchoolDocumentRepository,
   ReturnedFormRepository,
+  ConsentAnswerRepository,
+  ConsentRequestRepository,
   FamilyMessageRepository,
   ApplicationRepository,
   StudentContactsRepository,
@@ -169,6 +173,17 @@ export interface SchoolExport {
     note: string | null;
     uploadedAt: Date;
   }[];
+  /** Every consent answer families gave, oldest first; audience null is the whole school. */
+  readonly consents: readonly {
+    request: string;
+    kind: ConsentKind;
+    audience: string | null;
+    className: string;
+    student: string;
+    decision: ConsentDecision;
+    signedName: string;
+    answeredAt: Date;
+  }[];
   /**
    * The files themselves: each document in its own folder, each returned form under its class
    * and student. `parts` are folder and file names, safe to use as paths.
@@ -220,6 +235,8 @@ export interface ExportSchoolDataDeps {
   readonly lunchMenus: LunchMenuRepository;
   readonly schoolDocuments: SchoolDocumentRepository;
   readonly returnedForms: ReturnedFormRepository;
+  readonly consentRequests: ConsentRequestRepository;
+  readonly consentAnswers: ConsentAnswerRepository;
   readonly familyMessages: FamilyMessageRepository;
   readonly applications: ApplicationRepository;
   readonly studentContacts: StudentContactsRepository;
@@ -277,6 +294,7 @@ export class ExportSchoolData {
       lunch: [],
       documents: [],
       returns: [],
+      consents: [],
       files: [],
       messages: [],
       applications: [],
@@ -375,7 +393,10 @@ export class ExportSchoolData {
     );
   }
 
-  /** The documents, returned forms (as tables and as files under readable folders) and messages. */
+  /**
+   * The documents, returned forms (as tables and as files under readable folders), consent answers
+   * and messages.
+   */
   private async addDocuments(
     tables: Tables,
     actor: User,
@@ -414,6 +435,24 @@ export class ExportSchoolData {
           bytes: file.value.bytes,
         });
       }
+    }
+    const requests = new Map(
+      (await deps.consentRequests.listBySchool(schoolId)).map((r) => [r.id as string, r]),
+    );
+    for (const answer of await deps.consentAnswers.listBySchool(schoolId)) {
+      const request = requests.get(answer.requestId);
+      const student = students.get(answer.studentId);
+      if (request === undefined) continue;
+      tables.consents.push({
+        request: request.title,
+        kind: request.kind,
+        audience: request.classId === null ? null : (className.get(request.classId) ?? ''),
+        className: student === undefined ? '' : (className.get(student.classId) ?? ''),
+        student: student === undefined ? '' : fullName(student),
+        decision: answer.decision,
+        signedName: answer.signedName,
+        answeredAt: answer.answeredAt,
+      });
     }
     for (const message of await deps.familyMessages.listBySchool(schoolId)) {
       const student = students.get(message.studentId);

@@ -36,6 +36,7 @@ export type * from './curriculum/curriculum-guides.ts';
 export type * from './school-news/school-news.ts';
 export type * from './lunch/lunch-menu.ts';
 export type * from './school-documents/school-documents.ts';
+export type * from './consents/consents.ts';
 export type * from './messages/family-messages.ts';
 export type * from './admissions/admissions.ts';
 export type * from './students/student-contacts.ts';

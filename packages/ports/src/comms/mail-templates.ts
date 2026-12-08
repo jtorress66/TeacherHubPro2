@@ -16,6 +16,14 @@ export interface MailTemplates {
     readonly className: string;
     readonly url: string;
   }): MailContent;
+  /** Reminds a family to answer a consent request, with a fresh link to their portal. */
+  consentReminder(input: {
+    readonly language: Language;
+    readonly firstName: string;
+    readonly schoolName: string;
+    readonly title: string;
+    readonly url: string;
+  }): MailContent;
   trialReminder(input: {
     readonly language: Language;
     readonly name: string;

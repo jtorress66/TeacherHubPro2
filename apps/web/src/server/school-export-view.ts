@@ -239,6 +239,28 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         localDateTime(row.uploadedAt, timeZone),
       ]),
     ]),
+    file(t('consent.file'), [
+      [
+        t('consent.col_request'),
+        t('consent.kind'),
+        t('schoolNews.col_audience'),
+        t('schoolExport.col_class'),
+        t('consent.col_student'),
+        t('consent.col_answer'),
+        t('consent.col_signedBy'),
+        t('consent.col_answered'),
+      ],
+      ...data.consents.map((row) => [
+        row.request,
+        t(`consent.badge_${row.kind}`),
+        row.audience ?? t('schoolNews.forSchool'),
+        row.className,
+        row.student,
+        t(`consent.status_${row.decision}`),
+        row.signedName,
+        localDateTime(row.answeredAt, timeZone),
+      ]),
+    ]),
     file(t('familyMessages.file'), [
       [
         t('schoolExport.col_class'),

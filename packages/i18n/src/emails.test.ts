@@ -8,6 +8,7 @@ import {
   followUpEmail,
   inboxReplyEmail,
   confirmEmailEmail,
+  consentReminderEmail,
   emailTemplates,
   portalLinkEmail,
   schoolDeletionEmail,
@@ -50,6 +51,32 @@ describe('portalLinkEmail', () => {
     expect(portalLinkEmail({ ...input, language: 'zh' }).subject).not.toBe(
       portalLinkEmail(input).subject,
     );
+  });
+});
+
+describe('consentReminderEmail', () => {
+  const input = {
+    language: 'es' as const,
+    firstName: 'Ana',
+    schoolName: 'Escuela <Luna>',
+    title: 'Excursión al museo',
+    url: 'https://teacherhubpro.com/es/p/abc123',
+  };
+
+  it('asks the family to answer, in their language, with their new portal link', () => {
+    const mail = consentReminderEmail(input);
+    expect(mail.subject).toBe('Por favor, responda: Excursión al museo');
+    expect(mail.text).toContain('Escuela <Luna> le pide su respuesta sobre Ana');
+    expect(mail.text).toContain(input.url);
+    expect(mail.text).toContain('Los enlaces anteriores ya no funcionan.');
+    expect(mail.html).toContain(`href="${input.url}"`);
+    expect(mail.html).toContain('Escuela &lt;Luna&gt;');
+  });
+
+  it('is written in every language', () => {
+    for (const language of locales) {
+      expect(consentReminderEmail({ ...input, language }).subject).toContain('Excursión al museo');
+    }
   });
 });
 

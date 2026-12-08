@@ -176,6 +176,18 @@ const data: SchoolExport = {
       uploadedAt: new Date('2026-09-03T14:05:00Z'),
     },
   ],
+  consents: [
+    {
+      request: 'Photo release',
+      kind: 'data_consent',
+      audience: null,
+      className: 'Ciencias 5',
+      student: 'Ben Acosta',
+      decision: 'approved',
+      signedName: 'María Acosta',
+      answeredAt: new Date('2026-09-03T15:05:00Z'),
+    },
+  ],
   files: [
     { kind: 'document', parts: ['Field trip (doc-1)', 'slip.pdf'], bytes: new Uint8Array([37]) },
     {
@@ -220,6 +232,7 @@ describe('schoolExportFiles', () => {
       'lunch-menu.csv',
       'documents.csv',
       'returned-forms.csv',
+      'family-consent.csv',
       'messages.csv',
       'contacts.csv',
       'applications.csv',
@@ -234,6 +247,11 @@ describe('schoolExportFiles', () => {
     expect(lines(file('returned-forms.csv'))).toEqual([
       'Document,Class,Student,File,Status,Note to the family,Sent',
       'Field trip,Ciencias 5,Ben Acosta,signed.jpg,Changes requested,Sign page 2,2026-09-03 10:05',
+      '',
+    ]);
+    expect(lines(file('family-consent.csv'))).toEqual([
+      'Request,Type,For,Class,Student,Answer,Signed by,Answered',
+      'Photo release,Student information,Whole school,Ciencias 5,Ben Acosta,Approved,María Acosta,2026-09-03 11:05',
       '',
     ]);
     expect(lines(file('messages.csv'))).toEqual([

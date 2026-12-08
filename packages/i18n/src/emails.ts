@@ -193,6 +193,37 @@ export function portalLinkEmail(input: PortalLinkEmailInput, site = ''): EmailCo
   });
 }
 
+export interface ConsentReminderEmailInput {
+  readonly language: Locale;
+  readonly firstName: string;
+  readonly schoolName: string;
+  /** The request's title, as the school wrote it. */
+  readonly title: string;
+  /** A fresh portal address: the family's earlier link stopped working. */
+  readonly url: string;
+}
+
+/** Reminds a family to answer a consent request, with a new link to their portal. */
+export function consentReminderEmail(input: ConsentReminderEmailInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  return render({
+    locale: input.language,
+    subject: t('consent.emailSubject', { title: input.title }),
+    paragraphs: [
+      t('consent.emailHello'),
+      t('consent.emailBody', {
+        school: input.schoolName,
+        name: input.firstName,
+        title: input.title,
+      }),
+    ],
+    button: { label: t('consent.emailButton'), url: input.url },
+    footer: [t('consent.emailNewLink')],
+    signed: true,
+    site,
+  });
+}
+
 export interface TrialReminderEmailInput {
   readonly language: Locale;
   readonly name: string;
@@ -711,6 +742,7 @@ export function inboxReplyEmail(input: InboxReplyEmailInput, site = ''): EmailCo
 export function emailTemplates(site: string) {
   return {
     portalLink: (input: PortalLinkEmailInput) => portalLinkEmail(input, site),
+    consentReminder: (input: ConsentReminderEmailInput) => consentReminderEmail(input, site),
     trialReminder: (input: TrialReminderEmailInput) => trialReminderEmail(input, site),
     weeklyUpdate: (input: WeeklyUpdateEmailInput) => weeklyUpdateEmail(input, site),
     announcement: (input: AnnouncementEmailInput) => announcementEmail(input, site),

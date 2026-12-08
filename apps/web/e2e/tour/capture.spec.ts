@@ -14,6 +14,7 @@ import { drawCards } from './tour-cards.ts';
 import { riversideCrest } from './tour-logo.ts';
 import { scrollTo, shot, windowFor, writeManifest, type FrameEntry } from './tour-kit.ts';
 import { tourWords, type TourWords } from './tour-words.ts';
+import { answerRequest, askFamilies } from '../consent-helpers.ts';
 
 // Retakes every screenshot of the /demo tour: `pnpm tour:capture` (all languages) or
 // `TOUR_LOCALES=en pnpm tour:capture`. One teacher per language walks through the app with the
@@ -600,6 +601,13 @@ async function families(tour: Tour) {
     mustReturn: true,
   });
 
+  await askFamilies(page, locale, {
+    title: words.consentTitle,
+    details: words.consentDetails,
+    audience: t('sample.className'),
+    kind: 'data_consent',
+  });
+
   await keepContacts(tour);
   await page.goto(`${tour.sampleClass}/portal-links`);
   await page
@@ -618,6 +626,18 @@ async function families(tour: Tour) {
     .getByRole('link', { name: t('documents.checkReturnsLabel', { title: tour.words.slipTitle }) })
     .click();
   await take(tour, 'familyForms', { focus: page.getByRole('table') });
+  await answerRequest(parent, locale, {
+    title: words.consentTitle,
+    name: words.parentName,
+    approve: true,
+  });
+  await page.goto(`/${locale}/app/consent`);
+  await page
+    .getByRole('link', { name: t('consent.openLabel', { title: words.consentTitle }) })
+    .click();
+  await expect(page.getByTestId('consent-row').first()).toBeVisible();
+  await scrollTo(page, '[data-testid="consent-counts"]');
+  await take(tour, 'familyConsent', { focus: page.getByRole('table') });
   await writeToTeacher(parent, locale, tour.words.familyQuestion);
   await page.goto(`/${locale}/app/messages`);
   await page.getByTestId('conversation').first().getByRole('link').click();

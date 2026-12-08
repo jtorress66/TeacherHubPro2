@@ -48,6 +48,8 @@ const tables = [
   'applications',
   'admission_settings',
   'family_messages',
+  'consent_answers',
+  'consent_requests',
   'returned_forms',
   'school_documents',
   'lti_student_links',
