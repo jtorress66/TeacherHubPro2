@@ -231,7 +231,8 @@ describe('the AI governance page', () => {
 
 describe('the pages a drafted blog post may link to', () => {
   it('all exist on the public site', () => {
-    const paths = ['', ...marketingPaths()];
+    // The site's pages, and the sign-up page a post may invite readers to.
+    const paths = ['', '/signup', ...marketingPaths()];
     for (const path of blogLinkablePaths) expect(paths, path).toContain(path);
   });
 });

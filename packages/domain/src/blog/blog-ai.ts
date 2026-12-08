@@ -72,6 +72,7 @@ export const blogLinkablePaths = [
   '/blog',
   '/resources',
   '/contact',
+  '/signup',
 ] as const;
 
 /**
@@ -79,10 +80,12 @@ export const blogLinkablePaths = [
  * language; null for anything else (other sites, made-up pages, the app).
  */
 export function siteLinkFor(href: string, locale: Language): string | null {
-  const match = /^\/([a-z]{2})(\/.*)?$/u.exec(href);
+  // A full address of the site itself counts as its path.
+  const path = href.replace(/^https:\/\/(www\.)?teacherhubpro\.com(?=\/)/u, '');
+  const match = /^\/([a-z]{2})(\/.*)?$/u.exec(path);
   if (match === null) return null;
-  const [, language, path = ''] = match;
+  const [, language, page = ''] = match;
   if (!languages.some((l) => l === language)) return null;
-  const known = blogLinkablePaths.some((p) => p === path);
-  return known ? `/${locale}${path}` : null;
+  const known = blogLinkablePaths.some((p) => p === page);
+  return known ? `/${locale}${page}` : null;
 }

@@ -28,6 +28,16 @@ describe('links a drafted post may use', () => {
     expect(siteLinkFor('/en/resources', 'es')).toBe('/es/resources');
   });
 
+  it('include the sign-up page, and full addresses of the site, kept as short paths', () => {
+    expect(siteLinkFor('/en/signup', 'es')).toBe('/es/signup');
+    expect(siteLinkFor('https://teacherhubpro.com/en/signup', 'fr')).toBe('/fr/signup');
+    expect(siteLinkFor('https://www.teacherhubpro.com/en/ai', 'pt')).toBe('/pt/ai');
+    expect(siteLinkFor('https://teacherhubpro.com/en', 'de')).toBe('/de');
+    expect(siteLinkFor('https://teacherhubpro.com/en/app/gradebook', 'de')).toBeNull();
+    expect(siteLinkFor('https://teacherhubpro.com.evil.example/en/ai', 'de')).toBeNull();
+    expect(siteLinkFor('http://teacherhubpro.com/en/ai', 'de')).toBeNull();
+  });
+
   it('are nothing else: other sites, unknown pages and the app are refused', () => {
     expect(siteLinkFor('https://example.org', 'en')).toBeNull();
     expect(siteLinkFor('/en/made-up-page', 'en')).toBeNull();
