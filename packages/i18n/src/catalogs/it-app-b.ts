@@ -1094,7 +1094,7 @@ export const itAppB = {
     open: 'Portale per le famiglie',
     title: 'Link del portale per le famiglie',
     intro:
-      "Ogni famiglia riceve un link privato e di sola lettura ai voti confermati, alle presenze, all'apprendimento e ai giochi del proprio figlio. Nessun account né password. Un link funziona fino alla fine del semestre, o finché Lei non lo revoca o ne crea uno nuovo.",
+      "Ogni famiglia riceve un link privato ai voti confermati, alle presenze, all'apprendimento e ai giochi del proprio figlio. Le famiglie possono anche rispondere alle richieste, restituire moduli e scriverLe. Nessun account né password. Un link funziona fino alla fine del semestre, o finché Lei non lo revoca o ne crea uno nuovo.",
     student: 'Studente',
     status: 'Link',
     status_active: 'Valido fino al {date}',
@@ -1510,6 +1510,9 @@ export const itAppB = {
       'Confermi la Sua email per usare gli strumenti di IA. Usi Invia di nuovo nel banner in cima alla pagina se le serve un nuovo link.',
     resend_limit: "Può inviare di nuovo l'email fino a 5 volte al giorno. Riprovi domani.",
     sources_limit: 'Hai usato le ricerche di fonti di questo mese. Tornano il giorno 1.',
+    consent_needed: 'La famiglia di questo studente non ha ancora dato il consenso.',
+    no_ai_permission:
+      'Le famiglie di questi studenti non hanno dato il permesso per l’IA. Può farlo a mano.',
     name_mismatch: 'Il nome non corrisponde. Scrivi il nome della scuola esattamente come appare.',
     ai_off_for_school:
       'La tua scuola ha spento le funzioni dell’IA. Se ti servono, chiedi all’amministratore della scuola.',

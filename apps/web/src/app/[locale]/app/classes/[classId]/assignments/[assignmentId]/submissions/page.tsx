@@ -65,7 +65,7 @@ export default async function SubmissionsPage(props: Props) {
         <GradeWithAiForm {...ids} />
       )}
       <ol className="question-list">
-        {rows.map(({ student, submission }) => {
+        {rows.map(({ student, submission, aiAllowed }) => {
           const name = `${student.firstName} ${student.lastName}`;
           const status = submission?.status ?? 'none';
           return (
@@ -79,6 +79,7 @@ export default async function SubmissionsPage(props: Props) {
                 {submission?.late === true ? (
                   <span className="chip">{t('grading.late')}</span>
                 ) : null}
+                {aiAllowed ? null : <span className="chip">{t('consent.noAiPermission')}</span>}
               </h2>
               {submission === null ? null : (
                 <>

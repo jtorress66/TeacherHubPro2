@@ -41,7 +41,7 @@ export default async function StudentLinksPage(props: Props) {
           </tr>
         </thead>
         <tbody>
-          {listed.value.map(({ student, link, usable }) => {
+          {listed.value.map(({ student, link, usable, waitingForConsent }) => {
             const status =
               link === null
                 ? t('studentLinks.status_none')
@@ -55,7 +55,17 @@ export default async function StudentLinksPage(props: Props) {
                 <td>
                   {student.firstName} {student.lastName}
                 </td>
-                <td>{status}</td>
+                <td>
+                  {status}
+                  {waitingForConsent ? (
+                    <>
+                      {' '}
+                      <span className="chip" data-testid="link-waiting-consent">
+                        {t('consent.linkWaiting')}
+                      </span>
+                    </>
+                  ) : null}
+                </td>
                 <td className="button-row">
                   {link !== null && usable ? (
                     <form action={revokeLinkAction}>

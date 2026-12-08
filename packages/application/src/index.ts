@@ -841,3 +841,9 @@ export {
   UnscheduleBlogPost,
   type BlogPlanPage,
 } from './blog/blog-plan.ts';
+export {
+  consentGate,
+  SetConsentRules,
+  type ConsentGate,
+  type ConsentGateDeps,
+} from './consents/consent-rules.ts';

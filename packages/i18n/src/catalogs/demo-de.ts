@@ -302,7 +302,7 @@ export const demoDe: DemoMessages = {
       },
       familyConsent: {
         title: 'Einverständnis der Familien mit getippter Unterschrift',
-        text: 'Bitten Sie Familien um ein Ja oder Nein: ein Ausflug, Fotos oder die Nutzung von Schülerdaten und KI-Werkzeugen. Familien unterschreiben im Portal, indem sie ihren Namen eingeben; Sie sehen, wer geantwortet hat, erinnern die übrigen und laden das Protokoll herunter.',
+        text: 'Bitten Sie Familien um ein Ja oder Nein: ein Ausflug, Fotos oder die Nutzung von Schülerdaten und KI-Werkzeugen. Familien unterschreiben im Portal, indem sie ihren Namen eingeben; Sie sehen, wer geantwortet hat, erinnern die übrigen und laden das Protokoll herunter. Ihre Schule kann auch eine Zustimmung verlangen, bevor sich Schülerlinks öffnen oder bevor KI mit den Arbeiten eines Kindes arbeitet.',
         alt: 'Die Antworten auf eine Foto-Einverständnisanfrage mit der Antwort und Unterschrift jeder Familie.',
       },
       pickupList: {

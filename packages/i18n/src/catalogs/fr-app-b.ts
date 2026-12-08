@@ -1103,7 +1103,7 @@ export const frAppB = {
     open: 'Portail famille',
     title: 'Liens du portail famille',
     intro:
-      "Chaque famille reçoit un lien privé, en lecture seule, vers les notes confirmées, l'assiduité, les apprentissages et les jeux de son enfant. Ni compte ni mot de passe. Un lien fonctionne jusqu'à la fin du semestre, ou jusqu'à ce que vous le révoquiez ou en créiez un nouveau.",
+      "Chaque famille reçoit un lien privé vers les notes confirmées, l'assiduité, les apprentissages et les jeux de son enfant. Les familles peuvent aussi répondre aux demandes, renvoyer des formulaires et vous écrire. Ni compte ni mot de passe. Un lien fonctionne jusqu'à la fin du semestre, ou jusqu'à ce que vous le révoquiez ou en créiez un nouveau.",
     student: 'Élève',
     status: 'Lien',
     status_active: "Actif jusqu'au {date}",
@@ -1530,6 +1530,9 @@ export const frAppB = {
       "Vous pouvez renvoyer l'e-mail jusqu'à 5 fois par jour. Veuillez réessayer demain.",
     sources_limit:
       'Vous avez utilisé les recherches de sources de ce mois. Elles reviennent le 1er.',
+    consent_needed: 'La famille de cet élève n’a pas encore donné son consentement.',
+    no_ai_permission:
+      'Les familles de ces élèves n’ont pas autorisé l’IA. Vous pouvez le faire à la main.',
     name_mismatch:
       'Le nom ne correspond pas. Saisissez le nom de l’école exactement comme il est affiché.',
     ai_off_for_school:

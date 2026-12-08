@@ -301,7 +301,7 @@ export const demoPt: DemoMessages = {
       },
       familyConsent: {
         title: 'Consentimento das famílias com assinatura digitada',
-        text: 'Peça às famílias um sim ou um não: um passeio, fotos, ou o uso das informações dos alunos e de ferramentas de IA. As famílias assinam no portal digitando o nome; você vê quem respondeu, lembra quem falta e baixa o registro.',
+        text: 'Peça às famílias um sim ou um não: um passeio, fotos, ou o uso das informações dos alunos e de ferramentas de IA. As famílias assinam no portal digitando o nome; você vê quem respondeu, lembra quem falta e baixa o registro. Sua escola também pode exigir o consentimento antes de os links dos alunos abrirem, ou antes de a IA trabalhar com as tarefas deles.',
         alt: 'As respostas a um pedido de uso de fotos, com a resposta e a assinatura de cada família.',
       },
       pickupList: {

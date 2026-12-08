@@ -80,5 +80,37 @@ export const consentEn = {
       '{school} asks for your answer about {name}: “{title}”. Open your family portal to read it and answer.',
     emailButton: 'Open the family portal',
     emailNewLink: 'This is a new link to your family portal. Earlier links no longer work.',
+    rulesHeading: 'School rules',
+    rulesIntro:
+      'Choose what families must agree to first. Only people who run the school can change these. Both are off until someone turns them on.',
+    rulesLinks: 'Students need family consent first',
+    rulesLinksHint:
+      'A student’s link and live games open only after their family approves a “Use of student information” request.',
+    rulesAi: 'AI use on student work',
+    rulesAi_off: 'Does not depend on families',
+    rulesAi_opt_in: 'Only students whose family approved AI use',
+    rulesAi_opt_out: 'Every student, except those whose family declined AI use',
+    rulesAiHint:
+      'Covers AI grade suggestions, learning paths and student insights. Families answer a “Use of AI tools” request. The AI is never sent a student’s name.',
+    rulesSave: 'Save rules',
+    rulesSaved: 'Rules saved.',
+    rulesLinksOn: 'Student links and live games open only after family consent.',
+    rulesLinksOff: 'Student links and live games open without family consent.',
+    rulesAiNow: 'AI use on student work: {rule}.',
+    templateHeading: 'Ready-made wording',
+    templateHint: 'Fills in the form below. Read it and change anything before you send it.',
+    template_data_consent: 'Use of student information',
+    template_ai_use: 'Use of AI tools',
+    template_data_consent_title: 'Use of student information in TeacherHubPro',
+    template_data_consent_details:
+      'Our school uses TeacherHubPro for classwork, grades, attendance and messages to families. It keeps your child’s name, class, grades, attendance and schoolwork so teachers can teach and report progress. Your child opens schoolwork with a private link, with no account or password. The school can download or delete this information at any time. If you do not approve, please talk to the teacher about other ways for your child to do classwork.',
+    template_ai_use_title: 'Use of AI tools on schoolwork',
+    template_ai_use_details:
+      'Teachers may use AI tools in TeacherHubPro to suggest grades and feedback on written answers, build practice at your child’s level and summarize progress. The AI is never sent your child’s name. The teacher reviews every suggestion, and nothing counts until the teacher confirms it. If you do not approve, the teacher does this work for your child without AI.',
+    linkWaiting: 'Opens after family consent',
+    studentBlocked:
+      'Your family needs to give consent before this page opens. Please ask your teacher.',
+    noAiPermission: 'No AI permission: grade by hand',
+    changeAnswer: 'Change my answer',
   },
 };

@@ -300,6 +300,7 @@ export const ptAppA = {
     action_curriculum_uploaded: 'Adicionou um guia curricular',
     action_curriculum_removed: 'Removeu um guia curricular',
     action_school_student_flags_turned_on: 'Ligou os alertas e análises dos alunos',
+    action_consent_rules_changed: 'Alterou as regras de consentimento das famílias',
     seeApprovals: 'Ver todas as aprovações',
   },
   approvals: {

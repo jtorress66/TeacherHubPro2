@@ -301,7 +301,7 @@ export const demoIt: DemoMessages = {
       },
       familyConsent: {
         title: 'Il consenso delle famiglie con firma digitata',
-        text: 'Chieda alle famiglie un sì o un no: una gita, delle foto, o l’uso delle informazioni degli studenti e degli strumenti di IA. Le famiglie firmano nel portale scrivendo il proprio nome; Lei vede chi ha risposto, ricorda a chi manca e scarica il registro.',
+        text: 'Chieda alle famiglie un sì o un no: una gita, delle foto, o l’uso delle informazioni degli studenti e degli strumenti di IA. Le famiglie firmano nel portale scrivendo il proprio nome; Lei vede chi ha risposto, ricorda a chi manca e scarica il registro. La Sua scuola può anche richiedere il consenso prima che i link degli studenti si aprano, o prima che l’IA lavori sui loro compiti.',
         alt: 'Le risposte a una richiesta di consenso per le foto, con la risposta e la firma di ogni famiglia.',
       },
       pickupList: {

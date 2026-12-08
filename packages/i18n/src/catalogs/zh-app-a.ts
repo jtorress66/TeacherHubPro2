@@ -294,6 +294,7 @@ export const zhAppA = {
     action_curriculum_uploaded: '添加了课程指南',
     action_curriculum_removed: '删除了课程指南',
     action_school_student_flags_turned_on: '开启了学生提醒和分析',
+    action_consent_rules_changed: '更改了家庭同意规则',
     seeApprovals: '查看所有审批记录',
   },
   approvals: {

@@ -1091,7 +1091,7 @@ export const ptAppB = {
     open: 'Portal da família',
     title: 'Links do portal da família',
     intro:
-      'Cada família recebe um link privado, somente leitura, para as notas confirmadas, a frequência, a aprendizagem e os jogos do seu filho. Sem contas nem senhas. Um link funciona até o fim do semestre, ou até você revogá-lo ou criar um novo.',
+      'Cada família recebe um link privado para as notas confirmadas, a frequência, a aprendizagem e os jogos do seu filho. As famílias também podem responder solicitações, devolver formulários e escrever para você. Sem contas nem senhas. Um link funciona até o fim do semestre, ou até você revogá-lo ou criar um novo.',
     student: 'Aluno',
     status: 'Link',
     status_active: 'Ativo até {date}',
@@ -1504,6 +1504,9 @@ export const ptAppB = {
       'Confirme seu e-mail para usar as ferramentas de IA. Use Reenviar no aviso no topo da página se precisar de um novo link.',
     resend_limit: 'Você pode reenviar o e-mail até 5 vezes por dia. Tente novamente amanhã.',
     sources_limit: 'Você já usou as buscas de fontes deste mês. Elas voltam no dia 1.',
+    consent_needed: 'A família deste aluno ainda não deu o consentimento.',
+    no_ai_permission:
+      'As famílias destes alunos não deram permissão para usar IA. Você ainda pode fazer isso à mão.',
     name_mismatch: 'O nome não confere. Digite o nome da escola exatamente como aparece.',
     ai_off_for_school:
       'A sua escola desligou as funções de IA. Se precisar delas, fale com o administrador da escola.',

@@ -95,7 +95,7 @@ export default async function ConsentAnswersPage(props: Props) {
                     )}
                   </td>
                   <td>
-                    {student.parentEmail === null ? (
+                    {status !== 'waiting' ? null : student.parentEmail === null ? (
                       <span className="hint">{t('consent.noEmail')}</span>
                     ) : (
                       <RemindForm

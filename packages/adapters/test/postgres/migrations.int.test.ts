@@ -143,6 +143,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0069_consent_rules',
           '0068_family_consents',
           '0067_health_reports',
           '0066_business_health',
@@ -288,6 +289,7 @@ describe('migrations', () => {
           '0066_business_health',
           '0067_health_reports',
           '0068_family_consents',
+          '0069_consent_rules',
         ],
       },
     });

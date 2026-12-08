@@ -16,6 +16,8 @@ export interface School {
   readonly planFormat: PlanFormat;
   /** What the school's admins have switched on for everyone in the school. */
   readonly features: SchoolFeatures;
+  /** What families must agree to first; both off unless whoever runs the school turns them on. */
+  readonly consent: ConsentRules;
 }
 
 /** School-wide switches, both on unless an admin turns them off. */
@@ -28,6 +30,21 @@ export interface SchoolFeatures {
 
 export const defaultSchoolFeatures: SchoolFeatures = { ai: true, studentFlags: true };
 
+/**
+ * How AI use on a student's work depends on their family: not at all, only after a yes to an
+ * "Use of AI tools" request (opt in), or unless the newest answer to one is no (opt out).
+ */
+export const aiUseRules = ['off', 'opt_in', 'opt_out'] as const;
+export type AiUseRule = (typeof aiUseRules)[number];
+
+export interface ConsentRules {
+  /** Student links and live games open only after a yes to a "Use of student information" request. */
+  readonly studentLinks: boolean;
+  readonly aiUse: AiUseRule;
+}
+
+export const defaultConsentRules: ConsentRules = { studentLinks: false, aiUse: 'off' };
+
 export interface SchoolInput {
   readonly id: SchoolId;
   readonly name: string;
@@ -37,6 +54,7 @@ export interface SchoolInput {
   readonly logoKey?: string | null;
   readonly planFormat?: string;
   readonly features?: SchoolFeatures;
+  readonly consent?: ConsentRules;
 }
 
 export function createSchool(input: SchoolInput): Result<School, ValidationError> {
@@ -60,10 +78,11 @@ export function createSchool(input: SchoolInput): Result<School, ValidationError
     logoKey: input.logoKey ?? null,
     planFormat,
     features: input.features ?? defaultSchoolFeatures,
+    consent: input.consent ?? defaultConsentRules,
   });
 }
 
-export type SchoolDetails = Omit<SchoolInput, 'id' | 'logoKey' | 'features'>;
+export type SchoolDetails = Omit<SchoolInput, 'id' | 'logoKey' | 'features' | 'consent'>;
 
 /**
  * Replaces the school's details, with the same rules as creating one. The logo and the features
@@ -79,10 +98,16 @@ export function updateSchoolDetails(
     id: school.id,
     logoKey: school.logoKey,
     features: school.features,
+    consent: school.consent,
   });
 }
 
 export const setSchoolLogo = (school: School, logoKey: string | null): School => ({
   ...school,
   logoKey,
+});
+
+export const setConsentRules = (school: School, consent: ConsentRules): School => ({
+  ...school,
+  consent,
 });

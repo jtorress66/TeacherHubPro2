@@ -303,7 +303,7 @@ export const demoFr: DemoMessages = {
       },
       familyConsent: {
         title: 'Le consentement des familles, signé en ligne',
-        text: 'Demandez aux familles un oui ou un non : une sortie, des photos, ou l’utilisation des informations des élèves et des outils d’IA. Les familles signent dans leur portail en tapant leur nom ; vous voyez qui a répondu, relancez celles qui n’ont pas répondu et téléchargez le registre.',
+        text: 'Demandez aux familles un oui ou un non : une sortie, des photos, ou l’utilisation des informations des élèves et des outils d’IA. Les familles signent dans leur portail en tapant leur nom ; vous voyez qui a répondu, relancez celles qui n’ont pas répondu et téléchargez le registre. Votre école peut aussi exiger un consentement avant que les liens des élèves s’ouvrent, ou avant que l’IA travaille sur leurs devoirs.',
         alt: 'Les réponses à une demande d’autorisation de photos, avec la réponse et la signature de chaque famille.',
       },
       pickupList: {

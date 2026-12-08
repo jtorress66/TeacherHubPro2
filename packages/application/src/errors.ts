@@ -71,7 +71,9 @@ export type ApplicationErrorCode =
   | 'over_budget'
   | 'sample_ai_used_up'
   | 'sample_schools_full'
-  | 'sources_limit';
+  | 'sources_limit'
+  | 'consent_needed'
+  | 'no_ai_permission';
 
 /**
  * What a use case can report: a broken validation rule (with its field) or an application-level

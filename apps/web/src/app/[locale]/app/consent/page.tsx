@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
-import { ConsentPostForm } from '../../../../components/consent-forms.tsx';
+import { ConsentPostForm, ConsentRulesForm } from '../../../../components/consent-forms.tsx';
 import { postedOn } from '../../../../components/school-news.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { formatDate } from '../../../../server/lesson-plan-display.ts';
@@ -17,15 +17,29 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
  * Family consent: yes-or-no questions for families, from whoever runs the school (to everyone)
  * or a teacher (to their class). Families answer in their portal by typing their name.
  */
+const templates = ['data_consent', 'ai_use'] as const;
+type Template = (typeof templates)[number];
+const isTemplate = (value: string | undefined): value is Template =>
+  (templates as readonly (string | undefined)[]).includes(value);
+
 export default async function ConsentPage(
-  props: LocaleParams & { readonly searchParams: Promise<{ deleted?: string }> },
+  props: LocaleParams & {
+    readonly searchParams: Promise<{ deleted?: string; template?: string }>;
+  },
 ) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { user } = await requireUser(locale);
   const list = await getAppContainer().listConsentRequests.execute({ actor: user });
-  const { deleted } = await props.searchParams;
+  const { deleted, template } = await props.searchParams;
   const canPost = list.canPostToSchool || list.classes.length > 0;
+  const start = isTemplate(template)
+    ? {
+        kind: template,
+        title: t(`consent.template_${template}_title`),
+        details: t(`consent.template_${template}_details`),
+      }
+    : undefined;
 
   return (
     <section className="stack">
@@ -37,13 +51,47 @@ export default async function ConsentPage(
         </p>
       ) : null}
 
+      <section className="card stack" aria-labelledby="consent-rules-heading">
+        <h2 id="consent-rules-heading">{t('consent.rulesHeading')}</h2>
+        {list.canSetRules ? (
+          <>
+            <p className="hint">{t('consent.rulesIntro')}</p>
+            <ConsentRulesForm locale={locale} rules={list.rules} />
+          </>
+        ) : (
+          <ul className="list" data-testid="consent-rules">
+            <li>
+              {list.rules.studentLinks ? t('consent.rulesLinksOn') : t('consent.rulesLinksOff')}
+            </li>
+            <li>{t('consent.rulesAiNow', { rule: t(`consent.rulesAi_${list.rules.aiUse}`) })}</li>
+          </ul>
+        )}
+      </section>
+
       <section className="card stack" aria-labelledby="new-consent-heading">
         <h2 id="new-consent-heading">{t('consent.newRequest')}</h2>
         {canPost ? (
+          <p className="actions" aria-label={t('consent.templateHeading')}>
+            <span>{t('consent.templateHeading')}:</span>
+            {templates.map((name) => (
+              <Link
+                key={name}
+                className="button secondary"
+                href={`/${locale}/app/consent?template=${name}#new-consent-heading`}
+              >
+                {t(`consent.template_${name}`)}
+              </Link>
+            ))}
+          </p>
+        ) : null}
+        {start === undefined ? null : <p className="hint">{t('consent.templateHint')}</p>}
+        {canPost ? (
           <ConsentPostForm
+            key={template ?? 'blank'}
             locale={locale}
             canPostToSchool={list.canPostToSchool}
             classes={list.classes.map((cls) => ({ id: cls.id, name: cls.name }))}
+            {...(start === undefined ? {} : { template: start })}
           />
         ) : (
           <p className="muted">{t('consent.noClasses')}</p>

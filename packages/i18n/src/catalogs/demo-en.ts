@@ -297,7 +297,7 @@ export const demoEn = {
       },
       familyConsent: {
         title: 'Family consent with a typed signature',
-        text: 'Ask families for a yes or no: a trip, photos, or how student information and AI tools are used. Families sign in their portal by typing their name; you see who answered, remind those still waiting, and download the record.',
+        text: 'Ask families for a yes or no: a trip, photos, or how student information and AI tools are used. Families sign in their portal by typing their name; you see who answered, remind those still waiting, and download the record. Your school can also require consent before student links open, or before AI works on a student’s schoolwork.',
         alt: 'The answers to a photo-release request, with each family’s answer and signature.',
       },
       pickupList: {

@@ -3,6 +3,7 @@ import {
   folderColors,
   planBodyFromJson,
   planFormats,
+  aiUseRules,
   onboardingStatuses,
   planIds,
   roles,
@@ -59,6 +60,8 @@ export const schoolMapper: RowMapper<School, SchoolsTable> = {
     plan_format: school.planFormat,
     ai_enabled: school.features.ai,
     student_flags_enabled: school.features.studentFlags,
+    student_links_need_consent: school.consent.studentLinks,
+    ai_use_rule: school.consent.aiUse,
   }),
   fromRow: (row) => ({
     id: row.id as SchoolId,
@@ -69,6 +72,10 @@ export const schoolMapper: RowMapper<School, SchoolsTable> = {
     logoKey: row.logo_key,
     planFormat: oneOf(planFormats, row.plan_format, 'schools.plan_format'),
     features: { ai: row.ai_enabled, studentFlags: row.student_flags_enabled },
+    consent: {
+      studentLinks: row.student_links_need_consent,
+      aiUse: oneOf(aiUseRules, row.ai_use_rule, 'schools.ai_use_rule'),
+    },
   }),
 };
 

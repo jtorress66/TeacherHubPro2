@@ -93,7 +93,7 @@ export default async function FamilyPortalPage(props: Props) {
             <p className="no-print">{t('consent.portalIntro')}</p>
             <ul className="list" aria-label={t('consent.portalHeading')}>
               {consents.map(({ request, latest }) => (
-                <li key={request.id} data-testid="family-consent" className="stack">
+                <li key={request.id} data-testid="family-consent" className="stack consent-item">
                   <p>
                     <strong>{request.title}</strong>{' '}
                     <span className="badge">{t(`consent.badge_${request.kind}`)}</span>
@@ -118,6 +118,7 @@ export default async function FamilyPortalPage(props: Props) {
                     token={token}
                     requestId={request.id}
                     title={request.title}
+                    answered={latest !== null}
                   />
                 </li>
               ))}

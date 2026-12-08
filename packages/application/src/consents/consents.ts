@@ -3,6 +3,7 @@ import {
   consentStatus,
   createConsentAnswer,
   createConsentRequest,
+  defaultConsentRules,
   isUsable,
   latestAnswer,
   mayPostConsent,
@@ -16,6 +17,7 @@ import {
   type ConsentCounts,
   type ConsentRequest,
   type ConsentRequestId,
+  type ConsentRules,
   type ConsentStatus,
   type Poster,
   type Result,
@@ -186,6 +188,10 @@ export interface ConsentListRow {
 
 export interface ConsentList {
   readonly canPostToSchool: boolean;
+  /** Whether this person runs the school, and so may change its rules. */
+  readonly canSetRules: boolean;
+  /** What families must agree to first in this school. */
+  readonly rules: ConsentRules;
   /** The classes this person may ask. */
   readonly classes: readonly Class[];
   /** Newest first. */
@@ -194,7 +200,7 @@ export interface ConsentList {
 
 /** The requests a staff member sees, with how many families approved, declined or still wait. */
 export class ListConsentRequests {
-  constructor(private readonly deps: ConsentDeps) {}
+  constructor(private readonly deps: ConsentDeps & { readonly schools: SchoolRepository }) {}
 
   async execute(input: { readonly actor: User }): Promise<ConsentList> {
     const { actor } = input;
@@ -213,8 +219,11 @@ export class ListConsentRequests {
         counts: consentCounts(rows.map((row) => row.status)),
       });
     }
+    const school = await deps.schools.findById(actor.schoolId);
     return {
       canPostToSchool: poster.managesSchool,
+      canSetRules: poster.managesSchool,
+      rules: school?.consent ?? defaultConsentRules,
       classes: classes.filter((cls) =>
         mayPostConsent(poster, { kind: 'class', teacherId: cls.teacherId }),
       ),

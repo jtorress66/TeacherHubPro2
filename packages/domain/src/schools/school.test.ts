@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { type SchoolId } from '../shared/ids.ts';
 import { errorOf, valueOf } from '../test-support.ts';
-import { createSchool, setSchoolLogo, updateSchoolDetails } from './school.ts';
+import { createSchool, setConsentRules, setSchoolLogo, updateSchoolDetails } from './school.ts';
 
 const id = 'school-1' as SchoolId;
 
@@ -16,6 +16,7 @@ describe('createSchool', () => {
       logoKey: null,
       planFormat: 'classic',
       features: { ai: true, studentFlags: true },
+      consent: { studentLinks: false, aiUse: 'off' },
     });
   });
 
@@ -89,6 +90,7 @@ describe('updateSchoolDetails', () => {
       logoKey: null,
       planFormat: 'classic',
       features: { ai: true, studentFlags: true },
+      consent: { studentLinks: false, aiUse: 'off' },
     });
   });
 
@@ -111,5 +113,22 @@ describe('setSchoolLogo', () => {
 
     expect(withLogo.logoKey).toBe('schools/school-1/logo');
     expect(setSchoolLogo(withLogo, null)).toEqual(school);
+  });
+});
+
+describe('the family consent rules', () => {
+  it('are off for a new school, and are kept when the details change', () => {
+    const school = setConsentRules(valueOf(createSchool({ id, name: 'Riverside' })), {
+      studentLinks: true,
+      aiUse: 'opt_in',
+    });
+    expect(valueOf(createSchool({ id, name: 'New' })).consent).toEqual({
+      studentLinks: false,
+      aiUse: 'off',
+    });
+    expect(valueOf(updateSchoolDetails(school, { name: 'Riverside Elementary' })).consent).toEqual({
+      studentLinks: true,
+      aiUse: 'opt_in',
+    });
   });
 });

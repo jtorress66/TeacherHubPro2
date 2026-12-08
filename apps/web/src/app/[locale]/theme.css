@@ -920,6 +920,11 @@ input[type='radio'] {
   box-shadow: var(--shadow-sm);
 }
 
+/* A request families answer reads like a form: everything lines up on the left. */
+.list > li.consent-item {
+  align-items: stretch;
+}
+
 .student-page .list > li > a {
   font-size: 1.1rem;
 }
