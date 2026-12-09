@@ -76,7 +76,8 @@ export type ApplicationErrorCode =
   | 'no_ai_permission'
   | 'plan_ended'
   | 'trial_already_over'
-  | 'school_still_open';
+  | 'school_still_open'
+  | 'trial_ai_used_up';
 
 /**
  * What a use case can report: a broken validation rule (with its field) or an application-level

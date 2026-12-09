@@ -101,6 +101,7 @@ export const es: Messages = {
     ownerAccess: 'Propietario: acceso completo',
     welcome: 'Hola, {name}',
     trialDaysLeft: 'Prueba gratis: quedan {days} días',
+    trialAiLeft: 'Quedan {left} de {total} usos de IA',
     trialLastDay: 'Prueba gratis: último día',
     seePlans: 'Ver planes',
   },
@@ -532,6 +533,7 @@ export const es: Messages = {
       'Su cuenta tiene acceso completo como propietario de la plataforma; no necesita un plan.',
     title: 'Planes y pagos',
     onTrial: 'Estás en la prueba gratis: quedan {days} días.',
+    trialAiNote: 'Un plan pagado no tiene límite de IA.',
     trialEnded: 'Tu prueba gratis terminó. Elige un plan para seguir usando TeacherHubPro.',
     currentPlan: 'Tienes el plan {plan}.',
     freeDaysKept: 'Suscríbete ahora y el primer pago se cobra cuando terminen tus días gratis.',
@@ -2826,6 +2828,8 @@ export const es: Messages = {
       'Las familias de estos estudiantes no han dado permiso para usar IA. Puede hacerlo a mano.',
     plan_ended: 'Esta página no está disponible en este momento. Comuníquese con el maestro.',
     trial_already_over: 'La prueba de esta escuela ya terminó.',
+    trial_ai_used_up:
+      'Ya usó los 25 usos de IA de su prueba gratis. Elija un plan para seguir usando la IA. Todo lo demás sigue funcionando hasta que termine la prueba.',
     school_still_open:
       'La prueba o el plan de esta escuela sigue activo, así que no se puede borrar de esta forma.',
     name_mismatch: 'El nombre no coincide. Escriba el nombre de la escuela tal como aparece.',

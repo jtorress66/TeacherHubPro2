@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { planCatalog, planIds } from '@thp/domain';
 import { createTranslator, type MessageKey } from '@thp/i18n';
 import { UpgradeForm } from '../../../../components/forms.tsx';
-import { planBadge, planName, planPrice } from '../../../../server/plan-display.ts';
+import { planBadge, planName, planPrice, trialAiLabel } from '../../../../server/plan-display.ts';
 import { SampleLocked } from '../../../../components/sample-bar.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
@@ -50,7 +50,11 @@ export default async function BillingPage(
         </p>
       ) : null}
       {trialing && access.hasAccess && !access.owner ? (
-        <p>{t('billing.onTrial', { days: access.trialDaysLeft ?? 0 })}</p>
+        <p>
+          {t('billing.onTrial', { days: access.trialDaysLeft ?? 0 })}{' '}
+          <span data-testid="trial-ai-left">{trialAiLabel(subscription, access, locale)}</span>.{' '}
+          {t('billing.trialAiNote')}
+        </p>
       ) : null}
       {trialing && !access.hasAccess ? (
         <p role="alert" className="alert">

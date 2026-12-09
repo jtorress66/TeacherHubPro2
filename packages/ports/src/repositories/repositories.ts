@@ -286,6 +286,16 @@ export interface SubscriptionRepository extends ScopedRepository<Subscription> {
   listBySchool(schoolId: SchoolId): Promise<readonly Subscription[]>;
   /** Unscoped on purpose: billing webhooks identify a subscription by the provider's id. */
   findByExternalId(externalId: string): Promise<Subscription | null>;
+  /**
+   * Spends `count` of a running trial's AI uses in one step, refusing (false) when they would
+   * pass `limit`, the subscription is not a trial, or it belongs to another school.
+   */
+  useTrialAi(
+    schoolId: SchoolId,
+    id: SubscriptionId,
+    count: number,
+    limit: number,
+  ): Promise<boolean>;
 }
 
 /** One comment per student and class: saving another replaces it. */

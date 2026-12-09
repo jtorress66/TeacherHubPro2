@@ -3,6 +3,10 @@ import {
   hasConfirmedEmail,
   ok,
   sampleAiTries,
+  sampleTriesFor,
+  trialAiUses,
+  trialUsesFor,
+  type AiUse,
   type Result,
   type User,
 } from '@thp/domain';
@@ -36,9 +40,31 @@ export async function checkPaidAccess(
 }
 
 /**
+ * During a free trial, spends `use` from the school's trial AI allowance, refusing once it would
+ * run out. A paid plan, and a super admin, spend nothing.
+ */
+export async function spendTrialAi(
+  deps: { readonly subscriptions: SubscriptionRepository },
+  actor: Actor,
+  use: AiUse = 'single',
+): Promise<Result<true, UseCaseError>> {
+  if (actor.role === 'super_admin') return ok(true);
+  const subscription = await findSchoolSubscription(deps.subscriptions, actor.schoolId);
+  if (subscription?.status !== 'trialing') return ok(true);
+  const spent = await deps.subscriptions.useTrialAi(
+    actor.schoolId,
+    subscription.id,
+    trialUsesFor(use),
+    trialAiUses,
+  );
+  return spent ? ok(true) : fail('trial_ai_used_up');
+}
+
+/**
  * AI drafting: paid access, and the school has not turned AI off. The switch applies to everyone in
- * the school, super admins included, as the School overview promises. A sample school also spends
- * `tries` of its few AI tries, and is refused once they would run out.
+ * the school, super admins included, as the School overview promises. A sample school spends its
+ * few AI tries, and a school on its free trial its trial AI uses; each is refused once they would
+ * run out.
  */
 export async function checkAiAccess(
   deps: {
@@ -48,15 +74,15 @@ export async function checkAiAccess(
     readonly sampleSchools: SampleSchoolRepository;
   },
   actor: Actor,
-  tries = 1,
+  use: AiUse = 'single',
 ): Promise<Result<true, UseCaseError>> {
   const paid = await checkPaidAccess(deps, actor);
   if (!paid.ok) return paid;
   const school = await deps.schools.findById(actor.schoolId);
   if (school !== null && !school.features.ai) return fail('ai_off_for_school');
   const sample = await deps.sampleSchools.find(actor.schoolId);
-  if (sample === null) return paid;
-  return (await deps.sampleSchools.useAiTries(actor.schoolId, tries, sampleAiTries))
+  if (sample === null) return spendTrialAi(deps, actor, use);
+  return (await deps.sampleSchools.useAiTries(actor.schoolId, sampleTriesFor(use), sampleAiTries))
     ? paid
     : fail('sample_ai_used_up');
 }

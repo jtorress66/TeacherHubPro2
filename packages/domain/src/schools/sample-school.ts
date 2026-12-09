@@ -1,3 +1,4 @@
+import type { AiUse } from '../billing/subscription.ts';
 import type { SchoolId } from '../shared/ids.ts';
 
 /**
@@ -18,6 +19,9 @@ export const sampleAiTries = 5;
 
 /** A prep week drafts a plan, slides, worksheets, a quiz and an email, so it costs more. */
 export const prepWeekAiTries = 3;
+
+/** What one AI use costs out of a sample school's tries. */
+export const sampleTriesFor = (use: AiUse): number => (use === 'prep_week' ? prepWeekAiTries : 1);
 
 const hourMs = 60 * 60 * 1000;
 

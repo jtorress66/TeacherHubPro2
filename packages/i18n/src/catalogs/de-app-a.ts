@@ -75,6 +75,7 @@ export const deAppA = {
     ownerAccess: 'Inhaber: voller Zugriff',
     welcome: 'Willkommen, {name}',
     trialDaysLeft: 'Kostenloser Test: noch {days} Tage',
+    trialAiLeft: 'Noch {left} von {total} KI-Nutzungen',
     trialLastDay: 'Kostenloser Test: letzter Tag',
     seePlans: 'Tarife ansehen',
   },
@@ -512,6 +513,7 @@ export const deAppA = {
     ownerNote: 'Ihr Konto hat als Plattforminhaber vollen Zugriff; kein Tarif nötig.',
     title: 'Tarife und Abrechnung',
     onTrial: 'Sie nutzen den kostenlosen Test: noch {days} Tage.',
+    trialAiNote: 'Ein bezahltes Abo hat kein KI-Limit.',
     trialEnded:
       'Ihr kostenloser Test ist abgelaufen. Wählen Sie einen Tarif, um TeacherHubPro weiter zu nutzen.',
     currentPlan: 'Sie nutzen den Tarif {plan}.',

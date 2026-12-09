@@ -3,6 +3,8 @@ import {
   planCatalog,
   type Access,
   type PlanId,
+  trialAiLeft,
+  trialAiUses,
   type Subscription,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
@@ -53,6 +55,18 @@ export function planBadge(
   return planCatalog[subscription.planId].unit === 'teacher'
     ? t('plans.seats', { plan: name, count: subscription.quantity })
     : name;
+}
+
+/** "18 of 25 AI uses left" while a free trial runs; null otherwise. */
+export function trialAiLabel(
+  subscription: Subscription | null,
+  access: Access,
+  locale: Locale,
+): string | null {
+  if (subscription === null || access.owner || !access.hasAccess) return null;
+  const left = trialAiLeft(subscription);
+  if (left === null) return null;
+  return createTranslator(locale)('dashboard.trialAiLeft', { left, total: trialAiUses });
 }
 
 /** How much less the yearly plan costs than twelve months of the monthly one, in whole percent. */

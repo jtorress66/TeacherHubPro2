@@ -38,6 +38,8 @@ export interface Subscription {
   readonly currentPeriodEnd: Date | null;
   /** The payment provider's subscription id, once checkout completes. */
   readonly externalId: string | null;
+  /** AI uses spent during the free trial, out of `trialAiUses`. */
+  readonly trialAiUsed: number;
 }
 
 export interface TrialInput {
@@ -74,6 +76,7 @@ export function startTrial(input: TrialInput): Result<Subscription, ValidationEr
     trialEndsAt: new Date(input.now.getTime() + trialDays * dayMs),
     currentPeriodEnd: null,
     externalId: null,
+    trialAiUsed: 0,
   });
 }
 
@@ -164,11 +167,29 @@ export function endTrialNow(
   return ok({ ...subscription, trialEndsAt: now });
 }
 
+/** AI uses a school gets during its free trial; a paid plan has no such limit. */
+export const trialAiUses = 25;
+
+/** A Prep Agent week makes a whole week at once, so it counts as this many uses. */
+export const prepWeekTrialUses = 5;
+
+/** One AI action, or a Prep Agent week, which drafts a whole week at once. */
+export type AiUse = 'single' | 'prep_week';
+
+/** What one AI use costs out of the trial allowance. */
+export const trialUsesFor = (use: AiUse): number => (use === 'prep_week' ? prepWeekTrialUses : 1);
+
+/** AI uses left in a running trial (0 once spent); null when not on a trial. */
+export function trialAiLeft(subscription: Subscription): number | null {
+  if (subscription.status !== 'trialing') return null;
+  return Math.max(0, trialAiUses - subscription.trialAiUsed);
+}
+
 export const maxGrantedTrialDays = 90;
 
 /**
- * Trial days a super admin gives a school, for example an app reviewer or a pilot: whole days,
- * 1 to 90 at a time. A paying school is never touched.
+ * Trial days the owner gives a school, for example an app reviewer or a pilot: whole days,
+ * 1 to 90 at a time, with a fresh set of trial AI uses. A paying school is never touched.
  */
 export function grantTrialDays(
   subscription: Subscription,
@@ -178,7 +199,8 @@ export function grantTrialDays(
   if (!Number.isInteger(days) || days < 1 || days > maxGrantedTrialDays) {
     return outOfRange('days', { min: 1, max: maxGrantedTrialDays });
   }
-  return extendTrial(subscription, days, now);
+  const extended = extendTrial(subscription, days, now);
+  return extended.ok ? ok({ ...extended.value, trialAiUsed: 0 }) : extended;
 }
 
 /** Trials give access until they end; past-due keeps access while payment is retried. */

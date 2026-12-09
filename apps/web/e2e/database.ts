@@ -72,6 +72,25 @@ export async function joinSchoolOf(email: string, colleagueEmail: string): Promi
  * Test-only: ends the free trial of the school of the account with this email, as if its 7 days
  * passed long ago. Returns the school's id.
  */
+/** Test-only: marks this many of the school's free-trial AI uses as spent. */
+export async function setTrialAiUsed(email: string, used: number): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const { school_id: schoolId } = await db
+      .selectFrom('users')
+      .select('school_id')
+      .where('email', '=', email.toLowerCase())
+      .executeTakeFirstOrThrow();
+    await db
+      .updateTable('subscriptions')
+      .set({ trial_ai_used: used })
+      .where('school_id', '=', schoolId)
+      .execute();
+  } finally {
+    await db.destroy();
+  }
+}
+
 export async function endTrialOf(email: string): Promise<string> {
   const db = createDatabase(databaseUrl);
   try {

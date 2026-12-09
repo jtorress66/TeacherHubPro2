@@ -4,6 +4,7 @@ import {
   ok,
   sourcesJobKind,
   sourcesMonthlyAllowance,
+  trialAiUses,
   type AiGeneration,
   type GenerationId,
   type Job,
@@ -185,6 +186,28 @@ describe('RequestGenerationSources and GenerationSourcesHandler', () => {
       await new RequestGenerationSources(deps).execute({ actor: teacher, generationId: gen1 }),
     ).toEqual({ ok: false, error: { code: 'subscription_required' } });
     expect(await deps.jobs.countUnfinished(sourcesJobKind)).toBe(0);
+  });
+
+  it('counts a new search as one trial AI use, and refuses it once the trial uses are spent', async () => {
+    const deps = await setup();
+    await new RequestGenerationSources(deps).execute({ actor: teacher, generationId: gen1 });
+    expect((await deps.subscriptions.listBySchool(teacher.schoolId)).at(-1)?.trialAiUsed).toBe(1);
+
+    const [trial] = await deps.subscriptions.listBySchool(teacher.schoolId);
+    if (trial === undefined) throw new Error('no trial');
+    await deps.subscriptions.save({ ...trial, trialAiUsed: trialAiUses });
+    await deps.sourceStore.save(
+      someGenerationSources({
+        generationId: gen1,
+        teacherId: teacher.id,
+        status: 'found',
+        sources: [],
+      }),
+    );
+    expect(
+      await new RequestGenerationSources(deps).execute({ actor: teacher, generationId: gen1 }),
+    ).toEqual({ ok: false, error: { code: 'trial_ai_used_up' } });
+    expect(await deps.jobs.countUnfinished(sourcesJobKind)).toBe(1);
   });
 
   it('refuses a new search once the month’s allowance is used', async () => {

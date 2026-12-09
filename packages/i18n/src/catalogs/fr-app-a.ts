@@ -75,6 +75,7 @@ export const frAppA = {
     ownerAccess: 'Propriétaire : accès complet',
     welcome: 'Bienvenue, {name}',
     trialDaysLeft: 'Essai gratuit : encore {days} jours',
+    trialAiLeft: "{left} utilisations de l'IA sur {total} restantes",
     trialLastDay: 'Essai gratuit : dernier jour',
     seePlans: 'Voir les forfaits',
   },
@@ -511,6 +512,7 @@ export const frAppA = {
       "Votre compte a un accès complet en tant que propriétaire de la plateforme ; aucun forfait n'est nécessaire.",
     title: 'Forfaits et facturation',
     onTrial: "Vous êtes en période d'essai gratuit : encore {days} jours.",
+    trialAiNote: "Un abonnement payant n'a pas de limite d'IA.",
     trialEnded:
       'Votre essai gratuit est terminé. Choisissez un forfait pour continuer à utiliser TeacherHubPro.',
     currentPlan: 'Vous avez le forfait {plan}.',

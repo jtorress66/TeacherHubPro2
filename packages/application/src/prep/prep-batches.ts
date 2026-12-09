@@ -1,6 +1,5 @@
 import {
   createPrepRequest,
-  prepWeekAiTries,
   editEmail,
   editTranslations,
   err,
@@ -105,7 +104,7 @@ export class StartPrepBatch {
     const { actor } = input;
     const request = createPrepRequest(input.request);
     if (!request.ok) return request;
-    const access = await checkAiAccess(this.deps, actor, prepWeekAiTries);
+    const access = await checkAiAccess(this.deps, actor, 'prep_week');
     if (!access.ok) return access;
     const cls = await findEditableClass(this.deps.classes, actor, request.value.classId);
     if (!cls.ok) return cls;

@@ -736,6 +736,7 @@ export interface SubscriptionsTable {
   trial_ends_at: Date;
   current_period_end: Date | null;
   external_id: string | null;
+  trial_ai_used: number;
   created_at: CreatedAt;
 }
 
