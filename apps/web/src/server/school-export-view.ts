@@ -261,6 +261,24 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         localDateTime(row.answeredAt, timeZone),
       ]),
     ]),
+    file(t('progress.file'), [
+      [
+        t('progress.col_report'),
+        t('schoolExport.col_class'),
+        t('consent.col_student'),
+        t('documents.col_sent'),
+        t('consent.col_signedBy'),
+        t('progress.col_signed'),
+      ],
+      ...data.progress.map((row) => [
+        row.title,
+        row.className,
+        row.student,
+        localDateTime(row.sentAt, timeZone),
+        text(row.signedName),
+        row.signedAt === null ? '' : localDateTime(row.signedAt, timeZone),
+      ]),
+    ]),
     file(t('familyMessages.file'), [
       [
         t('schoolExport.col_class'),

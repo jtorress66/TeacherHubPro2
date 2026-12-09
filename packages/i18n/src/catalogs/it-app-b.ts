@@ -1518,6 +1518,7 @@ export const itAppB = {
     trial_already_over: 'La prova di questa scuola è già terminata.',
     trial_ai_used_up:
       "Ha già usato i 25 utilizzi dell'IA della prova gratuita. Scelga un piano per continuare a usare l'IA. Tutto il resto funziona fino alla fine della prova.",
+    already_signed: 'Questo rapporto è già firmato.',
     school_still_open:
       'La prova o il piano di questa scuola è ancora attivo, quindi non può essere eliminata in questo modo.',
     name_mismatch: 'Il nome non corrisponde. Scrivi il nome della scuola esattamente come appare.',

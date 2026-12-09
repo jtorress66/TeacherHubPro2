@@ -16,6 +16,7 @@ import type {
   ReturnedFormRepository,
   ConsentRequestRepository,
   ConsentAnswerRepository,
+  ProgressReportRepository,
   FamilyMessageRepository,
   AdmissionSettingsRepository,
   ApplicationRepository,
@@ -119,6 +120,7 @@ import {
   PostgresConsentAnswerRepository,
   PostgresConsentRequestRepository,
 } from './repositories/postgres-consents.ts';
+import { PostgresProgressReportRepository } from './repositories/postgres-progress-reports.ts';
 import {
   PostgresAdmissionSettingsRepository,
   PostgresApplicationRepository,
@@ -249,6 +251,7 @@ export interface PostgresRepositories {
   readonly returnedForms: ReturnedFormRepository;
   readonly consentRequests: ConsentRequestRepository;
   readonly consentAnswers: ConsentAnswerRepository;
+  readonly progressReports: ProgressReportRepository;
   readonly familyMessages: FamilyMessageRepository;
   readonly admissionSettings: AdmissionSettingsRepository;
   readonly applications: ApplicationRepository;
@@ -348,6 +351,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     returnedForms: new PostgresReturnedFormRepository(db),
     consentRequests: new PostgresConsentRequestRepository(db),
     consentAnswers: new PostgresConsentAnswerRepository(db),
+    progressReports: new PostgresProgressReportRepository(db),
     familyMessages: new PostgresFamilyMessageRepository(db),
     admissionSettings: new PostgresAdmissionSettingsRepository(db),
     applications: new PostgresApplicationRepository(db),

@@ -305,6 +305,11 @@ export const demoDe: DemoMessages = {
         text: 'Bitten Sie Familien um ein Ja oder Nein: ein Ausflug, Fotos oder die Nutzung von Schülerdaten und KI-Werkzeugen. Familien unterschreiben im Portal, indem sie ihren Namen eingeben; Sie sehen, wer geantwortet hat, erinnern die übrigen und laden das Protokoll herunter. Ihre Schule kann auch eine Zustimmung verlangen, bevor sich Schülerlinks öffnen oder bevor KI mit den Arbeiten eines Kindes arbeitet.',
         alt: 'Die Antworten auf eine Foto-Einverständnisanfrage mit der Antwort und Unterschrift jeder Familie.',
       },
+      progressReports: {
+        title: 'Fortschrittsberichte, die Familien unterschreiben',
+        text: 'Senden Sie jeder Familie mit einem Klick eine Kopie des Zeugnisses ihres Kindes: von Ihnen bestätigte Noten, Anwesenheit und Ihr Kommentar, so wie sie an diesem Tag waren. Die Familien lesen es im Portal und bestätigen mit ihrer Unterschrift, dass sie es gelesen haben; Sie sehen, wer unterschrieben hat, erinnern die übrigen mit einem neuen Link und laden den Nachweis herunter.',
+        alt: 'Ein Versand von Fortschrittsberichten, bei dem die Familie jedes Kindes als unterschrieben oder ausstehend markiert ist.',
+      },
       pickupList: {
         title: 'Kontakte und Abholliste',
         text: 'Hinterlegen Sie Eltern und Notfallkontakte jedes Kindes und drucken Sie, wer es abholen darf. Familien prüfen ihre Angaben im Portal, mit teilweise verborgenen Nummern.',

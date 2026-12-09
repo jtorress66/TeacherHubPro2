@@ -12,11 +12,13 @@ import {
   type FamilyReport,
   type Result,
   type SchoolEvent,
+  type ProgressReport,
 } from '@thp/domain';
 import type {
   StudentContactsRepository,
   AnnouncementRepository,
   ConsentAnswerRepository,
+  ProgressReportRepository,
   ConsentRequestRepository,
   LunchMenuRepository,
   ReturnedFormRepository,
@@ -39,6 +41,7 @@ import type {
   TokenHasher,
 } from '@thp/ports';
 import { familyConsents, type FamilyConsent } from '../consents/consents.ts';
+import { familyProgressReports } from '../progress/progress-reports.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { openFamilyLink, type FamilyLinkDeps } from './family-link.ts';
 import { familyLunch, type FamilyLunch } from '../lunch/lunch-menu.ts';
@@ -65,6 +68,8 @@ export interface FamilyPortal {
   readonly contacts: FamilyContacts | null;
   /** The school's and the class's consent requests, newest first, with the family's answer. */
   readonly consents: readonly FamilyConsent[];
+  /** Progress reports sent for the child, newest first, each with its signature once given. */
+  readonly progressReports: readonly ProgressReport[];
 }
 
 /**
@@ -107,6 +112,7 @@ export class OpenFamilyPortal {
       readonly studentContacts: StudentContactsRepository;
       readonly consentRequests: ConsentRequestRepository;
       readonly consentAnswers: ConsentAnswerRepository;
+      readonly progressReports: ProgressReportRepository;
     },
   ) {}
 
@@ -170,6 +176,7 @@ export class OpenFamilyPortal {
       documents: await familyDocuments(deps, schoolId, { classId: cls.id, studentId }),
       contacts: await familyContacts(deps.studentContacts, schoolId, studentId),
       consents: await familyConsents(deps, schoolId, { classId: cls.id, studentId }),
+      progressReports: await familyProgressReports(deps, schoolId, studentId),
     });
   }
 }

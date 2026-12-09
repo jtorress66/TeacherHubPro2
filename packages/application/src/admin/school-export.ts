@@ -37,6 +37,7 @@ import type {
   SchoolDocumentRepository,
   ReturnedFormRepository,
   ConsentAnswerRepository,
+  ProgressReportRepository,
   ConsentRequestRepository,
   FamilyMessageRepository,
   ApplicationRepository,
@@ -184,6 +185,15 @@ export interface SchoolExport {
     signedName: string;
     answeredAt: Date;
   }[];
+  /** Every progress report sent to families, oldest first, signed or still waiting. */
+  readonly progress: readonly {
+    title: string;
+    className: string;
+    student: string;
+    sentAt: Date;
+    signedName: string | null;
+    signedAt: Date | null;
+  }[];
   /**
    * The files themselves: each document in its own folder, each returned form under its class
    * and student. `parts` are folder and file names, safe to use as paths.
@@ -237,6 +247,7 @@ export interface ExportSchoolDataDeps {
   readonly returnedForms: ReturnedFormRepository;
   readonly consentRequests: ConsentRequestRepository;
   readonly consentAnswers: ConsentAnswerRepository;
+  readonly progressReports: ProgressReportRepository;
   readonly familyMessages: FamilyMessageRepository;
   readonly applications: ApplicationRepository;
   readonly studentContacts: StudentContactsRepository;
@@ -295,6 +306,7 @@ export class ExportSchoolData {
       documents: [],
       returns: [],
       consents: [],
+      progress: [],
       files: [],
       messages: [],
       applications: [],
@@ -452,6 +464,17 @@ export class ExportSchoolData {
         decision: answer.decision,
         signedName: answer.signedName,
         answeredAt: answer.answeredAt,
+      });
+    }
+    for (const report of await deps.progressReports.listBySchool(schoolId)) {
+      const student = students.get(report.studentId);
+      tables.progress.push({
+        title: report.title,
+        className: report.snapshot.className,
+        student: student === undefined ? '' : fullName(student),
+        sentAt: report.sentAt,
+        signedName: report.signedName,
+        signedAt: report.signedAt,
       });
     }
     for (const message of await deps.familyMessages.listBySchool(schoolId)) {

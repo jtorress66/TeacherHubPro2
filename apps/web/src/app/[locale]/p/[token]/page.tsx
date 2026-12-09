@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../components/browser-helpers.tsx';
 import { ConsentAnswerForm } from '../../../../components/consent-forms.tsx';
+import { FamilyProgressReports } from '../../../../components/progress-report-view.tsx';
 import { ReturnUploadForm } from '../../../../components/document-forms.tsx';
 import { LunchDayItems } from '../../../../components/lunch-menu.tsx';
 import { FamilyMessageForm } from '../../../../components/message-forms.tsx';
@@ -54,6 +55,7 @@ export default async function FamilyPortalPage(props: Props) {
     logoKey,
     contacts,
     consents,
+    progressReports,
   } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
@@ -85,6 +87,15 @@ export default async function FamilyPortalPage(props: Props) {
       <p className="no-print">
         <PrintButton locale={locale} label={t('family.print')} />
       </p>
+
+      {progressReports.length === 0 ? null : (
+        <FamilyProgressReports
+          locale={locale}
+          token={token}
+          reports={progressReports}
+          when={answeredOn}
+        />
+      )}
 
       <section className="stack" aria-labelledby="family-consent-heading">
         <h2 id="family-consent-heading">{t('consent.portalHeading')}</h2>

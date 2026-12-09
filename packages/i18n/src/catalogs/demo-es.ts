@@ -307,6 +307,11 @@ export const demoEs: DemoMessages = {
         text: 'Pide a las familias un sí o un no: una excursión, fotos, o el uso de la información de los estudiantes y de herramientas de IA. Las familias firman en su portal escribiendo su nombre; tú ves quién respondió, recuerdas a quienes faltan y descargas el registro. Tu escuela también puede exigir el consentimiento antes de que se abran los enlaces de los estudiantes, o antes de que la IA trabaje con sus tareas.',
         alt: 'Las respuestas a una solicitud de uso de fotos, con la respuesta y la firma de cada familia.',
       },
+      progressReports: {
+        title: 'Informes de progreso que las familias firman',
+        text: 'Envía a cada familia una copia del boletín de su hijo con un clic: las notas confirmadas por ti, la asistencia y tu comentario, tal como estaban ese día. Las familias lo leen en su portal y firman que lo leyeron; tú ves quién firmó, recuerdas a los demás con un enlace nuevo y descargas el registro.',
+        alt: 'Un envío de informes de progreso, con la familia de cada estudiante marcada como firmada o en espera.',
+      },
       pickupList: {
         title: 'Contactos y lista de recogida',
         text: 'Guarda los padres y los contactos de emergencia de cada estudiante, e imprime quién puede recogerlo. Las familias revisan los suyos en el portal, con los números parcialmente ocultos.',

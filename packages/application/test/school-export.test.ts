@@ -22,6 +22,8 @@ import {
   SubmitAttendance,
   UploadCurriculumGuide,
   SaveStudentContacts,
+  SendProgressReports,
+  SignProgressReport,
 } from '../src/index.ts';
 import { sampleText } from './sample-text.ts';
 import { colleagueOf, gradedClass, valueOf } from './classroom.ts';
@@ -396,6 +398,46 @@ describe('ExportSchoolData', () => {
     expect(data.consents).toEqual([
       { ...row, decision: 'approved' },
       { ...row, decision: 'declined' },
+    ]);
+  });
+
+  it('includes every progress report sent, with the name the family signed', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    valueOf(
+      await new SendProgressReports(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        title: 'First quarter',
+      }),
+    );
+    const sentAt = world.clock.now();
+    const { url } = valueOf(
+      await new IssuePortalLink(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        studentId: room.ana.id,
+      }),
+    );
+    const token = url.split('/p/')[1] ?? '';
+    const [report] = await world.progressReports.listByStudent(room.ana.schoolId, room.ana.id);
+    if (report === undefined) throw new Error('no report');
+    world.clock.advanceBy(60_000);
+    valueOf(
+      await new SignProgressReport(world).execute({
+        token,
+        reportId: report.id,
+        signedName: 'Laura Zayas',
+      }),
+    );
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    const row = { title: 'First quarter', className: 'Ciencias 5', sentAt };
+    expect(data.progress).toEqual([
+      { ...row, student: 'Ben Acosta', signedName: null, signedAt: null },
+      { ...row, student: 'Cara Morales', signedName: null, signedAt: null },
+      { ...row, student: 'Ana Zayas', signedName: 'Laura Zayas', signedAt: world.clock.now() },
     ]);
   });
 

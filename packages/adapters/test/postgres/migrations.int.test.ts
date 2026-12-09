@@ -100,6 +100,7 @@ describe('migrations', () => {
       'portal_links',
       'prep_batches',
       'presentations',
+      'progress_reports',
       'rate_limits',
       'referral_codes',
       'referrals',
@@ -143,6 +144,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0071_progress_reports',
           '0070_trial_ai_allowance',
           '0069_consent_rules',
           '0068_family_consents',
@@ -292,10 +294,11 @@ describe('migrations', () => {
           '0068_family_consents',
           '0069_consent_rules',
           '0070_trial_ai_allowance',
+          '0071_progress_reports',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(100);
+    expect(await tableNames()).toHaveLength(101);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

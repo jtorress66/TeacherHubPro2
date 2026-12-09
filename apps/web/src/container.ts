@@ -403,6 +403,11 @@ import {
   GetConsentAnswers,
   RemindConsentFamilies,
   AnswerConsent,
+  GetProgressBatch,
+  ListProgressBatches,
+  RemindProgressFamilies,
+  SendProgressReports,
+  SignProgressReport,
   SendFamilyMessage,
   ReadFamilyMessages,
   ListFamilyConversations,
@@ -820,6 +825,11 @@ export interface AppContainer {
   readonly getConsentAnswers: GetConsentAnswers;
   readonly remindConsentFamilies: RemindConsentFamilies;
   readonly answerConsent: AnswerConsent;
+  readonly sendProgressReports: SendProgressReports;
+  readonly listProgressBatches: ListProgressBatches;
+  readonly getProgressBatch: GetProgressBatch;
+  readonly remindProgressFamilies: RemindProgressFamilies;
+  readonly signProgressReport: SignProgressReport;
   readonly sendFamilyMessage: SendFamilyMessage;
   readonly readFamilyMessages: ReadFamilyMessages;
   readonly listFamilyConversations: ListFamilyConversations;
@@ -1513,6 +1523,11 @@ export function createAppContainer(
     getConsentAnswers: new GetConsentAnswers(deps),
     remindConsentFamilies: new RemindConsentFamilies(deps),
     answerConsent: new AnswerConsent(deps),
+    sendProgressReports: new SendProgressReports(deps),
+    listProgressBatches: new ListProgressBatches(deps),
+    getProgressBatch: new GetProgressBatch(deps),
+    remindProgressFamilies: new RemindProgressFamilies(deps),
+    signProgressReport: new SignProgressReport(deps),
     sendFamilyMessage: new SendFamilyMessage(deps),
     readFamilyMessages: new ReadFamilyMessages(deps),
     listFamilyConversations: new ListFamilyConversations(deps),

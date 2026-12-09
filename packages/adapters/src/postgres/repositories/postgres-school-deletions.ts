@@ -64,6 +64,7 @@ export const schoolTables = [
   'applications',
   'admission_settings',
   'family_messages',
+  'progress_reports',
   'consent_answers',
   'consent_requests',
   'returned_forms',
