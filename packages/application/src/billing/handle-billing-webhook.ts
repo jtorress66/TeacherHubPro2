@@ -1,6 +1,7 @@
 import {
   activateSubscription,
   cancelSubscription,
+  err,
   markPastDue,
   ok,
   renewSubscription,
@@ -24,9 +25,13 @@ type Apply<T extends BillingEvent['type']> = (sub: Subscription, event: EventOf<
 
 /** How each event changes a subscription. A replay finds it already changed and leaves it. */
 const appliers: { readonly [T in BillingEvent['type']]: Apply<T> } = {
+  // The same payment again changes nothing: a replay leaves an active plan, and a late copy of a
+  // canceled plan's old payment never reopens it. Only a new payment does.
   checkout_completed: (sub, event) =>
-    sub.status === 'active' && sub.externalId === event.externalId
-      ? ok(sub)
+    sub.externalId === event.externalId
+      ? sub.status === 'active'
+        ? ok(sub)
+        : err({ code: 'invalid_transition', from: sub.status, action: 'activate' })
       : activateSubscription(sub, {
           currentPeriodEnd: event.currentPeriodEnd,
           externalId: event.externalId,

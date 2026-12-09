@@ -10,6 +10,7 @@ import {
   signUpAction,
   updateProfileAction,
   updateSchoolAction,
+  manageBillingAction,
   upgradeAction,
   type FormState,
 } from '../app/_lib/actions.ts';
@@ -300,6 +301,20 @@ export function SchoolForm({
       <p className="muted small">{t('settings.planFormatHint')}</p>
       <Saved state={state} label={t('settings.saved')} />
       <Submit label={t('settings.save')} />
+    </form>
+  );
+}
+
+/** The "Manage billing" button: opens the payment provider's billing page. */
+export function ManageBillingForm(props: { readonly locale: Locale }) {
+  const t = createTranslator(props.locale);
+  const [state, action] = useActionState(manageBillingAction, initial);
+  return (
+    <form action={action} className="stack" aria-label={t('billing.manage')}>
+      <input type="hidden" name="locale" value={props.locale} />
+      <FormAlert message={state.errors?.form} />
+      <p className="muted">{t('billing.manageHint')}</p>
+      <Submit label={t('billing.manage')} />
     </form>
   );
 }

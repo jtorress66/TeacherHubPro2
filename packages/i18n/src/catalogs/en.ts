@@ -524,6 +524,11 @@ export const en = {
     ownerNote: 'Your account has full access as the platform owner; no plan is needed.',
     title: 'Plans and billing',
     onTrial: 'You are on the free trial: {days} days left.',
+    planCanceled:
+      'Your plan has ended. Choose a plan to keep using TeacherHubPro. Your classes and work are saved.',
+    manage: 'Manage billing',
+    manageHint:
+      "Update your card, download receipts or cancel, on Stripe's secure page. If you cancel, your plan keeps working until the end of the time you paid for.",
     trialAiNote: 'A paid plan has no AI limit.',
     trialEnded: 'Your free trial has ended. Choose a plan to keep using TeacherHubPro.',
     currentPlan: 'You are on the {plan} plan.',

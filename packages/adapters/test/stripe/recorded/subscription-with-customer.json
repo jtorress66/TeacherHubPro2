@@ -1,0 +1,6 @@
+{
+  "id": "ext-1",
+  "object": "subscription",
+  "customer": "cus_test_1",
+  "status": "active"
+}

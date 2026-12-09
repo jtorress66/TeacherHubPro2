@@ -10,6 +10,7 @@ import {
 } from '@thp/domain';
 import type {
   BillingError,
+  BillingPortal,
   BillingEvent,
   BillingEventError,
   BillingEvents,
@@ -137,6 +138,18 @@ export class LocalBillingRewards implements BillingRewards {
 }
 
 /** The stand-in has no renewals to stop; the local plan simply runs until it is canceled. */
+/** Without Stripe there is no billing page: the link leads straight back to Billing. */
+export class LocalBillingPortal implements BillingPortal {
+  openPortal(
+    _externalId: string,
+    returnUrl: string,
+  ): Promise<Result<{ url: string }, BillingError>> {
+    const url = new URL(returnUrl);
+    url.searchParams.set('portal', 'local');
+    return Promise.resolve(ok({ url: url.toString() }));
+  }
+}
+
 export class LocalSubscriptionRenewal implements SubscriptionRenewal {
   stopRenewal(): Promise<Result<null, BillingError>> {
     return Promise.resolve(ok(null));

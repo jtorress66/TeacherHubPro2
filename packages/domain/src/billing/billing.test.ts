@@ -149,14 +149,33 @@ describe('subscription state machine', () => {
     );
   });
 
+  it('a canceled plan or an expired trial can be bought again, with the new payment', () => {
+    const canceled = valueOf(cancelSubscription(active()));
+    const expired = valueOf(expireTrial(trialing(), new Date(now.getTime() + 8 * day)));
+    const again = {
+      currentPeriodEnd: periodEnd,
+      externalId: 'stripe_sub_2',
+      planId: 'school' as const,
+      quantity: 12,
+    };
+
+    expect(valueOf(activateSubscription(canceled, again))).toMatchObject({
+      status: 'active',
+      externalId: 'stripe_sub_2',
+      planId: 'school',
+      quantity: 12,
+    });
+    expect(valueOf(activateSubscription(expired, again)).status).toBe('active');
+  });
+
   it('forbidden transitions return an error', () => {
     const canceled = valueOf(cancelSubscription(active()));
     const expired = valueOf(expireTrial(trialing(), new Date(now.getTime() + 8 * day)));
 
-    expect(errorOf(activateSubscription(canceled, { currentPeriodEnd: periodEnd }))).toEqual({
+    expect(errorOf(renewSubscription(canceled, periodEnd))).toEqual({
       code: 'invalid_transition',
       from: 'canceled',
-      action: 'activate',
+      action: 'renew',
     });
     expect(errorOf(markPastDue(trialing()))).toEqual({
       code: 'invalid_transition',

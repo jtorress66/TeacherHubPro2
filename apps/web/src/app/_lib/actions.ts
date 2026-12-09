@@ -192,6 +192,15 @@ export async function upgradeAction(_state: FormState, data: FormData): Promise<
   redirect(result.value.url);
 }
 
+/** Opens the payment provider's billing page: card, receipts and cancelling. */
+export async function manageBillingAction(_state: FormState, data: FormData): Promise<FormState> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale, { needsAccess: false });
+  const result = await getAppContainer().openBillingPortal.execute({ actor: user, locale });
+  if (!result.ok) return rejectedForm(result.error, locale, data);
+  redirect(result.value.url);
+}
+
 /** Only addresses inside the app are followed, so links cannot redirect elsewhere. */
 const insideApp = (url: string | null, fallback: string): string => {
   const appUrl = getAppContainer().appUrl;

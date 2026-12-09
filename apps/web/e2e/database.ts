@@ -91,6 +91,25 @@ export async function setTrialAiUsed(email: string, used: number): Promise<void>
   }
 }
 
+/** Test-only: the school's paid plan is canceled, as when Stripe ends it. */
+export async function cancelPlanOf(email: string): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const { school_id: schoolId } = await db
+      .selectFrom('users')
+      .select('school_id')
+      .where('email', '=', email.toLowerCase())
+      .executeTakeFirstOrThrow();
+    await db
+      .updateTable('subscriptions')
+      .set({ status: 'canceled' })
+      .where('school_id', '=', schoolId)
+      .execute();
+  } finally {
+    await db.destroy();
+  }
+}
+
 export async function endTrialOf(email: string): Promise<string> {
   const db = createDatabase(databaseUrl);
   try {

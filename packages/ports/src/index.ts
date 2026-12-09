@@ -49,6 +49,7 @@ export type * from './billing/checkout-sessions.ts';
 export type * from './billing/billing-events.ts';
 export type * from './billing/billing-rewards.ts';
 export type * from './billing/subscription-renewal.ts';
+export type * from './billing/billing-portal.ts';
 export type * from './referrals/referrals.ts';
 export type * from './google/google-identity.ts';
 export type * from './google/classroom.ts';

@@ -506,6 +506,11 @@ export const ptAppA = {
       'Sua conta tem acesso total como proprietária da plataforma; não é preciso um plano.',
     title: 'Planos e cobrança',
     onTrial: 'Você está no teste grátis: faltam {days} dias.',
+    planCanceled:
+      'Seu plano terminou. Escolha um plano para continuar usando o TeacherHubPro. Suas turmas e seu trabalho estão salvos.',
+    manage: 'Gerenciar cobrança',
+    manageHint:
+      'Atualize seu cartão, baixe recibos ou cancele na página segura da Stripe. Se cancelar, seu plano continua funcionando até o fim do período pago.',
     trialAiNote: 'Um plano pago não tem limite de IA.',
     trialEnded:
       'Seu teste grátis terminou. Escolha um plano para continuar usando o TeacherHubPro.',

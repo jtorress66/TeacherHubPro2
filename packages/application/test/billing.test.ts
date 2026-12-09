@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { cancelSubscription, type UserId } from '@thp/domain';
+import { activateSubscription, cancelSubscription, type UserId } from '@thp/domain';
 import type { BillingEvent } from '@thp/ports';
-import { FakeBillingEvents, FakeCheckoutSessions, aUser, unwrap } from '@thp/testing';
-import { HandleBillingWebhook, StartCheckout } from '../src/index.ts';
+import {
+  FakeBillingEvents,
+  FakeBillingPortal,
+  FakeCheckoutSessions,
+  aUser,
+  unwrap,
+} from '@thp/testing';
+import { HandleBillingWebhook, OpenBillingPortal, StartCheckout } from '../src/index.ts';
 import { advanceDays, makeWorld, signedUp, type World } from './world.ts';
 
 const checkout = (
@@ -75,21 +81,29 @@ describe('StartCheckout', () => {
     expect(await checkout(world, colleague)).toEqual({ ok: false, error: { code: 'forbidden' } });
   });
 
-  it('refuses a second purchase while already subscribed, and a canceled subscription', async () => {
+  it('refuses a second purchase while already subscribed, or while a payment is late', async () => {
     const world = makeWorld();
-    const { user, school, subscription } = await signedUp(world);
-    await world.subscriptions.save({ ...subscription, status: 'active' });
-    expect(await checkout(world, user)).toEqual({
-      ok: false,
-      error: { code: 'already_subscribed' },
-    });
+    const { user, subscription } = await signedUp(world);
+    for (const status of ['active', 'past_due'] as const) {
+      await world.subscriptions.save({ ...subscription, status });
+      expect(await checkout(world, user)).toEqual({
+        ok: false,
+        error: { code: 'already_subscribed' },
+      });
+    }
+    expect(world.checkout.requests).toHaveLength(0);
+  });
 
+  it('lets a canceled plan be bought again, charged at once', async () => {
+    const world = makeWorld();
+    const { user, subscription } = await signedUp(world);
     await world.subscriptions.save(unwrap(cancelSubscription(subscription)));
-    expect(await checkout(world, user)).toEqual({
-      ok: false,
-      error: { code: 'subscription_ended' },
+
+    expect((await checkout(world, user)).ok).toBe(true);
+    expect(world.checkout.requests[0]).toMatchObject({
+      clientReference: subscription.id,
+      trialEnd: null,
     });
-    expect(school.id).toBe(subscription.schoolId);
   });
 
   it('reports a school without a subscription', async () => {
@@ -142,6 +156,28 @@ describe('HandleBillingWebhook', () => {
       quantity: 12,
       externalId: 'sub_stripe_1',
       currentPeriodEnd: periodEnd,
+    });
+  });
+
+  it('reopens a canceled school when it pays again, but not on a late copy of its old payment', async () => {
+    const paid = await paidWorld();
+    await paid.handle(paid.completed);
+    await paid.handle({ type: 'canceled', externalId: 'sub_stripe_1' });
+
+    expect(await paid.handle(paid.completed)).toEqual({ ok: true, value: { handled: false } });
+    expect((await stored(paid))?.status).toBe('canceled');
+
+    const again = {
+      ...paid.completed,
+      externalId: 'sub_stripe_2',
+      planId: 'individual_monthly' as const,
+      quantity: 1,
+    };
+    expect(await paid.handle(again)).toEqual({ ok: true, value: { handled: true } });
+    expect(await stored(paid)).toMatchObject({
+      status: 'active',
+      externalId: 'sub_stripe_2',
+      planId: 'individual_monthly',
     });
   });
 
@@ -230,6 +266,71 @@ describe('HandleBillingWebhook', () => {
     expect(await paid.handle({ ...paid.completed, quantity: 3 })).toEqual({
       ok: false,
       error: { code: 'below_minimum_seats' },
+    });
+  });
+});
+
+describe('OpenBillingPortal', () => {
+  async function payingWorld() {
+    const world = { ...makeWorld(), billingPortal: new FakeBillingPortal() };
+    const account = await signedUp(world);
+    const paid = activateSubscription(account.subscription, {
+      currentPeriodEnd: new Date('2027-09-08T08:00:00.000Z'),
+      externalId: 'sub_stripe_1',
+    });
+    await world.subscriptions.save(unwrap(paid));
+    return { world, account };
+  }
+
+  it("opens the payment provider's billing page for the payer, returning to Billing", async () => {
+    const { world, account } = await payingWorld();
+
+    expect(
+      await new OpenBillingPortal(world).execute({ actor: account.user, locale: 'es' }),
+    ).toEqual({ ok: true, value: { url: 'https://billing.test/portal/sub_stripe_1' } });
+    expect(world.billingPortal.opened).toEqual([
+      { externalId: 'sub_stripe_1', returnUrl: 'https://app.teacherhub.test/es/app/billing' },
+    ]);
+  });
+
+  it('lets a school admin open it, but not another teacher', async () => {
+    const { world, account } = await payingWorld();
+    const colleague = aUser({
+      id: 'c1' as UserId,
+      schoolId: account.school.id,
+      email: 'c@luz.edu',
+    });
+    const admin = { ...colleague, id: 'a1' as UserId, role: 'school_admin' as const };
+
+    expect(await new OpenBillingPortal(world).execute({ actor: colleague, locale: 'en' })).toEqual({
+      ok: false,
+      error: { code: 'forbidden' },
+    });
+    expect((await new OpenBillingPortal(world).execute({ actor: admin, locale: 'en' })).ok).toBe(
+      true,
+    );
+  });
+
+  it('has nothing to open for a school that has never paid', async () => {
+    const world = { ...makeWorld(), billingPortal: new FakeBillingPortal() };
+    const { user } = await signedUp(world);
+
+    expect(await new OpenBillingPortal(world).execute({ actor: user, locale: 'en' })).toEqual({
+      ok: false,
+      error: { code: 'not_found' },
+    });
+    expect(world.billingPortal.opened).toHaveLength(0);
+  });
+
+  it('turns a payment provider failure into billing_failed', async () => {
+    const { world, account } = await payingWorld();
+    const failing = { ...world, billingPortal: new FakeBillingPortal({ fail: true }) };
+
+    expect(
+      await new OpenBillingPortal(failing).execute({ actor: account.user, locale: 'en' }),
+    ).toEqual({
+      ok: false,
+      error: { code: 'billing_failed' },
     });
   });
 });

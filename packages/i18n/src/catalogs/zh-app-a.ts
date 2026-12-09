@@ -489,6 +489,10 @@ export const zhAppA = {
     ownerNote: '作为平台所有者，您的账户拥有完全访问权限，无需套餐。',
     title: '套餐与账单',
     onTrial: '您正在免费试用：剩余 {days} 天。',
+    planCanceled: '您的套餐已结束。请选择套餐以继续使用 TeacherHubPro。您的班级和作品均已保存。',
+    manage: '管理账单',
+    manageHint:
+      '在 Stripe 的安全页面上更新银行卡、下载收据或取消订阅。取消后，您的套餐会一直有效到已付费期限结束。',
     trialAiNote: '付费套餐不限 AI 使用次数。',
     trialEnded: '您的免费试用已结束。请选择一个套餐以继续使用 TeacherHubPro。',
     currentPlan: '您当前使用的是 {plan} 套餐。',

@@ -5,6 +5,7 @@ export {
   LocalBillingRewards,
   LocalCheckoutSessions,
   LocalCheckoutSimulator,
+  LocalBillingPortal,
   LocalSubscriptionRenewal,
   signLocalWebhook,
   type LocalPurchase,
@@ -13,6 +14,7 @@ export { createStripeClient } from './billing/stripe-client.ts';
 export { StripeCheckoutSessions } from './billing/stripe-checkout-sessions.ts';
 export { StripeBillingEvents } from './billing/stripe-billing-events.ts';
 export { StripeBillingRewards } from './billing/stripe-billing-rewards.ts';
+export { StripeBillingPortal } from './billing/stripe-billing-portal.ts';
 export { StripeSubscriptionRenewal } from './billing/stripe-subscription-renewal.ts';
 export { ensureStripePrices, type EnsuredPrice } from './billing/stripe-setup.ts';
 export {

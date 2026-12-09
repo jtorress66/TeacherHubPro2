@@ -513,6 +513,11 @@ export const deAppA = {
     ownerNote: 'Ihr Konto hat als Plattforminhaber vollen Zugriff; kein Tarif nötig.',
     title: 'Tarife und Abrechnung',
     onTrial: 'Sie nutzen den kostenlosen Test: noch {days} Tage.',
+    planCanceled:
+      'Ihr Abo ist beendet. Wählen Sie ein Abo, um TeacherHubPro weiter zu nutzen. Ihre Klassen und Ihre Arbeit bleiben gespeichert.',
+    manage: 'Abrechnung verwalten',
+    manageHint:
+      'Aktualisieren Sie Ihre Karte, laden Sie Belege herunter oder kündigen Sie auf der sicheren Seite von Stripe. Wenn Sie kündigen, läuft Ihr Abo bis zum Ende des bezahlten Zeitraums weiter.',
     trialAiNote: 'Ein bezahltes Abo hat kein KI-Limit.',
     trialEnded:
       'Ihr kostenloser Test ist abgelaufen. Wählen Sie einen Tarif, um TeacherHubPro weiter zu nutzen.',

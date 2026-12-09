@@ -38,6 +38,7 @@ import {
   issueLocalGoogleCode,
   LocalBillingEvents,
   LocalBillingRewards,
+  LocalBillingPortal,
   LocalSubscriptionRenewal,
   LocalCheckoutSessions,
   LocalCheckoutSimulator,
@@ -50,6 +51,7 @@ import {
   Sha256TokenHasher,
   StripeBillingEvents,
   StripeBillingRewards,
+  StripeBillingPortal,
   StripeSubscriptionRenewal,
   StripeCheckoutSessions,
   SystemClock,
@@ -449,6 +451,7 @@ import {
   StartSampleSchool,
   GetSampleSchool,
   StartCheckout,
+  OpenBillingPortal,
   UpdateProfile,
   UpdateSchoolDetails,
 } from '@thp/application';
@@ -457,6 +460,7 @@ import type {
   BillingEvents,
   BillingRewards,
   SubscriptionRenewal,
+  BillingPortal,
   CheckoutSessions,
   GoogleIdentity,
   GoogleProfile,
@@ -780,6 +784,7 @@ export interface AppContainer {
   readonly updateProfile: UpdateProfile;
   readonly updateSchoolDetails: UpdateSchoolDetails;
   readonly startCheckout: StartCheckout;
+  readonly openBillingPortal: OpenBillingPortal;
   readonly handleBillingWebhook: HandleBillingWebhook;
   readonly getInvitePage: GetInvitePage;
   readonly exportSchoolData: ExportSchoolData;
@@ -933,6 +938,7 @@ interface Billing {
   readonly billingEvents: BillingEvents;
   readonly billingRewards: BillingRewards;
   readonly subscriptionRenewal: SubscriptionRenewal;
+  readonly billingPortal: BillingPortal;
   readonly webhookSignatureHeader: string;
   readonly localCheckout: LocalCheckoutSimulator | null;
 }
@@ -1064,6 +1070,7 @@ function billingFor(config: BillingConfig, appUrl: string): Billing {
       billingEvents: new LocalBillingEvents(config.secret),
       billingRewards: new LocalBillingRewards(),
       subscriptionRenewal: new LocalSubscriptionRenewal(),
+      billingPortal: new LocalBillingPortal(),
       webhookSignatureHeader: LocalCheckoutSimulator.signatureHeader,
       localCheckout: new LocalCheckoutSimulator(appUrl, config.secret),
     };
@@ -1074,6 +1081,7 @@ function billingFor(config: BillingConfig, appUrl: string): Billing {
     billingEvents: new StripeBillingEvents(stripe, config.webhookSecret),
     billingRewards: new StripeBillingRewards(stripe),
     subscriptionRenewal: new StripeSubscriptionRenewal(stripe),
+    billingPortal: new StripeBillingPortal(stripe),
     webhookSignatureHeader: 'stripe-signature',
     localCheckout: null,
   };
@@ -1473,6 +1481,7 @@ export function createAppContainer(
     updateProfile: new UpdateProfile(deps),
     updateSchoolDetails: new UpdateSchoolDetails(deps),
     startCheckout: new StartCheckout(deps),
+    openBillingPortal: new OpenBillingPortal(deps),
     handleBillingWebhook: new HandleBillingWebhook(deps),
     getInvitePage: new GetInvitePage(deps),
     exportSchoolData: new ExportSchoolData(deps),

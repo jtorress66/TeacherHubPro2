@@ -3,12 +3,14 @@ import type { Email, SchoolId, SubscriptionId } from '@thp/domain';
 import {
   billingEventsContract,
   billingRewardsContract,
+  billingPortalContract,
   subscriptionRenewalContract,
   checkoutSessionsContract,
 } from '@thp/testing';
 import {
   LocalBillingEvents,
   LocalBillingRewards,
+  LocalBillingPortal,
   LocalSubscriptionRenewal,
   LocalCheckoutSessions,
   LocalCheckoutSimulator,
@@ -124,6 +126,8 @@ describe('LocalCheckoutSimulator', () => {
     expect(await simulator.pay(purchase)).toEqual({ ok: false, error: 'webhook_rejected' });
   });
 });
+billingPortalContract('LocalBillingPortal', { working: () => new LocalBillingPortal() });
+
 subscriptionRenewalContract('LocalSubscriptionRenewal', {
   working: () => new LocalSubscriptionRenewal(),
 });
