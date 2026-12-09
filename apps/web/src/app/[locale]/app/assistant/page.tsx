@@ -8,6 +8,7 @@ import { curriculumChoices } from '../../../../server/curriculum-choices.ts';
 import { assistantStart } from '../../../../server/reteach-prefill.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
+import { TrialAiNotice } from '../../../../components/trial-ai-notice.tsx';
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
 
@@ -36,6 +37,7 @@ export default async function AssistantPage(props: Props) {
   return (
     <section className="stack">
       <h1>{t('assistant.title')}</h1>
+      <TrialAiNotice locale={locale} />
       <p>{t('assistant.intro')}</p>
       {start === undefined ? null : (
         <p className="notice" role="status">

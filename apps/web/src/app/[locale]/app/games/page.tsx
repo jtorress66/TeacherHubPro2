@@ -5,6 +5,7 @@ import { GameDraftForm, GameEditor } from '../../../../components/game-forms.tsx
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
+import { TrialAiNotice } from '../../../../components/trial-ai-notice.tsx';
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
 
@@ -21,6 +22,7 @@ export default async function GamesPage(props: LocaleParams) {
   return (
     <section className="stack">
       <h1>{t('games.title')}</h1>
+      <TrialAiNotice locale={locale} />
       <p>{t('games.intro')}</p>
       <h2>{t('games.list')}</h2>
       {games.length === 0 ? (

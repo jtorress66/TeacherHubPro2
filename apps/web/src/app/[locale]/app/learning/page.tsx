@@ -7,6 +7,7 @@ import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 import { TableScroll } from '../../../../components/table-scroll.tsx';
+import { TrialAiNotice } from '../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly searchParams: Promise<{ class?: string; jobs?: string }>;
@@ -45,6 +46,7 @@ export default async function LearningPage(props: Props) {
   return (
     <section className="stack">
       <h1>{t('learning.title')}</h1>
+      <TrialAiNotice locale={locale} />
       <p>{t('learning.intro')}</p>
       <form method="get" action={base} className="field-row align-end">
         <div className="field">

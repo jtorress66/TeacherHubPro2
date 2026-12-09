@@ -12,6 +12,7 @@ import { JobProgress } from '../../../../../../../../components/job-progress.tsx
 import { getAppContainer } from '../../../../../../../../container.ts';
 import { requireUser } from '../../../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; classId: string; assignmentId: string }>;
@@ -48,6 +49,7 @@ export default async function SubmissionsPage(props: Props) {
       <h1>
         {t('grading.title')}: {assignment.title}
       </h1>
+      <TrialAiNotice locale={locale} />
       <p>{t('grading.intro')}</p>
       {running?.ok === true && running.value.status !== 'completed' ? (
         <JobProgress

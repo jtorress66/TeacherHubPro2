@@ -23,6 +23,7 @@ import {
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 import { TableScroll } from '../../../../../components/table-scroll.tsx';
+import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; gameId: string }>;
@@ -77,6 +78,7 @@ export default async function GamePage(props: Props) {
         <Link href={`/${locale}/app/games`}>{t('games.list')}</Link>
       </p>
       <h1>{game.title}</h1>
+      <TrialAiNotice locale={locale} />
       <p>{t('games.modes', { modes: modes.map((m) => t(`gameModes.${m}`)).join(', ') })}</p>
       <p>
         <Link className="button secondary" href={`/${locale}/app/games/${game.id}/play`}>

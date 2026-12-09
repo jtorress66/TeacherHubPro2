@@ -8,6 +8,7 @@ import { nextMonday } from '../../../../../server/lesson-plan-display.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { teacherTimeZone } from '../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
 
@@ -25,6 +26,7 @@ export default async function DraftPlanPage(props: LocaleParams) {
         <Link href={`/${locale}/app/plans`}>← {t('planner.back')}</Link>
       </p>
       <h1>{t('drafts.title')}</h1>
+      <TrialAiNotice locale={locale} />
       <p className="muted">{t('drafts.intro')}</p>
       <DraftForm
         locale={locale}
