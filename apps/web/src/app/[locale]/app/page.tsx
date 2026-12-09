@@ -9,7 +9,7 @@ import { SchoolEventItems, postedOn } from '../../../components/school-news.tsx'
 import { WelcomeTour } from '../../../components/welcome-tour.tsx';
 import { getAppContainer } from '../../../container.ts';
 import { formatDate, planName } from '../../../server/lesson-plan-display.ts';
-import { planBadge } from '../../../server/plan-display.ts';
+import { planBadge, trialAiLabel } from '../../../server/plan-display.ts';
 import { requireUser } from '../../_lib/auth.ts';
 import { teacherTimeZone } from '../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../locale-param.ts';
@@ -34,6 +34,7 @@ export default async function DashboardPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { user, school, subscription, access } = await requireUser(locale);
+  const trialAiText = trialAiLabel(subscription, access, locale);
   const app = getAppContainer();
   const onboarding = await app.getOnboarding.execute({ actor: user, school });
   const readyPrep = await app.countReadyPrepBatches.execute({ actor: user });
@@ -79,6 +80,13 @@ export default async function DashboardPage(props: LocaleParams) {
           <span className="badge" data-testid="plan-badge">
             {planBadge(subscription, access, locale)}
           </span>{' '}
+          {trialAiText === null ? null : (
+            <>
+              <span className="badge" data-testid="trial-ai-left">
+                {trialAiText}
+              </span>{' '}
+            </>
+          )}
           {subscription?.status === 'trialing' && !access.owner ? (
             <Link href={`/${locale}/app/billing`}>{t('dashboard.seePlans')}</Link>
           ) : null}

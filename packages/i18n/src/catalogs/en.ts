@@ -99,6 +99,7 @@ export const en = {
     ownerAccess: 'Owner: full access',
     welcome: 'Welcome, {name}',
     trialDaysLeft: 'Free trial: {days} days left',
+    trialAiLeft: '{left} of {total} AI uses left',
     trialLastDay: 'Free trial: last day',
     seePlans: 'See plans',
   },
@@ -523,6 +524,7 @@ export const en = {
     ownerNote: 'Your account has full access as the platform owner; no plan is needed.',
     title: 'Plans and billing',
     onTrial: 'You are on the free trial: {days} days left.',
+    trialAiNote: 'A paid plan has no AI limit.',
     trialEnded: 'Your free trial has ended. Choose a plan to keep using TeacherHubPro.',
     currentPlan: 'You are on the {plan} plan.',
     freeDaysKept: 'Subscribe now and your first payment is taken when your free days end.',
@@ -2791,6 +2793,8 @@ export const en = {
       'No family permission for AI use for these students. You can still do this by hand.',
     plan_ended: "This page isn't available right now. Please contact the teacher.",
     trial_already_over: "This school's trial has already ended.",
+    trial_ai_used_up:
+      "You've used the 25 AI uses in your free trial. Choose a plan to keep using AI. Everything else keeps working until your trial ends.",
     school_still_open:
       "This school's trial or plan is still running, so it can't be deleted this way.",
     name_mismatch: 'The name does not match. Type the school’s name exactly as shown.',

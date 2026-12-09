@@ -97,6 +97,7 @@ describe('PostgresBusinessMetrics', () => {
           quantity: 1,
           status: 'trialing',
           trial_ends_at: daysAhead(3),
+          trial_ai_used: 0,
         },
         {
           id: 'sub-later',
@@ -106,6 +107,7 @@ describe('PostgresBusinessMetrics', () => {
           quantity: 1,
           status: 'trialing',
           trial_ends_at: daysAhead(20),
+          trial_ai_used: 0,
         },
         {
           id: 'sub-paid',
@@ -115,6 +117,7 @@ describe('PostgresBusinessMetrics', () => {
           quantity: 1,
           status: 'active',
           trial_ends_at: hoursAgo(24 * 20),
+          trial_ai_used: 0,
         },
       ])
       .execute();
@@ -304,6 +307,7 @@ describe('PostgresGrowthMetrics', () => {
           quantity: 12,
           status: 'active',
           trial_ends_at: hoursAgo(50),
+          trial_ai_used: 0,
         },
         {
           id: 'sub-trying',
@@ -313,6 +317,7 @@ describe('PostgresGrowthMetrics', () => {
           quantity: 1,
           status: 'trialing',
           trial_ends_at: daysAhead(5),
+          trial_ai_used: 0,
         },
       ])
       .execute();

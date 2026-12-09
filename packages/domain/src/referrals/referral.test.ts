@@ -36,6 +36,7 @@ const subscription = (changes: Partial<Subscription> = {}): Subscription => ({
   trialEndsAt: new Date(now.getTime() + 3 * day),
   currentPeriodEnd: null,
   externalId: null,
+  trialAiUsed: 0,
   ...changes,
 });
 

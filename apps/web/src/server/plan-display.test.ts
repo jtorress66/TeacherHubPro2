@@ -3,6 +3,7 @@ import { activateSubscription } from '@thp/domain';
 import { aSubscription, unwrap } from '@thp/testing';
 import {
   planBadge,
+  trialAiLabel,
   planPrice as rawPlanPrice,
   totalPrice as rawTotalPrice,
   yearlySavingPercent,
@@ -77,6 +78,28 @@ describe('planBadge', () => {
 
   it('shows nothing for a school without a subscription', () => {
     expect(planBadge(null, { hasAccess: false, trialDaysLeft: null, owner: false }, 'en')).toBe('');
+  });
+});
+
+describe('trialAiLabel', () => {
+  const trial = aSubscription();
+  const access = { hasAccess: true, trialDaysLeft: 5, owner: false };
+
+  it('counts the trial AI uses left, in the page language', () => {
+    expect(trialAiLabel({ ...trial, trialAiUsed: 7 }, access, 'en')).toBe('18 of 25 AI uses left');
+    expect(trialAiLabel({ ...trial, trialAiUsed: 25 }, access, 'es')).toBe(
+      'Quedan 0 de 25 usos de IA',
+    );
+  });
+
+  it('shows nothing on a paid plan, for the owner, or once the trial has ended', () => {
+    const paid = unwrap(
+      activateSubscription(trial, { currentPeriodEnd: new Date('2027-09-01T00:00:00Z') }),
+    );
+    expect(trialAiLabel(paid, { ...access, trialDaysLeft: null }, 'en')).toBeNull();
+    expect(trialAiLabel(trial, { ...access, owner: true }, 'en')).toBeNull();
+    expect(trialAiLabel(trial, { ...access, hasAccess: false }, 'en')).toBeNull();
+    expect(trialAiLabel(null, access, 'en')).toBeNull();
   });
 });
 

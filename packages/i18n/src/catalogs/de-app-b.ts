@@ -1539,6 +1539,8 @@ export const deAppB = {
       'Die Familien dieser Kinder haben der KI-Nutzung nicht zugestimmt. Sie können es von Hand erledigen.',
     plan_ended: 'Diese Seite ist derzeit nicht verfügbar. Bitte wenden Sie sich an die Lehrkraft.',
     trial_already_over: 'Die Testphase dieser Schule ist bereits beendet.',
+    trial_ai_used_up:
+      'Sie haben die 25 KI-Nutzungen Ihrer kostenlosen Testphase aufgebraucht. Wählen Sie ein Abo, um die KI weiter zu nutzen. Alles andere funktioniert bis zum Ende der Testphase weiter.',
     school_still_open:
       'Die Testphase oder das Abo dieser Schule läuft noch, daher kann sie so nicht gelöscht werden.',
     name_mismatch:

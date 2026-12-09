@@ -75,6 +75,7 @@ export const ptAppA = {
     ownerAccess: 'Proprietário: acesso total',
     welcome: 'Bem-vindo(a), {name}',
     trialDaysLeft: 'Teste grátis: faltam {days} dias',
+    trialAiLeft: 'Restam {left} de {total} usos de IA',
     trialLastDay: 'Teste grátis: último dia',
     seePlans: 'Ver planos',
   },
@@ -505,6 +506,7 @@ export const ptAppA = {
       'Sua conta tem acesso total como proprietária da plataforma; não é preciso um plano.',
     title: 'Planos e cobrança',
     onTrial: 'Você está no teste grátis: faltam {days} dias.',
+    trialAiNote: 'Um plano pago não tem limite de IA.',
     trialEnded:
       'Seu teste grátis terminou. Escolha um plano para continuar usando o TeacherHubPro.',
     currentPlan: 'Você está no plano {plan}.',

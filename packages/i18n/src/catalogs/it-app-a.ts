@@ -75,6 +75,7 @@ export const itAppA = {
     ownerAccess: 'Proprietario: accesso completo',
     welcome: 'Benvenuto/a, {name}',
     trialDaysLeft: 'Prova gratuita: {days} giorni rimasti',
+    trialAiLeft: "Restano {left} utilizzi dell'IA su {total}",
     trialLastDay: 'Prova gratuita: ultimo giorno',
     seePlans: 'Vedi i piani',
   },
@@ -512,6 +513,7 @@ export const itAppA = {
       'Il Suo account ha accesso completo in quanto proprietario della piattaforma; non serve alcun piano.',
     title: 'Piani e fatturazione',
     onTrial: 'Sta usando la prova gratuita: {days} giorni rimasti.',
+    trialAiNote: 'Un piano a pagamento non ha limiti di IA.',
     trialEnded:
       'La prova gratuita è terminata. Scelga un piano per continuare a usare TeacherHubPro.',
     currentPlan: 'Ha il piano {plan}.',

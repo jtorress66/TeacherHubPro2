@@ -14,6 +14,7 @@ const trial: Subscription = {
   trialEndsAt: ends,
   currentPeriodEnd: null,
   externalId: null,
+  trialAiUsed: 0,
 };
 const daysBefore = (days: number) => new Date(ends.getTime() - days * 24 * 60 * 60 * 1000);
 

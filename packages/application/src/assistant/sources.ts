@@ -23,7 +23,7 @@ import type {
   SubscriptionRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
-import { checkPaidAccess } from '../accounts/ai-access.ts';
+import { checkPaidAccess, spendTrialAi } from '../accounts/ai-access.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
 import { findOwned } from './owned.ts';
 
@@ -92,6 +92,8 @@ export class RequestGenerationSources {
     }
     const used = await deps.sourceStore.countFreshSince(input.actor.id, startOfMonth(now));
     if (sourcesLeftThisMonth(used) === 0) return fail('sources_limit');
+    const spent = await spendTrialAi(deps, input.actor);
+    if (!spent.ok) return spent;
     await deps.sourceStore.save(record({}));
     await deps.jobs.enqueue({
       schoolId: input.actor.schoolId,

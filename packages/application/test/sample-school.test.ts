@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  prepWeekAiTries,
-  rateRules,
-  sampleAiTries,
-  startSampleSchool,
-  type User,
-} from '@thp/domain';
+import { rateRules, sampleAiTries, startSampleSchool, type User } from '@thp/domain';
 import {
   FakeCanvaAuthorization,
   FakeClassroomAuthorization,
@@ -235,8 +229,8 @@ describe('AI tries in a sample school', () => {
     const world = makeWorld();
     const { user } = valueOf(await start(world));
 
-    expect((await checkAiAccess(world, user, prepWeekAiTries)).ok).toBe(true);
-    expect(await checkAiAccess(world, user, prepWeekAiTries)).toEqual({
+    expect((await checkAiAccess(world, user, 'prep_week')).ok).toBe(true);
+    expect(await checkAiAccess(world, user, 'prep_week')).toEqual({
       ok: false,
       error: { code: 'sample_ai_used_up' },
     });

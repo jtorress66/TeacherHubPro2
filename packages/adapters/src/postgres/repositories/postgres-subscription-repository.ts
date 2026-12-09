@@ -1,4 +1,4 @@
-import type { Kysely } from 'kysely';
+import { sql, type Kysely } from 'kysely';
 import type { SchoolId, Subscription, SubscriptionId } from '@thp/domain';
 import type { SubscriptionRepository, TrialEndingLookup } from '@thp/ports';
 import { subscriptionMapper } from '../mappers/school-mappers.ts';
@@ -16,6 +16,23 @@ export class PostgresSubscriptionRepository implements SubscriptionRepository, T
       .where('id', '=', id)
       .executeTakeFirst();
     return row === undefined ? null : subscriptionMapper.fromRow(row);
+  }
+
+  async useTrialAi(
+    schoolId: SchoolId,
+    id: SubscriptionId,
+    count: number,
+    limit: number,
+  ): Promise<boolean> {
+    const result = await this.db
+      .updateTable('subscriptions')
+      .set({ trial_ai_used: sql<number>`trial_ai_used + ${count}` })
+      .where('school_id', '=', schoolId)
+      .where('id', '=', id)
+      .where('status', '=', 'trialing')
+      .where(sql<boolean>`trial_ai_used + ${count} <= ${limit}`)
+      .executeTakeFirst();
+    return result.numUpdatedRows === 1n;
   }
 
   save(subscription: Subscription): Promise<void> {

@@ -530,6 +530,18 @@ export class InMemorySubscriptionRepository
   findByExternalId(externalId: string): Promise<Subscription | null> {
     return this.findWhere((subscription) => subscription.externalId === externalId);
   }
+
+  async useTrialAi(
+    schoolId: SchoolId,
+    id: SubscriptionId,
+    count: number,
+    limit: number,
+  ): Promise<boolean> {
+    const row = await this.findById(schoolId, id);
+    if (row?.status !== 'trialing' || row.trialAiUsed + count > limit) return false;
+    await this.save({ ...row, trialAiUsed: row.trialAiUsed + count });
+    return true;
+  }
 }
 
 export class InMemoryAiGenerationRepository

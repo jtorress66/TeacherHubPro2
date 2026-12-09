@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  activateSubscription,
   createDateRange,
   markAttendance,
   type AssignmentId,
@@ -58,6 +59,29 @@ export function subscriptionLookupContract(name: string, make: () => Subscriptio
 
       expect(await repository.findByExternalId('ext-9')).toEqual(subscription);
       expect(await repository.findByExternalId('ext-0')).toBeNull();
+    });
+
+    it('spends trial AI uses only while they last, and only in the right school', async () => {
+      const repository = make();
+      const trial = aSubscription({ schoolId: schoolA });
+      await repository.save(trial);
+
+      expect(await repository.useTrialAi(schoolA, trial.id, 20, 25)).toBe(true);
+      expect(await repository.useTrialAi(schoolA, trial.id, 5, 25)).toBe(true);
+      expect(await repository.useTrialAi(schoolA, trial.id, 1, 25)).toBe(false);
+      expect(await repository.useTrialAi(schoolB, trial.id, 1, 99)).toBe(false);
+      expect((await repository.findById(schoolA, trial.id))?.trialAiUsed).toBe(25);
+    });
+
+    it('never spends trial AI uses on a paid plan', async () => {
+      const repository = make();
+      const trial = aSubscription({ schoolId: schoolA });
+      const paid = activateSubscription(trial, { currentPeriodEnd: new Date('2027-01-01') });
+      if (!paid.ok) throw new Error('could not pay');
+      await repository.save(paid.value);
+
+      expect(await repository.useTrialAi(schoolA, trial.id, 1, 25)).toBe(false);
+      expect((await repository.findById(schoolA, trial.id))?.trialAiUsed).toBe(0);
     });
   });
 }

@@ -68,6 +68,7 @@ import * as businessHealth from './0066_business_health.ts';
 import * as healthReports from './0067_health_reports.ts';
 import * as familyConsents from './0068_family_consents.ts';
 import * as consentRules from './0069_consent_rules.ts';
+import * as trialAiAllowance from './0070_trial_ai_allowance.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -140,6 +141,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0067_health_reports': healthReports,
   '0068_family_consents': familyConsents,
   '0069_consent_rules': consentRules,
+  '0070_trial_ai_allowance': trialAiAllowance,
 };
 
 export const migrationProvider: MigrationProvider = {

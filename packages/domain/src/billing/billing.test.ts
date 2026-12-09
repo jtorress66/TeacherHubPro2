@@ -14,6 +14,9 @@ import {
   expireTrial,
   extendTrial,
   endTrialNow,
+  prepWeekTrialUses,
+  trialAiLeft,
+  trialAiUses,
   grantTrialDays,
   hasAccess,
   markPastDue,
@@ -95,6 +98,7 @@ describe('startTrial', () => {
       trialEndsAt: new Date(now.getTime() + 7 * day),
       currentPeriodEnd: null,
       externalId: null,
+      trialAiUsed: 0,
     });
   });
 
@@ -358,5 +362,25 @@ describe('endTrialNow', () => {
     const over = new Date(now.getTime() + 8 * day);
     expect(errorOf(endTrialNow(trialing(), over))).toEqual({ code: 'trial_already_over' });
     expect(errorOf(endTrialNow(active(), now))).toMatchObject({ code: 'invalid_transition' });
+  });
+});
+
+describe('the trial AI allowance', () => {
+  it('gives a new trial 25 AI uses, a Prep Agent week counting as 5', () => {
+    expect(trialAiUses).toBe(25);
+    expect(prepWeekTrialUses).toBe(5);
+    expect(trialing().trialAiUsed).toBe(0);
+    expect(trialAiLeft(trialing())).toBe(25);
+    expect(trialAiLeft({ ...trialing(), trialAiUsed: 18 })).toBe(7);
+    expect(trialAiLeft({ ...trialing(), trialAiUsed: 30 })).toBe(0);
+  });
+
+  it('has no allowance on a paid plan', () => {
+    expect(trialAiLeft(active())).toBeNull();
+  });
+
+  it('starts fresh when the owner gives more trial days', () => {
+    const used = { ...trialing(), trialAiUsed: 25 };
+    expect(valueOf(grantTrialDays(used, 30, now)).trialAiUsed).toBe(0);
   });
 });

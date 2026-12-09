@@ -268,6 +268,7 @@ export const subscriptionMapper: RowMapper<Subscription, SubscriptionsTable> = {
     trial_ends_at: subscription.trialEndsAt,
     current_period_end: subscription.currentPeriodEnd,
     external_id: subscription.externalId,
+    trial_ai_used: subscription.trialAiUsed,
   }),
   fromRow: (row) => ({
     id: row.id as SubscriptionId,
@@ -279,5 +280,6 @@ export const subscriptionMapper: RowMapper<Subscription, SubscriptionsTable> = {
     trialEndsAt: row.trial_ends_at,
     currentPeriodEnd: row.current_period_end,
     externalId: row.external_id,
+    trialAiUsed: row.trial_ai_used,
   }),
 };
