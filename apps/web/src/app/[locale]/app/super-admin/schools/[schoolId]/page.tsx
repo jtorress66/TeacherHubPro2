@@ -7,6 +7,8 @@ import { createTranslator } from '@thp/i18n';
 import { ActivityLog } from '../../../../../../components/activity-log.tsx';
 import {
   DeleteForm,
+  EndTrialForm,
+  EraseSchoolForm,
   NewUserForm,
   SchoolDetailsForm,
   TransferForm,
@@ -22,21 +24,24 @@ type Props = LocaleParams & { readonly params: Promise<{ locale: string; schoolI
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
 
-/** What the school's trial looks like: running, ended (both can be extended), or paid. */
+/**
+ * What the school's trial looks like: running (can be extended or ended now), ended (can be
+ * extended), or paid.
+ */
 function trialLine(
   t: ReturnType<typeof createTranslator>,
   trial: SchoolTrial | null,
   format: (date: Date) => string,
-): { readonly text: string; readonly extendable: boolean } {
-  if (trial === null) return { text: t('superAdmin.trialNone'), extendable: false };
+): { readonly text: string; readonly extendable: boolean; readonly running: boolean } {
+  if (trial === null) return { text: t('superAdmin.trialNone'), extendable: false, running: false };
   const date = format(trial.trialEndsAt);
   if (trial.status === 'trialing' && trial.trialEndsAt.getTime() > Date.now()) {
-    return { text: t('superAdmin.trialEnds', { date }), extendable: true };
+    return { text: t('superAdmin.trialEnds', { date }), extendable: true, running: true };
   }
   if (trial.status === 'trialing' || trial.status === 'expired') {
-    return { text: t('superAdmin.trialEnded', { date }), extendable: true };
+    return { text: t('superAdmin.trialEnded', { date }), extendable: true, running: false };
   }
-  return { text: t('superAdmin.trialPaid'), extendable: false };
+  return { text: t('superAdmin.trialPaid'), extendable: false, running: false };
 }
 
 /**
@@ -57,8 +62,11 @@ export default async function SchoolPage(props: Props) {
     app.getSchoolTrial.execute({ actor: user, schoolId: id }),
   ]);
   if (!schools.ok || !classes.ok || !users.ok || !trial.ok) notFound();
-  const school = schools.value.find((row) => row.school.id === id)?.school;
-  if (school === undefined) notFound();
+  const row = schools.value.find((found) => found.school.id === id);
+  if (row === undefined) notFound();
+  const { school } = row;
+  // Ending or extending trials and deleting schools are the app owner's decisions alone.
+  const owner = app.extendSchoolTrial.isOpenTo(user);
   const names = new Map(users.value.map(({ user: person }) => [person.id, person.name]));
   names.set(user.id, user.name);
   const day = new Intl.DateTimeFormat(locale, {
@@ -79,12 +87,14 @@ export default async function SchoolPage(props: Props) {
       <section className="card stack" aria-labelledby="school-trial-heading">
         <h2 id="school-trial-heading">{t('superAdmin.trialHeading')}</h2>
         <p>{trialState.text}</p>
-        {trialState.extendable ? (
+        {owner && trialState.extendable ? (
           <>
             <p className="hint">{t('superAdmin.trialHint')}</p>
             <TrialForm locale={locale} schoolId={school.id} />
           </>
         ) : null}
+        {owner && trialState.running ? <EndTrialForm locale={locale} schoolId={school.id} /> : null}
+        {owner ? null : <p className="hint">{t('superAdmin.ownerOnlyControls')}</p>}
       </section>
       <section className="card stack" aria-labelledby="school-users-heading">
         <h2 id="school-users-heading">{t('superAdmin.schoolUsers')}</h2>
@@ -129,7 +139,13 @@ export default async function SchoolPage(props: Props) {
         />
       </section>
       <ActivityLog locale={locale} actor={user} schoolId={school.id} names={names} />
-      <DeleteForm locale={locale} kind="school" schoolId={school.id} />
+      {owner && row.closed ? (
+        <section className="card stack" aria-labelledby="erase-school-heading">
+          <h2 id="erase-school-heading">{t('superAdmin.eraseHeading')}</h2>
+          <EraseSchoolForm locale={locale} schoolId={school.id} schoolName={school.name} />
+        </section>
+      ) : null}
+      {owner ? <DeleteForm locale={locale} kind="school" schoolId={school.id} /> : null}
     </section>
   );
 }

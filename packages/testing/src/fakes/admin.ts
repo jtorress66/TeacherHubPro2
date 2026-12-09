@@ -1,5 +1,6 @@
 import {
   emailDomain,
+  hasAccess,
   isWithinDomain,
   roles,
   type PasswordToken,
@@ -151,6 +152,17 @@ export class InMemoryPlatformStats implements PlatformStats {
         students: count(students.all(), school.id),
       })),
     });
+  }
+
+  async closedSchoolIds(now: Date): Promise<readonly SchoolId[]> {
+    const { schools, users, subscriptions } = this.stores;
+    const closed: SchoolId[] = [];
+    for (const school of schools.all()) {
+      if (users.all().some((u) => u.schoolId === school.id && u.role === 'super_admin')) continue;
+      const newest = (await subscriptions.listBySchool(school.id)).at(-1);
+      if (newest === undefined || !hasAccess(newest, now)) closed.push(school.id);
+    }
+    return closed;
   }
 }
 

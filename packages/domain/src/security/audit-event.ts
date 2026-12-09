@@ -34,6 +34,8 @@ export const auditActions = [
   'school_student_flags_turned_off',
   'school_student_flags_turned_on',
   'school_trial_extended',
+  'school_trial_ended',
+  'school_erased',
   'curriculum_uploaded',
   'curriculum_removed',
   'consent_rules_changed',

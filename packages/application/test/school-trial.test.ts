@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { activateSubscription, type SchoolId, type User } from '@thp/domain';
 import { ExtendSchoolTrial, GetSchoolTrial, checkPaidAccess } from '../src/index.ts';
 import { valueOf } from './classroom.ts';
-import { advanceDays, makeWorld, signedUp, type World } from './world.ts';
+import { advanceDays, makeWorld as baseWorld, signedUp, type World } from './world.ts';
 
 const day = 24 * 60 * 60 * 1000;
+
+/** The super admin below is the platform owner (OWNER_EMAIL), who alone changes trials. */
+const makeWorld = () => ({ ...baseWorld(), ownerEmail: 'root@platform.edu' });
 const forbidden = { ok: false, error: { code: 'forbidden' } };
 
 async function rootOf(world: World): Promise<User> {
@@ -21,8 +24,12 @@ async function endedTrial() {
   return { world, teacher, root };
 }
 
-const extend = (world: World, actor: User, schoolId: SchoolId, days: number) =>
-  new ExtendSchoolTrial(world).execute({ actor, schoolId, days });
+const extend = (
+  world: World & { ownerEmail: string | null },
+  actor: User,
+  schoolId: SchoolId,
+  days: number,
+) => new ExtendSchoolTrial(world).execute({ actor, schoolId, days });
 
 describe('ExtendSchoolTrial', () => {
   it('gives a school whose trial ended its paid features back for the days asked', async () => {
@@ -57,12 +64,14 @@ describe('ExtendSchoolTrial', () => {
     });
   });
 
-  it('is only for super admins', async () => {
+  it('is only for the platform owner', async () => {
     const { world, teacher } = await endedTrial();
     const admin: User = { ...teacher, role: 'school_admin' };
+    const otherSuperAdmin: User = { ...teacher, role: 'super_admin' };
 
     expect(await extend(world, teacher, teacher.schoolId, 30)).toEqual(forbidden);
     expect(await extend(world, admin, teacher.schoolId, 30)).toEqual(forbidden);
+    expect(await extend(world, otherSuperAdmin, teacher.schoolId, 30)).toEqual(forbidden);
     expect((await checkPaidAccess(world, teacher)).ok).toBe(false);
   });
 

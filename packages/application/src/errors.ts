@@ -74,7 +74,9 @@ export type ApplicationErrorCode =
   | 'sources_limit'
   | 'consent_needed'
   | 'no_ai_permission'
-  | 'plan_ended';
+  | 'plan_ended'
+  | 'trial_already_over'
+  | 'school_still_open';
 
 /**
  * What a use case can report: a broken validation rule (with its field) or an application-level

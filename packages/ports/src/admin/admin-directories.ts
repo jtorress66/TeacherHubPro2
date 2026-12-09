@@ -53,6 +53,12 @@ export interface PlatformCounts {
 /** Platform-wide numbers for the super admin overview. */
 export interface PlatformStats {
   counts(): Promise<PlatformCounts>;
+  /**
+   * The schools whose trial or plan has ended at `now`: their newest subscription is neither a
+   * running trial nor a paid (or past-due) plan, or they have none. A school with a super admin
+   * in it is never closed.
+   */
+  closedSchoolIds(now: Date): Promise<readonly SchoolId[]>;
 }
 
 /** One-time set-password links, stored as hashes. */

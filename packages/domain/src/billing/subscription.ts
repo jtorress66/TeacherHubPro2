@@ -19,10 +19,12 @@ export const subscriptionStatuses = [
 export type SubscriptionStatus = (typeof subscriptionStatuses)[number];
 
 export type SubscriptionAction =
-  'activate' | 'renew' | 'mark_past_due' | 'cancel' | 'expire_trial' | 'extend_trial';
+  'activate' | 'renew' | 'mark_past_due' | 'cancel' | 'expire_trial' | 'extend_trial' | 'end_trial';
 
 export type SubscriptionError =
-  InvalidTransition<SubscriptionStatus, SubscriptionAction> | { readonly code: 'trial_not_over' };
+  | InvalidTransition<SubscriptionStatus, SubscriptionAction>
+  | { readonly code: 'trial_not_over' }
+  | { readonly code: 'trial_already_over' };
 
 export interface Subscription {
   readonly id: SubscriptionId;
@@ -54,6 +56,7 @@ const transitions: TransitionTable<SubscriptionStatus, SubscriptionAction> = {
   cancel: ['trialing', 'active', 'past_due'],
   expire_trial: ['trialing'],
   extend_trial: ['trialing', 'expired'],
+  end_trial: ['trialing'],
 };
 
 const dayMs = 24 * 60 * 60 * 1000;
@@ -145,6 +148,20 @@ export function extendTrial(
   if (!allowed.ok) return allowed;
   const from = Math.max(subscription.trialEndsAt.getTime(), now.getTime());
   return ok({ ...subscription, status: 'trialing', trialEndsAt: new Date(from + days * dayMs) });
+}
+
+/**
+ * The owner ends a running trial at once (for example to check what a school sees afterwards);
+ * more trial days undo it. A trial already over, or a paid plan, is left alone.
+ */
+export function endTrialNow(
+  subscription: Subscription,
+  now: Date,
+): Result<Subscription, SubscriptionError> {
+  const allowed = guardTransition(transitions, subscription.status, 'end_trial');
+  if (!allowed.ok) return allowed;
+  if (now >= subscription.trialEndsAt) return err({ code: 'trial_already_over' });
+  return ok({ ...subscription, trialEndsAt: now });
 }
 
 export const maxGrantedTrialDays = 90;

@@ -1424,6 +1424,8 @@ export const zhAppB = {
     consent_needed: '该学生的家庭尚未表示同意。',
     no_ai_permission: '这些学生的家庭没有同意使用 AI。您仍可以手动完成。',
     plan_ended: '此页面目前无法使用。请联系老师。',
+    trial_already_over: '这所学校的试用已经结束。',
+    school_still_open: '这所学校的试用或套餐仍在进行中，因此不能这样删除。',
     name_mismatch: '名称不匹配。请按显示的内容准确输入学校名称。',
     ai_off_for_school: '你的学校已关闭 AI 功能。如有需要，请联系学校管理员。',
     student_flags_off: '你的学校已关闭学生分析。',
