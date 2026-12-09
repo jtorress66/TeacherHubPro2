@@ -24,6 +24,13 @@ export interface MailTemplates {
     readonly title: string;
     readonly url: string;
   }): MailContent;
+  progressReminder(input: {
+    readonly language: Language;
+    readonly firstName: string;
+    readonly schoolName: string;
+    readonly title: string;
+    readonly url: string;
+  }): MailContent;
   trialReminder(input: {
     readonly language: Language;
     readonly name: string;

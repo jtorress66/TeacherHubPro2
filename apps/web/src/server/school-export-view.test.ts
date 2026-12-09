@@ -188,6 +188,16 @@ const data: SchoolExport = {
       answeredAt: new Date('2026-09-03T15:05:00Z'),
     },
   ],
+  progress: [
+    {
+      title: 'First quarter',
+      className: 'Ciencias 5',
+      student: 'Ben Acosta',
+      sentAt: new Date('2026-09-03T15:05:00Z'),
+      signedName: 'María Acosta',
+      signedAt: new Date('2026-09-04T15:05:00Z'),
+    },
+  ],
   files: [
     { kind: 'document', parts: ['Field trip (doc-1)', 'slip.pdf'], bytes: new Uint8Array([37]) },
     {
@@ -233,6 +243,7 @@ describe('schoolExportFiles', () => {
       'documents.csv',
       'returned-forms.csv',
       'family-consent.csv',
+      'progress-reports.csv',
       'messages.csv',
       'contacts.csv',
       'applications.csv',
@@ -252,6 +263,11 @@ describe('schoolExportFiles', () => {
     expect(lines(file('family-consent.csv'))).toEqual([
       'Request,Type,For,Class,Student,Answer,Signed by,Answered',
       'Photo release,Student information,Whole school,Ciencias 5,Ben Acosta,Approved,María Acosta,2026-09-03 11:05',
+      '',
+    ]);
+    expect(lines(file('progress-reports.csv'))).toEqual([
+      'Report,Class,Student,Sent,Signed by,Signed',
+      'First quarter,Ciencias 5,Ben Acosta,2026-09-03 11:05,María Acosta,2026-09-04 11:05',
       '',
     ]);
     expect(lines(file('messages.csv'))).toEqual([

@@ -224,6 +224,27 @@ export function consentReminderEmail(input: ConsentReminderEmailInput, site = ''
   });
 }
 
+/** Reminds a family to read and sign a progress report, with a new link to their portal. */
+export function progressReminderEmail(input: ConsentReminderEmailInput, site = ''): EmailContent {
+  const t = createTranslator(input.language);
+  return render({
+    locale: input.language,
+    subject: t('progress.emailSubject', { title: input.title }),
+    paragraphs: [
+      t('consent.emailHello'),
+      t('progress.emailBody', {
+        school: input.schoolName,
+        name: input.firstName,
+        title: input.title,
+      }),
+    ],
+    button: { label: t('progress.emailButton'), url: input.url },
+    footer: [t('consent.emailNewLink')],
+    signed: true,
+    site,
+  });
+}
+
 export interface TrialReminderEmailInput {
   readonly language: Locale;
   readonly name: string;
@@ -743,6 +764,7 @@ export function emailTemplates(site: string) {
   return {
     portalLink: (input: PortalLinkEmailInput) => portalLinkEmail(input, site),
     consentReminder: (input: ConsentReminderEmailInput) => consentReminderEmail(input, site),
+    progressReminder: (input: ConsentReminderEmailInput) => progressReminderEmail(input, site),
     trialReminder: (input: TrialReminderEmailInput) => trialReminderEmail(input, site),
     weeklyUpdate: (input: WeeklyUpdateEmailInput) => weeklyUpdateEmail(input, site),
     announcement: (input: AnnouncementEmailInput) => announcementEmail(input, site),

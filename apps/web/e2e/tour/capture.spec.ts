@@ -638,6 +638,23 @@ async function families(tour: Tour) {
   await expect(page.getByTestId('consent-row').first()).toBeVisible();
   await scrollTo(page, '[data-testid="consent-counts"]');
   await take(tour, 'familyConsent', { focus: page.getByRole('table') });
+  await page.goto(`${tour.sampleClass}/report-cards`);
+  const send = page.getByRole('form', { name: t('progress.heading') });
+  await send.getByLabel(t('progress.title')).fill(words.progressTitle);
+  await send.getByRole('button', { name: t('progress.send') }).click();
+  await expect(send.getByRole('status')).toBeVisible();
+  await parent.reload();
+  const sign = parent.getByRole('form', {
+    name: t('progress.signLabel', { title: words.progressTitle }),
+  });
+  await sign.getByLabel(t('progress.signedName')).fill(words.parentName);
+  await sign.getByRole('button', { name: t('progress.sign') }).click();
+  await expect(parent.getByTestId('family-progress-signed')).toBeVisible();
+  await page
+    .getByRole('link', { name: t('progress.openLabel', { title: words.progressTitle }) })
+    .click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(words.progressTitle);
+  await take(tour, 'progressReports', { focus: page.getByRole('table') });
   await writeToTeacher(parent, locale, tour.words.familyQuestion);
   await page.goto(`/${locale}/app/messages`);
   await page.getByTestId('conversation').first().getByRole('link').click();

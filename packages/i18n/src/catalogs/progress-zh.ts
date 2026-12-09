@@ -1,0 +1,47 @@
+// Progress reports: sending them, the signatures, the family portal section and the reminder.
+
+export const progressZh = {
+  progress: {
+    heading: '给家庭的进度报告',
+    intro:
+      '向每个家庭发送孩子当前成绩单的副本：教师确认的成绩、出勤和您的评语。家庭在门户中阅读并签名确认已读。',
+    title: '标题',
+    titleHint: '例如：第一季度进度',
+    send: '发送给家庭',
+    sent: '已发送给 {count} 个家庭。他们可以在家庭门户中查看。',
+    none: '尚未发送进度报告。',
+    sentOn: '发送于 {date}',
+    counts: '已签名：{signed} · 等待中：{waiting}',
+    open: '查看签名',
+    openLabel: '查看“{title}”的签名',
+    back: '返回成绩单',
+    col_report: '报告',
+    col_signed: '签名时间',
+    status_signed: '已签名',
+    status_waiting: '等待中',
+    remind: '提醒尚未签名的家庭',
+    remindHint: '每个有电子邮件的家庭都会收到新的门户链接，之前的链接将失效。',
+    reminded: '已发送提醒：{sent}。没有电子邮件的家庭：{noEmail}。',
+    download: '下载记录 (CSV)',
+    file: '进度报告',
+    portalHeading: '进度报告',
+    portalIntro: '请阅读每份报告，然后输入您的全名签名确认已读。',
+    col_category: '类别',
+    col_weight: '权重',
+    col_grade: '成绩',
+    overall: '总评：{percent}（{letter}）',
+    noGrades: '尚无已确认的成绩。',
+    attendance:
+      '{days} 个上课日的出勤：出席 {present}，缺席 {absent}，迟到 {tardy}，请假 {excused}。',
+    comment: '教师评语',
+    signedName: '您的全名',
+    sign: '我已阅读',
+    signLabel: '签署“{title}”',
+    signedNote: '{name} 于 {date} 签名。',
+    saved: '谢谢，您的签名已保存。',
+    emailSubject: '请阅读并签名：{title}',
+    emailBody:
+      '{school} 向您发送了 {name} 的进度报告“{title}”。请在家庭门户中阅读，并签名确认已读。',
+    emailButton: '阅读并签名',
+  },
+};

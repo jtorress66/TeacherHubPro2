@@ -9,6 +9,7 @@ import {
   inboxReplyEmail,
   confirmEmailEmail,
   consentReminderEmail,
+  progressReminderEmail,
   emailTemplates,
   portalLinkEmail,
   schoolDeletionEmail,
@@ -76,6 +77,33 @@ describe('consentReminderEmail', () => {
   it('is written in every language', () => {
     for (const language of locales) {
       expect(consentReminderEmail({ ...input, language }).subject).toContain('Excursión al museo');
+    }
+  });
+});
+
+describe('progressReminderEmail', () => {
+  const input = {
+    language: 'es' as const,
+    firstName: 'Ana',
+    schoolName: 'Escuela <Luna>',
+    title: 'Progreso del trimestre',
+    url: 'https://teacherhubpro.com/es/p/abc123',
+  };
+
+  it('asks the family to read and sign, in their language, with their new portal link', () => {
+    const mail = progressReminderEmail(input);
+    expect(mail.subject).toBe('Por favor, lea y firme: Progreso del trimestre');
+    expect(mail.text).toContain('Escuela <Luna> le envió el informe de progreso de Ana');
+    expect(mail.text).toContain(input.url);
+    expect(mail.text).toContain('Los enlaces anteriores ya no funcionan.');
+    expect(mail.html).toContain(`href="${input.url}"`);
+  });
+
+  it('is written in every language', () => {
+    for (const language of locales) {
+      expect(progressReminderEmail({ ...input, language }).subject).toContain(
+        'Progreso del trimestre',
+      );
     }
   });
 });

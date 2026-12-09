@@ -869,6 +869,20 @@ export interface ConsentAnswersTable {
   answered_at: Date;
 }
 
+export interface ProgressReportsTable {
+  id: string;
+  batch_id: string;
+  school_id: string;
+  class_id: string;
+  student_id: string;
+  author_id: string;
+  title: string;
+  snapshot: Json;
+  sent_at: Date;
+  signed_name: string | null;
+  signed_at: Date | null;
+}
+
 export interface FamilyMessagesTable {
   id: string;
   school_id: string;
@@ -1189,6 +1203,7 @@ export interface Database {
   returned_forms: ReturnedFormsTable;
   consent_requests: ConsentRequestsTable;
   consent_answers: ConsentAnswersTable;
+  progress_reports: ProgressReportsTable;
   family_messages: FamilyMessagesTable;
   admission_settings: AdmissionSettingsTable;
   applications: ApplicationsTable;

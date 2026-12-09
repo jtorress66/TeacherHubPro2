@@ -64,6 +64,7 @@ import {
   schoolDocumentRepositoryContract,
   returnedFormRepositoryContract,
   consentRepositoryContract,
+  progressReportRepositoryContract,
   returnedFormsParentDocument,
   familyMessageRepositoryContract,
   admissionSettingsRepositoryContract,
@@ -136,6 +137,9 @@ withParents(parentsFor.teacher, () => {
 });
 
 withParents(['schools', 'teacher', 'class', 'students'], () => {
+  progressReportRepositoryContract('PostgresProgressReportRepository', () =>
+    Promise.resolve(repos.progressReports),
+  );
   consentRepositoryContract('PostgresConsentRequestRepository', () =>
     Promise.resolve({ requests: repos.consentRequests, answers: repos.consentAnswers }),
   );

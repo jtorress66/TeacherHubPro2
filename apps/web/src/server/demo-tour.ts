@@ -57,6 +57,7 @@ const chapters = [
       'lunchMenu',
       'familyForms',
       'familyConsent',
+      'progressReports',
       'familyMessages',
       'pickupList',
       phone('parentPortal'),

@@ -4,9 +4,11 @@ import { notFound } from 'next/navigation';
 import type { ClassId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { CommentForm } from '../../../../../../components/gradebook-forms.tsx';
+import { ProgressSendForm } from '../../../../../../components/progress-forms.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
+import { teacherTimeZone } from '../../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; classId: string }> };
@@ -27,6 +29,14 @@ export default async function ReportCardsPage(props: Props) {
   const base = `/${locale}/app/classes/${cls.id}`;
   const pdf = `${base}/report-cards/pdf`;
   const editable = cls.archivedAt === null;
+  const batches = await getAppContainer().listProgressBatches.execute({
+    actor: user,
+    classId: cls.id,
+  });
+  const sentOn = new Intl.DateTimeFormat(locale, {
+    dateStyle: 'medium',
+    timeZone: await teacherTimeZone(),
+  });
 
   return (
     <section className="stack">
@@ -80,6 +90,32 @@ export default async function ReportCardsPage(props: Props) {
               );
             })}
           </ul>
+          <section className="card stack" aria-labelledby="progress-heading">
+            <h2 id="progress-heading">{t('progress.heading')}</h2>
+            <p className="muted">{t('progress.intro')}</p>
+            {editable ? <ProgressSendForm locale={locale} classId={cls.id} /> : null}
+            {!batches.ok || batches.value.length === 0 ? (
+              <p className="muted">{t('progress.none')}</p>
+            ) : (
+              <ul className="list" aria-label={t('progress.heading')}>
+                {batches.value.map((batch) => (
+                  <li key={batch.batchId} data-testid="progress-batch">
+                    <strong>{batch.title}</strong>{' '}
+                    <span className="muted">
+                      {t('progress.sentOn', { date: sentOn.format(batch.sentAt) })} ·{' '}
+                      {t('progress.counts', { signed: batch.signed, waiting: batch.waiting })}
+                    </span>{' '}
+                    <Link
+                      href={`${base}/progress/${batch.batchId}`}
+                      aria-label={t('progress.openLabel', { title: batch.title })}
+                    >
+                      {t('progress.open')}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </>
       )}
     </section>

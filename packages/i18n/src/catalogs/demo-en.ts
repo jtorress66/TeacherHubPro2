@@ -300,6 +300,11 @@ export const demoEn = {
         text: 'Ask families for a yes or no: a trip, photos, or how student information and AI tools are used. Families sign in their portal by typing their name; you see who answered, remind those still waiting, and download the record. Your school can also require consent before student links open, or before AI works on a student’s schoolwork.',
         alt: 'The answers to a photo-release request, with each family’s answer and signature.',
       },
+      progressReports: {
+        title: 'Progress reports families sign',
+        text: 'Send every family a copy of their child’s report card in one click: teacher-confirmed grades, attendance and your comment, frozen as they were that day. Families read it in their portal and sign that they read it; you see who signed, remind the rest with a fresh link, and download the record.',
+        alt: 'A sending of progress reports, with each student’s family marked signed or waiting.',
+      },
       pickupList: {
         title: 'Contacts and the pickup list',
         text: 'Keep each child’s parents and emergency contacts, and print who may pick them up. Families check theirs in the portal, with numbers partly hidden.',

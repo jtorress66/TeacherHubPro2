@@ -306,6 +306,11 @@ export const demoFr: DemoMessages = {
         text: 'Demandez aux familles un oui ou un non : une sortie, des photos, ou l’utilisation des informations des élèves et des outils d’IA. Les familles signent dans leur portail en tapant leur nom ; vous voyez qui a répondu, relancez celles qui n’ont pas répondu et téléchargez le registre. Votre école peut aussi exiger un consentement avant que les liens des élèves s’ouvrent, ou avant que l’IA travaille sur leurs devoirs.',
         alt: 'Les réponses à une demande d’autorisation de photos, avec la réponse et la signature de chaque famille.',
       },
+      progressReports: {
+        title: 'Des bulletins de progrès signés par les familles',
+        text: 'Envoyez à chaque famille une copie du bulletin de son enfant en un clic : les notes que vous avez confirmées, les présences et votre commentaire, figés tels qu’ils étaient ce jour-là. Les familles le lisent dans leur portail et signent qu’elles l’ont lu ; vous voyez qui a signé, relancez les autres avec un nouveau lien et téléchargez le registre.',
+        alt: 'Un envoi de bulletins de progrès, avec la famille de chaque élève marquée signée ou en attente.',
+      },
       pickupList: {
         title: 'Contacts et liste de sortie',
         text: 'Gardez les parents et les contacts d’urgence de chaque élève, et imprimez qui peut venir le chercher. Les familles vérifient les leurs dans le portail, numéros en partie masqués.',

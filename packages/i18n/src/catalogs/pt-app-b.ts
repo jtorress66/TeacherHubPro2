@@ -1511,6 +1511,7 @@ export const ptAppB = {
     trial_already_over: 'O teste desta escola já terminou.',
     trial_ai_used_up:
       'Você já usou os 25 usos de IA do seu teste gratuito. Escolha um plano para continuar usando a IA. Todo o resto continua funcionando até o fim do teste.',
+    already_signed: 'Este relatório já está assinado.',
     school_still_open:
       'O teste ou o plano desta escola ainda está ativo, então ela não pode ser excluída assim.',
     name_mismatch: 'O nome não confere. Digite o nome da escola exatamente como aparece.',

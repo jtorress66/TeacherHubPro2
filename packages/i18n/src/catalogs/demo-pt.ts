@@ -304,6 +304,11 @@ export const demoPt: DemoMessages = {
         text: 'Peça às famílias um sim ou um não: um passeio, fotos, ou o uso das informações dos alunos e de ferramentas de IA. As famílias assinam no portal digitando o nome; você vê quem respondeu, lembra quem falta e baixa o registro. Sua escola também pode exigir o consentimento antes de os links dos alunos abrirem, ou antes de a IA trabalhar com as tarefas deles.',
         alt: 'As respostas a um pedido de uso de fotos, com a resposta e a assinatura de cada família.',
       },
+      progressReports: {
+        title: 'Relatórios de progresso que as famílias assinam',
+        text: 'Envie a cada família uma cópia do boletim do filho com um clique: as notas que você confirmou, a frequência e o seu comentário, como estavam naquele dia. As famílias leem no portal e assinam que leram; você vê quem assinou, lembra os demais com um novo link e baixa o registro.',
+        alt: 'Um envio de relatórios de progresso, com a família de cada aluno marcada como assinada ou aguardando.',
+      },
       pickupList: {
         title: 'Contatos e lista de saída',
         text: 'Guarde os pais e os contatos de emergência de cada aluno e imprima quem pode buscá-lo. As famílias conferem os seus no portal, com os números parcialmente ocultos.',

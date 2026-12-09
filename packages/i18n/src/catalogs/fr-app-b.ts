@@ -1537,6 +1537,7 @@ export const frAppB = {
     trial_already_over: "L'essai de cette école est déjà terminé.",
     trial_ai_used_up:
       "Vous avez utilisé les 25 utilisations de l'IA de votre essai gratuit. Choisissez un abonnement pour continuer à utiliser l'IA. Tout le reste fonctionne jusqu'à la fin de l'essai.",
+    already_signed: 'Ce bulletin est déjà signé.',
     school_still_open:
       "L'essai ou l'abonnement de cette école est encore en cours : elle ne peut pas être supprimée ainsi.",
     name_mismatch:

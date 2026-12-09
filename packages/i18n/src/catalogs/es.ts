@@ -5,6 +5,7 @@ import { schoolNewsEs } from './school-news-es.ts';
 import { lunchMenuEs } from './lunch-menu-es.ts';
 import { documentsEs } from './documents-es.ts';
 import { consentEs } from './consent-es.ts';
+import { progressEs } from './progress-es.ts';
 import { familyMessagesEs } from './family-messages-es.ts';
 import { admissionsEs } from './admissions-es.ts';
 import { contactsEs } from './contacts-es.ts';
@@ -20,6 +21,7 @@ export const es: Messages = {
   ...schoolNewsEs,
   ...documentsEs,
   ...consentEs,
+  ...progressEs,
   ...familyMessagesEs,
   ...admissionsEs,
   ...contactsEs,
@@ -2835,6 +2837,7 @@ export const es: Messages = {
     trial_already_over: 'La prueba de esta escuela ya terminó.',
     trial_ai_used_up:
       'Ya usó los 25 usos de IA de su prueba gratis. Elija un plan para seguir usando la IA. Todo lo demás sigue funcionando hasta que termine la prueba.',
+    already_signed: 'Este informe ya está firmado.',
     school_still_open:
       'La prueba o el plan de esta escuela sigue activo, así que no se puede borrar de esta forma.',
     name_mismatch: 'El nombre no coincide. Escriba el nombre de la escuela tal como aparece.',
