@@ -429,3 +429,29 @@ export async function waitingQuoteLead(stamp: string, locale: 'en' | 'es'): Prom
     await db.destroy();
   }
 }
+
+/**
+ * Test-only: frees a school name that earlier runs against the shared test database took (the
+ * /demo tour names its school the same every run), by adding each old school's id to its name.
+ */
+export async function freeSchoolName(name: string): Promise<void> {
+  const { schoolNameKey } = await import('@thp/domain');
+  const db = createDatabase(databaseUrl);
+  try {
+    const rows = await db
+      .selectFrom('schools')
+      .select(['id', 'name'])
+      .where('name_key', '=', schoolNameKey(name))
+      .execute();
+    for (const row of rows) {
+      const renamed = `${row.name} ${row.id}`;
+      await db
+        .updateTable('schools')
+        .set({ name: renamed, name_key: schoolNameKey(renamed) })
+        .where('id', '=', row.id)
+        .execute();
+    }
+  } finally {
+    await db.destroy();
+  }
+}

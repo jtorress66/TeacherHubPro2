@@ -99,3 +99,5 @@ export * from './fakes/outreach.ts';
 export * from './contracts/outreach.contract.ts';
 export * from './fakes/sources.ts';
 export * from './contracts/sources.contract.ts';
+export * from './fakes/school-names.ts';
+export * from './contracts/school-names.contract.ts';

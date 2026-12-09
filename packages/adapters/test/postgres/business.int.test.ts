@@ -47,6 +47,7 @@ const school = (id: string, createdAt: Date) =>
     .values({
       id,
       name: id,
+      name_key: id,
       plan_format: 'simple',
       ai_enabled: true,
       student_flags_enabled: true,

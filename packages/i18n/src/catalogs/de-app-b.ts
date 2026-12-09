@@ -1542,6 +1542,8 @@ export const deAppB = {
     trial_ai_used_up:
       'Sie haben die 25 KI-Nutzungen Ihrer kostenlosen Testphase aufgebraucht. Wählen Sie ein Abo, um die KI weiter zu nutzen. Alles andere funktioniert bis zum Ende der Testphase weiter.',
     already_signed: 'Dieser Bericht ist bereits unterschrieben.',
+    taken: 'Eine andere Schule verwendet diesen Namen bereits. Fügen Sie Ihren Ort hinzu, um sie zu unterscheiden.',
+    placeholder: 'Bitte geben Sie den richtigen Namen Ihrer Schule ein.',
     school_still_open:
       'Die Testphase oder das Abo dieser Schule läuft noch, daher kann sie so nicht gelöscht werden.',
     name_mismatch:

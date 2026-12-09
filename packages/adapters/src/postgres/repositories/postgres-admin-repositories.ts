@@ -201,6 +201,18 @@ export class PostgresPlatformStats implements PlatformStats {
     return rows.map((row) => row.id as SchoolId);
   }
 
+  async ownerEmails(): Promise<readonly { readonly schoolId: SchoolId; readonly email: string }[]> {
+    const rows = await this.db
+      .selectFrom('subscriptions')
+      .innerJoin('users', 'users.id', 'subscriptions.owner_id')
+      .select(['subscriptions.school_id', 'users.email'])
+      .distinctOn('subscriptions.school_id')
+      .orderBy('subscriptions.school_id')
+      .orderBy('subscriptions.created_at', 'desc')
+      .execute();
+    return rows.map((row) => ({ schoolId: row.school_id as SchoolId, email: row.email }));
+  }
+
   async counts(): Promise<PlatformCounts> {
     const byRole = await this.db
       .selectFrom('users')

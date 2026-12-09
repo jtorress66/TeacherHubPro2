@@ -10,6 +10,24 @@ export const uniqueEmail = (prefix = 'teacher') =>
 
 export const appPath = (locale: Locale) => new RegExp(`/${locale}/app$`);
 
+/** A school name no other test has used. */
+export const uniqueSchoolName = (prefix = 'Escuela') => `${prefix} ${randomUUID().slice(0, 8)}`;
+
+/** The screen every new account sees first: names the school, then the app opens. */
+export async function nameSchool(
+  page: Page,
+  locale: Locale,
+  name = uniqueSchoolName(),
+): Promise<string> {
+  const t = createTranslator(locale);
+  await expect(page).toHaveURL(new RegExp(`/${locale}/name-school$`));
+  const form = page.getByRole('form', { name: t('nameSchool.title') });
+  await form.getByLabel(t('nameSchool.name')).fill(name);
+  await form.getByRole('button', { name: t('nameSchool.save') }).click();
+  await expect(page).toHaveURL(appPath(locale));
+  return name;
+}
+
 /** Marks the welcome tour as seen, so its dialog does not cover the page in other tests. */
 export async function skipTour(page: Page): Promise<void> {
   await page
@@ -63,7 +81,7 @@ export async function signUp(
   await page.getByLabel(t('auth.password'), { exact: true }).fill(password);
   await page.getByLabel(t('auth.adultConfirm')).check();
   await page.getByRole('button', { name: t('auth.createAccount') }).click();
-  await expect(page).toHaveURL(appPath(locale));
+  await nameSchool(page, locale);
   if (confirm) {
     await confirmEmail(page, locale, email);
     await page.goto(`/${locale}/app`);
@@ -111,7 +129,9 @@ export async function continueWithGoogle(
   await page.getByLabel(t('localGoogle.email')).fill(email);
   await page.getByLabel(t('localGoogle.name')).fill(name);
   await page.getByRole('button', { name: t('localGoogle.continue') }).click();
-  await expect(page).toHaveURL(appPath(locale));
+  // A new account names its school first; a returning one goes straight in.
+  await expect(page).toHaveURL(new RegExp(`/${locale}/(app|name-school)$`));
+  if (page.url().endsWith('/name-school')) await nameSchool(page, locale);
 }
 
 /** Creates a class with Ana Zayas, Ben Acosta and Cara Morales; returns its page's path. */

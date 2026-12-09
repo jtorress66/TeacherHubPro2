@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { choosePlanFormat, signUp } from './helpers.ts';
+import { choosePlanFormat, signUp, uniqueSchoolName } from './helpers.ts';
 
 const schoolName = 'Colegio De La Inmaculada Concepción';
 
@@ -16,7 +16,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await signUp(page, locale);
     await page.goto(`/${locale}/app/settings`);
     const school = page.getByRole('region', { name: t('settings.school') });
-    await school.getByLabel(t('settings.schoolName')).fill(schoolName);
+    // School names are one of a kind, so each run adds its own town.
+    await school.getByLabel(t('settings.schoolName')).fill(uniqueSchoolName(schoolName));
     await school.getByLabel(t('settings.address')).fill('P.O. Box 3400, Manatí, Puerto Rico 00674');
     await school.getByLabel(t('settings.phone')).fill('(787) 854-2079');
     await expect(school.getByLabel(t('settings.planFormat'))).toHaveValue('classic');

@@ -5,6 +5,7 @@ import { lunchMenuEn } from './lunch-menu-en.ts';
 import { documentsEn } from './documents-en.ts';
 import { consentEn } from './consent-en.ts';
 import { progressEn } from './progress-en.ts';
+import { nameSchoolEn } from './name-school-en.ts';
 import { familyMessagesEn } from './family-messages-en.ts';
 import { admissionsEn } from './admissions-en.ts';
 import { contactsEn } from './contacts-en.ts';
@@ -21,6 +22,7 @@ export const en = {
   ...documentsEn,
   ...consentEn,
   ...progressEn,
+  ...nameSchoolEn,
   ...familyMessagesEn,
   ...admissionsEn,
   ...contactsEn,
@@ -2803,6 +2805,8 @@ export const en = {
     trial_ai_used_up:
       "You've used the 25 AI uses in your free trial. Choose a plan to keep using AI. Everything else keeps working until your trial ends.",
     already_signed: 'This report is already signed.',
+    taken: 'Another school already uses this name. Add your town or city to tell them apart.',
+    placeholder: "Please type your school's real name.",
     school_still_open:
       "This school's trial or plan is still running, so it can't be deleted this way.",
     name_mismatch: 'The name does not match. Type the school’s name exactly as shown.',

@@ -1,15 +1,17 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { appPath, logIn, password, signUp } from './helpers.ts';
+import { appPath, logIn, password, signUp, uniqueSchoolName } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
 
   test.describe(`accounts (${locale})`, () => {
-    test('a teacher signs up and gets their own school on a 7-day free trial', async ({ page }) => {
+    test('a teacher signs up, names their school, and gets a 7-day free trial', async ({
+      page,
+    }) => {
       await signUp(page, locale);
 
-      await expect(page.getByTestId('school-name')).toHaveText(t('defaults.schoolName'));
+      await expect(page.getByTestId('school-name')).toHaveText(/^Escuela /u);
       await expect(page.getByTestId('plan-badge')).toHaveText(
         t('dashboard.trialDaysLeft', { days: 7 }),
       );
@@ -72,7 +74,8 @@ test('settings save the school name and a new language switches the app to it', 
   await signUp(page, 'en');
   await page.getByRole('link', { name: en('nav.settings') }).click();
 
-  await page.getByLabel(en('settings.schoolName')).fill('Escuela Luz');
+  const renamed = uniqueSchoolName('Escuela Luz');
+  await page.getByLabel(en('settings.schoolName')).fill(renamed);
   await page
     .getByRole('region', { name: en('settings.school') })
     .getByRole('button', { name: en('settings.save') })
@@ -88,5 +91,5 @@ test('settings save the school name and a new language switches the app to it', 
     .click();
   await expect(page).toHaveURL(/\/es\/app\/settings$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(es('settings.title'));
-  await expect(page.getByTestId('school-name')).toHaveText('Escuela Luz');
+  await expect(page.getByTestId('school-name')).toHaveText(renamed);
 });

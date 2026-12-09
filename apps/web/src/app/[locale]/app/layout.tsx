@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { hasConfirmedEmail, isAdminOf } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
@@ -20,6 +21,8 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
   // Open after a plan ends too, for the plans page, Settings (download or delete) and logging out.
   const { user, school, access } = await requireUser(locale, { needsAccess: false });
   const app = getAppContainer();
+  // A new school is named before anything else (not once its plan has ended: billing comes first).
+  if (access.hasAccess && (await app.nameSchool.isNeeded(user))) redirect(`/${locale}/name-school`);
   const readyPrep = await app.countReadyPrepBatches.execute({ actor: user });
   const unreadMessages = await app.countUnreadFamilyMessages.execute({ actor: user });
   const newApplications = await app.countNewApplications.execute({ actor: user });

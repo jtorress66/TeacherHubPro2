@@ -65,6 +65,7 @@ import {
   returnedFormRepositoryContract,
   consentRepositoryContract,
   progressReportRepositoryContract,
+  schoolNamesContract,
   returnedFormsParentDocument,
   familyMessageRepositoryContract,
   admissionSettingsRepositoryContract,
@@ -220,6 +221,16 @@ withParents(parentsFor.ltiRosters, () => {
     studentLinks: repos.ltiStudentLinks,
     students: repos.students,
   }));
+});
+
+withParents(parentsFor.none, () => {
+  schoolNamesContract('PostgresSchoolNames', () =>
+    Promise.resolve({
+      names: repos.schoolNames,
+      schools: repos.schools,
+      sampleSchools: repos.sampleSchools,
+    }),
+  );
 });
 
 withParents(parentsFor.none, () => {

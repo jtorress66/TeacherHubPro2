@@ -59,6 +59,11 @@ export interface PlatformStats {
    * in it is never closed.
    */
   closedSchoolIds(now: Date): Promise<readonly SchoolId[]>;
+  /**
+   * The email of the person who started each school's trial or plan (its subscription's owner),
+   * so schools with similar names can be told apart. Schools without a subscription are left out.
+   */
+  ownerEmails(): Promise<readonly { readonly schoolId: SchoolId; readonly email: string }[]>;
 }
 
 /** One-time set-password links, stored as hashes. */

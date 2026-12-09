@@ -226,6 +226,25 @@ export function adminContract(name: string, make: () => AdminSetup): void {
     });
   });
 
+  describe(`${name} (PlatformStats: owner emails)`, () => {
+    it("gives the email of whoever started each school's trial, leaving out schools without one", async () => {
+      const setup = make();
+      const { ana } = await seed(setup);
+      await setup.subscriptions.save(
+        aSubscription({
+          id: 'adm-sub-owner' as SubscriptionId,
+          schoolId: schoolA,
+          ownerId: ana.id,
+          now: new Date('2026-09-01T00:00:00Z'),
+        }),
+      );
+
+      expect(await setup.platformStats.ownerEmails()).toEqual([
+        { schoolId: schoolA, email: 'ana@alpha.edu' },
+      ]);
+    });
+  });
+
   describe(`${name} (PasswordTokenRepository)`, () => {
     it('finds a link by its hash, and keeps only the newest one usable', async () => {
       const setup = make();
