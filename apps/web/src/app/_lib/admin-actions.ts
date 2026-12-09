@@ -182,6 +182,34 @@ export async function extendTrialAction(
   return next(state, { notice: 'trialExtended' });
 }
 
+/** The owner ends a school's running trial at once; more trial days undo it. */
+export async function endTrialAction(
+  state: AdminFormState,
+  data: FormData,
+): Promise<AdminFormState> {
+  const { locale, actor } = await actorOf(data);
+  const schoolId = text(data, 'schoolId') as SchoolId;
+  const ended = await getAppContainer().endSchoolTrial.execute({ actor, schoolId });
+  if (!ended.ok) return rejectedForm(ended.error, locale, data);
+  revalidatePath(`/${locale}/app/super-admin/schools/${schoolId}`);
+  return next(state, { notice: 'trialEndedNow' });
+}
+
+/** The owner deletes a school whose trial or plan has ended, with all its data, at once. */
+export async function eraseSchoolAction(
+  _state: AdminFormState,
+  data: FormData,
+): Promise<AdminFormState> {
+  const { locale, actor } = await actorOf(data);
+  const erased = await getAppContainer().eraseEndedSchool.execute({
+    actor,
+    schoolId: text(data, 'schoolId') as SchoolId,
+    typedName: text(data, 'schoolName'),
+  });
+  if (!erased.ok) return rejectedForm(erased.error, locale, data);
+  redirect(`/${locale}/app/super-admin/schools?erased=1`);
+}
+
 export async function createUserAction(
   state: AdminFormState,
   data: FormData,

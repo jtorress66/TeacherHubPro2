@@ -1515,6 +1515,9 @@ export const itAppB = {
       'Le famiglie di questi studenti non hanno dato il permesso per l’IA. Può farlo a mano.',
     plan_ended:
       "Questa pagina non è disponibile al momento. La preghiamo di contattare l'insegnante.",
+    trial_already_over: 'La prova di questa scuola è già terminata.',
+    school_still_open:
+      'La prova o il piano di questa scuola è ancora attivo, quindi non può essere eliminata in questo modo.',
     name_mismatch: 'Il nome non corrisponde. Scrivi il nome della scuola esattamente come appare.',
     ai_off_for_school:
       'La tua scuola ha spento le funzioni dell’IA. Se ti servono, chiedi all’amministratore della scuola.',

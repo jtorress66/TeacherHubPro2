@@ -1,4 +1,4 @@
-import type { Kysely } from 'kysely';
+import { sql, type Kysely } from 'kysely';
 import {
   emailDomain,
   isWithinDomain,
@@ -176,6 +176,29 @@ export class PostgresPlatformStats implements PlatformStats {
       .groupBy('school_id')
       .execute();
     return new Map(rows.map((row) => [row.school_id, Number(row.count)]));
+  }
+
+  /** Mirrors the domain's `hasAccess` on each school's newest subscription. */
+  async closedSchoolIds(now: Date): Promise<readonly SchoolId[]> {
+    const { rows } = await sql<{ id: string }>`
+      SELECT s.id FROM schools s
+      WHERE NOT EXISTS (
+        SELECT 1 FROM users u WHERE u.school_id = s.id AND u.role = 'super_admin'
+      )
+      AND NOT EXISTS (
+        SELECT 1 FROM (
+          SELECT DISTINCT ON (school_id) school_id, status, trial_ends_at
+          FROM subscriptions
+          ORDER BY school_id, created_at DESC, id DESC
+        ) newest
+        WHERE newest.school_id = s.id
+          AND (
+            newest.status IN ('active', 'past_due')
+            OR (newest.status = 'trialing' AND newest.trial_ends_at > ${now})
+          )
+      )
+    `.execute(this.db);
+    return rows.map((row) => row.id as SchoolId);
   }
 
   async counts(): Promise<PlatformCounts> {

@@ -318,6 +318,8 @@ export const en = {
     action_school_ai_turned_on: 'Turned AI features on for the school',
     action_school_student_flags_turned_off: 'Turned off student flags and insights',
     action_school_trial_extended: "Extended the school's free trial",
+    action_school_trial_ended: 'Ended the free trial',
+    action_school_erased: 'Deleted a school and all its data',
     action_curriculum_uploaded: 'Added a curriculum guide',
     action_curriculum_removed: 'Removed a curriculum guide',
     action_school_student_flags_turned_on: 'Turned on student flags and insights',
@@ -394,6 +396,22 @@ export const en = {
     trialDays: 'Days to add',
     extendTrial: 'Extend trial',
     trialExtended: 'Trial extended.',
+    endTrial: 'End trial now',
+    endTrialConfirm:
+      "End this school's trial now? Its teachers, students and families lose access at once.",
+    endTrialHint:
+      'Ends the free trial right away, for example to check what a school sees afterwards. To undo it, extend the trial.',
+    trialEndedNow: 'The trial has ended.',
+    eraseHeading: 'Delete school and all its data',
+    eraseIntro:
+      "This school's trial or plan has ended. Deleting it removes everything in it right away: accounts, classes, students, grades, files and links. It cannot be undone.",
+    eraseButton: 'Delete school and all its data',
+    erased: 'The school and all its data were deleted.',
+    schoolFilter: 'Show',
+    filterAll: 'All schools',
+    filterClosed: 'Trial or plan ended',
+    noSchoolsHere: 'No schools here.',
+    ownerOnlyControls: "Only the app owner can change this school's trial or delete the school.",
     title: 'Super admin',
     overview: 'Overview',
     schools: 'Schools',
@@ -2772,6 +2790,9 @@ export const en = {
     no_ai_permission:
       'No family permission for AI use for these students. You can still do this by hand.',
     plan_ended: "This page isn't available right now. Please contact the teacher.",
+    trial_already_over: "This school's trial has already ended.",
+    school_still_open:
+      "This school's trial or plan is still running, so it can't be deleted this way.",
     name_mismatch: 'The name does not match. Type the school’s name exactly as shown.',
     ai_off_for_school:
       'Your school has turned off AI features. Ask your school admin if you need them.',

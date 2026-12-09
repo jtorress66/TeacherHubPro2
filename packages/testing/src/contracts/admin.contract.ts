@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  activateSubscription,
   issuePasswordToken,
   type ClassId,
   type StudentId,
   type LessonPlanId,
   type PasswordTokenId,
   type SchoolId,
+  type SubscriptionId,
   type UserId,
 } from '@thp/domain';
 import type {
@@ -181,6 +183,46 @@ export function adminContract(name: string, make: () => AdminSetup): void {
           { schoolId: schoolB, users: 1, classes: 0, students: 0 },
         ]),
       );
+    });
+  });
+
+  describe(`${name} (PlatformStats: closed schools)`, () => {
+    it('finds the schools whose trial or plan has ended, never one with a super admin', async () => {
+      const setup = make();
+      const { ana } = await seed(setup);
+      const schoolC = 'adm-school-c' as SchoolId;
+      const schoolD = 'adm-school-d' as SchoolId;
+      await setup.schools.save(aSchool({ id: schoolC, name: 'Gamma School' }));
+      await setup.schools.save(aSchool({ id: schoolD, name: 'Delta School' }));
+      const start = new Date('2026-09-01T00:00:00Z');
+      // Alpha: a 7-day trial. Beta: no subscription, but a super admin. Gamma: nothing.
+      await setup.subscriptions.save(
+        aSubscription({
+          id: 'adm-sub-a' as SubscriptionId,
+          schoolId: schoolA,
+          ownerId: ana.id,
+          now: start,
+        }),
+      );
+      // Delta: an old trial, then a paid plan running to December.
+      const oldTrial = aSubscription({
+        id: 'adm-sub-d1' as SubscriptionId,
+        schoolId: schoolD,
+        ownerId: ana.id,
+        now: start,
+      });
+      await setup.subscriptions.save(oldTrial);
+      const paid = activateSubscription(
+        { ...oldTrial, id: 'adm-sub-d2' as SubscriptionId },
+        { currentPeriodEnd: new Date('2026-12-01T00:00:00Z') },
+      );
+      if (!paid.ok) throw new Error('could not pay');
+      await setup.subscriptions.save(paid.value);
+
+      const closedOn = async (date: string) =>
+        [...(await setup.platformStats.closedSchoolIds(new Date(date)))].sort();
+      expect(await closedOn('2026-09-03T00:00:00Z')).toEqual([schoolC]);
+      expect(await closedOn('2026-09-09T00:00:00Z')).toEqual([schoolA, schoolC]);
     });
   });
 

@@ -323,6 +323,8 @@ export const es: Messages = {
     action_school_ai_turned_on: 'Encendió las funciones de IA para la escuela',
     action_school_student_flags_turned_off: 'Apagó los avisos y la información sobre estudiantes',
     action_school_trial_extended: 'Extendió la prueba gratis de la escuela',
+    action_school_trial_ended: 'Terminó la prueba gratis',
+    action_school_erased: 'Borró una escuela y todos sus datos',
     action_curriculum_uploaded: 'Añadió una guía curricular',
     action_curriculum_removed: 'Quitó una guía curricular',
     action_school_student_flags_turned_on: 'Encendió los avisos y la información sobre estudiantes',
@@ -400,6 +402,23 @@ export const es: Messages = {
     trialDays: 'Días que añadir',
     extendTrial: 'Extender prueba',
     trialExtended: 'Prueba extendida.',
+    endTrial: 'Terminar la prueba ahora',
+    endTrialConfirm:
+      '¿Terminar ahora la prueba de esta escuela? Sus maestros, estudiantes y familias perderán el acceso de inmediato.',
+    endTrialHint:
+      'Termina la prueba gratis de inmediato, por ejemplo para ver lo que ve una escuela después. Para deshacerlo, extienda la prueba.',
+    trialEndedNow: 'La prueba terminó.',
+    eraseHeading: 'Borrar la escuela y todos sus datos',
+    eraseIntro:
+      'La prueba o el plan de esta escuela terminó. Al borrarla se elimina todo de inmediato: cuentas, clases, estudiantes, notas, archivos y enlaces. No se puede deshacer.',
+    eraseButton: 'Borrar la escuela y todos sus datos',
+    erased: 'La escuela y todos sus datos se borraron.',
+    schoolFilter: 'Mostrar',
+    filterAll: 'Todas las escuelas',
+    filterClosed: 'Prueba o plan terminado',
+    noSchoolsHere: 'No hay escuelas aquí.',
+    ownerOnlyControls:
+      'Solo el dueño de la aplicación puede cambiar la prueba de esta escuela o borrarla.',
     title: 'Superadministración',
     overview: 'Resumen',
     schools: 'Escuelas',
@@ -2806,6 +2825,9 @@ export const es: Messages = {
     no_ai_permission:
       'Las familias de estos estudiantes no han dado permiso para usar IA. Puede hacerlo a mano.',
     plan_ended: 'Esta página no está disponible en este momento. Comuníquese con el maestro.',
+    trial_already_over: 'La prueba de esta escuela ya terminó.',
+    school_still_open:
+      'La prueba o el plan de esta escuela sigue activo, así que no se puede borrar de esta forma.',
     name_mismatch: 'El nombre no coincide. Escriba el nombre de la escuela tal como aparece.',
     ai_off_for_school:
       'Su escuela ha apagado las funciones de IA. Si las necesita, pregunte al administrador de su escuela.',

@@ -300,6 +300,8 @@ export const itAppA = {
     action_school_ai_turned_on: 'Ha acceso le funzioni dell’IA per la scuola',
     action_school_student_flags_turned_off: 'Ha spento avvisi e analisi sugli studenti',
     action_school_trial_extended: 'Ha esteso la prova gratuita della scuola',
+    action_school_trial_ended: 'Ha terminato la prova gratuita',
+    action_school_erased: 'Ha eliminato una scuola e tutti i suoi dati',
     action_curriculum_uploaded: 'Ha aggiunto una guida al curricolo',
     action_curriculum_removed: 'Ha rimosso una guida al curricolo',
     action_school_student_flags_turned_on: 'Ha acceso avvisi e analisi sugli studenti',
@@ -379,6 +381,23 @@ export const itAppA = {
     trialDays: 'Giorni da aggiungere',
     extendTrial: 'Estendi prova',
     trialExtended: 'Prova estesa.',
+    endTrial: 'Termina la prova ora',
+    endTrialConfirm:
+      "Terminare ora la prova di questa scuola? I suoi insegnanti, studenti e famiglie perdono subito l'accesso.",
+    endTrialHint:
+      'Termina subito la prova gratuita, ad esempio per verificare cosa vede una scuola dopo. Per annullare, estenda la prova.',
+    trialEndedNow: 'La prova è terminata.',
+    eraseHeading: 'Elimina la scuola e tutti i suoi dati',
+    eraseIntro:
+      'La prova o il piano di questa scuola è terminato. Eliminarla cancella subito tutto: account, classi, studenti, voti, file e link. Non si può annullare.',
+    eraseButton: 'Elimina la scuola e tutti i suoi dati',
+    erased: 'La scuola e tutti i suoi dati sono stati eliminati.',
+    schoolFilter: 'Mostra',
+    filterAll: 'Tutte le scuole',
+    filterClosed: 'Prova o piano terminato',
+    noSchoolsHere: 'Nessuna scuola qui.',
+    ownerOnlyControls:
+      "Solo il proprietario dell'app può modificare la prova di questa scuola o eliminarla.",
     title: 'Super amministratore',
     overview: 'Panoramica',
     schools: 'Scuole',

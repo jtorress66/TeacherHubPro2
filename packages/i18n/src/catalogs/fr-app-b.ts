@@ -1534,6 +1534,9 @@ export const frAppB = {
     no_ai_permission:
       'Les familles de ces élèves n’ont pas autorisé l’IA. Vous pouvez le faire à la main.',
     plan_ended: "Cette page n'est pas disponible pour le moment. Veuillez contacter l'enseignant.",
+    trial_already_over: "L'essai de cette école est déjà terminé.",
+    school_still_open:
+      "L'essai ou l'abonnement de cette école est encore en cours : elle ne peut pas être supprimée ainsi.",
     name_mismatch:
       'Le nom ne correspond pas. Saisissez le nom de l’école exactement comme il est affiché.',
     ai_off_for_school:

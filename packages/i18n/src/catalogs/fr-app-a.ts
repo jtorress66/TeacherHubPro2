@@ -299,6 +299,8 @@ export const frAppA = {
     action_school_ai_turned_on: 'A activé les fonctions d’IA pour l’école',
     action_school_student_flags_turned_off: 'A désactivé les alertes et analyses sur les élèves',
     action_school_trial_extended: "A prolongé l'essai gratuit de l'école",
+    action_school_trial_ended: "A terminé l'essai gratuit",
+    action_school_erased: 'A supprimé une école et toutes ses données',
     action_curriculum_uploaded: 'A ajouté un guide de programme',
     action_curriculum_removed: 'A retiré un guide de programme',
     action_school_student_flags_turned_on: 'A activé les alertes et analyses sur les élèves',
@@ -378,6 +380,23 @@ export const frAppA = {
     trialDays: 'Jours à ajouter',
     extendTrial: "Prolonger l'essai",
     trialExtended: 'Essai prolongé.',
+    endTrial: "Terminer l'essai maintenant",
+    endTrialConfirm:
+      "Terminer maintenant l'essai de cette école ? Ses enseignants, élèves et familles perdent l'accès immédiatement.",
+    endTrialHint:
+      "Termine l'essai gratuit tout de suite, par exemple pour voir ce qu'une école voit ensuite. Pour l'annuler, prolongez l'essai.",
+    trialEndedNow: "L'essai est terminé.",
+    eraseHeading: "Supprimer l'école et toutes ses données",
+    eraseIntro:
+      "L'essai ou l'abonnement de cette école est terminé. La supprimer efface tout immédiatement : comptes, classes, élèves, notes, fichiers et liens. C'est irréversible.",
+    eraseButton: "Supprimer l'école et toutes ses données",
+    erased: "L'école et toutes ses données ont été supprimées.",
+    schoolFilter: 'Afficher',
+    filterAll: 'Toutes les écoles',
+    filterClosed: 'Essai ou abonnement terminé',
+    noSchoolsHere: 'Aucune école ici.',
+    ownerOnlyControls:
+      "Seul le propriétaire de l'application peut modifier l'essai de cette école ou la supprimer.",
     title: 'Super administrateur',
     overview: "Vue d'ensemble",
     schools: 'Écoles',

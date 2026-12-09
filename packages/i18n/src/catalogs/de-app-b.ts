@@ -1538,6 +1538,9 @@ export const deAppB = {
     no_ai_permission:
       'Die Familien dieser Kinder haben der KI-Nutzung nicht zugestimmt. Sie können es von Hand erledigen.',
     plan_ended: 'Diese Seite ist derzeit nicht verfügbar. Bitte wenden Sie sich an die Lehrkraft.',
+    trial_already_over: 'Die Testphase dieser Schule ist bereits beendet.',
+    school_still_open:
+      'Die Testphase oder das Abo dieser Schule läuft noch, daher kann sie so nicht gelöscht werden.',
     name_mismatch:
       'Der Name stimmt nicht überein. Geben Sie den Namen der Schule genau wie angezeigt ein.',
     ai_off_for_school:

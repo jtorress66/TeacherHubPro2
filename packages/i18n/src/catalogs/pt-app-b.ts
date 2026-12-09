@@ -1508,6 +1508,9 @@ export const ptAppB = {
     no_ai_permission:
       'As famílias destes alunos não deram permissão para usar IA. Você ainda pode fazer isso à mão.',
     plan_ended: 'Esta página não está disponível no momento. Entre em contato com o professor.',
+    trial_already_over: 'O teste desta escola já terminou.',
+    school_still_open:
+      'O teste ou o plano desta escola ainda está ativo, então ela não pode ser excluída assim.',
     name_mismatch: 'O nome não confere. Digite o nome da escola exatamente como aparece.',
     ai_off_for_school:
       'A sua escola desligou as funções de IA. Se precisar delas, fale com o administrador da escola.',

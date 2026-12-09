@@ -300,6 +300,8 @@ export const deAppA = {
     action_school_student_flags_turned_off:
       'Hat Hinweise und Einschätzungen zu Schülern ausgeschaltet',
     action_school_trial_extended: 'Hat die kostenlose Testphase der Schule verlängert',
+    action_school_trial_ended: 'Hat die kostenlose Testphase beendet',
+    action_school_erased: 'Hat eine Schule und alle ihre Daten gelöscht',
     action_curriculum_uploaded: 'Hat einen Lehrplan hinzugefügt',
     action_curriculum_removed: 'Hat einen Lehrplan entfernt',
     action_school_student_flags_turned_on:
@@ -380,6 +382,23 @@ export const deAppA = {
     trialDays: 'Tage hinzufügen',
     extendTrial: 'Testphase verlängern',
     trialExtended: 'Testphase verlängert.',
+    endTrial: 'Testphase jetzt beenden',
+    endTrialConfirm:
+      'Die Testphase dieser Schule jetzt beenden? Ihre Lehrkräfte, Schülerinnen und Schüler sowie Familien verlieren sofort den Zugang.',
+    endTrialHint:
+      'Beendet die kostenlose Testphase sofort, zum Beispiel um zu prüfen, was eine Schule danach sieht. Zum Rückgängigmachen verlängern Sie die Testphase.',
+    trialEndedNow: 'Die Testphase ist beendet.',
+    eraseHeading: 'Schule und alle ihre Daten löschen',
+    eraseIntro:
+      'Die Testphase oder das Abo dieser Schule ist beendet. Beim Löschen wird sofort alles entfernt: Konten, Klassen, Schülerinnen und Schüler, Noten, Dateien und Links. Das kann nicht rückgängig gemacht werden.',
+    eraseButton: 'Schule und alle ihre Daten löschen',
+    erased: 'Die Schule und alle ihre Daten wurden gelöscht.',
+    schoolFilter: 'Anzeigen',
+    filterAll: 'Alle Schulen',
+    filterClosed: 'Testphase oder Abo beendet',
+    noSchoolsHere: 'Hier gibt es keine Schulen.',
+    ownerOnlyControls:
+      'Nur der Inhaber der App kann die Testphase dieser Schule ändern oder die Schule löschen.',
     title: 'Super-Admin',
     overview: 'Überblick',
     schools: 'Schulen',

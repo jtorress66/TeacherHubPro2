@@ -13,6 +13,7 @@ import {
   cancelSubscription,
   expireTrial,
   extendTrial,
+  endTrialNow,
   grantTrialDays,
   hasAccess,
   markPastDue,
@@ -341,5 +342,21 @@ describe('grantTrialDays', () => {
     expect(errorOf(grantTrialDays(active(), 30, now))).toMatchObject({
       code: 'invalid_transition',
     });
+  });
+});
+
+describe('endTrialNow', () => {
+  it('ends a running trial at once, so access stops now', () => {
+    const later = new Date(now.getTime() + 2 * day);
+    const ended = valueOf(endTrialNow(trialing(), later));
+
+    expect(ended).toMatchObject({ status: 'trialing', trialEndsAt: later });
+    expect(hasAccess(ended, later)).toBe(false);
+  });
+
+  it('leaves a trial that has already ended, and a paid subscription, alone', () => {
+    const over = new Date(now.getTime() + 8 * day);
+    expect(errorOf(endTrialNow(trialing(), over))).toEqual({ code: 'trial_already_over' });
+    expect(errorOf(endTrialNow(active(), now))).toMatchObject({ code: 'invalid_transition' });
   });
 });

@@ -41,7 +41,7 @@ import type {
   UserRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
-import { requireSuperAdmin } from './admin-access.ts';
+import { requireOwner, requireSuperAdmin } from './admin-access.ts';
 import { PasswordLinks, type PasswordLinkDeps } from './passwords.ts';
 
 const recentUserCount = 5;
@@ -58,12 +58,15 @@ export interface SchoolRow {
   readonly counts: SchoolCounts;
   /** Set for a visitor's sample school, so the super admin can tell it apart. */
   readonly sample: SampleSchool | null;
+  /** The school's trial or plan has ended, so everything in it is closed. */
+  readonly closed: boolean;
 }
 
 const rowsOf = (
   schools: readonly School[],
   counts: PlatformCounts,
   samples: readonly SampleSchool[],
+  closed: readonly SchoolId[],
 ): SchoolRow[] =>
   schools.map((school) => ({
     school,
@@ -74,9 +77,11 @@ const rowsOf = (
       classes: 0,
       students: 0,
     },
+    closed: closed.includes(school.id),
   }));
 
 interface Directory {
+  readonly clock: Clock;
   readonly sampleSchools: SampleSchoolRepository;
   readonly schoolDirectory: SchoolDirectory;
   readonly userDirectory: UserDirectory;
@@ -89,13 +94,14 @@ export class GetPlatformOverview {
   async execute(input: { actor: User }): Promise<Result<PlatformOverview, UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
-    const [counts, recentUsers, schools, samples] = await Promise.all([
+    const [counts, recentUsers, schools, samples, closed] = await Promise.all([
       this.deps.platformStats.counts(),
       this.deps.userDirectory.search({ limit: recentUserCount }),
       this.deps.schoolDirectory.listAll(),
       this.deps.sampleSchools.list(),
+      this.deps.platformStats.closedSchoolIds(this.deps.clock.now()),
     ]);
-    return ok({ counts, recentUsers, schools: rowsOf(schools, counts, samples) });
+    return ok({ counts, recentUsers, schools: rowsOf(schools, counts, samples, closed) });
   }
 }
 
@@ -105,12 +111,13 @@ export class ListSchools {
   async execute(input: { actor: User }): Promise<Result<readonly SchoolRow[], UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
-    const [schools, counts, samples] = await Promise.all([
+    const [schools, counts, samples, closed] = await Promise.all([
       this.deps.schoolDirectory.listAll(),
       this.deps.platformStats.counts(),
       this.deps.sampleSchools.list(),
+      this.deps.platformStats.closedSchoolIds(this.deps.clock.now()),
     ]);
-    return ok(rowsOf(schools, counts, samples));
+    return ok(rowsOf(schools, counts, samples, closed));
   }
 }
 
@@ -153,11 +160,23 @@ export class UpdateSchool {
 }
 
 /** Only a school nobody belongs to can be deleted. */
+/** The owner deletes a school no one and nothing belongs to any more. */
 export class DeleteSchool {
-  constructor(private readonly deps: { readonly schoolDirectory: SchoolDirectory }) {}
+  constructor(
+    private readonly deps: {
+      readonly schoolDirectory: SchoolDirectory;
+      /** The platform owner's address (OWNER_EMAIL): only the owner deletes schools. */
+      readonly ownerEmail: string | null;
+    },
+  ) {}
+
+  /** Whether the person may delete schools: the owner only. */
+  isOpenTo(actor: User): boolean {
+    return requireOwner(actor, this.deps.ownerEmail).ok;
+  }
 
   async execute(input: { actor: User; schoolId: SchoolId }): Promise<Result<true, UseCaseError>> {
-    const allowed = requireSuperAdmin(input.actor);
+    const allowed = requireOwner(input.actor, this.deps.ownerEmail);
     if (!allowed.ok) return allowed;
     const deleted = await this.deps.schoolDirectory.delete(input.schoolId);
     if (deleted === 'deleted') return ok(true);

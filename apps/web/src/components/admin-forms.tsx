@@ -9,6 +9,8 @@ import {
   createUserAction,
   deleteSchoolAction,
   deleteUserAction,
+  endTrialAction,
+  eraseSchoolAction,
   extendTrialAction,
   importSchoolStudentsAction,
   importTeachersAction,
@@ -274,6 +276,58 @@ export function TrialForm(props: { readonly locale: Locale; readonly schoolId: s
         required
       />
       <Submit label={t('superAdmin.extendTrial')} />
+    </form>
+  );
+}
+
+/** The owner ends a school's running trial at once, after a confirmation. */
+export function EndTrialForm(props: { readonly locale: Locale; readonly schoolId: string }) {
+  const t = createTranslator(props.locale);
+  const [state, action] = useActionState(endTrialAction, initial);
+  return (
+    <form
+      action={action}
+      className="stack"
+      aria-label={t('superAdmin.endTrial')}
+      onSubmit={(event) => {
+        if (!window.confirm(t('superAdmin.endTrialConfirm'))) event.preventDefault();
+      }}
+    >
+      <Hidden values={{ locale: props.locale, schoolId: props.schoolId }} />
+      <p className="hint">{t('superAdmin.endTrialHint')}</p>
+      <FormAlert message={alertOf(state)} />
+      <Notice
+        message={state.notice === 'trialEndedNow' ? t('superAdmin.trialEndedNow') : undefined}
+      />
+      <p>
+        <Submit label={t('superAdmin.endTrial')} tone="danger" />
+      </p>
+    </form>
+  );
+}
+
+/** The owner deletes a school whose trial or plan has ended, typing its name to confirm. */
+export function EraseSchoolForm(props: {
+  readonly locale: Locale;
+  readonly schoolId: string;
+  readonly schoolName: string;
+}) {
+  const t = createTranslator(props.locale);
+  const [state, action] = useActionState(eraseSchoolAction, initial);
+  return (
+    <form action={action} className="stack" noValidate aria-label={t('superAdmin.eraseHeading')}>
+      <Hidden values={{ locale: props.locale, schoolId: props.schoolId }} />
+      <p>{t('superAdmin.eraseIntro')}</p>
+      <FormAlert message={alertOf(state, ['schoolName'])} />
+      <Field
+        id="erase-school-name"
+        name="schoolName"
+        label={t('schoolDeletion.confirmLabel', { school: props.schoolName })}
+        autoComplete="off"
+        error={state.errors?.schoolName}
+        required
+      />
+      <Submit label={t('superAdmin.eraseButton')} tone="danger" />
     </form>
   );
 }

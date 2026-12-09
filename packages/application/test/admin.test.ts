@@ -32,7 +32,7 @@ import {
 } from '../src/index.ts';
 import { valueOf } from './classroom.ts';
 import { sampleNews, sampleText } from './sample-text.ts';
-import { makeWorld, signedUp, type World, noBrowser } from './world.ts';
+import { advanceDays, makeWorld, signedUp, type World, noBrowser } from './world.ts';
 
 /** The world with the admin ports, and a setup key. */
 function adminWorld(setupKey: string | null = 'right-key') {
@@ -196,6 +196,19 @@ describe('Super admin: schools and users', () => {
     );
   });
 
+  it('marks the schools whose trial or plan has ended, never a super admin’s own', async () => {
+    const world = adminWorld();
+    const { root, school } = await schoolWithStaff(world);
+    const closed = async () =>
+      valueOf(await new ListSchools(world).execute({ actor: root }))
+        .filter((row) => row.closed)
+        .map((row) => row.school.id);
+
+    expect(await closed()).toEqual([]);
+    advanceDays(world, 8);
+    expect(await closed()).toEqual([school.id]);
+  });
+
   it('lists schools with counts, the overview, users across schools, and a school’s classes', async () => {
     const world = adminWorld();
     const { root, school, teacher } = await schoolWithStaff(world);
@@ -239,6 +252,11 @@ describe('Super admin: schools and users', () => {
     });
     const empty = valueOf(
       await new CreateSchool(world).execute({ actor: root, details: { name: 'Empty' } }),
+    );
+    // Only the platform owner deletes schools; another super admin may not.
+    const partner = { ...root, email: 'partner@platform.edu' as User['email'] };
+    expect(await new DeleteSchool(world).execute({ actor: partner, schoolId: empty.id })).toEqual(
+      forbidden,
     );
     valueOf(await new DeleteSchool(world).execute({ actor: root, schoolId: empty.id }));
     expect(await world.schools.findById(empty.id)).toBeNull();

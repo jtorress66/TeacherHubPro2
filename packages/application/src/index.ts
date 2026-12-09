@@ -651,7 +651,13 @@ export {
   type LtiGradeTarget,
 } from './lti/lti-grades.ts';
 export { ExportSchoolData, type SchoolExport } from './admin/school-export.ts';
-export { ExtendSchoolTrial, GetSchoolTrial, type SchoolTrial } from './admin/school-trial.ts';
+export {
+  EndSchoolTrial,
+  ExtendSchoolTrial,
+  GetSchoolTrial,
+  type SchoolTrial,
+} from './admin/school-trial.ts';
+export { EraseEndedSchool } from './admin/school-erase.ts';
 export {
   GetSchoolOverview,
   SetSchoolFeatures,
