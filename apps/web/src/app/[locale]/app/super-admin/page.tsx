@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 export default async function SuperAdminPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const timeZone = await teacherTimeZone();
   const overview = await getAppContainer().getPlatformOverview.execute({ actor: user });
   if (!overview.ok) notFound();

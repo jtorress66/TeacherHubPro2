@@ -48,7 +48,7 @@ const rowOf = (user: PersonRow): PersonRow => ({
 
 async function actorOf(data: FormData) {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const target = {
     schoolId: text(data, 'schoolId') as SchoolId,
     userId: text(data, 'userId') as UserId,

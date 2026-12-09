@@ -22,7 +22,7 @@ export async function setSchoolFeaturesAction(
   data: FormData,
 ): Promise<SchoolFeaturesState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const saved = await getAppContainer().setSchoolFeatures.execute({
     actor: user,
     features: { ai: data.get('ai') === 'on', studentFlags: data.get('studentFlags') === 'on' },

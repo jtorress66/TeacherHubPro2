@@ -541,6 +541,9 @@ export const en = {
     removeLogo: 'Remove logo',
     logoAlt: 'Your school logo',
     noLogo: 'No logo yet.',
+    planEnded:
+      "Your free trial or plan has ended. Choose a plan to keep using TeacherHubPro. Your classes and work are saved. You can still download or delete your school's data here.",
+    choosePlan: 'Choose a plan',
     logoSaved: 'Logo saved.',
     planFormat: 'Plan print format',
     planFormatHint: 'How your school’s weekly plans look when printed.',
@@ -2768,6 +2771,7 @@ export const en = {
     consent_needed: 'This student’s family has not given consent yet.',
     no_ai_permission:
       'No family permission for AI use for these students. You can still do this by hand.',
+    plan_ended: "This page isn't available right now. Please contact the teacher.",
     name_mismatch: 'The name does not match. Type the school’s name exactly as shown.',
     ai_off_for_school:
       'Your school has turned off AI features. Ask your school admin if you need them.',

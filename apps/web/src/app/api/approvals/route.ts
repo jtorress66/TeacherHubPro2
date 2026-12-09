@@ -13,7 +13,7 @@ export async function GET(request: NextRequest): Promise<Response> {
   const search = request.nextUrl.searchParams;
   const requested = search.get('locale');
   const locale = isLocale(requested) ? requested : 'en';
-  const { user, school } = await requireUser(locale, { needsAccess: false });
+  const { user, school } = await requireUser(locale);
   const timeZone = await teacherTimeZone();
   const listed = await getAppContainer().listApprovals.execute({
     actor: user,

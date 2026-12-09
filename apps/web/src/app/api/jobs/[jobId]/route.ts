@@ -16,7 +16,7 @@ export async function GET(
 ): Promise<Response> {
   const requested = new URL(request.url).searchParams.get('locale');
   const locale = isLocale(requested) ? requested : 'en';
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const { jobId } = await params;
   const job = await getAppContainer().getJob.execute({ actor: user, jobId: jobId as JobId });
   const headers = { 'Cache-Control': 'private, no-store' };

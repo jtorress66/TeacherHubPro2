@@ -26,7 +26,9 @@ export default async function StudentPortalPage(props: Props) {
         <p role="alert" className="alert">
           {'code' in portal.error && portal.error.code === 'consent_needed'
             ? t('consent.studentBlocked')
-            : t('student.notFound')}
+            : 'code' in portal.error && portal.error.code === 'plan_ended'
+              ? t('errors.plan_ended')
+              : t('student.notFound')}
         </p>
       </main>
     );

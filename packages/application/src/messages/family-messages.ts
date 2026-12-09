@@ -1,6 +1,5 @@
 import {
   createFamilyMessage,
-  isUsable,
   mayReadConversation,
   mayReplyToFamily,
   ok,
@@ -35,6 +34,7 @@ import type {
   UserRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { openFamilyLink, type FamilyLinkDeps } from '../portals/family-link.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 
 interface PolicyDeps {
@@ -86,15 +86,15 @@ async function notify(
   if (to.ok) await deps.mailer.send({ to: to.value, ...content() });
 }
 
-interface FamilyDeps {
+interface FamilyDeps extends FamilyLinkDeps {
   readonly portalLinks: PortalLinkRepository;
   readonly tokenHasher: TokenHasher;
   readonly clock: Clock;
 }
 
 async function familyLink(deps: FamilyDeps, token: string): Promise<PortalLink | null> {
-  const link = await deps.portalLinks.findByTokenHash(await deps.tokenHasher.hash(token));
-  return link !== null && isUsable(link, deps.clock.now()) ? link : null;
+  const opened = await openFamilyLink(deps, token);
+  return opened.ok ? opened.value : null;
 }
 
 /**

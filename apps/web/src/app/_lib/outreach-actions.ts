@@ -22,7 +22,7 @@ const page = (locale: Locale) => `/${locale}/app/super-admin/leads`;
 /** "Draft outreach letter": the worker drafts it within a minute. */
 export async function requestOutreachAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const asked = await getAppContainer().requestOutreachLetter.execute({
     actor: user,
     leadId: textOf(data, 'leadId') as LeadId,
@@ -36,7 +36,7 @@ export async function requestOutreachAction(data: FormData): Promise<void> {
 /** "Send letter": the letter as edited, signed in the chosen language. */
 export async function sendOutreachAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const chosen = textOf(data, 'language');
   const sent = await getAppContainer().sendOutreachLetter.execute({
     actor: user,
@@ -53,7 +53,7 @@ export async function sendOutreachAction(data: FormData): Promise<void> {
 /** "Dismiss": the letter goes away; the lead is not touched. */
 export async function dismissOutreachAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   await getAppContainer().dismissOutreachLetter.execute({
     actor: user,
     letterId: textOf(data, 'letterId'),

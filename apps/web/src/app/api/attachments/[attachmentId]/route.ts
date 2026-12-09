@@ -10,7 +10,7 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ attachmentId: string }> },
 ): Promise<Response> {
-  const { user } = await requireUser('en', { needsAccess: false });
+  const { user } = await requireUser('en');
   const { attachmentId } = await params;
   const search = request.nextUrl.searchParams;
   const file = await getAppContainer().getAttachmentFile.execute({

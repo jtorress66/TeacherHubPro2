@@ -62,7 +62,7 @@ export async function captureLeadAction(
 /** A super admin marks a lead as contacted or closed. */
 export async function updateLeadStatusAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const status = text(data, 'status');
   if (!(leadStatuses as readonly string[]).includes(status)) return;
   await getAppContainer().updateLeadStatus.execute({
@@ -76,7 +76,7 @@ export async function updateLeadStatusAction(data: FormData): Promise<void> {
 /** A super admin turns the automatic emails to leads and new accounts on or off. */
 export async function setFollowUpSwitchAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   await getAppContainer().setFollowUpSwitch.execute({
     actor: user,
     on: text(data, 'on') === 'true',

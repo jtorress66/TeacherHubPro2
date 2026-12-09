@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 export default async function BlockedDomainsPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const blocked = await getAppContainer().listBlockedDomains.execute({ actor: user });
   if (!blocked.ok) notFound();
 

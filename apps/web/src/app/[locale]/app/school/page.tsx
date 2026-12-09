@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 export default async function SchoolOverviewPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user, school } = await requireUser(locale, { needsAccess: false });
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const [overview, coverage] = await Promise.all([
     app.getSchoolOverview.execute({ actor: user }),

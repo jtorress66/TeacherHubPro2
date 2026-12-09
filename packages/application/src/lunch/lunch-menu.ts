@@ -4,7 +4,6 @@ import {
   createLunchDay,
   createLunchMenuPdf,
   err,
-  isUsable,
   mondayOf,
   ok,
   parseLocalDate,
@@ -26,6 +25,7 @@ import type {
   TokenHasher,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { openFamilyLink, type FamilyLinkDeps } from '../portals/family-link.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 
 interface PolicyDeps {
@@ -208,17 +208,19 @@ export class ReadLunchMenuPdf {
 /** The menu PDF of the school behind a family's portal link; nothing for an unusable link. */
 export class ReadFamilyLunchPdf {
   constructor(
-    private readonly deps: PdfDeps & {
-      readonly portalLinks: PortalLinkRepository;
-      readonly tokenHasher: TokenHasher;
-      readonly clock: Clock;
-    },
+    private readonly deps: FamilyLinkDeps &
+      PdfDeps & {
+        readonly portalLinks: PortalLinkRepository;
+        readonly tokenHasher: TokenHasher;
+        readonly clock: Clock;
+      },
   ) {}
 
   async execute(input: { readonly token: string }): Promise<Result<LunchPdfFile, UseCaseError>> {
     const { deps } = this;
-    const link = await deps.portalLinks.findByTokenHash(await deps.tokenHasher.hash(input.token));
-    if (link === null || !isUsable(link, deps.clock.now())) return fail('not_found');
+    const opened = await openFamilyLink(deps, input.token);
+    if (!opened.ok) return opened;
+    const link = opened.value;
     return pdfOf(deps, await deps.lunchMenus.findPdf(link.schoolId));
   }
 }

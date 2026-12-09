@@ -32,6 +32,7 @@ import type {
   TicketSigner,
   TokenHasher,
 } from '@thp/ports';
+import { requireOpenSchool, type SchoolAccessDeps } from '../accounts/school-access.ts';
 import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 import { fail, submissionFailure, type UseCaseError } from '../errors.ts';
 import { readStudentPass } from './student-pass.ts';
@@ -40,7 +41,7 @@ import { readStudentPass } from './student-pass.ts';
 // token is the key, and everything it opens is limited to that student and their class. A student
 // who opened one item from their course system holds a pass instead, which opens only that item.
 
-export interface LinkDeps extends ConsentGateDeps {
+export interface LinkDeps extends ConsentGateDeps, SchoolAccessDeps {
   readonly studentLinks: StudentLinkRepository;
   readonly tokenHasher: TokenHasher;
   readonly students: StudentRepository;
@@ -65,8 +66,13 @@ export interface Holder {
 /** How a student gets in: their personal link's token, or a pass for one item. */
 export type StudentKey = { readonly token: string } | { readonly pass: string };
 
-/** Lets the holder in, unless the school needs their family's consent first and lacks it. */
+/**
+ * Lets the holder in, unless the school's trial or plan has ended, or the school needs their
+ * family's consent first and lacks it.
+ */
 async function admit(deps: LinkDeps, holder: Holder): Promise<Result<Holder, UseCaseError>> {
+  const open = await requireOpenSchool(deps, holder.student.schoolId);
+  if (!open.ok) return open;
   const gate = await consentGate(deps, holder.student.schoolId);
   return gate.opensFor(holder.student) ? ok(holder) : fail('consent_needed');
 }

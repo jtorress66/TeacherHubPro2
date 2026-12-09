@@ -19,7 +19,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 export default async function SchoolSystemsPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const app = getAppContainer();
   if (app.lti === null) notFound();
   const platforms = await app.lti.list.execute({ actor: user });

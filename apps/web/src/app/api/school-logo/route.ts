@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 /** The signed-in teacher's own school logo, for the settings preview. */
 export async function GET(): Promise<Response> {
-  const { user } = await requireUser(defaultLocale, { needsAccess: false });
+  const { user } = await requireUser(defaultLocale);
   const logo = await getAppContainer().getSchoolLogo.execute({ actor: user });
   if (!logo.ok || logo.value === null) return new Response(null, { status: 404 });
   return new Response(new Blob([logo.value.bytes.slice()], { type: logo.value.contentType }), {

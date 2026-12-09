@@ -1533,6 +1533,7 @@ export const frAppB = {
     consent_needed: 'La famille de cet élève n’a pas encore donné son consentement.',
     no_ai_permission:
       'Les familles de ces élèves n’ont pas autorisé l’IA. Vous pouvez le faire à la main.',
+    plan_ended: "Cette page n'est pas disponible pour le moment. Veuillez contacter l'enseignant.",
     name_mismatch:
       'Le nom ne correspond pas. Saisissez le nom de l’école exactement comme il est affiché.',
     ai_off_for_school:

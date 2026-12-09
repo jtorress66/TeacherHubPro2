@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 export default async function ImportPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const app = getAppContainer();
   const schools = await app.listSchools.execute({ actor: user });
   if (!schools.ok) notFound();

@@ -1,5 +1,4 @@
 import {
-  isUsable,
   logoKeyFor,
   ok,
   setSchoolLogo,
@@ -18,6 +17,7 @@ import type {
   TokenHasher,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { openFamilyLink, type FamilyLinkDeps } from '../portals/family-link.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 
 export interface SchoolLogoDeps {
@@ -75,19 +75,21 @@ export class RemoveSchoolLogo {
 /** The logo of the school behind a family's portal link, so the portal shows it; none for an unusable link. */
 export class ReadFamilySchoolLogo {
   constructor(
-    private readonly deps: Pick<SchoolLogoDeps, 'schools' | 'files'> & {
-      readonly portalLinks: PortalLinkRepository;
-      readonly tokenHasher: TokenHasher;
-      readonly clock: Clock;
-    },
+    private readonly deps: FamilyLinkDeps &
+      Pick<SchoolLogoDeps, 'schools' | 'files'> & {
+        readonly portalLinks: PortalLinkRepository;
+        readonly tokenHasher: TokenHasher;
+        readonly clock: Clock;
+      },
   ) {}
 
   async execute(input: {
     readonly token: string;
   }): Promise<Result<StoredFile | null, UseCaseError>> {
     const { deps } = this;
-    const link = await deps.portalLinks.findByTokenHash(await deps.tokenHasher.hash(input.token));
-    if (link === null || !isUsable(link, deps.clock.now())) return fail('not_found');
+    const opened = await openFamilyLink(deps, input.token);
+    if (!opened.ok) return opened;
+    const link = opened.value;
     const school = await deps.schools.findById(link.schoolId);
     if (school?.logoKey == null) return ok(null);
     const file = await deps.files.get(school.logoKey);

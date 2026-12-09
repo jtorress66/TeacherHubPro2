@@ -1507,6 +1507,7 @@ export const ptAppB = {
     consent_needed: 'A família deste aluno ainda não deu o consentimento.',
     no_ai_permission:
       'As famílias destes alunos não deram permissão para usar IA. Você ainda pode fazer isso à mão.',
+    plan_ended: 'Esta página não está disponível no momento. Entre em contato com o professor.',
     name_mismatch: 'O nome não confere. Digite o nome da escola exatamente como aparece.',
     ai_off_for_school:
       'A sua escola desligou as funções de IA. Se precisar delas, fale com o administrador da escola.',

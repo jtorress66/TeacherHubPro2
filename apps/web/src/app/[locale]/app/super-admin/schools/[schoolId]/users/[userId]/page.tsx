@@ -26,7 +26,7 @@ export default async function UserPage(props: Props) {
   const t = createTranslator(locale);
   const { schoolId, userId } = await props.params;
   const { saved } = await props.searchParams;
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const app = getAppContainer();
   const [users, schools] = await Promise.all([
     app.listSchoolUsers.execute({ actor: user, schoolId: schoolId as SchoolId }),

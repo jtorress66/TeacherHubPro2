@@ -508,6 +508,9 @@ export const zhAppA = {
     removeLogo: '移除标志',
     logoAlt: '您的学校标志',
     noLogo: '暂无标志。',
+    planEnded:
+      '您的免费试用或套餐已结束。请选择套餐以继续使用 TeacherHubPro。您的班级和作品都已保存。您仍可在此下载或删除学校的数据。',
+    choosePlan: '选择套餐',
     logoSaved: '标志已保存。',
     planFormat: '教案打印格式',
     planFormatHint: '贵校每周教案打印出来的样式。',

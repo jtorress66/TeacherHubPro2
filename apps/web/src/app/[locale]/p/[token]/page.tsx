@@ -34,7 +34,9 @@ export default async function FamilyPortalPage(props: Props) {
     return (
       <main className="student-page">
         <p role="alert" className="alert">
-          {t('family.notFound')}
+          {'code' in found.error && found.error.code === 'plan_ended'
+            ? t('errors.plan_ended')
+            : t('family.notFound')}
         </p>
       </main>
     );

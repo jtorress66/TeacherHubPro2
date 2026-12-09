@@ -1,7 +1,6 @@
 import {
   createReturnedForm,
   createSchoolDocument,
-  isUsable,
   latestReturn,
   mayPostDocument,
   mayRemoveDocument,
@@ -39,6 +38,7 @@ import type {
   TokenHasher,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { openFamilyLink, type FamilyLinkDeps } from '../portals/family-link.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 
 interface PolicyDeps {
@@ -377,15 +377,15 @@ export class CountReturnsToReview {
   }
 }
 
-interface FamilyDeps extends DocumentDeps {
+interface FamilyDeps extends FamilyLinkDeps, DocumentDeps {
   readonly portalLinks: PortalLinkRepository;
   readonly tokenHasher: TokenHasher;
   readonly clock: Clock;
 }
 
 async function familyLink(deps: FamilyDeps, token: string): Promise<PortalLink | null> {
-  const link = await deps.portalLinks.findByTokenHash(await deps.tokenHasher.hash(token));
-  return link !== null && isUsable(link, deps.clock.now()) ? link : null;
+  const opened = await openFamilyLink(deps, token);
+  return opened.ok ? opened.value : null;
 }
 
 /** A document a family can see: the school's, or their child's class's. */

@@ -49,7 +49,7 @@ const editorPath = (locale: Locale, postId: string, language: Language) =>
 
 async function actorOf(data: FormData) {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   return { locale, actor: user, postId: text(data, 'postId') as BlogPostId };
 }
 

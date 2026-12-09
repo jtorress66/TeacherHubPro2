@@ -21,7 +21,7 @@ const pageOf = (locale: Locale) => `/${locale}/app/super-admin/health`;
 /** "Refresh now": the worker reads Stripe, Anthropic and Bunny again within a minute. */
 export async function refreshHealthAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const done = await getAppContainer().requestHealthRefresh.execute({ actor: user });
   redirect(done.ok ? `${pageOf(locale)}?refresh=started` : pageOf(locale));
 }
@@ -29,7 +29,7 @@ export async function refreshHealthAction(data: FormData): Promise<void> {
 /** Adds a fixed monthly cost; a wrong name or amount comes back as `?costError=<field>`. */
 export async function addFixedCostAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const saved = await getAppContainer().saveFixedCost.execute({
     actor: user,
     name: text(data, 'name'),
@@ -45,7 +45,7 @@ export async function addFixedCostAction(data: FormData): Promise<void> {
 
 export async function removeFixedCostAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   await getAppContainer().removeFixedCost.execute({ actor: user, id: text(data, 'id') });
   revalidatePath(pageOf(locale));
   redirect(`${pageOf(locale)}#fixed-costs`);

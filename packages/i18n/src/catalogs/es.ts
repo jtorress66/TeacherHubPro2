@@ -549,6 +549,9 @@ export const es: Messages = {
     removeLogo: 'Quitar logo',
     logoAlt: 'El logo de tu escuela',
     noLogo: 'Todavía no hay logo.',
+    planEnded:
+      'Su prueba gratis o su plan terminó. Elija un plan para seguir usando TeacherHubPro. Sus clases y su trabajo están guardados. Aquí todavía puede descargar o borrar los datos de su escuela.',
+    choosePlan: 'Elegir un plan',
     logoSaved: 'Logo guardado.',
     planFormat: 'Formato de impresión de los planes',
     planFormatHint: 'Cómo se ven impresos los planes semanales de tu escuela.',
@@ -2802,6 +2805,7 @@ export const es: Messages = {
     consent_needed: 'La familia de este estudiante aún no ha dado su consentimiento.',
     no_ai_permission:
       'Las familias de estos estudiantes no han dado permiso para usar IA. Puede hacerlo a mano.',
+    plan_ended: 'Esta página no está disponible en este momento. Comuníquese con el maestro.',
     name_mismatch: 'El nombre no coincide. Escriba el nombre de la escuela tal como aparece.',
     ai_off_for_school:
       'Su escuela ha apagado las funciones de IA. Si las necesita, pregunte al administrador de su escuela.',

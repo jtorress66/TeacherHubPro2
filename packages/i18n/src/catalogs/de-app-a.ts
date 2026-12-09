@@ -532,6 +532,9 @@ export const deAppA = {
     removeLogo: 'Logo entfernen',
     logoAlt: 'Ihr Schullogo',
     noLogo: 'Noch kein Logo.',
+    planEnded:
+      'Ihre kostenlose Testphase oder Ihr Abo ist beendet. Wählen Sie ein Abo, um TeacherHubPro weiter zu nutzen. Ihre Klassen und Ihre Arbeit bleiben gespeichert. Hier können Sie die Daten Ihrer Schule weiterhin herunterladen oder löschen.',
+    choosePlan: 'Abo wählen',
     logoSaved: 'Logo gespeichert.',
     planFormat: 'Druckformat der Pläne',
     planFormatHint: 'So sehen die Wochenpläne Ihrer Schule gedruckt aus.',

@@ -266,7 +266,7 @@ async function ContentPlan(props: {
 export default async function BlogPostsPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const posts = await getAppContainer().blog.listForEditors.execute({ actor: user });
   if (!posts.ok) notFound();
   const search = await props.searchParams;

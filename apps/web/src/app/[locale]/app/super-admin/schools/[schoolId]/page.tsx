@@ -47,7 +47,7 @@ export default async function SchoolPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { schoolId } = await props.params;
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const app = getAppContainer();
   const id = schoolId as SchoolId;
   const [schools, classes, users, trial] = await Promise.all([

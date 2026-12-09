@@ -12,12 +12,14 @@ import {
 } from '@thp/domain';
 import {
   aSource,
+  aSubscription,
   aUser,
   FakeSourceFinder,
   FixedClock,
   InMemoryAiGenerationRepository,
   InMemoryJobQueue,
   InMemorySourceStore,
+  InMemorySubscriptionRepository,
   SequentialIdGenerator,
   someGenerationSources,
 } from '@thp/testing';
@@ -53,7 +55,10 @@ const setup = async (finder = new FakeSourceFinder()) => {
     generations: new InMemoryAiGenerationRepository(),
     sourceStore: new InMemorySourceStore(),
     sourceFinder: finder,
+    subscriptions: new InMemorySubscriptionRepository(),
   };
+  // The school's 7-day trial runs until 2026-12-10.
+  await deps.subscriptions.save(aSubscription({ now: new Date('2026-12-03T12:00:00Z') }));
   await deps.generations.save(generation());
   await deps.generations.save(
     generation({ id: 'gen-2' as GenerationId, content: 'Another worksheet on the same topic.' }),
@@ -171,6 +176,15 @@ describe('RequestGenerationSources and GenerationSourcesHandler', () => {
       value: 'started',
     });
     expect(await deps.sourceStore.find(gen1)).toMatchObject({ status: 'finding' });
+  });
+
+  it('refuses a search, which costs money, once the school’s trial or plan has ended', async () => {
+    const deps = await setup();
+    deps.clock.advanceBy(4 * 24 * 60 * 60 * 1000);
+    expect(
+      await new RequestGenerationSources(deps).execute({ actor: teacher, generationId: gen1 }),
+    ).toEqual({ ok: false, error: { code: 'subscription_required' } });
+    expect(await deps.jobs.countUnfinished(sourcesJobKind)).toBe(0);
   });
 
   it('refuses a new search once the month’s allowance is used', async () => {

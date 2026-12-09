@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 export default async function SchoolUsersPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user, school } = await requireUser(locale, { needsAccess: false });
+  const { user, school } = await requireUser(locale);
   const rows = await getAppContainer().listSchoolUsers.execute({ actor: user });
   if (!rows.ok) notFound();
   const allowed = assignableRoles(user, getAppContainer().ownerEmail);

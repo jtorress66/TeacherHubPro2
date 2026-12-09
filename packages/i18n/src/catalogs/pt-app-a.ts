@@ -525,6 +525,9 @@ export const ptAppA = {
     removeLogo: 'Remover logotipo',
     logoAlt: 'Logotipo da sua escola',
     noLogo: 'Nenhum logotipo ainda.',
+    planEnded:
+      'Seu teste gratuito ou seu plano terminou. Escolha um plano para continuar usando o TeacherHubPro. Suas turmas e seu trabalho estão salvos. Aqui você ainda pode baixar ou excluir os dados da sua escola.',
+    choosePlan: 'Escolher um plano',
     logoSaved: 'Logotipo salvo.',
     planFormat: 'Formato de impressão dos planos',
     planFormatHint: 'Como os planos semanais da sua escola ficam quando impressos.',

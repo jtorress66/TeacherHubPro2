@@ -21,7 +21,7 @@ export async function refreshSeoAction(
   data: FormData,
 ): Promise<SeoRefreshState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const done = await getAppContainer().requestSeoRefresh.execute({ actor: user });
   if (!done.ok) return {};
   revalidatePath(`/${locale}/app/super-admin/seo`);
@@ -34,7 +34,7 @@ export async function runSiteAuditAction(
   data: FormData,
 ): Promise<SeoRefreshState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const done = await getAppContainer().requestSiteAudit.execute({ actor: user });
   if (!done.ok) return {};
   revalidatePath(`/${locale}/app/super-admin/seo`);
@@ -47,7 +47,7 @@ export async function suggestSnippetFixesAction(
   data: FormData,
 ): Promise<SeoRefreshState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const done = await getAppContainer().requestSnippetFixes.execute({ actor: user });
   if (!done.ok) return done.error.code === 'over_budget' ? { outcome: 'over_budget' } : {};
   revalidatePath(`/${locale}/app/super-admin/seo`);
@@ -57,7 +57,7 @@ export async function suggestSnippetFixesAction(
 /** "Use this" or "Dismiss" on a drafted search title and description. */
 export async function decideSnippetFixAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const fixId = data.get('fixId');
   if (typeof fixId !== 'string') return;
   const app = getAppContainer();
