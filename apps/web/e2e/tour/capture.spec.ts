@@ -2,9 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 import { createTranslator, locales, type Locale, type Translate } from '@thp/i18n';
 import { tourChapters, tourSteps, type TourStepId } from '../../src/server/demo-tour.ts';
-import { makeSchoolAdmin, resetSampleSchoolLimit } from '../database.ts';
+import { freeSchoolName, makeSchoolAdmin, resetSampleSchoolLimit } from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
-import { confirmEmail, password } from '../helpers.ts';
+import { confirmEmail, nameSchool, password } from '../helpers.ts';
 import { postDocument, sendBack } from '../document-helpers.ts';
 import { replyToFamily, writeToTeacher } from '../message-helpers.ts';
 import { fillApplication, openApplications, setApplicationStatus } from '../admission-helpers.ts';
@@ -134,15 +134,13 @@ async function gettingStarted(tour: Tour) {
   await take(tour, 'signup');
   await page.getByLabel(t('auth.email'), { exact: true }).fill(email);
   await page.getByRole('button', { name: t('auth.createAccount') }).click();
-  await expect(page).toHaveURL(new RegExp(`/${locale}/app$`));
+  await freeSchoolName(tour.words.schoolName);
+  await nameSchool(page, locale, tour.words.schoolName);
   await confirmEmail(page, locale, email);
   await makeSchoolAdmin(email);
 
-  await page.goto(`/${locale}/app/settings`);
-  const school = page.getByRole('region', { name: t('settings.school') });
-  await school.getByLabel(t('settings.schoolName')).fill(tour.words.schoolName);
-  await school.getByRole('button', { name: t('settings.save') }).click();
-  await expect(page.getByText(tour.words.schoolName).first()).toBeVisible();
+  await page.goto(`/${locale}/app`);
+  await expect(page.getByTestId('school-name')).toHaveText(tour.words.schoolName);
 
   await page.goto(`/${locale}/app`);
   await page.getByRole('button', { name: t('sample.add') }).click();

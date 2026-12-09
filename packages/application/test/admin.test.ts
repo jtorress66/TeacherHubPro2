@@ -196,6 +196,15 @@ describe('Super admin: schools and users', () => {
     );
   });
 
+  it("shows the email of whoever started each school's trial, to tell similar names apart", async () => {
+    const world = adminWorld();
+    const { root } = await schoolWithStaff(world);
+    const { user, school } = await signedUp(world, 'luna@escuela.edu');
+
+    const rows = valueOf(await new ListSchools(world).execute({ actor: root }));
+    expect(rows.find((r) => r.school.id === school.id)?.ownerEmail).toBe(user.email);
+  });
+
   it('marks the schools whose trial or plan has ended, never a super admin’s own', async () => {
     const world = adminWorld();
     const { root, school } = await schoolWithStaff(world);

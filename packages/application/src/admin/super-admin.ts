@@ -42,6 +42,7 @@ import type {
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { requireOwner, requireSuperAdmin } from './admin-access.ts';
+import { checkSchoolName, type SchoolNameRules } from '../settings/school-naming.ts';
 import { PasswordLinks, type PasswordLinkDeps } from './passwords.ts';
 
 const recentUserCount = 5;
@@ -60,6 +61,8 @@ export interface SchoolRow {
   readonly sample: SampleSchool | null;
   /** The school's trial or plan has ended, so everything in it is closed. */
   readonly closed: boolean;
+  /** Whoever started the school's trial or plan, to tell schools with similar names apart. */
+  readonly ownerEmail: string | null;
 }
 
 const rowsOf = (
@@ -67,6 +70,7 @@ const rowsOf = (
   counts: PlatformCounts,
   samples: readonly SampleSchool[],
   closed: readonly SchoolId[],
+  owners: readonly { readonly schoolId: SchoolId; readonly email: string }[] = [],
 ): SchoolRow[] =>
   schools.map((school) => ({
     school,
@@ -78,6 +82,7 @@ const rowsOf = (
       students: 0,
     },
     closed: closed.includes(school.id),
+    ownerEmail: owners.find((o) => o.schoolId === school.id)?.email ?? null,
   }));
 
 interface Directory {
@@ -111,20 +116,24 @@ export class ListSchools {
   async execute(input: { actor: User }): Promise<Result<readonly SchoolRow[], UseCaseError>> {
     const allowed = requireSuperAdmin(input.actor);
     if (!allowed.ok) return allowed;
-    const [schools, counts, samples, closed] = await Promise.all([
+    const [schools, counts, samples, closed, owners] = await Promise.all([
       this.deps.schoolDirectory.listAll(),
       this.deps.platformStats.counts(),
       this.deps.sampleSchools.list(),
       this.deps.platformStats.closedSchoolIds(this.deps.clock.now()),
+      this.deps.platformStats.ownerEmails(),
     ]);
-    return ok(rowsOf(schools, counts, samples, closed));
+    return ok(rowsOf(schools, counts, samples, closed, owners));
   }
 }
 
 /** A new school; its trial starts with its first account. */
 export class CreateSchool {
   constructor(
-    private readonly deps: { readonly schools: SchoolRepository; readonly ids: IdGenerator },
+    private readonly deps: SchoolNameRules & {
+      readonly schools: SchoolRepository;
+      readonly ids: IdGenerator;
+    },
   ) {}
 
   async execute(input: {
@@ -135,13 +144,15 @@ export class CreateSchool {
     if (!allowed.ok) return allowed;
     const school = createSchool({ ...input.details, id: this.deps.ids.next() as SchoolId });
     if (!school.ok) return school;
+    const allowedName = await checkSchoolName(this.deps, null, school.value.name);
+    if (!allowedName.ok) return allowedName;
     await this.deps.schools.save(school.value);
     return school;
   }
 }
 
 export class UpdateSchool {
-  constructor(private readonly deps: { readonly schools: SchoolRepository }) {}
+  constructor(private readonly deps: SchoolNameRules & { readonly schools: SchoolRepository }) {}
 
   async execute(input: {
     actor: User;
@@ -154,6 +165,8 @@ export class UpdateSchool {
     if (school === null) return fail('not_found');
     const updated = updateSchoolDetails(school, input.details);
     if (!updated.ok) return updated;
+    const allowedName = await checkSchoolName(this.deps, school, updated.value.name);
+    if (!allowedName.ok) return allowedName;
     await this.deps.schools.save(updated.value);
     return updated;
   }

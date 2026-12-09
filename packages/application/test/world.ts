@@ -53,6 +53,7 @@ import {
   InMemoryClassRepository,
   InMemoryPasswordCredentialRepository,
   InMemorySchoolRepository,
+  InMemorySchoolNames,
   InMemorySemesterRepository,
   InMemorySessionRepository,
   InMemoryStudentRepository,
@@ -108,6 +109,7 @@ export const makeWorld = () => {
   const sampleSchools = new InMemorySampleSchoolRepository();
   const leads = new InMemoryLeadRepository();
   const consentAnswers = new InMemoryConsentAnswerRepository();
+  const schools = new InMemorySchoolRepository();
   return {
     clock,
     ids: new SequentialIdGenerator(),
@@ -161,7 +163,9 @@ export const makeWorld = () => {
     tokenHasher: new FakeTokenHasher(),
     passwordHasher: new FakePasswordHasher(),
     users,
-    schools: new InMemorySchoolRepository(),
+    schools,
+    schoolNames: new InMemorySchoolNames(schools, sampleSchools),
+    defaultSchoolNames: ['My School', 'Mi escuela'],
     subscriptions: new InMemorySubscriptionRepository(),
     credentials: new InMemoryPasswordCredentialRepository(),
     sessions: new InMemorySessionRepository(),

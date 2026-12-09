@@ -144,6 +144,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0072_school_name_key',
           '0071_progress_reports',
           '0070_trial_ai_allowance',
           '0069_consent_rules',
@@ -295,6 +296,7 @@ describe('migrations', () => {
           '0069_consent_rules',
           '0070_trial_ai_allowance',
           '0071_progress_reports',
+          '0072_school_name_key',
         ],
       },
     });

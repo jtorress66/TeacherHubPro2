@@ -11,8 +11,9 @@ import {
 import type { SchoolRepository, SubscriptionRepository, UserRepository } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
+import { checkSchoolName, type SchoolNameRules } from './school-naming.ts';
 
-export interface UpdateSchoolDetailsDeps {
+export interface UpdateSchoolDetailsDeps extends SchoolNameRules {
   readonly schools: SchoolRepository;
   readonly subscriptions: SubscriptionRepository;
   readonly users: UserRepository;
@@ -39,6 +40,8 @@ export class UpdateSchoolDetails {
 
     const updated = updateSchoolDetails(school, input.details);
     if (!updated.ok) return updated;
+    const allowedName = await checkSchoolName(this.deps, school, updated.value.name);
+    if (!allowedName.ok) return allowedName;
     await this.deps.schools.save(updated.value);
     if (actor.schoolId === schoolId) await this.deps.users.save(markOnboardingStarted(actor));
     return ok(updated.value);

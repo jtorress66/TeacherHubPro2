@@ -34,6 +34,12 @@ export {
   type UpdateSchoolDetailsDeps,
 } from './settings/update-school-details.ts';
 export {
+  NameSchool,
+  checkSchoolName,
+  type NameSchoolDeps,
+  type SchoolNameRules,
+} from './settings/school-naming.ts';
+export {
   StartCheckout,
   type CheckoutInput,
   type StartCheckoutDeps,

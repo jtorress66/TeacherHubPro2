@@ -154,6 +154,17 @@ export class InMemoryPlatformStats implements PlatformStats {
     });
   }
 
+  async ownerEmails(): Promise<readonly { readonly schoolId: SchoolId; readonly email: string }[]> {
+    const { schools, users, subscriptions } = this.stores;
+    const owners: { schoolId: SchoolId; email: string }[] = [];
+    for (const school of schools.all()) {
+      const ownerId = (await subscriptions.listBySchool(school.id)).at(-1)?.ownerId;
+      const owner = users.all().find((u) => u.id === ownerId);
+      if (owner !== undefined) owners.push({ schoolId: school.id, email: owner.email });
+    }
+    return owners;
+  }
+
   async closedSchoolIds(now: Date): Promise<readonly SchoolId[]> {
     const { schools, users, subscriptions } = this.stores;
     const closed: SchoolId[] = [];

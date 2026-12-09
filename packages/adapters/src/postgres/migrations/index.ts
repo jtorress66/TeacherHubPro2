@@ -70,6 +70,7 @@ import * as familyConsents from './0068_family_consents.ts';
 import * as consentRules from './0069_consent_rules.ts';
 import * as trialAiAllowance from './0070_trial_ai_allowance.ts';
 import * as progressReports from './0071_progress_reports.ts';
+import * as schoolNameKey from './0072_school_name_key.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -144,6 +145,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0069_consent_rules': consentRules,
   '0070_trial_ai_allowance': trialAiAllowance,
   '0071_progress_reports': progressReports,
+  '0072_school_name_key': schoolNameKey,
 };
 
 export const migrationProvider: MigrationProvider = {

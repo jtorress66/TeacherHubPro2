@@ -459,6 +459,7 @@ import {
   OpenBillingPortal,
   UpdateProfile,
   UpdateSchoolDetails,
+  NameSchool,
 } from '@thp/application';
 import type {
   SentMailbox,
@@ -788,6 +789,7 @@ export interface AppContainer {
   readonly signInWithGoogle: SignInWithGoogle;
   readonly updateProfile: UpdateProfile;
   readonly updateSchoolDetails: UpdateSchoolDetails;
+  readonly nameSchool: NameSchool;
   readonly startCheckout: StartCheckout;
   readonly openBillingPortal: OpenBillingPortal;
   readonly handleBillingWebhook: HandleBillingWebhook;
@@ -1123,6 +1125,10 @@ export function createAppContainer(
   const localMailer = new LocalMailer(db);
   const deps = {
     ...createPostgresRepositories(db),
+    /** "My School" in every language: the name every new account starts with. */
+    defaultSchoolNames: [
+      ...new Set(locales.map((locale) => createTranslator(locale)('defaults.schoolName'))),
+    ],
     ...billing,
     google: identity.google,
     ...classroomFor(config.classroom),
@@ -1490,6 +1496,7 @@ export function createAppContainer(
     signInWithGoogle: new SignInWithGoogle(deps),
     updateProfile: new UpdateProfile(deps),
     updateSchoolDetails: new UpdateSchoolDetails(deps),
+    nameSchool: new NameSchool(deps),
     startCheckout: new StartCheckout(deps),
     openBillingPortal: new OpenBillingPortal(deps),
     handleBillingWebhook: new HandleBillingWebhook(deps),
@@ -1580,13 +1587,7 @@ export function createAppContainer(
     setActiveSemester: new SetActiveSemester(deps),
     deleteSemester: new DeleteSemester(deps),
     listSemesters: new ListSemesters(deps),
-    getOnboarding: new GetOnboarding({
-      ...deps,
-      items: defaultOnboardingItems,
-      defaultSchoolNames: [
-        ...new Set(locales.map((locale) => createTranslator(locale)('defaults.schoolName'))),
-      ],
-    }),
+    getOnboarding: new GetOnboarding({ ...deps, items: defaultOnboardingItems }),
     dismissOnboarding: new DismissOnboarding(deps),
     getAttendanceSheet: new GetAttendanceSheet(deps),
     saveAttendance: new SaveAttendance(deps),

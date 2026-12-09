@@ -23,7 +23,7 @@ async function choosePlan(
 test('a teacher signs up with email and buys the School plan for 12 teachers', async ({ page }) => {
   const t = createTranslator('es');
   await signUp(page, 'es');
-  await expect(page.getByTestId('school-name')).toHaveText(t('defaults.schoolName'));
+  await expect(page.getByTestId('school-name')).toHaveText(/^Escuela /u);
 
   await choosePlan(page, 'es', 'school', 5);
   await expect(page.getByText(t('errors.below_minimum_seats'))).toBeVisible();

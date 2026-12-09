@@ -7,6 +7,7 @@ import {
   onboardingStatuses,
   planIds,
   roles,
+  schoolNameKey,
   subscriptionStatuses,
   type Class,
   type ClassId,
@@ -53,6 +54,7 @@ export const schoolMapper: RowMapper<School, SchoolsTable> = {
   toRow: (school) => ({
     id: school.id,
     name: school.name,
+    name_key: schoolNameKey(school.name),
     address: school.address,
     phone: school.phone,
     email: school.email,

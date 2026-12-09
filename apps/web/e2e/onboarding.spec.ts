@@ -4,12 +4,13 @@ import { signUp } from './helpers.ts';
 
 const t = createTranslator('en');
 
-test('the checklist ticks school information and the first class, then hides itself', async ({
+test('the checklist starts with the school named, ticks the first class, then hides itself', async ({
   page,
 }) => {
+  // The school was named on the first screen after sign-up.
   await signUp(page, 'en');
   await expect(page.getByTestId('onboarding-progress')).toHaveText(
-    t('onboarding.progress', { done: 0, total: 2 }),
+    t('onboarding.progress', { done: 1, total: 2 }),
   );
 
   await page.getByRole('link', { name: t('onboarding.firstClass') }).click();
@@ -17,20 +18,6 @@ test('the checklist ticks school information and the first class, then hides its
   await form.getByLabel(t('classes.name')).fill('Math 7');
   await form.getByRole('button', { name: t('classes.create') }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Math 7');
-  await page.getByRole('link', { name: t('nav.dashboard') }).click();
-  await expect(page.getByTestId('onboarding-progress')).toHaveText(
-    t('onboarding.progress', { done: 1, total: 2 }),
-  );
-
-  await page.getByRole('link', { name: t('onboarding.schoolInfo') }).click();
-  await page.getByLabel(t('settings.schoolName')).fill('Lincoln Middle School');
-  await page
-    .getByRole('region', { name: t('settings.school') })
-    .getByRole('button', { name: t('settings.save') })
-    .click();
-  await expect(
-    page.getByRole('region', { name: t('settings.school') }).getByRole('status'),
-  ).toBeVisible();
   await page.getByRole('link', { name: t('nav.dashboard') }).click();
   await expect(page.getByRole('heading', { name: t('onboarding.title') })).toHaveCount(0);
 });

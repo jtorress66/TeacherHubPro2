@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator } from '@thp/i18n';
-import { continueWithGoogle, uniqueEmail } from './helpers.ts';
+import { continueWithGoogle, nameSchool, uniqueEmail } from './helpers.ts';
 
 test('Google sign-in creates an account with its own school, and signs in to it again later', async ({
   page,
@@ -9,7 +9,7 @@ test('Google sign-in creates an account with its own school, and signs in to it 
   const email = uniqueEmail('google');
 
   await continueWithGoogle(page, 'es', email);
-  await expect(page.getByTestId('school-name')).toHaveText(t('defaults.schoolName'));
+  await expect(page.getByTestId('school-name')).toHaveText(/^Escuela /u);
   await expect(page.getByTestId('plan-badge')).toHaveText(
     t('dashboard.trialDaysLeft', { days: 7 }),
   );
@@ -54,7 +54,7 @@ test('the Google apps menu shortcut signs in with one click, then opens the dash
   await page.getByLabel(t('localGoogle.email')).fill(uniqueEmail('launch'));
   await page.getByLabel(t('localGoogle.name')).fill('Ana Google');
   await page.getByRole('button', { name: t('localGoogle.continue') }).click();
-  await expect(page.getByTestId('school-name')).toHaveText(t('defaults.schoolName'));
+  await nameSchool(page, 'es');
 
   // Signed in: the shortcut opens the dashboard in the saved language.
   await page.goto('/api/auth/google/launch');

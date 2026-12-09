@@ -22,6 +22,8 @@ export interface SchoolsTable {
   student_flags_enabled: boolean;
   student_links_need_consent: boolean;
   ai_use_rule: string;
+  /** The name as names are compared (see `schoolNameKey`). */
+  name_key: string;
   created_at: CreatedAt;
 }
 

@@ -1,6 +1,6 @@
 import type { Kysely } from 'kysely';
-import type { School, SchoolId } from '@thp/domain';
-import type { SchoolRepository } from '@thp/ports';
+import { schoolNameKey, type School, type SchoolId } from '@thp/domain';
+import type { SchoolNames, SchoolRepository } from '@thp/ports';
 import { schoolMapper } from '../mappers/school-mappers.ts';
 import type { Database } from '../schema.ts';
 import { upsert } from '../upsert.ts';
@@ -20,5 +20,31 @@ export class PostgresSchoolRepository implements SchoolRepository {
 
   save(school: School): Promise<void> {
     return upsert(this.db, 'schools', schoolMapper.toRow(school));
+  }
+}
+
+/** Finds whether another school (not a sample one) already uses a name. */
+export class PostgresSchoolNames implements SchoolNames {
+  constructor(private readonly db: Kysely<Database>) {}
+
+  async isTaken(name: string, except: SchoolId): Promise<boolean> {
+    const row = await this.db
+      .selectFrom('schools')
+      .select('id')
+      .where('name_key', '=', schoolNameKey(name))
+      .where('id', '!=', except)
+      .where((eb) =>
+        eb.not(
+          eb.exists(
+            eb
+              .selectFrom('sample_schools')
+              .select('school_id')
+              .whereRef('sample_schools.school_id', '=', 'schools.id'),
+          ),
+        ),
+      )
+      .limit(1)
+      .executeTakeFirst();
+    return row !== undefined;
   }
 }

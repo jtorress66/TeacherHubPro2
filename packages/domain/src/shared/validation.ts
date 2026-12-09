@@ -9,7 +9,11 @@ export type ValidationCode =
   | 'too_large'
   | 'not_allowed'
   | 'duplicate'
-  | 'invalid_order';
+  | 'invalid_order'
+  /** A school name another school already uses. */
+  | 'taken'
+  /** "My School": the name every new account starts with. */
+  | 'placeholder';
 
 /** The smallest and largest whole number a field accepts. */
 export interface NumberRange {

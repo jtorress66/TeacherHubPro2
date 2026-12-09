@@ -1428,6 +1428,8 @@ export const zhAppB = {
     trial_ai_used_up:
       '您已用完免费试用中的 25 次 AI 使用。请选择套餐以继续使用 AI。试用结束前，其他功能仍可正常使用。',
     already_signed: '此报告已签名。',
+    taken: '另一所学校已在使用这个名称。请加上您的城镇或城市以示区分。',
+    placeholder: '请输入您学校的真实名称。',
     school_still_open: '这所学校的试用或套餐仍在进行中，因此不能这样删除。',
     name_mismatch: '名称不匹配。请按显示的内容准确输入学校名称。',
     ai_off_for_school: '你的学校已关闭 AI 功能。如有需要，请联系学校管理员。',

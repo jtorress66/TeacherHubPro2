@@ -91,6 +91,7 @@ import type {
   PlanTemplateRepository,
   ReportCardCommentRepository,
   PasswordCredentialRepository,
+  SchoolNames,
   SchoolRepository,
   SemesterRepository,
   SessionRepository,
@@ -217,7 +218,10 @@ import {
   PostgresSubPacketRepository,
 } from './repositories/postgres-assistant-repositories.ts';
 import { PostgresReportCardCommentRepository } from './repositories/postgres-report-card-comment-repository.ts';
-import { PostgresSchoolRepository } from './repositories/postgres-school-repository.ts';
+import {
+  PostgresSchoolNames,
+  PostgresSchoolRepository,
+} from './repositories/postgres-school-repository.ts';
 import { PostgresSemesterRepository } from './repositories/postgres-semester-repository.ts';
 import { PostgresStudentRepository } from './repositories/postgres-student-repository.ts';
 import { PostgresSubmissionRepository } from './repositories/postgres-submission-repository.ts';
@@ -262,6 +266,7 @@ export interface PostgresRepositories {
   readonly schoolUsage: SchoolUsageReport;
   readonly auditLog: AuditLog & ApprovalLogReader;
   readonly schools: SchoolRepository;
+  readonly schoolNames: SchoolNames;
   readonly users: UserRepository;
   readonly classes: ClassRepository;
   readonly students: StudentRepository;
@@ -362,6 +367,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     schoolUsage: new PostgresSchoolUsageReport(db),
     auditLog: new PostgresAuditLog(db),
     schools: new PostgresSchoolRepository(db),
+    schoolNames: new PostgresSchoolNames(db),
     users: new PostgresUserRepository(db),
     classes: new PostgresClassRepository(db),
     students: new PostgresStudentRepository(db),

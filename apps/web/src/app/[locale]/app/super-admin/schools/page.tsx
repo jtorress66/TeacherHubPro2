@@ -52,7 +52,7 @@ export default async function SchoolsPage(props: Props) {
       </nav>
       {rows.length === 0 ? <p className="muted">{t('superAdmin.noSchoolsHere')}</p> : null}
       <ul className="list" aria-label={t('superAdmin.schools')}>
-        {rows.map(({ school, counts, sample, closed }) => (
+        {rows.map(({ school, counts, sample, closed, ownerEmail }) => (
           <li key={school.id}>
             <Link href={`${base}/${school.id}`}>{school.name}</Link>{' '}
             <span className="hint">
@@ -61,6 +61,9 @@ export default async function SchoolsPage(props: Props) {
                 classes: counts.classes,
                 students: counts.students,
               })}
+              {ownerEmail === null
+                ? null
+                : ` · ${t('nameSchool.startedBy', { email: ownerEmail })}`}
             </span>
             {closed ? (
               <span className="badge" data-testid="school-closed">
