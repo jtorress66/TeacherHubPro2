@@ -62,7 +62,7 @@ export async function registerLtiPlatformAction(
   data: FormData,
 ): Promise<LtiFormState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const details = platformForm.parse(Object.fromEntries(data.entries()));
   const registered = await ltiOrNotFound().register.execute({ actor: user, details });
   if (!registered.ok) return rejectedForm(registered.error, locale, data);
@@ -76,7 +76,7 @@ export async function registerLtiPlatformAction(
 /** Removes one of the school's course systems. */
 export async function removeLtiPlatformAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const platformId = data.get('platformId');
   if (typeof platformId === 'string') {
     await ltiOrNotFound().remove.execute({
@@ -96,7 +96,7 @@ export async function linkLtiAccountAction(
   data: FormData,
 ): Promise<LtiFormState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const store = await cookies();
   const ticket = store.get(LTI_LINK_COOKIE)?.value ?? '';
   const linked = await ltiOrNotFound().link.execute({ actor: user, ticket });

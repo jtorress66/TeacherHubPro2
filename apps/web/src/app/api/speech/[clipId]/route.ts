@@ -8,7 +8,7 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ clipId: string }> },
 ): Promise<Response> {
-  const { user } = await requireUser('en', { needsAccess: false });
+  const { user } = await requireUser('en');
   const { clipId } = await params;
   const clip = await getAppContainer().getSpeechClip.execute({ actor: user, clipId });
   if (!clip.ok) return new Response(null, { status: 404 });

@@ -11,7 +11,7 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ gameId: string; pictureId: string }> },
 ): Promise<Response> {
-  const { user } = await requireUser(defaultLocale, { needsAccess: false });
+  const { user } = await requireUser(defaultLocale);
   const { gameId, pictureId } = await params;
   const file = await getAppContainer().getGamePicture.execute({
     actor: user,

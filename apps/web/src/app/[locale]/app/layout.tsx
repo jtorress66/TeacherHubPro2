@@ -17,7 +17,8 @@ export const dynamic = 'force-dynamic';
 export default async function AppLayout(props: LocaleParams & { readonly children: ReactNode }) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user, school } = await requireUser(locale, { needsAccess: false });
+  // Open after a plan ends too, for the plans page, Settings (download or delete) and logging out.
+  const { user, school, access } = await requireUser(locale, { needsAccess: false });
   const app = getAppContainer();
   const readyPrep = await app.countReadyPrepBatches.execute({ actor: user });
   const unreadMessages = await app.countUnreadFamilyMessages.execute({ actor: user });
@@ -116,6 +117,18 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
       : []),
   ];
   if (adminLinks.length > 0) groups.push({ title: t('nav.groupAdmin'), links: adminLinks });
+  // Once the trial or plan ends, only choosing a plan and Settings (download or delete) are left.
+  const shownGroups: NavGroup[] = access.hasAccess
+    ? groups
+    : [
+        {
+          title: t('nav.groupAccount'),
+          links: [
+            { href: `${base}/billing`, label: t('nav.billing'), icon: 'billing' },
+            { href: `${base}/settings`, label: t('nav.settings'), icon: 'settings' },
+          ],
+        },
+      ];
 
   return (
     <div className="app">
@@ -133,7 +146,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
           label={t('app.name')}
           menuLabel={t('nav.menu')}
           logOutLabel={t('nav.logOut')}
-          groups={groups}
+          groups={shownGroups}
         />
       </aside>
       <main className="app-main">

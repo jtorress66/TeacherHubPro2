@@ -63,7 +63,7 @@ function Brief(props: {
 export default async function BusinessAssistantPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const page = await getAppContainer().getBusinessAssistant.execute({ actor: user });
   if (!page.ok) notFound();
   const { today, briefs, spentMicros, capCents } = page.value;

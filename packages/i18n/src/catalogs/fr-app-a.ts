@@ -530,6 +530,9 @@ export const frAppA = {
     removeLogo: 'Retirer le logo',
     logoAlt: 'Le logo de votre école',
     noLogo: 'Aucun logo pour le moment.',
+    planEnded:
+      'Votre essai gratuit ou votre abonnement est terminé. Choisissez un abonnement pour continuer à utiliser TeacherHubPro. Vos classes et votre travail sont conservés. Vous pouvez encore télécharger ou supprimer les données de votre école ici.',
+    choosePlan: 'Choisir un abonnement',
     logoSaved: 'Logo enregistré.',
     planFormat: "Format d'impression des plans",
     planFormatHint: "L'apparence des plans hebdomadaires de votre école une fois imprimés.",

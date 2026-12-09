@@ -20,7 +20,7 @@ type Props = LocaleParams & {
 export default async function BlogPreviewPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const { postId } = await props.params;
   const post = await getAppContainer().blog.getForEditor.execute({
     actor: user,

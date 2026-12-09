@@ -4,7 +4,6 @@ import {
   createConsentAnswer,
   createConsentRequest,
   defaultConsentRules,
-  isUsable,
   latestAnswer,
   mayPostConsent,
   mayRemoveConsent,
@@ -44,6 +43,7 @@ import type {
 } from '@thp/ports';
 import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 import { fail, type UseCaseError } from '../errors.ts';
+import { openFamilyLink, type FamilyLinkDeps } from '../portals/family-link.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 import { issueFamilyLink, type PortalDeps } from '../portals/portal-links.ts';
 import { byName } from '../students/roster-order.ts';
@@ -370,7 +370,7 @@ export async function familyConsents(
  */
 export class AnswerConsent {
   constructor(
-    private readonly deps: {
+    private readonly deps: FamilyLinkDeps & {
       readonly consentRequests: ConsentRequestRepository;
       readonly consentAnswers: ConsentAnswerRepository;
       readonly portalLinks: PortalLinkRepository;
@@ -389,8 +389,9 @@ export class AnswerConsent {
   }): Promise<Result<ConsentAnswer, UseCaseError>> {
     const { deps } = this;
     const at = deps.clock.now();
-    const link = await deps.portalLinks.findByTokenHash(await deps.tokenHasher.hash(input.token));
-    if (link === null || !isUsable(link, at)) return fail('not_found');
+    const opened = await openFamilyLink(deps, input.token);
+    if (!opened.ok) return opened;
+    const link = opened.value;
     const request = await deps.consentRequests.find(link.schoolId, input.requestId);
     if (request === null || (request.classId !== null && request.classId !== link.classId)) {
       return fail('not_found');

@@ -44,6 +44,7 @@ import type {
 } from '@thp/ports';
 import { findSchoolSubscription } from '../accounts/school-subscription.ts';
 import { fail, type UseCaseError } from '../errors.ts';
+import { schoolIsOpen, type SchoolAccessDeps } from '../accounts/school-access.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 
 interface PolicyDeps {
@@ -133,17 +134,19 @@ export interface ApplicationFormView {
   readonly logoKey: string | null;
 }
 
+/** The settings behind an application link: closed when turned off or the school's plan ended. */
 async function openSettings(
-  deps: { readonly admissionSettings: AdmissionSettingsRepository },
+  deps: SchoolAccessDeps & { readonly admissionSettings: AdmissionSettingsRepository },
   code: string,
 ): Promise<AdmissionSettings | null> {
   const settings = await deps.admissionSettings.findByCode(code);
-  return settings?.enabled === true ? settings : null;
+  if (settings?.enabled !== true) return null;
+  return (await schoolIsOpen(deps, settings.schoolId)) ? settings : null;
 }
 
 export class OpenApplicationForm {
   constructor(
-    private readonly deps: {
+    private readonly deps: SchoolAccessDeps & {
       readonly admissionSettings: AdmissionSettingsRepository;
       readonly schools: SchoolRepository;
     },
@@ -169,7 +172,7 @@ export class OpenApplicationForm {
 /** The logo of the school behind an open application link; none for a closed or unknown link. */
 export class ReadApplicationSchoolLogo {
   constructor(
-    private readonly deps: {
+    private readonly deps: SchoolAccessDeps & {
       readonly admissionSettings: AdmissionSettingsRepository;
       readonly schools: SchoolRepository;
       readonly files: FileStore;
@@ -194,19 +197,20 @@ export class ReadApplicationSchoolLogo {
  */
 export class SubmitApplication {
   constructor(
-    private readonly deps: PolicyDeps & {
-      readonly admissionSettings: AdmissionSettingsRepository;
-      readonly applications: ApplicationRepository;
-      readonly schools: SchoolRepository;
-      readonly users: UserRepository;
-      readonly sampleSchools: SampleSchoolReader;
-      readonly rateLimiter: RateLimiter;
-      readonly mailer: Mailer;
-      readonly mailTemplates: MailTemplates;
-      readonly ids: IdGenerator;
-      readonly clock: Clock;
-      readonly appUrl: string;
-    },
+    private readonly deps: PolicyDeps &
+      SchoolAccessDeps & {
+        readonly admissionSettings: AdmissionSettingsRepository;
+        readonly applications: ApplicationRepository;
+        readonly schools: SchoolRepository;
+        readonly users: UserRepository;
+        readonly sampleSchools: SampleSchoolReader;
+        readonly rateLimiter: RateLimiter;
+        readonly mailer: Mailer;
+        readonly mailTemplates: MailTemplates;
+        readonly ids: IdGenerator;
+        readonly clock: Clock;
+        readonly appUrl: string;
+      },
   ) {}
 
   async execute(input: {

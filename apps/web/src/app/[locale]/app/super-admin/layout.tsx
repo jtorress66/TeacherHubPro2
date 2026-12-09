@@ -12,7 +12,7 @@ export default async function SuperAdminLayout(
   props: LocaleParams & { readonly children: ReactNode },
 ) {
   const locale = await localeFrom(props);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   if (user.role !== 'super_admin') notFound();
   return props.children;
 }

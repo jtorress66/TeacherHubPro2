@@ -212,7 +212,7 @@ export default async function HealthPage(props: Props) {
   const locale = await localeFrom(props);
   const search = await props.searchParams;
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const found = await getAppContainer().getBusinessHealth.execute({ actor: user });
   if (!found.ok) notFound();
   const view = found.value;

@@ -18,7 +18,7 @@ export async function POST(request: Request): Promise<Response> {
   const headers = { 'Cache-Control': 'private, no-store' };
   if (!parsed.success) return Response.json({ error: 'invalid' }, { status: 400, headers });
   const locale = isLocale(parsed.data.locale) ? parsed.data.locale : 'en';
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const outcome = await getAppContainer().requestSpeech.execute({
     actor: user,
     text: parsed.data.text,

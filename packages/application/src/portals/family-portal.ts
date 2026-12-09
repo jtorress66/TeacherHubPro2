@@ -6,7 +6,6 @@ import {
   buildFamilyReport,
   familyAnnouncements,
   familyAnnouncementDays,
-  isUsable,
   localDateIn,
   ok,
   type Announcement,
@@ -41,6 +40,7 @@ import type {
 } from '@thp/ports';
 import { familyConsents, type FamilyConsent } from '../consents/consents.ts';
 import { fail, type UseCaseError } from '../errors.ts';
+import { openFamilyLink, type FamilyLinkDeps } from './family-link.ts';
 import { familyLunch, type FamilyLunch } from '../lunch/lunch-menu.ts';
 import { familyDocuments, type FamilyDocument } from '../school-documents/school-documents.ts';
 import { upcomingSchoolEvents } from '../school-news/school-news.ts';
@@ -83,7 +83,7 @@ async function familyContacts(
 
 export class OpenFamilyPortal {
   constructor(
-    private readonly deps: {
+    private readonly deps: FamilyLinkDeps & {
       readonly portalLinks: PortalLinkRepository;
       readonly tokenHasher: TokenHasher;
       readonly clock: Clock;
@@ -117,8 +117,9 @@ export class OpenFamilyPortal {
   }): Promise<Result<FamilyPortal, UseCaseError>> {
     const { deps } = this;
     const now = deps.clock.now();
-    const link = await deps.portalLinks.findByTokenHash(await deps.tokenHasher.hash(input.token));
-    if (link === null || !isUsable(link, now)) return fail('not_found');
+    const opened = await openFamilyLink(deps, input.token);
+    if (!opened.ok) return opened;
+    const link = opened.value;
     const { schoolId, studentId } = link;
     const student = await deps.students.findById(schoolId, studentId);
     const cls = await deps.classes.findById(schoolId, link.classId);

@@ -1,4 +1,4 @@
-import { defaultGameModes, type Email } from '@thp/domain';
+import { activateSubscription, defaultGameModes, type Email, type SchoolId } from '@thp/domain';
 import {
   FakeBillingEvents,
   InMemoryAttendanceSessionRepository,
@@ -257,3 +257,14 @@ const day = 24 * 60 * 60 * 1000;
 export const advanceDays = (world: World, days: number): void => {
   world.clock.advanceBy(days * day);
 };
+
+/** The school pays for a month from now, so it stays open after its 7-day trial. */
+export async function paidFor(world: World, schoolId: SchoolId): Promise<void> {
+  const [subscription] = await world.subscriptions.listBySchool(schoolId);
+  if (subscription === undefined) throw new Error('no subscription');
+  const paid = activateSubscription(subscription, {
+    currentPeriodEnd: new Date(world.clock.now().getTime() + 31 * 24 * 60 * 60 * 1000),
+  });
+  if (!paid.ok) throw new Error(JSON.stringify(paid.error));
+  await world.subscriptions.save(paid.value);
+}

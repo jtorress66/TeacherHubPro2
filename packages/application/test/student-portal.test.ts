@@ -10,7 +10,7 @@ import {
   UploadAttachment,
 } from '../src/index.ts';
 import { gradedClass, valueOf } from './classroom.ts';
-import { advanceDays, makeWorld, type World } from './world.ts';
+import { advanceDays, makeWorld, paidFor, type World } from './world.ts';
 
 const notFound = { ok: false, error: { code: 'not_found' } };
 
@@ -118,6 +118,7 @@ describe('Student portal', () => {
   it('accepts a late submission and marks it', async () => {
     const world = makeWorld();
     const s = await setUp(world);
+    await paidFor(world, s.actor.schoolId);
     advanceDays(world, 30);
     const done = valueOf(
       await new SubmitAnswers(world).execute({

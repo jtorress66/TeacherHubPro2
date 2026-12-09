@@ -47,7 +47,7 @@ export function JoinFlow(props: {
     const reply = await findLiveByPinAction({ pin });
     setBusy(false);
     setLobby(reply.ok ? reply.lobby : null);
-    setMessage(reply.ok ? null : t('play.notFound'));
+    setMessage(reply.ok ? null : t(reply.closed === true ? 'errors.plan_ended' : 'play.notFound'));
   };
 
   const join = async (studentId: string) => {

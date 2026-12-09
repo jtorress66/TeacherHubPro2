@@ -213,7 +213,7 @@ function Source(props: { readonly view: SeoSourceView; readonly locale: Locale }
 export default async function SeoPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const app = getAppContainer();
   const [page, fixes] = await Promise.all([
     app.getSeoOverview.execute({ actor: user }),

@@ -11,7 +11,7 @@ const refused = (error: string, status = 422) => Response.json({ error }, { stat
 
 /** Stores a picture for a game item and returns its id; the builder then names it in an item. */
 export async function POST(request: Request): Promise<Response> {
-  const { user } = await requireUser(defaultLocale, { needsAccess: false });
+  const { user } = await requireUser(defaultLocale);
   const form = await request.formData().catch(() => null);
   const file = form?.get('picture');
   if (!(file instanceof File)) return refused('required', 400);

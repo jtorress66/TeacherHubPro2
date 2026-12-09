@@ -23,7 +23,7 @@ export async function draftSocialPostsAction(
   data: FormData,
 ): Promise<SocialDraftState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const done = await getAppContainer().requestSocialPosts.execute({ actor: user });
   if (!done.ok) return done.error.code === 'over_budget' ? { outcome: 'over_budget' } : {};
   revalidatePath(page(locale));
@@ -33,7 +33,7 @@ export async function draftSocialPostsAction(
 /** "Mark as posted" or "Dismiss" on a drafted social post. */
 export async function decideSocialPostAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const id = data.get('id');
   if (typeof id !== 'string') return;
   await getAppContainer().decideSocialPost.execute({

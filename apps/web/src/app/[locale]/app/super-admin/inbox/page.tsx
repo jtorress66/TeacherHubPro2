@@ -106,7 +106,7 @@ export default async function InboxPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { notice } = await props.searchParams;
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const app = getAppContainer();
   const listed = await app.listInbox.execute({ actor: user });
   if (!listed.ok) notFound();

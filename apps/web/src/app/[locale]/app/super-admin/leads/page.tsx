@@ -64,7 +64,7 @@ export default async function LeadsPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const search = await props.searchParams;
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const score = pick<LeadScore>(leadScores, search.score);
   const source = pick<LeadSource>(leadSources, search.source);
   const status = pick<LeadStatus>(leadStatuses, search.status);

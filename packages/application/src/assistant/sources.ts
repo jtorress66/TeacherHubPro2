@@ -20,8 +20,10 @@ import type {
   JobQueue,
   SourceCache,
   SourceFinder,
+  SubscriptionRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { checkPaidAccess } from '../accounts/ai-access.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
 import { findOwned } from './owned.ts';
 
@@ -47,6 +49,7 @@ export class RequestGenerationSources {
       readonly sourceStore: SourceStore;
       readonly jobs: Pick<JobQueue, 'enqueue'>;
       readonly clock: Clock;
+      readonly subscriptions: SubscriptionRepository;
     },
   ) {}
 
@@ -55,6 +58,9 @@ export class RequestGenerationSources {
     generationId: GenerationId;
   }): Promise<Result<'found' | 'started' | 'running', UseCaseError>> {
     const { deps } = this;
+    // A search costs money: only while the school's trial or plan runs.
+    const paid = await checkPaidAccess(deps, input.actor);
+    if (!paid.ok) return paid;
     const generation = await findOwned(deps.generations, input.actor, input.generationId);
     if (!generation.ok) return generation;
     const now = deps.clock.now();

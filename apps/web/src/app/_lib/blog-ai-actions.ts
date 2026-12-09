@@ -39,7 +39,7 @@ export async function suggestBlogTopicsAction(
   data: FormData,
 ): Promise<BlogAiState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const language = languageOf(data, locale);
   const job = await getAppContainer().blog.startTopics.execute({ actor: user, locale: language });
   if (!job.ok) return refused(job.error, locale);
@@ -52,7 +52,7 @@ export async function draftBlogPostAction(
   data: FormData,
 ): Promise<BlogAiState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const job = await getAppContainer().blog.startDraft.execute({
     actor: user,
     locale: languageOf(data, locale),
@@ -72,7 +72,7 @@ export async function translateBlogPostAction(
   data: FormData,
 ): Promise<BlogAiState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const postId = text(data, 'postId');
   const from = languageOf(data, locale);
   const job = await getAppContainer().blog.startTranslation.execute({

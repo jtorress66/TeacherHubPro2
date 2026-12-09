@@ -2,7 +2,6 @@ import {
   addDays,
   createAnnouncement,
   createSchoolEvent,
-  isUsable,
   mayPostAnnouncement,
   mayRemoveAnnouncement,
   ok,
@@ -45,6 +44,7 @@ import type {
   UserRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { openFamilyLink, type FamilyLinkDeps } from '../portals/family-link.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 
@@ -373,7 +373,7 @@ export interface FamilyCalendarLabels extends SchoolEventLabels {
  */
 export class ReadFamilyCalendar {
   constructor(
-    private readonly deps: {
+    private readonly deps: FamilyLinkDeps & {
       readonly portalLinks: PortalLinkRepository;
       readonly tokenHasher: TokenHasher;
       readonly clock: Clock;
@@ -390,8 +390,9 @@ export class ReadFamilyCalendar {
   > {
     const { deps } = this;
     const now = deps.clock.now();
-    const link = await deps.portalLinks.findByTokenHash(await deps.tokenHasher.hash(input.token));
-    if (link === null || !isUsable(link, now)) return fail('not_found');
+    const opened = await openFamilyLink(deps, input.token);
+    if (!opened.ok) return opened;
+    const link = opened.value;
     const school = await deps.schools.findById(link.schoolId);
     const events = (await deps.schoolEvents.listBySchool(link.schoolId)).map((event) =>
       schoolCalendarEvent(event, input.labels),

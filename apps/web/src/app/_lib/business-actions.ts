@@ -21,7 +21,7 @@ export async function requestBriefAction(
   data: FormData,
 ): Promise<BriefRequestState> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const done = await getAppContainer().requestBusinessBrief.execute({ actor: user });
   if (!done.ok) return {};
   revalidatePath(`/${locale}/app/super-admin/assistant`);

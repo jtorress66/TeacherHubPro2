@@ -26,6 +26,7 @@ import type {
   UserRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { requireOpenSchool, type SchoolAccessDeps } from '../accounts/school-access.ts';
 
 /** The calendar shows plans and due dates from this many days ago… */
 export const calendarDaysBack = 60;
@@ -103,7 +104,7 @@ export interface CalendarFeedContent {
   readonly text: string;
 }
 
-interface ReadDeps {
+interface ReadDeps extends SchoolAccessDeps {
   readonly calendarFeeds: CalendarFeedRepository;
   readonly tokenHasher: TokenHasher;
   readonly users: UserRepository;
@@ -131,6 +132,8 @@ export class ReadCalendarFeed {
     );
     if (feed === null) return fail('not_found');
     const { schoolId, teacherId } = feed;
+    const open = await requireOpenSchool(this.deps, schoolId);
+    if (!open.ok) return open;
     const teacher = await this.deps.users.findById(schoolId, teacherId);
     // No teacher (or a suspended one): no calendar.
     if (teacher?.suspendedAt !== null) return fail('not_found');

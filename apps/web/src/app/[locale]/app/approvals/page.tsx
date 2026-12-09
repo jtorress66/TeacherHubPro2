@@ -29,7 +29,7 @@ export default async function ApprovalsPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const search = await props.searchParams;
-  const { user, school } = await requireUser(locale, { needsAccess: false });
+  const { user, school } = await requireUser(locale);
   const timeZone = await teacherTimeZone();
   const listed = await getAppContainer().listApprovals.execute({
     actor: user,

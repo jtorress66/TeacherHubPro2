@@ -63,7 +63,10 @@ export async function deleteLiveSessionAction(data: FormData): Promise<void> {
 // Students: no account. A PIN finds the session; tapping a name joins it; the ticket that comes
 // back is the only key for the rest.
 
-export type LobbyReply = { readonly ok: true; readonly lobby: LiveLobby } | { readonly ok: false };
+export type LobbyReply =
+  | { readonly ok: true; readonly lobby: LiveLobby }
+  /** `closed`: the school's trial or plan has ended, rather than a wrong PIN. */
+  | { readonly ok: false; readonly closed?: boolean };
 export type JoinReply =
   { readonly ok: true; readonly join: LiveJoin } | { readonly ok: false; readonly message: string };
 
@@ -76,7 +79,8 @@ export async function findLiveByPinAction(input: { readonly pin: string }): Prom
   const parsed = pin.safeParse(input.pin);
   if (!parsed.success) return { ok: false };
   const lobby = await getAppContainer().findLiveSessionByPin.execute({ pin: parsed.data });
-  return lobby.ok ? { ok: true, lobby: lobby.value } : { ok: false };
+  if (lobby.ok) return { ok: true, lobby: lobby.value };
+  return lobby.error.code === 'plan_ended' ? { ok: false, closed: true } : { ok: false };
 }
 
 const joinInput = z.object({

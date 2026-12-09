@@ -22,7 +22,7 @@ const page = (locale: Locale) => `/${locale}/app/super-admin/inbox`;
 /** "Send reply": the reply as edited, signed in the chosen language. */
 export async function sendInboxReplyAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const chosen = textOf(data, 'language');
   const language: Language = (languages as readonly string[]).includes(chosen)
     ? (chosen as Language)
@@ -46,7 +46,7 @@ export async function sendInboxReplyAction(data: FormData): Promise<void> {
 /** "Dismiss": closes the email without a reply. */
 export async function dismissInboxMessageAction(data: FormData): Promise<void> {
   const locale = localeOf(data);
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   await getAppContainer().dismissInboxMessage.execute({
     actor: user,
     messageId: textOf(data, 'messageId') as InboxMessageId,

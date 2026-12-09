@@ -20,7 +20,7 @@ export default async function UsersPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { q, school } = await props.searchParams;
-  const { user } = await requireUser(locale, { needsAccess: false });
+  const { user } = await requireUser(locale);
   const app = getAppContainer();
   const { ownerEmail } = app;
   const [users, schools] = await Promise.all([

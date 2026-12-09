@@ -23,23 +23,30 @@ import type {
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { playerTicket, readTicket, type LiveActor } from './live-tickets.ts';
+import { requireOpenSchool, type SchoolAccessDeps } from '../accounts/school-access.ts';
 import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 
 // What a student does without an account: enter the session's PIN, then tap their own name.
 
-interface PinDeps {
+interface PinDeps extends SchoolAccessDeps {
   readonly liveSessions: LiveSessionRepository;
   readonly clock: Clock;
 }
 
-/** The open session behind a PIN; one left open too long is closed and not found. */
-async function openByPin(deps: PinDeps, pin: string): Promise<LiveSession | null> {
+/**
+ * The open session behind a PIN; one left open too long is closed and not found, and one of a
+ * school whose trial or plan has ended is closed to players.
+ */
+async function openByPin(deps: PinDeps, pin: string): Promise<Result<LiveSession, UseCaseError>> {
   const session = await deps.liveSessions.findOpenByPin(pin.trim());
-  if (session === null) return null;
-  if (!isStaleLiveSession(session, deps.clock.now())) return session;
-  const ended = endSession(session, deps.clock.now());
-  if (ended.ok) await deps.liveSessions.save(ended.value);
-  return null;
+  if (session === null) return fail('not_found');
+  if (isStaleLiveSession(session, deps.clock.now())) {
+    const ended = endSession(session, deps.clock.now());
+    if (ended.ok) await deps.liveSessions.save(ended.value);
+    return fail('not_found');
+  }
+  const open = await requireOpenSchool(deps, session.schoolId);
+  return open.ok ? ok(session) : open;
 }
 
 export interface LiveLobby {
@@ -73,8 +80,9 @@ export class FindLiveSessionByPin {
   constructor(private readonly deps: RosterDeps & { readonly games: GameRepository }) {}
 
   async execute(input: { readonly pin: string }): Promise<Result<LiveLobby, UseCaseError>> {
-    const session = await openByPin(this.deps, input.pin);
-    if (session === null) return fail('not_found');
+    const opened = await openByPin(this.deps, input.pin);
+    if (!opened.ok) return opened;
+    const session = opened.value;
     const game = await this.deps.games.findById(session.schoolId, session.gameId);
     const { names, active } = await rosterOf(this.deps, session);
     const taken = new Set(active.map((p) => p.studentId));
@@ -111,8 +119,9 @@ export class JoinLiveSession {
     readonly studentId: string;
     readonly reconnectToken?: string;
   }): Promise<Result<LiveJoin, UseCaseError>> {
-    const session = await openByPin(this.deps, input.pin);
-    if (session === null) return fail('not_found');
+    const opened = await openByPin(this.deps, input.pin);
+    if (!opened.ok) return opened;
+    const session = opened.value;
     const { names, active } = await rosterOf(this.deps, session);
     const name = names.find((n) => n.studentId === input.studentId);
     if (name === undefined) return fail('not_found');
