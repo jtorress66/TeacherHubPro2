@@ -143,6 +143,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0070_trial_ai_allowance',
           '0069_consent_rules',
           '0068_family_consents',
           '0067_health_reports',
@@ -290,6 +291,7 @@ describe('migrations', () => {
           '0067_health_reports',
           '0068_family_consents',
           '0069_consent_rules',
+          '0070_trial_ai_allowance',
         ],
       },
     });
