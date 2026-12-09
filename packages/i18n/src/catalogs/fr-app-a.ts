@@ -512,6 +512,11 @@ export const frAppA = {
       "Votre compte a un accès complet en tant que propriétaire de la plateforme ; aucun forfait n'est nécessaire.",
     title: 'Forfaits et facturation',
     onTrial: "Vous êtes en période d'essai gratuit : encore {days} jours.",
+    planCanceled:
+      'Votre abonnement est terminé. Choisissez un abonnement pour continuer à utiliser TeacherHubPro. Vos classes et votre travail sont conservés.',
+    manage: 'Gérer la facturation',
+    manageHint:
+      "Mettez à jour votre carte, téléchargez vos reçus ou résiliez sur la page sécurisée de Stripe. Si vous résiliez, votre abonnement fonctionne jusqu'à la fin de la période payée.",
     trialAiNote: "Un abonnement payant n'a pas de limite d'IA.",
     trialEnded:
       'Votre essai gratuit est terminé. Choisissez un forfait pour continuer à utiliser TeacherHubPro.',

@@ -38,6 +38,7 @@ export {
   type CheckoutInput,
   type StartCheckoutDeps,
 } from './billing/start-checkout.ts';
+export { OpenBillingPortal, type OpenBillingPortalDeps } from './billing/open-billing-portal.ts';
 export {
   HandleBillingWebhook,
   type HandleBillingWebhookDeps,

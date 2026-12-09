@@ -1,6 +1,7 @@
 import { err, ok, type PlanId, type Result, type SchoolId, type SubscriptionId } from '@thp/domain';
 import type {
   BillingError,
+  BillingPortal,
   BillingRewards,
   BillingEvent,
   BillingEventError,
@@ -10,6 +11,22 @@ import type {
   CheckoutSessions,
   SubscriptionRenewal,
 } from '@thp/ports';
+
+/** A stand-in billing page: remembers what was opened. */
+export class FakeBillingPortal implements BillingPortal {
+  readonly opened: { readonly externalId: string; readonly returnUrl: string }[] = [];
+
+  constructor(private readonly options: { readonly fail?: boolean } = {}) {}
+
+  openPortal(
+    externalId: string,
+    returnUrl: string,
+  ): Promise<Result<{ url: string }, BillingError>> {
+    if (this.options.fail === true) return Promise.resolve(err({ code: 'unavailable' }));
+    this.opened.push({ externalId, returnUrl });
+    return Promise.resolve(ok({ url: `https://billing.test/portal/${externalId}` }));
+  }
+}
 
 export class FakeCheckoutSessions implements CheckoutSessions {
   readonly requests: CheckoutRequest[] = [];

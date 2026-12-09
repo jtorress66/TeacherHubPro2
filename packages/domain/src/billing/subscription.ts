@@ -6,6 +6,7 @@ import {
   type TransitionTable,
 } from '../shared/state-machine.ts';
 import { invalid, outOfRange, type ValidationError } from '../shared/validation.ts';
+import { isAdminOf, type Role } from '../users/roles.ts';
 import { isValidQuantity, planCatalog, trialDays, type PlanId } from './plan-catalog.ts';
 
 export const subscriptionStatuses = [
@@ -52,7 +53,7 @@ export interface TrialInput {
 }
 
 const transitions: TransitionTable<SubscriptionStatus, SubscriptionAction> = {
-  activate: ['trialing', 'past_due'],
+  activate: ['trialing', 'past_due', 'canceled', 'expired'],
   renew: ['active', 'past_due'],
   mark_past_due: ['active'],
   cancel: ['trialing', 'active', 'past_due'],
@@ -220,3 +221,9 @@ export function trialDaysLeft(subscription: Subscription, now: Date): number | n
 export function seatLimit(subscription: Subscription): number {
   return planCatalog[subscription.planId].unit === 'account' ? 1 : subscription.quantity;
 }
+
+/** Whoever pays for the subscription, or runs its school, may buy a plan and manage its billing. */
+export const mayManageBilling = (
+  actor: { readonly id: UserId; readonly role: Role; readonly schoolId: SchoolId },
+  subscription: Subscription,
+): boolean => subscription.ownerId === actor.id || isAdminOf(actor, subscription.schoolId);

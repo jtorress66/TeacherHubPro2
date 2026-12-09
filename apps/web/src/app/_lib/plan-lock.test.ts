@@ -53,6 +53,6 @@ describe('the app once a trial or plan has ended', () => {
       .split(/^export async function /mu)
       .filter((part) => part.includes('needsAccess: false'))
       .map((part) => part.slice(0, part.indexOf('(')));
-    expect(openActions).toEqual(['upgradeAction', 'payLocalCheckoutAction']);
+    expect(openActions).toEqual(['upgradeAction', 'manageBillingAction', 'payLocalCheckoutAction']);
   });
 });

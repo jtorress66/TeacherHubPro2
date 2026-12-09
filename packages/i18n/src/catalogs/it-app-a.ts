@@ -513,6 +513,11 @@ export const itAppA = {
       'Il Suo account ha accesso completo in quanto proprietario della piattaforma; non serve alcun piano.',
     title: 'Piani e fatturazione',
     onTrial: 'Sta usando la prova gratuita: {days} giorni rimasti.',
+    planCanceled:
+      'Il Suo piano è terminato. Scelga un piano per continuare a usare TeacherHubPro. Le Sue classi e il Suo lavoro sono salvati.',
+    manage: 'Gestisci la fatturazione',
+    manageHint:
+      'Aggiorni la carta, scarichi le ricevute o annulli sulla pagina sicura di Stripe. Se annulla, il piano resta attivo fino alla fine del periodo pagato.',
     trialAiNote: 'Un piano a pagamento non ha limiti di IA.',
     trialEnded:
       'La prova gratuita è terminata. Scelga un piano per continuare a usare TeacherHubPro.',

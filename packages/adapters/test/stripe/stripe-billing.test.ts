@@ -4,10 +4,12 @@ import type { Email, SchoolId, SubscriptionId } from '@thp/domain';
 import type { BillingEvent, CheckoutRequest } from '@thp/ports';
 import {
   billingEventsContract,
+  billingPortalContract,
   billingRewardsContract,
   subscriptionRenewalContract,
   checkoutSessionsContract,
 } from '@thp/testing';
+import { StripeBillingPortal } from '../../src/billing/stripe-billing-portal.ts';
 import { StripeBillingRewards } from '../../src/billing/stripe-billing-rewards.ts';
 import { StripeSubscriptionRenewal } from '../../src/billing/stripe-subscription-renewal.ts';
 import { StripeBillingEvents } from '../../src/billing/stripe-billing-events.ts';
@@ -328,6 +330,45 @@ describe('StripeBillingRewards', () => {
     expect(Object.fromEntries(requests[0]?.params ?? [])).toEqual({
       trial_end: String(unix(new Date('2027-01-15T00:00:00Z'))),
       proration_behavior: 'none',
+    });
+  });
+});
+
+billingPortalContract('StripeBillingPortal', {
+  working: () =>
+    new StripeBillingPortal(
+      fakeStripe([
+        on('GET', '/v1/subscriptions/ext-1', { body: recorded('subscription-with-customer') }),
+        on('POST', '/v1/billing_portal/sessions', { body: recorded('billing-portal-session') }),
+      ]).stripe,
+    ),
+  failing: () =>
+    new StripeBillingPortal(
+      fakeStripe([
+        on('GET', '/v1/subscriptions/ext-1', { status: 500, body: recorded('api-error') }),
+      ]).stripe,
+    ),
+});
+
+describe('StripeBillingPortal', () => {
+  it("opens the portal for the subscription's customer, returning to Billing", async () => {
+    const { stripe, requests } = fakeStripe([
+      on('GET', '/v1/subscriptions/ext-1', { body: recorded('subscription-with-customer') }),
+      on('POST', '/v1/billing_portal/sessions', { body: recorded('billing-portal-session') }),
+    ]);
+
+    const opened = await new StripeBillingPortal(stripe).openPortal(
+      'ext-1',
+      'https://app.test/en/app/billing',
+    );
+
+    expect(opened).toEqual({
+      ok: true,
+      value: { url: 'https://billing.stripe.com/p/session/test_1' },
+    });
+    expect(Object.fromEntries(requests[1]?.params ?? [])).toEqual({
+      customer: 'cus_test_1',
+      return_url: 'https://app.test/en/app/billing',
     });
   });
 });

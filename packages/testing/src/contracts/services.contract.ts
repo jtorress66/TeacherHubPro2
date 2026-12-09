@@ -5,6 +5,7 @@ import type {
   BillingEvents,
   BillingRewards,
   SubscriptionRenewal,
+  BillingPortal,
   CheckoutSessions,
   LlmClient,
   LlmError,
@@ -270,6 +271,32 @@ export function subscriptionRenewalContract(
         const unavailable = { ok: false, error: { code: 'unavailable' } };
         expect(await failing().stopRenewal('ext-1')).toEqual(unavailable);
         expect(await failing().resumeRenewal('ext-1')).toEqual(unavailable);
+      });
+    }
+  });
+}
+
+export function billingPortalContract(
+  name: string,
+  setup: {
+    readonly working: () => BillingPortal;
+    /** Omitted for a stand-in that cannot fail. */
+    readonly failing?: () => BillingPortal;
+  },
+): void {
+  describe(`${name} (BillingPortal contract)`, () => {
+    it('gives a link to the billing page for a paid subscription', async () => {
+      const opened = await setup.working().openPortal('ext-1', 'https://app.test/en/app/billing');
+      expect(opened.ok && opened.value.url.startsWith('http')).toBe(true);
+    });
+
+    const { failing } = setup;
+    if (failing !== undefined) {
+      it('reports a provider that cannot be reached as unavailable', async () => {
+        expect(await failing().openPortal('ext-1', 'https://app.test/en/app/billing')).toEqual({
+          ok: false,
+          error: { code: 'unavailable' },
+        });
       });
     }
   });

@@ -533,6 +533,11 @@ export const es: Messages = {
       'Su cuenta tiene acceso completo como propietario de la plataforma; no necesita un plan.',
     title: 'Planes y pagos',
     onTrial: 'Estás en la prueba gratis: quedan {days} días.',
+    planCanceled:
+      'Su plan terminó. Elija un plan para seguir usando TeacherHubPro. Sus clases y su trabajo están guardados.',
+    manage: 'Administrar la facturación',
+    manageHint:
+      'Actualice su tarjeta, descargue recibos o cancele en la página segura de Stripe. Si cancela, su plan sigue funcionando hasta el final del tiempo que pagó.',
     trialAiNote: 'Un plan pagado no tiene límite de IA.',
     trialEnded: 'Tu prueba gratis terminó. Elige un plan para seguir usando TeacherHubPro.',
     currentPlan: 'Tienes el plan {plan}.',
