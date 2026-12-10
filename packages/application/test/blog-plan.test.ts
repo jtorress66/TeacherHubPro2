@@ -316,6 +316,16 @@ describe('the assistant keeping a week of drafts ready', () => {
     expect(await world.fill.execute()).toEqual({ started: 0 });
   });
 
+  it('keeps the day’s fill, and a request for one, until there is a super admin to write as', async () => {
+    const world = setup();
+    unwrap(await world.savePlan.execute({ actor: owner, form: planForm }));
+    unwrap(await world.requestFill.execute({ actor: owner }));
+    world.deps.userDirectory = { listByRole: () => Promise.resolve([]) };
+    expect(await world.fill.execute()).toEqual({ started: 0 });
+    world.deps.userDirectory = { listByRole: () => Promise.resolve([owner]) };
+    expect(await world.fill.execute()).toEqual({ started: 4 });
+  });
+
   it('fills again the same day when asked, counting drafts waiting and drafts being written', async () => {
     const world = setup();
     unwrap(

@@ -229,10 +229,12 @@ export class FillBlogQueue {
     const plan = await deps.blogPlans.get();
     const none = { started: 0 };
     if (!plan.enabled) return none;
-    const now = deps.clock.now();
-    if (!(await deps.blogPlans.claimFill(briefDay(now)))) return none;
+    // With no super admin to write as, the day's fill (or a request for one) waits for the next
+    // check instead of being used up.
     const [author] = await deps.userDirectory.listByRole('super_admin');
     if (author === undefined) return none;
+    const now = deps.clock.now();
+    if (!(await deps.blogPlans.claimFill(briefDay(now)))) return none;
     const posts = await deps.blogPosts.listAll();
     let affordable = Math.floor((await budgetLeft(deps)) / aiEstimateForAutoPost(plan));
     let started = 0;
