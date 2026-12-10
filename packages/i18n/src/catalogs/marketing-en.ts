@@ -1047,6 +1047,7 @@ export const marketingEn = {
       s5Text:
         'If something is hard to use, write to us from the contact page and tell us the page and what happened.',
       reportLink: 'Read our full accessibility report (VPAT)',
+      reportShort: 'Accessibility report (VPAT)',
       reportMetaTitle: 'Accessibility conformance report (VPAT) for TeacherHubPro',
       reportMetaDescription:
         'TeacherHubPro’s accessibility report, based on the VPAT 2.5 template: each WCAG 2.2 A and AA requirement and how the app meets it.',
