@@ -82,13 +82,19 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     }
 
     // Without the live site the worker audits the made-up one, and the page says so.
+    // Tests running alongside (snippet fixes, social posts) add a "title too short" row to
+    // today's audit, so the list can show that row before the worker's audit lands: reload
+    // until the worker's problems are there.
     const problems = audit.getByRole('list', { name: t('seo.audit.problems') });
-    await expect(problems).toBeVisible({ timeout: collectWaitMs });
-    await expect(audit.getByRole('heading', { level: 2 })).toContainText(t('seo.sample'));
-    await expect(audit.getByText(t('seo.audit.sampleNote'))).toBeVisible();
     const errorPage = problems
       .getByRole('listitem')
       .filter({ hasText: t('seo.issues.error_status') });
+    await expect(async () => {
+      await page.reload();
+      await expect(errorPage).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: collectWaitMs, intervals: [2000] });
+    await expect(audit.getByRole('heading', { level: 2 })).toContainText(t('seo.sample'));
+    await expect(audit.getByText(t('seo.audit.sampleNote'))).toBeVisible();
     await expect(errorPage).toContainText(t('seo.fixes.error_status'));
     await errorPage.getByText(t('seo.issues.error_status')).click();
     await expect(errorPage.getByRole('link', { name: /\/en\/old-page$/u })).toBeVisible();
