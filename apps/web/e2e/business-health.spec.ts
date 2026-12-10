@@ -1,25 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { createTranslator, type Locale } from '@thp/i18n';
-import { resetSuperAdmins } from './database.ts';
+import { createTranslator } from '@thp/i18n';
+import { makeSuperAdmin } from './database.ts';
 import { signUp, uniqueEmail } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
     .violations;
-
-/** Signs up a new teacher and makes them the super admin. */
-async function superAdmin(page: Page, locale: Locale): Promise<void> {
-  const t = createTranslator(locale);
-  await resetSuperAdmins();
-  const email = await signUp(page, locale, uniqueEmail('root'));
-  await page.goto(`/${locale}/setup`);
-  const setup = page.getByRole('form', { name: t('passwords.setupTitle') });
-  await setup.getByLabel(t('auth.email')).fill(email);
-  await setup.getByLabel(t('passwords.setupKey')).fill('e2e-super-admin-setup-key');
-  await setup.getByRole('button', { name: t('passwords.setupButton') }).click();
-  await expect(page.getByRole('status')).toContainText(email);
-}
 
 for (const locale of ['en', 'es'] as const) {
   const t = createTranslator(locale);
@@ -36,7 +23,7 @@ for (const locale of ['en', 'es'] as const) {
     await signUp(arriving, locale, uniqueEmail('linkedin'));
     await visitor.close();
 
-    await superAdmin(page, locale);
+    await makeSuperAdmin(await signUp(page, locale, uniqueEmail('root')));
     const path = `/${locale}/app/super-admin/health`;
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('health.title'));

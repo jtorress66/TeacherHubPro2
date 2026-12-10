@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { demoVideo } from '../src/server/demo-videos.ts';
 import { socialLinks } from '../src/server/social-links.ts';
-import { resetSuperAdmins } from './database.ts';
+import { makeSuperAdmin } from './database.ts';
 import { signUp, structuredData, uniqueEmail } from './helpers.ts';
 
 // The hero drawing fades in; its own test checks the motion, so these checks run with it still.
@@ -257,15 +257,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     expect(await axe(page)).toEqual([]);
 
     // A super admin sees both leads.
-    await resetSuperAdmins();
     const admin = await (await browser.newContext()).newPage();
     const rootEmail = await signUp(admin, locale, uniqueEmail('root'));
-    await admin.goto(`/${locale}/setup`);
-    const setup = admin.getByRole('form', { name: t('passwords.setupTitle') });
-    await setup.getByLabel(t('auth.email')).fill(rootEmail);
-    await setup.getByLabel(t('passwords.setupKey')).fill('e2e-super-admin-setup-key');
-    await setup.getByRole('button', { name: t('passwords.setupButton') }).click();
-    await expect(admin.getByRole('status')).toContainText(rootEmail);
+    await makeSuperAdmin(rootEmail);
     await admin.goto(`/${locale}/app/super-admin/leads?q=${stamp}`);
     const leads = admin.getByRole('list', { name: t('marketing.leads.title') });
     await expect(leads.getByRole('listitem')).toHaveCount(2);

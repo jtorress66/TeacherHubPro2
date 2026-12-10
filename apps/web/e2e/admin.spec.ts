@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { resetSuperAdmins } from './database.ts';
+import { withoutSuperAdmins } from './database.ts';
 import { continueHere, logIn, signUp, skipTour, uniqueEmail } from './helpers.ts';
 
 const setupKey = 'e2e-super-admin-setup-key';
@@ -37,10 +37,6 @@ async function choosePassword(browser: Browser, locale: Locale, link: string): P
   return page;
 }
 
-test.beforeEach(async () => {
-  await resetSuperAdmins();
-});
-
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
 
@@ -57,12 +53,15 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     expect(rootSchoolPath).toBe(`/${locale}/app`);
 
     // The first super admin, with the server's setup key.
-    await page.goto(`/${locale}/setup`);
-    const setup = page.getByRole('form', { name: t('passwords.setupTitle') });
-    await setup.getByLabel(t('auth.email')).fill(rootEmail);
-    await setup.getByLabel(t('passwords.setupKey')).fill(setupKey);
-    await setup.getByRole('button', { name: t('passwords.setupButton') }).click();
-    await expect(page.getByRole('status')).toContainText(rootEmail);
+    // The page only works while there is none, so the others are set aside for this step alone.
+    await withoutSuperAdmins(async () => {
+      await page.goto(`/${locale}/setup`);
+      const setup = page.getByRole('form', { name: t('passwords.setupTitle') });
+      await setup.getByLabel(t('auth.email')).fill(rootEmail);
+      await setup.getByLabel(t('passwords.setupKey')).fill(setupKey);
+      await setup.getByRole('button', { name: t('passwords.setupButton') }).click();
+      await expect(page.getByRole('status')).toContainText(rootEmail);
+    });
 
     // The owner's access never expires.
     await page.goto(`/${locale}/app`);

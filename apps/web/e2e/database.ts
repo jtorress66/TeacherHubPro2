@@ -5,17 +5,34 @@ const databaseUrl =
   process.env.DATABASE_URL ?? 'postgres://teacherhub:teacherhub@localhost:5433/teacherhub';
 
 /**
- * Test-only: turns any super admin back into a teacher, so the first super admin setup page can
- * run again on every local E2E run against the shared test database.
+ * Test-only: runs `step` with no super admin, so the first super admin setup page can run, then
+ * gives the role back to everyone who had it. Other tests running at the same time need their
+ * super admins, so keep `step` as short as the setup itself.
  */
-export async function resetSuperAdmins(): Promise<void> {
+export async function withoutSuperAdmins(step: () => Promise<void>): Promise<void> {
   const db = createDatabase(databaseUrl);
   try {
-    await db
+    const demoted = await db
       .updateTable('users')
       .set({ role: 'teacher' })
       .where('role', '=', 'super_admin')
+      .returning('id')
       .execute();
+    try {
+      await step();
+    } finally {
+      if (demoted.length > 0) {
+        await db
+          .updateTable('users')
+          .set({ role: 'super_admin' })
+          .where(
+            'id',
+            'in',
+            demoted.map((row) => row.id),
+          )
+          .execute();
+      }
+    }
   } finally {
     await db.destroy();
   }

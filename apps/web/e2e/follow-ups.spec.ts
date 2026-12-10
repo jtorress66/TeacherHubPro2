@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { checkInUnsubscribeToken, isOptedOut, resetSuperAdmins } from './database.ts';
+import { checkInUnsubscribeToken, isOptedOut, makeSuperAdmin } from './database.ts';
 import { signUp, uniqueEmail } from './helpers.ts';
 
 const axe = async (page: Page) =>
@@ -13,14 +13,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   test(`a super admin turns the automatic emails on and off on the Leads page (${locale})`, async ({
     page,
   }) => {
-    await resetSuperAdmins();
-    const rootEmail = await signUp(page, locale, uniqueEmail('root'));
-    await page.goto(`/${locale}/setup`);
-    const setup = page.getByRole('form', { name: t('passwords.setupTitle') });
-    await setup.getByLabel(t('auth.email')).fill(rootEmail);
-    await setup.getByLabel(t('passwords.setupKey')).fill('e2e-super-admin-setup-key');
-    await setup.getByRole('button', { name: t('passwords.setupButton') }).click();
-    await expect(page.getByRole('status')).toContainText(rootEmail);
+    await makeSuperAdmin(await signUp(page, locale, uniqueEmail('root')));
 
     await page.goto(`/${locale}/app/super-admin/leads`);
     const heading = (state: 'switchOn' | 'switchOff') =>

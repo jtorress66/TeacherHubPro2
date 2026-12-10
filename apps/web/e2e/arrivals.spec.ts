@@ -1,6 +1,6 @@
 import { expect, test, type Browser } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { resetSuperAdmins } from './database.ts';
+import { makeSuperAdmin } from './database.ts';
 import { signUp, uniqueEmail } from './helpers.ts';
 
 /** A teacher who arrives on `path` (optionally with Global Privacy Control) and signs up. */
@@ -35,14 +35,7 @@ for (const locale of ['en', 'es'] as const) {
     );
     const private_ = await arriveAndSignUp(browser, locale, `/${locale}?utm_source=linkedin`, true);
 
-    await resetSuperAdmins();
-    const rootEmail = await signUp(page, locale, uniqueEmail('root'));
-    await page.goto(`/${locale}/setup`);
-    const setup = page.getByRole('form', { name: t('passwords.setupTitle') });
-    await setup.getByLabel(t('auth.email')).fill(rootEmail);
-    await setup.getByLabel(t('passwords.setupKey')).fill('e2e-super-admin-setup-key');
-    await setup.getByRole('button', { name: t('passwords.setupButton') }).click();
-    await expect(page.getByRole('status')).toContainText(rootEmail);
+    await makeSuperAdmin(await signUp(page, locale, uniqueEmail('root')));
 
     await page.goto(`/${locale}/app/super-admin/leads?q=${encodeURIComponent(tagged)}`);
     await expect(page.getByTestId('lead-arrival')).toHaveText(
