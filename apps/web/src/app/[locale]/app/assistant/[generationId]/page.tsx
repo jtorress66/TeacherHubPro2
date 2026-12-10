@@ -13,6 +13,7 @@ import { getAppContainer } from '../../../../../container.ts';
 import { deleteGenerationAction } from '../../../../_lib/assistant-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; generationId: string }>;
@@ -50,6 +51,7 @@ export default async function GenerationPage(props: Props) {
       <h1>
         {t(`assistant.type_${generation.type}`)}: {generation.topic}
       </h1>
+      <TrialAiNotice locale={locale} />
       <p className="hint">
         {t(`assistant.subject_${generation.subject}`)} · {generation.grade} ·{' '}
         {t('assistant.madeOn', { date: day.format(generation.createdAt) })}

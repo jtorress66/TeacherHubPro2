@@ -9,6 +9,7 @@ import { formatDate } from '../../../../../server/lesson-plan-display.ts';
 import { deletePrepAction, resumePrepAction } from '../../../../_lib/prep-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; batchId: string }> };
 
@@ -144,6 +145,7 @@ export default async function PrepBatchPage(props: Props) {
         <Link href={`/${locale}/app/prep`}>← {t('prep.back')}</Link>
       </p>
       <h1>{batch.request.prompt}</h1>
+      <TrialAiNotice locale={locale} />
       <p className="muted">
         {t('prep.weekOf', { date: formatDate(batch.request.weekStart, locale) })} ·{' '}
         <span className={`badge prep-${batch.status}`} data-testid="prep-status">

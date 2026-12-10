@@ -6,6 +6,7 @@ import { BlankRubricForm, RubricDraftForm } from '../../../../components/rubric-
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
+import { TrialAiNotice } from '../../../../components/trial-ai-notice.tsx';
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
 
@@ -21,6 +22,7 @@ export default async function RubricsPage(props: LocaleParams) {
   return (
     <section className="stack">
       <h1>{t('rubrics.heading')}</h1>
+      <TrialAiNotice locale={locale} />
       <p>{t('rubrics.intro')}</p>
       {rubrics.length === 0 ? (
         <p>{t('rubrics.empty')}</p>

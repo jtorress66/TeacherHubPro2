@@ -11,6 +11,7 @@ import { getAppContainer } from '../../../../../container.ts';
 import { deletePresentationAction } from '../../../../_lib/assistant-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; presentationId: string }>;
@@ -41,6 +42,7 @@ export default async function PresentationPage(props: Props) {
         <Link href={base}>← {t('presentations.back')}</Link>
       </p>
       <h1>{presentation.name}</h1>
+      <TrialAiNotice locale={locale} />
       <div className="button-row">
         <Link className="button" href={`${base}/${presentation.id}/present`}>
           {t('presentations.present')}

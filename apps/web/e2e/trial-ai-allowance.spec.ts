@@ -21,6 +21,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await form.getByLabel(t('assistant.topic')).fill('Fractions');
     await form.getByRole('button', { name: t('assistant.submit') }).click();
     await expect(page).toHaveURL(/\/assistant\/[^/]+$/, { timeout: 30_000 });
+    // The result itself says how many are left, so teachers see it as they use them.
+    await expect(page.getByTestId('trial-ai-notice')).toHaveText(
+      `${left(24)} · ${t('billing.trialAiNote')}`,
+    );
     await page.goto(`/${locale}/app`);
     await expect(page.getByTestId('trial-ai-left')).toHaveText(left(24));
 
@@ -30,7 +34,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await form.getByLabel(t('assistant.topic')).fill('Decimals');
     await form.getByRole('button', { name: t('assistant.submit') }).click();
     await expect(page.getByText(t('errors.trial_ai_used_up'))).toBeVisible();
-    await page.goto(`/${locale}/app/billing`);
+    const notice = page.getByTestId('trial-ai-notice');
+    await expect(notice).toContainText(left(0));
+    await notice.getByRole('link', { name: t('dashboard.seePlans') }).click();
+    await expect(page).toHaveURL(/\/app\/billing$/);
     await expect(page.getByTestId('trial-ai-left')).toHaveText(left(0));
     await expect(page.getByText(t('billing.trialAiNote'))).toBeVisible();
   });

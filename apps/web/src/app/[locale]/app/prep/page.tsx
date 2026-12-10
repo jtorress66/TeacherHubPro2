@@ -10,6 +10,7 @@ import { classDefaults } from '../../../../server/prep-forms.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { teacherTimeZone } from '../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
+import { TrialAiNotice } from '../../../../components/trial-ai-notice.tsx';
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
 
@@ -51,6 +52,7 @@ export default async function PrepPage(props: LocaleParams) {
   return (
     <section className="stack">
       <h1>{t('prep.title')}</h1>
+      <TrialAiNotice locale={locale} />
       <p>{t('prep.intro')}</p>
       <section className="card stack" aria-labelledby="new-prep-heading">
         <h2 id="new-prep-heading">{t('prep.newTitle')}</h2>

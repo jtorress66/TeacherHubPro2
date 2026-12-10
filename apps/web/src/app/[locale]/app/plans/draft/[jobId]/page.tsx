@@ -6,6 +6,7 @@ import { DraftProgress } from '../../../../../../components/planner-forms.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; jobId: string }> };
 
@@ -23,6 +24,7 @@ export default async function DraftProgressPage(props: Props) {
   return (
     <section className="stack">
       <h1>{t('drafts.title')}</h1>
+      <TrialAiNotice locale={locale} />
       <DraftProgress locale={locale} jobId={job.value.id} />
     </section>
   );

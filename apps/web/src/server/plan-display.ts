@@ -69,6 +69,21 @@ export function trialAiLabel(
   return createTranslator(locale)('dashboard.trialAiLeft', { left, total: trialAiUses });
 }
 
+/**
+ * The line shown with AI tools and results while a free trial runs: "24 of 25 AI uses left · A
+ * paid plan has no AI limit." `usedUp` once none are left, so the page can point to the plans.
+ */
+export function trialAiNotice(
+  subscription: Subscription | null,
+  access: Access,
+  locale: Locale,
+): { readonly text: string; readonly usedUp: boolean } | null {
+  const label = trialAiLabel(subscription, access, locale);
+  if (label === null || subscription === null) return null;
+  const note = createTranslator(locale)('billing.trialAiNote');
+  return { text: `${label} · ${note}`, usedUp: trialAiLeft(subscription) === 0 };
+}
+
 /** How much less the yearly plan costs than twelve months of the monthly one, in whole percent. */
 export function yearlySavingPercent(): number {
   const monthly = planCatalog.individual_monthly.priceCents * 12;

@@ -7,6 +7,7 @@ import { getAppContainer } from '../../../../../../container.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
 import { TableScroll } from '../../../../../../components/table-scroll.tsx';
+import { TrialAiNotice } from '../../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; studentId: string }>;
@@ -38,6 +39,7 @@ export default async function StudentLearningPage(props: Props) {
         </Link>
       </p>
       <h1>{t('learning.studentTitle', { name: `${student.firstName} ${student.lastName}` })}</h1>
+      <TrialAiNotice locale={locale} />
       <p className="hint">{t('learning.practiceNote')}</p>
 
       <h2>{t('learning.bySubject')}</h2>

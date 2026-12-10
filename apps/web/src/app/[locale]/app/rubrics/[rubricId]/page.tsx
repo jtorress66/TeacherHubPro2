@@ -7,6 +7,7 @@ import { DeleteRubricForm, RubricEditor } from '../../../../../components/rubric
 import { getAppContainer } from '../../../../../container.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; rubricId: string }> };
 
@@ -33,6 +34,7 @@ export default async function RubricPage(props: Props) {
         <Link href={`${base}/${rubric.id}/print`}>{t('rubrics.print')}</Link>
       </p>
       <h1>{rubric.title}</h1>
+      <TrialAiNotice locale={locale} />
       <p className="hint">{t('rubrics.total', { points: maxRubricPoints(rubric) })}</p>
       <RubricEditor locale={locale} rubric={rubric} />
       <DeleteRubricForm locale={locale} rubricId={rubric.id} />

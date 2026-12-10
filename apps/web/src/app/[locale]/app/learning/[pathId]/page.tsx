@@ -12,6 +12,7 @@ import {
 } from '../../../../_lib/learning-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; pathId: string }>;
@@ -52,6 +53,7 @@ export default async function LearningPathPage(props: Props) {
         <Link href={`${base}?class=${encodeURIComponent(path.classId)}`}>{t('learning.back')}</Link>
       </p>
       <h1>{path.title}</h1>
+      <TrialAiNotice locale={locale} />
       <p>
         <span className="chip">{t(`learning.status_${path.status}`)}</span>{' '}
         {t('learning.forStudent', { name })} · {t(`assistant.subject_${path.subject}`)} ·{' '}

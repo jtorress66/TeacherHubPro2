@@ -4,6 +4,7 @@ import { aSubscription, unwrap } from '@thp/testing';
 import {
   planBadge,
   trialAiLabel,
+  trialAiNotice,
   planPrice as rawPlanPrice,
   totalPrice as rawTotalPrice,
   yearlySavingPercent,
@@ -100,6 +101,35 @@ describe('trialAiLabel', () => {
     expect(trialAiLabel(trial, { ...access, owner: true }, 'en')).toBeNull();
     expect(trialAiLabel(trial, { ...access, hasAccess: false }, 'en')).toBeNull();
     expect(trialAiLabel(null, access, 'en')).toBeNull();
+  });
+});
+
+describe('trialAiNotice', () => {
+  const trial = aSubscription();
+  const access = { hasAccess: true, trialDaysLeft: 5, owner: false };
+
+  it('tells a trial school how many AI uses are left and that a paid plan has no limit', () => {
+    expect(trialAiNotice({ ...trial, trialAiUsed: 1 }, access, 'en')).toEqual({
+      text: '24 of 25 AI uses left · A paid plan has no AI limit.',
+      usedUp: false,
+    });
+    expect(trialAiNotice({ ...trial, trialAiUsed: 1 }, access, 'es')?.text).toBe(
+      'Quedan 24 de 25 usos de IA · Un plan pagado no tiene límite de IA.',
+    );
+  });
+
+  it('marks the uses as spent once none are left', () => {
+    expect(trialAiNotice({ ...trial, trialAiUsed: 25 }, access, 'en')?.usedUp).toBe(true);
+  });
+
+  it('shows nothing on a paid plan, for the owner, or once the trial has ended', () => {
+    const paid = unwrap(
+      activateSubscription(trial, { currentPeriodEnd: new Date('2027-09-01T00:00:00Z') }),
+    );
+    expect(trialAiNotice(paid, { ...access, trialDaysLeft: null }, 'en')).toBeNull();
+    expect(trialAiNotice(trial, { ...access, owner: true }, 'en')).toBeNull();
+    expect(trialAiNotice(trial, { ...access, hasAccess: false }, 'en')).toBeNull();
+    expect(trialAiNotice(null, access, 'en')).toBeNull();
   });
 });
 

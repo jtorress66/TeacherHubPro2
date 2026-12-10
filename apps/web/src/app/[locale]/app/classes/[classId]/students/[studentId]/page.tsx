@@ -14,6 +14,7 @@ import { deleteStudentNoteAction } from '../../../../../../_lib/student360-actio
 import { requireUser } from '../../../../../../_lib/auth.ts';
 import { teacherTimeZone } from '../../../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; classId: string; studentId: string }>;
@@ -83,6 +84,7 @@ export default async function Student360Page(props: Props) {
       <h1>
         {student.firstName} {student.lastName}
       </h1>
+      <TrialAiNotice locale={locale} />
       <p className="muted">
         {cls.name} · <Link href={`${path}/edit`}>{t('student360.edit')}</Link>
       </p>

@@ -14,6 +14,7 @@ import { getAppContainer } from '../../../../../../../../container.ts';
 import { deleteAttachmentAction } from '../../../../../../../_lib/assignment-actions.ts';
 import { requireUser } from '../../../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../../../locale-param.ts';
+import { TrialAiNotice } from '../../../../../../../../components/trial-ai-notice.tsx';
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; classId: string; assignmentId: string }>;
@@ -64,6 +65,7 @@ export default async function AssignmentQuestionsPage(props: Props) {
       <h1>
         {t('questions.title')}: {assignment.title}
       </h1>
+      <TrialAiNotice locale={locale} />
       <p>{t('questions.intro')}</p>
       {imported ? (
         <p role="status" className="notice">
