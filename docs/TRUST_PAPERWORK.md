@@ -17,6 +17,7 @@ This guide is not legal advice.
 | School data download and deletion | Settings → Download / Delete all school data |
 | Admin controls: usage by teacher, AI on/off, student flags on/off (each change logged) | School overview (menu, for school admins and the account owner) |
 | Breach notice promise: 72 hours | privacy page, section 8 |
+| Encryption and quantum readiness (post-quantum TLS, AES-256) | trust center and privacy page; full answer in `docs/SCHOOL_PRIVACY.md` → Encryption and quantum readiness; checked daily by `apps/web/e2e/smoke/live-site.spec.ts` |
 
 ## Step 1: form the LLC (needed before anything is signed)
 

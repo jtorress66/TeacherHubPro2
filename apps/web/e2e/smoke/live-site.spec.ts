@@ -1,3 +1,4 @@
+import { connect } from 'node:tls';
 import { expect, test } from '@playwright/test';
 import { createTranslator } from '@thp/i18n';
 
@@ -7,6 +8,23 @@ test('the web app is up', async ({ request }) => {
   const health = await request.get('/api/health');
   expect(health.ok()).toBe(true);
   expect(await health.json()).toEqual({ ok: true });
+});
+
+// The trust center and privacy page say connections use a post-quantum key exchange. That comes
+// from the hosting provider, not our code, so check it: offered only ML-KEM, the site must agree.
+test('connections use TLS 1.3 with the post-quantum key exchange (ML-KEM)', async ({ baseURL }) => {
+  const host = new URL(baseURL ?? '').hostname;
+  const protocol = await new Promise<string | null>((resolve, reject) => {
+    const socket = connect(
+      { host, port: 443, servername: host, ecdhCurve: 'X25519MLKEM768', minVersion: 'TLSv1.3' },
+      () => {
+        resolve(socket.getProtocol());
+        socket.end();
+      },
+    );
+    socket.on('error', reject);
+  });
+  expect(protocol).toBe('TLSv1.3');
 });
 
 for (const locale of ['en', 'es'] as const) {

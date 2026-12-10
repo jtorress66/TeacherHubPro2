@@ -6,6 +6,7 @@ import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import {
   isLegalSlug,
+  legalUpdatedOn,
   legalPages,
   legalSections,
   legalSlugs,
@@ -21,7 +22,6 @@ export function generateStaticParams() {
 }
 
 /** When the legal pages' wording last changed; the accessibility page changed on its own. */
-const updatedOn = (legal: string) => (legal === 'accessibility' ? '2026-12-10' : '2026-11-20');
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { legal } = await props.params;
@@ -46,7 +46,7 @@ export default async function LegalPage(props: Props) {
   const page = t as (key: string) => string;
   const present = Array.from({ length: legalSections[legal] }, (_, i) => i + 1);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(`${updatedOn(legal)}T00:00:00Z`),
+    new Date(`${legalUpdatedOn[legal]}T00:00:00Z`),
   );
   return (
     <MarketingShell locale={locale} path={`/${legal}`}>

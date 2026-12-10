@@ -969,7 +969,7 @@ export const marketingEn = {
         'All data, including uploaded files, is stored in one database in Virginia, USA, run by our hosting provider, Render.',
       s6Title: 'How it is protected',
       s6Text:
-        'Passwords are stored as one-way hashes. Session, student, family and password links are random and stored only as hashes. Google Classroom, Canva and Microsoft tokens are encrypted. Every record belongs to one school and is reachable only by that school’s users. A teacher’s calendar link is also random and stored only as a hash: it shows only plan titles and assignment titles with their dates, never student information, and the teacher can replace it or turn it off in Settings.',
+        'Passwords are stored as one-way hashes. Session, student, family and password links are random and stored only as hashes. Google Classroom, Canva and Microsoft tokens are encrypted. Every record belongs to one school and is reachable only by that school’s users. A teacher’s calendar link is also random and stored only as a hash: it shows only plan titles and assignment titles with their dates, never student information, and the teacher can replace it or turn it off in Settings. Connections use TLS 1.3 with a post-quantum key exchange (ML-KEM), and stored tokens use AES-256 encryption, both designed to resist future quantum computers.',
       s7Title: 'Keeping and deleting data',
       s7Text:
         'Data stays while the account is active. Uploaded PDFs are deleted once they are read. Website chats are deleted after 30 days. To ask for a copy or deletion of your data, write to privacy@teacherhubpro.com. A school’s admins and the account owner can also do this themselves in Settings: “Download all school data” gives one ZIP of spreadsheets, and “Delete all school data” erases everything after a 30-day hold that can be canceled. When a school’s contract ends, we return its data as files on request, then delete it from the service and confirm in writing.',
@@ -1134,7 +1134,7 @@ export const marketingEn = {
         'Every record belongs to one school, and every action checks the user’s school and role.',
       s3Title: 'Secrets and passwords',
       s3Text:
-        'Passwords are hashed; Google tokens are encrypted; secrets are never written to logs; the code is scanned for leaked secrets on every change.',
+        'Passwords are hashed; Google tokens are encrypted; secrets are never written to logs; the code is scanned for leaked secrets on every change. Connections use TLS 1.3 with a post-quantum key exchange (ML-KEM), and stored tokens use AES-256 encryption, both designed to resist future quantum computers.',
       s4Title: 'AI with limits',
       s4Text:
         'AI only drafts, gets only what a task needs, and is checked against invented facts. See the AI governance page.',
