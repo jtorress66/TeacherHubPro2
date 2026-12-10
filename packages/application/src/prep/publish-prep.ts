@@ -127,6 +127,7 @@ export class PublishPrepBatch {
       teacherId: batch.teacherId,
       classId: batch.classId,
       ...draftedPlan(item.content, batch.request.weekStart),
+      language: batch.request.language,
     });
     return plan.ok ? plan.value : null;
   }
@@ -152,6 +153,7 @@ export class PublishPrepBatch {
         subject: batch.request.subject,
         grade: batch.request.grade,
         slides: content.slides,
+        language: batch.request.language,
         now: this.deps.clock.now(),
       });
       if (!deck.ok) continue;

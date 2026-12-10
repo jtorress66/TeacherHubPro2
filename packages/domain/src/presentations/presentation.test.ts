@@ -44,6 +44,7 @@ describe('createPresentation', () => {
       subject: null,
       grade: null,
       theme: 'ocean',
+      language: null,
       slides: [
         {
           layout: 'title',
@@ -117,6 +118,9 @@ describe('createPresentation', () => {
   });
 });
 
+const valueLanguage = (result: ReturnType<typeof createPresentation>) =>
+  result.ok ? result.value.language : undefined;
+
 describe('updatePresentation', () => {
   it('replaces the details and slides and moves updatedAt only', () => {
     const created = createPresentation(input());
@@ -136,6 +140,16 @@ describe('updatePresentation', () => {
       updatedAt: later,
     });
     expect(updated.ok && updated.value.slides.map((s) => s.title)).toEqual(['Only one']);
+  });
+
+  it('keeps the language AI wrote the deck in through edits, and none for a deck a teacher made', () => {
+    const created = createPresentation({ ...input(), language: 'es' });
+    if (!created.ok) throw new Error('bad');
+    const updated = updatePresentation(created.value, { name: 'Plantas', slides: [slide()] }, now);
+
+    expect(created.value.language).toBe('es');
+    expect(updated.ok && updated.value.language).toBe('es');
+    expect(createPresentation(input()).ok && valueLanguage(createPresentation(input()))).toBeNull();
   });
 
   it('refuses invalid changes', () => {

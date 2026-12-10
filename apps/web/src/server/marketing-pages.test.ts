@@ -209,9 +209,12 @@ describe('the accessibility statement', () => {
   it('names the standard, offers the report, and is honest about what is not done yet', async () => {
     const { catalogs } = await import('@thp/i18n');
     const text = Object.values(catalogs.en.legal.accessibility).join(' ');
-    expect(text).toContain('WCAG 2.1 level AA');
+    expect(text).toContain('WCAG 2.2 level AA');
     expect(text).toContain('accessibility report (VPAT)');
-    expect(text).toContain('not yet tagged for screen readers');
+    expect(text).toContain('not tagged for screen readers');
+    expect(text).toContain('not yet tested with people who use screen readers');
+    // The report is public now, so the page no longer says it is sent on request.
+    expect(text).not.toContain('on request');
     // The site is always dark on screen: it does not follow a light or dark setting.
     expect(text).not.toContain('light or dark setting');
   });

@@ -1092,6 +1092,7 @@ export const itAppA = {
     download: 'Scarica PDF',
     downloadFor: 'Scarica PDF: pagella di {name}',
     downloadAll: 'Scarica tutte ({count})',
+    printAll: 'Stampi o salvi come PDF',
     noStudents: 'Aggiunga studenti alla classe per creare le pagelle.',
     fileName: 'pagella',
     errors: {

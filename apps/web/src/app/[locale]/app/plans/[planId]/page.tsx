@@ -53,6 +53,7 @@ export default async function PlanPage(props: Props) {
         classId={plan.classId}
         folderId={plan.folderId}
         body={plan.body}
+        language={plan.language}
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
         prOptions={prOptionsFor(classes)}
         folders={folders}

@@ -1684,6 +1684,17 @@ progress {
   }
 }
 
+/* The home page's "Pause animations" button stops the drawing the same way (WCAG 2.2.2). */
+:root[data-motion='paused'] .hero-art,
+:root[data-motion='paused'] .hero-art *,
+:root[data-motion='paused'] .hero-art *::after {
+  animation: none !important;
+}
+
+:root[data-motion='paused'] .hero-badge-dot svg {
+  stroke-dashoffset: 0;
+}
+
 /* Marketing site: header, sections, cards, footer and the website chat. */
 
 /* One header layout in every language: logo, menu and buttons on one row on a laptop; the logo
@@ -2110,6 +2121,12 @@ progress {
 .m-footer-rights {
   grid-column: 1 / -1;
   margin: 0;
+}
+
+/* A link or button that gets keyboard focus scrolls clear of the floating chat button (WCAG
+   2.4.11 Focus Not Obscured). */
+html:has(.m-chat) {
+  scroll-padding-bottom: 5.5rem;
 }
 
 .m-chat {

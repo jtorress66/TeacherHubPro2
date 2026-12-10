@@ -24,6 +24,8 @@ export default async function PrintRubricPage(props: Props) {
   });
   if (!found.ok) notFound();
   const rubric = found.value;
+  // A rubric AI wrote in another language prints wholly in it, marked for screen readers.
+  const printed = createTranslator(rubric.language ?? locale);
 
   return (
     <article className="stack">
@@ -31,30 +33,32 @@ export default async function PrintRubricPage(props: Props) {
         <Link href={`/${locale}/app/rubrics/${rubric.id}`}>← {t('rubrics.back')}</Link>
         <PrintButton locale={locale} />
       </p>
-      <h1>{rubric.title}</h1>
-      <table className="rubric-grid">
-        <thead>
-          <tr>
-            <th scope="col">{t('rubrics.criterion')}</th>
-            {rubric.levels.map((level, column) => (
-              <th scope="col" key={column}>
-                {level.label} ({level.points})
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rubric.criteria.map((criterion, row) => (
-            <tr key={row}>
-              <th scope="row">{criterion.name}</th>
-              {criterion.descriptors.map((descriptor, column) => (
-                <td key={column}>{descriptor}</td>
+      <div className="stack" lang={rubric.language ?? undefined}>
+        <h1>{rubric.title}</h1>
+        <table className="rubric-grid">
+          <thead>
+            <tr>
+              <th scope="col">{printed('rubrics.criterion')}</th>
+              {rubric.levels.map((level, column) => (
+                <th scope="col" key={column}>
+                  {level.label} ({level.points})
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p>{t('rubrics.total', { points: maxRubricPoints(rubric) })}</p>
+          </thead>
+          <tbody>
+            {rubric.criteria.map((criterion, row) => (
+              <tr key={row}>
+                <th scope="row">{criterion.name}</th>
+                {criterion.descriptors.map((descriptor, column) => (
+                  <td key={column}>{descriptor}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>{printed('rubrics.total', { points: maxRubricPoints(rubric) })}</p>
+      </div>
     </article>
   );
 }

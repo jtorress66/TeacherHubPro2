@@ -1,5 +1,6 @@
 import type { ClassId, LessonPlanId, PlanFolderId, SchoolId, UserId } from '../shared/ids.ts';
 import { addDays, type LocalDate } from '../shared/local-date.ts';
+import type { Language } from '../shared/language.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 import {
@@ -26,6 +27,8 @@ export interface LessonPlan {
   readonly classId: ClassId | null;
   readonly folderId: PlanFolderId | null;
   readonly body: PlanBody;
+  /** The language AI wrote it in, for pages to mark (WCAG 3.1.2); null when a teacher wrote it. */
+  readonly language: Language | null;
 }
 
 export interface LessonPlanInput {
@@ -36,6 +39,7 @@ export interface LessonPlanInput {
   readonly classId?: ClassId | null;
   readonly folderId?: PlanFolderId | null;
   readonly body: PlanBodyInput;
+  readonly language?: Language | null;
 }
 
 /** The first and last day a plan covers, for the calendar. */
@@ -90,15 +94,22 @@ export function createLessonPlan(input: LessonPlanInput): Result<LessonPlan, Val
     classId: input.classId ?? null,
     folderId: input.folderId ?? null,
     body: body.value,
+    language: input.language ?? null,
   });
 }
 
 /** Replaces a plan's editable content; its id, school and teacher stay. */
 export const updateLessonPlan = (
   plan: LessonPlan,
-  changes: Omit<LessonPlanInput, 'id' | 'schoolId' | 'teacherId'>,
+  changes: Omit<LessonPlanInput, 'id' | 'schoolId' | 'teacherId' | 'language'>,
 ): Result<LessonPlan, ValidationError> =>
-  createLessonPlan({ ...changes, id: plan.id, schoolId: plan.schoolId, teacherId: plan.teacherId });
+  createLessonPlan({
+    ...changes,
+    id: plan.id,
+    schoolId: plan.schoolId,
+    teacherId: plan.teacherId,
+    language: plan.language,
+  });
 
 export const planKind = (plan: LessonPlan): LessonPlanKind => plan.body.kind;
 

@@ -1,10 +1,12 @@
 import {
   activityTypes,
+  isLanguage,
   maxSkills,
   planWeekdays,
   standardDomains,
   type ClassId,
   type ConversationalBodyInput,
+  type Language,
   type PlanBodyInput,
   type PlanDayInput,
   type PlanFolderId,
@@ -26,6 +28,8 @@ export interface PlanForm {
   readonly classId: ClassId | null;
   readonly folderId: PlanFolderId | null;
   readonly body: PlanBodyInput;
+  /** The language an AI draft was written in, kept when the draft is first saved. */
+  readonly language: Language | null;
 }
 
 const field = (data: FormData, name: string): string => {
@@ -116,6 +120,7 @@ export function parsePlanForm(data: FormData): PlanForm {
     classId: optional(data, 'classId') as ClassId | null,
     folderId: optional(data, 'folderId') as PlanFolderId | null,
     body: readBody(data),
+    language: isLanguage(field(data, 'language')) ? (field(data, 'language') as Language) : null,
   };
 }
 

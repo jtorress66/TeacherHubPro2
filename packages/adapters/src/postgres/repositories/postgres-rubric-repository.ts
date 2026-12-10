@@ -2,6 +2,7 @@ import type { Kysely } from 'kysely';
 import {
   assistantSubjects,
   gradeLevels,
+  languages,
   type Rubric,
   type RubricCriterion,
   type RubricId,
@@ -27,6 +28,7 @@ export const rubricMapper: TimedRowMapper<Rubric, RubricsTable> = {
     grade: rubric.grade,
     levels: toJson(rubric.levels),
     criteria: toJson(rubric.criteria),
+    language: rubric.language,
     created_at: rubric.createdAt,
     updated_at: rubric.updatedAt,
   }),
@@ -39,6 +41,7 @@ export const rubricMapper: TimedRowMapper<Rubric, RubricsTable> = {
     grade: nullableOneOf(gradeLevels, row.grade, 'rubrics.grade'),
     levels: readJson(row.levels) as RubricLevel[],
     criteria: readJson(row.criteria) as RubricCriterion[],
+    language: nullableOneOf(languages, row.language, 'rubrics.language'),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }),

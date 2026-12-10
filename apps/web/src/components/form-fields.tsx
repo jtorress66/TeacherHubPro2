@@ -2,6 +2,8 @@
 
 // Small form controls shared by the app's feature forms.
 
+import { useContentLanguage } from './content-language.tsx';
+
 export interface Option {
   readonly id: string;
   readonly name: string;
@@ -41,6 +43,7 @@ export function TextArea(props: {
   readonly rows?: number;
 }) {
   const { id, name, label, defaultValue, error, hint, rows = 3 } = props;
+  const lang = useContentLanguage() ?? undefined;
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
@@ -48,6 +51,7 @@ export function TextArea(props: {
         id={id}
         name={name}
         rows={rows}
+        lang={lang}
         defaultValue={defaultValue ?? ''}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}

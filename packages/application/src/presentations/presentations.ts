@@ -8,6 +8,7 @@ import {
   type Job,
   type JobFailure,
   type JobId,
+  type Language,
   type Presentation,
   type PresentationDetails,
   type PresentationDraft,
@@ -121,7 +122,7 @@ export class CreatePresentation {
 
   private async startingPoint(
     input: { actor: User } & NewPresentation,
-  ): Promise<Result<PresentationDetails, UseCaseError>> {
+  ): Promise<Result<PresentationDetails & { readonly language?: Language }, UseCaseError>> {
     if (!('jobId' in input)) {
       return ok({
         name: input.name,
@@ -145,6 +146,7 @@ export class CreatePresentation {
       grade: request.grade,
       theme: request.theme,
       slides: draft.slides,
+      language: request.language,
     });
   }
 }

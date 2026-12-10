@@ -61,7 +61,11 @@ export default async function PresentationPage(props: Props) {
           </button>
         </form>
       </div>
-      <SlideEditor locale={locale} presentation={presentation} language={user.language} />
+      <SlideEditor
+        locale={locale}
+        presentation={presentation}
+        language={presentation.language ?? user.language}
+      />
       <section id="classroom" className="card stack" aria-labelledby="slides-classroom-heading">
         <h2 id="slides-classroom-heading">{t('presentations.classroomTitle')}</h2>
         <p>{t('presentations.classroomIntro')}</p>

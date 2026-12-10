@@ -8,6 +8,7 @@ import {
   type Job,
   type JobFailure,
   type JobId,
+  type Language,
   type LocalDate,
   type LessonPlanDraft,
   type Result,
@@ -103,7 +104,10 @@ export class LessonPlanDraftHandler implements JobHandler {
 export class GetDraftedPlan {
   constructor(private readonly deps: { readonly jobs: JobQueue }) {}
 
-  async execute(input: { actor: User; jobId: JobId }): Promise<Result<DraftedPlan, UseCaseError>> {
+  async execute(input: {
+    actor: User;
+    jobId: JobId;
+  }): Promise<Result<DraftedPlan & { readonly language?: Language }, UseCaseError>> {
     const job = await this.deps.jobs.findForOwner(
       input.actor.schoolId,
       input.actor.id,
@@ -111,6 +115,10 @@ export class GetDraftedPlan {
     );
     if (job?.kind !== draftJobKind || job.status !== 'completed') return fail('not_found');
     const { start, draft } = job.result as DraftJobResult;
-    return ok(draftedPlan(draft, start as LocalDate));
+    const request = createDraftRequest(job.payload as DraftRequestInput);
+    return ok({
+      ...draftedPlan(draft, start as LocalDate),
+      ...(request.ok ? { language: request.value.language } : {}),
+    });
   }
 }

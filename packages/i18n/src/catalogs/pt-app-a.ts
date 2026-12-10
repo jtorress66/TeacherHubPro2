@@ -1082,6 +1082,7 @@ export const ptAppA = {
     download: 'Baixar PDF',
     downloadFor: 'Baixar PDF: boletim de {name}',
     downloadAll: 'Baixar todos ({count})',
+    printAll: 'Imprimir ou salvar como PDF',
     noStudents: 'Adicione alunos à turma para gerar boletins.',
     fileName: 'boletim',
     errors: {

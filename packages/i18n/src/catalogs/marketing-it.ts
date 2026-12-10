@@ -301,6 +301,8 @@ export const marketingIt: MarketingMessages = {
       languagesEyebrow: 'Sette lingue, tradotte completamente',
       languagesWrites: 'L’IA scrive nella lingua che scegli:',
       languagesPick: 'Scegli una lingua',
+      pauseMotion: 'Mettere in pausa le animazioni',
+      playMotion: 'Riprendere le animazioni',
       hello: 'Ciao, classe!',
       sampleTitle: 'Scheda sulle frazioni',
       toolsEyebrow: 'Funziona con ciò che usi già',
@@ -1070,19 +1072,25 @@ export const marketingIt: MarketingMessages = {
       description: 'Come TeacherHubPro rispetta gli standard di accessibilità e cosa manca ancora.',
       s1Title: 'Il nostro standard',
       s1Text:
-        'TeacherHubPro è costruito per rispettare le WCAG 2.1 livello AA, lo standard richiesto alle scuole statunitensi. Il nostro rapporto sull’accessibilità (VPAT), che esamina ogni requisito, è disponibile su richiesta.',
+        'TeacherHubPro è costruito per rispettare le WCAG 2.2 livello AA, la versione più recente dello standard richiesto alle scuole statunitensi. Il nostro rapporto sull’accessibilità (VPAT), che esamina ogni requisito, è pubblico: il link è qui sotto.',
       s2Title: 'Come verifichiamo',
       s2Text:
-        'Ogni pagina che un insegnante, uno studente o una famiglia può aprire viene controllata automaticamente per i criteri WCAG 2.1 A e AA a ogni modifica, in inglese e in spagnolo. Altri test verificano che le attività principali funzionino con la sola tastiera, con un indicatore di focus visibile, e che le pagine stiano nello schermo di un telefono.',
+        'Ogni pagina che un insegnante, uno studente o una famiglia può aprire viene controllata automaticamente per i criteri WCAG 2.2 A e AA a ogni modifica, in inglese e in spagnolo, su uno schermo grande come quello di un telefono. I test verificano anche che il testo si possa spaziare senza essere tagliato, che un pulsante con il focus non sia mai nascosto dietro un altro e che le attività principali funzionino con la sola tastiera.',
       s3Title: 'Cosa aiuta',
       s3Text:
-        'Moduli con etichette, titoli e aree; buon contrasto del testo sullo schermo e stampe nero su bianco; meno movimento quando il dispositivo lo chiede; tutta l’interfaccia in sette lingue; e un pulsante Ascolta che legge ad alta voce le lezioni e le presentazioni.',
+        'Moduli con etichette, titoli e aree; buon contrasto del testo sullo schermo e stampe nero su bianco; un pulsante per mettere in pausa le animazioni nella pagina iniziale, e meno movimento quando il dispositivo lo chiede; il materiale dell’IA in un’altra lingua, indicato perché i lettori di schermo lo leggano con la voce giusta; tutta l’interfaccia in sette lingue; e un pulsante Ascolta che legge ad alta voce le lezioni, le presentazioni e le domande dei compiti.',
       s4Title: 'Non ancora fatto',
       s4Text:
-        'I PDF scaricati, come le pagelle, non sono ancora etichettati per i lettori di schermo; le stesse informazioni sono nella pagina dell’app. Le domande dei compiti non hanno ancora il pulsante Ascolta. Le pagine gestite da altri, come il pagamento Stripe e l’accesso con Google, seguono la propria accessibilità.',
+        'Il PDF scaricabile delle pagelle non è etichettato per i lettori di schermo; la pagina di stampa delle pagelle lo è, quando la salva come PDF dal browser. Non abbiamo ancora fatto test con persone che usano lettori di schermo. Le pagine gestite da altri, come il pagamento Stripe e l’accesso con Google, seguono la propria accessibilità.',
       s5Title: 'Diccelo',
       s5Text:
-        'Se qualcosa è difficile da usare, o ti serve il rapporto sull’accessibilità, scrivici dalla pagina dei contatti indicando la pagina e cosa è successo.',
+        'Se qualcosa è difficile da usare, ci scriva dalla pagina dei contatti indicando la pagina e cosa è successo.',
+      reportLink: 'Legga il nostro rapporto completo sull’accessibilità (VPAT)',
+      reportMetaTitle: 'Rapporto di conformità sull’accessibilità (VPAT) di TeacherHubPro',
+      reportMetaDescription:
+        'Il rapporto sull’accessibilità di TeacherHubPro, basato sul modello VPAT 2.5: ogni requisito WCAG 2.2 A e AA e come l’app lo rispetta.',
+      reportIntro:
+        'Questo rapporto è in inglese, la lingua in cui le scuole lo chiedono. Può stamparlo o condividerlo.',
     },
     acceptableUse: {
       metaDescription:

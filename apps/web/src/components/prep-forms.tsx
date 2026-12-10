@@ -22,6 +22,7 @@ import {
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { Hidden, Select, TextArea, type Option } from './form-fields.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
+import { ContentLanguage } from './content-language.tsx';
 import { Markdown } from './markdown.tsx';
 import { PrepTranslations } from './prep-translations.tsx';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
@@ -329,6 +330,8 @@ export function PrepReview(props: {
   readonly recipients: number;
   readonly familyLanguages: readonly { readonly language: Language; readonly families: number }[];
   readonly translations: EmailTranslations | null;
+  /** The language the week was written in (WCAG 3.1.2 marks it when it is not the page's). */
+  readonly language: Language;
 }) {
   const { locale, items } = props;
   const t = createTranslator(locale);
@@ -397,7 +400,11 @@ export function PrepReview(props: {
             {t('prep.preview')}
             {current === undefined ? '' : `: ${itemLabel(current, locale)}`}
           </h3>
-          {current === undefined ? null : <ItemPreview item={current} locale={locale} />}
+          {current === undefined ? null : (
+            <div lang={props.language}>
+              <ItemPreview item={current} locale={locale} />
+            </div>
+          )}
         </section>
       </div>
       {props.parentEmail === null ? null : (
@@ -408,21 +415,23 @@ export function PrepReview(props: {
               ? t('prep.noRecipients')
               : t('prep.recipients', { count: props.recipients })}
           </p>
-          <Field
-            id="prep-email-subject"
-            name="emailSubject"
-            label={t('prep.emailSubjectLabel')}
-            defaultValue={sent.text('emailSubject', props.parentEmail.subject)}
-            error={errors.emailSubject}
-          />
-          <TextArea
-            id="prep-email-body"
-            name="emailBody"
-            label={t('prep.emailBodyLabel')}
-            defaultValue={sent.text('emailBody', props.parentEmail.body)}
-            error={errors.emailBody}
-            rows={10}
-          />
+          <ContentLanguage.Provider value={props.language}>
+            <Field
+              id="prep-email-subject"
+              name="emailSubject"
+              label={t('prep.emailSubjectLabel')}
+              defaultValue={sent.text('emailSubject', props.parentEmail.subject)}
+              error={errors.emailSubject}
+            />
+            <TextArea
+              id="prep-email-body"
+              name="emailBody"
+              label={t('prep.emailBodyLabel')}
+              defaultValue={sent.text('emailBody', props.parentEmail.body)}
+              error={errors.emailBody}
+              rows={10}
+            />
+          </ContentLanguage.Provider>
           <PrepTranslations
             locale={locale}
             familyLanguages={props.familyLanguages}

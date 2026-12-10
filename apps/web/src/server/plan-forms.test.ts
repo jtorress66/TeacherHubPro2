@@ -139,6 +139,20 @@ describe('parsePlanForm', () => {
     });
   });
 
+  it('keeps the language an AI draft was written in, and ignores anything else', () => {
+    const language = (value: string) =>
+      parsePlanForm(
+        form([
+          ['kind', 'weekly'],
+          ['language', value],
+        ]),
+      ).language;
+
+    expect(language('pt')).toBe('pt');
+    expect(language('')).toBeNull();
+    expect(language('klingon')).toBeNull();
+  });
+
   it('treats an unknown kind as weekly', () => {
     expect(parsePlanForm(form([['kind', 'daily']])).body.kind).toBe('weekly');
   });

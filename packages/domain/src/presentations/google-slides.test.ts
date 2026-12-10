@@ -25,6 +25,7 @@ const presentation = (slides: readonly Slide[], theme: Presentation['theme'] = '
     grade: null,
     theme,
     slides,
+    language: null,
     createdAt: new Date(),
     updatedAt: new Date(),
   }) satisfies Presentation;

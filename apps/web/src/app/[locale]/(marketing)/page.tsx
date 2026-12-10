@@ -11,6 +11,7 @@ import {
 import { demoKeys, type DemoText } from '../../../components/home-demo-text.ts';
 import { HomeDemo } from '../../../components/home-demo.tsx';
 import { HomeLanguages } from '../../../components/home-languages.tsx';
+import { MotionToggle } from '../../../components/motion-toggle.tsx';
 import {
   ApprovalPath,
   FeatureBento,
@@ -150,6 +151,10 @@ export default async function HomePage({
             <MarketplaceBadge locale={locale} />
             <HeroFacts locale={locale} />
             <LanguagePicker current={locale} label={t('language.label')} />
+            <MotionToggle
+              pause={t('marketing.home.pauseMotion')}
+              play={t('marketing.home.playMotion')}
+            />
           </div>
           <HeroArt
             phrases={[t('home.phraseLessons'), t('home.phraseAi'), t('home.phraseWorkflow')]}

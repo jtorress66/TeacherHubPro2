@@ -107,6 +107,25 @@ describe('updateRubric', () => {
   });
 });
 
+describe('the language a rubric is written in', () => {
+  it('keeps the language AI wrote it in through edits, and none for one a teacher made', () => {
+    const written = createRubric({
+      id: 'rubric-1' as RubricId,
+      schoolId: 'school-1' as SchoolId,
+      teacherId: 'teacher-1' as UserId,
+      ...details(),
+      language: 'fr',
+      now,
+    });
+    if (!written.ok) throw new Error('bad');
+    const edited = updateRubric(written.value, details({ title: 'Essai' }), now);
+    const own = make();
+
+    expect(edited.ok && edited.value.language).toBe('fr');
+    expect(own.ok && own.value.language).toBeNull();
+  });
+});
+
 describe('blankRubricDetails', () => {
   it('starts a grid with the counts asked for and points counting down to 1', () => {
     const blank = blankRubricDetails({

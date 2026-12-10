@@ -276,6 +276,15 @@ describe('updating and duplicating', () => {
     expect(planKind(updated)).toBe('conversational_english');
   });
 
+  it('keeps the language AI wrote a plan in through edits and copies; a teacher plan has none', () => {
+    const plan = valueOf(createLessonPlan({ ...weekly(), language: 'pt' }));
+    const updated = valueOf(updateLessonPlan(plan, { ...weekly(), title: 'Nova' }));
+    const copy = duplicateLessonPlan(plan, 'plan-2' as LessonPlanId, '2026-09-14' as LocalDate);
+
+    expect([plan.language, updated.language, copy.language]).toEqual(['pt', 'pt', 'pt']);
+    expect(valueOf(createLessonPlan(weekly())).language).toBeNull();
+  });
+
   it('moves both weeks of a duplicated plan to the new start', () => {
     const plan = valueOf(
       createLessonPlan({

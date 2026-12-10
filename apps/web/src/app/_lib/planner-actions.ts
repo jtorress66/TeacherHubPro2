@@ -53,7 +53,7 @@ export async function savePlanAction(
   };
   const result =
     form.planId === ''
-      ? await app.createPlan.execute({ actor: user, ...content })
+      ? await app.createPlan.execute({ actor: user, ...content, language: form.language })
       : await app.updatePlan.execute({
           actor: user,
           planId: form.planId as LessonPlanId,

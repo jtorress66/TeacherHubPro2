@@ -152,6 +152,20 @@ export function assistantRepositoryContract(name: string, make: () => AssistantR
       expect(list.map((row) => row.id)).toEqual(['rubric-new', 'rubric-old']);
       expect(list[0]?.criteria).toEqual(newer.criteria);
     });
+
+    it('keeps the language AI wrote a rubric or deck in, and none for a teacher’s own', async () => {
+      const repos = make();
+      const written = aRubric({ schoolId: schoolA, id: 'rubric-es' as RubricId, language: 'es' });
+      const own = aRubric({ schoolId: schoolA, id: 'rubric-own' as RubricId });
+      await repos.rubrics.save(written);
+      await repos.rubrics.save(own);
+      const deck = aPresentation({ schoolId: schoolA, language: 'fr' });
+      await repos.presentations.save(deck);
+
+      expect((await repos.rubrics.findById(schoolA, written.id))?.language).toBe('es');
+      expect((await repos.rubrics.findById(schoolA, own.id))?.language).toBeNull();
+      expect((await repos.presentations.findById(schoolA, deck.id))?.language).toBe('fr');
+    });
   });
 
   describe(`${name} (SubPacketRepository)`, () => {

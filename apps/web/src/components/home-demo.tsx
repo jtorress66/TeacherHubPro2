@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { DemoText } from './home-demo-text.ts';
+import { motionAllowed } from './motion.ts';
 
 const tabs = ['prep', 'grade', 'game', 'family'] as const;
 type Tab = (typeof tabs)[number];
@@ -28,8 +29,6 @@ const teams = [
 ] as const;
 const keptScore = 9;
 const changedScore = 10;
-
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** A step's place in its staggered entrance, for the CSS delay. */
 const order = (i: number) => ({ '--i': i }) as CSSProperties;
@@ -58,7 +57,7 @@ export function HomeDemo({ text }: { readonly text: DemoText }) {
   // The first play starts when the demo scrolls into view.
   useEffect(() => {
     const element = root.current;
-    if (element === null || reducedMotion() || !('IntersectionObserver' in window)) return;
+    if (element === null || !motionAllowed() || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting === true) {
@@ -76,7 +75,7 @@ export function HomeDemo({ text }: { readonly text: DemoText }) {
 
   // The Prep Agent's sentence types itself out on each play.
   useEffect(() => {
-    if (play === 0 || tab !== 'prep' || reducedMotion()) return;
+    if (play === 0 || tab !== 'prep' || !motionAllowed()) return;
     let length = 0;
     setTyped(0);
     const timer = window.setInterval(() => {

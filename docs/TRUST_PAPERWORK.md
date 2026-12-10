@@ -10,7 +10,7 @@ This guide is not legal advice.
 | --- | --- |
 | Privacy policy (one page, seven languages) | teacherhubpro.com/en/privacy |
 | Accessibility statement | teacherhubpro.com/en/accessibility |
-| Accessibility report ("VPAT") | `docs/ACCESSIBILITY_REPORT.md`: send it when asked |
+| Accessibility report ("VPAT") | teacherhubpro.com/en/accessibility-report, shown from `docs/ACCESSIBILITY_REPORT.md` (WCAG 2.2 AA) |
 | AI rules (drafts only, least data, AI providers do not train on it) | teacherhubpro.com/en/ai-governance |
 | FERPA and COPPA pages, trust center | /en/ferpa, /en/coppa, /en/trust |
 | Answers for privacy agreements and security questions | `docs/SCHOOL_PRIVACY.md` |

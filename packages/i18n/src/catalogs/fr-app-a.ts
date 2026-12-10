@@ -1093,6 +1093,7 @@ export const frAppA = {
     download: 'Télécharger le PDF',
     downloadFor: 'Télécharger le PDF : bulletin de {name}',
     downloadAll: 'Tout télécharger ({count})',
+    printAll: 'Imprimer ou enregistrer en PDF',
     noStudents: 'Ajoutez des élèves à la classe pour créer des bulletins.',
     fileName: 'bulletin',
     errors: {

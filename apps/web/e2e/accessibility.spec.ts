@@ -32,6 +32,46 @@ test('the home page drawing moves, and stays still for people who ask for reduce
   expect(new Set(await animationOf('reduce'))).toEqual(new Set(['none']));
 });
 
+for (const locale of ['en', 'es'] as const) {
+  test(`a button pauses everything that moves on the home page, and remembers it (${locale})`, async ({
+    page,
+  }) => {
+    const t = createTranslator(locale);
+    const running = () =>
+      page.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter(
+              (a) =>
+                a.playState === 'running' &&
+                (a.effect?.getComputedTiming().iterations ?? 1) === Infinity,
+            ).length,
+      );
+    const shownLanguage = () => page.locator('.lang-hello').getAttribute('lang');
+
+    await page.goto(`/${locale}`);
+    expect(await running()).toBeGreaterThan(0);
+    const pause = page.getByRole('button', { name: t('marketing.home.pauseMotion') });
+    await pause.click();
+    await expect(page.getByRole('button', { name: t('marketing.home.playMotion') })).toBeVisible();
+    expect(await running()).toBe(0);
+    // The greeting in each language no longer moves on by itself.
+    const before = await shownLanguage();
+    await page.waitForTimeout(3_200);
+    expect(await shownLanguage()).toBe(before);
+
+    // The choice stays on the next visit, and the button starts things again.
+    await page.reload();
+    const play = page.getByRole('button', { name: t('marketing.home.playMotion') });
+    await expect(play).toBeVisible();
+    expect(await running()).toBe(0);
+    await play.click();
+    await expect(pause).toBeVisible();
+    expect(await running()).toBeGreaterThan(0);
+  });
+}
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} theme`, () => {
     // Contrast is read from text at rest: a fading-in hero phrase is briefly lighter mid-animation.

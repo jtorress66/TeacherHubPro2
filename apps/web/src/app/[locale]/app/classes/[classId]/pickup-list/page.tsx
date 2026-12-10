@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { ClassId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../../../components/browser-helpers.tsx';
+import { TableScroll } from '../../../../../../components/table-scroll.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
@@ -35,35 +36,37 @@ export default async function PickupListPage(props: Props) {
       <p className="no-print">
         <PrintButton locale={locale} label={t('contacts.print')} />
       </p>
-      <table className="roster" data-testid="pickup-list" aria-label={t('contacts.pickupLink')}>
-        <thead>
-          <tr>
-            <th scope="col">{t('contacts.col_student')}</th>
-            <th scope="col">{t('contacts.col_pickUp')}</th>
-            <th scope="col">{t('contacts.col_emergency')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {list.value.map(({ student, pickUp, emergency }) => (
-            <tr key={student.id}>
-              <th scope="row">
-                {student.lastName}, {student.firstName}
-              </th>
-              <td>{pickUp.length === 0 ? t('contacts.notSet') : pickUp.join(', ')}</td>
-              <td>
-                {emergency.length === 0
-                  ? t('contacts.notSet')
-                  : emergency.map((e, i) => (
-                      <span key={i}>
-                        {i === 0 ? null : <br />}
-                        {e.name} ({t(`contacts.rel_${e.relationship}`)}): {e.phone}
-                      </span>
-                    ))}
-              </td>
+      <TableScroll>
+        <table className="roster" data-testid="pickup-list" aria-label={t('contacts.pickupLink')}>
+          <thead>
+            <tr>
+              <th scope="col">{t('contacts.col_student')}</th>
+              <th scope="col">{t('contacts.col_pickUp')}</th>
+              <th scope="col">{t('contacts.col_emergency')}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {list.value.map(({ student, pickUp, emergency }) => (
+              <tr key={student.id}>
+                <th scope="row">
+                  {student.lastName}, {student.firstName}
+                </th>
+                <td>{pickUp.length === 0 ? t('contacts.notSet') : pickUp.join(', ')}</td>
+                <td>
+                  {emergency.length === 0
+                    ? t('contacts.notSet')
+                    : emergency.map((e, i) => (
+                        <span key={i}>
+                          {i === 0 ? null : <br />}
+                          {e.name} ({t(`contacts.rel_${e.relationship}`)}): {e.phone}
+                        </span>
+                      ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
     </section>
   );
 }

@@ -7,6 +7,7 @@ import {
   planSpan,
   updateLessonPlan,
   type ClassId,
+  type Language,
   type LessonPlan,
   type LessonPlanId,
   type PlanBodyInput,
@@ -34,6 +35,8 @@ export interface PlanContent {
   readonly classId?: ClassId | null;
   readonly folderId?: PlanFolderId | null;
   readonly body: PlanBodyInput;
+  /** The language AI drafted the plan in; kept from the draft when it is first saved. */
+  readonly language?: Language | null;
 }
 
 interface PlanInput {

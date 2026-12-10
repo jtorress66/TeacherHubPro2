@@ -6,6 +6,7 @@ import { createTranslator, localeInfo, type Locale } from '@thp/i18n';
 import type { Prefill } from '../server/form-values.ts';
 import { Field } from './forms.tsx';
 import { TextArea } from './form-fields.tsx';
+import { ContentLanguage } from './content-language.tsx';
 
 /**
  * The parent email in the families' other languages, inside the review form: which languages the
@@ -57,19 +58,21 @@ export function PrepTranslations(props: {
             return (
               <section key={item.language} className="stack" aria-labelledby={`${id}-heading`}>
                 <h4 id={`${id}-heading`}>{t('prep.translationHeading', { language })}</h4>
-                <Field
-                  id={`${id}-subject`}
-                  name={`${field}.subject`}
-                  label={t('prep.translationSubject', { language })}
-                  defaultValue={sent.text(`${field}.subject`, item.subject)}
-                />
-                <TextArea
-                  id={`${id}-body`}
-                  name={`${field}.body`}
-                  label={t('prep.translationBody', { language })}
-                  defaultValue={sent.text(`${field}.body`, item.body)}
-                  rows={10}
-                />
+                <ContentLanguage.Provider value={item.language}>
+                  <Field
+                    id={`${id}-subject`}
+                    name={`${field}.subject`}
+                    label={t('prep.translationSubject', { language })}
+                    defaultValue={sent.text(`${field}.subject`, item.subject)}
+                  />
+                  <TextArea
+                    id={`${id}-body`}
+                    name={`${field}.body`}
+                    label={t('prep.translationBody', { language })}
+                    defaultValue={sent.text(`${field}.body`, item.body)}
+                    rows={10}
+                  />
+                </ContentLanguage.Provider>
               </section>
             );
           })

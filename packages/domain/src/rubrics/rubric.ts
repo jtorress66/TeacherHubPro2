@@ -1,5 +1,6 @@
 import { assistantSubjects, type AssistantSubject } from '../assistant/content-request.ts';
 import type { RubricId, SchoolId, UserId } from '../shared/ids.ts';
+import type { Language } from '../shared/language.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, requiredText, type ValidationError } from '../shared/validation.ts';
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
@@ -34,6 +35,8 @@ export interface Rubric {
   readonly grade: GradeLevel | null;
   readonly levels: readonly RubricLevel[];
   readonly criteria: readonly RubricCriterion[];
+  /** The language AI wrote it in, for pages to mark (WCAG 3.1.2); null when a teacher wrote it. */
+  readonly language: Language | null;
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }
@@ -50,6 +53,7 @@ export interface RubricInput extends RubricDetails {
   readonly id: RubricId;
   readonly schoolId: SchoolId;
   readonly teacherId: UserId;
+  readonly language?: Language | null;
   readonly now: Date;
 }
 
@@ -131,6 +135,7 @@ export function createRubric(input: RubricInput): Checked<Rubric> {
     schoolId: input.schoolId,
     teacherId: input.teacherId,
     ...checked.value,
+    language: input.language ?? null,
     createdAt: input.now,
     updatedAt: input.now,
   });

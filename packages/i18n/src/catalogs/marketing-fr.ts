@@ -306,6 +306,8 @@ export const marketingFr: MarketingMessages = {
       languagesEyebrow: 'Sept langues, entièrement traduites',
       languagesWrites: 'L’IA écrit dans la langue de votre choix :',
       languagesPick: 'Choisir une langue',
+      pauseMotion: 'Mettre les animations en pause',
+      playMotion: 'Relancer les animations',
       hello: 'Bonjour, la classe !',
       sampleTitle: 'Fiche d’exercices sur les fractions',
       toolsEyebrow: 'Fonctionne avec vos outils',
@@ -1093,19 +1095,25 @@ export const marketingFr: MarketingMessages = {
         'Comment TeacherHubPro respecte les normes d’accessibilité, et ce qui reste à faire.',
       s1Title: 'Notre norme',
       s1Text:
-        'TeacherHubPro est conçu pour respecter les WCAG 2.1 niveau AA, la norme demandée aux écoles américaines. Notre rapport d’accessibilité (VPAT), qui reprend chaque exigence, est disponible sur demande.',
+        'TeacherHubPro est conçu pour respecter les WCAG 2.2 niveau AA, la version la plus récente de la norme demandée aux écoles américaines. Notre rapport d’accessibilité (VPAT), qui reprend chaque exigence, est public : le lien se trouve ci-dessous.',
       s2Title: 'Comment nous vérifions',
       s2Text:
-        'Chaque page qu’un enseignant, un élève ou une famille peut ouvrir est testée automatiquement pour les critères WCAG 2.1 A et AA à chaque modification, en anglais et en espagnol. D’autres tests vérifient que les tâches principales se font au clavier seul, avec un repère de focus visible, et que les pages tiennent sur l’écran d’un téléphone.',
+        'Chaque page qu’un enseignant, un élève ou une famille peut ouvrir est testée automatiquement pour les critères WCAG 2.2 A et AA à chaque modification, en anglais et en espagnol, sur un écran de la taille d’un téléphone. Les tests vérifient aussi que le texte peut être espacé sans être coupé, qu’un bouton qui a le focus n’est jamais caché derrière un autre, et que les tâches principales se font au clavier seul.',
       s3Title: 'Ce qui aide',
       s3Text:
-        'Formulaires étiquetés, titres et zones repères ; texte bien contrasté à l’écran et impressions noir sur blanc ; moins d’animations quand votre appareil le demande ; toute l’interface en sept langues ; et un bouton Écouter qui lit à voix haute les leçons et les présentations.',
+        'Formulaires étiquetés, titres et zones repères ; texte bien contrasté à l’écran et impressions noir sur blanc ; un bouton Mettre les animations en pause sur la page d’accueil, et moins d’animations quand votre appareil le demande ; les contenus de l’IA dans une autre langue, signalés pour que les lecteurs d’écran les lisent avec la bonne voix ; toute l’interface en sept langues ; et un bouton Écouter qui lit à voix haute les leçons, les présentations et les questions des devoirs.',
       s4Title: 'Pas encore fait',
       s4Text:
-        'Les PDF téléchargés, comme les bulletins, ne sont pas encore balisés pour les lecteurs d’écran ; les mêmes informations figurent sur la page de l’application. Les questions des devoirs n’ont pas encore de bouton Écouter. Les pages gérées par d’autres, comme le paiement Stripe et la connexion Google, suivent leur propre accessibilité.',
+        'Le PDF téléchargeable des bulletins n’est pas balisé pour les lecteurs d’écran ; la page d’impression des bulletins l’est, lorsque vous l’enregistrez en PDF depuis le navigateur. Nous n’avons pas encore fait de tests avec des personnes qui utilisent un lecteur d’écran. Les pages gérées par d’autres, comme le paiement Stripe et la connexion Google, suivent leur propre accessibilité.',
       s5Title: 'Dites-le-nous',
       s5Text:
-        'Si quelque chose est difficile à utiliser, ou si vous avez besoin du rapport d’accessibilité, écrivez-nous depuis la page de contact en indiquant la page et ce qui s’est passé.',
+        'Si quelque chose est difficile à utiliser, écrivez-nous depuis la page de contact en indiquant la page et ce qui s’est passé.',
+      reportLink: 'Lire notre rapport d’accessibilité complet (VPAT)',
+      reportMetaTitle: 'Rapport de conformité d’accessibilité (VPAT) de TeacherHubPro',
+      reportMetaDescription:
+        'Le rapport d’accessibilité de TeacherHubPro, fondé sur le modèle VPAT 2.5 : chaque exigence WCAG 2.2 A et AA et la façon dont l’application la respecte.',
+      reportIntro:
+        'Ce rapport est en anglais, la langue dans laquelle les écoles le demandent. Vous pouvez l’imprimer ou le partager.',
     },
     acceptableUse: {
       metaDescription:
