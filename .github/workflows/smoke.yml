@@ -14,7 +14,8 @@ permissions:
 jobs:
   smoke:
     name: Live site check
-    runs-on: ubuntu-latest
+    # Playwright cannot install its fonts on ubuntu-26.04 yet (tests/browser-jobs.test.ts).
+    runs-on: ubuntu-24.04
     env:
       SMOKE_URL: ${{ vars.SMOKE_URL || 'https://teacherhubpro-web.onrender.com' }}
     steps:
