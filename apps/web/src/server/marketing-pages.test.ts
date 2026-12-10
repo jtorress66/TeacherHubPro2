@@ -8,6 +8,7 @@ import {
   isLegalSlug,
   isUseCaseSlug,
   legalSlugs,
+  legalUpdatedOn,
   marketingPaths,
   pageMetadata,
   robotsRules,
@@ -202,6 +203,29 @@ describe('the privacy policy', () => {
     for (const locale of locales) {
       expect(catalogs[locale].legal.trust.s5Text, locale).toContain('privacy@teacherhubpro.com');
     }
+  });
+});
+
+describe('quantum readiness', () => {
+  // The live-site check (e2e/smoke) proves the site still offers the post-quantum key exchange.
+  it('the trust center and privacy page name the post-quantum connection and AES-256, in every language', async () => {
+    const { catalogs, locales } = await import('@thp/i18n');
+    for (const locale of locales) {
+      for (const text of [
+        catalogs[locale].legal.trust.s3Text,
+        catalogs[locale].legal.privacy.s6Text,
+      ]) {
+        expect(text, locale).toContain('TLS 1.3');
+        expect(text, locale).toContain('ML-KEM');
+        expect(text, locale).toContain('AES-256');
+      }
+    }
+  });
+
+  it('dates the pages that changed with it', () => {
+    expect(legalUpdatedOn.privacy).toBe('2026-12-10');
+    expect(legalUpdatedOn.trust).toBe('2026-12-10');
+    expect(legalUpdatedOn.terms).toBe('2026-11-20');
   });
 });
 

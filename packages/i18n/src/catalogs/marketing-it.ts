@@ -1007,7 +1007,7 @@ export const marketingIt: MarketingMessages = {
         'Tutti i dati, compresi i file caricati, sono conservati in un database in Virginia, Stati Uniti, gestito dal nostro fornitore di hosting, Render.',
       s6Title: 'Come sono protetti',
       s6Text:
-        'Le password sono conservate come hash unidirezionali. I link di sessione, per studenti, per famiglie e per la password sono casuali e conservati solo come hash. I token di Google Classroom, di Canva e di Microsoft sono cifrati. Ogni dato appartiene a una sola scuola ed è accessibile solo agli utenti di quella scuola. Anche il link del calendario di un docente è casuale e conservato solo come hash: mostra soltanto i titoli dei piani e dei compiti con le relative date, mai informazioni sugli studenti, e il docente può sostituirlo o disattivarlo nelle Impostazioni.',
+        'Le password sono conservate come hash unidirezionali. I link di sessione, per studenti, per famiglie e per la password sono casuali e conservati solo come hash. I token di Google Classroom, di Canva e di Microsoft sono cifrati. Ogni dato appartiene a una sola scuola ed è accessibile solo agli utenti di quella scuola. Anche il link del calendario di un docente è casuale e conservato solo come hash: mostra soltanto i titoli dei piani e dei compiti con le relative date, mai informazioni sugli studenti, e il docente può sostituirlo o disattivarlo nelle Impostazioni. Le connessioni usano TLS 1.3 con uno scambio di chiavi post-quantistico (ML-KEM) e i token salvati sono cifrati con AES-256, entrambi pensati per resistere ai futuri computer quantistici.',
       s7Title: 'Conservazione e cancellazione dei dati',
       s7Text:
         'I dati restano finché l’account è attivo. I PDF caricati vengono eliminati appena letti. Le chat del sito vengono eliminate dopo 30 giorni. Per chiedere una copia o la cancellazione dei Suoi dati, scriva a privacy@teacherhubpro.com. Gli amministratori della scuola e il titolare dell’account possono farlo anche da soli in Impostazioni: “Scarica tutti i dati della scuola” fornisce uno ZIP di fogli di calcolo, e “Elimina tutti i dati della scuola” cancella tutto dopo un’attesa di 30 giorni che si può annullare. Alla fine del contratto di una scuola, su richiesta le restituiamo i suoi dati in file, poi li eliminiamo dal servizio e lo confermiamo per iscritto.',
@@ -1174,7 +1174,7 @@ export const marketingIt: MarketingMessages = {
         "Ogni dato appartiene a una sola scuola e ogni azione verifica la scuola e il ruolo dell'utente.",
       s3Title: 'Segreti e password',
       s3Text:
-        'Le password sono conservate come hash; i token Google sono cifrati; i segreti non vengono mai scritti nei log; il codice viene analizzato a ogni modifica per individuare segreti esposti.',
+        'Le password sono conservate come hash; i token Google sono cifrati; i segreti non vengono mai scritti nei log; il codice viene analizzato a ogni modifica per individuare segreti esposti. Le connessioni usano TLS 1.3 con uno scambio di chiavi post-quantistico (ML-KEM) e i token salvati sono cifrati con AES-256, entrambi pensati per resistere ai futuri computer quantistici.',
       s4Title: 'IA con limiti',
       s4Text:
         "L'IA si limita a preparare bozze, riceve solo ciò che serve a un compito e viene controllata contro i fatti inventati. Consulti la pagina sulla governance dell'IA.",

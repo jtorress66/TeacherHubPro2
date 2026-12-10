@@ -48,6 +48,19 @@ export const legalSections: Readonly<Record<LegalSlug, number>> = {
 };
 export const legalSlugs = Object.keys(legalPages) as LegalSlug[];
 
+/** The date each legal page last changed, shown on the page. Change it with the page's text. */
+export const legalUpdatedOn: Readonly<Record<LegalSlug, string>> = {
+  privacy: '2026-12-10',
+  terms: '2026-11-20',
+  cookies: '2026-11-20',
+  accessibility: '2026-12-10',
+  'acceptable-use': '2026-11-20',
+  ferpa: '2026-11-20',
+  coppa: '2026-11-20',
+  'ai-governance': '2026-11-20',
+  trust: '2026-12-10',
+};
+
 const oneOf =
   <T extends string>(list: readonly T[]) =>
   (value: string): value is T =>

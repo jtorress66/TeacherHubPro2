@@ -998,7 +998,7 @@ export const marketingPt: MarketingMessages = {
         'Todos os dados, incluindo os arquivos enviados, ficam guardados em um banco de dados na Virgínia, EUA, operado pelo nosso provedor de hospedagem, Render.',
       s6Title: 'Como são protegidos',
       s6Text:
-        'As senhas são guardadas como hashes unidirecionais. Os links de sessão, de alunos, de famílias e de senha são aleatórios e guardados apenas como hashes. Os tokens do Google Classroom, do Canva e da Microsoft são criptografados. Cada registro pertence a uma única escola e só pode ser acessado pelos usuários dessa escola. O link do calendário de um professor também é aleatório e guardado apenas como hash: ele mostra só os títulos dos planos e das atividades com as datas, nunca informações dos alunos, e o professor pode substituí-lo ou desativá-lo nas Configurações.',
+        'As senhas são guardadas como hashes unidirecionais. Os links de sessão, de alunos, de famílias e de senha são aleatórios e guardados apenas como hashes. Os tokens do Google Classroom, do Canva e da Microsoft são criptografados. Cada registro pertence a uma única escola e só pode ser acessado pelos usuários dessa escola. O link do calendário de um professor também é aleatório e guardado apenas como hash: ele mostra só os títulos dos planos e das atividades com as datas, nunca informações dos alunos, e o professor pode substituí-lo ou desativá-lo nas Configurações. As conexões usam TLS 1.3 com troca de chaves pós-quântica (ML-KEM), e os tokens armazenados usam criptografia AES-256, ambos pensados para resistir aos futuros computadores quânticos.',
       s7Title: 'Retenção e exclusão de dados',
       s7Text:
         'Os dados ficam guardados enquanto a conta estiver ativa. Os PDFs enviados são excluídos assim que são lidos. As conversas do site são excluídas após 30 dias. Para pedir uma cópia ou a exclusão dos seus dados, escreva para privacy@teacherhubpro.com. Os administradores da escola e o titular da conta também podem fazer isso sozinhos em Configurações: “Baixar todos os dados da escola” gera um ZIP de planilhas, e “Excluir todos os dados da escola” apaga tudo após uma espera de 30 dias que pode ser cancelada. Quando o contrato de uma escola termina, devolvemos os dados dela em arquivos mediante pedido, depois os excluímos do serviço e confirmamos por escrito.',
@@ -1164,7 +1164,7 @@ export const marketingPt: MarketingMessages = {
         'Cada registro pertence a uma única escola, e cada ação verifica a escola e a função do usuário.',
       s3Title: 'Segredos e senhas',
       s3Text:
-        'As senhas são guardadas como hashes; os tokens do Google são criptografados; segredos nunca são gravados em logs; o código é verificado em busca de segredos vazados a cada alteração.',
+        'As senhas são guardadas como hashes; os tokens do Google são criptografados; segredos nunca são gravados em logs; o código é verificado em busca de segredos vazados a cada alteração. As conexões usam TLS 1.3 com troca de chaves pós-quântica (ML-KEM), e os tokens armazenados usam criptografia AES-256, ambos pensados para resistir aos futuros computadores quânticos.',
       s4Title: 'IA com limites',
       s4Text:
         'A IA apenas faz rascunhos, recebe só o que uma tarefa precisa e é verificada contra fatos inventados. Veja a página de governança da IA.',

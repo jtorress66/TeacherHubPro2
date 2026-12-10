@@ -1013,7 +1013,7 @@ export const marketingDe: MarketingMessages = {
         'Alle Daten, auch hochgeladene Dateien, werden in einer Datenbank in Virginia, USA, gespeichert, die unser Hosting-Anbieter Render betreibt.',
       s6Title: 'Wie sie geschützt werden',
       s6Text:
-        'Passwörter werden als Einweg-Hashes gespeichert. Sitzungs-, Schüler-, Familien- und Passwort-Links sind zufällig und werden nur als Hashes gespeichert. Google-Classroom-, Canva- und Microsoft-Tokens sind verschlüsselt. Jeder Datensatz gehört zu genau einer Schule und ist nur für die Benutzer dieser Schule erreichbar. Auch der Kalenderlink einer Lehrkraft ist zufällig und wird nur als Hash gespeichert: Er zeigt nur die Titel von Plänen und Aufgaben mit ihren Daten, nie Informationen über Schülerinnen und Schüler, und die Lehrkraft kann ihn in den Einstellungen ersetzen oder ausschalten.',
+        'Passwörter werden als Einweg-Hashes gespeichert. Sitzungs-, Schüler-, Familien- und Passwort-Links sind zufällig und werden nur als Hashes gespeichert. Google-Classroom-, Canva- und Microsoft-Tokens sind verschlüsselt. Jeder Datensatz gehört zu genau einer Schule und ist nur für die Benutzer dieser Schule erreichbar. Auch der Kalenderlink einer Lehrkraft ist zufällig und wird nur als Hash gespeichert: Er zeigt nur die Titel von Plänen und Aufgaben mit ihren Daten, nie Informationen über Schülerinnen und Schüler, und die Lehrkraft kann ihn in den Einstellungen ersetzen oder ausschalten. Verbindungen nutzen TLS 1.3 mit einem Post-Quanten-Schlüsselaustausch (ML-KEM), und gespeicherte Tokens sind mit AES-256 verschlüsselt; beides ist darauf ausgelegt, künftigen Quantencomputern standzuhalten.',
       s7Title: 'Aufbewahrung und Löschung von Daten',
       s7Text:
         'Daten bleiben gespeichert, solange das Konto aktiv ist. Hochgeladene PDFs werden gelöscht, sobald sie gelesen wurden. Website-Chats werden nach 30 Tagen gelöscht. Für eine Kopie oder die Löschung Ihrer Daten schreiben Sie an privacy@teacherhubpro.com. Die Administratoren der Schule und der Kontoinhaber können das auch selbst unter Einstellungen tun: „Alle Schuldaten herunterladen“ liefert eine ZIP-Datei mit Tabellen, und „Alle Schuldaten löschen“ löscht alles nach einer Frist von 30 Tagen, die sich abbrechen lässt. Endet der Vertrag einer Schule, geben wir ihr auf Anfrage ihre Daten als Dateien zurück, löschen sie danach aus dem Dienst und bestätigen das schriftlich.',
@@ -1184,7 +1184,7 @@ export const marketingDe: MarketingMessages = {
         'Jeder Datensatz gehört zu genau einer Schule, und jede Aktion prüft die Schule und die Rolle des Benutzers.',
       s3Title: 'Geheimnisse und Passwörter',
       s3Text:
-        'Passwörter werden gehasht; Google-Tokens sind verschlüsselt; Geheimnisse werden nie in Logs geschrieben; der Code wird bei jeder Änderung auf geleakte Geheimnisse geprüft.',
+        'Passwörter werden gehasht; Google-Tokens sind verschlüsselt; Geheimnisse werden nie in Logs geschrieben; der Code wird bei jeder Änderung auf geleakte Geheimnisse geprüft. Verbindungen nutzen TLS 1.3 mit einem Post-Quanten-Schlüsselaustausch (ML-KEM), und gespeicherte Tokens sind mit AES-256 verschlüsselt; beides ist darauf ausgelegt, künftigen Quantencomputern standzuhalten.',
       s4Title: 'KI mit Grenzen',
       s4Text:
         'Die KI entwirft nur, erhält nur, was eine Aufgabe braucht, und wird auf erfundene Fakten geprüft. Siehe die Seite zur KI-Governance.',
