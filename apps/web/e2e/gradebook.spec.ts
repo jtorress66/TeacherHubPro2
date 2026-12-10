@@ -150,6 +150,26 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     const everyone = await pdfText(all);
     expect(everyone.pages).toBe(3);
     expect(everyone.text).toContain('Cara Morales');
+
+    // The same report cards as a page to print or save as a PDF from the browser, which keeps
+    // the headings and tables for screen readers (WCAG 1.3.1).
+    await page.getByRole('link', { name: t('reportCards.printAll') }).click();
+    const printed = page.getByRole('article').filter({ hasText: 'Ana Zayas' });
+    await expect(printed.getByRole('heading', { level: 2 })).toHaveText(
+      t('reportCards.documentTitle'),
+    );
+    await expect(
+      printed.getByRole('table', { name: t('reportCards.grades') }).getByRole('columnheader'),
+    ).toHaveText([
+      t('reportCards.category'),
+      t('reportCards.points'),
+      t('reportCards.percent'),
+      t('reportCards.letter'),
+    ]);
+    await expect(printed).toContainText('Muy aplicada en clase.');
+    await expect(printed).toContainText(`${percent(ana)} (B)`);
+    await expect(page.getByRole('article')).toHaveCount(3);
+    await expect(page.getByRole('button', { name: t('attendance.print') })).toBeVisible();
   });
 }
 

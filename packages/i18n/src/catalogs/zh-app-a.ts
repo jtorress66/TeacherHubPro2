@@ -1040,6 +1040,7 @@ export const zhAppA = {
     download: '下载 PDF',
     downloadFor: '下载 PDF：{name} 的成绩单',
     downloadAll: '全部下载（{count}）',
+    printAll: '打印或另存为 PDF',
     noStudents: '请先向班级添加学生，再制作成绩单。',
     fileName: 'report-card',
     errors: {

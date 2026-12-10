@@ -210,6 +210,7 @@ export const lessonPlanMapper: RowMapper<LessonPlan, LessonPlansTable> = {
     class_id: plan.classId,
     folder_id: plan.folderId,
     body: toJson(plan.body),
+    language: plan.language,
   }),
   fromRow: (row) => ({
     id: row.id as LessonPlanId,
@@ -219,6 +220,8 @@ export const lessonPlanMapper: RowMapper<LessonPlan, LessonPlansTable> = {
     classId: row.class_id as ClassId | null,
     folderId: row.folder_id as PlanFolderId | null,
     body: planBodyFromJson(readJson(row.body)),
+    language:
+      row.language === null ? null : oneOf(languages, row.language, 'lesson_plans.language'),
   }),
 };
 

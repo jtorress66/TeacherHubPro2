@@ -54,7 +54,10 @@ export default async function ReportCardsPage(props: Props) {
           <p>
             <a href={pdf} className="button" download data-testid="download-all">
               {t('reportCards.downloadAll', { count: cards.length })}
-            </a>
+            </a>{' '}
+            <Link href={`${base}/report-cards/print`} className="button secondary">
+              {t('reportCards.printAll')}
+            </Link>
           </p>
           <ul className="card-list">
             {cards.map(({ student, summary, comment }) => {

@@ -34,6 +34,8 @@ export function SlideView(props: {
   readonly slide: Slide;
   readonly theme: PresentationTheme;
   readonly animate?: boolean;
+  /** The slide's language when AI wrote it in another one than the page's (WCAG 3.1.2). */
+  readonly lang?: string | null | undefined;
 }) {
   const { slide, theme } = props;
   const look = slideLook(slide.layout);
@@ -51,7 +53,7 @@ export function SlideView(props: {
   const transition = props.animate === true ? ` transition-${slide.transition}` : '';
   const frame = useFitText(slide);
   return (
-    <div className="slide-frame" ref={frame}>
+    <div className="slide-frame" ref={frame} lang={props.lang ?? undefined}>
       <div className={`${look.className} theme-${theme}${transition}`}>
         {look.picture === 'top' ? picture : null}
         <div className={`slide-body picture-${look.picture}`}>

@@ -1098,6 +1098,7 @@ export const en = {
     download: 'Download PDF',
     downloadFor: 'Download PDF: report card of {name}',
     downloadAll: 'Download all ({count})',
+    printAll: 'Print or save as PDF',
     noStudents: 'Add students to the class to make report cards.',
     fileName: 'report-card',
     errors: {

@@ -7,6 +7,7 @@ import {
   type Job,
   type JobFailure,
   type JobId,
+  type Language,
   type Result,
   type Rubric,
   type RubricDetails,
@@ -114,7 +115,7 @@ export class CreateRubric {
 
   private async startingPoint(
     input: { actor: User } & NewRubric,
-  ): Promise<Result<RubricDetails, UseCaseError>> {
+  ): Promise<Result<RubricDetails & { readonly language?: Language }, UseCaseError>> {
     if ('details' in input) return ok(input.details);
     const job = await this.deps.jobs.findForOwner(
       input.actor.schoolId,
@@ -123,7 +124,12 @@ export class CreateRubric {
     );
     if (job?.kind !== rubricDraftJobKind || job.status !== 'completed') return fail('not_found');
     const { request, draft } = job.result as DraftJobResult;
-    return ok({ ...draft, subject: request.subject, grade: request.grade });
+    return ok({
+      ...draft,
+      subject: request.subject,
+      grade: request.grade,
+      language: request.language,
+    });
   }
 }
 

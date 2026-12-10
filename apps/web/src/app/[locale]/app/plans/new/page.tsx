@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { DraftedPlan, JobId, PlanTemplateId } from '@thp/domain';
+import type { DraftedPlan, JobId, Language, PlanTemplateId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PlanEditor } from '../../../../../components/planner-forms.tsx';
 import { getAppContainer } from '../../../../../container.ts';
@@ -36,7 +36,7 @@ export default async function NewPlanPage(props: Props) {
   const today = app.today(await teacherTimeZone());
   const start = search.start ?? nextMonday(today);
 
-  let content: DraftedPlan;
+  let content: DraftedPlan & { readonly language?: Language };
   if (search.draft !== undefined) {
     const drafted = await app.getDraftedPlan.execute({
       actor: user,
@@ -83,6 +83,7 @@ export default async function NewPlanPage(props: Props) {
         classId={null}
         folderId={null}
         body={content.body}
+        language={content.language ?? null}
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
         prOptions={prOptionsFor(classes)}
         folders={folders.map(({ folder }) => ({ id: folder.id, name: folder.name }))}

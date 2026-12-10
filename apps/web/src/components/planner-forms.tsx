@@ -30,6 +30,7 @@ import {
   savePlanAction,
   type PlannerFormState,
 } from '../app/_lib/planner-actions.ts';
+import { ContentLanguage } from './content-language.tsx';
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
 import { JobProgress } from './job-progress.tsx';
@@ -474,6 +475,8 @@ export interface PlanEditorProps {
   readonly savedOnLoad?: boolean;
   /** Puerto Rico code picker choices; without them the picker is hidden. */
   readonly prOptions?: PrOptions;
+  /** The language AI wrote the plan in, when it did. */
+  readonly language?: string | null;
 }
 
 /** The whole plan: header, weeks and days (or the Conversational English sections). */
@@ -484,74 +487,83 @@ export function PlanEditor(props: PlanEditorProps) {
   const saved = state.saved ?? (props.savedOnLoad && !errors);
   const fieldErrors = errors !== undefined && Object.keys(errors).some((name) => name !== 'form');
   return (
-    <form
-      // Submitted by hand so a refused save never clears what the teacher typed (a form
-      // `action` resets every field after it runs).
-      onSubmit={(event) => {
-        event.preventDefault();
-        const data = new FormData(event.currentTarget);
-        startTransition(() => {
-          action(data);
-        });
-      }}
-      className="stack plan-editor"
-      noValidate
-      aria-label={t('planner.editTitle')}
-      aria-busy={pending}
-    >
-      <Hidden values={{ locale: props.locale, planId: props.planId, kind: props.body.kind }} />
-      <FormAlert
-        message={errors?.form ?? (fieldErrors ? t('planner.errors.checkFields') : undefined)}
-      />
-      {saved ? (
-        <p role="status" className="notice">
-          {t('planner.saved')}
-        </p>
-      ) : null}
-      <div className="field-row">
-        <Field
-          id="title"
-          name="title"
-          label={t('planner.planTitle')}
-          hint={t('planner.titleHint')}
-          defaultValue={props.title}
-          error={errors?.title}
+    <ContentLanguage.Provider value={props.language ?? null}>
+      <form
+        // Submitted by hand so a refused save never clears what the teacher typed (a form
+        // `action` resets every field after it runs).
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          startTransition(() => {
+            action(data);
+          });
+        }}
+        className="stack plan-editor"
+        noValidate
+        aria-label={t('planner.editTitle')}
+        aria-busy={pending}
+      >
+        <Hidden
+          values={{
+            locale: props.locale,
+            planId: props.planId,
+            kind: props.body.kind,
+            language: props.language ?? '',
+          }}
         />
-        <Select
-          id="classId"
-          name="classId"
-          label={t('planner.class')}
-          empty={t('planner.noClass')}
-          options={props.classes}
-          defaultValue={props.classId}
-          error={errors?.classId}
+        <FormAlert
+          message={errors?.form ?? (fieldErrors ? t('planner.errors.checkFields') : undefined)}
         />
-        <Select
-          id="folderId"
-          name="folderId"
-          label={t('planner.folder')}
-          empty={t('planner.noFolder')}
-          options={props.folders}
-          defaultValue={props.folderId}
-          error={errors?.folderId}
-        />
-      </div>
-      <SmAprendizaje locale={props.locale} />
-      {props.body.kind === 'weekly' ? (
-        <WeeklyFields
-          locale={props.locale}
-          body={props.body}
-          errors={errors}
-          prOptions={props.prOptions}
-          startGrade={
-            props.classId === null ? '' : (props.prOptions?.classGrades[props.classId] ?? '')
-          }
-        />
-      ) : (
-        <ConversationalFields locale={props.locale} body={props.body} errors={errors} />
-      )}
-      <Submit label={t('planner.save')} />
-    </form>
+        {saved ? (
+          <p role="status" className="notice">
+            {t('planner.saved')}
+          </p>
+        ) : null}
+        <div className="field-row">
+          <Field
+            id="title"
+            name="title"
+            label={t('planner.planTitle')}
+            hint={t('planner.titleHint')}
+            defaultValue={props.title}
+            error={errors?.title}
+          />
+          <Select
+            id="classId"
+            name="classId"
+            label={t('planner.class')}
+            empty={t('planner.noClass')}
+            options={props.classes}
+            defaultValue={props.classId}
+            error={errors?.classId}
+          />
+          <Select
+            id="folderId"
+            name="folderId"
+            label={t('planner.folder')}
+            empty={t('planner.noFolder')}
+            options={props.folders}
+            defaultValue={props.folderId}
+            error={errors?.folderId}
+          />
+        </div>
+        <SmAprendizaje locale={props.locale} />
+        {props.body.kind === 'weekly' ? (
+          <WeeklyFields
+            locale={props.locale}
+            body={props.body}
+            errors={errors}
+            prOptions={props.prOptions}
+            startGrade={
+              props.classId === null ? '' : (props.prOptions?.classGrades[props.classId] ?? '')
+            }
+          />
+        ) : (
+          <ConversationalFields locale={props.locale} body={props.body} errors={errors} />
+        )}
+        <Submit label={t('planner.save')} />
+      </form>
+    </ContentLanguage.Provider>
   );
 }
 

@@ -286,6 +286,9 @@ describe('PublishPrepBatch', () => {
 
     const decks = await world.presentations.listByTeacher(ref.actor.schoolId, ref.actor.id);
     expect(decks.map((d) => d.id)).toEqual(published.published?.presentationIds);
+    expect([plans[0]?.language, ...decks.map((d) => d.language)]).toEqual(
+      Array(decks.length + 1).fill('es'),
+    );
     const sheets = await world.generations.listByTeacher(ref.actor.schoolId, ref.actor.id);
     expect(sheets.map((g) => [g.type, g.topic])).toEqual([['worksheet', 'Battles']]);
 

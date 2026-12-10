@@ -18,6 +18,7 @@ import {
   saveRubricAction,
   type RubricFormState,
 } from '../app/_lib/rubric-actions.ts';
+import { ContentLanguage } from './content-language.tsx';
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { EslSwitch, Hidden, Select, TextArea, type Option } from './form-fields.tsx';
 import { prefill, type Prefill } from '../server/form-values.ts';
@@ -214,46 +215,48 @@ export function RubricEditor(props: { readonly locale: Locale; readonly rubric: 
   const errors = state.errors;
 
   return (
-    <form action={action} className="stack" noValidate aria-label={t('rubrics.editor')}>
-      <Hidden
-        values={{
-          locale: props.locale,
-          rubricId: props.rubric.id,
-          grid: JSON.stringify({ levels, criteria }),
-        }}
-      />
-      <FormAlert message={errors === undefined ? undefined : Object.values(errors).join(' ')} />
-      {state.saved ? (
-        <p role="status" className="notice" key={state.version}>
-          {t('rubrics.saved')}
-        </p>
-      ) : null}
-      {/* Keyed alone, so a refused save shows the title and choices sent; the grid keeps its state. */}
-      <div className="field-row" key={sent.key}>
-        <Field
-          id="title"
-          name="title"
-          label={t('rubrics.title')}
-          defaultValue={sent.text('title', props.rubric.title)}
-          required
+    <ContentLanguage.Provider value={props.rubric.language}>
+      <form action={action} className="stack" noValidate aria-label={t('rubrics.editor')}>
+        <Hidden
+          values={{
+            locale: props.locale,
+            rubricId: props.rubric.id,
+            grid: JSON.stringify({ levels, criteria }),
+          }}
         />
-        <SubjectAndGrade
+        <FormAlert message={errors === undefined ? undefined : Object.values(errors).join(' ')} />
+        {state.saved ? (
+          <p role="status" className="notice" key={state.version}>
+            {t('rubrics.saved')}
+          </p>
+        ) : null}
+        {/* Keyed alone, so a refused save shows the title and choices sent; the grid keeps its state. */}
+        <div className="field-row" key={sent.key}>
+          <Field
+            id="title"
+            name="title"
+            label={t('rubrics.title')}
+            defaultValue={sent.text('title', props.rubric.title)}
+            required
+          />
+          <SubjectAndGrade
+            locale={props.locale}
+            errors={errors}
+            subject={props.rubric.subject}
+            grade={props.rubric.grade}
+            sent={sent}
+          />
+        </div>
+        <RubricGrid
           locale={props.locale}
-          errors={errors}
-          subject={props.rubric.subject}
-          grade={props.rubric.grade}
-          sent={sent}
+          levels={levels}
+          criteria={criteria}
+          onLevels={setLevels}
+          onCriteria={setCriteria}
         />
-      </div>
-      <RubricGrid
-        locale={props.locale}
-        levels={levels}
-        criteria={criteria}
-        onLevels={setLevels}
-        onCriteria={setCriteria}
-      />
-      <Submit label={t('rubrics.save')} />
-    </form>
+        <Submit label={t('rubrics.save')} />
+      </form>
+    </ContentLanguage.Provider>
   );
 }
 

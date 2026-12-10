@@ -52,6 +52,14 @@ export function plannerRepositoryContract(name: string, make: () => PlannerRepos
 
       expect(await repos.plans.listByClass(schoolA, classOne)).toEqual([mine]);
     });
+
+    it('keeps the language AI wrote a plan in', async () => {
+      const repos = make();
+      const plan = aLessonPlan({ schoolId: schoolA, classId: classOne, language: 'pt' });
+      await repos.plans.save(plan);
+
+      expect((await repos.plans.listByClass(schoolA, classOne))[0]?.language).toBe('pt');
+    });
   });
 
   const folders = {

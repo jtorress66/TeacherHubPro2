@@ -193,6 +193,7 @@ export default async function PrepBatchPage(props: Props) {
             recipients={recipients}
             familyLanguages={familyLanguages}
             translations={batch.translations}
+            language={batch.request.language}
           />
         </section>
       ) : null}

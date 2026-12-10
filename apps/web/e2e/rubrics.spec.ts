@@ -35,20 +35,36 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
           t('rubrics.cell', { criterion: 'Method', level: t('rubrics.levelName', { points: 3 }) }),
         ),
     ).toHaveValue('Every step is clear');
-
-    // Draft one with the AI (the worker's stand-in), with ESL support, and keep it.
-    await page.getByRole('link', { name: t('nav.rubrics'), exact: true }).click();
-    const draft = page.getByRole('form', { name: t('rubrics.aiDraft') });
-    await draft.getByLabel(t('rubrics.topic')).fill('Volcano poster');
-    await draft.getByLabel(t('esl.label')).check();
-    await draft.getByRole('button', { name: t('rubrics.generate') }).click();
-    await page.getByRole('button', { name: t('rubrics.keep') }).click({ timeout: 30_000 });
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Local rubric');
+    // A rubric the teacher wrote is in the page's own language: nothing is marked.
     await expect(
       page
         .getByRole('form', { name: t('rubrics.editor') })
         .getByLabel(t('rubrics.criterionLabel', { n: 1 }), { exact: true }),
-    ).toHaveValue('Local criterion 1');
+    ).not.toHaveAttribute('lang');
+
+    // Draft one with the AI (the worker's stand-in), with ESL support, in the other language,
+    // and keep it.
+    const other = locale === 'en' ? 'es' : 'en';
+    await page.getByRole('link', { name: t('nav.rubrics'), exact: true }).click();
+    const draft = page.getByRole('form', { name: t('rubrics.aiDraft') });
+    await draft.getByLabel(t('rubrics.topic')).fill('Volcano poster');
+    await draft.getByLabel(t('assistant.language')).selectOption(other);
+    await draft.getByLabel(t('esl.label')).check();
+    await draft.getByRole('button', { name: t('rubrics.generate') }).click();
+    await page.getByRole('button', { name: t('rubrics.keep') }).click({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Local rubric');
+    const criterion = page
+      .getByRole('form', { name: t('rubrics.editor') })
+      .getByLabel(t('rubrics.criterionLabel', { n: 1 }), { exact: true });
+    await expect(criterion).toHaveValue('Local criterion 1');
+    // Its words are marked with their language, for screen readers (WCAG 3.1.2), and it prints
+    // wholly in that language.
+    await expect(criterion).toHaveAttribute('lang', other);
+    await page.getByRole('link', { name: t('rubrics.print') }).click();
+    const printed = page.locator(`[lang="${other}"]`).filter({ has: page.locator('table') });
+    await expect(printed.getByRole('columnheader').first()).toHaveText(
+      createTranslator(other)('rubrics.criterion'),
+    );
 
     // Use the first rubric on an essay question.
     const classPath = await classWithStudents(page, locale);

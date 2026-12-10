@@ -12,6 +12,8 @@ import { SlideView } from './slide-view.tsx';
 export function Presenter(props: {
   readonly locale: Locale;
   readonly language: string;
+  /** The language AI wrote the slides in, when it differs from the page's. */
+  readonly contentLanguage?: string | null;
   readonly slides: readonly Slide[];
   readonly theme: PresentationTheme;
   readonly exitHref: string;
@@ -42,7 +44,13 @@ export function Presenter(props: {
   if (slide === undefined) return null;
   return (
     <div className="presenter" role="region" aria-label={t('presentations.present')}>
-      <SlideView key={index} slide={slide} theme={props.theme} animate />
+      <SlideView
+        key={index}
+        slide={slide}
+        theme={props.theme}
+        lang={props.contentLanguage}
+        animate
+      />
       <div className="presenter-controls">
         <button
           type="button"

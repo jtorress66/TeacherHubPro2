@@ -1,4 +1,5 @@
 import type { PresentationId, SchoolId, UserId } from '../shared/ids.ts';
+import type { Language } from '../shared/language.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
@@ -66,6 +67,8 @@ export interface Presentation {
   readonly grade: GradeLevel | null;
   readonly theme: PresentationTheme;
   readonly slides: readonly Slide[];
+  /** The language AI wrote it in, for pages to mark (WCAG 3.1.2); null when a teacher wrote it. */
+  readonly language: Language | null;
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }
@@ -83,6 +86,7 @@ export interface PresentationInput extends PresentationDetails {
   readonly id: PresentationId;
   readonly schoolId: SchoolId;
   readonly teacherId: UserId;
+  readonly language?: Language | null;
   readonly now: Date;
 }
 
@@ -194,6 +198,7 @@ export function createPresentation(input: PresentationInput): Checked<Presentati
     schoolId: input.schoolId,
     teacherId: input.teacherId,
     ...checked.value,
+    language: input.language ?? null,
     createdAt: input.now,
     updatedAt: input.now,
   });
@@ -220,6 +225,7 @@ export const presentationSummary = (presentation: Presentation): PresentationSum
   subject: presentation.subject,
   grade: presentation.grade,
   theme: presentation.theme,
+  language: presentation.language,
   createdAt: presentation.createdAt,
   updatedAt: presentation.updatedAt,
   slideCount: presentation.slides.length,

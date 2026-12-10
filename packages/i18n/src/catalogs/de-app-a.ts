@@ -1100,6 +1100,7 @@ export const deAppA = {
     download: 'PDF herunterladen',
     downloadFor: 'PDF herunterladen: Zeugnis von {name}',
     downloadAll: 'Alle herunterladen ({count})',
+    printAll: 'Drucken oder als PDF speichern',
     noStudents: 'Fügen Sie der Klasse Schüler:innen hinzu, um Zeugnisse zu erstellen.',
     fileName: 'zeugnis',
     errors: {

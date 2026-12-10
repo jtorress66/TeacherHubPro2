@@ -991,6 +991,18 @@
   transform: translate(-50%, 0);
 }
 
+/* With the trial bar showing, focus also scrolls clear of it (WCAG 2.4.11). */
+html:has(.home-sticky.is-shown) {
+  scroll-padding-bottom: 6.5rem;
+}
+
+/* On a phone Chat with Ed sits above the bar (below), so focus scrolls clear of both. */
+@media (max-width: 40rem) {
+  html:has(.home-sticky.is-shown) {
+    scroll-padding-bottom: 10.5rem;
+  }
+}
+
 .home-sticky p {
   margin: 0;
   color: var(--heading);
@@ -1086,4 +1098,20 @@
   .m-chat {
     transition: none;
   }
+}
+
+/* "Pause animations" stops everything that moves, as reduced motion does (WCAG 2.2.2). */
+:root[data-motion='paused'] .home-hero-band::before,
+:root[data-motion='paused'] .is-playing .demo-enter,
+:root[data-motion='paused'] .is-playing .demo-pop,
+:root[data-motion='paused'] .is-playing .demo-fill,
+:root[data-motion='paused'] .is-playing .demo-ring-fg,
+:root[data-motion='paused'] .lang-hello,
+:root[data-motion='paused'] .demo-caret {
+  animation: none;
+}
+
+.motion-toggle {
+  justify-self: start;
+  margin-top: 0.75rem;
 }

@@ -94,6 +94,7 @@ export interface LessonPlansTable {
   class_id: string | null;
   folder_id: string | null;
   body: Json;
+  language: string | null;
   created_at: CreatedAt;
 }
 
@@ -141,6 +142,7 @@ export interface PresentationsTable {
   grade: string | null;
   theme: string;
   slides: Json;
+  language: string | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -429,6 +431,7 @@ export interface RubricsTable {
   grade: string | null;
   levels: Json;
   criteria: Json;
+  language: string | null;
   created_at: Date;
   updated_at: Date;
 }

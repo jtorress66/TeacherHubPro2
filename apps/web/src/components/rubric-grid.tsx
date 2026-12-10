@@ -7,6 +7,7 @@ import {
   type RubricLevel,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { useContentLanguage } from './content-language.tsx';
 import { TableScroll } from './table-scroll.tsx';
 
 const resize = (list: readonly string[], length: number) =>
@@ -73,6 +74,7 @@ export function RubricGrid(props: {
     ]);
   };
 
+  const lang = useContentLanguage() ?? undefined;
   return (
     <>
       <TableScroll>
@@ -83,6 +85,7 @@ export function RubricGrid(props: {
               {levels.map((level, column) => (
                 <th scope="col" key={column}>
                   <input
+                    lang={lang}
                     aria-label={t('rubrics.levelLabel', { n: column + 1 })}
                     value={level.label}
                     onChange={(event) => {
@@ -118,6 +121,7 @@ export function RubricGrid(props: {
               <tr key={rowIndex}>
                 <th scope="row">
                   <input
+                    lang={lang}
                     aria-label={t('rubrics.criterionLabel', { n: rowIndex + 1 })}
                     value={row.name}
                     onChange={(event) => {
@@ -140,6 +144,7 @@ export function RubricGrid(props: {
                   <td key={column}>
                     <textarea
                       rows={3}
+                      lang={lang}
                       aria-label={t('rubrics.cell', {
                         criterion: row.name,
                         level: levels[column]?.label ?? '',

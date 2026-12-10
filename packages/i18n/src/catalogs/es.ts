@@ -1113,6 +1113,7 @@ export const es: Messages = {
     download: 'Descargar PDF',
     downloadFor: 'Descargar PDF: boleta de {name}',
     downloadAll: 'Descargar todas ({count})',
+    printAll: 'Imprimir o guardar como PDF',
     noStudents: 'Agrega estudiantes a la clase para crear boletas.',
     fileName: 'boleta',
     errors: {

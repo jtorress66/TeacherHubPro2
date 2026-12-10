@@ -86,6 +86,7 @@ describe('rubric drafts', () => {
       grade: '5',
       levels: aRubricDraft().levels,
       criteria: aRubricDraft().criteria,
+      language: 'es',
     });
   });
 

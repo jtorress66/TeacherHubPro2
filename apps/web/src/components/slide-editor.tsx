@@ -49,6 +49,8 @@ export function SlideEditor(props: {
   };
   const errors = state.errors;
   const fieldId = (field: string) => `slide-${field}`;
+  // Slides AI wrote in another language than the page are marked so (WCAG 3.1.2).
+  const lang = props.presentation.language ?? undefined;
 
   return (
     <form action={action} className="slide-editor stack" aria-label={t('presentations.edit')}>
@@ -71,6 +73,7 @@ export function SlideEditor(props: {
           <input
             id="name"
             name="name"
+            lang={lang}
             value={name}
             onChange={(event) => {
               setName(event.target.value);
@@ -222,6 +225,7 @@ export function SlideEditor(props: {
             <label htmlFor={fieldId('title')}>{t('presentations.slideTitle')}</label>
             <input
               id={fieldId('title')}
+              lang={lang}
               value={slide.title}
               onChange={(event) => {
                 change({ title: event.target.value });
@@ -232,6 +236,7 @@ export function SlideEditor(props: {
             <label htmlFor={fieldId('subtitle')}>{t('presentations.subtitle')}</label>
             <input
               id={fieldId('subtitle')}
+              lang={lang}
               value={slide.subtitle ?? ''}
               onChange={(event) => {
                 change({ subtitle: blankToNull(event.target.value) });
@@ -242,6 +247,7 @@ export function SlideEditor(props: {
             <label htmlFor={fieldId('content')}>{t('presentations.content')}</label>
             <textarea
               id={fieldId('content')}
+              lang={lang}
               rows={3}
               value={slide.content ?? ''}
               onChange={(event) => {
@@ -253,6 +259,7 @@ export function SlideEditor(props: {
             <label htmlFor={fieldId('bullets')}>{t('presentations.bullets')}</label>
             <textarea
               id={fieldId('bullets')}
+              lang={lang}
               rows={4}
               defaultValue={bulletsText(slide.bullets)}
               key={`bullets-${String(index)}`}
@@ -264,7 +271,7 @@ export function SlideEditor(props: {
         </fieldset>
 
         <div className="slide-preview" aria-label={t('presentations.preview')}>
-          <SlideView slide={slide} theme={theme} />
+          <SlideView slide={slide} theme={theme} lang={lang} />
         </div>
       </div>
       <Submit label={t('presentations.save')} />

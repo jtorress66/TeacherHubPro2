@@ -249,6 +249,7 @@ describe('Presentations', () => {
       subject: 'science',
       grade: '5',
       theme: 'ocean',
+      language: 'es',
     });
     expect(presentation.slides.map((s) => s.layout)).toEqual(['title', 'content', 'quote']);
   });

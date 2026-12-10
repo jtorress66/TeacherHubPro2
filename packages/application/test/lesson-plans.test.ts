@@ -145,6 +145,7 @@ describe('AI drafts', () => {
     const drafted = valueOf(await new GetDraftedPlan(world).execute({ actor, jobId: job.id }));
     expect(await world.lessonPlans.listByTeacher(actor.schoolId, actor.id)).toEqual([]);
     const plan = valueOf(await new CreatePlan(world).execute({ actor, ...drafted }));
+    expect(plan.language).toBe('es');
     expect(plan.body.kind === 'weekly' && plan.body.weeks[0]).toMatchObject({
       weekStart: '2026-09-07',
       objective: 'Compare fractions',

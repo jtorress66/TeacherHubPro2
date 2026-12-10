@@ -58,7 +58,11 @@ export default async function PrintPlanPage(props: Props) {
           ))}
         </nav>
       ) : null}
-      <Layout locale={locale} plan={plan} school={school} cls={cls} />
+      {/* A plan AI wrote in another language prints wholly in that language, marked for screen
+          readers (WCAG 3.1.2). */}
+      <div lang={plan.language ?? undefined}>
+        <Layout locale={plan.language ?? locale} plan={plan} school={school} cls={cls} />
+      </div>
     </div>
   );
 }

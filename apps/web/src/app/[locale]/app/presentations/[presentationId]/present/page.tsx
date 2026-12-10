@@ -27,7 +27,8 @@ export default async function PresentPage(props: Props) {
   return (
     <Presenter
       locale={locale}
-      language={user.language}
+      language={presentation.language ?? user.language}
+      contentLanguage={presentation.language}
       slides={presentation.slides}
       theme={presentation.theme}
       exitHref={`/${locale}/app/presentations/${presentation.id}`}

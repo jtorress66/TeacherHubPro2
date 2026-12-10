@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useContentLanguage } from './content-language.tsx';
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { planFormats } from '@thp/domain';
@@ -47,6 +48,8 @@ export function Field(props: FieldProps) {
   } = props;
   const id = props.id ?? name;
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
+  // Only words are in a language; dates and numbers are not.
+  const lang = useContentLanguage() ?? undefined;
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
@@ -54,6 +57,7 @@ export function Field(props: FieldProps) {
         id={id}
         name={name}
         type={type}
+        lang={type === 'text' ? lang : undefined}
         defaultValue={defaultValue ?? undefined}
         autoComplete={autoComplete}
         min={min}

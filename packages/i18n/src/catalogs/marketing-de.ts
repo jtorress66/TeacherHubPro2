@@ -303,6 +303,8 @@ export const marketingDe: MarketingMessages = {
       languagesEyebrow: 'Sieben Sprachen, vollständig übersetzt',
       languagesWrites: 'Die KI schreibt in der Sprache, die Sie wählen:',
       languagesPick: 'Sprache wählen',
+      pauseMotion: 'Animationen anhalten',
+      playMotion: 'Animationen abspielen',
       hello: 'Hallo, Klasse!',
       sampleTitle: 'Arbeitsblatt zu Brüchen',
       toolsEyebrow: 'Funktioniert mit Ihren Tools',
@@ -1078,19 +1080,25 @@ export const marketingDe: MarketingMessages = {
         'Wie TeacherHubPro die Standards für Barrierefreiheit erfüllt und was noch fehlt.',
       s1Title: 'Unser Standard',
       s1Text:
-        'TeacherHubPro ist darauf ausgelegt, WCAG 2.1 Stufe AA zu erfüllen, den Standard, den US-Schulen erfüllen sollen. Unser Bericht zur Barrierefreiheit (VPAT), der jede Anforderung durchgeht, ist auf Anfrage erhältlich.',
+        'TeacherHubPro ist darauf ausgelegt, WCAG 2.2 Stufe AA zu erfüllen, die neueste Fassung des Standards, den US-Schulen erfüllen sollen. Unser Bericht zur Barrierefreiheit (VPAT), der jede Anforderung durchgeht, ist öffentlich: Der Link steht unten.',
       s2Title: 'Wie wir prüfen',
       s2Text:
-        'Jede Seite, die eine Lehrkraft, ein Kind oder eine Familie erreichen kann, wird bei jeder Änderung automatisch auf WCAG 2.1 A und AA geprüft, auf Englisch und Spanisch. Weitere Tests prüfen, dass die wichtigsten Aufgaben allein mit der Tastatur und mit sichtbarem Fokusrahmen funktionieren und dass die Seiten auf einen Handybildschirm passen.',
+        'Jede Seite, die eine Lehrkraft, ein Kind oder eine Familie erreichen kann, wird bei jeder Änderung automatisch auf WCAG 2.2 A und AA geprüft, auf Englisch und Spanisch und auf einem Bildschirm in Handygröße. Die Tests prüfen auch, dass sich Text weiter auseinanderziehen lässt, ohne abgeschnitten zu werden, dass eine Schaltfläche mit Fokus nie hinter einer anderen verborgen ist und dass die wichtigsten Aufgaben allein mit der Tastatur funktionieren.',
       s3Title: 'Was hilft',
       s3Text:
-        'Beschriftete Formulare, Überschriften und Bereiche; starker Textkontrast am Bildschirm und Ausdrucke schwarz auf weiß; weniger Bewegung, wenn Ihr Gerät das wünscht; die ganze Oberfläche in sieben Sprachen; und eine Anhören-Schaltfläche, die Lerneinheiten und Präsentationen vorliest.',
+        'Beschriftete Formulare, Überschriften und Bereiche; starker Textkontrast am Bildschirm und Ausdrucke schwarz auf weiß; eine Schaltfläche „Animationen anhalten“ auf der Startseite und weniger Bewegung, wenn Ihr Gerät das wünscht; KI-Material in einer anderen Sprache ist gekennzeichnet, damit Screenreader es mit der richtigen Stimme lesen; die ganze Oberfläche in sieben Sprachen; und eine Anhören-Schaltfläche, die Lerneinheiten, Präsentationen und Aufgabenfragen vorliest.',
       s4Title: 'Noch nicht fertig',
       s4Text:
-        'Heruntergeladene PDFs wie Zeugnisse sind noch nicht für Screenreader getaggt; dieselben Angaben stehen auf der Seite in der App. Aufgabenfragen haben noch keine Anhören-Schaltfläche. Seiten anderer Anbieter, etwa die Stripe-Zahlung und die Google-Anmeldung, folgen ihrer eigenen Barrierefreiheit.',
+        'Der PDF-Download der Zeugnisse ist nicht für Screenreader getaggt; die Druckseite der Zeugnisse ist es, wenn Sie sie im Browser als PDF speichern. Mit Menschen, die Screenreader nutzen, haben wir noch nicht getestet. Seiten anderer Anbieter, etwa die Stripe-Zahlung und die Google-Anmeldung, folgen ihrer eigenen Barrierefreiheit.',
       s5Title: 'Sagen Sie es uns',
       s5Text:
-        'Wenn etwas schwer zu bedienen ist oder Sie den Bericht zur Barrierefreiheit brauchen, schreiben Sie uns über die Kontaktseite und nennen Sie die Seite und was passiert ist.',
+        'Wenn etwas schwer zu bedienen ist, schreiben Sie uns über die Kontaktseite und nennen Sie die Seite und was passiert ist.',
+      reportLink: 'Unseren vollständigen Bericht zur Barrierefreiheit (VPAT) lesen',
+      reportMetaTitle: 'Konformitätsbericht zur Barrierefreiheit (VPAT) von TeacherHubPro',
+      reportMetaDescription:
+        'Der Bericht zur Barrierefreiheit von TeacherHubPro nach der Vorlage VPAT 2.5: jede Anforderung von WCAG 2.2 A und AA und wie die App sie erfüllt.',
+      reportIntro:
+        'Dieser Bericht ist auf Englisch, in der Sprache, in der Schulen ihn anfordern. Sie dürfen ihn drucken und weitergeben.',
     },
     acceptableUse: {
       metaDescription:

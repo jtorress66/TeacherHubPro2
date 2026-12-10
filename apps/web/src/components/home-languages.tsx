@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useMotionAllowed } from './motion.ts';
 
 export interface LanguageSample {
   readonly locale: string;
@@ -11,7 +12,8 @@ export interface LanguageSample {
 
 /**
  * A greeting and a worksheet title in each language, each written in its own catalog. It moves on
- * by itself until the visitor picks one, and stays still for visitors who turn motion off.
+ * by itself until the visitor picks one, and stays still for visitors who turn motion off or
+ * press "Pause animations".
  */
 export function HomeLanguages(props: {
   readonly samples: readonly LanguageSample[];
@@ -20,16 +22,17 @@ export function HomeLanguages(props: {
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const moving = useMotionAllowed();
 
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (paused || !moving) return;
     const timer = window.setInterval(() => {
       setIndex((i) => (i + 1) % props.samples.length);
     }, 2600);
     return () => {
       window.clearInterval(timer);
     };
-  }, [paused, props.samples.length]);
+  }, [paused, moving, props.samples.length]);
 
   const shown = props.samples[index] ?? props.samples[0];
   if (shown === undefined) return null;

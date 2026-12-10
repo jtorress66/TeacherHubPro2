@@ -1859,3 +1859,57 @@ tr[aria-current='true'] {
   max-width: 100%;
   min-width: 0;
 }
+
+/* Report cards as a page to print or save as a PDF: one card per printed page. */
+.report-card-page {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.report-card-page {
+  overflow-wrap: anywhere;
+}
+
+.report-card-signatures .signature-line {
+  display: block;
+  height: 2rem;
+  border-bottom: 1px solid currentcolor;
+}
+
+.report-card-page .pre-line {
+  white-space: pre-line;
+}
+
+.report-card-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.report-card-facts dt {
+  font-weight: 700;
+}
+
+.report-card-facts dd {
+  margin: 0;
+}
+
+.report-card-page caption {
+  font-weight: 700;
+  text-align: start;
+}
+
+.report-card-signatures {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media print {
+  .report-card-page {
+    border-top: 0;
+    break-after: page;
+  }
+}

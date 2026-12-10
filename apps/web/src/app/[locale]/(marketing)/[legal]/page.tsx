@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createTranslator } from '@thp/i18n';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
@@ -19,8 +20,8 @@ export function generateStaticParams() {
   return legalSlugs.map((legal) => ({ legal }));
 }
 
-/** When the legal pages' wording last changed. */
-const updated = '2026-11-20';
+/** When the legal pages' wording last changed; the accessibility page changed on its own. */
+const updatedOn = (legal: string) => (legal === 'accessibility' ? '2026-12-10' : '2026-11-20');
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { legal } = await props.params;
@@ -45,7 +46,7 @@ export default async function LegalPage(props: Props) {
   const page = t as (key: string) => string;
   const present = Array.from({ length: legalSections[legal] }, (_, i) => i + 1);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(`${updated}T00:00:00Z`),
+    new Date(`${updatedOn(legal)}T00:00:00Z`),
   );
   return (
     <MarketingShell locale={locale} path={`/${legal}`}>
@@ -58,6 +59,13 @@ export default async function LegalPage(props: Props) {
             <p>{page(`legal.${key}.s${String(n)}Text`)}</p>
           </section>
         ))}
+        {legal === 'accessibility' ? (
+          <p>
+            <Link href={`/${locale}/accessibility-report`}>
+              {t('legal.accessibility.reportLink')}
+            </Link>
+          </p>
+        ) : null}
         <p className="hint">{t('legal.contact')}</p>
       </article>
     </MarketingShell>

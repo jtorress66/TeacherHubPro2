@@ -300,6 +300,8 @@ export const marketingEs: MarketingMessages = {
       languagesEyebrow: 'Siete idiomas, totalmente traducidos',
       languagesWrites: 'La IA escribe en el idioma que elijas:',
       languagesPick: 'Elige un idioma',
+      pauseMotion: 'Pausar animaciones',
+      playMotion: 'Reanudar animaciones',
       hello: '¡Hola, clase!',
       sampleTitle: 'Hoja de trabajo de fracciones',
       toolsEyebrow: 'Funciona con lo que ya usas',
@@ -1068,19 +1070,25 @@ export const marketingEs: MarketingMessages = {
       description: 'Cómo TeacherHubPro cumple las normas de accesibilidad y qué falta por hacer.',
       s1Title: 'Nuestra norma',
       s1Text:
-        'TeacherHubPro está hecho para cumplir WCAG 2.1 nivel AA, la norma que se pide a las escuelas de EE. UU. Nuestro informe de accesibilidad (VPAT), que repasa cada requisito, está disponible a petición.',
+        'TeacherHubPro está hecho para cumplir WCAG 2.2 nivel AA, la versión más reciente de la norma que se pide a las escuelas de EE. UU. Nuestro informe de accesibilidad (VPAT), que repasa cada requisito, es público: el enlace está abajo.',
       s2Title: 'Cómo lo comprobamos',
       s2Text:
-        'Cada página a la que llega un maestro, un estudiante o una familia se prueba automáticamente contra WCAG 2.1 A y AA en cada cambio, en inglés y en español. Otras pruebas comprueban que las tareas principales funcionan solo con el teclado, con un indicador de foco visible, y que las páginas caben en la pantalla de un teléfono.',
+        'Cada página a la que llega un maestro, un estudiante o una familia se prueba automáticamente contra WCAG 2.2 A y AA en cada cambio, en inglés y en español, en una pantalla del tamaño de un teléfono. Las pruebas también comprueban que el texto puede espaciarse sin que se corte, que un botón con el foco nunca queda oculto detrás de otro y que las tareas principales funcionan solo con el teclado.',
       s3Title: 'Lo que ayuda',
       s3Text:
-        'Formularios con etiquetas, encabezados y regiones; buen contraste del texto en pantalla e impresiones en negro sobre blanco; menos movimiento cuando su dispositivo lo pide; toda la interfaz en siete idiomas; y un botón Escuchar que lee en voz alta las lecciones y las presentaciones.',
+        'Formularios con etiquetas, encabezados y regiones; buen contraste del texto en pantalla e impresiones en negro sobre blanco; un botón Pausar animaciones en la página de inicio, y menos movimiento cuando su dispositivo lo pide; el material de la IA en otro idioma, marcado para que los lectores de pantalla lo lean con la voz correcta; toda la interfaz en siete idiomas; y un botón Escuchar que lee en voz alta las lecciones, las presentaciones y las preguntas de las tareas.',
       s4Title: 'Lo que falta',
       s4Text:
-        'Los PDF descargados, como las boletas, aún no están etiquetados para lectores de pantalla; la misma información aparece en la página de la aplicación. Las preguntas de las tareas aún no tienen botón Escuchar. Las páginas de otros, como el pago de Stripe y el inicio de sesión de Google, siguen su propia accesibilidad.',
+        'El PDF descargable de las boletas no está etiquetado para lectores de pantalla; la página para imprimir las boletas sí lo está cuando la guarda como PDF desde el navegador. Aún no hemos hecho pruebas con personas que usan lectores de pantalla. Las páginas de otros, como el pago de Stripe y el inicio de sesión de Google, siguen su propia accesibilidad.',
       s5Title: 'Avísenos',
       s5Text:
-        'Si algo es difícil de usar, o necesita el informe de accesibilidad, escríbanos desde la página de contacto e indíquenos la página y lo que pasó.',
+        'Si algo es difícil de usar, escríbanos desde la página de contacto e indíquenos la página y lo que pasó.',
+      reportLink: 'Lea nuestro informe de accesibilidad completo (VPAT)',
+      reportMetaTitle: 'Informe de conformidad de accesibilidad (VPAT) de TeacherHubPro',
+      reportMetaDescription:
+        'El informe de accesibilidad de TeacherHubPro, basado en la plantilla VPAT 2.5: cada requisito de WCAG 2.2 A y AA y cómo lo cumple la aplicación.',
+      reportIntro:
+        'Este informe está en inglés, el idioma en que lo piden las escuelas. Puede imprimirlo o compartirlo.',
     },
     acceptableUse: {
       metaDescription:
