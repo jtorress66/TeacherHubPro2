@@ -59,7 +59,7 @@ export default async function LegalPage(props: Props) {
             <p>{page(`legal.${key}.s${String(n)}Text`)}</p>
           </section>
         ))}
-        {legal === 'accessibility' ? (
+        {legal === 'accessibility' || legal === 'trust' ? (
           <p>
             <Link href={`/${locale}/accessibility-report`}>
               {t('legal.accessibility.reportLink')}

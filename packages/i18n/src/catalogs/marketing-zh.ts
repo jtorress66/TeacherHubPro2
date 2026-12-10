@@ -955,6 +955,7 @@ export const marketingZh: MarketingMessages = {
       s5Title: '告诉我们',
       s5Text: '如果有什么不好用，请通过联系页面写信给我们，并说明是哪个页面以及发生了什么。',
       reportLink: '阅读我们完整的无障碍报告（VPAT）',
+      reportShort: '无障碍报告（VPAT）',
       reportMetaTitle: 'TeacherHubPro 无障碍符合性报告（VPAT）',
       reportMetaDescription:
         'TeacherHubPro 的无障碍报告，基于 VPAT 2.5 模板：逐项说明 WCAG 2.2 A 级和 AA 级要求以及本应用如何满足。',

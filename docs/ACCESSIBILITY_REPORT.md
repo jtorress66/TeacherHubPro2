@@ -1,13 +1,11 @@
 # TeacherHubPro accessibility conformance report
 
-Based on the VPAT® 2.5 template (WCAG edition). This is the report schools ask for as a "VPAT" or "ACR". It is public at teacherhubpro.com/en/accessibility-report, which shows this file as it is. Keep it true when the app changes.
+Based on the VPAT® 2.5 template (WCAG edition). This is the report schools ask for as a "VPAT" or "ACR". It is public at teacherhubpro.com/en/accessibility-report, and we update it when the app changes.
 
-| | |
-| --- | --- |
-| **Product** | TeacherHubPro web app (teacher app, school admin pages, student links, family portal links and the public website), teacherhubpro.com |
-| **Report date** | 2026-12-10 |
-| **Standard** | WCAG 2.2, levels A and AA (which include WCAG 2.1 and 2.0 A and AA) |
-| **Contact** | the contact page at teacherhubpro.com, or privacy@teacherhubpro.com |
+- **Product:** TeacherHubPro web app (teacher app, school admin pages, student links, family portal links and the public website), teacherhubpro.com
+- **Report date:** 2026-12-10
+- **Standard:** WCAG 2.2, levels A and AA (which include WCAG 2.1 and 2.0 A and AA)
+- **Contact:** the contact page at teacherhubpro.com, or privacy@teacherhubpro.com
 
 ## How it was evaluated
 

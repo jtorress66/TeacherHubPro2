@@ -276,6 +276,36 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(leads).toContainText(t('marketing.leads.source_signup'));
   });
 
+  test(`the accessibility report (VPAT) is one click from the footer and the trust center (${locale})`, async ({
+    page,
+  }) => {
+    const report = t('legal.accessibility.reportShort');
+    const opensReport = async () => {
+      await expect(page).toHaveURL(new RegExp(`/${locale}/accessibility-report$`));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        'TeacherHubPro accessibility conformance report',
+      );
+    };
+
+    await page.goto(`/${locale}`);
+    await page
+      .getByRole('navigation', { name: t('marketing.footer.legal') })
+      .getByRole('link', { name: report })
+      .click();
+    await opensReport();
+    // The page speaks to schools, not to us, and no table has an empty header row.
+    await expect(page.getByText('Keep it true')).toHaveCount(0);
+    await expect(page.getByText('Product:')).toBeVisible();
+    await expect(page.getByRole('columnheader').filter({ hasText: /^\s*$/u })).toHaveCount(0);
+
+    await page.goto(`/${locale}/trust`);
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: t('legal.accessibility.reportLink') })
+      .click();
+    await opensReport();
+  });
+
   test(`the free tools, blog and resources lists answer common questions (${locale})`, async ({
     page,
   }) => {

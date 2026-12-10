@@ -1084,6 +1084,7 @@ export const marketingEs: MarketingMessages = {
       s5Text:
         'Si algo es difícil de usar, escríbanos desde la página de contacto e indíquenos la página y lo que pasó.',
       reportLink: 'Lea nuestro informe de accesibilidad completo (VPAT)',
+      reportShort: 'Informe de accesibilidad (VPAT)',
       reportMetaTitle: 'Informe de conformidad de accesibilidad (VPAT) de TeacherHubPro',
       reportMetaDescription:
         'El informe de accesibilidad de TeacherHubPro, basado en la plantilla VPAT 2.5: cada requisito de WCAG 2.2 A y AA y cómo lo cumple la aplicación.',

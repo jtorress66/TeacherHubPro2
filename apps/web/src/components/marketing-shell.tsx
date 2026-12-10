@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
 import { featureSlugs, legalPages, legalSlugs, useCaseSlugs } from '../server/marketing-pages.ts';
 import { ChatbotWidget } from './chatbot-widget.tsx';
@@ -128,9 +128,18 @@ export function MarketingShell(props: {
           <h2 id="footer-legal">{t('marketing.footer.legal')}</h2>
           <ul>
             {legalSlugs.map((slug) => (
-              <li key={slug}>
-                <Link href={`${base}/${slug}`}>{t(`legal.${legalPages[slug]}.title`)}</Link>
-              </li>
+              <Fragment key={slug}>
+                <li>
+                  <Link href={`${base}/${slug}`}>{t(`legal.${legalPages[slug]}.title`)}</Link>
+                </li>
+                {slug === 'accessibility' ? (
+                  <li>
+                    <Link href={`${base}/accessibility-report`}>
+                      {t('legal.accessibility.reportShort')}
+                    </Link>
+                  </li>
+                ) : null}
+              </Fragment>
             ))}
           </ul>
         </nav>
