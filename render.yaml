@@ -6,7 +6,8 @@
 #   and both apps need the shared `packages/*`, the root `pnpm-lock.yaml` and
 #   `pnpm-workspace.yaml`. Each service builds from the repo root and runs its own package with
 #   `pnpm --filter`; `buildFilter` keeps deploys to the paths a service actually uses.
-# - `corepack enable` provides the pnpm version pinned in package.json (`packageManager`).
+# - `corepack pnpm …` runs the pnpm version pinned in package.json (`packageManager`). Not
+#   `corepack enable`: it writes a pnpm link to /usr/bin, which Render's machines made read-only.
 #   Node comes from `.nvmrc` (24).
 # - The install keeps dev dependencies (Next's TypeScript build, `tsx` for the worker), so do not
 #   set NODE_ENV=production as an environment variable.
@@ -24,10 +25,10 @@ services:
     runtime: node
     plan: starter # always on; `free` sleeps when idle (prototyping only)
     region: virginia # the Postgres instance's region (cannot change later)
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @thp/web build
+    buildCommand: corepack pnpm install --frozen-lockfile && corepack pnpm --filter @thp/web build
     # Applies new migrations before each release of the web app.
-    preDeployCommand: corepack enable && pnpm db:migrate
-    startCommand: corepack enable && pnpm --filter @thp/web start
+    preDeployCommand: corepack pnpm --filter @thp/worker migrate
+    startCommand: corepack pnpm --filter @thp/web start
     healthCheckPath: /api/health
     buildFilter:
       paths:
@@ -112,11 +113,11 @@ services:
     plan: starter # background workers have no free plan
     region: virginia # same region as the web app and Postgres
     # The worker runs its TypeScript directly with tsx, so there is nothing to build.
-    buildCommand: corepack enable && pnpm install --frozen-lockfile
+    buildCommand: corepack pnpm install --frozen-lockfile
     # The worker can go live before the web app, so it brings the database up to date itself
     # (migrations take a lock, so both running them is safe).
-    preDeployCommand: corepack enable && pnpm db:migrate
-    startCommand: corepack enable && pnpm --filter @thp/worker start
+    preDeployCommand: corepack pnpm --filter @thp/worker migrate
+    startCommand: corepack pnpm --filter @thp/worker start
     buildFilter:
       paths:
         - apps/worker/**
@@ -190,8 +191,8 @@ services:
     plan: starter # always on: a live game must not wait for a sleeping server
     region: virginia # same region as the web app and Postgres
     # Runs its TypeScript directly with tsx, like the worker.
-    buildCommand: corepack enable && pnpm install --frozen-lockfile
-    startCommand: corepack enable && pnpm --filter @thp/realtime start
+    buildCommand: corepack pnpm install --frozen-lockfile
+    startCommand: corepack pnpm --filter @thp/realtime start
     healthCheckPath: /health
     buildFilter:
       paths:
