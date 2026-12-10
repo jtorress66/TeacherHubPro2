@@ -69,7 +69,8 @@ jobs:
 
   e2e:
     name: E2E (Playwright)
-    runs-on: ubuntu-latest
+    # Playwright cannot install its fonts on ubuntu-26.04 yet (tests/browser-jobs.test.ts).
+    runs-on: ubuntu-24.04
     env:
       DATABASE_URL: postgres://teacherhub:teacherhub@localhost:5432/teacherhub
     services:
@@ -103,7 +104,8 @@ jobs:
 
   e2e-stripe:
     name: E2E against Stripe test mode
-    runs-on: ubuntu-latest
+    # Playwright cannot install its fonts on ubuntu-26.04 yet (tests/browser-jobs.test.ts).
+    runs-on: ubuntu-24.04
     env:
       RAW_STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
       DATABASE_URL: postgres://teacherhub:teacherhub@localhost:5432/teacherhub

@@ -23,7 +23,8 @@ jobs:
   capture:
     name: Retake the tour's screenshots
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'retake-tour'
-    runs-on: ubuntu-latest
+    # Playwright cannot install its fonts on ubuntu-26.04 yet (tests/browser-jobs.test.ts).
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       DATABASE_URL: postgres://teacherhub:teacherhub@localhost:5432/teacherhub

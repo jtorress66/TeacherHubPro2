@@ -78,7 +78,8 @@ jobs:
   videos:
     name: Make the demo videos (${{ matrix.locale }})
     needs: check
-    runs-on: ubuntu-latest
+    # Playwright cannot install its fonts on ubuntu-26.04 yet (tests/browser-jobs.test.ts).
+    runs-on: ubuntu-24.04
     strategy:
       # One language failing never stops the others.
       fail-fast: false
