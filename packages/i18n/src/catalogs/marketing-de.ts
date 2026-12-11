@@ -907,6 +907,9 @@ export const marketingDe: MarketingMessages = {
       step3: 'Richten Sie Notenkategorien ein und erfassen Sie Ihre erste Anwesenheit.',
       step4:
         'Bitten Sie die KI um einen Wochenplan, oder den Vorbereitungsagenten um eine ganze Woche.',
+      videosTitle: 'Video-Anleitungen',
+      videosIntro:
+        'Kurze Videos mit Sprecher und Untertiteln, eines für jeden Bereich von TeacherHubPro. In der App finden Sie oben auf jeder Seite „So geht’s“.',
       faqTitle: 'Häufige Fragen',
       faq1Q: 'Wie erhalten Schülerinnen und Schüler ihre Aufgaben?',
       faq1A:

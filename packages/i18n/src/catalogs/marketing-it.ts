@@ -902,6 +902,9 @@ export const marketingIt: MarketingMessages = {
       step3: 'Imposti le categorie di voto e registri le Sue prime presenze.',
       step4:
         "Chieda all'IA un piano settimanale, oppure all'Agente di preparazione un'intera settimana.",
+      videosTitle: 'Video tutorial',
+      videosIntro:
+        'Brevi video con voce e sottotitoli, uno per ogni parte di TeacherHubPro. Nell’app, cerchi «Come funziona» in cima a ogni pagina.',
       faqTitle: 'Domande frequenti',
       faq1Q: 'Come ricevono il lavoro gli studenti?',
       faq1A:

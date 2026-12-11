@@ -51,6 +51,7 @@ export const es: Messages = {
     schoolName: 'Mi escuela',
   },
   nav: {
+    watchHow: 'Ver cómo funciona: {title}',
     groupAdmin: 'Administración',
     schoolUsers: 'Usuarios de la escuela',
     superAdmin: 'Superadministración',

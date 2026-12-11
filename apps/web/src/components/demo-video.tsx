@@ -12,15 +12,15 @@ export function DemoVideoPlayer(props: {
   readonly locale: Locale;
   readonly label: string;
   readonly fallback: string;
-  /** For search engines: the video's title and what it shows. */
-  readonly title: string;
-  readonly description: string;
+  /** For search engines on public pages: the video's title and what it shows. */
+  readonly search?: { readonly title: string; readonly description: string };
 }) {
-  const { video, locale } = props;
-  const data = videoObjectData(video, locale, props.title, props.description);
+  const { video, locale, search } = props;
   return (
     <>
-      <JsonLd data={data} />
+      {search === undefined ? null : (
+        <JsonLd data={videoObjectData(video, locale, search.title, search.description)} />
+      )}
       <video
         className="demo-tour-video"
         controls

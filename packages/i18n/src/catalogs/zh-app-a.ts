@@ -20,6 +20,7 @@ export const zhAppA = {
     schoolName: '我的学校',
   },
   nav: {
+    watchHow: '观看演示：{title}',
     groupAdmin: '管理',
     schoolUsers: '学校用户',
     superAdmin: '超级管理员',
