@@ -118,7 +118,7 @@ export const zhAppB = {
     assignmentTooLong: '代码最多 40 个字符。',
     assignmentTooMany: '一项作业最多考查 12 个标准。',
     source_typed: '自定义代码',
-    title: 'Common Core 代码',
+    title: 'US Common Core 代码',
     intro:
       '官方 Common Core 州立标准中的数学和英语语言艺术标准，以及科学和社会研究的读写标准（6–12 年级）。',
     subject: '科目',
@@ -128,7 +128,7 @@ export const zhAppB = {
     source:
       'Common Core State Standards © 2010 NGA Center and CCSSO. Data: Achievement Standards Network (D2L), CC BY 3.0 US.',
     sets: '选择标准',
-    set_common_core: 'Common Core',
+    set_common_core: 'US Common Core',
     set_puerto_rico: '波多黎各',
     prTitle: '波多黎各标准',
     prIntro: '波多黎各教育部的内容标准和年级期望，可在您的计划中选用。',

@@ -130,7 +130,7 @@ export const frAppB = {
     assignmentTooLong: 'Un code peut compter au maximum 40 caractères.',
     assignmentTooMany: 'Un devoir peut évaluer au maximum 12 standards.',
     source_typed: 'Votre propre code',
-    title: 'Codes Common Core',
+    title: 'Codes US Common Core',
     intro:
       'Les normes officielles Common Core State Standards en mathématiques et en anglais (langue et littérature), avec les normes de littératie pour les sciences et les sciences sociales (niveaux 6 à 12).',
     subject: 'Matière',
@@ -140,7 +140,7 @@ export const frAppB = {
     source:
       'Common Core State Standards © 2010 NGA Center et CCSSO. Données : Achievement Standards Network (D2L), CC BY 3.0 US.',
     sets: 'Quelles normes',
-    set_common_core: 'Common Core',
+    set_common_core: 'US Common Core',
     set_puerto_rico: 'Porto Rico',
     prTitle: 'Normes de Porto Rico',
     prIntro:

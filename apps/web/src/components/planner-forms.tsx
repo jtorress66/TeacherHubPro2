@@ -8,6 +8,7 @@ import {
   ecaMarks,
   folderColors,
   gradeLevels,
+  isGradeLevel,
   materialTypes,
   maxDraftMinutes,
   maxSkills,
@@ -19,6 +20,7 @@ import {
   type LocalDate,
   type PlanBodyInput,
   type PlanDayInput,
+  type GradeLevel,
   type PlanWeekInput,
   type PrSubject,
 } from '@thp/domain';
@@ -34,6 +36,7 @@ import { ContentLanguage } from './content-language.tsx';
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
 import { JobProgress } from './job-progress.tsx';
+import { CcCodesPicker } from './cc-codes-picker.tsx';
 import { PrCodesPicker, type PrSelection } from './pr-codes-picker.tsx';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
 import type { PrOptions } from '../server/plan-standards-options.ts';
@@ -141,6 +144,8 @@ function WeekFields(props: {
   readonly week: PlanWeekInput;
   readonly errors: Errors;
   readonly selection: PrSelection;
+  /** The class's grade, to start the US Common Core list on. */
+  readonly ccGrade: GradeLevel | null;
 }) {
   const t = createTranslator(props.locale);
   const { week, errors } = props;
@@ -205,6 +210,11 @@ function WeekFields(props: {
         hint={t('planner.standardsHint')}
         defaultValue={(week.standards ?? []).join('\n')}
         error={errors?.[`${prefix}.standards`]}
+      />
+      <CcCodesPicker
+        locale={props.locale}
+        inputId={`${prefix}.standards`}
+        startGrade={props.ccGrade}
       />
       <p>
         <a href={`/${props.locale}/app/standards`} target="_blank" rel="noreferrer">
@@ -328,6 +338,7 @@ function WeeklyFields(props: {
   const t = createTranslator(props.locale);
   const { body, errors } = props;
   const [selection, setSelection] = useState<PrSelection>({ subject: '', grade: props.startGrade });
+  const ccGrade = isGradeLevel(props.startGrade) ? props.startGrade : null;
   const [first, second] = body.weeks;
   const [hasWeek2, setHasWeek2] = useState(second !== undefined);
   const week1 = first ?? { weekStart: '' };
@@ -374,6 +385,7 @@ function WeeklyFields(props: {
         week={week1}
         errors={errors}
         selection={selection}
+        ccGrade={ccGrade}
       />
       <label className="checkbox">
         <input
@@ -393,6 +405,7 @@ function WeeklyFields(props: {
           week={week2}
           errors={errors}
           selection={selection}
+          ccGrade={ccGrade}
         />
       ) : null}
     </>
