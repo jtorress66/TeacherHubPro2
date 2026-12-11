@@ -22,7 +22,9 @@ import {
   type PlanDayInput,
   type GradeLevel,
   type PlanWeekInput,
+  type PrChoice,
   type PrSubject,
+  type StandardSubject,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
@@ -37,9 +39,18 @@ import { Field, FormAlert, Submit } from './forms.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
 import { JobProgress } from './job-progress.tsx';
 import { CcCodesPicker } from './cc-codes-picker.tsx';
-import { PrCodesPicker, type PrSelection } from './pr-codes-picker.tsx';
+import { CategoryCodesPicker } from './category-codes-picker.tsx';
+import {
+  chooseGrade,
+  chooseList,
+  choicesOf,
+  chooseSubject,
+  noList,
+  standardsLists,
+  type StandardsSelection,
+} from './standards-selection.ts';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
-import type { PrOptions } from '../server/plan-standards-options.ts';
+import type { StandardsOptions } from '../server/plan-standards-options.ts';
 import { prefill } from '../server/form-values.ts';
 import {
   Checks,
@@ -143,7 +154,7 @@ function WeekFields(props: {
   readonly index: number;
   readonly week: PlanWeekInput;
   readonly errors: Errors;
-  readonly selection: PrSelection;
+  readonly selection: StandardsSelection;
   /** The class's grade, to start the US Common Core list on. */
   readonly ccGrade: GradeLevel | null;
 }) {
@@ -193,7 +204,7 @@ function WeekFields(props: {
               defaultValue={(week.domainStandards?.[domain] ?? []).join(', ')}
               error={errors?.[`${prefix}.domain.${domain}`]}
             />
-            <PrCodesPicker
+            <CategoryCodesPicker
               locale={props.locale}
               selection={props.selection}
               domain={domain}
@@ -264,16 +275,22 @@ function SmAprendizaje({ locale }: { readonly locale: Locale }) {
   );
 }
 
-/** Which Puerto Rico list the plan's "Choose codes" buttons show; only filters, never saved. */
-function PrListChoice(props: {
+/** Which list the plan's "Choose codes" buttons show (Puerto Rico or US Common Core); never saved. */
+function StandardsListChoice(props: {
   readonly locale: Locale;
-  readonly options: PrOptions;
-  readonly selection: PrSelection;
-  readonly onChange: (selection: PrSelection) => void;
+  readonly options: StandardsOptions;
+  readonly selection: StandardsSelection;
+  readonly startGrade: PrChoice | '';
+  readonly onChange: (selection: StandardsSelection) => void;
 }) {
   const t = createTranslator(props.locale);
-  const { subject, grade } = props.selection;
-  const grades = subject === '' ? [] : props.options.choices[subject];
+  const { selection, options } = props;
+  const choices = choicesOf(selection, options);
+  const grades = selection.list === 'none' ? [] : (choices[selection.subject] ?? []);
+  const subjectLabel = (subject: string) =>
+    selection.list === 'pr'
+      ? t(`standards.pr_${subject as PrSubject}`)
+      : t(`planner.ccSubject_${subject as StandardSubject}`);
   const gradeLabel = (choice: string) =>
     choice === 'intermediate' || choice === 'high'
       ? t(`standards.level_${choice}`)
@@ -284,46 +301,62 @@ function PrListChoice(props: {
     <div className="stack">
       <div className="field-row">
         <div className="field">
-          <label htmlFor="pr-subject">{t('planner.prSubject')}</label>
+          <label htmlFor="standards-list">{t('planner.standardsList')}</label>
           <select
-            id="pr-subject"
-            value={subject}
+            id="standards-list"
+            value={selection.list}
             onChange={(event) => {
-              const next = event.target.value as PrSelection['subject'];
-              const choices = next === '' ? [] : props.options.choices[next];
-              props.onChange({
-                subject: next,
-                grade: choices.includes(grade as never) ? grade : (choices[0] ?? ''),
-              });
+              const list = standardsLists.find((l) => l === event.target.value) ?? 'none';
+              props.onChange(chooseList(list, options, props.startGrade));
             }}
           >
-            <option value="">{t('planner.prNoSubject')}</option>
-            {(Object.keys(props.options.choices) as PrSubject[]).map((option) => (
-              <option key={option} value={option}>
-                {t(`standards.pr_${option}`)}
+            {standardsLists.map((list) => (
+              <option key={list} value={list}>
+                {t(`planner.list_${list}`)}
               </option>
             ))}
           </select>
         </div>
-        <div className="field">
-          <label htmlFor="pr-grade">{t('planner.prGrade')}</label>
-          <select
-            id="pr-grade"
-            value={grade}
-            disabled={subject === ''}
-            onChange={(event) => {
-              props.onChange({ subject, grade: event.target.value as PrSelection['grade'] });
-            }}
-          >
-            {grades.map((choice) => (
-              <option key={choice} value={choice}>
-                {gradeLabel(choice)}
-              </option>
-            ))}
-          </select>
-        </div>
+        {selection.list === 'none' ? null : (
+          <>
+            <div className="field">
+              <label htmlFor="standards-subject">{t('planner.listSubject')}</label>
+              <select
+                id="standards-subject"
+                value={selection.subject}
+                onChange={(event) => {
+                  props.onChange(chooseSubject(selection, event.target.value, options));
+                }}
+              >
+                {Object.keys(choices).map((subject) => (
+                  <option key={subject} value={subject}>
+                    {subjectLabel(subject)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="standards-grade">{t('planner.listGrade')}</label>
+              <select
+                id="standards-grade"
+                value={selection.grade}
+                onChange={(event) => {
+                  props.onChange(chooseGrade(selection, event.target.value, options));
+                }}
+              >
+                {grades.map((choice) => (
+                  <option key={choice} value={choice}>
+                    {gradeLabel(choice)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </>
+        )}
       </div>
-      {subject === '' ? <p className="muted small">{t('planner.prPickFirst')}</p> : null}
+      {selection.list === 'none' ? (
+        <p className="muted small">{t('planner.listPickFirst')}</p>
+      ) : null}
     </div>
   );
 }
@@ -332,12 +365,12 @@ function WeeklyFields(props: {
   readonly locale: Locale;
   readonly body: Extract<PlanBodyInput, { kind: 'weekly' }>;
   readonly errors: Errors;
-  readonly prOptions: PrOptions | undefined;
-  readonly startGrade: PrSelection['grade'];
+  readonly standardsOptions: StandardsOptions | undefined;
+  readonly startGrade: PrChoice | '';
 }) {
   const t = createTranslator(props.locale);
   const { body, errors } = props;
-  const [selection, setSelection] = useState<PrSelection>({ subject: '', grade: props.startGrade });
+  const [selection, setSelection] = useState<StandardsSelection>(noList);
   const ccGrade = isGradeLevel(props.startGrade) ? props.startGrade : null;
   const [first, second] = body.weeks;
   const [hasWeek2, setHasWeek2] = useState(second !== undefined);
@@ -371,11 +404,12 @@ function WeeklyFields(props: {
         label={(subject) => t(`planner.subject_${subject}`)}
       />
       <FormAlert message={errors?.weeks} />
-      {props.prOptions === undefined ? null : (
-        <PrListChoice
+      {props.standardsOptions === undefined ? null : (
+        <StandardsListChoice
           locale={props.locale}
-          options={props.prOptions}
+          options={props.standardsOptions}
           selection={selection}
+          startGrade={props.startGrade}
           onChange={setSelection}
         />
       )}
@@ -486,8 +520,8 @@ export interface PlanEditorProps {
   readonly classes: readonly Option[];
   readonly folders: readonly Option[];
   readonly savedOnLoad?: boolean;
-  /** Puerto Rico code picker choices; without them the picker is hidden. */
-  readonly prOptions?: PrOptions;
+  /** The code lists' choices (Puerto Rico and US Common Core); without them the lists are hidden. */
+  readonly standardsOptions?: StandardsOptions;
   /** The language AI wrote the plan in, when it did. */
   readonly language?: string | null;
 }
@@ -566,9 +600,11 @@ export function PlanEditor(props: PlanEditorProps) {
             locale={props.locale}
             body={props.body}
             errors={errors}
-            prOptions={props.prOptions}
+            standardsOptions={props.standardsOptions}
             startGrade={
-              props.classId === null ? '' : (props.prOptions?.classGrades[props.classId] ?? '')
+              props.classId === null
+                ? ''
+                : (props.standardsOptions?.classGrades[props.classId] ?? '')
             }
           />
         ) : (

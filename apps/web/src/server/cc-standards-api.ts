@@ -1,9 +1,18 @@
 import { z } from 'zod';
-import { isGradeLevel, standardsFor, standardSubjects, type StandardSubject } from '@thp/domain';
+import {
+  isGradeLevel,
+  standardDomainOf,
+  standardsFor,
+  standardSubjects,
+  type StandardDomain,
+  type StandardSubject,
+} from '@thp/domain';
 
 export interface CcCode {
   readonly code: string;
   readonly description: string;
+  /** The plan category the code is filed under; codes without one (Math) go under "other". */
+  readonly domain: StandardDomain;
 }
 
 const isSubject = (value: string): value is StandardSubject =>
@@ -24,6 +33,7 @@ export function ccCodesFor(
   const codes = standardsFor(subject, grade).map(({ code, description }) => ({
     code,
     description,
+    domain: standardDomainOf(code) ?? 'other',
   }));
   return { status: 200, codes };
 }

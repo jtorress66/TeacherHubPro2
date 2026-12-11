@@ -1,8 +1,21 @@
-import { gradeLevels, prChoicesFor, prSubjects, type PrChoice, type PrSubject } from '@thp/domain';
+import {
+  gradeLevels,
+  prChoicesFor,
+  prSubjects,
+  standardsFor,
+  standardSubjects,
+  type GradeLevel,
+  type PrChoice,
+  type PrSubject,
+  type StandardSubject,
+} from '@thp/domain';
 
-export interface PrOptions {
+/** What the plan editor's code lists offer; the codes themselves load on demand. */
+export interface StandardsOptions {
   /** The grades and school levels each Puerto Rico subject has codes for. */
-  readonly choices: Readonly<Record<PrSubject, readonly PrChoice[]>>;
+  readonly pr: Readonly<Record<PrSubject, readonly PrChoice[]>>;
+  /** The grades each US Common Core subject has codes for. */
+  readonly cc: Readonly<Record<StandardSubject, readonly GradeLevel[]>>;
   /** The grade a class's plans start the code list on, when the class's grade can be read. */
   readonly classGrades: Readonly<Record<string, PrChoice>>;
 }
@@ -15,17 +28,25 @@ function gradeOf(text: string | null): PrChoice | null {
   return (gradeLevels as readonly string[]).includes(number ?? '') ? (number as PrChoice) : null;
 }
 
-/** What the plan editor's Puerto Rico code picker offers; the codes themselves load on demand. */
-export function prOptionsFor(
+/** The grades a US Common Core subject has its own codes for (not only the Math Practices). */
+function ccGradesFor(subject: StandardSubject): GradeLevel[] {
+  return gradeLevels.filter((grade) =>
+    standardsFor(subject, grade).some((s) => !s.code.startsWith('CCSS.Math.Practice.')),
+  );
+}
+
+export function standardsOptionsFor(
   classes: readonly { readonly id: string; readonly grade: string | null }[],
-): PrOptions {
-  const choices = Object.fromEntries(
+): StandardsOptions {
+  const pr = Object.fromEntries(
     prSubjects.map((subject) => [subject, prChoicesFor(subject)]),
   ) as Record<PrSubject, readonly PrChoice[]>;
+  const cc = {} as Record<StandardSubject, readonly GradeLevel[]>;
+  for (const subject of standardSubjects) cc[subject] = ccGradesFor(subject);
   const classGrades: Record<string, PrChoice> = {};
   for (const cls of classes) {
     const grade = gradeOf(cls.grade);
     if (grade !== null) classGrades[cls.id] = grade;
   }
-  return { choices, classGrades };
+  return { pr, cc, classGrades };
 }

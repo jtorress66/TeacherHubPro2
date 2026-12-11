@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { choosePlanFormat, signUp, uniqueSchoolName } from './helpers.ts';
 
@@ -148,10 +148,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     test.setTimeout(120_000);
     await signUp(page, locale);
     await page.goto(`/${locale}/app/plans/new?kind=weekly&start=2026-11-02`);
+    await page.getByLabel(t('planner.standardsList')).selectOption('pr');
     await page
-      .getByLabel(t('planner.prSubject'))
+      .getByLabel(t('planner.listSubject'))
       .selectOption({ label: t('standards.pr_english') });
-    await page.getByLabel(t('planner.prGrade')).selectOption('7');
+    await page.getByLabel(t('planner.listGrade')).selectOption('7');
 
     const reading = t('planner.domain_reading');
     await page
@@ -168,8 +169,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page.getByLabel(reading, { exact: true }).first()).toHaveValue('7.R.6.1L');
 
     // Math has no language categories: its codes go under other standards.
-    await page.getByLabel(t('planner.prSubject')).selectOption({ label: t('standards.pr_math') });
-    await page.getByLabel(t('planner.prGrade')).selectOption('5');
+    await page.getByLabel(t('planner.listSubject')).selectOption({ label: t('standards.pr_math') });
+    await page.getByLabel(t('planner.listGrade')).selectOption('5');
     const other = t('planner.domain_other');
     await page
       .getByRole('button', { name: `${t('planner.prChoose')}: ${other}` })
@@ -188,6 +189,61 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const planning = page.getByRole('region', { name: t('planPrint.teachersPlanning') });
     await expect(planning).toContainText(`${reading} 7.R.6.1L`);
     await expect(planning).toContainText(`${other} 5.N.2.1`);
+  });
+
+  test(`a teacher picks US Common Core codes for each category, as with Puerto Rico's (${locale})`, async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await signUp(page, locale);
+    await page.goto(`/${locale}/app/plans/new?kind=weekly&start=2026-11-02`);
+    await expect(page.getByText(t('planner.listPickFirst'))).toBeVisible();
+    await page.getByLabel(t('planner.standardsList')).selectOption('cc');
+    await page
+      .getByLabel(t('planner.listSubject'))
+      .selectOption({ label: t('planner.ccSubject_ela') });
+    await page.getByLabel(t('planner.listGrade')).selectOption('1');
+
+    const code = (dialog: Locator, id: string) =>
+      dialog.getByRole('checkbox', { name: new RegExp(`^${id.replaceAll('.', '\\.')} `, 'u') });
+    const foundational = t('planner.domain_foundational_skills');
+    await page
+      .getByRole('button', { name: `${t('planner.prChoose')}: ${foundational}` })
+      .first()
+      .click();
+    const dialog = page.getByRole('dialog', {
+      name: t('planner.ccChooseCategory', { category: foundational }),
+    });
+    // Only the category's own codes: foundational skills, not reading literature.
+    await expect(code(dialog, 'CCSS.ELA-Literacy.RL.1.1')).toHaveCount(0);
+    await code(dialog, 'CCSS.ELA-Literacy.RF.1.3b').check();
+    const scan = await new AxeBuilder({ page }).include('dialog[open]').analyze();
+    expect(scan.violations).toEqual([]);
+    await dialog.getByRole('button', { name: t('planner.prAdd') }).click();
+    await expect(page.getByLabel(foundational, { exact: true }).first()).toHaveValue(
+      'CCSS.ELA-Literacy.RF.1.3b',
+    );
+
+    const reading = t('planner.domain_reading');
+    await page
+      .getByRole('button', { name: `${t('planner.prChoose')}: ${reading}` })
+      .first()
+      .click();
+    const readingDialog = page.getByRole('dialog', {
+      name: t('planner.ccChooseCategory', { category: reading }),
+    });
+    await code(readingDialog, 'CCSS.ELA-Literacy.RL.1.1').check();
+    await readingDialog.getByRole('button', { name: t('planner.prAdd') }).click();
+    await expect(page.getByLabel(reading, { exact: true }).first()).toHaveValue(
+      'CCSS.ELA-Literacy.RL.1.1',
+    );
+
+    await page.getByRole('button', { name: t('planner.save') }).click();
+    await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/);
+    await page.getByRole('link', { name: t('planner.print') }).click();
+    const planning = page.getByRole('region', { name: t('planPrint.teachersPlanning') });
+    await expect(planning).toContainText(`${foundational} CCSS.ELA-Literacy.RF.1.3b`);
+    await expect(planning).toContainText(`${reading} CCSS.ELA-Literacy.RL.1.1`);
   });
 
   test(`a teacher picks US Common Core codes from the list into a plan, and they print (${locale})`, async ({
