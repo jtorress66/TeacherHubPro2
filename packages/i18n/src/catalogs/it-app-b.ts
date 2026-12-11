@@ -30,6 +30,18 @@ export const itAppB = {
     grades: 'Classe {grades}',
     startOn: 'Inizia il',
     delete: 'Elimina il modello',
+    filterTitle: 'Filtra i modelli',
+    filterGrades: 'Classi',
+    filterSubject: 'Materia',
+    filterAll: 'Tutte',
+    filterShow: 'Mostra',
+    startersIntro:
+      'Settimane già pronte che può aprire come piano e modificare a piacere, con gli standard già scelti.',
+    noneMatch: 'Nessun modello corrisponde. Provi altre classi o un’altra materia.',
+    band_k_2: 'Dalla scuola dell’infanzia alla 2ª',
+    band_3_5: 'Dalla 3ª alla 5ª',
+    band_6_8: 'Dalla 6ª all’8ª',
+    band_9_12: 'Dalla 9ª alla 12ª',
   },
   drafts: {
     title: "Bozza di un piano con l'IA",

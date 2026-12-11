@@ -1349,6 +1349,18 @@ export const en = {
     grades: 'Grade {grades}',
     startOn: 'Start on',
     delete: 'Delete template',
+    filterTitle: 'Filter starter templates',
+    filterGrades: 'Grades',
+    filterSubject: 'Subject',
+    filterAll: 'All',
+    filterShow: 'Show',
+    startersIntro:
+      'Ready-made weeks you can open as a plan and change as you like, with their standards already chosen.',
+    noneMatch: 'No starter template matches. Try another grade band or subject.',
+    band_k_2: 'Grades K–2',
+    band_3_5: 'Grades 3–5',
+    band_6_8: 'Grades 6–8',
+    band_9_12: 'Grades 9–12',
   },
   drafts: {
     title: 'Draft a plan with AI',

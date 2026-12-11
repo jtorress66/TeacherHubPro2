@@ -1367,6 +1367,18 @@ export const es: Messages = {
     grades: 'Grado {grades}',
     startOn: 'Empezar el',
     delete: 'Borrar plantilla',
+    filterTitle: 'Filtrar plantillas',
+    filterGrades: 'Grados',
+    filterSubject: 'Materia',
+    filterAll: 'Todas',
+    filterShow: 'Mostrar',
+    startersIntro:
+      'Semanas listas que puedes abrir como plan y cambiar a tu gusto, con sus estándares ya elegidos.',
+    noneMatch: 'Ninguna plantilla coincide. Prueba otros grados u otra materia.',
+    band_k_2: 'Grados K–2',
+    band_3_5: 'Grados 3–5',
+    band_6_8: 'Grados 6–8',
+    band_9_12: 'Grados 9–12',
   },
   drafts: {
     title: 'Crear un plan con IA',

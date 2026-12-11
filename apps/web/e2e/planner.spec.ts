@@ -143,6 +143,37 @@ test('a teacher starts from a starter template and writes a Conversational Engli
   expect(await printed.innerText()).not.toContain('\\_');
 });
 
+test('a teacher filters starter templates by grade band and subject and opens one in French', async ({
+  page,
+}) => {
+  const t = createTranslator('fr');
+  await signUp(page, 'fr');
+  await page.goto('/fr/app/templates');
+  const starters = page.getByTestId('starter-templates');
+  await expect(starters.getByRole('listitem')).toHaveCount(11);
+
+  await page.getByLabel(t('templates.filterGrades')).selectOption('k-2');
+  await page.getByLabel(t('templates.filterSubject')).selectOption('science');
+  await page.getByRole('button', { name: t('templates.filterShow') }).click();
+  await expect(page).toHaveURL(/band=k-2&subject=science/);
+  await expect(starters.getByRole('listitem')).toHaveCount(1);
+  await expect(starters).toContainText('Les besoins des plantes et des animaux');
+
+  await page.getByLabel(t('templates.filterGrades')).selectOption('9-12');
+  await page.getByRole('button', { name: t('templates.filterShow') }).click();
+  await expect(
+    page.getByRole('status').filter({ hasText: t('templates.noneMatch') }),
+  ).toBeVisible();
+
+  await page.goto('/fr/app/templates?band=k-2&subject=science');
+  await starters
+    .getByRole('button', { name: `${t('templates.use')}: Les besoins des plantes et des animaux` })
+    .click();
+  await expect(page.getByLabel(t('planner.unit'))).toHaveValue(
+    'Les besoins des plantes et des animaux',
+  );
+});
+
 test('a draft job is visible only to its owner', async ({ page, browser }) => {
   await signUp(page, 'en');
   const jobId = await draftPlan(page, 'en', 'Fractions');
