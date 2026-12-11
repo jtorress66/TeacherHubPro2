@@ -4,6 +4,7 @@ import { createTranslator } from '@thp/i18n';
 import { Faq, PageIntro } from '../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
+import { tourChapters } from '../../../../server/demo-tour.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
@@ -18,7 +19,7 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 const steps = ['1', '2', '3', '4'] as const;
 const faqNumbers = ['1', '2', '3', '4'] as const;
 
-/** Getting started, and answers to common questions. */
+/** Getting started, video tutorials for each part of the app, and common questions. */
 export default async function HelpPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
@@ -37,6 +38,19 @@ export default async function HelpPage(props: LocaleParams) {
             {t('marketing.nav.startTrial')}
           </Link>
         </p>
+      </section>
+      <section className="m-section" aria-labelledby="help-videos">
+        <h2 id="help-videos">{t('marketing.helpPage.videosTitle')}</h2>
+        <p>{t('marketing.helpPage.videosIntro')}</p>
+        <ul className="m-video-list" data-testid="help-videos">
+          {tourChapters.map((chapter) => (
+            <li key={chapter.id}>
+              <Link href={`/${locale}/demo#${chapter.id}`}>
+                {t(`demo.chapters.${chapter.id}.title`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       <Faq
         title={t('marketing.helpPage.faqTitle')}

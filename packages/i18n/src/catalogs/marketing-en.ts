@@ -867,6 +867,9 @@ export const marketingEn = {
       step2: 'Create a class and import your roster from a CSV file or Google Classroom.',
       step3: 'Set up grade categories and take your first attendance.',
       step4: 'Ask the AI for a weekly plan, or the Prep Agent for a whole week.',
+      videosTitle: 'Video tutorials',
+      videosIntro:
+        'Short narrated videos with captions, one for each part of TeacherHubPro. In the app, look for “Watch how” at the top of each page.',
       faqTitle: 'Common questions',
       faq1Q: 'How do students get their work?',
       faq1A:

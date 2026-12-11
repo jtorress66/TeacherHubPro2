@@ -21,6 +21,7 @@ export const ptAppA = {
     schoolName: 'Minha escola',
   },
   nav: {
+    watchHow: 'Ver como funciona: {title}',
     groupAdmin: 'Administração',
     schoolUsers: 'Usuários da escola',
     superAdmin: 'Superadministrador',

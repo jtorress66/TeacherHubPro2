@@ -1931,3 +1931,35 @@ tr[aria-current='true'] {
 .mark-incorrect {
   color: var(--danger);
 }
+
+/* "Watch how": the narrated video for the page, above its content. */
+.watch-how {
+  margin-block-end: 1rem;
+  max-width: 48rem;
+}
+
+.watch-how > summary {
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.watch-how[open] > summary {
+  margin-block-end: 0.5rem;
+}
+
+.watch-how video {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.m-video-list {
+  columns: 2 16rem;
+  padding-inline-start: 1.25rem;
+}
+
+.m-video-list li {
+  margin-block-end: 0.4rem;
+}

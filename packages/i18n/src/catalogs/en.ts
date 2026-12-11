@@ -50,6 +50,7 @@ export const en = {
     schoolName: 'My School',
   },
   nav: {
+    watchHow: 'Watch how: {title}',
     groupAdmin: 'Admin',
     schoolUsers: 'School users',
     superAdmin: 'Super admin',

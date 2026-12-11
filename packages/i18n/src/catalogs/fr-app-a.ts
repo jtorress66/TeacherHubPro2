@@ -21,6 +21,7 @@ export const frAppA = {
     schoolName: 'Mon école',
   },
   nav: {
+    watchHow: 'Voir comment : {title}',
     groupAdmin: 'Administration',
     schoolUsers: "Utilisateurs de l'école",
     superAdmin: 'Super administrateur',

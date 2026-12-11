@@ -21,6 +21,7 @@ export const deAppA = {
     schoolName: 'Meine Schule',
   },
   nav: {
+    watchHow: 'So geht’s: {title}',
     groupAdmin: 'Verwaltung',
     schoolUsers: 'Schulnutzer',
     superAdmin: 'Super-Admin',

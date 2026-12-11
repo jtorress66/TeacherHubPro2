@@ -895,6 +895,9 @@ export const marketingPt: MarketingMessages = {
       step2: 'Crie uma turma e importe a lista de alunos de um arquivo CSV ou do Google Classroom.',
       step3: 'Configure as categorias de notas e faça sua primeira chamada.',
       step4: 'Peça à IA um plano semanal, ou ao Agente de Preparação uma semana inteira.',
+      videosTitle: 'Tutoriais em vídeo',
+      videosIntro:
+        'Vídeos curtos narrados e com legendas, um para cada parte do TeacherHubPro. No app, procure “Ver como funciona” no topo de cada página.',
       faqTitle: 'Dúvidas comuns',
       faq1Q: 'Como os alunos recebem as tarefas?',
       faq1A:

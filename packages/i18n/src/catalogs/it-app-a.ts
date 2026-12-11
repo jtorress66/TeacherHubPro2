@@ -21,6 +21,7 @@ export const itAppA = {
     schoolName: 'La mia scuola',
   },
   nav: {
+    watchHow: 'Come funziona: {title}',
     groupAdmin: 'Amministrazione',
     schoolUsers: 'Utenti della scuola',
     superAdmin: 'Super amministratore',

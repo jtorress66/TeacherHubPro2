@@ -922,6 +922,9 @@ export const marketingFr: MarketingMessages = {
       step3: 'Définissez les catégories de notes et faites votre premier appel.',
       step4:
         "Demandez à l'IA un plan hebdomadaire, ou à l'Agent de préparation une semaine complète.",
+      videosTitle: 'Tutoriels vidéo',
+      videosIntro:
+        'De courtes vidéos commentées et sous-titrées, une pour chaque partie de TeacherHubPro. Dans l’application, cherchez « Voir comment » en haut de chaque page.',
       faqTitle: 'Questions fréquentes',
       faq1Q: 'Comment les élèves reçoivent-ils leur travail ?',
       faq1A:

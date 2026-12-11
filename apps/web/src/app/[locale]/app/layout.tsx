@@ -5,10 +5,13 @@ import { hasConfirmedEmail, isAdminOf } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { AppNav, type NavGroup } from '../../../components/app-nav.tsx';
 import { TimeZoneCookie } from '../../../components/browser-helpers.tsx';
+import { WatchHow, type WatchHowVideo } from '../../../components/watch-how.tsx';
 import { ConfirmEmailBanner } from '../../../components/confirm-email-forms.tsx';
 import { Logo } from '../../../components/logo.tsx';
 import { SampleBar } from '../../../components/sample-bar.tsx';
 import { getAppContainer } from '../../../container.ts';
+import { tourChapters, type TourChapterId } from '../../../server/demo-tour.ts';
+import { demoVideo } from '../../../server/demo-videos.ts';
 import { requireUser } from '../../_lib/auth.ts';
 import { teacherTimeZone } from '../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../locale-param.ts';
@@ -133,6 +136,19 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
         },
       ];
 
+  // "Watch how" videos for the pages a teacher can open (none once the plan has ended).
+  const watchHow: Partial<Record<TourChapterId, WatchHowVideo>> = {};
+  for (const chapter of access.hasAccess ? tourChapters : []) {
+    const video = demoVideo(locale, `chapter-${chapter.id}`);
+    const title = t(`demo.chapters.${chapter.id}.title`);
+    if (video !== null)
+      watchHow[chapter.id] = {
+        video,
+        summary: t('nav.watchHow', { title }),
+        label: t('demo.player.label', { title }),
+      };
+  }
+
   return (
     <div className="app">
       <aside className="sidebar no-print">
@@ -165,6 +181,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
           </section>
         )}
         {hasConfirmedEmail(user) ? null : <ConfirmEmailBanner locale={locale} email={user.email} />}
+        <WatchHow locale={locale} videos={watchHow} fallback={t('demo.player.fallback')} />
         {props.children}
       </main>
       <TimeZoneCookie />

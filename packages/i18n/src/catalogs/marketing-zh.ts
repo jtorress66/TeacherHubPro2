@@ -784,6 +784,9 @@ export const marketingZh: MarketingMessages = {
       step2: '创建一个班级，并从 CSV 文件或 Google Classroom 导入学生名单。',
       step3: '设置成绩类别，并进行第一次考勤。',
       step4: '让 AI 生成每周计划，或让备课助手准备一整周。',
+      videosTitle: '视频教程',
+      videosIntro:
+        '带旁白和字幕的简短视频，TeacherHubPro 的每个部分各有一个。在应用中，请找每个页面顶部的“观看演示”。',
       faqTitle: '常见问题',
       faq1Q: '学生如何获取作业？',
       faq1A: '您在作业中为每位学生生成私人链接；学生无需账户即可打开。',
