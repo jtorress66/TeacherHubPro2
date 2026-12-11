@@ -190,6 +190,48 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(planning).toContainText(`${other} 5.N.2.1`);
   });
 
+  test(`a teacher picks US Common Core codes from the list into a plan, and they print (${locale})`, async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await signUp(page, locale);
+    await page.goto(`/${locale}/app/plans/new?kind=weekly&start=2026-11-02`);
+    const box = page.getByLabel(t('planner.standards'), { exact: true }).first();
+    await box.fill('CCSS.Math.Content.4.NF.A.1');
+
+    // Math, grade 4: search narrows the list; ticked codes are added one per line, and a code
+    // already in the box stays ticked.
+    await page
+      .getByLabel(t('planner.ccSubject'))
+      .first()
+      .selectOption({ label: t('planner.ccSubject_math') });
+    await page.getByLabel(t('planner.ccGrade')).first().selectOption('4');
+    await page
+      .getByRole('button', { name: t('planner.ccChoose') })
+      .first()
+      .click();
+    const dialog = page.getByRole('dialog', {
+      name: t('planner.ccChooseFor', { subject: t('planner.ccSubject_math'), grade: '4' }),
+    });
+    const code = (id: string) =>
+      dialog.getByRole('checkbox', { name: new RegExp(`^${id.replaceAll('.', '\\.')} `, 'u') });
+    await expect(code('CCSS.Math.Content.4.NF.A.1')).toBeChecked();
+    await dialog.getByLabel(t('planner.pickerSearch')).fill('decimal notation');
+    await expect(code('CCSS.Math.Content.4.NF.A.1')).toHaveCount(0);
+    await code('CCSS.Math.Content.4.NF.C.6').check();
+    await dialog.getByLabel(t('planner.pickerSearch')).fill('zzzz');
+    await expect(dialog.getByRole('status')).toHaveText(t('planner.pickerNoMatch'));
+    const scan = await new AxeBuilder({ page }).include('dialog[open]').analyze();
+    expect(scan.violations).toEqual([]);
+    await dialog.getByRole('button', { name: t('planner.prAdd') }).click();
+    await expect(box).toHaveValue('CCSS.Math.Content.4.NF.A.1\nCCSS.Math.Content.4.NF.C.6');
+
+    await page.getByRole('button', { name: t('planner.save') }).click();
+    await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/);
+    await page.getByRole('link', { name: t('planner.print') }).click();
+    await expect(page.getByText('CCSS.Math.Content.4.NF.C.6').first()).toBeVisible();
+  });
+
   test(`the standards page lists Puerto Rico codes by subject and grade (${locale})`, async ({
     page,
   }) => {

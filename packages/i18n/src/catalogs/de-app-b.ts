@@ -131,7 +131,7 @@ export const deAppB = {
     assignmentTooLong: 'Ein Code darf höchstens 40 Zeichen lang sein.',
     assignmentTooMany: 'Eine Aufgabe kann höchstens 12 Standards prüfen.',
     source_typed: 'Eigener Code',
-    title: 'Common-Core-Codes',
+    title: 'US-Common-Core-Codes',
     intro:
       'Die offiziellen Common Core State Standards für Mathematik und Englisch (Sprache und Literatur), mit den Lese- und Schreibstandards für Naturwissenschaften und Gesellschaftskunde (Klassenstufen 6–12).',
     subject: 'Fach',
@@ -141,7 +141,7 @@ export const deAppB = {
     source:
       'Common Core State Standards © 2010 NGA Center und CCSSO. Daten: Achievement Standards Network (D2L), CC BY 3.0 US.',
     sets: 'Welche Standards',
-    set_common_core: 'Common Core',
+    set_common_core: 'US Common Core',
     set_puerto_rico: 'Puerto Rico',
     prTitle: 'PR-Standards',
     prIntro:

@@ -128,7 +128,7 @@ export const itAppB = {
     assignmentTooLong: 'Un codice può avere al massimo 40 caratteri.',
     assignmentTooMany: 'Un compito può valutare al massimo 12 standard.',
     source_typed: 'Codice proprio',
-    title: 'Codici Common Core',
+    title: 'Codici US Common Core',
     intro:
       'I Common Core State Standards ufficiali di matematica e lingua inglese, con gli standard di literacy per scienze e studi sociali (classi 6–12).',
     subject: 'Materia',
@@ -138,7 +138,7 @@ export const itAppB = {
     source:
       'Common Core State Standards © 2010 NGA Center e CCSSO. Dati: Achievement Standards Network (D2L), CC BY 3.0 US.',
     sets: 'Quali standard',
-    set_common_core: 'Common Core',
+    set_common_core: 'US Common Core',
     set_puerto_rico: 'Porto Rico',
     prTitle: 'Standard di Porto Rico',
     prIntro:

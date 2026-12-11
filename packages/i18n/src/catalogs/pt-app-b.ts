@@ -128,7 +128,7 @@ export const ptAppB = {
     assignmentTooLong: 'Um código pode ter no máximo 40 caracteres.',
     assignmentTooMany: 'Uma tarefa pode avaliar no máximo 12 padrões.',
     source_typed: 'Código próprio',
-    title: 'Códigos Common Core',
+    title: 'Códigos US Common Core',
     intro:
       'Os padrões oficiais Common Core State Standards de matemática e de língua inglesa, com os padrões de letramento para ciências e estudos sociais (6º ao 12º ano).',
     subject: 'Disciplina',
@@ -138,7 +138,7 @@ export const ptAppB = {
     source:
       'Common Core State Standards © 2010 NGA Center e CCSSO. Dados: Achievement Standards Network (D2L), CC BY 3.0 US.',
     sets: 'Quais padrões',
-    set_common_core: 'Common Core',
+    set_common_core: 'US Common Core',
     set_puerto_rico: 'Porto Rico',
     prTitle: 'Padrões de Porto Rico',
     prIntro:
