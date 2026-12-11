@@ -7,6 +7,7 @@ import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import {
   isLegalSlug,
   legalUpdatedOn,
+  whitePaperPath,
   legalPages,
   legalSections,
   legalSlugs,
@@ -64,6 +65,13 @@ export default async function LegalPage(props: Props) {
             <Link href={`/${locale}/accessibility-report`}>
               {t('legal.accessibility.reportLink')}
             </Link>
+          </p>
+        ) : null}
+        {legal === 'trust' ? (
+          <p>
+            <a href={whitePaperPath} hrefLang="en" type="application/pdf">
+              {t('legal.trust.whitePaperLink')}
+            </a>
           </p>
         ) : null}
         <p className="hint">{t('legal.contact')}</p>

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { blogLinkablePaths } from '@thp/domain';
 import { locales } from '@thp/i18n';
@@ -14,6 +15,7 @@ import {
   robotsRules,
   sitemapEntries,
   useCaseSlugs,
+  whitePaperPath,
 } from './marketing-pages.ts';
 
 const site = 'https://teacherhubpro.com';
@@ -202,6 +204,25 @@ describe('the privacy policy', () => {
     const { catalogs, locales } = await import('@thp/i18n');
     for (const locale of locales) {
       expect(catalogs[locale].legal.trust.s5Text, locale).toContain('privacy@teacherhubpro.com');
+    }
+  });
+});
+
+describe('the white paper for schools', () => {
+  // Schools and directories (ISTE's EdTech Index) read it; it must be a PDF screen readers can follow.
+  it('is a tagged English PDF in the public folder', () => {
+    const pdf = readFileSync(new URL(`../../public${whitePaperPath}`, import.meta.url)).toString(
+      'latin1',
+    );
+    expect(pdf.startsWith('%PDF-')).toBe(true);
+    expect(pdf).toContain('/StructTreeRoot');
+    expect(pdf).toMatch(/\/Lang \(en\)/u);
+  });
+
+  it('is linked from the trust center in every language', async () => {
+    const { catalogs, locales } = await import('@thp/i18n');
+    for (const locale of locales) {
+      expect(catalogs[locale].legal.trust.whitePaperLink, locale).toContain('PDF');
     }
   });
 });

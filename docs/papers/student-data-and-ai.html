@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How TeacherHubPro protects student data and uses AI safely</title>
+<style>
+  @page { size: Letter; margin: 0.8in 0.85in; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1f2a; font-size: 10.5pt; line-height: 1.5; }
+  h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 4pt; color: #14213d; }
+  .sub { font-size: 11pt; color: #3d4a63; margin: 0 0 14pt; }
+  .meta { font-size: 9pt; color: #55607a; border-top: 1px solid #c9cfdc; border-bottom: 1px solid #c9cfdc; padding: 6pt 0; margin-bottom: 16pt; }
+  h2 { font-size: 13pt; color: #14213d; margin: 18pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul { margin: 0 0 8pt 16pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+  .summary { background: #eef2f9; border-left: 4px solid #3d5a99; padding: 8pt 12pt; margin-bottom: 8pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4pt 0 10pt; }
+  th, td { border: 1px solid #c9cfdc; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #eef2f9; }
+  .small { font-size: 9pt; color: #55607a; }
+</style>
+</head>
+<body>
+<h1>How TeacherHubPro protects student data and uses AI safely</h1>
+<p class="sub">A white paper for schools, districts and families</p>
+<p class="meta">TeacherHubPro · teacherhubpro.com · December 2026 · Juan H. Torres, Founder and CEO · Questions: privacy@teacherhubpro.com</p>
+
+<div class="summary">
+<p><strong>Summary.</strong> TeacherHubPro is an AI teaching workspace for K–12 teachers, schools and homeschool families. Because students are minors, it is built on five rules that are enforced in the software itself, not only promised in a policy:</p>
+<ul>
+  <li><strong>School scoping:</strong> every record belongs to one school, and only that school’s users can reach it.</li>
+  <li><strong>No student accounts:</strong> students and families use private links that are random, stored only as hashes, revocable and expiring.</li>
+  <li><strong>AI suggests, the teacher decides:</strong> AI output is a draft until a teacher approves it.</li>
+  <li><strong>Least data:</strong> the app collects, and sends to AI, only what each task needs.</li>
+  <li><strong>The school stays in control:</strong> schools can download all their data or delete all of it.</li>
+</ul>
+<p>This paper explains each rule, how it is checked, and what it means for a school.</p>
+</div>
+
+<h2>1. Who can see what</h2>
+<p>Every record in TeacherHubPro (a class, a student, a grade, a message) belongs to exactly one school. Every action checks the user’s school and role before it reads or changes anything. This check lives in the part of the software that carries out each action, so no screen or shortcut can skip it, and each action has an automated test proving that another school’s data cannot be reached.</p>
+<table>
+  <tr><th>Who</th><th>What they can see</th></tr>
+  <tr><td>Teacher</td><td>Their own classes: students, accommodations, attendance, assignments, student work and grades.</td></tr>
+  <tr><td>School admin and account owner</td><td>Everything in their school, including admissions applications when the school uses them, and usage by teacher.</td></tr>
+  <tr><td>Student (through a private link)</td><td>Only their own assignments, games and learning-path progress.</td></tr>
+  <tr><td>Family (through a private link)</td><td>Only their own child’s grades and attendance that the teacher has confirmed, and messages with the teacher.</td></tr>
+</table>
+
+<h2>2. No student accounts</h2>
+<p>Students never sign up or give an email address. Teachers, schools and parents enter only what a feature needs, and students and families open private links. Each link is a long random code; the app keeps only a one-way hash of it, so even someone reading the database cannot rebuild a working link. Links can be revoked at any time and they expire. Work handed in through a link is always tied to the student’s roster record, never matched by a typed name, so grades always reach the right student.</p>
+
+<h2>3. What data is collected</h2>
+<p>Only what running a class needs: student names, an optional student number, a parent email, accommodations, the language the family reads, attendance, assignments, student work and grades. If a school turns on online admissions, the application form also asks families for contact details, the student’s birth date and gender; only school admins can see applications. TeacherHubPro does not collect biometric data, race or ethnicity, or student email addresses. Uploaded PDFs are deleted once they are read, and website chats are deleted after 30 days.</p>
+
+<h2>4. How AI is used</h2>
+<ul>
+  <li><strong>Drafts only.</strong> AI-suggested grades, student insights, “may need help” flags, weekly prep plans and parent emails are drafts. Report cards, the gradebook total and the family portal show only grades a teacher has confirmed.</li>
+  <li><strong>Least data.</strong> The AI receives only the fields a task needs. Student names are not sent when an ID or first name is enough, and prompts, student work and personal data are never written to logs.</li>
+  <li><strong>No training on school data.</strong> AI drafts are made with Anthropic’s Claude and read-aloud audio with OpenAI. Under their business terms, these companies do not use what we send them to train their models, and delete it within 30 days unless they must keep it longer by law.</li>
+  <li><strong>No invented facts.</strong> The AI may not invent grades, attendance, standards codes or prices. Standards codes come from the official Common Core and Puerto Rico lists for the subject and grade; any other code is dropped.</li>
+  <li><strong>Honesty.</strong> The website chat is an AI assistant and says so when asked.</li>
+  <li><strong>School switch.</strong> School admins can turn AI and student flags on or off for their school, and each change is logged.</li>
+</ul>
+
+<h2>5. Security</h2>
+<table>
+  <tr><th>Area</th><th>How it is protected</th></tr>
+  <tr><td>Connections</td><td>TLS 1.3 with a hybrid post-quantum key exchange (X25519MLKEM768, based on NIST’s ML-KEM, FIPS 203), so traffic recorded today cannot be decrypted later by a quantum computer. A daily automated check fails if the site stops offering it.</td></tr>
+  <tr><td>Stored keys for Google, Canva and Microsoft</td><td>Encrypted with AES-256-GCM.</td></tr>
+  <tr><td>Passwords</td><td>Stored only as salted one-way hashes (scrypt).</td></tr>
+  <tr><td>Student, family, session and password links</td><td>Random, stored only as SHA-256 hashes, revocable and expiring.</td></tr>
+  <tr><td>Where data lives</td><td>One database in Virginia, USA, run by our hosting provider, Render.</td></tr>
+  <tr><td>Secrets</td><td>Never written to logs; the code is scanned for leaked secrets on every change.</td></tr>
+  <tr><td>Activity log</td><td>Changes to grades, students, links and roles are recorded.</td></tr>
+  <tr><td>Breach notice</td><td>A school is told within 72 hours of discovering a breach that affects its data.</td></tr>
+</table>
+
+<h2>6. The school stays in control</h2>
+<p>A school’s admins (or the account owner) can download everything in one ZIP of spreadsheets from Settings: teachers, classes, students, assignments, grades, attendance, student answers and more. Each download is recorded. They can also delete all school data from Settings: a paid plan stops renewing, everyone in the school sees the deletion date, and the school can cancel during a 30-day hold. After that, everything is deleted, and only a record of IDs and dates is kept so the deletion can be confirmed in writing. We sign student data privacy agreements on request.</p>
+
+<h2>7. Who else handles data</h2>
+<p>Only service providers that run the app, each receiving only what its task needs: our hosting and database provider (Render), Stripe for payments (we never see card numbers), an email provider for messages, Anthropic (Claude) for AI drafts, OpenAI for read-aloud audio, and Google, Canva or Microsoft only when a teacher connects them. We do not sell personal data or use student data for advertising. Google data is handled under Google’s API Services User Data Policy, including its Limited Use requirements.</p>
+
+<h2>8. Accessible and in seven languages</h2>
+<p>The whole app works in English, Spanish, French, Portuguese, German, Italian and Chinese, and families can read it in theirs. It meets WCAG 2.2 level AA: every page is checked automatically, in English and Spanish and at phone width, on every change. Our public accessibility conformance report (VPAT) lists each criterion and the known gaps.</p>
+
+<h2>9. How we keep these promises true</h2>
+<p>Each rule above is backed by automated tests that run on every change to the software, before it can go live: tests that one school cannot reach another’s data, that AI drafts stay drafts until approved, that every page meets the accessibility rules, and that the privacy pages say the same thing in every language. A daily check of the live site confirms it is up and still uses the post-quantum connection. When the app changes, this paper and the public pages change with it.</p>
+
+<h2>Learn more</h2>
+<ul class="small">
+  <li>Privacy policy: teacherhubpro.com/en/privacy</li>
+  <li>FERPA: teacherhubpro.com/en/ferpa · COPPA: teacherhubpro.com/en/coppa</li>
+  <li>AI governance: teacherhubpro.com/en/ai-governance · Trust center: teacherhubpro.com/en/trust</li>
+  <li>Accessibility report (VPAT): teacherhubpro.com/en/accessibility-report</li>
+  <li>Privacy questions, data requests and agreements: privacy@teacherhubpro.com</li>
+</ul>
+</body>
+</html>

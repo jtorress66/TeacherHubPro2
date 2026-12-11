@@ -1046,6 +1046,7 @@ export const marketingZh: MarketingMessages = {
       s5Title: '协议',
       s5Text:
         '需要学生数据隐私协议，或者对您的学校有安全方面的问题？请查看隐私政策，或写信至 privacy@teacherhubpro.com。',
+      whitePaperLink: '白皮书：TeacherHubPro 如何保护学生数据并安全使用 AI（PDF，英文）',
     },
   },
 };

@@ -1141,6 +1141,8 @@ export const marketingEn = {
       s5Title: 'Agreements',
       s5Text:
         'Need a student data privacy agreement or have a security question for your school? See the privacy policy, or write to privacy@teacherhubpro.com.',
+      whitePaperLink:
+        'White paper: how TeacherHubPro protects student data and uses AI safely (PDF, in English)',
     },
   },
 } as const;

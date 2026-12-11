@@ -1191,6 +1191,8 @@ export const marketingDe: MarketingMessages = {
       s5Title: 'Vereinbarungen',
       s5Text:
         'Sie brauchen eine Datenschutzvereinbarung für Schülerdaten oder haben eine Sicherheitsfrage für Ihre Schule? Lesen Sie die Datenschutzerklärung oder schreiben Sie an privacy@teacherhubpro.com.',
+      whitePaperLink:
+        'Whitepaper: Wie TeacherHubPro Schülerdaten schützt und KI sicher einsetzt (PDF, auf Englisch)',
     },
   },
 };
