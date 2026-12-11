@@ -1230,6 +1230,9 @@ export const en = {
     listPickFirst:
       'Choose a standards list, subject and grade above to pick codes for each category from the list.',
     ccChooseCategory: 'US Common Core codes: {category}',
+    ccNone:
+      'No US Common Core codes for this category, subject and grade. Math codes are all under Other standards.',
+    ccNoneSubject: 'No US Common Core codes for this subject and grade.',
     prChooseFor: 'Puerto Rico codes: {category}',
     prAdd: 'Add selected codes',
     prClose: 'Close',

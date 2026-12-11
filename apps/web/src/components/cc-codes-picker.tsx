@@ -80,6 +80,7 @@ export function CcCodesPicker(props: {
         buttonLabel={t('planner.ccChoose')}
         title={t('planner.ccChooseFor', { subject: subjectName, grade: gradeName })}
         inputId={props.inputId}
+        empty={t('planner.ccNoneSubject')}
         separator={'\n'}
         load={() => codesFor(subject, grade)}
       />

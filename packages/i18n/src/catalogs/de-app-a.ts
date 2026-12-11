@@ -1232,6 +1232,9 @@ export const deAppA = {
     listPickFirst:
       'Wählen Sie oben eine Standardliste, ein Fach und eine Klassenstufe, um die Codes jeder Kategorie auszuwählen.',
     ccChooseCategory: 'US-Common-Core-Codes: {category}',
+    ccNone:
+      'Keine US-Common-Core-Codes für diese Kategorie, dieses Fach und diese Klassenstufe. Alle Mathematik-Codes stehen unter Weitere Standards.',
+    ccNoneSubject: 'Keine US-Common-Core-Codes für dieses Fach und diese Klassenstufe.',
     prChooseFor: 'Codes von Puerto Rico: {category}',
     prAdd: 'Ausgewählte Codes hinzufügen',
     prClose: 'Schließen',

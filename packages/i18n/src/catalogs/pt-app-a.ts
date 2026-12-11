@@ -1215,6 +1215,9 @@ export const ptAppA = {
     listPickFirst:
       'Escolha acima uma lista de padrões, uma disciplina e um ano para selecionar os códigos de cada categoria.',
     ccChooseCategory: 'Códigos US Common Core: {category}',
+    ccNone:
+      'Não há códigos US Common Core para esta categoria, disciplina e ano. Todos os códigos de Matemática estão em Outros padrões.',
+    ccNoneSubject: 'Não há códigos US Common Core para esta disciplina e ano.',
     prChooseFor: 'Códigos de Porto Rico: {category}',
     prAdd: 'Adicionar os códigos selecionados',
     prClose: 'Fechar',

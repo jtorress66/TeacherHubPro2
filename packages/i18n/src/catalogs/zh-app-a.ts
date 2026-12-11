@@ -1170,6 +1170,8 @@ export const zhAppA = {
     listGrade: '课程标准年级',
     listPickFirst: '请先在上方选择课程标准列表、科目和年级，然后为每个类别选取代码。',
     ccChooseCategory: 'US Common Core 代码：{category}',
+    ccNone: '该类别、科目和年级没有 US Common Core 代码。数学代码都在“其他标准”下。',
+    ccNoneSubject: '该科目和年级没有 US Common Core 代码。',
     prChooseFor: '波多黎各代码：{category}',
     prAdd: '添加所选代码',
     prClose: '关闭',

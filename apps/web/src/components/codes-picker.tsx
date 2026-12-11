@@ -32,6 +32,8 @@ export function CodesPicker(props: {
   readonly load: () => Promise<readonly PickableCode[]>;
   /** The id of the text box the codes go in. */
   readonly inputId: string;
+  /** What to say when the list has no codes. */
+  readonly empty: string;
   /** How the box separates codes: commas, or one per line. */
   readonly separator: ', ' | '\n';
 }) {
@@ -101,7 +103,7 @@ export function CodesPicker(props: {
         <h3 id={titleId}>{props.title}</h3>
         {state === 'loading' ? <p role="status">{t('planner.prLoading')}</p> : null}
         {state === 'failed' ? <p role="alert">{t('planner.prFailed')}</p> : null}
-        {state === 'idle' && codes.length === 0 ? <p>{t('planner.prNone')}</p> : null}
+        {state === 'idle' && codes.length === 0 ? <p>{props.empty}</p> : null}
         {codes.length > 0 ? (
           <>
             <div className="field">

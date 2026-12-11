@@ -1,10 +1,11 @@
 'use client';
 
 // Types only: the catalogs stay on the server and load one subject and grade at a time.
+import { useEffect, useState } from 'react';
 import type { StandardDomain } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { CodesPicker, type PickableCode } from './codes-picker.tsx';
-import type { StandardsSelection } from './standards-selection.ts';
+import { categoriesWithCodes, type StandardsSelection } from './standards-selection.ts';
 
 interface ListedCode {
   readonly code: string;
@@ -17,9 +18,9 @@ type ChosenList = Exclude<StandardsSelection, { list: 'none' }>;
 
 /** Each list's codes come from its own route; the title names the list. */
 const lists = {
-  pr: { route: '/api/standards/pr', title: 'planner.prChooseFor' },
-  cc: { route: '/api/standards/cc', title: 'planner.ccChooseCategory' },
-} as const satisfies Record<ChosenList['list'], { route: string; title: string }>;
+  pr: { route: '/api/standards/pr', title: 'planner.prChooseFor', empty: 'planner.prNone' },
+  cc: { route: '/api/standards/cc', title: 'planner.ccChooseCategory', empty: 'planner.ccNone' },
+} as const satisfies Record<ChosenList['list'], { route: string; title: string; empty: string }>;
 
 const loaded = new Map<string, Promise<readonly ListedCode[]>>();
 
@@ -39,6 +40,36 @@ function codesFor(selection: ChosenList): Promise<readonly ListedCode[]> {
 }
 
 /**
+ * The categories the chosen list, subject and grade have codes for. Null while loading, with no
+ * list, or when the list could not load: then every category offers its button.
+ * The selection is component state, so it only changes identity when the teacher changes it.
+ */
+export function useCategoriesWithCodes(
+  selection: StandardsSelection,
+): ReadonlySet<StandardDomain> | null {
+  const [found, setFound] = useState<{
+    readonly selection: StandardsSelection;
+    readonly domains: ReadonlySet<StandardDomain> | null;
+  } | null>(null);
+  useEffect(() => {
+    if (selection.list === 'none') return;
+    let current = true;
+    codesFor(selection).then(
+      (codes) => {
+        if (current) setFound({ selection, domains: categoriesWithCodes(codes) });
+      },
+      () => {
+        if (current) setFound({ selection, domains: null });
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [selection]);
+  return found?.selection === selection ? found.domains : null;
+}
+
+/**
  * "Choose codes" for one standards category: the chosen list's (Puerto Rico or US Common Core)
  * codes for the subject, grade and that category, to tick and add to the category's box.
  */
@@ -49,10 +80,13 @@ export function CategoryCodesPicker(props: {
   readonly categoryLabel: string;
   /** The id of the category's text box. */
   readonly inputId: string;
+  /** The categories with codes in the chosen list; null shows the button everywhere. */
+  readonly withCodes: ReadonlySet<StandardDomain> | null;
 }) {
   const t = createTranslator(props.locale);
   const { selection } = props;
   if (selection.list === 'none') return null;
+  if (props.withCodes !== null && !props.withCodes.has(props.domain)) return null;
   return (
     <CodesPicker
       locale={props.locale}
@@ -60,6 +94,7 @@ export function CategoryCodesPicker(props: {
       buttonLabel={`${t('planner.prChoose')}: ${props.categoryLabel}`}
       title={t(lists[selection.list].title, { category: props.categoryLabel })}
       inputId={props.inputId}
+      empty={t(lists[selection.list].empty)}
       separator=", "
       load={async (): Promise<PickableCode[]> =>
         (await codesFor(selection))

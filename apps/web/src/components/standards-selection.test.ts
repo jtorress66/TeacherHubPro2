@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { StandardsOptions } from '../server/plan-standards-options.ts';
-import { chooseGrade, chooseList, chooseSubject, noList } from './standards-selection.ts';
+import {
+  categoriesWithCodes,
+  chooseGrade,
+  chooseList,
+  chooseSubject,
+  noList,
+} from './standards-selection.ts';
 
 const options: StandardsOptions = {
   pr: {
@@ -25,10 +31,11 @@ describe('the plan editor’s standards list choice', () => {
   });
 
   it('opens the US Common Core list on the class’s grade when it has codes for it', () => {
-    expect(chooseList('cc', options, '7')).toEqual({ list: 'cc', subject: 'math', grade: '7' });
+    // English Language Arts first: it has codes in every category, Math only in "other".
+    expect(chooseList('cc', options, '7')).toEqual({ list: 'cc', subject: 'ela', grade: '7' });
     expect(chooseList('cc', options, 'intermediate')).toEqual({
       list: 'cc',
-      subject: 'math',
+      subject: 'ela',
       grade: 'K',
     });
   });
@@ -54,5 +61,19 @@ describe('the plan editor’s standards list choice', () => {
     expect(chooseGrade(cc, 'intermediate', options)).toBe(cc);
     expect(chooseGrade(cc, '7', options)).toEqual({ list: 'cc', subject: 'math', grade: '7' });
     expect(chooseSubject(noList, 'math', options)).toBe(noList);
+  });
+
+  it('offers "Choose codes" only in the categories the list has codes for', () => {
+    // US Common Core Math: every code is under other standards.
+    const math = categoriesWithCodes([{ domain: 'other' }, { domain: 'other' }]);
+    expect([...math]).toEqual(['other']);
+    const ela = categoriesWithCodes([
+      { domain: 'reading' },
+      { domain: 'listening_speaking' },
+      { domain: 'reading' },
+    ]);
+    expect(ela.has('reading')).toBe(true);
+    expect(ela.has('listening_speaking')).toBe(true);
+    expect(ela.has('writing')).toBe(false);
   });
 });

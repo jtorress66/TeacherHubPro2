@@ -1,4 +1,4 @@
-import type { GradeLevel, PrChoice, PrSubject, StandardSubject } from '@thp/domain';
+import type { GradeLevel, PrChoice, PrSubject, StandardDomain, StandardSubject } from '@thp/domain';
 import type { StandardsOptions } from '../server/plan-standards-options.ts';
 
 /**
@@ -25,6 +25,13 @@ export function choicesOf(
   return selection.list === 'pr' ? options.pr : options.cc;
 }
 
+/** The categories a loaded list has codes for: only they get a "Choose codes" button. */
+export function categoriesWithCodes(
+  codes: readonly { readonly domain: StandardDomain }[],
+): ReadonlySet<StandardDomain> {
+  return new Set(codes.map((code) => code.domain));
+}
+
 /** A list opens on its first subject, at the class's grade when the subject has it. */
 export function chooseList(
   list: StandardsList,
@@ -36,7 +43,8 @@ export function chooseList(
     const subject = Object.keys(options.pr)[0] as PrSubject;
     return { list, subject, grade: gradeIn(options.pr[subject], startGrade, 'K') };
   }
-  const subject = Object.keys(options.cc)[0] as StandardSubject;
+  // English Language Arts has codes in every category; Math's all go under "other".
+  const subject: StandardSubject = 'ela';
   return { list, subject, grade: gradeIn(options.cc[subject], startGrade, 'K') };
 }
 
