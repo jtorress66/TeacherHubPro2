@@ -20,6 +20,35 @@ const owner = { schoolId: 'school-1' as SchoolId, teacherId: 'user-1' as UserId 
 const overlaps = (a: readonly string[], b: readonly string[]) => a.some((x) => b.includes(x));
 
 describe('the starter template library', () => {
+  it('holds the 22 starters teachers approved, from kindergarten to grade 12', () => {
+    expect(starterTemplates.map((starter) => starter.id).sort()).toEqual(
+      [
+        'fractions-intro',
+        'reading-comprehension',
+        'scientific-method',
+        'writing-workshop',
+        'multiplication-facts',
+        'counting-to-20',
+        'short-vowels-cvc',
+        'adding-within-100',
+        'plants-and-animals',
+        'community-helpers',
+        'main-idea',
+        'area-and-perimeter',
+        'ecosystems-food-chains',
+        'puerto-rican-legends',
+        'my-daily-routine',
+        'ratios-and-proportions',
+        'argumentative-writing',
+        'ancient-civilizations',
+        'linear-equations',
+        'theme-in-literature',
+        'chemical-reactions-lab',
+        'how-a-bill-becomes-law',
+      ].sort(),
+    );
+  });
+
   it('has a unique id for each starter', () => {
     const ids = starterTemplates.map((starter) => starter.id);
     expect(new Set(ids).size).toBe(ids.length);

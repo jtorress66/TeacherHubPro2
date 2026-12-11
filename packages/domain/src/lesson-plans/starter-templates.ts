@@ -5,7 +5,9 @@ import type { StandardDomain } from './plan-standards.ts';
 import type { ActivityType, PlanDayInput, WeeklyBodyInput } from './weekly-plan.ts';
 import { earlyStarters } from './starters/early-grades.ts';
 import { highSchoolStarters } from './starters/high-school.ts';
+import { middleSchoolStarters } from './starters/middle-school.ts';
 import { originalStarters } from './starters/original.ts';
+import { upperElementaryStarters } from './starters/upper-elementary.ts';
 
 /** The subjects a starter can teach; the templates page filters by them. */
 export const starterSubjects = [
@@ -50,6 +52,8 @@ export interface StarterTemplate {
 export const starterTemplates: readonly [StarterTemplate, ...StarterTemplate[]] = [
   ...originalStarters,
   ...earlyStarters,
+  ...upperElementaryStarters,
+  ...middleSchoolStarters,
   ...highSchoolStarters,
 ];
 
