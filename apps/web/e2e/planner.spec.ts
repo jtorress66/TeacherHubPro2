@@ -150,7 +150,7 @@ test('a teacher filters starter templates by grade band and subject and opens on
   await signUp(page, 'fr');
   await page.goto('/fr/app/templates');
   const starters = page.getByTestId('starter-templates');
-  await expect(starters.getByRole('listitem')).toHaveCount(11);
+  await expect(starters.getByRole('listitem')).toHaveCount(22);
 
   await page.getByLabel(t('templates.filterGrades')).selectOption('k-2');
   await page.getByLabel(t('templates.filterSubject')).selectOption('science');
@@ -159,7 +159,7 @@ test('a teacher filters starter templates by grade band and subject and opens on
   await expect(starters.getByRole('listitem')).toHaveCount(1);
   await expect(starters).toContainText('Les besoins des plantes et des animaux');
 
-  await page.getByLabel(t('templates.filterGrades')).selectOption('9-12');
+  await page.getByLabel(t('templates.filterSubject')).selectOption('spanish');
   await page.getByRole('button', { name: t('templates.filterShow') }).click();
   await expect(
     page.getByRole('status').filter({ hasText: t('templates.noneMatch') }),
