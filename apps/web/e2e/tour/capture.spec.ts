@@ -207,8 +207,9 @@ async function planning(tour: Tour) {
     .getByLabel(t('planner.class'), { exact: true })
     .selectOption({ label: t('sample.className') });
   await page.getByLabel(t('planner.unit')).fill(t('sample.planUnit'));
-  await page.getByLabel(t('planner.prSubject')).selectOption({ label: t('standards.pr_math') });
-  await page.getByLabel(t('planner.prGrade')).selectOption('3');
+  await page.getByLabel(t('planner.standardsList')).selectOption('pr');
+  await page.getByLabel(t('planner.listSubject')).selectOption({ label: t('standards.pr_math') });
+  await page.getByLabel(t('planner.listGrade')).selectOption('3');
   await page
     .getByRole('button', { name: `${t('planner.prChoose')}: ${t('planner.domain_other')}` })
     .first()

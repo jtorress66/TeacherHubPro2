@@ -32,6 +32,22 @@ describe('ccCodesFor', () => {
     );
   });
 
+  it('files each code under the plan category it belongs to', () => {
+    const domainOf = (subject: string, grade: string, code: string) =>
+      codesOf({ subject, grade }).find((c) => c.code === code)?.domain;
+    expect(domainOf('ela', '1', 'CCSS.ELA-Literacy.SL.1.1')).toBe('listening_speaking');
+    expect(domainOf('ela', '1', 'CCSS.ELA-Literacy.RF.1.3b')).toBe('foundational_skills');
+    expect(domainOf('ela', '4', 'CCSS.ELA-Literacy.RI.4.2')).toBe('reading');
+    expect(domainOf('ela', '4', 'CCSS.ELA-Literacy.W.4.1')).toBe('writing');
+    expect(domainOf('ela', '4', 'CCSS.ELA-Literacy.L.4.1')).toBe('language');
+    expect(domainOf('science', '10', 'CCSS.ELA-Literacy.RST.9-10.3')).toBe('reading');
+    expect(domainOf('science', '10', 'CCSS.ELA-Literacy.WHST.9-10.2')).toBe('writing');
+    // Math has no language categories: its codes, practices included, go under other standards.
+    const math = codesOf({ subject: 'math', grade: '4' });
+    expect(math.length).toBeGreaterThan(0);
+    expect(math.every((c) => c.domain === 'other')).toBe(true);
+  });
+
   it('refuses an unknown subject or grade', () => {
     expect(ccCodesFor(new URLSearchParams({ subject: 'art', grade: '4' }))).toEqual({
       status: 400,
