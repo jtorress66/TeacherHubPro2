@@ -30,6 +30,18 @@ export const deAppB = {
     grades: 'Klassenstufe {grades}',
     startOn: 'Beginnen am',
     delete: 'Vorlage löschen',
+    filterTitle: 'Vorlagen filtern',
+    filterGrades: 'Klassenstufen',
+    filterSubject: 'Fach',
+    filterAll: 'Alle',
+    filterShow: 'Anzeigen',
+    startersIntro:
+      'Fertige Wochen, die Sie als Plan öffnen und beliebig ändern können, mit bereits gewählten Standards.',
+    noneMatch: 'Keine Vorlage passt. Versuchen Sie andere Klassenstufen oder ein anderes Fach.',
+    band_k_2: 'Vorschule bis Klasse 2',
+    band_3_5: 'Klassen 3–5',
+    band_6_8: 'Klassen 6–8',
+    band_9_12: 'Klassen 9–12',
   },
   drafts: {
     title: 'Plan mit KI entwerfen',

@@ -30,6 +30,18 @@ export const ptAppB = {
     grades: 'Ano: {grades}',
     startOn: 'Começar em',
     delete: 'Excluir modelo',
+    filterTitle: 'Filtrar modelos',
+    filterGrades: 'Anos',
+    filterSubject: 'Disciplina',
+    filterAll: 'Todos',
+    filterShow: 'Mostrar',
+    startersIntro:
+      'Semanas prontas que você pode abrir como plano e mudar como quiser, com os padrões já escolhidos.',
+    noneMatch: 'Nenhum modelo corresponde. Tente outros anos ou outra disciplina.',
+    band_k_2: 'Educação infantil ao 2º ano',
+    band_3_5: '3º ao 5º ano',
+    band_6_8: '6º ao 8º ano',
+    band_9_12: '9º ao 12º ano',
   },
   drafts: {
     title: 'Criar um plano com IA',

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   err,
   ok,
+  starterTemplates,
   type ClassId,
   type JobId,
   type PlanFolderId,
@@ -404,7 +405,7 @@ describe('templates', () => {
     });
 
     const list = await new ListTemplates(world).execute({ actor });
-    expect(list.starters).toHaveLength(5);
+    expect(list.starters).toEqual(starterTemplates);
     expect(list.starters).toContain(list.featured);
     expect(list.own).toEqual([saved]);
     expect(

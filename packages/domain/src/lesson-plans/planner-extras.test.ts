@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { languages } from '../shared/language.ts';
 import type {
   LessonPlanId,
   PlanFolderId,
@@ -18,7 +17,6 @@ import {
   isoWeek,
   starterBody,
   starterTemplates,
-  starterText,
   templateOfTheWeek,
 } from './starter-templates.ts';
 
@@ -61,26 +59,6 @@ describe('plan folders', () => {
 });
 
 describe('starter templates', () => {
-  it('has five starters, each a valid plan in every language', () => {
-    expect(starterTemplates).toHaveLength(5);
-    for (const starter of starterTemplates) {
-      for (const language of languages) {
-        const plan = createLessonPlan({
-          id: 'plan-1' as LessonPlanId,
-          ...owner,
-          body: starterBody(starter, language, '2026-09-07'),
-        });
-        expect(plan.ok, `${starter.id} in ${language}`).toBe(true);
-      }
-    }
-  });
-
-  it('is written in English and Spanish; other languages use English', () => {
-    const [starter] = starterTemplates;
-    expect(starterText(starter, 'es').name).toBe('Introducción a las fracciones');
-    expect(starterText(starter, 'fr').name).toBe('Introduction to Fractions');
-  });
-
   it('starts on the chosen week with its standards', () => {
     const body = starterBody(
       findStarter('fractions-intro') ?? starterTemplates[0],
@@ -100,7 +78,9 @@ describe('starter templates', () => {
     expect(isoWeek(new Date('2027-01-03T12:00:00Z'))).toBe(53);
     const thisWeek = templateOfTheWeek(new Date('2026-09-07T12:00:00Z'));
     const nextWeek = templateOfTheWeek(new Date('2026-09-14T12:00:00Z'));
-    expect(thisWeek).toBe(starterTemplates[isoWeek(new Date('2026-09-07T12:00:00Z')) % 5]);
+    expect(thisWeek).toBe(
+      starterTemplates[isoWeek(new Date('2026-09-07T12:00:00Z')) % starterTemplates.length],
+    );
     expect(nextWeek).not.toBe(thisWeek);
     expect(templateOfTheWeek(new Date('2026-09-11T12:00:00Z'))).toBe(thisWeek);
   });

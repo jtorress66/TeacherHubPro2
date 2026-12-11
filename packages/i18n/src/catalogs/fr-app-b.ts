@@ -30,6 +30,18 @@ export const frAppB = {
     grades: 'Niveau {grades}',
     startOn: 'Commencer le',
     delete: 'Supprimer le modèle',
+    filterTitle: 'Filtrer les modèles',
+    filterGrades: 'Niveaux',
+    filterSubject: 'Matière',
+    filterAll: 'Tous',
+    filterShow: 'Afficher',
+    startersIntro:
+      'Des semaines toutes prêtes à ouvrir comme plan et à modifier à votre guise, avec leurs standards déjà choisis.',
+    noneMatch: 'Aucun modèle ne correspond. Essayez d’autres niveaux ou une autre matière.',
+    band_k_2: 'Maternelle à 2e année',
+    band_3_5: '3e à 5e année',
+    band_6_8: '6e à 8e année',
+    band_9_12: '9e à 12e année',
   },
   drafts: {
     title: "Rédiger un plan avec l'IA",
