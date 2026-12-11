@@ -24,6 +24,7 @@ import {
   type PlanWeekInput,
   type PrChoice,
   type PrSubject,
+  type StandardDomain,
   type StandardSubject,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
@@ -39,7 +40,7 @@ import { Field, FormAlert, Submit } from './forms.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
 import { JobProgress } from './job-progress.tsx';
 import { CcCodesPicker } from './cc-codes-picker.tsx';
-import { CategoryCodesPicker } from './category-codes-picker.tsx';
+import { CategoryCodesPicker, useCategoriesWithCodes } from './category-codes-picker.tsx';
 import {
   chooseGrade,
   chooseList,
@@ -155,6 +156,8 @@ function WeekFields(props: {
   readonly week: PlanWeekInput;
   readonly errors: Errors;
   readonly selection: StandardsSelection;
+  /** The categories the chosen list has codes for; null offers every category's button. */
+  readonly withCodes: ReadonlySet<StandardDomain> | null;
   /** The class's grade, to start the US Common Core list on. */
   readonly ccGrade: GradeLevel | null;
 }) {
@@ -207,6 +210,7 @@ function WeekFields(props: {
             <CategoryCodesPicker
               locale={props.locale}
               selection={props.selection}
+              withCodes={props.withCodes}
               domain={domain}
               categoryLabel={t(`planner.domain_${domain}`)}
               inputId={`${prefix}.domain.${domain}`}
@@ -371,6 +375,7 @@ function WeeklyFields(props: {
   const t = createTranslator(props.locale);
   const { body, errors } = props;
   const [selection, setSelection] = useState<StandardsSelection>(noList);
+  const withCodes = useCategoriesWithCodes(selection);
   const ccGrade = isGradeLevel(props.startGrade) ? props.startGrade : null;
   const [first, second] = body.weeks;
   const [hasWeek2, setHasWeek2] = useState(second !== undefined);
@@ -419,6 +424,7 @@ function WeeklyFields(props: {
         week={week1}
         errors={errors}
         selection={selection}
+        withCodes={withCodes}
         ccGrade={ccGrade}
       />
       <label className="checkbox">
@@ -439,6 +445,7 @@ function WeeklyFields(props: {
           week={week2}
           errors={errors}
           selection={selection}
+          withCodes={withCodes}
           ccGrade={ccGrade}
         />
       ) : null}

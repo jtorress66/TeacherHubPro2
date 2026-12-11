@@ -199,6 +199,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await page.goto(`/${locale}/app/plans/new?kind=weekly&start=2026-11-02`);
     await expect(page.getByText(t('planner.listPickFirst'))).toBeVisible();
     await page.getByLabel(t('planner.standardsList')).selectOption('cc');
+    // English Language Arts first: it has codes in every category.
+    await expect(page.getByLabel(t('planner.listSubject'))).toHaveValue('ela');
     await page
       .getByLabel(t('planner.listSubject'))
       .selectOption({ label: t('planner.ccSubject_ela') });
@@ -237,6 +239,23 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page.getByLabel(reading, { exact: true }).first()).toHaveValue(
       'CCSS.ELA-Literacy.RL.1.1',
     );
+
+    // Math's codes are all under other standards: only that category offers "Choose codes".
+    await page
+      .getByLabel(t('planner.listSubject'))
+      .selectOption({ label: t('planner.ccSubject_math') });
+    const other = t('planner.domain_other');
+    await expect(
+      page.getByRole('button', { name: `${t('planner.prChoose')}: ${other}` }).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', {
+        name: `${t('planner.prChoose')}: ${t('planner.domain_listening_speaking')}`,
+      }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole('button', { name: `${t('planner.prChoose')}: ${foundational}` }),
+    ).toHaveCount(0);
 
     await page.getByRole('button', { name: t('planner.save') }).click();
     await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/);

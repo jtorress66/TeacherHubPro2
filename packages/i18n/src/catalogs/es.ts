@@ -1247,6 +1247,9 @@ export const es: Messages = {
     listPickFirst:
       'Escoge arriba una lista de estándares, una materia y un grado para escoger los códigos de cada categoría.',
     ccChooseCategory: 'Códigos de US Common Core: {category}',
+    ccNone:
+      'No hay códigos de US Common Core para esta categoría, materia y grado. Todos los códigos de Matemáticas están en Otros estándares.',
+    ccNoneSubject: 'No hay códigos de US Common Core para esta materia y grado.',
     prChooseFor: 'Códigos de Puerto Rico: {category}',
     prAdd: 'Añadir los códigos marcados',
     prClose: 'Cerrar',
