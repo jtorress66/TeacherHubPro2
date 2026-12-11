@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { demoVideo } from '../src/server/demo-videos.ts';
+import { caseStudyPath, whitePaperPath } from '../src/server/marketing-pages.ts';
 import { socialLinks } from '../src/server/social-links.ts';
 import { makeSuperAdmin } from './database.ts';
 import { signUp, structuredData, uniqueEmail } from './helpers.ts';
@@ -299,6 +300,18 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page.getByRole('columnheader').filter({ hasText: /^\s*$/u })).toHaveCount(0);
 
     await page.goto(`/${locale}/trust`);
+    // The white paper for schools is a tagged PDF on the site, linked from the trust center.
+    const paper = page
+      .getByRole('main')
+      .getByRole('link', { name: t('legal.trust.whitePaperLink') });
+    await expect(paper).toHaveAttribute('href', whitePaperPath);
+    // It and the teachers' case study (evidence for directories) are served as real PDFs.
+    for (const path of [whitePaperPath, caseStudyPath]) {
+      const pdf = await page.request.get(path);
+      expect(pdf.headers()['content-type'], path).toBe('application/pdf');
+      expect((await pdf.body()).subarray(0, 5).toString(), path).toBe('%PDF-');
+    }
+
     await page
       .getByRole('main')
       .getByRole('link', { name: t('legal.accessibility.reportLink') })

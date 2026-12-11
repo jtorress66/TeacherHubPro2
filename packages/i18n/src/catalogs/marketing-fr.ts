@@ -1207,6 +1207,8 @@ export const marketingFr: MarketingMessages = {
       s5Title: 'Accords',
       s5Text:
         'Besoin d’un accord de confidentialité des données des élèves ou d’une réponse à une question de sécurité pour votre école ? Consultez la politique de confidentialité, ou écrivez à privacy@teacherhubpro.com.',
+      whitePaperLink:
+        'Livre blanc : comment TeacherHubPro protège les données des élèves et utilise l’IA en toute sécurité (PDF, en anglais)',
     },
   },
 };
