@@ -455,6 +455,8 @@ export const deAppB = {
     submitted: 'Abgegeben am {date}. Deine Lehrkraft schaut es sich an.',
     late: 'Nach dem Abgabetermin abgegeben.',
     grade: 'Deine Note: {score} / {max}',
+    teacherComment: 'Kommentar deiner Lehrkraft',
+    yourAnswers: 'Deine Antworten',
     back: 'Zurück zu deinen Aufgaben',
     games: 'Spiele',
     backHome: 'Zurück zu deiner Seite',
@@ -488,6 +490,7 @@ export const deAppB = {
     source_ai: 'von der KI vorgeschlagen',
     score: 'Punkte',
     comment: 'Kommentar für die Schülerin / den Schüler (optional)',
+    commentVisible: 'Die Schülerin oder der Schüler und die Familie sehen diesen Kommentar.',
     confirm: 'Note bestätigen',
     gradeByHand: 'Selbst bewerten',
     confirmed: 'Note bestätigt: {score} / {max}.',
@@ -1150,6 +1153,7 @@ export const deAppB = {
     assignment: 'Aufgabe',
     due: 'Fällig',
     score: 'Punkte',
+    comment: 'Kommentar der Lehrkraft',
     status_graded: 'Bewertet',
     status_late: 'Verspätet',
     status_missing: 'Fehlt',
@@ -1542,7 +1546,8 @@ export const deAppB = {
     trial_ai_used_up:
       'Sie haben die 25 KI-Nutzungen Ihrer kostenlosen Testphase aufgebraucht. Wählen Sie ein Abo, um die KI weiter zu nutzen. Alles andere funktioniert bis zum Ende der Testphase weiter.',
     already_signed: 'Dieser Bericht ist bereits unterschrieben.',
-    taken: 'Eine andere Schule verwendet diesen Namen bereits. Fügen Sie Ihren Ort hinzu, um sie zu unterscheiden.',
+    taken:
+      'Eine andere Schule verwendet diesen Namen bereits. Fügen Sie Ihren Ort hinzu, um sie zu unterscheiden.',
     placeholder: 'Bitte geben Sie den richtigen Namen Ihrer Schule ein.',
     school_still_open:
       'Die Testphase oder das Abo dieser Schule läuft noch, daher kann sie so nicht gelöscht werden.',

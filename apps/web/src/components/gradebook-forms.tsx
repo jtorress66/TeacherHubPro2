@@ -261,6 +261,7 @@ export function GradeEntryForm(
       <FormAlert message={state.errors?.form} />
       <Saved message={state.saved && !state.errors && t('gradebook.gradesSaved')} />
       <p className="muted">{t('gradebook.entryHelp')}</p>
+      <p className="hint">{t('grading.commentVisible')}</p>
       <TableScroll>
         <table className="roster">
           <thead>

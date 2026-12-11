@@ -316,6 +316,7 @@ export default async function FamilyPortalPage(props: Props) {
                 <th scope="col">{t('family.assignment')}</th>
                 <th scope="col">{t('family.due')}</th>
                 <th scope="col">{t('family.score')}</th>
+                <th scope="col">{t('family.comment')}</th>
               </tr>
             </thead>
             <tbody>
@@ -329,6 +330,7 @@ export default async function FamilyPortalPage(props: Props) {
                       : t('family.points', { score: a.score, points: a.points })}
                     {a.status === 'late' ? ` · ${t('family.status_late')}` : ''}
                   </td>
+                  <td className="pre-line">{a.comment ?? '—'}</td>
                 </tr>
               ))}
             </tbody>

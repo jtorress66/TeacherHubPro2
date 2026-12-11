@@ -71,6 +71,7 @@ export * from './gradebook/student-grades.ts';
 export * from './gradebook/class-grade-report.ts';
 export * from './gradebook/report-card-comment.ts';
 
+export * from './submissions/answer-mark.ts';
 export * from './submissions/submission.ts';
 export * from './attendance/attendance-session.ts';
 export * from './attendance/attendance-calculations.ts';

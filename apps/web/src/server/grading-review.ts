@@ -1,7 +1,12 @@
-import type { AnswerDescription, QuestionScore } from '@thp/domain';
+import {
+  answerMark,
+  type AnswerDescription,
+  type AnswerMark,
+  type QuestionScore,
+} from '@thp/domain';
 import type { Locale, Translate } from '@thp/i18n';
 
-export type Mark = 'correct' | 'incorrect';
+export type Mark = AnswerMark;
 
 /** One line of a student's answer as the teacher reads it. */
 export interface ReviewLine {
@@ -69,16 +74,8 @@ export function scoreSummary(
   locale: Locale,
 ): ScoreSummary {
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
-  const verdict =
-    scored.source !== 'auto'
-      ? null
-      : scored.score >= points
-        ? 'correct'
-        : scored.score <= 0
-          ? 'incorrect'
-          : null;
   return {
-    verdict,
+    verdict: answerMark(scored, points),
     points: t(points === 1 ? 'grading.pointsOfOne' : 'grading.pointsOf', {
       score: number.format(scored.score),
       points: number.format(points),

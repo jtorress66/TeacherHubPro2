@@ -139,6 +139,7 @@ export default async function SubmissionsPage(props: Props) {
                       score={submission.aiDraft?.score ?? null}
                       maxPoints={submission.maxPoints}
                       hasDraft={submission.aiDraft !== null}
+                      suggestedComment={submission.aiDraft?.feedback ?? null}
                     />
                   )}
                 </>

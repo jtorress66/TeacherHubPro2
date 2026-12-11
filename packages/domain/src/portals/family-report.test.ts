@@ -94,19 +94,55 @@ describe('buildFamilyReport', () => {
         points: 10,
         status: 'graded',
         score: 8,
+        comment: null,
       },
-      { title: 'Unit test', dueDate: '2026-10-28', points: 50, status: 'late', score: 40 },
+      {
+        title: 'Unit test',
+        dueDate: '2026-10-28',
+        points: 50,
+        status: 'late',
+        score: 40,
+        comment: null,
+      },
       {
         title: 'Reading log',
         dueDate: '2026-10-30',
         points: 10,
         status: 'not_graded',
         score: null,
+        comment: null,
       },
-      { title: 'Poster', dueDate: '2026-11-06', points: 20, status: 'not_graded', score: null },
-      { title: 'Lab report', dueDate: '2026-11-20', points: 20, status: 'not_graded', score: null },
+      {
+        title: 'Poster',
+        dueDate: '2026-11-06',
+        points: 20,
+        status: 'not_graded',
+        score: null,
+        comment: null,
+      },
+      {
+        title: 'Lab report',
+        dueDate: '2026-11-20',
+        points: 20,
+        status: 'not_graded',
+        score: null,
+        comment: null,
+      },
     ]);
     expect(JSON.stringify(report)).not.toContain('"score":9');
+  });
+
+  it('shows the teacher’s comment on a confirmed grade, never on a pending one', () => {
+    const report = buildFamilyReport(
+      input({
+        grades: [
+          { ...grade('a1', 'graded', 8), comment: 'Neat work, check step 3' },
+          { ...grade('a3', 'pending', 9), comment: 'Draft note' },
+        ],
+      }),
+    );
+    expect(report.assignments[0]?.comment).toBe('Neat work, check step 3');
+    expect(JSON.stringify(report)).not.toContain('Draft note');
   });
 
   it('uses the gradebook’s weighted average, ignoring pending work', () => {

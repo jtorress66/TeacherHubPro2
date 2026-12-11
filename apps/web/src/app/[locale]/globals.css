@@ -1913,3 +1913,21 @@ tr[aria-current='true'] {
     break-after: page;
   }
 }
+
+/* A student's teacher comment and ✓/✗ marks, after the grade is confirmed. */
+.student-page .pre-line {
+  white-space: pre-line;
+}
+
+.mark {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mark-correct {
+  color: var(--success);
+}
+
+.mark-incorrect {
+  color: var(--danger);
+}

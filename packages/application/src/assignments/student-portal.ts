@@ -1,4 +1,5 @@
 import {
+  confirmedMarks,
   isUsable,
   ok,
   playableModes,
@@ -9,9 +10,11 @@ import {
   submitAnswers,
   type Assignment,
   type AssignmentId,
+  type AnswerMark,
   type AttachmentId,
   type LocalDate,
   type LtiPlacedItem,
+  type QuestionId,
   type Result,
   type Student,
   type StudentQuestion,
@@ -24,6 +27,7 @@ import type {
   Clock,
   FileStore,
   GameRepository,
+  GradeRepository,
   IdGenerator,
   SchoolRepository,
   StudentLinkRepository,
@@ -210,18 +214,23 @@ export interface StudentAssignmentView {
     readonly contentType: string;
     readonly size: number;
   }[];
-  /** After submitting: when, and the grade once the teacher has confirmed it. */
+  /**
+   * After submitting: when, and once the teacher has confirmed the grade, the grade, the
+   * teacher's comment and ✓/✗ on code-scored answers.
+   */
   readonly submission: {
     readonly submittedAt: Date;
     readonly late: boolean;
     readonly finalScore: number | null;
     readonly maxPoints: number;
+    readonly comment: string | null;
+    readonly marks: Readonly<Record<QuestionId, AnswerMark>>;
   } | null;
 }
 
 /** An assignment to answer: its questions without answers, its files, and any submission. */
 export class GetStudentAssignment {
-  constructor(private readonly deps: PortalDeps) {}
+  constructor(private readonly deps: PortalDeps & { readonly grades: GradeRepository }) {}
 
   async execute(
     input: StudentKey & { readonly assignmentId: AssignmentId },
@@ -232,11 +241,16 @@ export class GetStudentAssignment {
     if (!found.ok) return found;
     const assignment = found.value;
     const files = await this.deps.attachments.listByAssignment(assignment.schoolId, assignment.id);
+    const studentId = holder.value.student.id;
     const submission = await this.deps.submissions.findFor(
       assignment.schoolId,
-      holder.value.student.id,
+      studentId,
       assignment.id,
     );
+    const confirmed = submission?.status === 'confirmed';
+    const grade = confirmed
+      ? await this.deps.grades.findFor(assignment.schoolId, studentId, assignment.id)
+      : null;
     return ok({
       assignment: {
         id: assignment.id,
@@ -257,8 +271,10 @@ export class GetStudentAssignment {
           : {
               submittedAt: submission.submittedAt,
               late: submission.late,
-              finalScore: submission.status === 'confirmed' ? submission.finalScore : null,
+              finalScore: confirmed ? submission.finalScore : null,
               maxPoints: submission.maxPoints,
+              comment: grade?.comment ?? null,
+              marks: confirmedMarks(submission, assignment.questions),
             },
     });
   }
