@@ -34,6 +34,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     }
     await page.getByRole('link', { name: 'Examen 1', exact: true }).click();
     await page.getByLabel(t('gradebook.scoreFor', { name: 'Zayas, Ana' })).fill('45');
+    await expect(page.getByText(t('grading.commentVisible'))).toBeVisible();
+    await page
+      .getByLabel(t('gradebook.commentFor', { name: 'Zayas, Ana' }))
+      .fill('Strong work on the essay question');
     await page.getByRole('button', { name: t('gradebook.saveGrades') }).click();
     await expect(page.getByRole('status')).toHaveText(t('gradebook.gradesSaved'));
 
@@ -73,9 +77,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       t('family.title', { name: 'Ana Zayas' }),
     );
     const grades = parent.getByRole('table', { name: t('family.grades') });
-    await expect(grades.getByRole('row').filter({ hasText: 'Examen 1' })).toContainText(
-      t('family.points', { score: 45, points: 50 }),
-    );
+    const exam = grades.getByRole('row').filter({ hasText: 'Examen 1' });
+    await expect(exam).toContainText(t('family.points', { score: 45, points: 50 }));
+    await expect(exam).toContainText('Strong work on the essay question');
+    await expect(grades.getByRole('columnheader', { name: t('family.comment') })).toBeVisible();
     await expect(grades.getByRole('row').filter({ hasText: 'Tarea 1' })).toContainText(
       t('family.status_not_graded'),
     );

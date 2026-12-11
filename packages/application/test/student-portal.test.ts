@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { AssignmentId, AttachmentId, QuestionId } from '@thp/domain';
+import type { AssignmentId, AttachmentId, QuestionId, SubmissionId } from '@thp/domain';
 import {
+  ConfirmGrade,
   GetStudentAssignment,
   GetStudentAttachment,
   IssueLinks,
@@ -113,6 +114,45 @@ describe('Student portal', () => {
     expect(portal.assignments[0]?.status).toBe('submitted');
     const benPortal = valueOf(await new OpenStudentLink(world).execute({ token: s.benToken }));
     expect(benPortal.assignments[0]?.status).toBe('todo');
+  });
+
+  it('shows the student the teacher’s comment and ✓/✗ marks only once the grade is confirmed', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const answers = { q1: 'true', q2: JSON.stringify({ dog: 'perro', cat: 'perro' }) };
+    valueOf(
+      await new SubmitAnswers(world).execute({
+        token: s.anaToken,
+        assignmentId: s.quiz.id,
+        answers,
+      }),
+    );
+    const open = () =>
+      new GetStudentAssignment(world).execute({ token: s.anaToken, assignmentId: s.quiz.id });
+
+    const before = valueOf(await open());
+    expect(before.submission).toMatchObject({ finalScore: null, comment: null, marks: {} });
+
+    const saved = await world.submissions.findFor(s.actor.schoolId, s.ana.id, s.quiz.id);
+    valueOf(
+      await new ConfirmGrade(world).execute({
+        ...s.base,
+        submissionId: saved?.id ?? ('' as SubmissionId),
+        comment: 'Great work on the true or false question',
+      }),
+    );
+
+    const after = valueOf(await open());
+    // q1 earned every point; q2 earned half, so it gets no mark.
+    expect(after.submission).toMatchObject({
+      finalScore: 4,
+      comment: 'Great work on the true or false question',
+      marks: { q1: 'correct' },
+    });
+    const ben = valueOf(
+      await new GetStudentAssignment(world).execute({ token: s.benToken, assignmentId: s.quiz.id }),
+    );
+    expect(JSON.stringify(ben)).not.toContain('Great work');
   });
 
   it('accepts a late submission and marks it', async () => {

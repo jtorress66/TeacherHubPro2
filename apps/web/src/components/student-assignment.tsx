@@ -1,11 +1,42 @@
 import type { StudentAssignmentView } from '@thp/application';
-import { createTranslator, type Locale } from '@thp/i18n';
+import type { AnswerMark, QuestionId, StudentQuestion } from '@thp/domain';
+import { createTranslator, type Locale, type Translate } from '@thp/i18n';
 import { ReadAloud } from './read-aloud.tsx';
 import { StudentAnswerForm } from './student-forms.tsx';
 
+const symbols: Readonly<Record<AnswerMark, string>> = { correct: '✓', incorrect: '✗' };
+
+/** ✓ or ✗ beside each auto-scored question, once the teacher has confirmed the grade. */
+function AnswerMarks(props: {
+  readonly questions: readonly StudentQuestion[];
+  readonly marks: Readonly<Record<QuestionId, AnswerMark>>;
+  readonly t: Translate;
+}) {
+  const marked = props.questions.flatMap((question) => {
+    const mark = props.marks[question.id];
+    return mark === undefined ? [] : [{ question, mark }];
+  });
+  if (marked.length === 0) return null;
+  return (
+    <section className="stack" aria-labelledby="marks-heading">
+      <h2 id="marks-heading">{props.t('student.yourAnswers')}</h2>
+      <ol className="list" data-testid="answer-marks">
+        {marked.map(({ question, mark }) => (
+          <li key={question.id}>
+            {question.prompt}{' '}
+            <span className={`mark mark-${mark}`}>
+              <span aria-hidden="true">{symbols[mark]}</span> {props.t(`grading.${mark}`)}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 /**
  * One assignment as a student sees it: instructions, files, the questions to answer (without
- * answers) or, once handed in, when and the grade the teacher confirmed.
+ * answers) or, once handed in, when, and the grade, comment and ✓/✗ marks the teacher confirmed.
  */
 export function StudentAssignment(props: {
   readonly locale: Locale;
@@ -69,6 +100,15 @@ export function StudentAssignment(props: {
               </strong>
             </p>
           )}
+          {submission.comment === null ? null : (
+            <section className="card stack" aria-labelledby="comment-heading">
+              <h2 id="comment-heading">{t('student.teacherComment')}</h2>
+              <p className="pre-line" data-testid="teacher-comment">
+                {submission.comment}
+              </p>
+            </section>
+          )}
+          <AnswerMarks questions={questions} marks={submission.marks} t={t} />
         </div>
       )}
     </>

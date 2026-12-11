@@ -50,6 +50,11 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     await expect(ana).toContainText(t('grading.draft', { score: 8, max: 10 }));
 
     await ana.getByLabel(`${t('grading.score')} (/10)`).fill('9');
+    // The AI's suggested comment is filled in for the teacher to edit or keep.
+    const comment = ana.getByLabel(t('grading.comment'));
+    await expect(comment).toHaveValue('Keep going.');
+    await expect(ana).toContainText(t('grading.commentVisible'));
+    await comment.fill('Great work on the planets question');
     await ana.getByRole('button', { name: t('grading.confirm') }).click();
     await expect(ana).toContainText(t('grading.confirmed', { score: 9, max: 10 }));
 
@@ -64,6 +69,17 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
 
     await student.reload();
     await expect(student.getByText(t('student.grade', { score: 9, max: 10 }))).toBeVisible();
+    await expect(student.getByTestId('teacher-comment')).toHaveText(
+      'Great work on the planets question',
+    );
+    // ✓ on the two auto-scored questions; none on the written answer the AI scored. The right
+    // answers themselves stay hidden.
+    const marks = student.getByTestId('answer-marks').getByRole('listitem');
+    await expect(marks).toHaveCount(2);
+    await expect(marks.filter({ hasText: 'Which planet is closest to the Sun?' })).toContainText(
+      t('grading.correct'),
+    );
+    await expect(student.getByTestId('answer-marks')).not.toContainText('Mercury');
     await student.close();
   });
 }

@@ -34,6 +34,8 @@ export interface FamilyAssignment {
   readonly status: FamilyGradeStatus;
   /** Only for graded and late work. */
   readonly score: number | null;
+  /** The teacher's comment on a confirmed grade. */
+  readonly comment: string | null;
 }
 
 export interface FamilyReport {
@@ -123,6 +125,7 @@ export function buildFamilyReport(input: FamilyReportInput): FamilyReport {
         points: assignment.points,
         status: grade === undefined ? 'not_graded' : (grade.status as FamilyGradeStatus),
         score: grade !== undefined && scoredStatuses.includes(grade.status) ? grade.score : null,
+        comment: grade?.comment ?? null,
       };
     }),
     upcoming: sorted.flatMap((assignment) =>

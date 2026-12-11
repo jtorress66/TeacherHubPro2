@@ -284,6 +284,8 @@ export function ReviewForm(
     readonly score: number | null;
     readonly maxPoints: number;
     readonly hasDraft: boolean;
+    /** The AI's suggested comment, for the teacher to edit or keep. */
+    readonly suggestedComment: string | null;
   },
 ) {
   const t = createTranslator(props.locale);
@@ -316,7 +318,16 @@ export function ReviewForm(
         </div>
         <div className="field">
           <label htmlFor={id('comment')}>{t('grading.comment')}</label>
-          <input id={id('comment')} name="comment" defaultValue={sent.text('comment')} />
+          <textarea
+            id={id('comment')}
+            name="comment"
+            rows={3}
+            aria-describedby={id('comment-hint')}
+            defaultValue={sent.text('comment', props.suggestedComment)}
+          />
+          <p id={id('comment-hint')} className="hint">
+            {t('grading.commentVisible')}
+          </p>
         </div>
       </div>
       <div className="button-row">
