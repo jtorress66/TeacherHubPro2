@@ -50,6 +50,8 @@ export const legalSlugs = Object.keys(legalPages) as LegalSlug[];
 
 /** The white paper for schools: a tagged PDF in `public/`, made from `docs/papers/`. */
 export const whitePaperPath = '/papers/student-data-and-ai.pdf';
+/** Three teachers' evaluations, quoted with their permission: a tagged PDF made from `docs/papers/`. */
+export const caseStudyPath = '/papers/teacher-case-study.pdf';
 
 /** The date each legal page last changed, shown on the page. Change it with the page's text. */
 export const legalUpdatedOn: Readonly<Record<LegalSlug, string>> = {

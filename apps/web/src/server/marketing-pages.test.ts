@@ -16,6 +16,7 @@ import {
   sitemapEntries,
   useCaseSlugs,
   whitePaperPath,
+  caseStudyPath,
 } from './marketing-pages.ts';
 
 const site = 'https://teacherhubpro.com';
@@ -208,16 +209,17 @@ describe('the privacy policy', () => {
   });
 });
 
-describe('the white paper for schools', () => {
-  // Schools and directories (ISTE's EdTech Index) read it; it must be a PDF screen readers can follow.
-  it('is a tagged English PDF in the public folder', () => {
-    const pdf = readFileSync(new URL(`../../public${whitePaperPath}`, import.meta.url)).toString(
-      'latin1',
-    );
-    expect(pdf.startsWith('%PDF-')).toBe(true);
-    expect(pdf).toContain('/StructTreeRoot');
-    expect(pdf).toMatch(/\/Lang \(en\)/u);
-  });
+describe('the papers for schools', () => {
+  // Schools and directories (ISTE's EdTech Index) read them; each must be a PDF screen readers can follow.
+  it.each([whitePaperPath, caseStudyPath])(
+    '%s is a tagged English PDF in the public folder',
+    (path) => {
+      const pdf = readFileSync(new URL(`../../public${path}`, import.meta.url)).toString('latin1');
+      expect(pdf.startsWith('%PDF-')).toBe(true);
+      expect(pdf).toContain('/StructTreeRoot');
+      expect(pdf).toMatch(/\/Lang \(en\)/u);
+    },
+  );
 
   it('is linked from the trust center in every language', async () => {
     const { catalogs, locales } = await import('@thp/i18n');
