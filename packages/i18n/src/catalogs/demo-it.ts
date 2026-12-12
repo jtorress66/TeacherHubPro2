@@ -189,6 +189,11 @@ export const demoIt: DemoMessages = {
         text: 'L’IA aggiunge un riscaldamento e una verifica rapida. Trasformi qualsiasi diapositiva in sondaggio, nuvola di parole, risposta aperta, disegno, verifica rapida o autovalutazione, e modifichi la domanda e le opzioni.',
         alt: 'Una diapositiva con una verifica rapida: una domanda e opzioni con lettere, nell’editor delle diapositive.',
       },
+      presentationLive: {
+        title: 'Presenti dal vivo',
+        text: 'Gli studenti entrano con un PIN dal proprio dispositivo e rispondono mentre Lei presenta: sondaggi, nuvole di parole, disegni e verifiche rapide. È Lei a decidere quando chiudere le risposte e mostrare i risultati. I nomi non compaiono sullo schermo grande, a meno che Lei non li attivi.',
+        alt: 'La schermata della lezione dal vivo dell’insegnante con le risposte della classe a una verifica rapida.',
+      },
       presentationExport: {
         title: 'La presenti ovunque',
         text: 'Presenti dal browser, scarichi il PowerPoint, la invii a Google Classroom e Slides, la apra in Canva o la salvi su OneDrive.',

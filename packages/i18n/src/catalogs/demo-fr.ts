@@ -191,6 +191,11 @@ export const demoFr: DemoMessages = {
         text: 'L’IA ajoute une mise en route et une vérification rapide. Transformez n’importe quelle diapositive en sondage, nuage de mots, réponse libre, dessin, vérification rapide ou auto-évaluation, puis modifiez la question et les choix.',
         alt: 'Une diapositive avec une vérification rapide : une question et des choix lettrés, dans l’éditeur de diapositives.',
       },
+      presentationLive: {
+        title: 'Présentez en direct',
+        text: 'Les élèves rejoignent le cours avec un code PIN sur leur propre appareil et répondent pendant que vous présentez : sondages, nuages de mots, dessins et vérifications rapides. Vous décidez quand fermer les réponses et afficher les résultats. Les prénoms n’apparaissent pas sur le grand écran sauf si vous les affichez.',
+        alt: 'L’écran du cours en direct de l’enseignant avec les réponses de la classe à une vérification rapide.',
+      },
       presentationExport: {
         title: 'Présentez où vous voulez',
         text: 'Présentez depuis le navigateur, téléchargez en PowerPoint, envoyez vers Google Classroom et Slides, ouvrez dans Canva ou enregistrez sur OneDrive.',

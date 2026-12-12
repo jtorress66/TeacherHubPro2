@@ -75,6 +75,13 @@ import {
   StartSelfPacedRound,
   FinishSelfPacedRound,
   VerifyLiveTicket,
+  StartLessonSession,
+  OpenLessonHost,
+  ListLessonSessions,
+  DeleteLessonSession,
+  GetLessonResults,
+  FindLessonByPin,
+  JoinLessonSession,
   IssuePortalLink,
   EmailPortalLink,
   ListPortalLinks,
@@ -556,6 +563,13 @@ export interface AppContainer {
   readonly findLiveSessionByPin: FindLiveSessionByPin;
   readonly joinLiveSession: JoinLiveSession;
   readonly verifyLiveTicket: VerifyLiveTicket;
+  readonly startLessonSession: StartLessonSession;
+  readonly openLessonHost: OpenLessonHost;
+  readonly listLessonSessions: ListLessonSessions;
+  readonly deleteLessonSession: DeleteLessonSession;
+  readonly getLessonResults: GetLessonResults;
+  readonly findLessonByPin: FindLessonByPin;
+  readonly joinLessonSession: JoinLessonSession;
   readonly startSelfPacedRound: StartSelfPacedRound;
   readonly finishSelfPacedRound: FinishSelfPacedRound;
   readonly issuePortalLink: IssuePortalLink;
@@ -1206,6 +1220,13 @@ export function createAppContainer(
     findLiveSessionByPin: new FindLiveSessionByPin(deps),
     joinLiveSession: new JoinLiveSession(deps),
     verifyLiveTicket: new VerifyLiveTicket(deps),
+    startLessonSession: new StartLessonSession(deps),
+    openLessonHost: new OpenLessonHost(deps),
+    listLessonSessions: new ListLessonSessions(deps),
+    deleteLessonSession: new DeleteLessonSession(deps),
+    getLessonResults: new GetLessonResults(deps),
+    findLessonByPin: new FindLessonByPin(deps),
+    joinLessonSession: new JoinLessonSession(deps),
     startSelfPacedRound: new StartSelfPacedRound(deps),
     finishSelfPacedRound: new FinishSelfPacedRound(deps),
     issuePortalLink: new IssuePortalLink(deps),

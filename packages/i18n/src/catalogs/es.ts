@@ -6,6 +6,7 @@ import { lunchMenuEs } from './lunch-menu-es.ts';
 import { documentsEs } from './documents-es.ts';
 import { consentEs } from './consent-es.ts';
 import { progressEs } from './progress-es.ts';
+import { lessonsEs } from './lessons-es.ts';
 import { nameSchoolEs } from './name-school-es.ts';
 import { familyMessagesEs } from './family-messages-es.ts';
 import { admissionsEs } from './admissions-es.ts';
@@ -23,6 +24,7 @@ export const es: Messages = {
   ...documentsEs,
   ...consentEs,
   ...progressEs,
+  ...lessonsEs,
   ...nameSchoolEs,
   ...familyMessagesEs,
   ...admissionsEs,
@@ -2673,8 +2675,8 @@ export const es: Messages = {
     practiceNote: 'Solo práctica: las sesiones en vivo nunca se convierten en notas.',
   },
   play: {
-    title: 'Entrar a un juego',
-    pin: 'PIN del juego',
+    title: 'Entrar a un juego o una clase',
+    pin: 'PIN',
     join: 'Entrar',
     pickName: 'Toca tu nombre',
     taken: 'Ya está jugando',
@@ -2686,7 +2688,7 @@ export const es: Messages = {
     streak: '¡{count} seguidas!',
     rank: 'Vas en el puesto {rank} con {points} puntos.',
     ended: '¡Fin del juego!',
-    notFound: 'No hay ningún juego abierto con ese PIN. Revisa el PIN en la pantalla.',
+    notFound: 'No hay ningún juego ni clase abierta con ese PIN. Revisa el PIN en la pantalla.',
     chooseAnswer: 'Respuesta {n}: {option}',
   },
   esl: {

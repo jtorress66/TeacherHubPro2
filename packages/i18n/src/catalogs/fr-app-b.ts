@@ -1345,8 +1345,8 @@ export const frAppB = {
       'Entraînement uniquement : les sessions en direct ne deviennent jamais des notes.',
   },
   play: {
-    title: 'Rejoindre un jeu',
-    pin: 'Code PIN du jeu',
+    title: 'Rejoindre un jeu ou un cours',
+    pin: 'Code PIN',
     join: 'Rejoindre',
     pickName: 'Touche ton nom',
     taken: 'Déjà en jeu',
@@ -1358,7 +1358,7 @@ export const frAppB = {
     streak: '{count} à la suite !',
     rank: 'Tu es n° {rank} avec {points} points.',
     ended: 'Partie terminée !',
-    notFound: "Aucun jeu ouvert avec ce code PIN. Vérifie le code à l'écran.",
+    notFound: "Aucun jeu ni cours ouvert avec ce code PIN. Vérifie le code à l'écran.",
     chooseAnswer: 'Réponse {n} : {option}',
   },
   esl: {

@@ -1332,8 +1332,8 @@ export const itAppB = {
     practiceNote: 'Solo esercitazione: le sessioni dal vivo non diventano mai voti.',
   },
   play: {
-    title: 'Partecipa a un gioco',
-    pin: 'PIN del gioco',
+    title: 'Partecipa a un gioco o a una lezione',
+    pin: 'PIN',
     join: 'Entra',
     pickName: 'Tocca il tuo nome',
     taken: 'Sta già giocando',
@@ -1345,7 +1345,7 @@ export const itAppB = {
     streak: '{count} di fila!',
     rank: 'Sei al {rank}º posto con {points} punti.',
     ended: 'Partita finita!',
-    notFound: 'Nessun gioco aperto con quel PIN. Controlla il PIN sullo schermo.',
+    notFound: 'Nessun gioco o lezione aperta con quel PIN. Controlla il PIN sullo schermo.',
     chooseAnswer: 'Risposta {n}: {option}',
   },
   esl: {

@@ -293,8 +293,57 @@ async function presentations(tour: Tour) {
     .click();
   await expect(page.locator('.slide-preview .slide-activity-card')).toBeVisible();
   await take(tour, 'presentationActivity');
+  const deck = page.url();
+  await presentLive(tour);
+  await page.goto(deck);
   await scrollTo(page, `section:has(h2:text-is("${t('presentations.classroomTitle')}"))`);
   await take(tour, 'presentationExport');
+}
+
+/** The slides shown live: three students answer the last slide's activity; results go up. */
+async function presentLive(tour: Tour) {
+  const { page, t, browser, locale } = tour;
+  const form = page.getByRole('form', { name: t('lessons.presentLive') });
+  await form.getByRole('button', { name: t('lessons.presentLive') }).click();
+  const pin = (await page.getByTestId('lesson-pin').textContent())?.trim() ?? '';
+  const phones = [];
+  for (const name of (['sample.student1', 'sample.student2', 'sample.student3'] as const).map(
+    (key) => t(key),
+  )) {
+    const phone = await windowFor(browser, locale, 'phone');
+    const student = await phone.newPage();
+    await student.goto(`/${locale}/play`);
+    await student.getByLabel(t('play.pin')).fill(pin);
+    await student.getByRole('button', { name: t('play.join') }).click();
+    await student.getByRole('button', { name, exact: true }).click();
+    phones.push({ phone, student });
+  }
+  await expect(page.getByText(t('lessons.joined', { count: 3 }))).toBeVisible();
+  await page.getByRole('button', { name: t('lessons.start') }).click();
+  // The AI puts its check on the last slide.
+  for (let number = 2; number <= 6; number += 1) {
+    await page.getByRole('button', { name: t('presentations.next') }).click();
+    await expect(page.getByText(t('presentations.position', { number, total: 6 }))).toBeVisible();
+  }
+  for (const [index, { student }] of phones.entries()) {
+    const choices = student.locator('.answer-grid button');
+    await expect(student.getByRole('heading', { level: 2 })).toBeVisible();
+    if ((await choices.count()) > 0) {
+      await choices.nth(index === 2 ? 1 : 0).click();
+    } else {
+      await student
+        .getByRole('textbox')
+        .fill(t(index === 2 ? 'lessons.rating_2' : 'lessons.rating_3'));
+      await student.getByRole('button', { name: t('lessons.send') }).click();
+    }
+    await expect(student.getByText(t('lessons.sent'))).toBeVisible();
+  }
+  await page.getByRole('button', { name: t('lessons.showResults') }).click();
+  const results = page.getByRole('region', { name: t('lessons.results') });
+  await expect(results).toBeVisible();
+  await take(tour, 'presentationLive', { focus: results });
+  await page.getByRole('button', { name: t('lessons.end') }).click();
+  for (const { phone } of phones) await phone.close();
 }
 
 /** Connects the local stand-ins for Google Classroom, Canva and Microsoft. */

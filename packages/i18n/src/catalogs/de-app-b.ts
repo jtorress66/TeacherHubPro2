@@ -1346,8 +1346,8 @@ export const deAppB = {
     practiceNote: 'Nur zum Üben: Live-Sitzungen werden nie zu Noten.',
   },
   play: {
-    title: 'Einem Spiel beitreten',
-    pin: 'Spiel-PIN',
+    title: 'Einem Spiel oder Unterricht beitreten',
+    pin: 'PIN',
     join: 'Beitreten',
     pickName: 'Tippe auf deinen Namen',
     taken: 'Spielt schon',
@@ -1359,7 +1359,8 @@ export const deAppB = {
     streak: '{count} in Folge!',
     rank: 'Du bist auf Platz {rank} mit {points} Punkten.',
     ended: 'Spiel vorbei!',
-    notFound: 'Kein offenes Spiel mit dieser PIN. Prüfe die PIN auf dem Bildschirm.',
+    notFound:
+      'Kein offenes Spiel und kein offener Unterricht mit dieser PIN. Prüfe die PIN auf dem Bildschirm.',
     chooseAnswer: 'Antwort {n}: {option}',
   },
   esl: {

@@ -1,20 +1,26 @@
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
-import { hostTicket } from '@thp/application';
+import { hostTicket, lessonHostTicket } from '@thp/application';
 import { defaultGameModes, type UserId } from '@thp/domain';
 import {
   aGame,
+  aLessonSession,
   aLiveSession,
   FakeTicketSigner,
   FixedClock,
   InMemoryGamePlayRepository,
   InMemoryGameRepository,
+  InMemoryLessonParticipantRepository,
+  InMemoryLessonResponseRepository,
+  InMemoryLessonSessionRepository,
   InMemoryLiveAnswerRepository,
   InMemoryLivePlayerRepository,
   InMemoryLiveSessionRepository,
 } from '@thp/testing';
 import { createLiveCommands } from './commands.ts';
+import { createLessonCommands } from './lesson-commands.ts';
+import { LessonHub } from './lesson-hub.ts';
 import { LiveHub } from './live-hub.ts';
 import type { ServerMessage } from './messages.ts';
 import { createRealtimeServer, timerScheduler } from './server.ts';
@@ -42,19 +48,35 @@ async function start() {
   const session = aLiveSession({ gameId: game.id });
   await deps.games.save(game);
   await deps.liveSessions.save(session);
-  const hub = new LiveHub(createLiveCommands(deps), timerScheduler);
-  const server = createRealtimeServer(hub, { allowedOrigin: origin });
+  const lessons = {
+    lessonSessions: new InMemoryLessonSessionRepository(),
+    lessonParticipants: new InMemoryLessonParticipantRepository(),
+    lessonResponses: new InMemoryLessonResponseRepository(),
+  };
+  const lesson = aLessonSession();
+  await lessons.lessonSessions.save(lesson);
+  const hubs = {
+    '/live': new LiveHub(createLiveCommands(deps), timerScheduler),
+    '/lesson': new LessonHub(createLessonCommands({ ...deps, ...lessons })),
+  };
+  const server = createRealtimeServer(hubs, { allowedOrigin: origin });
   await new Promise<void>((resolve) => server.listen(0, resolve));
   servers.push(server);
   const port = (server.address() as AddressInfo).port;
   const ticket = hostTicket(signer, session, 'teacher-1' as UserId, clock.now());
-  return { port, ticket, session };
+  const lessonTicket = lessonHostTicket(signer, lesson, 'teacher-1' as UserId, clock.now());
+  return { port, ticket, session, lessonTicket, lesson };
 }
 
 /** Opens a socket, sends hello, and resolves with the first message back. */
-function firstMessage(port: number, ticket: string, from = origin): Promise<ServerMessage> {
+function firstMessage(
+  port: number,
+  ticket: string,
+  from = origin,
+  path = '/live',
+): Promise<ServerMessage> {
   return new Promise((resolve, reject) => {
-    const socket = new WebSocket(`ws://127.0.0.1:${String(port)}/live`, { origin: from });
+    const socket = new WebSocket(`ws://127.0.0.1:${String(port)}${path}`, { origin: from });
     socket.on('open', () => {
       socket.send(JSON.stringify({ type: 'hello', ticket }));
     });
@@ -86,6 +108,25 @@ describe('the realtime server', () => {
       type: 'error',
       code: 'unauthenticated',
     });
+  });
+
+  it('runs live lessons on their own path', async () => {
+    const { port, lessonTicket, lesson } = await start();
+    const message = await firstMessage(port, lessonTicket, origin, '/lesson');
+    expect(message).toMatchObject({ type: 'view', view: { role: 'host', pin: lesson.pin } });
+  });
+
+  it('does not open a lesson on the game path', async () => {
+    const { port, lessonTicket } = await start();
+    expect(await firstMessage(port, lessonTicket)).toEqual({
+      type: 'error',
+      code: 'unauthenticated',
+    });
+  });
+
+  it('refuses sockets on an unknown path', async () => {
+    const { port, ticket } = await start();
+    await expect(firstMessage(port, ticket, origin, '/other')).rejects.toThrow();
   });
 
   it('refuses connections from other sites', async () => {

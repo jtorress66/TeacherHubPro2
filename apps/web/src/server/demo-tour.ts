@@ -36,7 +36,7 @@ const chapters = [
   },
   {
     id: 'presentations',
-    steps: ['presentation', 'presentationActivity', 'presentationExport'],
+    steps: ['presentation', 'presentationActivity', 'presentationLive', 'presentationExport'],
     hero: 'presentation',
   },
   { id: 'prep', steps: ['prepStart', 'prepReview'], hero: 'prepReview' },
