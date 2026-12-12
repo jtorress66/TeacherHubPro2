@@ -7,7 +7,6 @@ import {
   liveModes,
   liveQuestions,
   ok,
-  pinFromSeed,
   playableModes,
   questionSecondsRange,
   type ClassId,
@@ -25,6 +24,7 @@ import type {
   Clock,
   GameRepository,
   IdGenerator,
+  LessonSessionRepository,
   LiveAnswerRepository,
   LivePlayerRepository,
   LiveSessionRepository,
@@ -34,6 +34,7 @@ import type {
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { findOwnGame } from '../games/game-access.ts';
+import { freePin } from './free-pin.ts';
 import { hostTicket } from './live-tickets.ts';
 
 export interface LiveSessionRef {
@@ -56,8 +57,6 @@ export async function findOwnLiveSession(
 const isKind = (value: string): value is LiveKind =>
   (liveKinds as readonly string[]).includes(value);
 
-const pinAttempts = 20;
-
 export interface StartLiveInput {
   readonly actor: User;
   readonly gameId: GameId;
@@ -78,6 +77,7 @@ export class StartLiveSession {
       readonly classes: ClassRepository;
       readonly gameModes: GameModeRegistry;
       readonly liveSessions: LiveSessionRepository;
+      readonly lessonSessions: LessonSessionRepository;
       readonly seeds: SeedSource;
       readonly clock: Clock;
       readonly ids: IdGenerator;
@@ -101,7 +101,7 @@ export class StartLiveSession {
       input.kind === 'live'
         ? (liveQuestions(game.value, mode, seed, this.deps.gameModes)?.length ?? 0)
         : game.value.content.items.length;
-    const pin = await this.freePin();
+    const pin = await freePin(this.deps);
     if (pin === null) return fail('storage_unavailable');
     const session = createLiveSession({
       id: this.deps.ids.next() as LiveSessionId,
@@ -120,15 +120,6 @@ export class StartLiveSession {
     if (!session.ok) return session;
     await this.deps.liveSessions.save(session.value);
     return session;
-  }
-
-  /** A PIN no open session is using. */
-  private async freePin(): Promise<string | null> {
-    for (let attempt = 0; attempt < pinAttempts; attempt += 1) {
-      const pin = pinFromSeed(this.deps.seeds.next());
-      if ((await this.deps.liveSessions.findOpenByPin(pin)) === null) return pin;
-    }
-    return null;
   }
 }
 

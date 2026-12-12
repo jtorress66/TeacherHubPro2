@@ -79,7 +79,10 @@ describe('migrations', () => {
       'leads',
       'learning_paths',
       'lesson_attempts',
+      'lesson_participants',
       'lesson_plans',
+      'lesson_responses',
+      'lesson_sessions',
       'live_answers',
       'live_players',
       'live_sessions',
@@ -144,6 +147,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0074_live_lessons',
           '0073_content_language',
           '0072_school_name_key',
           '0071_progress_reports',
@@ -299,10 +303,11 @@ describe('migrations', () => {
           '0071_progress_reports',
           '0072_school_name_key',
           '0073_content_language',
+          '0074_live_lessons',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(101);
+    expect(await tableNames()).toHaveLength(104);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

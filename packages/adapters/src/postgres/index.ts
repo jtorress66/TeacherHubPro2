@@ -62,6 +62,9 @@ import type {
   GameRepository,
   GamePlayRepository,
   LiveAnswerRepository,
+  LessonParticipantRepository,
+  LessonResponseRepository,
+  LessonSessionRepository,
   LivePlayerRepository,
   LiveSessionRepository,
   LearningPathRepository,
@@ -152,6 +155,11 @@ import {
   PostgresLivePlayerRepository,
   PostgresLiveSessionRepository,
 } from './repositories/postgres-live-repositories.ts';
+import {
+  PostgresLessonParticipantRepository,
+  PostgresLessonResponseRepository,
+  PostgresLessonSessionRepository,
+} from './repositories/postgres-lesson-repositories.ts';
 import {
   PostgresLearningPathRepository,
   PostgresLessonAttemptRepository,
@@ -315,6 +323,9 @@ export interface PostgresRepositories {
   readonly liveSessions: LiveSessionRepository;
   readonly livePlayers: LivePlayerRepository;
   readonly liveAnswers: LiveAnswerRepository;
+  readonly lessonSessions: LessonSessionRepository;
+  readonly lessonParticipants: LessonParticipantRepository;
+  readonly lessonResponses: LessonResponseRepository;
   readonly learningPaths: LearningPathRepository;
   readonly lessonAttempts: LessonAttemptRepository;
   readonly portalLinks: PortalLinkRepository;
@@ -416,6 +427,9 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     liveSessions: new PostgresLiveSessionRepository(db),
     livePlayers: new PostgresLivePlayerRepository(db),
     liveAnswers: new PostgresLiveAnswerRepository(db),
+    lessonSessions: new PostgresLessonSessionRepository(db),
+    lessonParticipants: new PostgresLessonParticipantRepository(db),
+    lessonResponses: new PostgresLessonResponseRepository(db),
     learningPaths: new PostgresLearningPathRepository(db),
     lessonAttempts: new PostgresLessonAttemptRepository(db),
     portalLinks: new PostgresPortalLinkRepository(db),

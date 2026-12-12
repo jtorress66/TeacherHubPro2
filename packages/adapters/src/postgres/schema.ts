@@ -613,6 +613,47 @@ export interface GamesTable {
   updated_at: Date;
 }
 
+export interface LessonSessionsTable {
+  id: string;
+  school_id: string;
+  teacher_id: string;
+  presentation_id: string | null;
+  class_id: string;
+  title: string;
+  theme: string;
+  language: string | null;
+  slides: Json;
+  pin: string;
+  status: string;
+  current: number;
+  locked: boolean;
+  show_results: boolean;
+  show_names: boolean;
+  created_at: Date;
+  ended_at: Date | null;
+}
+
+export interface LessonParticipantsTable {
+  id: string;
+  school_id: string;
+  session_id: string;
+  student_id: string;
+  first_name: string;
+  token_hash: string;
+  joined_at: Date;
+  removed_at: Date | null;
+}
+
+export interface LessonResponsesTable {
+  school_id: string;
+  session_id: string;
+  participant_id: string;
+  slide: number;
+  answer: Json;
+  hidden: boolean;
+  answered_at: Date;
+}
+
 export interface LiveSessionsTable {
   id: string;
   school_id: string;
@@ -1189,6 +1230,9 @@ export interface Database {
   live_sessions: LiveSessionsTable;
   live_players: LivePlayersTable;
   live_answers: LiveAnswersTable;
+  lesson_sessions: LessonSessionsTable;
+  lesson_participants: LessonParticipantsTable;
+  lesson_responses: LessonResponsesTable;
   learning_paths: LearningPathsTable;
   lesson_attempts: LessonAttemptsTable;
   portal_links: PortalLinksTable;

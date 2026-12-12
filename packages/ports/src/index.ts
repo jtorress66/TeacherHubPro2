@@ -64,6 +64,7 @@ export type * from './microsoft/teams.ts';
 export type * from './jobs/job-queue.ts';
 export type * from './repositories/scoped-repository.ts';
 export type * from './repositories/repositories.ts';
+export type * from './repositories/lesson-repositories.ts';
 export type * from './schools/school-names.ts';
 export type { SessionRepository } from './accounts/session-repository.ts';
 export type * from './accounts/password-credential-repository.ts';
