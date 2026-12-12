@@ -75,6 +75,7 @@ import {
   auditLogContract,
   gamePlayRepositoryContract,
   liveRepositoryContract,
+  lessonRepositoryContract,
   learningRepositoryContract,
   mailerContract,
   portalRepositoryContract,
@@ -483,6 +484,14 @@ withParents(parentsFor.games, () => {
     sessions: repos.liveSessions,
     players: repos.livePlayers,
     answers: repos.liveAnswers,
+  }));
+});
+
+withParents(parentsFor.lessons, () => {
+  lessonRepositoryContract('Postgres', () => ({
+    sessions: repos.lessonSessions,
+    participants: repos.lessonParticipants,
+    responses: repos.lessonResponses,
   }));
 });
 

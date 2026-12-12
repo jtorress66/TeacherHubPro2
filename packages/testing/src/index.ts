@@ -4,6 +4,8 @@ export { unwrap } from './unwrap.ts';
 export * from './fixtures.ts';
 
 export * from './fakes/repositories.ts';
+export * from './fakes/lessons.ts';
+export * from './contracts/lessons.contract.ts';
 export * from './fakes/admin.ts';
 export * from './fakes/marketing.ts';
 export * from './fakes/accounts.ts';

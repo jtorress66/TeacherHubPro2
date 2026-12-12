@@ -5,6 +5,7 @@ import type {
   ClassId,
   GameId,
   GradeCategoryId,
+  PresentationId,
   SchoolId,
   SemesterId,
   StudentId,
@@ -15,12 +16,14 @@ import {
   aGame,
   aGradeCategory,
   anAssignment,
+  aPresentation,
   aSchool,
   aSemester,
   aStudent,
   aUser,
 } from '@thp/testing';
 import { createDatabase, type Database } from '../../src/postgres/index.ts';
+import { presentationMapper } from '../../src/postgres/mappers/assistant-mappers.ts';
 import { gameMapper } from '../../src/postgres/mappers/game-mappers.ts';
 import {
   assignmentMapper,
@@ -93,6 +96,9 @@ const tables = [
   'portal_links',
   'lesson_attempts',
   'learning_paths',
+  'lesson_responses',
+  'lesson_participants',
+  'lesson_sessions',
   'live_answers',
   'live_players',
   'live_sessions',
@@ -204,6 +210,15 @@ const seeds = {
         ),
       )
       .execute(),
+  presentation: (db: Kysely<Database>) =>
+    db
+      .insertInto('presentations')
+      .values(
+        presentationMapper.toRow(
+          aPresentation({ id: 'presentation-1' as PresentationId, schoolId: schoolA }),
+        ),
+      )
+      .execute(),
   game: (db: Kysely<Database>) =>
     db
       .insertInto('games')
@@ -236,6 +251,8 @@ export const parentsFor = {
   attendance: ['schools', 'teacher', 'class', 'secondClass', 'students'],
   grading: ['schools', 'teacher', 'class', 'category', 'students', 'assignments'],
   games: ['schools', 'teacher', 'class', 'students', 'game'],
+  /** A roster and a presentation to show it live. */
+  lessons: ['schools', 'teacher', 'class', 'students', 'presentation'],
   /** Two teachers, two classes, and students in the first class. */
   ltiRosters: ['schools', 'teacher', 'secondTeacher', 'class', 'secondClass', 'students'],
 } as const satisfies Record<string, readonly Parent[]>;

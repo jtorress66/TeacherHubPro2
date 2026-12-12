@@ -416,6 +416,43 @@ export {
 } from './live/live-game.ts';
 export { GetLiveView, type LiveView, type LiveBoardRow } from './live/live-view.ts';
 export {
+  lessonHostTicket,
+  lessonStudentTicket,
+  readLessonTicket,
+  type LessonActor,
+} from './lessons/lesson-tickets.ts';
+export {
+  DeleteLessonSession,
+  findOwnLessonSession,
+  GetLessonResults,
+  ListLessonSessions,
+  OpenLessonHost,
+  StartLessonSession,
+  type LessonHost,
+  type LessonResults,
+  type LessonSessionRef,
+  type LessonSlideResults,
+} from './lessons/lesson-sessions.ts';
+export {
+  FindLessonByPin,
+  JoinLessonSession,
+  VerifyLessonTicket,
+  type LessonJoin,
+  type LessonLobby,
+} from './lessons/lesson-join.ts';
+export {
+  EndLesson,
+  GoToLessonSlide,
+  HideLessonResponse,
+  RemoveLessonParticipant,
+  SetLessonLock,
+  SetLessonNames,
+  SetLessonResults,
+  StartLesson,
+  SubmitLessonResponse,
+} from './lessons/lesson-commands.ts';
+export { GetLessonView, type LessonView } from './lessons/lesson-view.ts';
+export {
   ArchiveLearningPath,
   AssignLearningPath,
   DeleteLearningPath,
