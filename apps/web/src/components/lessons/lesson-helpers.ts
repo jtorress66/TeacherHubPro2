@@ -47,3 +47,13 @@ export function wordScale(count: number, most: number): number {
   if (most <= 1) return 2.5;
   return Math.round((1 + ((count - 1) / (most - 1)) * 1.5) * 100) / 100;
 }
+
+const typingTags = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
+
+/** Which way a key moves the live lesson: 1 forward, -1 back, 0 not at all (or while typing). */
+export function slideStep(key: string, targetTag: string): -1 | 0 | 1 {
+  if (typingTags.has(targetTag)) return 0;
+  if (key === 'ArrowRight' || key === 'PageDown') return 1;
+  if (key === 'ArrowLeft' || key === 'PageUp') return -1;
+  return 0;
+}

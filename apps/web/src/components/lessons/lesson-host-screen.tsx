@@ -1,8 +1,10 @@
 'use client';
 
+import { useEffect } from 'react';
 import type { LessonView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { useRealtimeSocket } from '../live/use-live-socket.ts';
+import { slideStep } from './lesson-helpers.ts';
 import { SlideView } from '../slide-view.tsx';
 import { LessonResults } from './lesson-results.tsx';
 
@@ -72,6 +74,26 @@ export function LessonHostScreen(props: {
     '/lesson',
     props.ticket,
   );
+  const live = view?.status === 'live';
+  const current = view?.current ?? 0;
+  const slideCount = view?.slideCount ?? 0;
+
+  useEffect(() => {
+    if (!live) return;
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target instanceof HTMLElement ? event.target.tagName : '';
+      const step = slideStep(event.key, target);
+      const next = current + step;
+      if (step === 0 || next < 0 || next >= slideCount) return;
+      event.preventDefault();
+      send({ type: 'go', slide: next });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [live, current, slideCount, send]);
+
   if (view === null) {
     return <p role="status">{t(state === 'closed' ? 'live.reconnecting' : 'live.connecting')}</p>;
   }
@@ -90,7 +112,7 @@ export function LessonHostScreen(props: {
   const end = (
     <button
       type="button"
-      className="button quiet"
+      className="button secondary"
       onClick={() => {
         send({ type: 'end' });
       }}
@@ -115,6 +137,7 @@ export function LessonHostScreen(props: {
               {view.pin}
             </p>
           </div>
+          <p className="notice">{t('lessons.lobbyHow', { url: props.joinUrl })}</p>
           <p role="status">
             {view.joined === 0 ? t('live.waiting') : t('lessons.joined', { count: view.joined })}
           </p>
@@ -137,16 +160,67 @@ export function LessonHostScreen(props: {
 
       {view.status === 'live' ? (
         <>
-          <div className="lesson-topbar">
-            <span className="chip" data-testid="lesson-pin">
-              {t('lessons.pinChip', { pin: view.pin ?? '' })}
-            </span>
-            <span className="chip">{t('lessons.joined', { count: view.joined })}</span>
-            {activity !== null ? (
-              <span className="chip" role="status">
-                {t('lessons.answered', { answered: view.answered, total: view.joined })}
+          <div className="lesson-bar">
+            <div className="lesson-bar-row">
+              <button
+                type="button"
+                className="button secondary"
+                disabled={view.current === 0}
+                onClick={() => {
+                  send({ type: 'go', slide: view.current - 1 });
+                }}
+              >
+                {t('presentations.previous')}
+              </button>
+              <span className="lesson-position" aria-live="polite">
+                {t('presentations.position', { number: view.current + 1, total: view.slideCount })}
               </span>
-            ) : null}
+              <button
+                type="button"
+                className="button"
+                disabled={last}
+                onClick={() => {
+                  send({ type: 'go', slide: view.current + 1 });
+                }}
+              >
+                {t('presentations.next')}
+              </button>
+              <span className="chip" data-testid="lesson-pin">
+                {t('lessons.pinChip', { pin: view.pin ?? '' })}
+              </span>
+              <span className="chip">{t('lessons.joined', { count: view.joined })}</span>
+              {end}
+            </div>
+            <div className="lesson-bar-row">
+              {activity !== null ? (
+                <>
+                  <span className="badge">{t('lessons.questionSlide')}</span>
+                  <span className="chip" role="status">
+                    {t('lessons.answered', { answered: view.answered, total: view.joined })}
+                  </span>
+                  <Toggle
+                    on={view.locked}
+                    onLabel={t('lessons.unlock')}
+                    offLabel={t('lessons.lock')}
+                    onClick={() => {
+                      send({ type: 'lock', locked: !view.locked });
+                    }}
+                  />
+                  <Toggle
+                    on={view.showResults}
+                    onLabel={t('lessons.hideResults')}
+                    offLabel={t('lessons.showResults')}
+                    onClick={() => {
+                      send({ type: 'results', shown: !view.showResults });
+                    }}
+                  />
+                </>
+              ) : (
+                <span className="muted">{t('lessons.regularSlide')}</span>
+              )}
+              {names}
+            </div>
+            <p className="muted small">{t('lessons.keysHint')}</p>
           </div>
           <SlideView
             key={view.current}
@@ -166,53 +240,6 @@ export function LessonHostScreen(props: {
               }}
             />
           ) : null}
-          <div className="presenter-controls lesson-controls">
-            <button
-              type="button"
-              className="button secondary"
-              disabled={view.current === 0}
-              onClick={() => {
-                send({ type: 'go', slide: view.current - 1 });
-              }}
-            >
-              {t('presentations.previous')}
-            </button>
-            <span aria-live="polite">
-              {t('presentations.position', { number: view.current + 1, total: view.slideCount })}
-            </span>
-            <button
-              type="button"
-              className="button secondary"
-              disabled={last}
-              onClick={() => {
-                send({ type: 'go', slide: view.current + 1 });
-              }}
-            >
-              {t('presentations.next')}
-            </button>
-            {activity !== null ? (
-              <>
-                <Toggle
-                  on={view.locked}
-                  onLabel={t('lessons.unlock')}
-                  offLabel={t('lessons.lock')}
-                  onClick={() => {
-                    send({ type: 'lock', locked: !view.locked });
-                  }}
-                />
-                <Toggle
-                  on={view.showResults}
-                  onLabel={t('lessons.hideResults')}
-                  offLabel={t('lessons.showResults')}
-                  onClick={() => {
-                    send({ type: 'results', shown: !view.showResults });
-                  }}
-                />
-              </>
-            ) : null}
-            {names}
-            {end}
-          </div>
           <People locale={props.locale} view={view} send={send} />
         </>
       ) : null}

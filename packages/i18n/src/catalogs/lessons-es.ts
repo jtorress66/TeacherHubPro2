@@ -47,7 +47,8 @@ export const lessonsEs = {
     answer: 'Respuesta',
     hiddenTag: 'Oculta para la clase',
     waiting: '¡Ya entraste! Esperando a que tu maestro empiece…',
-    lookUp: 'Mira la pantalla principal.',
+    lookUp:
+      'Sigue la clase en la pantalla principal. Cuando aparezca una pregunta, la responderás aquí mismo.',
     yourAnswer: 'Tu respuesta',
     yourWord: 'Tu palabra',
     send: 'Enviar',
@@ -60,5 +61,27 @@ export const lessonsEs = {
     notSent: 'Tu respuesta no se envió. Revísala e inténtalo de nuevo.',
     removed: 'Tu maestro te sacó de esta clase.',
     ended: '¡La clase terminó! Gracias por participar.',
+    howTitle: 'Cómo funciona',
+    step1: 'Pulsa Presentar en vivo. Aparecerá un PIN en tu pantalla.',
+    step2:
+      'Los estudiantes abren {url} en un teléfono o una computadora, escriben el PIN y tocan su nombre.',
+    step3:
+      'Pulsa Empezar la clase y luego Siguiente para avanzar por las diapositivas. En las diapositivas de pregunta, los estudiantes responden en su propio dispositivo.',
+    questionCount: 'Diapositivas de pregunta en esta presentación: {count}',
+    noQuestions:
+      'Esta presentación aún no tiene diapositivas de pregunta, así que los estudiantes solo pueden seguirla. Para añadir una, abre una diapositiva en el editor de abajo y elige una actividad (encuesta, nube de palabras, comprobación rápida…).',
+    addQuestion: 'Añadir una diapositiva de pregunta',
+    lobbyHow:
+      'Estudiantes: abran {url}, escriban este PIN y toquen su nombre. Cuando todos hayan entrado, pulsa Empezar la clase.',
+    questionSlide: 'Diapositiva de pregunta: los estudiantes responden en sus dispositivos.',
+    regularSlide: 'Diapositiva normal: los estudiantes la siguen en la pantalla principal.',
+    keysHint: 'Consejo: las teclas ← y → también cambian de diapositiva.',
+    yourTurn: '¡Te toca!',
+    how_poll: 'Toca la respuesta que elijas.',
+    how_quick_check: 'Toca la respuesta que creas correcta.',
+    how_self_check: '¿Qué tan bien lo entiendes? Toca una opción.',
+    how_word_cloud: 'Escribe una palabra o una frase corta en el cuadro y pulsa Enviar.',
+    how_open_answer: 'Escribe tu respuesta en el cuadro y pulsa Enviar.',
+    how_draw: 'Dibuja en el cuadro blanco con el dedo o el mouse y pulsa Enviar.',
   },
 };

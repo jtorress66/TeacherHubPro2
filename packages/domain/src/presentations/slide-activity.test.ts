@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { PresentationId, SchoolId, UserId } from '../shared/ids.ts';
 import { toGoogleSlides } from './google-slides.ts';
-import { blankSlide, createPresentation, slidesFromJson, type SlideInput } from './presentation.ts';
+import {
+  blankSlide,
+  createPresentation,
+  slidesFromJson,
+  type Slide,
+  type SlideInput,
+} from './presentation.ts';
 import {
   activityKinds,
+  activitySlideCount,
   checkActivity,
   maxActivityOptions,
   startActivity,
@@ -202,5 +209,26 @@ describe('presentations with activity slides', () => {
       },
     ];
     expect(slidesFromJson(saved)[0]?.activity).toBeNull();
+  });
+});
+
+describe('counting a presentation’s question slides', () => {
+  const slide = (activity: Slide['activity']): Slide => ({
+    ...blankSlide('content', 'Slide'),
+    activity,
+  });
+
+  it('counts only the slides students answer on', () => {
+    expect(
+      activitySlideCount([
+        slide(null),
+        slide({ kind: 'word_cloud', prompt: 'Winter?' }),
+        slide({ kind: 'poll', prompt: 'Pick', options: ['A', 'B'] }),
+      ]),
+    ).toBe(2);
+  });
+
+  it('finds none in a presentation made only of plain slides', () => {
+    expect(activitySlideCount([slide(null), slide(null)])).toBe(0);
   });
 });

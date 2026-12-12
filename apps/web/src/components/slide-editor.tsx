@@ -54,7 +54,12 @@ export function SlideEditor(props: {
   const lang = props.presentation.language ?? undefined;
 
   return (
-    <form action={action} className="slide-editor stack" aria-label={t('presentations.edit')}>
+    <form
+      id="slide-editor"
+      action={action}
+      className="slide-editor stack"
+      aria-label={t('presentations.edit')}
+    >
       <Hidden
         values={{
           locale: props.locale,

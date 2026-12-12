@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { maxDrawingPoints, maxDrawingStrokes } from '@thp/domain';
-import { addPoint, percentOf, startStroke, strokePoints, wordScale } from './lesson-helpers.ts';
+import {
+  addPoint,
+  percentOf,
+  slideStep,
+  startStroke,
+  strokePoints,
+  wordScale,
+} from './lesson-helpers.ts';
 
 describe('drawing strokes', () => {
   it('lists a stroke’s points for an SVG line', () => {
@@ -48,5 +55,27 @@ describe('results', () => {
     expect(wordScale(5, 5)).toBe(2.5);
     expect(wordScale(1, 5)).toBe(1);
     expect(wordScale(1, 1)).toBe(2.5);
+  });
+});
+
+describe('changing slides from the keyboard', () => {
+  it('moves forward with the right arrow or Page Down', () => {
+    expect(slideStep('ArrowRight', 'BODY')).toBe(1);
+    expect(slideStep('PageDown', 'BODY')).toBe(1);
+  });
+
+  it('moves back with the left arrow or Page Up', () => {
+    expect(slideStep('ArrowLeft', 'BODY')).toBe(-1);
+    expect(slideStep('PageUp', 'BODY')).toBe(-1);
+  });
+
+  it('ignores other keys', () => {
+    expect(slideStep('Enter', 'BODY')).toBe(0);
+  });
+
+  it('leaves the arrows alone while the teacher is typing in a box', () => {
+    expect(slideStep('ArrowRight', 'INPUT')).toBe(0);
+    expect(slideStep('ArrowLeft', 'TEXTAREA')).toBe(0);
+    expect(slideStep('ArrowLeft', 'SELECT')).toBe(0);
   });
 });

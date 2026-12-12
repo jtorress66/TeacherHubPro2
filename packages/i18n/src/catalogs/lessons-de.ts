@@ -48,7 +48,7 @@ export const lessonsDe = {
     answer: 'Antwort',
     hiddenTag: 'Für die Klasse ausgeblendet',
     waiting: 'Du bist dabei! Warte, bis deine Lehrkraft startet…',
-    lookUp: 'Schau auf den Hauptbildschirm.',
+    lookUp: 'Schau auf den Hauptbildschirm. Wenn eine Frage erscheint, antwortest du genau hier.',
     yourAnswer: 'Deine Antwort',
     yourWord: 'Dein Wort',
     send: 'Senden',
@@ -61,5 +61,28 @@ export const lessonsDe = {
     notSent: 'Deine Antwort wurde nicht gesendet. Prüfe sie und versuche es noch einmal.',
     removed: 'Deine Lehrkraft hat dich aus diesem Unterricht genommen.',
     ended: 'Der Unterricht ist vorbei. Danke fürs Mitmachen!',
+    howTitle: 'So funktioniert es',
+    step1: 'Klicken Sie auf Live präsentieren. Eine PIN erscheint auf Ihrem Bildschirm.',
+    step2:
+      'Die Schüler öffnen {url} auf einem Handy oder Computer, geben die PIN ein und tippen auf ihren Namen.',
+    step3:
+      'Klicken Sie auf Unterricht starten und dann auf Weiter, um durch die Folien zu gehen. Auf Fragefolien antworten die Schüler auf ihrem eigenen Gerät.',
+    questionCount: 'Fragefolien in dieser Präsentation: {count}',
+    noQuestions:
+      'Diese Präsentation hat noch keine Fragefolien, daher können die Schüler nur mitverfolgen. Um eine hinzuzufügen, öffnen Sie unten im Editor eine Folie und wählen Sie eine Aktivität (Umfrage, Wortwolke, Schnelltest…).',
+    addQuestion: 'Fragefolie hinzufügen',
+    lobbyHow:
+      'Schüler: Öffnet {url}, gebt diese PIN ein und tippt auf euren Namen. Wenn alle da sind, klicken Sie auf Unterricht starten.',
+    questionSlide: 'Fragefolie: Die Schüler antworten auf ihren Geräten.',
+    regularSlide: 'Normale Folie: Die Schüler verfolgen sie auf dem Hauptbildschirm.',
+    keysHint: 'Tipp: Mit den Tasten ← und → wechseln Sie ebenfalls die Folie.',
+    yourTurn: 'Du bist dran!',
+    how_poll: 'Tippe auf die Antwort, die du wählst.',
+    how_quick_check: 'Tippe auf die Antwort, die du für richtig hältst.',
+    how_self_check: 'Wie gut verstehst du das? Tippe auf eine Antwort.',
+    how_word_cloud:
+      'Schreib ein Wort oder einen kurzen Ausdruck ins Feld und tippe dann auf Senden.',
+    how_open_answer: 'Schreib deine Antwort ins Feld und tippe dann auf Senden.',
+    how_draw: 'Zeichne mit dem Finger oder der Maus in das weiße Feld und tippe dann auf Senden.',
   },
 };
