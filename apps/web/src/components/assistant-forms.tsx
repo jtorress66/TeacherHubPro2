@@ -236,6 +236,14 @@ export function PresentationRequestForm({ locale }: { readonly locale: Locale })
         <ThemeSelect locale={locale} sent={sent} />
         <LanguageSelect locale={locale} sent={sent} />
       </div>
+      <label className="checkbox">
+        <input
+          type="checkbox"
+          name="interactive"
+          defaultChecked={sent.checked('interactive', true)}
+        />{' '}
+        {t('presentations.interactive')}
+      </label>
       <Submit label={t('presentations.draftSubmit')} />
     </form>
   );

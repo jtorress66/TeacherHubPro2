@@ -19,7 +19,12 @@ describe('scorePresentation', () => {
       slides: [
         { layout: 'title', title: 'Volcanoes', subtitle: 'The mountains of fire and the people' },
         { layout: 'content', title: 'How they form', content: 'The magma rises to the top.' },
-        { layout: 'quote', title: 'Remember', content: 'Lava is magma with the air.' },
+        {
+          layout: 'quote',
+          title: 'Remember',
+          content: 'Lava is magma with the air.',
+          activity: { kind: 'self_check', prompt: 'How well do you understand volcanoes?' },
+        },
       ],
     });
     expect(scorePresentation(request, draft)).toEqual({
@@ -27,6 +32,7 @@ describe('scorePresentation', () => {
       language: 1,
       slideCount: 1,
       titles: 1,
+      activities: 1,
     });
   });
 
@@ -36,7 +42,30 @@ describe('scorePresentation', () => {
       language: 0,
       slideCount: 0,
       titles: 0,
+      activities: 0,
     });
+  });
+
+  it('expects activity slides only when the teacher asked for them', () => {
+    const plain = aPresentationDraft({
+      slides: [
+        { layout: 'title', title: 'Volcanoes' },
+        { layout: 'content', title: 'How they form', content: 'The magma rises to the top.' },
+        { layout: 'content', title: 'Remember', content: 'Lava is magma with the air.' },
+      ],
+    });
+    expect(scorePresentation(request, plain).activities).toBe(0);
+    const off = unwrap(
+      createPresentationRequest({
+        topic: 'Volcanoes',
+        subject: 'science',
+        grade: '5',
+        slideCount: 3,
+        language: 'en',
+        interactive: false,
+      }),
+    );
+    expect(scorePresentation(off, plain).activities).toBe(1);
   });
 
   it('notices a wrong slide count and untitled slides', () => {
@@ -47,6 +76,12 @@ describe('scorePresentation', () => {
       ],
     });
     expect(scorePresentation(request, draft)).toMatchObject({ slideCount: 0, titles: 0 });
-    expect(presentationMetrics).toEqual(['structure', 'language', 'slideCount', 'titles']);
+    expect(presentationMetrics).toEqual([
+      'structure',
+      'language',
+      'slideCount',
+      'titles',
+      'activities',
+    ]);
   });
 });

@@ -38,7 +38,12 @@ export default async function PrintPresentationPage(props: Props) {
       </p>
       {presentation.slides.map((slide, index) => (
         <section key={index} className="print-slide">
-          <SlideView slide={slide} theme={presentation.theme} lang={presentation.language} />
+          <SlideView
+            locale={locale}
+            slide={slide}
+            theme={presentation.theme}
+            lang={presentation.language}
+          />
         </section>
       ))}
     </article>

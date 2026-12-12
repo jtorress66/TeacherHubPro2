@@ -122,6 +122,8 @@ describe('the local stand-in replies', () => {
     const draft = unwrap(await new PresentationWriter(local()).draft(request));
     expect(draft.slides).toHaveLength(4);
     expect(draft.slides[0]?.layout).toBe('title');
+    // Activity slides are on by default: the last slide is a quick check.
+    expect(draft.slides[3]?.activity).toMatchObject({ kind: 'quick_check', answer: 0 });
   });
 
   it('drafts a rubric with the criteria and levels asked for', async () => {

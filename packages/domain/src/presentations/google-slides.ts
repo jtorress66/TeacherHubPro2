@@ -1,4 +1,5 @@
 import type { Presentation, PresentationTheme, Slide } from './presentation.ts';
+import { withActivityText } from './slide-activity.ts';
 
 /** A solid background and a text colour per theme, from the app's own slide themes. */
 export const slideThemeColours: Readonly<
@@ -65,5 +66,5 @@ function googleSlide(slide: Slide): GoogleSlide {
 export const toGoogleSlides = (presentation: Presentation): GoogleDeck => ({
   name: presentation.name,
   colours: slideThemeColours[presentation.theme],
-  slides: presentation.slides.map(googleSlide),
+  slides: presentation.slides.map((slide) => googleSlide(withActivityText(slide))),
 });

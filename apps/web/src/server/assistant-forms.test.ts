@@ -77,6 +77,7 @@ describe('parsePresentationRequestForm', () => {
           ['grade', '5'],
           ['slideCount', '6'],
           ['theme', 'forest'],
+          ['interactive', 'on'],
         ]),
       ),
     ).toEqual({
@@ -88,8 +89,21 @@ describe('parsePresentationRequestForm', () => {
         slideCount: 6,
         theme: 'forest',
         language: 'es',
+        interactive: true,
       },
     });
+  });
+
+  it('leaves activity slides out when the box is unticked', () => {
+    const parsed = parsePresentationRequestForm(
+      form([
+        ['locale', 'en'],
+        ['topic', 'Volcanoes'],
+        ['subject', 'science'],
+        ['grade', '5'],
+      ]),
+    );
+    expect(parsed.input.interactive).toBe(false);
   });
 });
 
@@ -101,6 +115,19 @@ describe('parseSlides', () => {
     expect(parseSlides(json)).toEqual([
       { layout: 'content', title: 'Roots', bullets: ['a', 'b'], emoji: '🌱' },
     ]);
+  });
+
+  it('keeps a slide’s activity, and a cleared one', () => {
+    const activity = { kind: 'quick_check', prompt: '2 + 2?', options: ['3', '4'], answer: 1 };
+    const json = JSON.stringify([
+      { layout: 'content', title: 'Check', activity },
+      { layout: 'content', title: 'Plain', activity: null },
+    ]);
+    expect(parseSlides(json)).toEqual([
+      { layout: 'content', title: 'Check', activity },
+      { layout: 'content', title: 'Plain', activity: null },
+    ]);
+    expect(parseSlides('[{"layout":"content","activity":{"prompt":"no kind"}}]')).toBeNull();
   });
 
   it('returns null for anything that is not a list of slides', () => {

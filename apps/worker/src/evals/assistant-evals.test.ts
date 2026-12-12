@@ -73,7 +73,7 @@ describe('assistant evals', () => {
 });
 
 describe('presentation evals', () => {
-  const thresholds = { structure: 1, language: 1, slideCount: 1, titles: 1 };
+  const thresholds = { structure: 1, language: 1, slideCount: 1, titles: 1, activities: 1 };
 
   it('has valid cases in several languages and scores the local stand-in', async () => {
     expect(presentationCases.length).toBeGreaterThanOrEqual(4);
@@ -82,7 +82,13 @@ describe('presentation evals', () => {
       thresholds,
       presentationCases.filter((c) => c.language === 'en'),
     );
-    expect(report.average).toEqual({ structure: 1, language: 1, slideCount: 1, titles: 1 });
+    expect(report.average).toEqual({
+      structure: 1,
+      language: 1,
+      slideCount: 1,
+      titles: 1,
+      activities: 1,
+    });
   });
 
   it('reports why a case failed, and refuses an invalid case', async () => {

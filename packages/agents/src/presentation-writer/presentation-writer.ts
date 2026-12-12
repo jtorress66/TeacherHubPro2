@@ -1,5 +1,8 @@
 import {
+  activityKinds,
+  maxActivityOptions,
   maxBullets,
+  minActivityOptions,
   slideLayouts,
   type PresentationDraft,
   type PresentationRequest,
@@ -21,17 +24,47 @@ Rules:
 - Use simple words that fit the grade, one idea per slide, and short bullets.
 - Never invent statistics, dates, quotes attributed to real people, or facts about students.`;
 
-const shape = (count: number) => `{
+const activityShape = `,
+    "activity": (only on activity slides) {
+      "kind": one of ${activityKinds.join(', ')},
+      "prompt": string (the question students answer, at most 300 characters),
+      "options": [string] (poll and quick_check only: ${String(minActivityOptions)} to ${String(maxActivityOptions)} short choices),
+      "answer": number (quick_check only: the position of the right choice in "options", from 0)
+    }`;
+
+const shape = (request: PresentationRequest) => `{
   "title": string (the presentation's title, at most 120 characters),
-  "slides": [exactly ${String(count)} objects: {
+  "slides": [exactly ${String(request.slideCount)} objects: {
     "layout": one of ${slideLayouts.join(', ')},
     "title": string (at most 200 characters),
     "subtitle": string (optional, at most 200 characters),
     "content": string (optional, at most 2000 characters),
     "bullets": [string] (at most ${String(maxBullets)}, each at most 200 characters),
-    "emoji": one emoji that fits the slide
+    "emoji": one emoji that fits the slide${request.interactive ? activityShape : ''}
   }]
 }`;
+
+/** Activity slides asked for: one in a short deck, two from five slides up. */
+export const activitySlidesFor = (slideCount: number): number => (slideCount >= 5 ? 2 : 1);
+
+function activityRules(request: PresentationRequest): string {
+  if (!request.interactive) {
+    return [
+      'End with a slide that checks understanding (questions or a short activity).',
+      'No activity slides: leave out "activity".',
+    ].join('\n');
+  }
+  const count = activitySlidesFor(request.slideCount);
+  const which =
+    count === 2
+      ? 'one warm-up near the start (a poll or a word_cloud) and one check at the end'
+      : 'one check at the end';
+  return [
+    `Make exactly ${String(count)} activity slide${count === 1 ? '' : 's'}, which students answer on their own devices when the teacher presents live: ${which}.`,
+    'The check at the end is a quick_check with its right answer, a self_check, or an open_answer.',
+    'An activity slide uses the "content" layout; its title introduces the activity and "activity.prompt" is the question.',
+  ].join('\n');
+}
 
 function prompt(request: PresentationRequest): string {
   return [
@@ -44,10 +77,10 @@ function prompt(request: PresentationRequest): string {
     ].join('\n'),
     [
       'The first slide uses the "title" layout. Then teach the topic step by step,',
-      'use "two_column" for comparisons and "quote" for one key idea to remember,',
-      'and end with a slide that checks understanding (questions or a short activity).',
+      'use "two_column" for comparisons and "quote" for one key idea to remember.',
     ].join('\n'),
-    `Reply with JSON in this shape:\n${shape(request.slideCount)}`,
+    activityRules(request),
+    `Reply with JSON in this shape:\n${shape(request)}`,
   ].join('\n\n');
 }
 

@@ -116,6 +116,7 @@ export * from './assistant/generation.ts';
 export * from './assistant/sources.ts';
 export * from './presentations/presentation.ts';
 export * from './presentations/presentation-request.ts';
+export * from './presentations/slide-activity.ts';
 export * from './rubrics/rubric.ts';
 export * from './rubrics/rubric-request.ts';
 export * from './substitutes/sub-packet.ts';

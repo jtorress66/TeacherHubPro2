@@ -4,6 +4,7 @@ import {
   type ClassId,
   type ContentRequestInput,
   type PresentationRequestInput,
+  type ActivityInput,
   type SlideInput,
   type SubPacketInput,
 } from '@thp/domain';
@@ -78,7 +79,26 @@ export function parsePresentationRequestForm(data: FormData): {
       ...numberField(data, 'slideCount'),
       ...(theme === '' ? {} : { theme }),
       language: languageOf(data, locale),
+      interactive: data.get('interactive') === 'on',
     },
+  };
+}
+
+const activityShape = z.object({
+  kind: z.string(),
+  prompt: z.string().nullish(),
+  options: z.array(z.string()).optional(),
+  answer: z.number().nullish(),
+});
+
+/** An activity with the fields that were left out removed. */
+function activityInput(activity: z.infer<typeof activityShape>): ActivityInput {
+  const { kind, prompt, options, answer } = activity;
+  return {
+    kind,
+    ...(prompt === undefined ? {} : { prompt }),
+    ...(options === undefined ? {} : { options }),
+    ...(answer === undefined ? {} : { answer }),
   };
 }
 
@@ -91,12 +111,13 @@ const slideShape = z.array(
     emoji: z.string().nullish(),
     bullets: z.array(z.string()).optional(),
     transition: z.string().optional(),
+    activity: activityShape.nullish(),
   }),
 );
 
 /** A slide with the fields that were left out removed (the types allow no explicit undefined). */
 function withoutBlanks(slide: z.infer<typeof slideShape>[number]): SlideInput {
-  const { layout, title, subtitle, content, emoji, bullets, transition } = slide;
+  const { layout, title, subtitle, content, emoji, bullets, transition, activity } = slide;
   return {
     layout,
     ...(title === undefined ? {} : { title }),
@@ -105,6 +126,9 @@ function withoutBlanks(slide: z.infer<typeof slideShape>[number]): SlideInput {
     ...(emoji === undefined ? {} : { emoji }),
     ...(bullets === undefined ? {} : { bullets }),
     ...(transition === undefined ? {} : { transition }),
+    ...(activity === undefined
+      ? {}
+      : { activity: activity === null ? null : activityInput(activity) }),
   };
 }
 

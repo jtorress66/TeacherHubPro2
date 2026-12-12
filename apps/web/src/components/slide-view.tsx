@@ -1,8 +1,9 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
-import type { PresentationTheme, Slide } from '@thp/domain';
-import { fitScale, slideLook } from '../server/slide-view.ts';
+import type { PresentationTheme, Slide, SlideActivity } from '@thp/domain';
+import { createTranslator, type Locale } from '@thp/i18n';
+import { activityChoices, fitScale, slideLook } from '../server/slide-view.ts';
 
 /** Shrinks the slide's text just enough to fit its card, again whenever the card is resized. */
 function useFitText(slide: Slide) {
@@ -29,8 +30,31 @@ function useFitText(slide: Slide) {
   return frame;
 }
 
+/** A slide's activity as the class sees it: the kind, the question and the choices (no answer). */
+function ActivityCard(props: { readonly locale: Locale; readonly activity: SlideActivity }) {
+  const t = createTranslator(props.locale);
+  const choices = activityChoices(props.activity);
+  return (
+    <div className="slide-activity-card">
+      <p className="slide-activity-kind" lang={props.locale}>
+        {t(`presentations.activity_${props.activity.kind}`)}
+      </p>
+      <p className="slide-activity-prompt">{props.activity.prompt}</p>
+      {choices.length === 0 ? null : (
+        <ul className="slide-activity-choices">
+          {choices.map((choice, index) => (
+            <li key={index}>{choice}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 /** One slide as students see it; the same view serves the editor preview, present mode and print. */
 export function SlideView(props: {
+  /** The page's language, for the activity's label. */
+  readonly locale: Locale;
   readonly slide: Slide;
   readonly theme: PresentationTheme;
   readonly animate?: boolean;
@@ -76,6 +100,9 @@ export function SlideView(props: {
                   </ul>
                 ))}
               </div>
+            )}
+            {slide.activity === null ? null : (
+              <ActivityCard locale={props.locale} activity={slide.activity} />
             )}
           </div>
           {look.picture === 'end' ? picture : null}

@@ -34,6 +34,12 @@ describe('slideSpeech', () => {
       }),
     ).toBe('Plants\n\nParts\n\nEvery plant has parts.\n\nRoots\nStem');
     expect(slideSpeech(blankSlide('title'))).toBe('');
+    expect(
+      slideSpeech({
+        ...blankSlide('content', 'Check'),
+        activity: { kind: 'poll', prompt: 'Best season?', options: ['Summer', 'Winter'] },
+      }),
+    ).toBe('Check\n\nBest season?\n\nA. Summer\nB. Winter');
   });
 });
 

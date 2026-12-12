@@ -54,6 +54,7 @@ describe('createPresentation', () => {
           emoji: '🌱',
           bullets: [],
           transition: 'fade',
+          activity: null,
         },
         {
           layout: 'content',
@@ -63,6 +64,7 @@ describe('createPresentation', () => {
           emoji: '🌱',
           bullets: ['Roots', 'Stem', 'Leaves'],
           transition: 'fade',
+          activity: null,
         },
       ],
       createdAt: now,
@@ -171,6 +173,7 @@ describe('slide helpers', () => {
       emoji: '',
       bullets: [],
       transition: 'fade',
+      activity: null,
     });
   });
 
@@ -213,8 +216,24 @@ describe('createPresentationRequest', () => {
         slideCount: 6,
         theme: 'ocean',
         language: 'es',
+        interactive: true,
       },
     });
+  });
+
+  it('adds activity slides unless the teacher turns them off', () => {
+    const request = (interactive?: boolean) =>
+      createPresentationRequest({
+        topic: 'Volcanoes',
+        subject: 'science',
+        grade: '5',
+        language: 'en',
+        ...(interactive === undefined ? {} : { interactive }),
+      });
+    const off = request(false);
+    expect(off.ok && off.value.interactive).toBe(false);
+    const on = request(true);
+    expect(on.ok && on.value.interactive).toBe(true);
   });
 
   it.each([

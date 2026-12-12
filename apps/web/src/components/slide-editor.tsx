@@ -15,6 +15,7 @@ import {
   type Slide,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { ActivityFields } from './activity-fields.tsx';
 import { savePresentationAction, type AssistantFormState } from '../app/_lib/assistant-actions.ts';
 import { bulletLines, bulletsText, slideSpeech } from '../server/slide-view.ts';
 import { FormAlert, Submit } from './forms.tsx';
@@ -268,10 +269,19 @@ export function SlideEditor(props: {
               }}
             />
           </div>
+          <ActivityFields
+            locale={props.locale}
+            slideIndex={index}
+            activity={slide.activity}
+            lang={lang}
+            onChange={(activity) => {
+              change({ activity });
+            }}
+          />
         </fieldset>
 
         <div className="slide-preview" aria-label={t('presentations.preview')}>
-          <SlideView slide={slide} theme={theme} lang={lang} />
+          <SlideView locale={props.locale} slide={slide} theme={theme} lang={lang} />
         </div>
       </div>
       <Submit label={t('presentations.save')} />

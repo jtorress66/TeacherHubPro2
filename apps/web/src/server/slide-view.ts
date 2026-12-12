@@ -1,4 +1,4 @@
-import type { Slide, SlideLayout } from '@thp/domain';
+import { lettered, type Slide, type SlideActivity, type SlideLayout } from '@thp/domain';
 
 /** How a layout arranges a slide: where the picture goes and how the points are split. */
 export interface SlideLook {
@@ -50,8 +50,19 @@ export const bulletLines = (text: string): string[] =>
 
 export const bulletsText = (bullets: readonly string[]): string => bullets.join('\n');
 
-/** What Listen reads for a slide: its words in order, without the emoji. */
+/** An activity's choices as shown on the slide ("A. …"); none for an activity without choices. */
+export const activityChoices = (activity: SlideActivity | null): string[] =>
+  activity !== null && 'options' in activity ? lettered(activity.options) : [];
+
+/** What Listen reads for a slide: its words in order, then its activity, without the emoji. */
 export const slideSpeech = (slide: Slide): string =>
-  [slide.title, slide.subtitle, slide.content, slide.bullets.join('\n')]
+  [
+    slide.title,
+    slide.subtitle,
+    slide.content,
+    slide.bullets.join('\n'),
+    slide.activity?.prompt ?? null,
+    activityChoices(slide.activity).join('\n'),
+  ]
     .filter((part): part is string => Boolean(part?.trim()))
     .join('\n\n');

@@ -983,6 +983,38 @@ details[open] > summary {
   overflow-wrap: anywhere;
 }
 
+/* An activity on a slide: a card the class answers when the teacher presents live. */
+.slide-activity-card {
+  border: 0.12em solid currentColor;
+  border-radius: 0.6em;
+  padding: 0.6em 0.9em;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.slide-activity-kind {
+  margin: 0;
+  font-size: 0.8em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.slide-activity-prompt {
+  margin: 0.2em 0 0;
+  font-size: 1.2em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.slide-activity-choices {
+  list-style: none;
+  margin: 0.4em 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8em, 1fr));
+  gap: 0.3em 1em;
+}
+
 .slide.layout-title,
 .slide.layout-quote {
   text-align: center;

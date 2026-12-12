@@ -187,6 +187,11 @@ export const demoEs: DemoMessages = {
         text: 'Indique un tema y el número de diapositivas, elija un tema visual y edite cada diapositiva antes de presentar.',
         alt: 'Una presentación redactada por la IA, abierta en el editor de diapositivas.',
       },
+      presentationActivity: {
+        title: 'Diapositivas de actividad',
+        text: 'La IA añade un calentamiento y una comprobación rápida. Convierta cualquier diapositiva en encuesta, nube de palabras, respuesta abierta, dibujo, comprobación rápida o autoevaluación, y edite la pregunta y las opciones.',
+        alt: 'Una diapositiva con una comprobación rápida: una pregunta y opciones con letras, en el editor de diapositivas.',
+      },
       presentationExport: {
         title: 'Preséntela donde quiera',
         text: 'Presente desde el navegador, descargue en PowerPoint, envíela a Google Classroom y Slides, ábrala en Canva o guárdela en OneDrive.',
