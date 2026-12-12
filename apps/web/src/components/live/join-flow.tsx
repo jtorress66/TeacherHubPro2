@@ -1,10 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import type { LiveLobby } from '@thp/application';
+import type { LessonLobby, LiveLobby } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { findLiveByPinAction, joinLiveAction } from '../../app/_lib/live-actions.ts';
+import { findByPinAction, joinLessonAction } from '../../app/_lib/lesson-actions.ts';
+import { joinLiveAction } from '../../app/_lib/live-actions.ts';
+import { LessonStudentScreen } from '../lessons/lesson-student-screen.tsx';
 import { PlayerScreen } from './player-screen.tsx';
+
+/** A PIN finds a live game or a live lesson. */
+type Found =
+  | { readonly kind: 'game'; readonly lobby: LiveLobby }
+  | { readonly kind: 'lesson'; readonly lobby: LessonLobby };
 
 const tokenKey = (pin: string, studentId: string) => `thp-live-${pin}-${studentId}`;
 
@@ -25,7 +32,10 @@ function remember(pin: string, studentId: string, token: string): void {
   }
 }
 
-/** How a student joins without an account: the PIN on the board, then their own name. */
+/**
+ * How a student joins a live game or lesson without an account: the PIN on the board, then
+ * their own name.
+ */
 export function JoinFlow(props: {
   readonly locale: Locale;
   readonly realtimeUrl: string;
@@ -33,31 +43,37 @@ export function JoinFlow(props: {
 }) {
   const t = createTranslator(props.locale);
   const [pin, setPin] = useState(props.initialPin);
-  const [lobby, setLobby] = useState<LiveLobby | null>(null);
+  const [found, setFound] = useState<Found | null>(null);
   const [ticket, setTicket] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (ticket !== null) {
-    return <PlayerScreen locale={props.locale} realtimeUrl={props.realtimeUrl} ticket={ticket} />;
+  const lobby = found?.lobby ?? null;
+  if (ticket !== null && found !== null) {
+    const Screen = found.kind === 'lesson' ? LessonStudentScreen : PlayerScreen;
+    return <Screen locale={props.locale} realtimeUrl={props.realtimeUrl} ticket={ticket} />;
   }
 
   const find = async () => {
     setBusy(true);
-    const reply = await findLiveByPinAction({ pin });
+    const reply = await findByPinAction({ pin });
     setBusy(false);
-    setLobby(reply.ok ? reply.lobby : null);
+    setFound(reply.ok ? reply : null);
     setMessage(reply.ok ? null : t(reply.closed === true ? 'errors.plan_ended' : 'play.notFound'));
   };
 
   const join = async (studentId: string) => {
     setBusy(true);
     const reconnectToken = remembered(pin, studentId);
-    const reply = await joinLiveAction(props.locale, {
+    const input = {
       pin,
       studentId,
       ...(reconnectToken === undefined ? {} : { reconnectToken }),
-    });
+    };
+    const reply =
+      found?.kind === 'lesson'
+        ? await joinLessonAction(props.locale, input)
+        : await joinLiveAction(props.locale, input);
     setBusy(false);
     if (!reply.ok) {
       setMessage(reply.message);

@@ -1,13 +1,10 @@
 import type { LiveActor, LiveView, UseCaseError } from '@thp/application';
 import { ok, type LivePlayerId, type Result } from '@thp/domain';
 import type { LiveCommands } from './commands.ts';
-import { readMessage, type CommandMessage, type ServerMessage } from './messages.ts';
+import { readMessage, type CommandMessage } from './messages.ts';
+import { SessionRooms, type Connection } from './session-rooms.ts';
 
-/** One browser connection, whatever carries it. */
-export interface Connection {
-  send(message: ServerMessage): void;
-  close(): void;
-}
+export type { Connection } from './session-rooms.ts';
 
 /** Runs a task later; the returned function cancels it. */
 export interface Scheduler {
@@ -41,11 +38,8 @@ const roomOf = (actor: LiveActor): string => `${actor.schoolId}:${actor.sessionI
  * cases, and every change sends each screen its own view. Free of any network library.
  */
 export class LiveHub {
-  private readonly actors = new Map<Connection, LiveActor>();
-  private readonly rooms = new Map<string, Set<Connection>>();
+  private readonly rooms = new SessionRooms<LiveActor>();
   private readonly timers = new Map<string, () => void>();
-  /** Each session's work runs one task at a time: answers from many players must not interleave. */
-  private readonly queues = new Map<string, Promise<void>>();
 
   constructor(
     private readonly commands: LiveCommands,
@@ -54,7 +48,7 @@ export class LiveHub {
 
   async receive(connection: Connection, raw: string): Promise<void> {
     const message = readMessage(raw);
-    const actor = this.actors.get(connection);
+    const actor = this.rooms.actorOf(connection);
     if (actor === undefined) {
       await this.hello(connection, message?.type === 'hello' ? message.ticket : null);
       return;
@@ -63,7 +57,7 @@ export class LiveHub {
       connection.send({ type: 'error', code: 'invalid_message' });
       return;
     }
-    await this.inSession(actor, async () => {
+    await this.rooms.inSession(actor, async () => {
       const handle = handlers[message.type] as Handler<typeof message.type>;
       const result = await handle(this.commands, actor, message);
       if (!result.ok) {
@@ -79,10 +73,7 @@ export class LiveHub {
   }
 
   disconnect(connection: Connection): void {
-    const actor = this.actors.get(connection);
-    if (actor === undefined) return;
-    this.actors.delete(connection);
-    this.rooms.get(roomOf(actor))?.delete(connection);
+    this.rooms.leave(connection);
   }
 
   private async hello(connection: Connection, ticket: string | null): Promise<void> {
@@ -92,32 +83,15 @@ export class LiveHub {
       connection.close();
       return;
     }
-    this.actors.set(connection, actor.value);
-    const room = this.rooms.get(roomOf(actor.value)) ?? new Set<Connection>();
-    room.add(connection);
-    this.rooms.set(roomOf(actor.value), room);
+    this.rooms.join(connection, actor.value);
     // Everyone, not just the newcomer: the host's lobby lists who has joined.
-    await this.inSession(actor.value, () => this.changed(actor.value));
-  }
-
-  /** Runs the task after the session's earlier tasks; a failure does not block later ones. */
-  private inSession(actor: LiveActor, task: () => Promise<void>): Promise<void> {
-    const key = roomOf(actor);
-    const run = (this.queues.get(key) ?? Promise.resolve()).then(task);
-    const settled = run.catch(() => undefined);
-    this.queues.set(key, settled);
-    void settled.then(() => {
-      if (this.queues.get(key) === settled) this.queues.delete(key);
-    });
-    return run;
+    await this.rooms.inSession(actor.value, () => this.changed(actor.value));
   }
 
   /** Sends every screen in the session its view, and sets the timer for the question shown. */
   private async changed(actor: LiveActor): Promise<void> {
-    const room = this.rooms.get(roomOf(actor)) ?? new Set<Connection>();
-    for (const connection of room) {
-      const owner = this.actors.get(connection);
-      if (owner !== undefined) await this.sendView(connection, owner);
+    for (const [connection, owner] of this.rooms.members(actor)) {
+      await this.sendView(connection, owner);
     }
     const system: LiveActor = {
       role: 'system',
@@ -142,10 +116,12 @@ export class LiveHub {
     const question = view.current;
     const cancel = this.scheduler.schedule(view.timeLeftMs + revealGraceMs, () => {
       this.timers.delete(key);
-      void this.inSession(system, async () => {
-        const result = await this.commands.reveal.execute({ actor: system, question });
-        if (result.ok) await this.changed(system);
-      }).catch(() => undefined);
+      void this.rooms
+        .inSession(system, async () => {
+          const result = await this.commands.reveal.execute({ actor: system, question });
+          if (result.ok) await this.changed(system);
+        })
+        .catch(() => undefined);
     });
     this.timers.set(key, cancel);
   }

@@ -1256,8 +1256,8 @@ export const zhAppB = {
     practiceNote: '仅供练习：实时场次永远不会计入成绩。',
   },
   play: {
-    title: '加入游戏',
-    pin: '游戏 PIN 码',
+    title: '加入游戏或课堂',
+    pin: 'PIN 码',
     join: '加入',
     pickName: '点击你的名字',
     taken: '已在游戏中',
@@ -1269,7 +1269,7 @@ export const zhAppB = {
     streak: '连续答对 {count} 题！',
     rank: '你排名第 {rank}，得分 {points} 分。',
     ended: '游戏结束！',
-    notFound: '没有使用该 PIN 码的开放游戏。请核对屏幕上的 PIN 码。',
+    notFound: '没有使用该 PIN 码的开放游戏或课堂。请核对屏幕上的 PIN 码。',
     chooseAnswer: '答案 {n}：{option}',
   },
   esl: {

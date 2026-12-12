@@ -1328,8 +1328,8 @@ export const ptAppB = {
     practiceNote: 'Apenas prática: as sessões ao vivo nunca viram notas.',
   },
   play: {
-    title: 'Entrar em um jogo',
-    pin: 'PIN do jogo',
+    title: 'Entrar em um jogo ou aula',
+    pin: 'PIN',
     join: 'Entrar',
     pickName: 'Toque no seu nome',
     taken: 'Já está jogando',
@@ -1341,7 +1341,7 @@ export const ptAppB = {
     streak: '{count} seguidas!',
     rank: 'Você está em #{rank} com {points} pontos.',
     ended: 'Fim de jogo!',
-    notFound: 'Nenhum jogo com esse PIN está aberto. Confira o PIN na tela.',
+    notFound: 'Nenhum jogo ou aula com esse PIN está aberto. Confira o PIN na tela.',
     chooseAnswer: 'Resposta {n}: {option}',
   },
   esl: {

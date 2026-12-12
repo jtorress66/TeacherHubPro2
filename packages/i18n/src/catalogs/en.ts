@@ -5,6 +5,7 @@ import { lunchMenuEn } from './lunch-menu-en.ts';
 import { documentsEn } from './documents-en.ts';
 import { consentEn } from './consent-en.ts';
 import { progressEn } from './progress-en.ts';
+import { lessonsEn } from './lessons-en.ts';
 import { nameSchoolEn } from './name-school-en.ts';
 import { familyMessagesEn } from './family-messages-en.ts';
 import { admissionsEn } from './admissions-en.ts';
@@ -22,6 +23,7 @@ export const en = {
   ...documentsEn,
   ...consentEn,
   ...progressEn,
+  ...lessonsEn,
   ...nameSchoolEn,
   ...familyMessagesEn,
   ...admissionsEn,
@@ -2641,8 +2643,8 @@ export const en = {
     practiceNote: 'Practice only: live sessions never become grades.',
   },
   play: {
-    title: 'Join a game',
-    pin: 'Game PIN',
+    title: 'Join a game or lesson',
+    pin: 'PIN',
     join: 'Join',
     pickName: 'Tap your name',
     taken: 'Already playing',
@@ -2654,7 +2656,7 @@ export const en = {
     streak: '{count} in a row!',
     rank: 'You are #{rank} with {points} points.',
     ended: 'Game over!',
-    notFound: 'No game with that PIN is open. Check the PIN on the screen.',
+    notFound: 'No game or lesson with that PIN is open. Check the PIN on the screen.',
     chooseAnswer: 'Answer {n}: {option}',
   },
   esl: {

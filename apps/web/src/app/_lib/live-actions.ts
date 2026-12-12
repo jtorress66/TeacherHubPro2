@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import type { ClassId, GameId, LiveSessionId } from '@thp/domain';
-import type { GameRound, LiveJoin, LiveLobby, RoundResult } from '@thp/application';
+import type { GameRound, LiveJoin, RoundResult } from '@thp/application';
 import { isLocale, type Locale } from '@thp/i18n';
 import { callerAddress, throttle } from './limits.ts';
 import type { SubmittedValues } from '../../server/form-values.ts';
@@ -63,10 +63,6 @@ export async function deleteLiveSessionAction(data: FormData): Promise<void> {
 // Students: no account. A PIN finds the session; tapping a name joins it; the ticket that comes
 // back is the only key for the rest.
 
-export type LobbyReply =
-  | { readonly ok: true; readonly lobby: LiveLobby }
-  /** `closed`: the school's trial or plan has ended, rather than a wrong PIN. */
-  | { readonly ok: false; readonly closed?: boolean };
 export type JoinReply =
   { readonly ok: true; readonly join: LiveJoin } | { readonly ok: false; readonly message: string };
 
@@ -74,14 +70,6 @@ const pin = z
   .string()
   .trim()
   .regex(/^\d{6}$/u);
-
-export async function findLiveByPinAction(input: { readonly pin: string }): Promise<LobbyReply> {
-  const parsed = pin.safeParse(input.pin);
-  if (!parsed.success) return { ok: false };
-  const lobby = await getAppContainer().findLiveSessionByPin.execute({ pin: parsed.data });
-  if (lobby.ok) return { ok: true, lobby: lobby.value };
-  return lobby.error.code === 'plan_ended' ? { ok: false, closed: true } : { ok: false };
-}
 
 const joinInput = z.object({
   pin,

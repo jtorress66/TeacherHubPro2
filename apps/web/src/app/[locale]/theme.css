@@ -1629,6 +1629,122 @@ button.answer:hover {
   font-weight: 700;
 }
 
+/* Live lessons: the teacher's projected screen, students' answers and the results. */
+
+.lesson-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lesson-controls {
+  color: inherit;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-bars {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-bars li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 2fr) 3fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  font-weight: 700;
+}
+
+.result-bars li.right {
+  color: var(--green-text);
+}
+
+.result-bar {
+  height: 1.1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.result-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.result-bars li.right .result-bar span {
+  background: var(--green);
+}
+
+.word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+  font-weight: 800;
+  color: var(--heading);
+}
+
+.open-answers,
+.drawing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.open-answers li,
+.drawing-grid li {
+  display: grid;
+  gap: 0.4rem;
+  align-content: space-between;
+}
+
+.drawing-picture,
+.drawing-board {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+.drawing-picture polyline,
+.drawing-board polyline {
+  fill: none;
+  stroke: #1f2937;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing-board {
+  max-width: 28rem;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+td .drawing-picture {
+  max-width: 10rem;
+}
+
 /* Learning paths: a reading that is easy on young eyes, and room between check questions. */
 
 .lesson-reading {

@@ -190,6 +190,11 @@ export const demoDe: DemoMessages = {
         text: 'Die KI fügt einen Einstieg und einen Schnellcheck hinzu. Machen Sie aus jeder Folie eine Umfrage, Wortwolke, freie Antwort, Zeichnung, einen Schnellcheck oder eine Selbsteinschätzung, und bearbeiten Sie Frage und Antwortmöglichkeiten.',
         alt: 'Eine Folie mit einem Schnellcheck: eine Frage und Antwortmöglichkeiten mit Buchstaben, im Folieneditor.',
       },
+      presentationLive: {
+        title: 'Live präsentieren',
+        text: 'Die Schüler treten mit einer PIN auf ihrem eigenen Gerät bei und antworten, während Sie präsentieren: Umfragen, Wortwolken, Zeichnungen und Schnellchecks. Sie entscheiden, wann die Antworten geschlossen und die Ergebnisse gezeigt werden. Namen erscheinen nur auf dem großen Bildschirm, wenn Sie sie einschalten.',
+        alt: 'Der Live-Unterrichtsbildschirm der Lehrkraft mit den Antworten der Klasse auf einen Schnellcheck.',
+      },
       presentationExport: {
         title: 'Überall präsentieren',
         text: 'Präsentieren Sie im Browser, laden Sie PowerPoint herunter, senden Sie sie an Google Classroom und Slides, öffnen Sie sie in Canva oder speichern Sie sie in OneDrive.',

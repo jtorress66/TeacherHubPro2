@@ -7,8 +7,10 @@ import { PresentationClassroomForm } from '../../../../../components/assistant-f
 import { OpenInCanvaForm } from '../../../../../components/canva-forms.tsx';
 import { SaveToOneDriveForm } from '../../../../../components/microsoft-forms.tsx';
 import { SlideEditor } from '../../../../../components/slide-editor.tsx';
+import { PresentLiveForm } from '../../../../../components/lessons/present-live-form.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { deletePresentationAction } from '../../../../_lib/assistant-actions.ts';
+import { deleteLessonAction } from '../../../../_lib/lesson-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
@@ -35,6 +37,13 @@ export default async function PresentationPage(props: Props) {
   const base = `/${locale}/app/presentations`;
   const courses = await app.listClassroomCourses.execute({ actor: user });
   const connect = `/api/classroom/connect?locale=${locale}`;
+  const classes = await app.listClasses.execute({ actor: user });
+  const lessons = await app.listLessonSessions.execute({
+    actor: user,
+    presentationId: presentation.id,
+  });
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+  const lessonsBase = `/${locale}/app/lessons`;
 
   return (
     <section className="stack">
@@ -61,6 +70,49 @@ export default async function PresentationPage(props: Props) {
           </button>
         </form>
       </div>
+      <section id="live-lessons" className="card stack" aria-labelledby="live-lessons-heading">
+        <h2 id="live-lessons-heading">{t('lessons.presentLive')}</h2>
+        <p>{t('lessons.intro')}</p>
+        {classes.length === 0 ? (
+          <p className="muted">{t('lessons.needClass')}</p>
+        ) : (
+          <PresentLiveForm
+            locale={locale}
+            presentationId={presentation.id}
+            classes={classes.map((c) => ({ id: c.id, name: c.name }))}
+          />
+        )}
+        {lessons.ok && lessons.value.length > 0 ? (
+          <>
+            <h3>{t('lessons.past')}</h3>
+            <ul className="lesson-list">
+              {lessons.value.map((lesson) => (
+                <li key={lesson.id} className="button-row">
+                  <span>
+                    {day.format(lesson.createdAt)} · {t(`lessons.status_${lesson.status}`)}
+                  </span>
+                  {lesson.status === 'ended' ? null : (
+                    <Link className="button secondary" href={`${lessonsBase}/${lesson.id}`}>
+                      {t('lessons.open')}
+                    </Link>
+                  )}
+                  <Link className="button secondary" href={`${lessonsBase}/${lesson.id}/results`}>
+                    {t('lessons.seeResults')}
+                  </Link>
+                  <form action={deleteLessonAction}>
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="sessionId" value={lesson.id} />
+                    <input type="hidden" name="presentationId" value={presentation.id} />
+                    <button type="submit" className="button quiet">
+                      {t('lessons.delete')}
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+      </section>
       <SlideEditor
         locale={locale}
         presentation={presentation}

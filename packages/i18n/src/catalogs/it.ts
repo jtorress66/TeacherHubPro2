@@ -8,6 +8,7 @@ import { lunchMenuIt } from './lunch-menu-it.ts';
 import { documentsIt } from './documents-it.ts';
 import { consentIt } from './consent-it.ts';
 import { progressIt } from './progress-it.ts';
+import { lessonsIt } from './lessons-it.ts';
 import { nameSchoolIt } from './name-school-it.ts';
 import { familyMessagesIt } from './family-messages-it.ts';
 import { admissionsIt } from './admissions-it.ts';
@@ -25,6 +26,7 @@ export const it: Messages = {
   ...documentsIt,
   ...consentIt,
   ...progressIt,
+  ...lessonsIt,
   ...nameSchoolIt,
   ...familyMessagesIt,
   ...admissionsIt,

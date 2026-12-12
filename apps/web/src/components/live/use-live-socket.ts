@@ -1,23 +1,36 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { LiveView } from '@thp/application';
+import type { LessonView, LiveView } from '@thp/application';
 
 /** What the realtime server sends (see apps/realtime). */
-type ServerMessage =
-  | { readonly type: 'view'; readonly view: LiveView }
-  | { readonly type: 'error'; readonly code: string };
+type ServerMessage<V> =
+  { readonly type: 'view'; readonly view: V } | { readonly type: 'error'; readonly code: string };
+
+/** What each realtime path sends its screens. */
+interface PathViews {
+  readonly '/live': LiveView;
+  readonly '/lesson': LessonView;
+}
+
+/** Errors after which reconnecting cannot help. */
+const final = new Set(['unauthenticated', 'removed']);
 
 export type SocketState = 'connecting' | 'open' | 'closed';
 
 const maxRetryMs = 8000;
 
 /**
- * Connects to the live session with a ticket (sent in the first message, never in the URL),
- * keeps the latest view, and reconnects with back-off until the ticket is refused.
+ * Connects to a live game (`/live`) or lesson (`/lesson`) with a ticket (sent in the first
+ * message, never in the URL), keeps the latest view, and reconnects with back-off until the
+ * ticket is refused.
  */
-export function useLiveSocket(realtimeUrl: string, ticket: string) {
-  const [view, setView] = useState<LiveView | null>(null);
+export function useRealtimeSocket<P extends keyof PathViews>(
+  realtimeUrl: string,
+  path: P,
+  ticket: string,
+) {
+  const [view, setView] = useState<PathViews[P] | null>(null);
   const [receivedAt, setReceivedAt] = useState(0);
   const [state, setState] = useState<SocketState>('connecting');
   const [error, setError] = useState<string | null>(null);
@@ -28,7 +41,7 @@ export function useLiveSocket(realtimeUrl: string, ticket: string) {
     let attempt = 0;
     let retry: ReturnType<typeof setTimeout> | undefined;
     const connect = () => {
-      const ws = new WebSocket(`${realtimeUrl.replace(/^http/u, 'ws')}/live`);
+      const ws = new WebSocket(`${realtimeUrl.replace(/^http/u, 'ws')}${path}`);
       socket.current = ws;
       ws.onopen = () => {
         attempt = 0;
@@ -36,7 +49,7 @@ export function useLiveSocket(realtimeUrl: string, ticket: string) {
         ws.send(JSON.stringify({ type: 'hello', ticket }));
       };
       ws.onmessage = (event) => {
-        const message = JSON.parse(String(event.data)) as ServerMessage;
+        const message = JSON.parse(String(event.data)) as ServerMessage<PathViews[P]>;
         if (message.type === 'view') {
           setView(message.view);
           setReceivedAt(Date.now());
@@ -44,7 +57,7 @@ export function useLiveSocket(realtimeUrl: string, ticket: string) {
           return;
         }
         setError(message.code);
-        if (message.code === 'unauthenticated') stopped = true;
+        if (final.has(message.code)) stopped = true;
       };
       ws.onclose = () => {
         setState('closed');
@@ -59,7 +72,7 @@ export function useLiveSocket(realtimeUrl: string, ticket: string) {
       clearTimeout(retry);
       socket.current?.close();
     };
-  }, [realtimeUrl, ticket]);
+  }, [realtimeUrl, path, ticket]);
 
   const send = useCallback((message: Readonly<Record<string, unknown>>) => {
     if (socket.current?.readyState === WebSocket.OPEN) socket.current.send(JSON.stringify(message));
@@ -67,6 +80,9 @@ export function useLiveSocket(realtimeUrl: string, ticket: string) {
 
   return { view, receivedAt, state, error, send };
 }
+
+export const useLiveSocket = (realtimeUrl: string, ticket: string) =>
+  useRealtimeSocket(realtimeUrl, '/live', ticket);
 
 /** Whole seconds left on the question, counting down between views. */
 export function useCountdown(view: LiveView | null, receivedAt: number): number {

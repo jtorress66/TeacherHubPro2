@@ -189,6 +189,11 @@ export const demoPt: DemoMessages = {
         text: 'A IA adiciona um aquecimento e uma verificação rápida. Transforme qualquer slide em enquete, nuvem de palavras, resposta aberta, desenho, verificação rápida ou autoavaliação, e edite a pergunta e as opções.',
         alt: 'Um slide com uma verificação rápida: uma pergunta e opções com letras, no editor de slides.',
       },
+      presentationLive: {
+        title: 'Apresente ao vivo',
+        text: 'Os alunos entram com um PIN no próprio dispositivo e respondem enquanto você apresenta: enquetes, nuvens de palavras, desenhos e verificações rápidas. Você decide quando fechar as respostas e mostrar os resultados. Os nomes ficam fora da tela grande, a menos que você os ative.',
+        alt: 'A tela da aula ao vivo do professor com as respostas da turma a uma verificação rápida.',
+      },
       presentationExport: {
         title: 'Apresente onde quiser',
         text: 'Apresente pelo navegador, baixe em PowerPoint, envie para o Google Classroom e o Slides, abra no Canva ou salve no OneDrive.',

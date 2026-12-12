@@ -185,6 +185,11 @@ export const demoEn = {
         text: 'The AI adds a warm-up and a quick check. Turn any slide into a poll, word cloud, open answer, drawing, quick check or self-check, and edit the question and choices.',
         alt: 'A slide with a quick check: a question and lettered choices, shown in the slide editor.',
       },
+      presentationLive: {
+        title: 'Present live',
+        text: 'Students join with a PIN on their own devices and answer as you present: polls, word clouds, drawings and quick checks. You decide when to close answers and show results. Names stay off the big screen unless you turn them on.',
+        alt: 'The teacher’s live lesson screen showing the class’s answers to a quick check.',
+      },
       presentationExport: {
         title: 'Present it anywhere',
         text: 'Present from the browser, download PowerPoint, send it to Google Classroom and Slides, open it in Canva, or save it to OneDrive.',

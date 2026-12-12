@@ -178,6 +178,11 @@ export const demoZh: DemoMessages = {
         text: 'AI 会添加热身活动和快速检测。可将任何幻灯片变成投票、词云、开放回答、绘画、快速检测或自我评估，并编辑问题和选项。',
         alt: '编辑器中的快速检测幻灯片：一个问题和带字母的选项。',
       },
+      presentationLive: {
+        title: '现场演示',
+        text: '学生用 PIN 码在自己的设备上加入，并在您演示时作答：投票、词云、绘画和快速检测。由您决定何时关闭作答、何时显示结果。除非您打开，名字不会出现在大屏幕上。',
+        alt: '教师的现场课堂屏幕，显示全班对一道快速检测的回答。',
+      },
       presentationExport: {
         title: '随处演示',
         text: '在浏览器中演示，下载 PowerPoint，发送到 Google Classroom 和 Slides，在 Canva 中打开，或保存到 OneDrive。',
