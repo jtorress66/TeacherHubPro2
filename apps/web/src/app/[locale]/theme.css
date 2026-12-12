@@ -1631,14 +1631,61 @@ button.answer:hover {
 
 /* Live lessons: the teacher's projected screen, students' answers and the results. */
 
-.lesson-topbar {
+/* The teacher's controls stay at the top of the screen while the slide scrolls under them. */
+.lesson-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+.lesson-bar-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  align-items: center;
 }
 
-.lesson-controls {
-  color: inherit;
+.lesson-bar .small {
+  margin: 0;
+}
+
+.lesson-position {
+  min-width: 4.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* A student's turn to answer: what to do, in a box that stands out from the slide. */
+.lesson-turn {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.lesson-turn h2,
+.lesson-turn p {
+  margin: 0;
+}
+
+.lesson-how {
+  font-weight: 600;
+}
+
+.lesson-steps {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
 .lesson-list {

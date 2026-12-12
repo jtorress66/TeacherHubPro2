@@ -46,7 +46,8 @@ export const lessonsEn = {
     answer: 'Answer',
     hiddenTag: 'Hidden from the class',
     waiting: 'You’re in! Waiting for your teacher to start…',
-    lookUp: 'Look at the main screen.',
+    lookUp:
+      'Follow along on the main screen. When a question comes up, you’ll answer it right here.',
     yourAnswer: 'Your answer',
     yourWord: 'Your word',
     send: 'Send',
@@ -59,5 +60,26 @@ export const lessonsEn = {
     notSent: 'Your answer wasn’t sent. Check it and try again.',
     removed: 'Your teacher took you out of this lesson.',
     ended: 'The lesson is over. Thanks for taking part!',
+    howTitle: 'How it works',
+    step1: 'Press Present live. A PIN appears on your screen.',
+    step2: 'Students open {url} on a phone or computer, type the PIN and tap their name.',
+    step3:
+      'Press Start lesson, then Next to move through the slides. On question slides, students answer on their own device.',
+    questionCount: 'Question slides in this presentation: {count}',
+    noQuestions:
+      'This presentation has no question slides yet, so students can only follow along. To add one, open a slide in the editor below and choose an activity (poll, word cloud, quick check…).',
+    addQuestion: 'Add a question slide',
+    lobbyHow:
+      'Students: open {url}, type this PIN and tap your name. When everyone has joined, press Start lesson.',
+    questionSlide: 'Question slide: students are answering on their devices.',
+    regularSlide: 'Regular slide: students follow along on the main screen.',
+    keysHint: 'Tip: the ← and → keys also change slides.',
+    yourTurn: 'Your turn!',
+    how_poll: 'Tap the answer you choose.',
+    how_quick_check: 'Tap the answer you think is right.',
+    how_self_check: 'How well do you understand this? Tap one.',
+    how_word_cloud: 'Type one word or a short phrase in the box, then press Send.',
+    how_open_answer: 'Write your answer in the box, then press Send.',
+    how_draw: 'Draw in the white box with your finger or mouse, then press Send.',
   },
 };

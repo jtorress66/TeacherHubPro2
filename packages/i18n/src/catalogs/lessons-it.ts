@@ -48,7 +48,8 @@ export const lessonsIt = {
     answer: 'Risposta',
     hiddenTag: 'Nascosta alla classe',
     waiting: 'Sei dentro! Aspettiamo che il tuo insegnante inizi…',
-    lookUp: 'Guarda lo schermo principale.',
+    lookUp:
+      'Segui sullo schermo principale. Quando comparirà una domanda, risponderai proprio qui.',
     yourAnswer: 'La tua risposta',
     yourWord: 'La tua parola',
     send: 'Invia',
@@ -61,5 +62,27 @@ export const lessonsIt = {
     notSent: 'La tua risposta non è stata inviata. Controllala e riprova.',
     removed: 'Il tuo insegnante ti ha tolto da questa lezione.',
     ended: 'La lezione è finita. Grazie per aver partecipato!',
+    howTitle: 'Come funziona',
+    step1: 'Prema Presenta dal vivo. Sul Suo schermo compare un PIN.',
+    step2:
+      'Gli studenti aprono {url} su un telefono o un computer, digitano il PIN e toccano il proprio nome.',
+    step3:
+      'Prema Inizia la lezione e poi Successiva per scorrere le diapositive. Nelle diapositive con domanda, gli studenti rispondono sul proprio dispositivo.',
+    questionCount: 'Diapositive con domanda in questa presentazione: {count}',
+    noQuestions:
+      'Questa presentazione non ha ancora diapositive con domanda, quindi gli studenti possono solo seguire. Per aggiungerne una, apra una diapositiva nell’editor qui sotto e scelga un’attività (sondaggio, nuvola di parole, verifica rapida…).',
+    addQuestion: 'Aggiungi una diapositiva con domanda',
+    lobbyHow:
+      'Studenti: aprite {url}, digitate questo PIN e toccate il vostro nome. Quando sono entrati tutti, prema Inizia la lezione.',
+    questionSlide: 'Diapositiva con domanda: gli studenti rispondono sui loro dispositivi.',
+    regularSlide: 'Diapositiva normale: gli studenti seguono sullo schermo principale.',
+    keysHint: 'Suggerimento: anche i tasti ← e → cambiano diapositiva.',
+    yourTurn: 'Tocca a te!',
+    how_poll: 'Tocca la risposta che scegli.',
+    how_quick_check: 'Tocca la risposta che pensi sia giusta.',
+    how_self_check: 'Quanto hai capito? Tocca una risposta.',
+    how_word_cloud: 'Scrivi una parola o una breve frase nella casella, poi premi Invia.',
+    how_open_answer: 'Scrivi la tua risposta nella casella, poi premi Invia.',
+    how_draw: 'Disegna nel riquadro bianco con il dito o il mouse, poi premi Invia.',
   },
 };

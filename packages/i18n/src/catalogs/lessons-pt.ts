@@ -46,7 +46,8 @@ export const lessonsPt = {
     answer: 'Resposta',
     hiddenTag: 'Oculta para a turma',
     waiting: 'Você entrou! Aguardando seu professor começar…',
-    lookUp: 'Olhe para a tela principal.',
+    lookUp:
+      'Acompanhe na tela principal. Quando aparecer uma pergunta, você vai responder aqui mesmo.',
     yourAnswer: 'Sua resposta',
     yourWord: 'Sua palavra',
     send: 'Enviar',
@@ -59,5 +60,27 @@ export const lessonsPt = {
     notSent: 'Sua resposta não foi enviada. Confira e tente de novo.',
     removed: 'Seu professor tirou você desta aula.',
     ended: 'A aula terminou. Obrigado por participar!',
+    howTitle: 'Como funciona',
+    step1: 'Clique em Apresentar ao vivo. Um PIN aparece na sua tela.',
+    step2:
+      'Os alunos abrem {url} em um celular ou computador, digitam o PIN e tocam no próprio nome.',
+    step3:
+      'Clique em Começar a aula e depois em Próximo para avançar pelos slides. Nos slides de pergunta, os alunos respondem no próprio aparelho.',
+    questionCount: 'Slides de pergunta nesta apresentação: {count}',
+    noQuestions:
+      'Esta apresentação ainda não tem slides de pergunta, então os alunos só podem acompanhar. Para adicionar um, abra um slide no editor abaixo e escolha uma atividade (enquete, nuvem de palavras, verificação rápida…).',
+    addQuestion: 'Adicionar um slide de pergunta',
+    lobbyHow:
+      'Alunos: abram {url}, digitem este PIN e toquem no seu nome. Quando todos tiverem entrado, clique em Começar a aula.',
+    questionSlide: 'Slide de pergunta: os alunos estão respondendo nos aparelhos.',
+    regularSlide: 'Slide comum: os alunos acompanham na tela principal.',
+    keysHint: 'Dica: as teclas ← e → também mudam de slide.',
+    yourTurn: 'Sua vez!',
+    how_poll: 'Toque na resposta que você escolher.',
+    how_quick_check: 'Toque na resposta que você acha certa.',
+    how_self_check: 'Quanto você entendeu? Toque em uma opção.',
+    how_word_cloud: 'Digite uma palavra ou uma frase curta na caixa e toque em Enviar.',
+    how_open_answer: 'Escreva sua resposta na caixa e toque em Enviar.',
+    how_draw: 'Desenhe no quadro branco com o dedo ou o mouse e toque em Enviar.',
   },
 };

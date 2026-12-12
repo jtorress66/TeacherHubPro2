@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { PresentationId } from '@thp/domain';
+import { activitySlideCount, type PresentationId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PresentationClassroomForm } from '../../../../../components/assistant-forms.tsx';
 import { OpenInCanvaForm } from '../../../../../components/canva-forms.tsx';
@@ -44,6 +44,8 @@ export default async function PresentationPage(props: Props) {
   });
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   const lessonsBase = `/${locale}/app/lessons`;
+  const joinUrl = `${app.appUrl.replace(/^https?:\/\//u, '')}/${locale}/play`;
+  const questions = activitySlideCount(presentation.slides);
 
   return (
     <section className="stack">
@@ -73,6 +75,26 @@ export default async function PresentationPage(props: Props) {
       <section id="live-lessons" className="card stack" aria-labelledby="live-lessons-heading">
         <h2 id="live-lessons-heading">{t('lessons.presentLive')}</h2>
         <p>{t('lessons.intro')}</p>
+        <h3>{t('lessons.howTitle')}</h3>
+        <ol className="lesson-steps">
+          <li>{t('lessons.step1')}</li>
+          <li>{t('lessons.step2', { url: joinUrl })}</li>
+          <li>{t('lessons.step3')}</li>
+        </ol>
+        {questions === 0 ? (
+          <div className="notice stack">
+            <p>{t('lessons.noQuestions')}</p>
+            <p>
+              <a className="button secondary" href="#slide-editor">
+                {t('lessons.addQuestion')}
+              </a>
+            </p>
+          </div>
+        ) : (
+          <p>
+            <span className="badge">{t('lessons.questionCount', { count: questions })}</span>
+          </p>
+        )}
         {classes.length === 0 ? (
           <p className="muted">{t('lessons.needClass')}</p>
         ) : (
@@ -103,7 +125,7 @@ export default async function PresentationPage(props: Props) {
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="sessionId" value={lesson.id} />
                     <input type="hidden" name="presentationId" value={presentation.id} />
-                    <button type="submit" className="button quiet">
+                    <button type="submit" className="button secondary">
                       {t('lessons.delete')}
                     </button>
                   </form>

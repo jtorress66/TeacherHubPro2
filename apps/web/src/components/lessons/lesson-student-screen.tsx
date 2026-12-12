@@ -44,7 +44,7 @@ export function LessonStudentScreen(props: {
 
       {view.status === 'live' && activity === null ? (
         <>
-          <p className="muted" role="status">
+          <p className="notice" role="status">
             {t('lessons.lookUp')}
           </p>
           <SlideView
@@ -58,30 +58,40 @@ export function LessonStudentScreen(props: {
 
       {view.status === 'live' && activity !== null ? (
         <>
-          <p className="slide-activity-kind">{t(`presentations.activity_${activity.kind}`)}</p>
-          <h2 className="live-question" lang={view.language ?? undefined}>
-            {activity.prompt}
-          </h2>
-          {view.locked ? (
-            <p role="status" className="notice">
-              {t('lessons.locked')}
-            </p>
-          ) : null}
-          <ActivityAnswer
-            key={view.current}
-            locale={props.locale}
-            activity={activity}
-            yourAnswer={view.yourAnswer}
-            locked={view.locked}
-            onAnswer={(answer) => {
-              send({ type: 'answer', slide: view.current, ...answer });
-            }}
-          />
-          {view.yourAnswer !== null && !view.locked ? (
-            <p role="status" className="notice">
-              {t('lessons.sent')}
-            </p>
-          ) : null}
+          <section className="lesson-turn" aria-labelledby="lesson-turn-question">
+            <p className="slide-activity-kind">{t(`presentations.activity_${activity.kind}`)}</p>
+            <h2
+              id="lesson-turn-question"
+              className="live-question"
+              lang={view.language ?? undefined}
+            >
+              {activity.prompt}
+            </h2>
+            {view.locked ? (
+              <p role="status" className="notice">
+                {t('lessons.locked')}
+              </p>
+            ) : (
+              <p className="lesson-how">
+                <strong>{t('lessons.yourTurn')}</strong> {t(`lessons.how_${activity.kind}`)}
+              </p>
+            )}
+            <ActivityAnswer
+              key={view.current}
+              locale={props.locale}
+              activity={activity}
+              yourAnswer={view.yourAnswer}
+              locked={view.locked}
+              onAnswer={(answer) => {
+                send({ type: 'answer', slide: view.current, ...answer });
+              }}
+            />
+            {view.yourAnswer !== null && !view.locked ? (
+              <p role="status" className="notice">
+                ✓ {t('lessons.sent')}
+              </p>
+            ) : null}
+          </section>
           {view.results !== null ? (
             <LessonResults locale={props.locale} activity={activity} results={view.results} />
           ) : null}

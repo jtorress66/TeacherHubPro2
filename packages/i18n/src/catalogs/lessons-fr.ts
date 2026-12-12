@@ -48,7 +48,8 @@ export const lessonsFr = {
     answer: 'Réponse',
     hiddenTag: 'Masquée pour la classe',
     waiting: 'C’est bon, tu as rejoint le cours ! On attend que ton enseignant commence…',
-    lookUp: 'Regarde l’écran principal.',
+    lookUp:
+      'Suis le cours sur l’écran principal. Quand une question s’affichera, tu y répondras ici.',
     yourAnswer: 'Ta réponse',
     yourWord: 'Ton mot',
     send: 'Envoyer',
@@ -61,5 +62,27 @@ export const lessonsFr = {
     notSent: 'Ta réponse n’a pas été envoyée. Vérifie-la et réessaie.',
     removed: 'Ton enseignant a mis fin à ta participation à ce cours.',
     ended: 'Le cours est terminé. Merci d’avoir participé !',
+    howTitle: 'Comment ça marche',
+    step1: 'Appuyez sur Présenter en direct. Un code PIN s’affiche sur votre écran.',
+    step2:
+      'Les élèves ouvrent {url} sur un téléphone ou un ordinateur, saisissent le code PIN et touchent leur prénom.',
+    step3:
+      'Appuyez sur Commencer le cours, puis sur Suivant pour passer d’une diapositive à l’autre. Sur les diapositives à question, les élèves répondent sur leur propre appareil.',
+    questionCount: 'Diapositives à question dans cette présentation : {count}',
+    noQuestions:
+      'Cette présentation n’a pas encore de diapositive à question : les élèves peuvent seulement suivre. Pour en ajouter une, ouvrez une diapositive dans l’éditeur ci-dessous et choisissez une activité (sondage, nuage de mots, vérification rapide…).',
+    addQuestion: 'Ajouter une diapositive à question',
+    lobbyHow:
+      'Élèves : ouvrez {url}, saisissez ce code PIN et touchez votre prénom. Quand tout le monde est là, appuyez sur Commencer le cours.',
+    questionSlide: 'Diapositive à question : les élèves répondent sur leur appareil.',
+    regularSlide: 'Diapositive simple : les élèves suivent sur l’écran principal.',
+    keysHint: 'Astuce : les touches ← et → changent aussi de diapositive.',
+    yourTurn: 'À toi !',
+    how_poll: 'Touche la réponse que tu choisis.',
+    how_quick_check: 'Touche la réponse que tu penses juste.',
+    how_self_check: 'Comprends-tu bien ? Touche une réponse.',
+    how_word_cloud: 'Écris un mot ou une courte expression dans la case, puis appuie sur Envoyer.',
+    how_open_answer: 'Écris ta réponse dans la case, puis appuie sur Envoyer.',
+    how_draw: 'Dessine dans le cadre blanc avec ton doigt ou la souris, puis appuie sur Envoyer.',
   },
 };

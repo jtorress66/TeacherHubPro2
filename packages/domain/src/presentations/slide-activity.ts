@@ -152,3 +152,7 @@ export function withActivityText(slide: Slide): Slide {
     activity: null,
   };
 }
+
+/** How many of the slides students answer on when the presentation is shown live. */
+export const activitySlideCount = (slides: readonly Slide[]): number =>
+  slides.filter((slide) => slide.activity !== null).length;

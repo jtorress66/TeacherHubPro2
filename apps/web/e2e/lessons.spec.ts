@@ -52,6 +52,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await signUp(page, locale);
     await classWithStudents(page, locale);
     const deck = await draftSlides(page, locale);
+    // The card explains the steps and how many slides students can answer on.
+    const card = page.locator('#live-lessons');
+    await expect(card.getByText(t('lessons.step3'))).toBeVisible();
+    await expect(card.getByText(t('lessons.questionCount', { count: 1 }))).toBeVisible();
 
     // Slide 3 becomes a drawing activity.
     const editor = page.getByRole('form', { name: t('presentations.edit') });
@@ -73,6 +77,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const ana = await joinAs(browser, locale, pin, 'Ana');
     const ben = await joinAs(browser, locale, pin, 'Ben');
     await expect(ana.getByText(t('lessons.waiting'))).toBeVisible();
+    // The lobby tells students what to do; the text around the link is the same in any setup.
+    const [, afterLink = ''] = t('lessons.lobbyHow', { url: '§' }).split('§');
+    await expect(page.getByText(afterLink)).toBeVisible();
     await expect(page.getByText(t('lessons.joined', { count: 2 }))).toBeVisible();
     // Names stay off the big screen until the teacher turns them on.
     await expect(page.getByRole('list', { name: t('lessons.joined', { count: 2 }) })).toHaveCount(
@@ -84,11 +91,22 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     await page.getByRole('button', { name: t('lessons.start') }).click();
     await expect(ana.getByText(t('lessons.lookUp'))).toBeVisible();
+    await expect(page.getByText(t('lessons.regularSlide'))).toBeVisible();
+    // The controls stay on screen however far the teacher scrolls.
+    await page.mouse.wheel(0, 3000);
+    await expect(page.getByRole('button', { name: t('presentations.next') })).toBeInViewport();
+    await expect(page.getByRole('button', { name: t('lessons.end') })).toBeInViewport();
     await page.getByRole('button', { name: t('presentations.next') }).click();
-    await page.getByRole('button', { name: t('presentations.next') }).click();
+    await expect(
+      page.getByText(t('presentations.position', { number: 2, total: 4 })),
+    ).toBeVisible();
+    // The arrow keys move the lesson too.
+    await page.locator('body').press('ArrowRight');
 
-    // Slide 3: Ana draws.
+    // Slide 3: Ana draws, and is told how.
     await expect(ana.getByRole('heading', { name: 'Draw a volcano' })).toBeVisible();
+    await expect(ana.getByText(t('lessons.how_draw'))).toBeVisible();
+    await expect(page.getByText(t('lessons.questionSlide'))).toBeVisible();
     await scribble(ana);
     await ana.getByRole('button', { name: t('lessons.send') }).click();
     await expect(ana.getByText(t('lessons.sent'))).toBeVisible();
@@ -97,6 +115,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     // Slide 4: the quick check. Students never see the right answer before results are shown.
     await page.getByRole('button', { name: t('presentations.next') }).click();
     await expect(ana.getByRole('button', { name: 'A. First point' })).toBeVisible();
+    // Until results are shown, a quick check reaches students like a poll, so it gives nothing away.
+    await expect(ana.getByText(t('lessons.how_poll'))).toBeVisible();
     await expect(ana.getByText(t('lessons.rightAnswer'))).toHaveCount(0);
     await ana.getByRole('button', { name: 'A. First point' }).click();
     await ben.getByRole('button', { name: 'B. Second point' }).click();
