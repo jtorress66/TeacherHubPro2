@@ -173,6 +173,11 @@ export const demoZh: DemoMessages = {
         text: '输入主题和幻灯片数量，选择主题样式，在演示前修改每一张幻灯片。',
         alt: 'AI 起草的演示文稿，已在幻灯片编辑器中打开。',
       },
+      presentationActivity: {
+        title: '互动幻灯片',
+        text: 'AI 会添加热身活动和快速检测。可将任何幻灯片变成投票、词云、开放回答、绘画、快速检测或自我评估，并编辑问题和选项。',
+        alt: '编辑器中的快速检测幻灯片：一个问题和带字母的选项。',
+      },
       presentationExport: {
         title: '随处演示',
         text: '在浏览器中演示，下载 PowerPoint，发送到 Google Classroom 和 Slides，在 Canva 中打开，或保存到 OneDrive。',

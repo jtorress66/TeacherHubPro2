@@ -16,7 +16,14 @@ const request = (overrides: Partial<Parameters<typeof createPresentationRequest>
     }),
   );
 
-const slides = (count = 3) => [
+const check = {
+  kind: 'quick_check',
+  prompt: '¿Qué sube por el volcán?',
+  options: ['Agua', 'Magma'],
+  answer: 1,
+};
+/** Slides with a quick check at the end, as an interactive request needs. */
+const slides = (count = 3, activity: Record<string, unknown> | null = check) => [
   { layout: 'title', title: 'Volcanes', subtitle: 'Montañas de fuego', emoji: '🌋' },
   ...Array.from({ length: count - 1 }, (_, i) => ({
     layout: 'content',
@@ -24,6 +31,7 @@ const slides = (count = 3) => [
     content: 'El magma sube.',
     bullets: ['Magma', 'Presión'],
     emoji: '🔥',
+    ...(i === count - 2 && activity !== null ? { activity } : {}),
   })),
 ];
 const reply = (overrides: Record<string, unknown> = {}) =>
@@ -44,6 +52,24 @@ describe('PresentationWriter', () => {
     expect(prompt).toContain('Grade: 5');
     expect(prompt).toContain('Topic: Volcanoes');
     expect(prompt).toContain('title, content, image_left, image_right, two_column, quote');
+    expect(prompt).toContain('poll, word_cloud, open_answer, draw, quick_check, self_check');
+  });
+
+  it('asks for no activity slides when the teacher turned them off', async () => {
+    const llm = new FakeLlmClient().replyWith(reply({ slides: slides(3, null) }));
+    await new PresentationWriter(llm).draft(request({ interactive: false }));
+    const prompt = llm.requests[0]?.messages[0]?.content ?? '';
+    expect(prompt).not.toContain('quick_check');
+    expect(prompt).toContain('No activity slides');
+  });
+
+  it('asks for one activity slide in a short deck and two in a longer one', async () => {
+    const short = new FakeLlmClient().replyWith(reply());
+    await new PresentationWriter(short).draft(request());
+    expect(short.requests[0]?.messages[0]?.content).toContain('exactly 1 activity slide');
+    const long = new FakeLlmClient().replyWith(reply({ slides: slides(6) }));
+    await new PresentationWriter(long).draft(request({ slideCount: 6 }));
+    expect(long.requests[0]?.messages[0]?.content).toContain('exactly 2 activity slides');
   });
 
   it('returns the drafted slides', async () => {
@@ -78,6 +104,29 @@ describe('reviewSlides', () => {
 
     expect(draft.ok && draft.value.slides[1]).toMatchObject({ emoji: '' });
     expect(draft.ok && draft.value.slides[1]?.bullets).toHaveLength(8);
+  });
+
+  it('keeps an activity slide, with its question, choices and right answer', () => {
+    const draft = review(reply());
+    expect(draft.ok && draft.value.slides[2]?.activity).toEqual(check);
+  });
+
+  it('asks again when an interactive deck has no activity slide', () => {
+    const result = review(reply({ slides: slides(3, null) }));
+    expect(!result.ok && result.error).toMatch(/activity slide/);
+  });
+
+  it('drops activities from a deck the teacher wanted without them', () => {
+    const draft = review(reply(), request({ interactive: false }));
+    expect(draft.ok && draft.value.slides.every((slide) => slide.activity === undefined)).toBe(
+      true,
+    );
+  });
+
+  it('names a wrong activity so the model can fix it', () => {
+    const wrong = slides(3, { kind: 'quick_check', prompt: '¿?', options: ['A', 'B'], answer: 5 });
+    const result = review(reply({ slides: wrong }));
+    expect(!result.ok && result.error).toMatch(/"slides.2.activity.answer"/);
   });
 
   it('falls back to the topic when the reply has no title', () => {

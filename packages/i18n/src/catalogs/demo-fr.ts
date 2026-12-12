@@ -186,6 +186,11 @@ export const demoFr: DemoMessages = {
         text: 'Indiquez un thème et le nombre de diapositives, choisissez un style et modifiez chaque diapositive avant de présenter.',
         alt: 'Une présentation rédigée par l’IA, ouverte dans l’éditeur de diapositives.',
       },
+      presentationActivity: {
+        title: 'Diapositives d’activité',
+        text: 'L’IA ajoute une mise en route et une vérification rapide. Transformez n’importe quelle diapositive en sondage, nuage de mots, réponse libre, dessin, vérification rapide ou auto-évaluation, puis modifiez la question et les choix.',
+        alt: 'Une diapositive avec une vérification rapide : une question et des choix lettrés, dans l’éditeur de diapositives.',
+      },
       presentationExport: {
         title: 'Présentez où vous voulez',
         text: 'Présentez depuis le navigateur, téléchargez en PowerPoint, envoyez vers Google Classroom et Slides, ouvrez dans Canva ou enregistrez sur OneDrive.',

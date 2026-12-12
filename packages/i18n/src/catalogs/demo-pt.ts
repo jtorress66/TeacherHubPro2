@@ -184,6 +184,11 @@ export const demoPt: DemoMessages = {
         text: 'Informe um tema e o número de slides, escolha um visual e edite cada slide antes de apresentar.',
         alt: 'Uma apresentação criada pela IA, aberta no editor de slides.',
       },
+      presentationActivity: {
+        title: 'Slides de atividade',
+        text: 'A IA adiciona um aquecimento e uma verificação rápida. Transforme qualquer slide em enquete, nuvem de palavras, resposta aberta, desenho, verificação rápida ou autoavaliação, e edite a pergunta e as opções.',
+        alt: 'Um slide com uma verificação rápida: uma pergunta e opções com letras, no editor de slides.',
+      },
       presentationExport: {
         title: 'Apresente onde quiser',
         text: 'Apresente pelo navegador, baixe em PowerPoint, envie para o Google Classroom e o Slides, abra no Canva ou salve no OneDrive.',

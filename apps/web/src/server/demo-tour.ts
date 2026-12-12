@@ -34,7 +34,11 @@ const chapters = [
     steps: ['assistantForm', 'assistantResult', 'assistantSources', 'rubric'],
     hero: 'assistantResult',
   },
-  { id: 'presentations', steps: ['presentation', 'presentationExport'], hero: 'presentation' },
+  {
+    id: 'presentations',
+    steps: ['presentation', 'presentationActivity', 'presentationExport'],
+    hero: 'presentation',
+  },
   { id: 'prep', steps: ['prepStart', 'prepReview'], hero: 'prepReview' },
   {
     id: 'assignments',

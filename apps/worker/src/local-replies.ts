@@ -76,7 +76,16 @@ function quizPartReply(from: number, to: number): string {
 }
 
 function slidesReply(request: LlmRequest): string {
-  const count = Number(/exactly (\d+) slides/.exec(promptOf(request))?.[1] ?? 3);
+  const prompt = promptOf(request);
+  const count = Number(/exactly (\d+) slides/.exec(prompt)?.[1] ?? 3);
+  // When activity slides are asked for, the last slide is a quick check.
+  const interactive = /Make exactly \d+ activity slide/.test(prompt);
+  const check = {
+    kind: 'quick_check',
+    prompt: 'Which point came first?',
+    options: ['First point', 'Second point'],
+    answer: 0,
+  };
   const slides = Array.from({ length: count }, (_, i) =>
     i === 0
       ? { layout: 'title', title: 'Local slides', subtitle: 'A local draft', emoji: '🌋' }
@@ -86,6 +95,7 @@ function slidesReply(request: LlmRequest): string {
           content: 'A short explanation.',
           bullets: ['First point', 'Second point'],
           emoji: '💡',
+          ...(interactive && i === count - 1 ? { activity: check } : {}),
         },
   );
   return JSON.stringify({ title: 'Local slides', slides });

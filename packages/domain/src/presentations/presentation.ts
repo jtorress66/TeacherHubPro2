@@ -4,6 +4,7 @@ import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
 import { assistantSubjects, type AssistantSubject } from '../assistant/content-request.ts';
+import { checkActivity, type ActivityInput, type SlideActivity } from './slide-activity.ts';
 
 /** Slide layouts, as data: the UI maps each to its regions. */
 export const slideLayouts = [
@@ -45,6 +46,8 @@ export interface Slide {
   readonly emoji: string;
   readonly bullets: readonly string[];
   readonly transition: SlideTransition;
+  /** What students do on this slide when it is presented live; null for a plain slide. */
+  readonly activity: SlideActivity | null;
 }
 
 export interface SlideInput {
@@ -55,6 +58,7 @@ export interface SlideInput {
   readonly emoji?: string | null;
   readonly bullets?: readonly string[];
   readonly transition?: string;
+  readonly activity?: ActivityInput | null;
 }
 
 export interface Presentation {
@@ -140,6 +144,11 @@ function slide(field: string, input: SlideInput): Checked<Slide> {
   if (!picture.ok) return picture;
   const points = bullets(`${field}.bullets`, input.bullets);
   if (!points.ok) return points;
+  const activity =
+    input.activity === undefined || input.activity === null
+      ? ok(null)
+      : checkActivity(`${field}.activity`, input.activity);
+  if (!activity.ok) return activity;
   return ok({
     layout: input.layout,
     title: title.value ?? '',
@@ -148,6 +157,7 @@ function slide(field: string, input: SlideInput): Checked<Slide> {
     emoji: picture.value,
     bullets: points.value,
     transition,
+    activity: activity.value,
   });
 }
 
@@ -239,7 +249,15 @@ export const blankSlide = (layout: SlideLayout, title = ''): Slide => ({
   emoji: '',
   bullets: [],
   transition: 'fade',
+  activity: null,
 });
+
+/** Slides as saved; slides saved before activities existed have none. */
+export const slidesFromJson = (json: readonly unknown[]): Slide[] =>
+  json.map((saved) => {
+    const slide = saved as Slide;
+    return { ...slide, activity: slide.activity ?? null };
+  });
 
 const inBounds = (list: readonly unknown[], index: number) =>
   Number.isInteger(index) && index >= 0 && index < list.length;

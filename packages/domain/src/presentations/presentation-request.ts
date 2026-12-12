@@ -21,6 +21,8 @@ export interface PresentationRequest {
   readonly slideCount: number;
   readonly theme: PresentationTheme;
   readonly language: Language;
+  /** Whether to add activity slides (polls, quick checks…) for presenting live. */
+  readonly interactive: boolean;
 }
 
 export interface PresentationRequestInput {
@@ -30,6 +32,8 @@ export interface PresentationRequestInput {
   readonly slideCount?: number;
   readonly theme?: string;
   readonly language: string;
+  /** Activity slides are added unless this is false. */
+  readonly interactive?: boolean;
 }
 
 /** What the AI drafts: a title and the slides. The teacher edits and saves it. */
@@ -63,5 +67,6 @@ export function createPresentationRequest(
     slideCount,
     theme: theme as PresentationTheme,
     language: input.language,
+    interactive: input.interactive ?? true,
   });
 }

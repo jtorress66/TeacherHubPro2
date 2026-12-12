@@ -105,6 +105,47 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     await expect(page.getByTestId('print-slides').locator('.print-slide')).toHaveCount(4);
   });
 
+  test(`AI slides end with a quick check the teacher can turn into a poll (${locale})`, async ({
+    page,
+  }) => {
+    await signUp(page, locale);
+    await page.getByRole('link', { name: t('nav.presentations'), exact: true }).click();
+    await page.getByRole('link', { name: t('presentations.generate') }).click();
+    await expect(
+      page
+        .getByRole('form', { name: t('presentations.generate') })
+        .getByLabel(t('presentations.interactive')),
+    ).toBeChecked();
+    const path = await draftSlides(page, locale, 'Volcanes');
+
+    const editor = page.getByRole('form', { name: t('presentations.edit') });
+    await editor.getByRole('button', { name: /Slide 4/ }).click();
+    const kind = editor.getByLabel(t('presentations.activityKind'));
+    await expect(kind).toHaveValue('quick_check');
+    await expect(editor.locator('.slide-activity-kind')).toHaveText(
+      t('presentations.activity_quick_check'),
+    );
+
+    await kind.selectOption('poll');
+    await editor.getByLabel(t('presentations.activityPrompt')).fill('¿Has visto un volcán?');
+    await editor.getByLabel(t('presentations.activityOptions')).fill('Sí\nNo\nEn fotos');
+    await expect(editor.locator('.slide-activity-choices li')).toHaveText([
+      'A. Sí',
+      'B. No',
+      'C. En fotos',
+    ]);
+    await editor.getByRole('button', { name: t('presentations.save') }).click();
+    await expect(
+      page.getByRole('status').filter({ hasText: t('presentations.saved') }),
+    ).toBeVisible();
+
+    await page.goto(`${path}/print`);
+    const last = page.getByTestId('print-slides').locator('.print-slide').last();
+    await expect(last.locator('.slide-activity-kind')).toHaveText(t('presentations.activity_poll'));
+    await expect(last.locator('.slide-activity-prompt')).toHaveText('¿Has visto un volcán?');
+    await expect(last.locator('.slide-activity-choices li')).toHaveCount(3);
+  });
+
   test(`a quiz or test numbers its questions 1, 2, 3 with answer choices between them (${locale})`, async ({
     page,
   }) => {

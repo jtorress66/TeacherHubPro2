@@ -286,6 +286,13 @@ async function presentations(tour: Tour) {
   await page.getByRole('button', { name: t('presentations.keep') }).click(worker);
   await expect(page).toHaveURL(/\/presentations\/[^/]+$/u);
   await take(tour, 'presentation');
+  await page
+    .getByRole('list', { name: t('presentations.title') })
+    .getByRole('button')
+    .nth(5)
+    .click();
+  await expect(page.locator('.slide-preview .slide-activity-card')).toBeVisible();
+  await take(tour, 'presentationActivity');
   await scrollTo(page, `section:has(h2:text-is("${t('presentations.classroomTitle')}"))`);
   await take(tour, 'presentationExport');
 }

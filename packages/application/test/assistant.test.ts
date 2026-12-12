@@ -227,7 +227,12 @@ describe('Presentations', () => {
       await new RequestPresentationDraft(world).execute({ actor, ...slidesInput }),
     );
     expect(job).toMatchObject({ kind: presentationDraftJobKind });
-    expect(job.payload).toEqual({ ...slidesInput, slideCount: 6, theme: 'ocean' });
+    expect(job.payload).toEqual({
+      ...slidesInput,
+      slideCount: 6,
+      theme: 'ocean',
+      interactive: true,
+    });
 
     advanceDays(world, 8);
     expect(await new RequestPresentationDraft(world).execute({ actor, ...slidesInput })).toEqual(

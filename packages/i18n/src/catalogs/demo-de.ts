@@ -185,6 +185,11 @@ export const demoDe: DemoMessages = {
         text: 'Geben Sie ein Thema und die Anzahl der Folien an, wählen Sie ein Design und bearbeiten Sie jede Folie, bevor Sie präsentieren.',
         alt: 'Eine von der KI entworfene Präsentation, geöffnet im Folieneditor.',
       },
+      presentationActivity: {
+        title: 'Aktivitätsfolien',
+        text: 'Die KI fügt einen Einstieg und einen Schnellcheck hinzu. Machen Sie aus jeder Folie eine Umfrage, Wortwolke, freie Antwort, Zeichnung, einen Schnellcheck oder eine Selbsteinschätzung, und bearbeiten Sie Frage und Antwortmöglichkeiten.',
+        alt: 'Eine Folie mit einem Schnellcheck: eine Frage und Antwortmöglichkeiten mit Buchstaben, im Folieneditor.',
+      },
       presentationExport: {
         title: 'Überall präsentieren',
         text: 'Präsentieren Sie im Browser, laden Sie PowerPoint herunter, senden Sie sie an Google Classroom und Slides, öffnen Sie sie in Canva oder speichern Sie sie in OneDrive.',

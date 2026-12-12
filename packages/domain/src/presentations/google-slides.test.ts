@@ -11,6 +11,7 @@ const slide = (overrides: Partial<Slide>): Slide => ({
   emoji: '',
   bullets: [],
   transition: 'none',
+  activity: null,
   ...overrides,
 });
 

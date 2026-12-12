@@ -8,6 +8,7 @@ import {
   type PresentationId,
   type PresentationRequest,
   type Result,
+  type ActivityInput,
   type SchoolId,
   type SlideInput,
   type UserId,
@@ -16,9 +17,21 @@ import type { LlmResponse } from '@thp/ports';
 import { objects, parseJsonObject, text, texts, type Json } from '../drafting/json-reply.ts';
 import { ruleBroken } from '../drafting/rule-broken.ts';
 
+function activityFrom(value: unknown): ActivityInput | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
+  const json = value as Json;
+  return {
+    kind: text(json.kind) ?? '',
+    prompt: text(json.prompt),
+    options: texts(json.options),
+    answer: typeof json.answer === 'number' ? json.answer : null,
+  };
+}
+
 /** Small slips (a word instead of an emoji, too many bullets) are fixed rather than retried. */
-function slideFrom(json: Json): SlideInput {
+function slideFrom(json: Json, interactive: boolean): SlideInput {
   const emoji = text(json.emoji) ?? '';
+  const activity = interactive ? activityFrom(json.activity) : null;
   return {
     layout: typeof json.layout === 'string' ? json.layout : '',
     title: text(json.title),
@@ -26,6 +39,7 @@ function slideFrom(json: Json): SlideInput {
     content: text(json.content),
     emoji: isSingleEmoji(emoji) ? emoji : '',
     bullets: texts(json.bullets).slice(0, maxBullets),
+    ...(activity === null ? {} : { activity }),
   };
 }
 
@@ -39,7 +53,7 @@ export function reviewSlides(
   }
   const json = parseJsonObject(reply.text);
   if (json === null) return err('The reply was not one JSON object.');
-  const slides = objects(json.slides).map(slideFrom);
+  const slides = objects(json.slides).map((slide) => slideFrom(slide, request.interactive));
   const count = String(request.slideCount);
   if (slides.length !== request.slideCount) {
     return err(
@@ -56,5 +70,8 @@ export function reviewSlides(
     slides,
     now: new Date(0),
   });
-  return checked.ok ? ok({ title, slides }) : err(ruleBroken(checked.error));
+  if (!checked.ok) return err(ruleBroken(checked.error));
+  if (request.interactive && !slides.some((slide) => slide.activity !== undefined))
+    return err('Add the activity slide asked for, with its "activity" object.');
+  return ok({ title, slides });
 }

@@ -46,6 +46,7 @@ export function Presenter(props: {
     <div className="presenter" role="region" aria-label={t('presentations.present')}>
       <SlideView
         key={index}
+        locale={props.locale}
         slide={slide}
         theme={props.theme}
         lang={props.contentLanguage}

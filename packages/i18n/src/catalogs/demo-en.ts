@@ -180,6 +180,11 @@ export const demoEn = {
         text: 'Give a topic and the number of slides, choose a theme, and edit each slide before you present.',
         alt: 'A presentation drafted by AI, open in the slide editor.',
       },
+      presentationActivity: {
+        title: 'Activity slides',
+        text: 'The AI adds a warm-up and a quick check. Turn any slide into a poll, word cloud, open answer, drawing, quick check or self-check, and edit the question and choices.',
+        alt: 'A slide with a quick check: a question and lettered choices, shown in the slide editor.',
+      },
       presentationExport: {
         title: 'Present it anywhere',
         text: 'Present from the browser, download PowerPoint, send it to Google Classroom and Slides, open it in Canva, or save it to OneDrive.',
