@@ -5,9 +5,9 @@ export const ptAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Seu espaço de ensino com IA',
+    title: 'Planeje a semana inteira com uma única frase.',
     tagline:
-      'Planos de aula, turmas, frequência, notas e portais para famílias em um só lugar, para professores, escolas e famílias que educam em casa.',
+      'O TeacherHubPro redige os planos de aula, os slides, as folhas de exercícios, o teste de sexta-feira e o recado para as famílias, e nada chega aos alunos ou às famílias até você aprovar.',
     getStarted: 'Comece seu teste grátis',
     logIn: 'Entrar',
     phraseLessons: 'Planejamento de aulas',
@@ -497,6 +497,7 @@ export const ptAppA = {
     district: 'Rede de ensino',
     perMonth: '{price} por mês',
     perYear: '{price} por ano',
+    yearlyPerMonth: '{price} por mês, cobrado anualmente',
     perTeacherPerMonth: '{price} por professor por mês, cobrado anualmente',
     minimumTeachers: 'Pelo menos {count} professores',
     freeTrial: 'Teste grátis',

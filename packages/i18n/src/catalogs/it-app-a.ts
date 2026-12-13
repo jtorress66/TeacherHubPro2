@@ -5,9 +5,9 @@ export const itAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Il Suo spazio di lavoro didattico con IA',
+    title: 'Pianifichi tutta la settimana da una sola frase.',
     tagline:
-      'Piani di lezione, classi, presenze, voti e portali per le famiglie in un unico posto, per insegnanti, scuole e famiglie che fanno istruzione parentale.',
+      'TeacherHubPro prepara la bozza dei piani di lezione, delle diapositive, delle schede, del quiz del venerdì e del messaggio alle famiglie, e nulla arriva a studenti o famiglie finché Lei non lo approva.',
     getStarted: 'Inizi la prova gratuita',
     logIn: 'Accedi',
     phraseLessons: 'Pianificazione delle lezioni',
@@ -504,6 +504,7 @@ export const itAppA = {
     district: 'Distretto',
     perMonth: '{price} al mese',
     perYear: "{price} all'anno",
+    yearlyPerMonth: '{price} al mese, fatturato annualmente',
     perTeacherPerMonth: '{price} per docente al mese, fatturato annualmente',
     minimumTeachers: 'Almeno {count} docenti',
     freeTrial: 'Prova gratuita',

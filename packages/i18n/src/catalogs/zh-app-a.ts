@@ -5,8 +5,9 @@ export const zhAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: '您的 AI 教学工作台',
-    tagline: '教案、班级、出勤、成绩和家长门户集于一处，服务教师、学校和在家教育家庭。',
+    title: '一句话，规划整整一周。',
+    tagline:
+      'TeacherHubPro 起草教案、幻灯片、练习单、周五小测和给家长的通知；在您批准之前，任何内容都不会发给学生或家长。',
     getStarted: '开始免费试用',
     logIn: '登录',
     phraseLessons: '教案规划',
@@ -481,6 +482,7 @@ export const zhAppA = {
     district: '学区',
     perMonth: '每月 {price}',
     perYear: '每年 {price}',
+    yearlyPerMonth: '每月 {price}，按年计费',
     perTeacherPerMonth: '每位教师每月 {price}，按年计费',
     minimumTeachers: '至少 {count} 位教师',
     freeTrial: '免费试用',

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { trialDays } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { onRequest, tools } from '../server/connected-tools.ts';
+import { tourImage, tourScreens, type TourStepId } from '../server/demo-tour.ts';
+import { testimonialsFor } from '../server/testimonials.ts';
 import { MarketingArt, type ArtName } from './marketing-art.tsx';
 import { featureCards, type FeatureKey } from './marketing-sections.tsx';
 
@@ -48,70 +50,68 @@ export function SourcesBadge({ locale }: { readonly locale: Locale }) {
   );
 }
 
-/** How much room each feature takes in the grid; the rest take one cell. */
-const tileSize: Partial<Record<ArtName, 'big' | 'wide' | 'full'>> = {
-  prep_agent: 'big',
-  assignments: 'wide',
-  ai_assistant: 'wide',
-  schools: 'full',
-};
-
-/** Prep Agent leads, then the rest in the order that fills the grid without gaps. */
-const tileOrder: readonly ArtName[] = [
-  'prep_agent',
-  'assignments',
-  'games',
-  'attendance',
-  'lesson_planner',
-  'gradebook',
-  'families',
-  'presentations',
-  'ai_assistant',
-  'learning',
-  'command_center',
-  'schools',
+/** The three things TeacherHubPro does, each shown with a real screen from the product tour. */
+export const pillars: readonly {
+  readonly id: 'plan' | 'teach' | 'grade';
+  readonly shot: TourStepId;
+  readonly features: readonly FeatureKey[];
+}[] = [
+  {
+    id: 'plan',
+    shot: 'prepReview',
+    features: ['prep_agent', 'lesson_planner', 'presentations', 'ai_assistant'],
+  },
+  {
+    id: 'teach',
+    shot: 'presentationLive',
+    features: ['games', 'learning', 'attendance', 'command_center'],
+  },
+  {
+    id: 'grade',
+    shot: 'aiGrading',
+    features: ['assignments', 'gradebook', 'families', 'schools'],
+  },
 ];
 
-/** The features as a grid of tiles in different sizes, each with a page to read more. */
-export function FeatureBento({ locale }: { readonly locale: Locale }) {
+const pillarKeys = {
+  plan: { title: 'marketing.landing.pillarPlanTitle', text: 'marketing.landing.pillarPlanText' },
+  teach: { title: 'marketing.landing.pillarTeachTitle', text: 'marketing.landing.pillarTeachText' },
+  grade: { title: 'marketing.landing.pillarGradeTitle', text: 'marketing.landing.pillarGradeText' },
+} as const;
+
+/** Plan & Create, Teach & Engage, Grade & Communicate: a screen, a sentence, and the features. */
+export function FeaturePillars({ locale }: { readonly locale: Locale }) {
   const t = createTranslator(locale);
   const hrefs = new Map(featureCards.map((card) => [card.key, card.href]));
+  const screen = tourScreens.desktop;
   return (
-    <ul className="bento">
-      {tileOrder.map((key) => {
-        const feature = key as FeatureKey;
-        const title = t(`marketing.feature.${feature}.title`);
-        const size = tileSize[key];
-        return (
-          <li key={key} className={size === undefined ? 'bento-tile' : `bento-tile ${size}`}>
-            <MarketingArt name={key} />
-            <h3>{title}</h3>
-            <p>{t(`marketing.feature.${feature}.text`)}</p>
-            {key === 'prep_agent' ? (
-              <ul className="bento-rows" aria-hidden="true">
-                <li>
-                  <i />
-                  {t('marketing.home.prepRow1')}
-                  <span>{t('marketing.home.ready')}</span>
+    <ul className="pillars">
+      {pillars.map((pillar) => (
+        <li key={pillar.id} className="card pillar" data-testid={`pillar-${pillar.id}`}>
+          <img
+            className="pillar-shot"
+            src={tourImage(locale, pillar.shot)}
+            alt={t(`demo.steps.${pillar.shot}.alt`)}
+            width={screen.width}
+            height={screen.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <h3>{t(pillarKeys[pillar.id].title)}</h3>
+          <p>{t(pillarKeys[pillar.id].text)}</p>
+          <ul className="pillar-features">
+            {pillar.features.map((feature) => {
+              return (
+                <li key={feature}>
+                  <Link href={`/${locale}${hrefs.get(feature) ?? '/features'}`}>
+                    {t(`marketing.feature.${feature}.title`)}
+                  </Link>
                 </li>
-                <li>
-                  <i className="blue" />
-                  {t('marketing.home.prepRow2')}
-                  <span>{t('marketing.home.ready')}</span>
-                </li>
-                <li>
-                  <i className="amber" />
-                  {t('marketing.home.prepRow3')}
-                  <span>{t('marketing.home.waiting')}</span>
-                </li>
-              </ul>
-            ) : null}
-            <Link href={`/${locale}${hrefs.get(key) ?? '/features'}`}>
-              {t('marketing.featuresPage.learnMore', { feature: title })}
-            </Link>
-          </li>
-        );
-      })}
+              );
+            })}
+          </ul>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -169,5 +169,34 @@ export function ApprovalPath({ locale }: { readonly locale: Locale }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Teachers' own approved words; the section is left out while there are none. */
+export function Testimonials({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
+  const shown = testimonialsFor(locale);
+  if (shown.length === 0) return null;
+  return (
+    <section className="m-section" aria-labelledby="testimonials-heading">
+      <h2 id="testimonials-heading">{t('marketing.landing.testimonialsTitle')}</h2>
+      <ul className="m-grid testimonials">
+        {shown.map((item) => (
+          <li key={item.id} className="card m-card">
+            <figure className="testimonial">
+              <blockquote lang={item.lang}>
+                <p>{item.quote}</p>
+              </blockquote>
+              <figcaption>
+                <strong>{item.name}</strong>, {t('marketing.landing.teacherRole')}
+                {item.translated ? (
+                  <span className="hint"> · {t('marketing.landing.translatedNote')}</span>
+                ) : null}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

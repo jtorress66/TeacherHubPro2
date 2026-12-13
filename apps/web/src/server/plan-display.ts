@@ -89,3 +89,9 @@ export function yearlySavingPercent(): number {
   const monthly = planCatalog.individual_monthly.priceCents * 12;
   return Math.floor((1 - planCatalog.individual_yearly.priceCents / monthly) * 100);
 }
+
+/** What the yearly plan comes to each month: "$6.58 a month, billed yearly". */
+export function yearlyPerMonth(locale: Locale): string {
+  const cents = Math.round(planCatalog.individual_yearly.priceCents / 12);
+  return createTranslator(locale)('plans.yearlyPerMonth', { price: money(cents, locale) });
+}

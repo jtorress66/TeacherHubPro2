@@ -5,9 +5,9 @@ export const frAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: "Votre espace d'enseignement avec l'IA",
+    title: 'Planifiez toute votre semaine à partir d’une seule phrase.',
     tagline:
-      'Plans de cours, classes, présences, notes et portails parents au même endroit, pour les enseignants, les écoles et les familles qui font l’instruction en famille.',
+      'TeacherHubPro rédige les plans de cours, les diapositives, les fiches d’exercices, le quiz du vendredi et le mot aux familles, et rien n’arrive aux élèves ni aux familles avant votre approbation.',
     getStarted: 'Commencer votre essai gratuit',
     logIn: 'Se connecter',
     phraseLessons: 'Planification des cours',
@@ -503,6 +503,7 @@ export const frAppA = {
     district: 'District',
     perMonth: '{price} par mois',
     perYear: '{price} par an',
+    yearlyPerMonth: '{price} par mois, facturé annuellement',
     perTeacherPerMonth: '{price} par enseignant et par mois, facturé annuellement',
     minimumTeachers: 'Au moins {count} enseignants',
     freeTrial: 'Essai gratuit',

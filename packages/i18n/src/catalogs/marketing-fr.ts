@@ -37,7 +37,26 @@ export const marketingFr: MarketingMessages = {
       linkedin: 'TeacherHubPro sur LinkedIn',
       youtube: 'TeacherHubPro sur YouTube',
     },
+    testimonials: {
+      nancy:
+        'TeacherHubPro m’a permis de simplifier la planification des cours, d’organiser les activités de classe et de réduire le temps que je consacre aux tâches administratives. Avoir ces outils sur une seule plateforme me permet de consacrer plus de temps à l’enseignement et aux besoins d’apprentissage individuels de mes élèves.',
+      omayra:
+        'TeacherHubPro offre des outils pratiques qui rendent la gestion de classe et la planification pédagogique plus efficaces. Ses fonctions assistées par l’IA m’aident à préparer du matériel pédagogique, à favoriser l’engagement des élèves et à gérer plus efficacement mes responsabilités quotidiennes d’enseignement.',
+    },
     landing: {
+      pilotCta: 'Demander un projet pilote pour votre école',
+      pillarPlanTitle: 'Planifier et créer',
+      pillarPlanText:
+        'Transformez une phrase en une semaine de plans, de diapositives et de fiches, alignés sur les normes de votre choix.',
+      pillarTeachTitle: 'Enseigner et captiver',
+      pillarTeachText:
+        'Présentez en direct pendant que les élèves répondent sur leur propre appareil, utilisez 11 types de jeux éducatifs et faites l’appel en quelques gestes.',
+      pillarGradeTitle: 'Évaluer et communiquer',
+      pillarGradeText:
+        'Importez un test PDF, confirmez les notes suggérées par l’IA, imprimez les bulletins et partagez les notes confirmées avec les familles.',
+      testimonialsTitle: 'Ce qu’en disent les enseignants',
+      translatedNote: 'Traduit de l’anglais',
+      teacherRole: 'Enseignant·e',
       metaTitle: 'TeacherHubPro : votre espace de travail pédagogique avec IA',
       metaDescription:
         "Planifiez, faites l'appel, notez, créez diapositives, jeux et quiz, et partagez les progrès avec les familles. L'IA propose, vous décidez. Essai gratuit.",
@@ -217,6 +236,7 @@ export const marketingFr: MarketingMessages = {
         'Dans TeacherHubPro, oui : l’IA rédige un brouillon de grille et vous le modifiez avant de l’utiliser. Cet outil gratuit en est la version manuelle, sans compte.',
     },
     home: {
+      bestValue: 'Meilleur rapport qualité-prix',
       seeItWork: 'Voir en action',
       fullTour: 'Suivez la visite complète, étape par étape',
       factTrial: 'Essai gratuit de {days} jours',
@@ -872,6 +892,8 @@ export const marketingFr: MarketingMessages = {
       cta: 'Parlez-nous de votre école',
     },
     contactPage: {
+      pilotMessage:
+        'Nous aimerions essayer TeacherHubPro dans notre école. Pouvez-vous nous parler d’un projet pilote ?',
       metaTitle: 'Contact : questions, démos et aide | TeacherHubPro',
       metaDescription:
         "Des questions, une démonstration pour votre école ou besoin d'aide : écrivez à l'équipe TeacherHubPro.",

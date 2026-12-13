@@ -7,6 +7,7 @@ import {
   trialAiNotice,
   planPrice as rawPlanPrice,
   totalPrice as rawTotalPrice,
+  yearlyPerMonth as rawYearlyPerMonth,
   yearlySavingPercent,
 } from './plan-display.ts';
 
@@ -15,6 +16,8 @@ const nonBreakingSpace = String.fromCharCode(160);
 const plain = (text: string) => text.replaceAll(nonBreakingSpace, ' ');
 const planPrice = (...args: Parameters<typeof rawPlanPrice>) => plain(rawPlanPrice(...args));
 const totalPrice = (...args: Parameters<typeof rawTotalPrice>) => plain(rawTotalPrice(...args));
+const yearlyPerMonth = (...args: Parameters<typeof rawYearlyPerMonth>) =>
+  plain(rawYearlyPerMonth(...args));
 
 describe('planPrice', () => {
   it('shows each plan price in the page language', () => {
@@ -137,5 +140,12 @@ describe('yearlySavingPercent', () => {
   it('compares the yearly plan with twelve months of the monthly plan, rounded down', () => {
     // $79.00 a year against 12 × $9.99 = $119.88: 34% less.
     expect(yearlySavingPercent()).toBe(34);
+  });
+});
+
+describe('yearlyPerMonth', () => {
+  it('shows what the yearly plan comes to each month, from the catalog price', () => {
+    expect(yearlyPerMonth('en')).toBe('$6.58 a month, billed yearly');
+    expect(yearlyPerMonth('es')).toBe('$6.58 al mes, facturado anualmente');
   });
 });

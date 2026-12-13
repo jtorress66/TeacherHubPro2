@@ -2862,3 +2862,29 @@ html:has(.m-chat) {
   height: auto;
   border-radius: 0.5rem;
 }
+
+/* Plan cards: the best-value tag and the pilot button */
+.m-plan {
+  position: relative;
+}
+
+.m-plan.featured {
+  border-color: var(--green);
+  background: linear-gradient(180deg, rgb(163 230 53 / 8%), transparent 60%), var(--surface);
+}
+
+.m-plan-tag {
+  position: absolute;
+  top: -0.75rem;
+  left: 1.25rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.m-plan-action {
+  margin-top: auto;
+}
