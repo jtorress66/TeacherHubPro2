@@ -17,12 +17,17 @@ export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
 }
 
 export default async function ContactPage(
-  props: LocaleParams & { readonly searchParams: Promise<{ tool?: string | string[] }> },
+  props: LocaleParams & {
+    readonly searchParams: Promise<{ tool?: string | string[]; pilot?: string | string[] }>;
+  },
 ) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   // "Ask about Clever" and the like start the message; only tools we list are accepted.
-  const tool = toolFrom((await props.searchParams).tool);
+  const query = await props.searchParams;
+  const tool = toolFrom(query.tool);
+  // "Request a school pilot" on the plans starts a school message.
+  const pilot = query.pilot === '1';
   return (
     <MarketingShell locale={locale} path="/contact">
       <PageIntro
@@ -33,11 +38,13 @@ export default async function ContactPage(
         <ContactForm
           locale={locale}
           message={
-            tool === null
-              ? undefined
-              : t('connectedTools.requestMessage', {
+            tool !== null
+              ? t('connectedTools.requestMessage', {
                   tool: t(`connectedTools.tool.${tool}.name`),
                 })
+              : pilot
+                ? t('marketing.contactPage.pilotMessage')
+                : undefined
           }
         />
       </section>

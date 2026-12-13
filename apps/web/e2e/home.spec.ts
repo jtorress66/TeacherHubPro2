@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { catalogs, createTranslator } from '@thp/i18n';
 
@@ -178,6 +179,68 @@ for (const locale of ['en', 'es'] as const) {
       await expect(page.locator('.hero-facts')).toContainText(
         text.factTrial.replace('{days}', '7'),
       );
+    });
+
+    test('the features come as three pillars, each with a real screen and its features', async ({
+      page,
+    }) => {
+      const t = createTranslator(locale);
+      await page.goto(`/${locale}`);
+      for (const [id, title] of [
+        ['plan', t('marketing.landing.pillarPlanTitle')],
+        ['teach', t('marketing.landing.pillarTeachTitle')],
+        ['grade', t('marketing.landing.pillarGradeTitle')],
+      ] as const) {
+        const pillar = page.getByTestId(`pillar-${id}`);
+        await expect(pillar.getByRole('heading', { level: 3, name: title })).toBeVisible();
+        await expect(pillar.locator('img')).toHaveAttribute('src', new RegExp(`^/tour/${locale}/`));
+        await expect(pillar.getByRole('link')).toHaveCount(4);
+      }
+      await expect(
+        page
+          .getByTestId('pillar-plan')
+          .getByRole('link', { name: t('marketing.feature.prep_agent.title') }),
+      ).toHaveAttribute('href', `/${locale}/features/workflow`);
+    });
+
+    test('the yearly plan is the best value with its monthly cost; schools can ask for a pilot', async ({
+      page,
+    }) => {
+      const t = createTranslator(locale);
+      await page.goto(`/${locale}`);
+      const yearly = page.getByTestId('plan-individual_yearly');
+      await expect(yearly).toContainText(text.bestValue);
+      await expect(yearly).toContainText(/6[.,]58/u);
+      await expect(page.getByTestId('plan-district').getByRole('link')).toHaveText(
+        t('marketing.landing.pilotCta'),
+      );
+      await page
+        .getByTestId('plan-school')
+        .getByRole('link', { name: t('marketing.landing.pilotCta') })
+        .click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/contact[?]pilot=1$`, 'u'));
+      await expect(page.getByLabel(t('marketing.contactPage.interest'))).toHaveValue('school');
+      await expect(page.getByLabel(t('marketing.contactPage.message'))).toHaveValue(
+        t('marketing.contactPage.pilotMessage'),
+      );
+    });
+
+    test('teachers’ approved quotes appear with their names, marked when translated', async ({
+      page,
+    }) => {
+      const t = createTranslator(locale);
+      await page.goto(`/${locale}`);
+      const section = page.getByRole('region', { name: t('marketing.landing.testimonialsTitle') });
+      await expect(section.locator('blockquote')).toHaveCount(2);
+      await expect(section).toContainText('Nancy F.');
+      await expect(section).toContainText('Omayra R.');
+      await expect(section).toContainText(t('marketing.testimonials.nancy'));
+      await expect(section.getByText(t('marketing.landing.translatedNote'))).toHaveCount(
+        locale === 'en' ? 0 : 2,
+      );
+      expect(
+        (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations,
+      ).toEqual([]);
     });
   });
 }

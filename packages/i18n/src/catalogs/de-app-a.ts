@@ -5,9 +5,9 @@ export const deAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Ihr KI-Arbeitsplatz für den Unterricht',
+    title: 'Planen Sie Ihre ganze Woche mit einem einzigen Satz.',
     tagline:
-      'Unterrichtspläne, Klassen, Anwesenheit, Noten und Elternportale an einem Ort – für Lehrkräfte, Schulen und Homeschooling-Familien.',
+      'TeacherHubPro entwirft Unterrichtspläne, Folien, Arbeitsblätter, das Freitagsquiz und die Nachricht an die Familien, und nichts erreicht Schüler oder Familien, bevor Sie es freigeben.',
     getStarted: 'Kostenlos testen',
     logIn: 'Anmelden',
     phraseLessons: 'Unterrichtsplanung',
@@ -505,6 +505,7 @@ export const deAppA = {
     district: 'Schulbezirk',
     perMonth: '{price} pro Monat',
     perYear: '{price} pro Jahr',
+    yearlyPerMonth: '{price} pro Monat, jährlich abgerechnet',
     perTeacherPerMonth: '{price} pro Lehrkraft und Monat, jährliche Abrechnung',
     minimumTeachers: 'Mindestens {count} Lehrkräfte',
     freeTrial: 'Kostenloser Test',

@@ -37,7 +37,26 @@ export const marketingPt: MarketingMessages = {
       linkedin: 'TeacherHubPro no LinkedIn',
       youtube: 'TeacherHubPro no YouTube',
     },
+    testimonials: {
+      nancy:
+        'O TeacherHubPro me ajudou a simplificar o planejamento das aulas, organizar as atividades da turma e reduzir o tempo que passo com tarefas administrativas. Ter essas ferramentas em uma só plataforma me permite dedicar mais tempo a ensinar e a atender às necessidades individuais de aprendizagem dos meus alunos.',
+      omayra:
+        'O TeacherHubPro oferece ferramentas práticas que tornam a gestão da sala de aula e o planejamento do ensino mais eficientes. Seus recursos com IA me ajudam a preparar materiais educativos, estimular o engajamento dos alunos e cuidar das minhas responsabilidades diárias de ensino com mais eficácia.',
+    },
     landing: {
+      pilotCta: 'Solicite um piloto para sua escola',
+      pillarPlanTitle: 'Planejar e criar',
+      pillarPlanText:
+        'Transforme uma frase em uma semana de planos, slides e folhas de exercícios, alinhados aos padrões que você escolher.',
+      pillarTeachTitle: 'Ensinar e engajar',
+      pillarTeachText:
+        'Apresente ao vivo enquanto os alunos respondem no próprio aparelho, use 11 tipos de jogos educativos e registre a frequência com poucos toques.',
+      pillarGradeTitle: 'Avaliar e comunicar',
+      pillarGradeText:
+        'Importe uma prova em PDF, confirme as notas sugeridas pela IA, imprima boletins e compartilhe as notas confirmadas com as famílias.',
+      testimonialsTitle: 'O que dizem os professores',
+      translatedNote: 'Traduzido do inglês',
+      teacherRole: 'Docente',
       metaTitle: 'TeacherHubPro: seu espaço de trabalho com IA para ensinar',
       metaDescription:
         'Planeje aulas, faça a chamada, dê notas, crie slides, jogos e quizzes e compartilhe o progresso com as famílias. A IA rascunha, você decide.',
@@ -211,6 +230,7 @@ export const marketingPt: MarketingMessages = {
         'No TeacherHubPro, sim: a IA faz um rascunho da rubrica e você o edita antes de usar. Esta ferramenta grátis é a versão manual, sem precisar de conta.',
     },
     home: {
+      bestValue: 'Melhor custo-benefício',
       seeItWork: 'Veja funcionando',
       fullTour: 'Veja o tour completo, passo a passo',
       factTrial: 'Teste grátis de {days} dias',
@@ -849,6 +869,8 @@ export const marketingPt: MarketingMessages = {
       cta: 'Fale conosco sobre a sua escola',
     },
     contactPage: {
+      pilotMessage:
+        'Gostaríamos de experimentar o TeacherHubPro na nossa escola. Poderiam nos falar sobre um piloto escolar?',
       metaTitle: 'Contato: dúvidas, demonstrações e ajuda | TeacherHubPro',
       metaDescription:
         'Dúvidas, uma demonstração para sua escola ou ajuda: escreva para a equipe do TeacherHubPro.',

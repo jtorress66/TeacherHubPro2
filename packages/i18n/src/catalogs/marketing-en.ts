@@ -34,7 +34,26 @@ export const marketingEn = {
       linkedin: 'TeacherHubPro on LinkedIn',
       youtube: 'TeacherHubPro on YouTube',
     },
+    testimonials: {
+      nancy:
+        'TeacherHubPro has helped me simplify lesson planning, organize classroom activities, and reduce the time I spend on administrative tasks. Having these tools in one platform allows me to dedicate more time to teaching and addressing my students’ individual learning needs.',
+      omayra:
+        'TeacherHubPro provides practical tools that make classroom management and instructional planning more efficient. Its AI-assisted features help me prepare educational materials, support student engagement, and manage my daily teaching responsibilities more effectively.',
+    },
     landing: {
+      pilotCta: 'Request a school pilot',
+      pillarPlanTitle: 'Plan & Create',
+      pillarPlanText:
+        'Turn one sentence into a week of plans, slides and worksheets, aligned to the standards you choose.',
+      pillarTeachTitle: 'Teach & Engage',
+      pillarTeachText:
+        'Present live while students answer on their own devices, play 11 kinds of learning games, and take attendance in a few taps.',
+      pillarGradeTitle: 'Grade & Communicate',
+      pillarGradeText:
+        'Import a PDF test, confirm the AI’s suggested grades, print report cards, and share confirmed grades with families.',
+      testimonialsTitle: 'What teachers say',
+      translatedNote: 'Translated from English',
+      teacherRole: 'Teacher',
       metaTitle: 'TeacherHubPro: your AI teaching workspace',
       metaDescription:
         'Plan lessons, take attendance, grade, make slides, games and quizzes, and share progress with families, with AI that drafts and you decide. Free 7-day trial.',
@@ -202,6 +221,7 @@ export const marketingEn = {
         'In TeacherHubPro, yes: the AI drafts a rubric and you edit it before using it. This free tool is the manual version, with no account needed.',
     },
     home: {
+      bestValue: 'Best value',
       seeItWork: 'See it work',
       fullTour: 'Take the full tour, step by step',
       factTrial: '{days}-day free trial',
@@ -821,6 +841,8 @@ export const marketingEn = {
       cta: 'Talk to us about your school',
     },
     contactPage: {
+      pilotMessage:
+        'We’d like to try TeacherHubPro with our school. Please tell us about a school pilot.',
       metaTitle: 'Contact us: demos, questions and help | TeacherHubPro',
       metaDescription:
         'Questions, a demo for your school, or help: write to the TeacherHubPro team.',

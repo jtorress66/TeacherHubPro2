@@ -37,9 +37,9 @@ export const es: Messages = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Tu espacio de enseñanza con IA',
+    title: 'Planifica toda tu semana con una sola oración.',
     tagline:
-      'Planes de clase, grupos, asistencia, calificaciones y portales para padres en un solo lugar, para maestros, escuelas y familias que educan en casa.',
+      'TeacherHubPro redacta los planes de clase, las diapositivas, las hojas de trabajo, la prueba del viernes y la nota para las familias, y nada llega a los estudiantes ni a las familias hasta que tú lo apruebes.',
     getStarted: 'Empieza tu prueba gratis',
     logIn: 'Iniciar sesión',
     phraseLessons: 'Planificación de clases',
@@ -530,6 +530,7 @@ export const es: Messages = {
     district: 'Distrito',
     perMonth: '{price} al mes',
     perYear: '{price} al año',
+    yearlyPerMonth: '{price} al mes, facturado anualmente',
     perTeacherPerMonth: '{price} por maestro al mes, facturado anualmente',
     minimumTeachers: 'Mínimo {count} maestros',
     freeTrial: 'Prueba gratis',

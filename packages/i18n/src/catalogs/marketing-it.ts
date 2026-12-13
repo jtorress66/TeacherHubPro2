@@ -37,7 +37,26 @@ export const marketingIt: MarketingMessages = {
       linkedin: 'TeacherHubPro su LinkedIn',
       youtube: 'TeacherHubPro su YouTube',
     },
+    testimonials: {
+      nancy:
+        'TeacherHubPro mi ha aiutato a semplificare la pianificazione delle lezioni, organizzare le attività in classe e ridurre il tempo che dedico alle attività amministrative. Avere questi strumenti in un’unica piattaforma mi permette di dedicare più tempo all’insegnamento e ai bisogni di apprendimento individuali dei miei studenti.',
+      omayra:
+        'TeacherHubPro offre strumenti pratici che rendono più efficienti la gestione della classe e la pianificazione didattica. Le sue funzioni assistite dall’IA mi aiutano a preparare materiali didattici, favorire il coinvolgimento degli studenti e gestire con più efficacia le mie responsabilità quotidiane di insegnamento.',
+    },
     landing: {
+      pilotCta: 'Richieda un progetto pilota per la Sua scuola',
+      pillarPlanTitle: 'Pianificare e creare',
+      pillarPlanText:
+        'Trasformi una frase in una settimana di piani, diapositive e schede, allineati agli standard che sceglie.',
+      pillarTeachTitle: 'Insegnare e coinvolgere',
+      pillarTeachText:
+        'Presenti dal vivo mentre gli studenti rispondono dal proprio dispositivo, usi 11 tipi di giochi educativi e registri le presenze con pochi tocchi.',
+      pillarGradeTitle: 'Valutare e comunicare',
+      pillarGradeText:
+        'Importi una verifica in PDF, confermi i voti suggeriti dall’IA, stampi le pagelle e condivida i voti confermati con le famiglie.',
+      testimonialsTitle: 'Cosa dicono gli insegnanti',
+      translatedNote: 'Tradotto dall’inglese',
+      teacherRole: 'Docente',
       metaTitle: 'TeacherHubPro: il Suo spazio di lavoro didattico con IA',
       metaDescription:
         "Pianifichi lezioni, registri presenze, valuti, crei diapositive, giochi e quiz e condivida i progressi con le famiglie. L'IA prepara, Lei decide.",
@@ -213,6 +232,7 @@ export const marketingIt: MarketingMessages = {
         'In TeacherHubPro sì: l’IA prepara una bozza di rubrica e lei la modifica prima di usarla. Questo strumento gratuito è la versione manuale, senza account.',
     },
     home: {
+      bestValue: 'Miglior rapporto qualità-prezzo',
       seeItWork: 'Guardalo all’opera',
       fullTour: 'Segui il tour completo, passo dopo passo',
       factTrial: 'Prova gratuita di {days} giorni',
@@ -854,6 +874,8 @@ export const marketingIt: MarketingMessages = {
       cta: 'Ci parli della Sua scuola',
     },
     contactPage: {
+      pilotMessage:
+        'Vorremmo provare TeacherHubPro nella nostra scuola. Potete darci informazioni su un progetto pilota?',
       metaTitle: 'Contatti: domande, demo e assistenza | TeacherHubPro',
       metaDescription:
         'Domande, una demo per la Sua scuola o assistenza: scriva al team di TeacherHubPro.',

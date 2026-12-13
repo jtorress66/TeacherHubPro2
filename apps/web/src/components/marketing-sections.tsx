@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import { planIds, trialDays } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { planName, planPrice, yearlySavingPercent } from '../server/plan-display.ts';
+import {
+  planName,
+  planPrice,
+  yearlyPerMonth,
+  yearlySavingPercent,
+} from '../server/plan-display.ts';
 import { useCaseSlugs } from '../server/marketing-pages.ts';
 import { MarketingArt, type ArtName } from './marketing-art.tsx';
 
@@ -84,45 +89,46 @@ export function UseCaseCards({ locale }: { readonly locale: Locale }) {
 }
 
 /**
- * Every plan with its catalog price: the only prices the site states. `saving` marks the yearly
- * plan with how much less it costs than paying monthly.
+ * Every plan with its catalog price: the only prices the site states. The yearly plan is marked as
+ * the best value with what it comes to each month; schools and districts can ask for a pilot.
  */
-export function PlanCards({
-  locale,
-  full,
-  saving = false,
-}: {
-  readonly locale: Locale;
-  readonly full: boolean;
-  readonly saving?: boolean;
-}) {
+export function PlanCards({ locale, full }: { readonly locale: Locale; readonly full: boolean }) {
   const t = createTranslator(locale);
   return (
     <ul className="m-grid m-grid-4" aria-label={t('marketing.nav.pricing')}>
-      {planIds.map((id) => (
-        <li
-          key={id}
-          className={
-            saving && id === 'individual_yearly'
-              ? 'card m-card m-plan featured'
-              : 'card m-card m-plan'
-          }
-          data-testid={`plan-${id}`}
-        >
-          {saving && id === 'individual_yearly' ? (
-            <span className="m-plan-tag">
-              {t('marketing.home.save', { percent: yearlySavingPercent() })}
-            </span>
-          ) : null}
-          <h3>{planName(id, locale)}</h3>
-          <p className="m-price">{planPrice(id, locale)}</p>
-          {full && (id === 'school' || id === 'district') ? (
-            <p className="hint">
-              {t('marketing.pricingPage.minimum', { count: id === 'school' ? 10 : 100 })}
-            </p>
-          ) : null}
-        </li>
-      ))}
+      {planIds.map((id) => {
+        const best = id === 'individual_yearly';
+        const forSchools = id === 'school' || id === 'district';
+        return (
+          <li
+            key={id}
+            className={best ? 'card m-card m-plan featured' : 'card m-card m-plan'}
+            data-testid={`plan-${id}`}
+          >
+            {best ? (
+              <span className="m-plan-tag">
+                {t('marketing.home.bestValue')} ·{' '}
+                {t('marketing.home.save', { percent: yearlySavingPercent() })}
+              </span>
+            ) : null}
+            <h3>{planName(id, locale)}</h3>
+            <p className="m-price">{planPrice(id, locale)}</p>
+            {best ? <p className="hint">{yearlyPerMonth(locale)}</p> : null}
+            {full && forSchools ? (
+              <p className="hint">
+                {t('marketing.pricingPage.minimum', { count: id === 'school' ? 10 : 100 })}
+              </p>
+            ) : null}
+            {forSchools ? (
+              <p className="m-plan-action">
+                <Link href={`/${locale}/contact?pilot=1`} className="button secondary">
+                  {t('marketing.landing.pilotCta')}
+                </Link>
+              </p>
+            ) : null}
+          </li>
+        );
+      })}
     </ul>
   );
 }

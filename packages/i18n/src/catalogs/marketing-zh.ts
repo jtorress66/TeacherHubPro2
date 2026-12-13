@@ -35,7 +35,24 @@ export const marketingZh: MarketingMessages = {
       linkedin: 'TeacherHubPro 的 LinkedIn 主页',
       youtube: 'TeacherHubPro 的 YouTube 频道',
     },
+    testimonials: {
+      nancy:
+        'TeacherHubPro 帮我简化了备课、整理了课堂活动，也减少了我花在行政事务上的时间。所有工具都在一个平台上，让我能把更多时间用于教学，并关注每位学生的个别学习需求。',
+      omayra:
+        'TeacherHubPro 提供实用的工具，让课堂管理和教学规划更高效。它的 AI 辅助功能帮助我准备教学材料、提升学生参与度，并更有效地处理日常教学工作。',
+    },
     landing: {
+      pilotCta: '申请学校试点',
+      pillarPlanTitle: '规划与创作',
+      pillarPlanText: '把一句话变成一周的教案、幻灯片和练习单，并对齐您选择的课程标准。',
+      pillarTeachTitle: '教学与互动',
+      pillarTeachText:
+        '现场演示，学生在自己的设备上作答；使用 11 种教育游戏；轻点几下即可完成考勤。',
+      pillarGradeTitle: '评分与沟通',
+      pillarGradeText: '导入 PDF 试卷，确认 AI 建议的分数，打印成绩单，并与家长分享已确认的成绩。',
+      testimonialsTitle: '教师怎么说',
+      translatedNote: '译自英文',
+      teacherRole: '教师',
       metaTitle: 'TeacherHubPro：您的 AI 教学工作空间',
       metaDescription:
         '备课、考勤、评分，制作幻灯片、游戏和测验，并与家庭分享学习进度。AI 负责起草，由您做决定。免费试用 7 天。',
@@ -188,6 +205,7 @@ export const marketingZh: MarketingMessages = {
         '在 TeacherHubPro 中可以：AI 起草量规，您在使用前进行编辑。这个免费工具是手动版本，无需账户。',
     },
     home: {
+      bestValue: '最划算',
       seeItWork: '看看实际效果',
       fullTour: '逐步查看完整导览',
       factTrial: '{days} 天免费试用',
@@ -740,6 +758,7 @@ export const marketingZh: MarketingMessages = {
       cta: '与我们谈谈您的学校',
     },
     contactPage: {
+      pilotMessage: '我们希望在学校试用 TeacherHubPro，请告诉我们学校试点的相关信息。',
       metaTitle: '联系我们 | TeacherHubPro',
       metaDescription: '有问题、想为您的学校安排演示，或需要帮助：请写信给 TeacherHubPro 团队。',
       title: '联系我们',

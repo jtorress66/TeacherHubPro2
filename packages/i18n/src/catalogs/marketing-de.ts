@@ -37,7 +37,26 @@ export const marketingDe: MarketingMessages = {
       linkedin: 'TeacherHubPro auf LinkedIn',
       youtube: 'TeacherHubPro auf YouTube',
     },
+    testimonials: {
+      nancy:
+        'TeacherHubPro hat mir geholfen, die Unterrichtsplanung zu vereinfachen, Aktivitäten im Klassenzimmer zu organisieren und weniger Zeit mit Verwaltungsaufgaben zu verbringen. Da ich all diese Werkzeuge auf einer Plattform habe, kann ich mehr Zeit für den Unterricht und die individuellen Lernbedürfnisse meiner Schüler aufwenden.',
+      omayra:
+        'TeacherHubPro bietet praktische Werkzeuge, die Klassenführung und Unterrichtsplanung effizienter machen. Die KI-gestützten Funktionen helfen mir, Unterrichtsmaterialien vorzubereiten, die Beteiligung der Schüler zu fördern und meine täglichen Aufgaben als Lehrkraft wirksamer zu bewältigen.',
+    },
     landing: {
+      pilotCta: 'Pilotprojekt für Ihre Schule anfragen',
+      pillarPlanTitle: 'Planen und gestalten',
+      pillarPlanText:
+        'Machen Sie aus einem Satz eine Woche mit Plänen, Folien und Arbeitsblättern, abgestimmt auf die Standards Ihrer Wahl.',
+      pillarTeachTitle: 'Unterrichten und begeistern',
+      pillarTeachText:
+        'Präsentieren Sie live, während die Schüler auf ihren eigenen Geräten antworten, nutzen Sie 11 Arten von Lernspielen und erfassen Sie die Anwesenheit mit wenigen Klicks.',
+      pillarGradeTitle: 'Bewerten und informieren',
+      pillarGradeText:
+        'Importieren Sie einen PDF-Test, bestätigen Sie die von der KI vorgeschlagenen Noten, drucken Sie Zeugnisse und teilen Sie bestätigte Noten mit den Familien.',
+      testimonialsTitle: 'Was Lehrkräfte sagen',
+      translatedNote: 'Aus dem Englischen übersetzt',
+      teacherRole: 'Lehrkraft',
       metaTitle: 'TeacherHubPro: Ihr KI-Arbeitsbereich für den Unterricht',
       metaDescription:
         'Unterricht planen, Anwesenheit erfassen, bewerten, Folien, Spiele und Quizze erstellen und Fortschritte mit Familien teilen. Die KI entwirft, Sie entscheiden.',
@@ -214,6 +233,7 @@ export const marketingDe: MarketingMessages = {
         'In TeacherHubPro ja: Die KI entwirft ein Raster, und Sie bearbeiten es, bevor Sie es verwenden. Dieses kostenlose Tool ist die manuelle Version, ohne Konto.',
     },
     home: {
+      bestValue: 'Bestes Preis-Leistungs-Verhältnis',
       seeItWork: 'In Aktion ansehen',
       fullTour: 'Die ganze Tour ansehen, Schritt für Schritt',
       factTrial: '{days} Tage kostenlos testen',
@@ -859,6 +879,8 @@ export const marketingDe: MarketingMessages = {
       cta: 'Sprechen Sie mit uns über Ihre Schule',
     },
     contactPage: {
+      pilotMessage:
+        'Wir möchten TeacherHubPro an unserer Schule ausprobieren. Bitte informieren Sie uns über ein Pilotprojekt.',
       metaTitle: 'Kontakt: Fragen, Demos und Hilfe | TeacherHubPro',
       metaDescription:
         'Fragen, eine Demo für Ihre Schule oder Hilfe: Schreiben Sie dem TeacherHubPro-Team.',

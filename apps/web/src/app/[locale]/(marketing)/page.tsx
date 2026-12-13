@@ -14,9 +14,10 @@ import { HomeLanguages } from '../../../components/home-languages.tsx';
 import { MotionToggle } from '../../../components/motion-toggle.tsx';
 import {
   ApprovalPath,
-  FeatureBento,
+  FeaturePillars,
   HeroFacts,
   SourcesBadge,
+  Testimonials,
   ToolGroups,
 } from '../../../components/home-sections.tsx';
 import { HomeSticky } from '../../../components/home-sticky.tsx';
@@ -179,7 +180,7 @@ export default async function HomePage({
       <section className="m-section" aria-labelledby="features-heading">
         <h2 id="features-heading">{t('marketing.landing.featuresTitle')}</h2>
         <p className="tagline">{t('marketing.landing.featuresIntro')}</p>
-        <FeatureBento locale={locale} />
+        <FeaturePillars locale={locale} />
       </section>
 
       <section className="m-section home-languages" aria-labelledby="languages-heading">
@@ -255,10 +256,12 @@ export default async function HomePage({
         <FreeToolList locale={locale} level="h3" />
       </section>
 
+      <Testimonials locale={locale} />
+
       <section className="m-section home-pricing" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">{t('marketing.landing.pricingTitle')}</h2>
         <p className="tagline">{t('marketing.landing.pricingIntro', { days: trialDays })}</p>
-        <PlanCards locale={locale} full={false} saving />
+        <PlanCards locale={locale} full={false} />
         <p>
           <Link href={`/${locale}/pricing`}>{t('marketing.landing.pricingSee')}</Link>
         </p>

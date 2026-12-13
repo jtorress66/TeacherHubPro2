@@ -36,9 +36,9 @@ export const en = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Your AI teaching workspace',
+    title: 'Plan your whole week from one sentence.',
     tagline:
-      'Lesson plans, classes, attendance, grades and parent portals in one place, for teachers, schools and homeschool families.',
+      'TeacherHubPro drafts the lesson plans, slides, worksheets, Friday quiz and parent note, and nothing reaches students or families until you approve it.',
     getStarted: 'Start your free trial',
     logIn: 'Log in',
     phraseLessons: 'Lesson Planning',
@@ -522,6 +522,7 @@ export const en = {
     district: 'District',
     perMonth: '{price} per month',
     perYear: '{price} per year',
+    yearlyPerMonth: '{price} a month, billed yearly',
     perTeacherPerMonth: '{price} per teacher per month, billed yearly',
     minimumTeachers: 'At least {count} teachers',
     freeTrial: 'Free trial',
