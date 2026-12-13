@@ -12,7 +12,7 @@ export const marketingEs: MarketingMessages = {
     },
     nav: {
       label: 'Principal',
-      demo: 'Demostración',
+      demo: 'Demo',
       features: 'Funciones',
       useCases: 'Para quién',
       pricing: 'Precios',

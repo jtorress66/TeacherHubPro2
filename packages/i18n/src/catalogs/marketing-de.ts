@@ -14,7 +14,7 @@ export const marketingDe: MarketingMessages = {
       label: 'Hauptmenü',
       demo: 'Demo',
       features: 'Funktionen',
-      useCases: 'Anwendungsfälle',
+      useCases: 'Für wen',
       pricing: 'Preise',
       freeTools: 'Gratis-Tools',
       contact: 'Kontakt',
