@@ -4,7 +4,7 @@ export const aboutEs = {
   about: {
     metaTitle: 'Conozca al fundador | TeacherHubPro',
     metaDescription:
-      'TeacherHubPro nació de las noches y los fines de semana de una maestra. Conoce a su fundador, Juan H. Torres-Figueroa, ingeniero de software de Puerto Rico.',
+      'TeacherHubPro nació de las noches y los fines de semana de una maestra. Conozca a su fundador, Juan H. Torres-Figueroa, ingeniero de software de Puerto Rico.',
     footerLink: 'Sobre nosotros',
     translatedNote: 'Traducido del inglés',
     title: 'Conozca al fundador',
