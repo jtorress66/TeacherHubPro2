@@ -6,6 +6,7 @@ import { documentsEn } from './documents-en.ts';
 import { consentEn } from './consent-en.ts';
 import { progressEn } from './progress-en.ts';
 import { lessonsEn } from './lessons-en.ts';
+import { aboutEn } from './about-en.ts';
 import { nameSchoolEn } from './name-school-en.ts';
 import { familyMessagesEn } from './family-messages-en.ts';
 import { admissionsEn } from './admissions-en.ts';
@@ -24,6 +25,7 @@ export const en = {
   ...consentEn,
   ...progressEn,
   ...lessonsEn,
+  ...aboutEn,
   ...nameSchoolEn,
   ...familyMessagesEn,
   ...admissionsEn,

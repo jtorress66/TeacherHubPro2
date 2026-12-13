@@ -92,6 +92,7 @@ const staticPaths = [
   '/blog',
   '/resources',
   '/accessibility-report',
+  '/about',
 ];
 
 /** Every public page's path after the language, e.g. "/pricing" ("" is the home page). */

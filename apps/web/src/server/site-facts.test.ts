@@ -46,12 +46,19 @@ describe('site facts for search engines and AI assistants', () => {
     expect(data.offers.every((offer) => offer.priceCurrency === 'USD')).toBe(true);
   });
 
-  it('names the company behind the app with its LinkedIn and YouTube profiles', () => {
+  it('names the company behind the app, its founder, and its LinkedIn and YouTube profiles', () => {
     expect(softwareApplicationData(site, 'en').publisher).toEqual({
       '@type': 'Organization',
       name: 'TeacherHubPro',
       url: site,
       sameAs: [socialLinks.linkedin, socialLinks.youtube],
+      founder: {
+        '@type': 'Person',
+        name: 'Juan H. Torres-Figueroa',
+        jobTitle: 'Founder & CEO',
+        url: `${site}/en/about`,
+        image: `${site}/brand/founder.webp`,
+      },
     });
   });
 
@@ -62,7 +69,7 @@ describe('site facts for search engines and AI assistants', () => {
     for (const key of includedFeatures) expect(text).toContain(t(`marketing.included.${key}`));
     for (const id of planIds) expect(text).toContain(planPrice(id, 'en'));
     expect(text).toContain('7-day free trial');
-    for (const path of ['/en/features', '/en/pricing', '/en/integrations', '/en/ai']) {
+    for (const path of ['/en/features', '/en/pricing', '/en/integrations', '/en/ai', '/en/about']) {
       expect(text).toContain(`${site}${path}`);
     }
     expect(text).toContain(socialLinks.linkedin);
