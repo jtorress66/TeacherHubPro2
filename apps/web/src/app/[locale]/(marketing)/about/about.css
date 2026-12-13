@@ -1,0 +1,99 @@
+/* Meet the Founder */
+.about-intro {
+  display: grid;
+  max-width: 52rem;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-photo {
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+}
+
+.about-intro h1 {
+  margin: 0 0 0.5rem;
+}
+
+.about-name {
+  margin: 0;
+  color: var(--heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.about-role {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+}
+
+.about-story {
+  max-width: 52rem;
+}
+
+.about-story section + section {
+  margin-top: 2.5rem;
+}
+
+.about-story p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.about-question {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.about-message {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.about-message blockquote {
+  margin: 0;
+}
+
+.about-message blockquote p:first-child::before {
+  content: open-quote;
+}
+
+.about-message blockquote p:last-child::after {
+  content: close-quote;
+}
+
+.about-message figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.about-message figcaption strong {
+  color: var(--heading);
+}
+
+.about-motto {
+  color: var(--heading);
+  font-weight: 800;
+}
+
+@media (max-width: 40rem) {
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .about-photo {
+    max-width: 10rem;
+  }
+}

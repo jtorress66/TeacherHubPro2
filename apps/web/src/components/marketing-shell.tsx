@@ -111,6 +111,9 @@ export function MarketingShell(props: {
           <h2 id="footer-company">{t('marketing.footer.company')}</h2>
           <ul>
             <li>
+              <Link href={`${base}/about`}>{t('about.footerLink')}</Link>
+            </li>
+            <li>
               <Link href={`${base}/enterprise`}>{t('marketing.footer.enterprise')}</Link>
             </li>
             <li>

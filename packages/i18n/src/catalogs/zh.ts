@@ -7,6 +7,7 @@ import { documentsZh } from './documents-zh.ts';
 import { consentZh } from './consent-zh.ts';
 import { progressZh } from './progress-zh.ts';
 import { lessonsZh } from './lessons-zh.ts';
+import { aboutZh } from './about-zh.ts';
 import { nameSchoolZh } from './name-school-zh.ts';
 import { familyMessagesZh } from './family-messages-zh.ts';
 import { admissionsZh } from './admissions-zh.ts';
@@ -27,6 +28,7 @@ export const zh: Messages = {
   ...consentZh,
   ...progressZh,
   ...lessonsZh,
+  ...aboutZh,
   ...nameSchoolZh,
   ...familyMessagesZh,
   ...admissionsZh,

@@ -7,6 +7,7 @@ import { documentsPt } from './documents-pt.ts';
 import { consentPt } from './consent-pt.ts';
 import { progressPt } from './progress-pt.ts';
 import { lessonsPt } from './lessons-pt.ts';
+import { aboutPt } from './about-pt.ts';
 import { nameSchoolPt } from './name-school-pt.ts';
 import { familyMessagesPt } from './family-messages-pt.ts';
 import { admissionsPt } from './admissions-pt.ts';
@@ -27,6 +28,7 @@ export const pt: Messages = {
   ...consentPt,
   ...progressPt,
   ...lessonsPt,
+  ...aboutPt,
   ...nameSchoolPt,
   ...familyMessagesPt,
   ...admissionsPt,

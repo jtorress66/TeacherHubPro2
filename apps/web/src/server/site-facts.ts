@@ -1,5 +1,6 @@
 import { planCatalog, planIds, trialDays } from '@thp/domain';
 import { createTranslator, locales, type Locale } from '@thp/i18n';
+import { founderPhoto } from './about-page.ts';
 import { planName, planPrice } from './plan-display.ts';
 import { socialLinks } from './social-links.ts';
 
@@ -63,6 +64,13 @@ export function softwareApplicationData(site: string, locale: Locale) {
       name: 'TeacherHubPro',
       url: site,
       sameAs: [socialLinks.linkedin, socialLinks.youtube],
+      founder: {
+        '@type': 'Person',
+        name: 'Juan H. Torres-Figueroa',
+        jobTitle: 'Founder & CEO',
+        url: `${site}/en/about`,
+        image: `${site}${founderPhoto.src}`,
+      },
     },
   };
 }
@@ -74,6 +82,7 @@ const pages = [
   ['Pricing', '/pricing'],
   ['Schools and districts', '/enterprise'],
   ['Privacy and trust', '/trust'],
+  ['About the founder', '/about'],
 ] as const;
 
 /** The plain-text summary served at /llms.txt, in English. */

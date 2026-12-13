@@ -7,6 +7,7 @@ import { documentsEs } from './documents-es.ts';
 import { consentEs } from './consent-es.ts';
 import { progressEs } from './progress-es.ts';
 import { lessonsEs } from './lessons-es.ts';
+import { aboutEs } from './about-es.ts';
 import { nameSchoolEs } from './name-school-es.ts';
 import { familyMessagesEs } from './family-messages-es.ts';
 import { admissionsEs } from './admissions-es.ts';
@@ -25,6 +26,7 @@ export const es: Messages = {
   ...consentEs,
   ...progressEs,
   ...lessonsEs,
+  ...aboutEs,
   ...nameSchoolEs,
   ...familyMessagesEs,
   ...admissionsEs,
