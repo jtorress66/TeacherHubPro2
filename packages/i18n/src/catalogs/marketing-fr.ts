@@ -13,8 +13,8 @@ export const marketingFr: MarketingMessages = {
     nav: {
       label: 'Principal',
       demo: 'Démo',
-      features: 'Fonctionnalités',
-      useCases: "Cas d'usage",
+      features: 'Fonctions',
+      useCases: 'Pour qui',
       pricing: 'Tarifs',
       freeTools: 'Outils gratuits',
       contact: 'Contact',
