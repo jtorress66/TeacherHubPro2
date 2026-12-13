@@ -10,6 +10,7 @@ import {
 import { createTranslator, type Locale } from '@thp/i18n';
 import { DrawingPicture } from '../../../../../../components/lessons/drawing-picture.tsx';
 import { LessonResults } from '../../../../../../components/lessons/lesson-results.tsx';
+import { MisconceptionsForm } from '../../../../../../components/lessons/misconceptions-form.tsx';
 import { TableScroll } from '../../../../../../components/table-scroll.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
@@ -67,6 +68,7 @@ export default async function LessonResultsPage(props: Props) {
   if (!found.ok) notFound();
   const { session, participants, slides } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+  const hasAnswers = slides.some((entry) => entry.answers.some((a) => !a.hidden));
   const back =
     session.presentationId === null
       ? `/${locale}/app/presentations`
@@ -83,6 +85,21 @@ export default async function LessonResultsPage(props: Props) {
         {t('lessons.joined', { count: participants.length })}
       </p>
       <p className="notice">{t('lessons.privateNote')}</p>
+      {hasAnswers ? (
+        <section className="card stack" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">{t('lessons.summaryTitle')}</h2>
+          <p>{t('lessons.summaryIntro')}</p>
+          {session.status === 'ended' ? (
+            <MisconceptionsForm
+              locale={locale}
+              sessionId={session.id}
+              label={t('lessons.summaryButton')}
+            />
+          ) : (
+            <p className="muted">{t('lessons.summaryNeedsEnd')}</p>
+          )}
+        </section>
+      ) : null}
       {slides.length === 0 ? <p>{t('lessons.noActivities')}</p> : null}
       {slides.map((entry) => (
         <section key={entry.index} className="card stack">

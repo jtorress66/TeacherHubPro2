@@ -1681,6 +1681,29 @@ button.answer:hover {
   font-weight: 600;
 }
 
+/* The AI's draft of what a class misunderstood: one card per point, students as chips. */
+.misconception-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.misconception-list h3,
+.misconception-list p {
+  margin: 0;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .lesson-steps {
   display: grid;
   gap: 0.35rem;

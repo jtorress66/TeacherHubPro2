@@ -119,6 +119,7 @@ export * from './presentations/presentation-request.ts';
 export * from './presentations/slide-activity.ts';
 export * from './lessons/lesson-session.ts';
 export * from './lessons/lesson-response.ts';
+export * from './lessons/lesson-misconceptions.ts';
 export * from './rubrics/rubric.ts';
 export * from './rubrics/rubric-request.ts';
 export * from './substitutes/sub-packet.ts';

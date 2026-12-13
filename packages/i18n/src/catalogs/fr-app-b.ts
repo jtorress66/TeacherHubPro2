@@ -1455,6 +1455,8 @@ export const frAppB = {
   },
   errors: {
     nothing_to_explain: 'Toutes les cartes ont déjà une explication.',
+    lesson_not_ended: 'Terminez d’abord le cours, pour que l’IA puisse lire toutes ses réponses.',
+    no_answers: 'Ce cours n’a pas encore de réponses à lire.',
     over_budget:
       'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
     sample_school:

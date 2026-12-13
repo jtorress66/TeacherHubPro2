@@ -84,5 +84,26 @@ export const lessonsDe = {
       'Schreib ein Wort oder einen kurzen Ausdruck ins Feld und tippe dann auf Senden.',
     how_open_answer: 'Schreib deine Antwort ins Feld und tippe dann auf Senden.',
     how_draw: 'Zeichne mit dem Finger oder der Maus in das weiße Feld und tippe dann auf Senden.',
+    summaryTitle: 'Was hat meine Klasse nicht verstanden?',
+    summaryIntro:
+      'Die KI liest die Antworten dieses Unterrichts und entwirft, was die Klasse anscheinend nicht verstanden hat, mit Ideen, wie Sie es noch einmal erklären können. Sie sieht die Schüler nur als Nummern, nie ihre Namen. Der Entwurf ist nur für Sie und nie eine Note.',
+    summaryButton: 'Zusammenfassung entwerfen',
+    summaryWorking: 'Die KI liest die Antworten…',
+    summaryNeedsEnd:
+      'Beenden Sie den Unterricht, um eine KI-Zusammenfassung zu erhalten, was die Klasse nicht verstanden hat.',
+    summaryDraftNote:
+      'KI-Entwurf nur für Sie. Vergleichen Sie ihn mit den Antworten, bevor Sie handeln. Er ist nie eine Note.',
+    misunderstood: 'Was anscheinend nicht verstanden wurde',
+    understood: 'Was die Klasse verstanden hat',
+    noMisunderstandings:
+      'Die KI hat nichts gefunden, was die Klasse eindeutig nicht verstanden hat.',
+    onSlide: 'Folie {n}',
+    evidence: 'Was es zeigt:',
+    reteach: 'Idee, es noch einmal zu erklären:',
+    whichStudents: 'Schüler, deren Antworten es zeigen',
+    studentNumber: 'Schüler {n}',
+    studentNamed: 'Schüler {n}: {name}',
+    summaryAgain: 'Erneut entwerfen',
+    backToAnswers: 'Zurück zu den Antworten',
   },
 };

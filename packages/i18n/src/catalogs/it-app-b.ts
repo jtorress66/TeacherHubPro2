@@ -1439,6 +1439,8 @@ export const itAppB = {
   },
   errors: {
     nothing_to_explain: 'Ogni scheda ha già una spiegazione.',
+    lesson_not_ended: 'Termini prima la lezione, così l’IA può leggere tutte le risposte.',
+    no_answers: 'Questa lezione non ha ancora risposte da leggere.',
     over_budget:
       'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
     sample_school:

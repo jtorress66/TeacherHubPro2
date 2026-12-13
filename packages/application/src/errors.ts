@@ -44,6 +44,8 @@ export type ApplicationErrorCode =
   | 'course_system_unavailable'
   | 'grading_off'
   | 'nothing_to_explain'
+  | 'lesson_not_ended'
+  | 'no_answers'
   | 'name_taken'
   | 'email_failed'
   | 'google_reconnect'

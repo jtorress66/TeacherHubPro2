@@ -66,6 +66,12 @@ export {
 } from './explanation-writer/explanation-writer.ts';
 export * from './explanation-writer/explanation-scorecard.ts';
 export {
+  MisconceptionWriter,
+  misconceptionSystemPrompt,
+  reviewMisconceptions,
+} from './misconception-writer/misconception-writer.ts';
+export * from './misconception-writer/misconception-scorecard.ts';
+export {
   BriefWriter,
   briefSystemPrompt,
   inventedNumbers,

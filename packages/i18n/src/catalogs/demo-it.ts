@@ -194,6 +194,11 @@ export const demoIt: DemoMessages = {
         text: 'Gli studenti entrano con un PIN dal proprio dispositivo e rispondono mentre Lei presenta: sondaggi, nuvole di parole, disegni e verifiche rapide. È Lei a decidere quando chiudere le risposte e mostrare i risultati. I nomi non compaiono sullo schermo grande, a meno che Lei non li attivi.',
         alt: 'La schermata della lezione dal vivo dell’insegnante con le risposte della classe a una verifica rapida.',
       },
+      lessonSummary: {
+        title: 'Che cosa non ha capito la mia classe?',
+        text: 'Dopo una lezione dal vivo, l’IA legge le risposte e scrive una bozza di ciò che la classe sembra non aver capito, con ciò che lo mostra e un’idea per rispiegarlo. Vede gli studenti solo come numeri; Lei vede i loro nomi. Una bozza privata, mai un voto.',
+        alt: 'La bozza dell’IA su ciò che una classe non ha capito in una lezione dal vivo, con i nomi degli studenti accanto a ogni punto.',
+      },
       presentationExport: {
         title: 'La presenti ovunque',
         text: 'Presenti dal browser, scarichi il PowerPoint, la invii a Google Classroom e Slides, la apra in Canva o la salvi su OneDrive.',

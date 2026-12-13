@@ -1454,6 +1454,8 @@ export const deAppB = {
   },
   errors: {
     nothing_to_explain: 'Jede Karte hat bereits eine Erklärung.',
+    lesson_not_ended: 'Beenden Sie zuerst den Unterricht, damit die KI alle Antworten lesen kann.',
+    no_answers: 'Dieser Unterricht hat noch keine Antworten zum Lesen.',
     over_budget:
       'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
     sample_school:

@@ -12,6 +12,7 @@ import {
   RubricWriter,
   InsightWriter,
   MessageTranslator,
+  MisconceptionWriter,
   QuestionExtractor,
   QuizWriter,
   ResourceTopicAgent,
@@ -144,6 +145,54 @@ describe('the local stand-in replies', () => {
       const explained = unwrap(await new ExplanationWriter(local()).explain({ language, items }));
       expect(explained, language).toHaveLength(2);
     }
+  });
+
+  it('flags the quick check students missed, in each language, passing the writer’s checks', async () => {
+    const slides = [
+      {
+        slide: 2,
+        title: 'Poll',
+        kind: 'poll' as const,
+        prompt: 'Like it?',
+        options: ['A. Yes', 'B. No'],
+        answers: [{ student: 1, answer: 'A. Yes' }],
+      },
+      {
+        slide: 3,
+        title: 'Check',
+        kind: 'quick_check' as const,
+        prompt: 'Which word is a noun?',
+        options: ['A. run', 'B. girl'],
+        rightAnswer: 'B. girl',
+        answers: [
+          { student: 1, answer: 'B. girl' },
+          { student: 2, answer: 'A. run' },
+        ],
+      },
+    ];
+    for (const language of languages) {
+      const summary = unwrap(
+        await new MisconceptionWriter(local()).summarize({
+          language,
+          title: 'Nouns',
+          studentCount: 2,
+          slides,
+        }),
+      );
+      expect(summary.misunderstandings, language).toMatchObject([{ slide: 3, students: [2] }]);
+      expect(summary.strengths, language).toHaveLength(1);
+    }
+    const allRight = [{ ...slides[1], answers: [{ student: 1, answer: 'B. girl' }] }];
+    expect(
+      unwrap(
+        await new MisconceptionWriter(local()).summarize({
+          language: 'en',
+          title: 'Nouns',
+          studentCount: 1,
+          slides: allRight as typeof slides,
+        }),
+      ).misunderstandings,
+    ).toEqual([]);
   });
 
   it("translates the family email into each language, passing the translator's checks", async () => {

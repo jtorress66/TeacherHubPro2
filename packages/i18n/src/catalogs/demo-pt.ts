@@ -194,6 +194,11 @@ export const demoPt: DemoMessages = {
         text: 'Os alunos entram com um PIN no próprio dispositivo e respondem enquanto você apresenta: enquetes, nuvens de palavras, desenhos e verificações rápidas. Você decide quando fechar as respostas e mostrar os resultados. Os nomes ficam fora da tela grande, a menos que você os ative.',
         alt: 'A tela da aula ao vivo do professor com as respostas da turma a uma verificação rápida.',
       },
+      lessonSummary: {
+        title: 'O que minha turma não entendeu?',
+        text: 'Depois de uma aula ao vivo, a IA lê as respostas e redige o que a turma parece não ter entendido, com o que mostra isso e uma ideia para ensinar de novo. Ela vê os alunos só como números; você vê o nome deles. Um rascunho privado, nunca uma nota.',
+        alt: 'O rascunho da IA sobre o que uma turma não entendeu em uma aula ao vivo, com o nome dos alunos ao lado de cada ponto.',
+      },
       presentationExport: {
         title: 'Apresente onde quiser',
         text: 'Apresente pelo navegador, baixe em PowerPoint, envie para o Google Classroom e o Slides, abra no Canva ou salve no OneDrive.',

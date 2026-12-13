@@ -1358,6 +1358,8 @@ export const zhAppB = {
   },
   errors: {
     nothing_to_explain: '每张卡片都已有解释。',
+    lesson_not_ended: '请先结束课堂，这样 AI 才能读取所有回答。',
+    no_answers: '这节课还没有可读取的回答。',
     over_budget: '本月业务助手的 AI 预算已用完，下个月恢复。',
     sample_school: '免费试用中可用。示例学校不会发送邮件、不收取付款，也不连接其他应用。',
     sample_ai_used_up: '这所示例学校的 AI 次数已用完。在免费试用中可以继续使用 AI。',

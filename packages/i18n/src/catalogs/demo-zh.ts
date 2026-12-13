@@ -183,6 +183,11 @@ export const demoZh: DemoMessages = {
         text: '学生用 PIN 码在自己的设备上加入，并在您演示时作答：投票、词云、绘画和快速检测。由您决定何时关闭作答、何时显示结果。除非您打开，名字不会出现在大屏幕上。',
         alt: '教师的现场课堂屏幕，显示全班对一道快速检测的回答。',
       },
+      lessonSummary: {
+        title: '我的班级哪里没听懂？',
+        text: '现场课堂结束后，AI 会读取回答，起草全班似乎没听懂的地方，附上依据和重新讲解的建议。它只把学生看作编号；您看到的是他们的名字。这是私人草稿，绝不是成绩。',
+        alt: 'AI 起草的现场课堂中全班没听懂之处，每一点旁边都有学生的名字。',
+      },
       presentationExport: {
         title: '随处演示',
         text: '在浏览器中演示，下载 PowerPoint，发送到 Google Classroom 和 Slides，在 Canva 中打开，或保存到 OneDrive。',

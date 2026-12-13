@@ -45,6 +45,12 @@
     "language": 1,
     "explains": 1
   },
+  "misconception-writer": {
+    "structure": 1,
+    "language": 1,
+    "grounded": 1,
+    "catches": 0.9
+  },
   "path-writer": {
     "structure": 1,
     "count": 1,

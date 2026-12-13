@@ -2749,6 +2749,8 @@ export const en = {
   },
   errors: {
     nothing_to_explain: 'Every card already has an explanation.',
+    lesson_not_ended: 'End the lesson first, so the AI can read all of its answers.',
+    no_answers: 'This lesson has no answers to read yet.',
     over_budget:
       'This month’s AI budget for the business assistant is used up. It starts again next month.',
     sample_school:

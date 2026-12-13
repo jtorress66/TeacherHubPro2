@@ -195,6 +195,11 @@ export const demoDe: DemoMessages = {
         text: 'Die Schüler treten mit einer PIN auf ihrem eigenen Gerät bei und antworten, während Sie präsentieren: Umfragen, Wortwolken, Zeichnungen und Schnellchecks. Sie entscheiden, wann die Antworten geschlossen und die Ergebnisse gezeigt werden. Namen erscheinen nur auf dem großen Bildschirm, wenn Sie sie einschalten.',
         alt: 'Der Live-Unterrichtsbildschirm der Lehrkraft mit den Antworten der Klasse auf einen Schnellcheck.',
       },
+      lessonSummary: {
+        title: 'Was hat meine Klasse nicht verstanden?',
+        text: 'Nach einem Live-Unterricht liest die KI die Antworten und entwirft, was die Klasse anscheinend nicht verstanden hat, mit Belegen und einer Idee, wie Sie es noch einmal erklären können. Sie sieht die Schüler nur als Nummern; Sie sehen ihre Vornamen. Ein privater Entwurf, nie eine Note.',
+        alt: 'Der KI-Entwurf, was eine Klasse in einem Live-Unterricht nicht verstanden hat, mit den Vornamen der Schüler neben jedem Punkt.',
+      },
       presentationExport: {
         title: 'Überall präsentieren',
         text: 'Präsentieren Sie im Browser, laden Sie PowerPoint herunter, senden Sie sie an Google Classroom und Slides, öffnen Sie sie in Canva oder speichern Sie sie in OneDrive.',
