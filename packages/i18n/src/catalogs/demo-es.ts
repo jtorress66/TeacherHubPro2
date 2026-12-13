@@ -197,6 +197,11 @@ export const demoEs: DemoMessages = {
         text: 'Los estudiantes entran con un PIN desde sus propios dispositivos y responden mientras usted presenta: encuestas, nubes de palabras, dibujos y comprobaciones rápidas. Usted decide cuándo cerrar las respuestas y mostrar los resultados. Los nombres no aparecen en la pantalla grande a menos que usted los active.',
         alt: 'La pantalla de la clase en vivo del maestro con las respuestas de la clase a una comprobación rápida.',
       },
+      lessonSummary: {
+        title: '¿Qué no entendió mi clase?',
+        text: 'Después de una clase en vivo, la IA lee las respuestas y redacta lo que el grupo parece no haber entendido, con la evidencia y una idea para volver a enseñarlo. Solo ve a los estudiantes como números; usted ve sus nombres. Es un borrador privado, nunca una calificación.',
+        alt: 'El borrador de la IA sobre lo que un grupo no entendió en una clase en vivo, con los nombres de los estudiantes junto a cada punto.',
+      },
       presentationExport: {
         title: 'Preséntela donde quiera',
         text: 'Presente desde el navegador, descargue en PowerPoint, envíela a Google Classroom y Slides, ábrala en Canva o guárdela en OneDrive.',

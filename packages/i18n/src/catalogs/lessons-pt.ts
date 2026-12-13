@@ -82,5 +82,25 @@ export const lessonsPt = {
     how_word_cloud: 'Digite uma palavra ou uma frase curta na caixa e toque em Enviar.',
     how_open_answer: 'Escreva sua resposta na caixa e toque em Enviar.',
     how_draw: 'Desenhe no quadro branco com o dedo ou o mouse e toque em Enviar.',
+    summaryTitle: 'O que minha turma não entendeu?',
+    summaryIntro:
+      'A IA lê as respostas desta aula e redige o que a turma parece não ter entendido, com ideias para ensinar de novo. Ela vê os alunos só como números, nunca pelo nome. O rascunho é só para você e nunca é uma nota.',
+    summaryButton: 'Redigir o resumo',
+    summaryWorking: 'A IA está lendo as respostas…',
+    summaryNeedsEnd:
+      'Encerre a aula para receber um resumo da IA sobre o que a turma não entendeu.',
+    summaryDraftNote:
+      'Rascunho da IA só para você. Compare com as respostas antes de agir. Nunca é uma nota.',
+    misunderstood: 'O que parece não ter sido entendido',
+    understood: 'O que a turma entendeu',
+    noMisunderstandings: 'A IA não encontrou nada que a turma claramente não tenha entendido.',
+    onSlide: 'Slide {n}',
+    evidence: 'O que mostra isso:',
+    reteach: 'Ideia para ensinar de novo:',
+    whichStudents: 'Alunos cujas respostas mostram isso',
+    studentNumber: 'Estudante {n}',
+    studentNamed: 'Estudante {n}: {name}',
+    summaryAgain: 'Redigir de novo',
+    backToAnswers: 'Voltar às respostas',
   },
 };

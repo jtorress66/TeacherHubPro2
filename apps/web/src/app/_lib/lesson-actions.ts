@@ -53,6 +53,22 @@ export async function deleteLessonAction(data: FormData): Promise<void> {
   );
 }
 
+/** Asks the AI what the class misunderstood in a finished lesson; opens the page that waits. */
+export async function requestMisconceptionsAction(
+  _state: LiveFormState,
+  data: FormData,
+): Promise<LiveFormState> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale);
+  const sessionId = text(data, 'sessionId') as LessonSessionId;
+  const job = await getAppContainer().requestLessonMisconceptions.execute({
+    actor: user,
+    sessionId,
+  });
+  if (!job.ok) return rejectedForm(job.error, locale, data);
+  redirect(`/${locale}/app/lessons/${sessionId}/misconceptions/${job.value.id}`);
+}
+
 // Students: the PIN on the board finds a live game or a live lesson, whichever has it.
 
 export type PinReply =

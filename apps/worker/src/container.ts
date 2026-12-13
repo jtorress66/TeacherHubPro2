@@ -54,6 +54,7 @@ import {
   PresentationWriter,
   RubricWriter,
   ExplanationWriter,
+  MisconceptionWriter,
   GameWriter,
   PathWriter,
   QuestionExtractor,
@@ -78,6 +79,7 @@ import {
 import {
   GameDraftHandler,
   GameExplanationsHandler,
+  LessonMisconceptionsHandler,
   LearningPathHandler,
   GenerationHandler,
   GradingHandler,
@@ -493,6 +495,10 @@ export function createJobRunner(
     new GameExplanationsHandler({
       games: repos.games,
       explanationWriter: new ExplanationWriter(model),
+    }),
+    new LessonMisconceptionsHandler({
+      ...repos,
+      misconceptionWriter: new MisconceptionWriter(model),
     }),
     new StudentInsightHandler({
       ...repos,

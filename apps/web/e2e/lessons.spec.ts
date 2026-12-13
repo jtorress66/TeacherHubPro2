@@ -149,6 +149,24 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       page.getByRole('img', { name: t('lessons.drawingBy', { name: 'Ana' }) }),
     ).toBeVisible();
 
+    // The AI's draft of what the class misunderstood: numbers for the AI, first names for the
+    // teacher. Ben, who joined second, missed the quick check on slide 4.
+    await page
+      .getByRole('form', { name: t('lessons.summaryTitle') })
+      .getByRole('button', { name: t('lessons.summaryButton') })
+      .click();
+    await expect(page.getByText(t('lessons.summaryDraftNote'))).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(t('lessons.onSlide', { n: 4 }))).toBeVisible();
+    await expect(
+      page
+        .getByRole('list', { name: t('lessons.whichStudents') })
+        .getByText(t('lessons.studentNamed', { n: 2, name: 'Ben' })),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: t('lessons.understood') })).toBeVisible();
+    expect(await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).toMatchObject({
+      violations: [],
+    });
+
     await page.goto(deck);
     const past = page.locator('#live-lessons');
     await expect(past.getByText(t('lessons.status_ended'))).toBeVisible();

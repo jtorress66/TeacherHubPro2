@@ -83,5 +83,25 @@ export const lessonsEs = {
     how_word_cloud: 'Escribe una palabra o una frase corta en el cuadro y pulsa Enviar.',
     how_open_answer: 'Escribe tu respuesta en el cuadro y pulsa Enviar.',
     how_draw: 'Dibuja en el cuadro blanco con el dedo o el mouse y pulsa Enviar.',
+    summaryTitle: '¿Qué no entendió mi clase?',
+    summaryIntro:
+      'La IA lee las respuestas de esta clase y redacta lo que el grupo parece no haber entendido, con ideas para volver a enseñarlo. Solo ve a los estudiantes como números, nunca sus nombres. El borrador es solo para ti y nunca es una calificación.',
+    summaryButton: 'Redactar el resumen',
+    summaryWorking: 'La IA está leyendo las respuestas…',
+    summaryNeedsEnd:
+      'Termina la clase para obtener un resumen de la IA sobre lo que el grupo no entendió.',
+    summaryDraftNote:
+      'Borrador de la IA solo para ti. Compáralo con las respuestas antes de actuar. Nunca es una calificación.',
+    misunderstood: 'Lo que parece no haberse entendido',
+    understood: 'Lo que el grupo entendió',
+    noMisunderstandings: 'La IA no encontró nada que el grupo claramente no entendiera.',
+    onSlide: 'Diapositiva {n}',
+    evidence: 'Qué lo muestra:',
+    reteach: 'Idea para volver a enseñarlo:',
+    whichStudents: 'Estudiantes cuyas respuestas lo muestran',
+    studentNumber: 'Estudiante {n}',
+    studentNamed: 'Estudiante {n}: {name}',
+    summaryAgain: 'Redactarlo de nuevo',
+    backToAnswers: 'Volver a las respuestas',
   },
 };

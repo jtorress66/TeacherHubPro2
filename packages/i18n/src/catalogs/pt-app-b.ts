@@ -1434,6 +1434,8 @@ export const ptAppB = {
   },
   errors: {
     nothing_to_explain: 'Todos os cartões já têm uma explicação.',
+    lesson_not_ended: 'Encerre a aula primeiro, para que a IA possa ler todas as respostas.',
+    no_answers: 'Esta aula ainda não tem respostas para ler.',
     over_budget:
       'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
     sample_school:

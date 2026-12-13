@@ -190,6 +190,11 @@ export const demoEn = {
         text: 'Students join with a PIN on their own devices and answer as you present: polls, word clouds, drawings and quick checks. You decide when to close answers and show results. Names stay off the big screen unless you turn them on.',
         alt: 'The teacher’s live lesson screen showing the class’s answers to a quick check.',
       },
+      lessonSummary: {
+        title: 'What did my class misunderstand?',
+        text: 'After a live lesson, the AI reads the answers and drafts what the class seems to have misunderstood, with the evidence and an idea to reteach it. It sees students only as numbers; you see their first names. A private draft, never a grade.',
+        alt: 'The AI’s draft of what a class misunderstood in a live lesson, with the students’ first names next to each point.',
+      },
       presentationExport: {
         title: 'Present it anywhere',
         text: 'Present from the browser, download PowerPoint, send it to Google Classroom and Slides, open it in Canva, or save it to OneDrive.',

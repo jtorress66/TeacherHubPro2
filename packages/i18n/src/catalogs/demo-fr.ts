@@ -196,6 +196,11 @@ export const demoFr: DemoMessages = {
         text: 'Les élèves rejoignent le cours avec un code PIN sur leur propre appareil et répondent pendant que vous présentez : sondages, nuages de mots, dessins et vérifications rapides. Vous décidez quand fermer les réponses et afficher les résultats. Les prénoms n’apparaissent pas sur le grand écran sauf si vous les affichez.',
         alt: 'L’écran du cours en direct de l’enseignant avec les réponses de la classe à une vérification rapide.',
       },
+      lessonSummary: {
+        title: 'Qu’est-ce que ma classe n’a pas compris ?',
+        text: 'Après un cours en direct, l’IA lit les réponses et rédige ce que la classe semble ne pas avoir compris, avec ce qui le montre et une idée pour le réexpliquer. Elle ne voit les élèves que sous forme de numéros ; vous voyez leur prénom. Un brouillon privé, jamais une note.',
+        alt: 'Le brouillon de l’IA sur ce qu’une classe n’a pas compris pendant un cours en direct, avec le prénom des élèves à côté de chaque point.',
+      },
       presentationExport: {
         title: 'Présentez où vous voulez',
         text: 'Présentez depuis le navigateur, téléchargez en PowerPoint, envoyez vers Google Classroom et Slides, ouvrez dans Canva ou enregistrez sur OneDrive.',

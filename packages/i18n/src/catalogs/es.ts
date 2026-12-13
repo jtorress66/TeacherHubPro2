@@ -2783,6 +2783,8 @@ export const es: Messages = {
   },
   errors: {
     nothing_to_explain: 'Todas las tarjetas ya tienen una explicación.',
+    lesson_not_ended: 'Primero termina la clase, para que la IA pueda leer todas sus respuestas.',
+    no_answers: 'Esta clase aún no tiene respuestas que leer.',
     over_budget:
       'Se agotó el presupuesto de IA del asistente de negocio de este mes. Vuelve el próximo mes.',
     sample_school:

@@ -344,6 +344,16 @@ async function presentLive(tour: Tour) {
   await take(tour, 'presentationLive', { focus: results });
   await page.getByRole('button', { name: t('lessons.end') }).click();
   for (const { phone } of phones) await phone.close();
+  // After the lesson: the AI's draft of what the class misunderstood (the third student missed the check).
+  await page.getByRole('link', { name: t('lessons.seeResults') }).click();
+  await page
+    .getByRole('form', { name: t('lessons.summaryTitle') })
+    .getByRole('button', { name: t('lessons.summaryButton') })
+    .click();
+  await expect(page.getByRole('heading', { name: t('lessons.misunderstood') })).toBeVisible({
+    timeout: 120_000,
+  });
+  await take(tour, 'lessonSummary');
 }
 
 /** Connects the local stand-ins for Google Classroom, Canva and Microsoft. */

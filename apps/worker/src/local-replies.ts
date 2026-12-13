@@ -6,6 +6,7 @@ import {
   gameWriterSystemPrompt,
   graderSystemPrompt,
   insightSystemPrompt,
+  misconceptionSystemPrompt,
   briefSystemPrompt,
   blogPostSystemPrompt,
   blogTopicSystemPrompt,
@@ -387,6 +388,109 @@ function explanationReply(request: LlmRequest): string {
   return JSON.stringify({ explanations: items.map((item) => why(item.answer ?? '')) });
 }
 
+/** A local summary's texts per language: the wrong idea, its evidence, how to reteach, a strength. */
+const localMisconceptions: readonly (readonly [
+  string,
+  readonly [string, string, string, string],
+])[] = [
+  [
+    'Spanish',
+    [
+      'Algunos estudiantes parecen creer que otra respuesta es la correcta.',
+      'Varios estudiantes eligieron una respuesta que no es la correcta.',
+      'Repasa esta pregunta con un ejemplo nuevo y comenta por qué la respuesta correcta encaja.',
+      'La clase participó en todas las actividades.',
+    ],
+  ],
+  [
+    'French',
+    [
+      'Certains élèves semblent croire qu’une autre réponse est la bonne.',
+      'Plusieurs élèves ont choisi une réponse qui n’est pas la bonne.',
+      'Reprenez cette question avec un nouvel exemple et expliquez pourquoi la bonne réponse convient.',
+      'La classe a participé à toutes les activités.',
+    ],
+  ],
+  [
+    'Portuguese',
+    [
+      'Alguns alunos parecem achar que outra resposta é a certa.',
+      'Vários alunos escolheram uma resposta que não é a certa.',
+      'Revise esta pergunta com um novo exemplo e comente por que a resposta certa se encaixa.',
+      'A turma participou de todas as atividades com os colegas.',
+    ],
+  ],
+  [
+    'German',
+    [
+      'Einige Schüler halten anscheinend eine andere Antwort für richtig.',
+      'Mehrere Schüler haben eine Antwort gewählt, die nicht die richtige ist.',
+      'Gehen Sie die Frage mit einem neuen Beispiel noch einmal durch und besprechen Sie, warum die richtige Antwort passt.',
+      'Die Klasse hat bei allen Aktivitäten mitgemacht.',
+    ],
+  ],
+  [
+    'Italian',
+    [
+      'Alcuni studenti sembrano pensare che un’altra risposta sia quella giusta.',
+      'Diversi studenti hanno scelto una risposta che non è quella giusta.',
+      'Riprenda questa domanda con un nuovo esempio e spieghi perché la risposta giusta è adatta.',
+      'La classe ha partecipato a tutte le attività con gli altri studenti.',
+    ],
+  ],
+  [
+    'Chinese',
+    [
+      '一些学生似乎认为另一个答案是正确的。',
+      '几名学生选择了不正确的答案。',
+      '用一个新的例子再讲一遍这个问题，并说明正确答案为什么合适。',
+      '全班参与了所有活动。',
+    ],
+  ],
+];
+
+const englishMisconceptions = [
+  'Some students seem to think that another answer is the right one.',
+  'Several students chose an answer that is not the right one.',
+  'Go over this question again with a new example and talk about why the right answer fits.',
+  'The class took part in all of the activities.',
+] as const;
+
+interface LocalLessonSlide {
+  readonly slide: number;
+  readonly kind: string;
+  readonly rightAnswer?: string;
+  readonly answers: readonly { readonly student: number; readonly answer: unknown }[];
+}
+
+/** Flags the first quick check someone got wrong, for those students; nothing when all were right. */
+function misconceptionReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const slides = JSON.parse(prompt.slice(prompt.lastIndexOf('\n') + 1)) as LocalLessonSlide[];
+  const language = /Write in ([^\n]+)/.exec(prompt)?.[1] ?? '';
+  const [idea, evidence, reteach, strength] =
+    localMisconceptions.find(([name]) => language.includes(name))?.[1] ?? englishMisconceptions;
+  const missed = slides.find(
+    (slide) =>
+      slide.kind === 'quick_check' && slide.answers.some((a) => a.answer !== slide.rightAnswer),
+  );
+  const misunderstandings =
+    missed === undefined
+      ? []
+      : [
+          {
+            slide: missed.slide,
+            idea,
+            evidence,
+            reteach,
+            students: missed.answers
+              .filter((a) => a.answer !== missed.rightAnswer)
+              .map((a) => a.student),
+          },
+        ];
+  return JSON.stringify({ misunderstandings, strengths: [strength] });
+}
+
 /** The lessons asked for; every check asks which of two numbers is larger, so tests know the answer. */
 function pathReply(request: LlmRequest): string {
   const count = Number(/Write (\d+) lessons\./.exec(promptOf(request))?.[1] ?? 3);
@@ -607,6 +711,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [chatbotSystemPrompt, chatbotReply],
   [gameWriterSystemPrompt, gameReply],
   [explanationSystemPrompt, explanationReply],
+  [misconceptionSystemPrompt, misconceptionReply],
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],

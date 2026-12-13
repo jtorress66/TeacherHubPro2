@@ -80,6 +80,8 @@ import {
   ListLessonSessions,
   DeleteLessonSession,
   GetLessonResults,
+  GetLessonMisconceptions,
+  RequestLessonMisconceptions,
   FindLessonByPin,
   JoinLessonSession,
   IssuePortalLink,
@@ -568,6 +570,8 @@ export interface AppContainer {
   readonly listLessonSessions: ListLessonSessions;
   readonly deleteLessonSession: DeleteLessonSession;
   readonly getLessonResults: GetLessonResults;
+  readonly requestLessonMisconceptions: RequestLessonMisconceptions;
+  readonly getLessonMisconceptions: GetLessonMisconceptions;
   readonly findLessonByPin: FindLessonByPin;
   readonly joinLessonSession: JoinLessonSession;
   readonly startSelfPacedRound: StartSelfPacedRound;
@@ -1225,6 +1229,8 @@ export function createAppContainer(
     listLessonSessions: new ListLessonSessions(deps),
     deleteLessonSession: new DeleteLessonSession(deps),
     getLessonResults: new GetLessonResults(deps),
+    requestLessonMisconceptions: new RequestLessonMisconceptions(deps),
+    getLessonMisconceptions: new GetLessonMisconceptions(deps),
     findLessonByPin: new FindLessonByPin(deps),
     joinLessonSession: new JoinLessonSession(deps),
     startSelfPacedRound: new StartSelfPacedRound(deps),

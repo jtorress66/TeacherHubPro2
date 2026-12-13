@@ -453,6 +453,13 @@ export {
 } from './lessons/lesson-commands.ts';
 export { GetLessonView, type LessonView } from './lessons/lesson-view.ts';
 export {
+  GetLessonMisconceptions,
+  LessonMisconceptionsHandler,
+  lessonMisconceptionsJobKind,
+  RequestLessonMisconceptions,
+  type LessonMisconceptions,
+} from './lessons/lesson-misconceptions.ts';
+export {
   ArchiveLearningPath,
   AssignLearningPath,
   DeleteLearningPath,

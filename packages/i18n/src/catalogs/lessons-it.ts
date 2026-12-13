@@ -84,5 +84,25 @@ export const lessonsIt = {
     how_word_cloud: 'Scrivi una parola o una breve frase nella casella, poi premi Invia.',
     how_open_answer: 'Scrivi la tua risposta nella casella, poi premi Invia.',
     how_draw: 'Disegna nel riquadro bianco con il dito o il mouse, poi premi Invia.',
+    summaryTitle: 'Che cosa non ha capito la mia classe?',
+    summaryIntro:
+      'L’IA legge le risposte di questa lezione e scrive una bozza di ciò che la classe sembra non aver capito, con idee per rispiegarlo. Vede gli studenti solo come numeri, mai i loro nomi. La bozza è solo per Lei e non è mai un voto.',
+    summaryButton: 'Scrivi il riepilogo',
+    summaryWorking: 'L’IA sta leggendo le risposte…',
+    summaryNeedsEnd:
+      'Termini la lezione per ricevere un riepilogo dell’IA su ciò che la classe non ha capito.',
+    summaryDraftNote:
+      'Bozza dell’IA solo per Lei. La confronti con le risposte prima di agire. Non è mai un voto.',
+    misunderstood: 'Ciò che sembra non essere stato capito',
+    understood: 'Ciò che la classe ha capito',
+    noMisunderstandings: 'L’IA non ha trovato nulla che la classe chiaramente non abbia capito.',
+    onSlide: 'Diapositiva {n}',
+    evidence: 'Che cosa lo mostra:',
+    reteach: 'Idea per rispiegarlo:',
+    whichStudents: 'Studenti le cui risposte lo mostrano',
+    studentNumber: 'Studente {n}',
+    studentNamed: 'Studente {n}: {name}',
+    summaryAgain: 'Riscrivilo',
+    backToAnswers: 'Torna alle risposte',
   },
 };

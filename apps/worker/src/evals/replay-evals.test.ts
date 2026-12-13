@@ -4,6 +4,7 @@ import type {
   ContentMetric,
   ExtractorMetric,
   ExplanationMetric,
+  MisconceptionMetric,
   GameMetric,
   PathMetric,
   InsightMetric,
@@ -20,6 +21,7 @@ import { assistantCases, runAssistantEvals } from './assistant-evals.ts';
 import { formatReport } from './eval-report.ts';
 import { explanationCases, runExplanationEvals } from './explanation-evals.ts';
 import { gameCases, runGameEvals } from './game-evals.ts';
+import { misconceptionCases, runMisconceptionEvals } from './misconception-evals.ts';
 import { pathCases, runPathEvals } from './path-evals.ts';
 import { extractorCases, graderCases, runExtractorEvals, runGraderEvals } from './grading-evals.ts';
 import { insightCases, runInsightEvals } from './insight-evals.ts';
@@ -46,6 +48,7 @@ const thresholds = JSON.parse(
   grader: Record<GraderMetric, number>;
   'game-writer': Record<GameMetric, number>;
   'explanation-writer': Record<ExplanationMetric, number>;
+  'misconception-writer': Record<MisconceptionMetric, number>;
   'path-writer': Record<PathMetric, number>;
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
@@ -132,6 +135,18 @@ describe('replay evals (saved replies, no API calls)', () => {
     );
     expect(report.failing, formatReport(report)).toEqual([]);
     expect(report.average).toEqual({ structure: 1, count: 1, language: 1, explains: 1 });
+  });
+
+  it('the misconception writer has a saved reply for every lesson and meets its thresholds', async () => {
+    expect(Object.keys(loadReplays('misconceptions')).sort()).toEqual(
+      misconceptionCases.map((c) => c.title).sort(),
+    );
+    const report = await runMisconceptionEvals(
+      replay('misconceptions'),
+      thresholds['misconception-writer'],
+    );
+    expect(report.failing, formatReport(report)).toEqual([]);
+    expect(report.average).toEqual({ structure: 1, language: 1, grounded: 1, catches: 1 });
   });
 
   it('the path writer meets its thresholds', async () => {

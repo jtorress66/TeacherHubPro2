@@ -84,5 +84,25 @@ export const lessonsFr = {
     how_word_cloud: 'Écris un mot ou une courte expression dans la case, puis appuie sur Envoyer.',
     how_open_answer: 'Écris ta réponse dans la case, puis appuie sur Envoyer.',
     how_draw: 'Dessine dans le cadre blanc avec ton doigt ou la souris, puis appuie sur Envoyer.',
+    summaryTitle: 'Qu’est-ce que ma classe n’a pas compris ?',
+    summaryIntro:
+      'L’IA lit les réponses de ce cours et rédige ce que la classe semble ne pas avoir compris, avec des idées pour le réexpliquer. Elle ne voit les élèves que sous forme de numéros, jamais leur nom. Ce brouillon vous est réservé et n’est jamais une note.',
+    summaryButton: 'Rédiger le résumé',
+    summaryWorking: 'L’IA lit les réponses…',
+    summaryNeedsEnd:
+      'Terminez le cours pour obtenir un résumé de l’IA sur ce que la classe n’a pas compris.',
+    summaryDraftNote:
+      'Brouillon de l’IA qui vous est réservé. Comparez-le aux réponses avant d’agir. Ce n’est jamais une note.',
+    misunderstood: 'Ce qui semble mal compris',
+    understood: 'Ce que la classe a compris',
+    noMisunderstandings: 'L’IA n’a rien trouvé que la classe ait clairement mal compris.',
+    onSlide: 'Diapositive {n}',
+    evidence: 'Ce qui le montre :',
+    reteach: 'Idée pour le réexpliquer :',
+    whichStudents: 'Élèves dont les réponses le montrent',
+    studentNumber: 'Élève {n}',
+    studentNamed: 'Élève {n} : {name}',
+    summaryAgain: 'Le rédiger à nouveau',
+    backToAnswers: 'Retour aux réponses',
   },
 };
