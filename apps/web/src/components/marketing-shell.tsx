@@ -32,6 +32,7 @@ export function MarketingShell(props: {
           <Link href={`${base}/pricing`}>{t('marketing.nav.pricing')}</Link>
           <Link href={`${base}/free-tools`}>{t('marketing.nav.freeTools')}</Link>
           <Link href={`${base}/blog`}>{t('blog.nav')}</Link>
+          <Link href={`${base}/about`}>{t('about.footerLink')}</Link>
           <Link href={`${base}/contact`}>{t('marketing.nav.contact')}</Link>
         </nav>
         <p className="m-header-actions">

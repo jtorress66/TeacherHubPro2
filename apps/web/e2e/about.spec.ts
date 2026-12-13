@@ -6,6 +6,16 @@ import { aboutMessage, aboutSections } from '../src/server/about-page.ts';
 for (const locale of ['en', 'es'] as const) {
   const about = catalogs[locale].about;
 
+  test(`the menu at the top of the home page leads to the About page (${locale})`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+    const menu = page.getByRole('navigation', { name: catalogs[locale].marketing.nav.label });
+    await menu.getByRole('link', { name: about.footerLink }).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/about$`, 'u'));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(about.title);
+  });
+
   test(`the footer leads to the founder’s full biography (${locale})`, async ({ page }) => {
     await page.goto(`/${locale}`);
     await page.locator('footer').getByRole('link', { name: about.footerLink }).click();
