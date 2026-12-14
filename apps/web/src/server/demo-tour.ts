@@ -57,7 +57,11 @@ const chapters = [
     steps: ['gameBuilder', phone('gameReview'), 'aiExplanations', 'coverage'],
     hero: 'aiExplanations',
   },
-  { id: 'live', steps: ['liveLobby', phone('livePlayer'), 'liveReveal'], hero: 'liveReveal' },
+  {
+    id: 'live',
+    steps: ['liveLobby', phone('livePlayer'), 'liveReveal', 'liveTeams'],
+    hero: 'liveReveal',
+  },
   { id: 'learning', steps: ['learningPath', phone('studentLesson'), 'insights'], hero: 'insights' },
   {
     id: 'families',

@@ -519,6 +519,7 @@ async function live(tour: Tour) {
   await page.goto(`/${locale}/app/live`);
   const form = page.getByRole('form', { name: t('live.startTitle') });
   await form.getByLabel(t('live.kind_live')).check();
+  await form.getByLabel(t('live.teams')).selectOption('2');
   await form.getByRole('button', { name: t('live.start') }).click();
   const pin = (await page.getByTestId('live-pin').textContent())?.trim() ?? '';
 
@@ -554,6 +555,7 @@ async function live(tour: Tour) {
   }
   await expect(page.locator('.reveal-explanation')).toBeVisible(worker);
   await take(tour, 'liveReveal', { focus: page.locator('.reveal-explanation') });
+  await take(tour, 'liveTeams', { focus: page.locator('.team-board') });
   for (const { phone } of phones) await phone.close();
 }
 

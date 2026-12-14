@@ -281,6 +281,11 @@ export const demoFr: DemoMessages = {
         text: 'Après chaque question, le grand écran montre la bonne réponse, les réponses de la classe et l’explication, puis le classement.',
         alt: 'Le grand écran avec la bonne réponse, les réponses de la classe et l’explication.',
       },
+      liveTeams: {
+        title: 'Jouer en équipes',
+        text: 'Répartissez la classe en 2 à 6 équipes de couleur. Chaque équipe marque la moyenne de ses joueurs : une petite équipe peut donc gagner.',
+        alt: 'Le grand écran classant les équipes de couleur selon leur moyenne de points.',
+      },
       learningPath: {
         title: 'Des parcours d’apprentissage personnalisés',
         text: 'Rédigez une courte série de leçons pour un élève, sur le sujet dont il a besoin. Vous la modifiez, puis l’attribuez à son lien.',

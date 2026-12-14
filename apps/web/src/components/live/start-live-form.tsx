@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
-import { questionSecondsRange } from '@thp/domain';
+import { questionSecondsRange, teamCountRange } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { startLiveSessionAction, type LiveFormState } from '../../app/_lib/live-actions.ts';
 import { Field, FormAlert, Submit } from '../forms.tsx';
@@ -9,6 +9,11 @@ import { Hidden, Select, type Option } from '../form-fields.tsx';
 import { prefill } from '../../server/form-values.ts';
 
 const initial: LiveFormState = {};
+
+const teamCounts = Array.from(
+  { length: teamCountRange.max - teamCountRange.min + 1 },
+  (_, index) => teamCountRange.min + index,
+);
 
 /** Starts a live or self-paced session of one of the teacher's games for one of their classes. */
 export function StartLiveForm(props: {
@@ -71,6 +76,19 @@ export function StartLiveForm(props: {
         defaultValue={sent.text('questionSeconds', questionSecondsRange.default)}
         error={errors?.questionSeconds}
       />
+      <Select
+        id="live-teams"
+        name="teamCount"
+        label={t('live.teams')}
+        empty={t('live.teamsNone')}
+        options={teamCounts.map((count) => ({
+          id: String(count),
+          name: t('live.teamsCount', { count }),
+        }))}
+        defaultValue={sent.text('teamCount', '')}
+        error={errors?.teamCount}
+      />
+      <p className="muted small">{t('live.teamsLiveOnly')}</p>
       <Submit label={t('live.start')} />
     </form>
   );

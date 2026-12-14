@@ -38,6 +38,7 @@ export async function startLiveSessionAction(
   const { user } = await requireUser(locale);
   const mode = text(data, 'mode');
   const seconds = text(data, 'questionSeconds');
+  const teams = text(data, 'teamCount');
   const session = await getAppContainer().startLiveSession.execute({
     actor: user,
     gameId: text(data, 'gameId') as GameId,
@@ -45,6 +46,7 @@ export async function startLiveSessionAction(
     kind: text(data, 'kind'),
     ...(mode === '' ? {} : { mode }),
     ...(seconds === '' ? {} : { questionSeconds: Number(seconds) }),
+    ...(teams === '' ? {} : { teamCount: Number(teams) }),
   });
   if (!session.ok) return rejectedForm(session.error, locale, data);
   redirect(`${livePath(locale)}/${session.value.id}`);
