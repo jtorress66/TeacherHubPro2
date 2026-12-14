@@ -22,6 +22,8 @@ import type {
   Email,
   Game,
   GameId,
+  GameHomework,
+  GameHomeworkId,
   GamePlay,
   LiveAnswer,
   LearningPath,
@@ -276,6 +278,16 @@ export interface GameRepository
 }
 
 /** Finished plays by roster students; teacher previews are never saved. */
+/** Games set as homework. */
+export interface GameHomeworkRepository extends ScopedRepository<GameHomework> {
+  /** Newest first. */
+  listByGame(schoolId: SchoolId, gameId: GameId): Promise<readonly GameHomework[]>;
+  /** Soonest due first. */
+  listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly GameHomework[]>;
+  delete(schoolId: SchoolId, id: GameHomeworkId): Promise<void>;
+  deleteByGame(schoolId: SchoolId, gameId: GameId): Promise<void>;
+}
+
 export interface GamePlayRepository extends ScopedRepository<GamePlay> {
   /** Oldest first. */
   listByGame(schoolId: SchoolId, gameId: GameId): Promise<readonly GamePlay[]>;

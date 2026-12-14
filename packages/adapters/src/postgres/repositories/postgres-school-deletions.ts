@@ -77,6 +77,7 @@ export const schoolTables = [
   'live_sessions',
   'lesson_attempts',
   'learning_paths',
+  'game_homework',
   'game_plays',
   'games',
   'forms_exports',

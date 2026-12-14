@@ -26,6 +26,8 @@ import type {
   ClassRepository,
   Clock,
   FileStore,
+  GameHomeworkRepository,
+  GamePlayRepository,
   GameRepository,
   GradeRepository,
   IdGenerator,
@@ -39,6 +41,7 @@ import type {
 import { requireOpenSchool, type SchoolAccessDeps } from '../accounts/school-access.ts';
 import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 import { fail, submissionFailure, type UseCaseError } from '../errors.ts';
+import { studentHomework, type StudentHomework } from '../games/homework.ts';
 import { readStudentPass } from './student-pass.ts';
 
 // The pages a student opens from their personal link. Students have no accounts: the link's
@@ -146,6 +149,8 @@ export interface StudentPortal {
     readonly title: string;
     readonly modes: readonly GameModeId[];
   }[];
+  /** The class's homework games still open (or late), soonest due first. */
+  readonly homework: readonly StudentHomework[];
 }
 
 /** The student's first name, the assignments ready for them and their class's games. */
@@ -154,6 +159,8 @@ export class OpenStudentLink {
     private readonly deps: PortalDeps & {
       readonly games: GameRepository;
       readonly gameModes: GameModeRegistry;
+      readonly gameHomework: GameHomeworkRepository;
+      readonly gamePlays: GamePlayRepository;
     },
   ) {}
 
@@ -196,6 +203,12 @@ export class OpenStudentLink {
       schoolName: school.name,
       assignments: ready,
       games,
+      homework: await studentHomework(
+        this.deps,
+        { ...link, studentId: student.id },
+        games,
+        this.deps.clock.now(),
+      ),
     });
   }
 }

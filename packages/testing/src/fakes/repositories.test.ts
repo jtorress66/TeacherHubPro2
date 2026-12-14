@@ -54,7 +54,10 @@ import {
   InMemorySchoolDirectory,
   InMemoryUserDirectory,
 } from './admin.ts';
-import { gamePlayRepositoryContract } from '../contracts/games.contract.ts';
+import {
+  gameHomeworkRepositoryContract,
+  gamePlayRepositoryContract,
+} from '../contracts/games.contract.ts';
 import { liveRepositoryContract } from '../contracts/live.contract.ts';
 import { learningRepositoryContract } from '../contracts/learning.contract.ts';
 import { portalRepositoryContract } from '../contracts/portals.contract.ts';
@@ -76,6 +79,7 @@ import {
   InMemoryAttendanceSessionRepository,
   InMemoryClassRepository,
   InMemoryGameRepository,
+  InMemoryGameHomeworkRepository,
   InMemoryGamePlayRepository,
   InMemoryLiveAnswerRepository,
   InMemoryLearningPathRepository,
@@ -279,6 +283,7 @@ scopedRepositoryContract('InMemoryGameRepository', {
 deletableContract('InMemoryGameRepository', games);
 batchFindableContract('InMemoryGameRepository', games);
 gamePlayRepositoryContract('InMemory', () => new InMemoryGamePlayRepository());
+gameHomeworkRepositoryContract('InMemory', () => new InMemoryGameHomeworkRepository());
 
 scopedRepositoryContract('InMemorySubscriptionRepository', {
   make: () => new InMemorySubscriptionRepository(),

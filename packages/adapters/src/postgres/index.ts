@@ -60,6 +60,7 @@ import type {
   AttendanceSessionRepository,
   ClassRepository,
   GameRepository,
+  GameHomeworkRepository,
   GamePlayRepository,
   LiveAnswerRepository,
   LessonParticipantRepository,
@@ -149,6 +150,7 @@ import {
   PostgresLtiUserLinkRepository,
 } from './repositories/postgres-lti-repositories.ts';
 import { PostgresGameRepository } from './repositories/postgres-game-repository.ts';
+import { PostgresGameHomeworkRepository } from './repositories/postgres-game-homework-repository.ts';
 import { PostgresGamePlayRepository } from './repositories/postgres-game-play-repository.ts';
 import {
   PostgresLiveAnswerRepository,
@@ -320,6 +322,7 @@ export interface PostgresRepositories {
   readonly attendanceSessions: AttendanceSessionRepository;
   readonly games: GameRepository;
   readonly gamePlays: GamePlayRepository;
+  readonly gameHomework: GameHomeworkRepository;
   readonly liveSessions: LiveSessionRepository;
   readonly livePlayers: LivePlayerRepository;
   readonly liveAnswers: LiveAnswerRepository;
@@ -424,6 +427,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     attendanceSessions: new PostgresAttendanceSessionRepository(db),
     games: new PostgresGameRepository(db),
     gamePlays: new PostgresGamePlayRepository(db),
+    gameHomework: new PostgresGameHomeworkRepository(db),
     liveSessions: new PostgresLiveSessionRepository(db),
     livePlayers: new PostgresLivePlayerRepository(db),
     liveAnswers: new PostgresLiveAnswerRepository(db),

@@ -743,6 +743,18 @@ export interface GamePlaysTable {
   total: number;
   duration_ms: number;
   played_at: Date;
+  missed: number[] | null;
+}
+
+export interface GameHomeworkTable {
+  id: string;
+  school_id: string;
+  game_id: string;
+  class_id: string;
+  teacher_id: string;
+  assigned_at: Date;
+  due_at: Date;
+  closed_at: Date | null;
 }
 
 type Cents = ColumnType<string, number, number>;
@@ -1232,6 +1244,7 @@ export interface Database {
   attendance_entries: AttendanceEntriesTable;
   games: GamesTable;
   game_plays: GamePlaysTable;
+  game_homework: GameHomeworkTable;
   live_sessions: LiveSessionsTable;
   live_players: LivePlayersTable;
   live_answers: LiveAnswersTable;

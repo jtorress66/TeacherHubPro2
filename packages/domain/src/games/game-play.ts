@@ -18,6 +18,11 @@ export interface GamePlay {
   readonly total: number;
   readonly durationMs: number;
   readonly playedAt: Date;
+  /**
+   * The game items missed in this play (numbers only, never answers), for the homework's "most
+   * missed" list; null for modes that cannot tell, and for plays saved before it was kept.
+   */
+  readonly missed: readonly number[] | null;
 }
 
 export type GamePlayInput = GamePlay;
@@ -30,6 +35,9 @@ export function createGamePlay(input: GamePlayInput): Result<GamePlay, Validatio
   }
   if (!Number.isInteger(input.durationMs) || input.durationMs < 0) {
     return invalid('durationMs', 'out_of_range');
+  }
+  if (input.missed?.some((item) => !Number.isInteger(item) || item < 0) === true) {
+    return invalid('missed', 'invalid_format');
   }
   return ok(input);
 }

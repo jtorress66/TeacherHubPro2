@@ -8,6 +8,8 @@ import {
   type ClassId,
   type Game,
   type GameContent,
+  type GameHomework,
+  type GameHomeworkId,
   type GameId,
   type GameModeChoice,
   type GameModeId,
@@ -18,7 +20,7 @@ import {
   type StudentId,
   type UserId,
 } from '@thp/domain';
-import type { GamePlaysTable, GamesTable } from '../schema.ts';
+import type { GameHomeworkTable, GamePlaysTable, GamesTable } from '../schema.ts';
 import { oneOf, readJson, toJson, type TimedRowMapper, type RowMapper } from './columns.ts';
 
 const modeIds: readonly GameModeId[] = defaultGameModes.all().map((mode) => mode.id);
@@ -84,6 +86,7 @@ export const gamePlayMapper: RowMapper<GamePlay, GamePlaysTable> = {
     total: play.total,
     duration_ms: play.durationMs,
     played_at: play.playedAt,
+    missed: play.missed === null ? null : [...play.missed],
   }),
   fromRow: (row) => ({
     id: row.id as GamePlayId,
@@ -97,5 +100,29 @@ export const gamePlayMapper: RowMapper<GamePlay, GamePlaysTable> = {
     total: row.total,
     durationMs: row.duration_ms,
     playedAt: row.played_at,
+    missed: row.missed,
+  }),
+};
+
+export const gameHomeworkMapper: RowMapper<GameHomework, GameHomeworkTable> = {
+  toRow: (homework) => ({
+    id: homework.id,
+    school_id: homework.schoolId,
+    game_id: homework.gameId,
+    class_id: homework.classId,
+    teacher_id: homework.teacherId,
+    assigned_at: homework.assignedAt,
+    due_at: homework.dueAt,
+    closed_at: homework.closedAt,
+  }),
+  fromRow: (row) => ({
+    id: row.id as GameHomeworkId,
+    schoolId: row.school_id as SchoolId,
+    gameId: row.game_id as GameId,
+    classId: row.class_id as ClassId,
+    teacherId: row.teacher_id as UserId,
+    assignedAt: row.assigned_at,
+    dueAt: row.due_at,
+    closedAt: row.closed_at,
   }),
 };

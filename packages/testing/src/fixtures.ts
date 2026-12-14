@@ -27,6 +27,7 @@ import {
   createAssignment,
   createClass,
   createGame,
+  createGameHomework,
   createGamePlay,
   createLiveSession,
   createLearningPath,
@@ -73,6 +74,8 @@ import type {
   CalendarFeed,
   CanvaConnection,
   MicrosoftConnection,
+  GameHomework,
+  GameHomeworkId,
   GamePlay,
   LiveAnswer,
   LivePlayer,
@@ -406,6 +409,21 @@ export const aGamePlay = (overrides: Partial<GamePlay> = {}): GamePlay =>
       total: 4,
       durationMs: 45_000,
       playedAt: new Date('2026-11-01T10:00:00Z'),
+      missed: [1],
+      ...overrides,
+    }),
+  );
+
+export const aGameHomework = (overrides: Partial<GameHomework> = {}): GameHomework =>
+  unwrap(
+    createGameHomework({
+      id: 'homework-1' as GameHomeworkId,
+      schoolId,
+      gameId: 'game-1' as GameId,
+      classId,
+      teacherId,
+      assignedAt: new Date('2026-12-14T15:00:00Z'),
+      dueAt: new Date('2026-12-18T19:00:00Z'),
       ...overrides,
     }),
   );

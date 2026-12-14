@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { GameId, GamePlayId, SchoolId } from '@thp/domain';
-import type { GamePlayRepository, SeedSource } from '@thp/ports';
-import { aGamePlay } from '../fixtures.ts';
+import type { GameHomeworkId, GameId, GamePlayId, SchoolId } from '@thp/domain';
+import type { GameHomeworkRepository, GamePlayRepository, SeedSource } from '@thp/ports';
+import { aGameHomework, aGamePlay } from '../fixtures.ts';
 import { scopedRepositoryContract } from './scoped-repository.contract.ts';
 
 const schoolA = 'school-a' as SchoolId;
@@ -68,6 +68,68 @@ export function gamePlayRepositoryContract(name: string, make: () => GamePlayRep
       expect(await repo.listByGame(schoolA, play.gameId)).toHaveLength(1);
       await repo.deleteByGame(schoolA, play.gameId);
       expect(await repo.listByGame(schoolA, play.gameId)).toEqual([]);
+    });
+  });
+}
+
+/**
+ * Shared suite for games set as homework. Fixtures use game-1, class-1 and teacher-1 in
+ * school-a, so Postgres tests seed those parents.
+ */
+export function gameHomeworkRepositoryContract(
+  name: string,
+  make: () => GameHomeworkRepository,
+): void {
+  scopedRepositoryContract(`${name} game homework`, {
+    make,
+    sample: (schoolId, id) => aGameHomework({ schoolId, id: id as GameHomeworkId }),
+    change: (homework) => ({ ...homework, closedAt: new Date('2026-12-16T00:00:00Z') }),
+    lists: [
+      {
+        name: 'listByGame',
+        call: (repo, schoolId, homework) => repo.listByGame(schoolId, homework.gameId),
+      },
+      {
+        name: 'listByClass',
+        call: (repo, schoolId, homework) => repo.listByClass(schoolId, homework.classId),
+      },
+    ],
+  });
+
+  describe(`${name} (GameHomeworkRepository)`, () => {
+    const older = aGameHomework({
+      schoolId: schoolA,
+      id: 'hw-older' as GameHomeworkId,
+      assignedAt: new Date('2026-12-01T10:00:00Z'),
+      dueAt: new Date('2026-12-20T10:00:00Z'),
+    });
+    const newer = aGameHomework({
+      schoolId: schoolA,
+      id: 'hw-newer' as GameHomeworkId,
+      assignedAt: new Date('2026-12-10T10:00:00Z'),
+      dueAt: new Date('2026-12-12T10:00:00Z'),
+    });
+
+    it('lists a game’s homework newest first, and a class’s soonest due first', async () => {
+      const repo = make();
+      await repo.save(older);
+      await repo.save(newer);
+      expect(await repo.listByGame(schoolA, older.gameId)).toEqual([newer, older]);
+      expect(await repo.listByClass(schoolA, older.classId)).toEqual([newer, older]);
+      expect(await repo.listByGame(schoolA, 'game-9' as GameId)).toEqual([]);
+    });
+
+    it('deletes one homework, or a game’s homework, within the school only', async () => {
+      const repo = make();
+      await repo.save(older);
+      await repo.save(newer);
+      await repo.delete(schoolB, older.id);
+      await repo.deleteByGame(schoolB, older.gameId);
+      expect(await repo.listByGame(schoolA, older.gameId)).toHaveLength(2);
+      await repo.delete(schoolA, older.id);
+      expect(await repo.listByGame(schoolA, older.gameId)).toEqual([newer]);
+      await repo.deleteByGame(schoolA, older.gameId);
+      expect(await repo.listByGame(schoolA, older.gameId)).toEqual([]);
     });
   });
 }

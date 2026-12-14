@@ -19,6 +19,7 @@ import type {
   ClassRepository,
   Clock,
   FileStore,
+  GameHomeworkRepository,
   GamePlayRepository,
   GameRepository,
   IdGenerator,
@@ -134,6 +135,7 @@ export class DeleteGame {
     private readonly deps: {
       readonly games: GameRepository;
       readonly gamePlays: GamePlayRepository;
+      readonly gameHomework: GameHomeworkRepository;
       readonly files: FileStore;
     },
   ) {}
@@ -141,6 +143,7 @@ export class DeleteGame {
   async execute(input: GameRef): Promise<Result<true, UseCaseError>> {
     const game = await findOwnGame(this.deps.games, input);
     if (!game.ok) return game;
+    await this.deps.gameHomework.deleteByGame(game.value.schoolId, game.value.id);
     await this.deps.gamePlays.deleteByGame(game.value.schoolId, game.value.id);
     await this.deps.games.delete(game.value.schoolId, game.value.id);
     const pictures = picturesOf(game.value.content).map((picture) => picture.id);

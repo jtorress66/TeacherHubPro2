@@ -298,6 +298,7 @@ export class FinishSelfPacedRound {
       total: scored.value.score.total,
       durationMs: clampDuration(input.durationMs),
       playedAt: this.deps.clock.now(),
+      missed: scored.value.score.missed,
     });
     if (!play.ok) return play;
     await this.deps.gamePlays.save(play.value);

@@ -28,6 +28,7 @@ const input: GamePlayInput = {
   total: 4,
   durationMs: 61_000,
   playedAt: new Date('2026-11-01T10:00:00Z'),
+  missed: [1],
 };
 
 let nextId = 0;
@@ -172,5 +173,18 @@ describe('studentStats and gameSummary', () => {
   it('summarises plays, students and the average score', () => {
     expect(gameSummary(plays)).toEqual({ plays: 3, students: 2, averagePercent: 75 });
     expect(gameSummary([])).toEqual({ plays: 0, students: 0, averagePercent: null });
+  });
+});
+
+describe('the items a play missed', () => {
+  it('keeps item numbers only, and refuses anything else', () => {
+    const base = { ...input, missed: [0, 2] };
+    expect(createGamePlay(base).ok).toBe(true);
+    expect(createGamePlay({ ...base, missed: null }).ok).toBe(true);
+    expect(createGamePlay({ ...base, missed: [-1] })).toEqual({
+      ok: false,
+      error: { field: 'missed', code: 'invalid_format' },
+    });
+    expect(createGamePlay({ ...base, missed: [1.5] }).ok).toBe(false);
   });
 });

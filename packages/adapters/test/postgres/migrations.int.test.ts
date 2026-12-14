@@ -67,6 +67,7 @@ describe('migrations', () => {
       'fixed_costs',
       'follow_up_settings',
       'forms_exports',
+      'game_homework',
       'game_plays',
       'games',
       'generation_sources',
@@ -147,6 +148,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0077_game_homework',
           '0076_live_answer_types',
           '0075_live_teams',
           '0074_live_lessons',
@@ -308,10 +310,11 @@ describe('migrations', () => {
           '0074_live_lessons',
           '0075_live_teams',
           '0076_live_answer_types',
+          '0077_game_homework',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(104);
+    expect(await tableNames()).toHaveLength(105);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {
