@@ -267,6 +267,11 @@ export const demoEs: DemoMessages = {
         text: 'Después de una ronda, el estudiante toca “Practicar lo que fallé” para repetir solo esas preguntas, hasta acertarlas todas. La práctica nunca cambia una nota ni una puntuación. También funciona después de los juegos en vivo.',
         alt: 'La ronda de práctica de un estudiante con solo las preguntas que falló.',
       },
+      homework: {
+        title: 'Juegos como tarea',
+        text: 'Asigne cualquier juego de la clase como tarea con fecha de entrega. Los estudiantes lo juegan con calma desde su enlace, cuantas veces quieran; las familias lo ven en su portal. Usted ve quién terminó, quién va tarde o no ha empezado, la mejor puntuación de cada estudiante y las preguntas que más fallaron. La calificación está apagada salvo que la active.',
+        alt: 'Una página de progreso de una tarea: estudiantes que terminaron o no han empezado, mejores puntuaciones y las preguntas más falladas.',
+      },
       aiExplanations: {
         title: 'Explicaciones escritas para usted',
         text: 'Con un clic, la IA escribe un breve “porqué” para cada tarjeta que no lo tiene. Usted las lee y edita antes de guardar.',

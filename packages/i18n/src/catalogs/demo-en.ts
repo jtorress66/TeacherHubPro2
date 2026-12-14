@@ -260,6 +260,11 @@ export const demoEn = {
         text: 'After a round, students tap “Practise what I missed” to replay just those questions, again until all are right. Practice never changes a grade or score. It works after live games too.',
         alt: 'A student’s practice round with only the questions they missed.',
       },
+      homework: {
+        title: 'Homework games',
+        text: 'Set any class game as homework with a due date. Students play it calmly from their link, as often as they like; families see it on their portal. You see who is done, late or not started, each student’s best score, and the questions most students missed. Grading stays off unless you turn it on.',
+        alt: 'A homework progress page: students done or not started, best scores and the most missed questions.',
+      },
       aiExplanations: {
         title: 'Explanations written for you',
         text: 'One click asks the AI to write a short “why” for every card that has none. You read and edit them before saving.',

@@ -10,10 +10,12 @@ import {
   GradingForm,
   ResultsForm,
 } from '../../../../../components/game-forms.tsx';
+import { HomeworkSection } from '../../../../../components/homework.tsx';
 import { SendLtiGrades } from '../../../../../components/lti-grades.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { formatDuration } from '../../../../../server/game-forms.ts';
 import { contentText } from '../../../../../server/game-text.ts';
+import { homeworkProblems } from '../../../../../server/homework-view.ts';
 import { standardSourceName } from '../../../../../server/standard-source.ts';
 import {
   addItemsFromGameAction,
@@ -21,6 +23,7 @@ import {
   duplicateGameAction,
 } from '../../../../_lib/game-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
+import { teacherTimeZone } from '../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 import { TableScroll } from '../../../../../components/table-scroll.tsx';
 import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
@@ -34,6 +37,8 @@ type Props = LocaleParams & {
     added?: string;
     skipped?: string;
     addError?: string;
+    homework?: string;
+    homeworkError?: string;
   }>;
 };
 
@@ -71,6 +76,10 @@ export default async function GamePage(props: Props) {
   const suggestions = await app.listPlannedStandards.execute({ actor: user });
   const practised = standardsOf(game.content).map(describeStandard);
   const addProblem = addProblems.find((problem) => problem === search.addError) ?? null;
+  const timeZone = await teacherTimeZone();
+  const homework = await app.listGameHomework.execute({ actor: user, gameId: game.id });
+  const homeworkProblem =
+    homeworkProblems.find((problem) => problem === search.homeworkError) ?? null;
 
   return (
     <section className="stack">
@@ -154,6 +163,16 @@ export default async function GamePage(props: Props) {
           problem={search.ltiGrades}
         />
       )}
+
+      <HomeworkSection
+        locale={locale}
+        timeZone={timeZone}
+        gameId={game.id}
+        hasClass={game.classId !== null}
+        homework={homework.ok ? homework.value : []}
+        assigned={search.homework === 'assigned'}
+        problem={homeworkProblem}
+      />
 
       <h2>{t('games.results')}</h2>
       {!results.ok || results.value.summary.plays === 0 ? (

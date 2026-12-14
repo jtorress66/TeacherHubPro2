@@ -5,6 +5,7 @@ import { ConsentAnswerForm } from '../../../../components/consent-forms.tsx';
 import { FamilyProgressReports } from '../../../../components/progress-report-view.tsx';
 import { ReturnUploadForm } from '../../../../components/document-forms.tsx';
 import { LunchDayItems } from '../../../../components/lunch-menu.tsx';
+import { FamilyHomeworkList } from '../../../../components/homework.tsx';
 import { FamilyMessageForm } from '../../../../components/message-forms.tsx';
 import { MessageThread } from '../../../../components/message-thread.tsx';
 import { AnnouncementItems, SchoolEventItems } from '../../../../components/school-news.tsx';
@@ -56,6 +57,7 @@ export default async function FamilyPortalPage(props: Props) {
     contacts,
     consents,
     progressReports,
+    homework,
   } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
@@ -337,6 +339,8 @@ export default async function FamilyPortalPage(props: Props) {
           </table>
         </TableScroll>
       )}
+
+      <FamilyHomeworkList locale={locale} timeZone={timeZone} homework={homework} />
 
       <h2>{t('family.upcoming')}</h2>
       {report.upcoming.length === 0 ? (

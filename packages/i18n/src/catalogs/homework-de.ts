@@ -1,0 +1,65 @@
+import type { HomeworkMessages } from './marketing-types.ts';
+
+// Spiele als Hausaufgabe, auf Deutsch.
+export const homeworkDe: HomeworkMessages = {
+  homework: {
+    title: 'Hausaufgaben',
+    intro:
+      'Geben Sie dieses Spiel seiner Klasse als Hausaufgabe auf. Die Schüler spielen es in Ruhe über ihren eigenen Link (ohne Zeitlimit pro Frage), so oft sie möchten. Ob es als Note zählt, entscheidet die Einstellung Bewertung oben: aus, solange Sie sie nicht einschalten.',
+    needsClass: 'Wählen Sie oben eine Klasse für dieses Spiel, um es als Hausaufgabe aufzugeben.',
+    dueDate: 'Abgabedatum',
+    dueTime: 'Abgabezeit',
+    dueTimeHint: 'Ohne Uhrzeit gilt das Ende des Tages.',
+    assign: 'Als Hausaufgabe aufgeben',
+    assigned:
+      'Hausaufgabe aufgegeben. Die Schüler sehen sie auf ihrer Link-Seite, die Familien im Familienportal.',
+    problem_dueRequired: 'Wählen Sie das Abgabedatum.',
+    problem_dueRange:
+      'Wählen Sie ein Abgabedatum mit Uhrzeit nach jetzt und innerhalb eines Jahres.',
+    problem_needsClass: 'Wählen Sie zuerst eine Klasse für dieses Spiel.',
+    problem_failed:
+      'Die Hausaufgabe konnte nicht aufgegeben werden. Bitte versuchen Sie es erneut.',
+    none: 'Dieses Spiel ist noch keine Hausaufgabe.',
+    list: 'Hausaufgaben dieses Spiels',
+    dueOn: 'Abgabe {date}',
+    state_open: 'Offen',
+    state_late: 'Überfällig',
+    state_closed: 'Geschlossen',
+    counts: '{done} erledigt · {late} verspätet · {notStarted} nicht begonnen',
+    seeProgress: 'Fortschritt ansehen',
+    close: 'Hausaufgabe schließen',
+    reopen: 'Hausaufgabe wieder öffnen',
+    delete: 'Hausaufgabe löschen',
+    closeHint:
+      'Nach dem Abgabedatum können die Schüler sie weiter spielen, als verspätet markiert. Schließen Sie sie, um sie von den Seiten der Schüler und Familien zu nehmen; spätere Spiele zählen nicht. Sie können sie wieder öffnen. Beim Löschen der Hausaufgabe bleiben das Spiel und seine Spiele erhalten.',
+    progressTitle: 'Hausaufgabe: {title}',
+    backToGame: 'Zurück zum Spiel',
+    students: 'Schüler',
+    student: 'Schüler',
+    status: 'Stand',
+    tries: 'Versuche',
+    best: 'Bestes Ergebnis',
+    firstPlayed: 'Zuerst gespielt',
+    status_done: 'Erledigt',
+    status_late: 'Verspätet erledigt',
+    status_not_started: 'Nicht begonnen',
+    noStudents: 'Diese Klasse hat noch keine Schüler.',
+    mostMissed: 'Am häufigsten falsch beantwortete Fragen',
+    mostMissedHint: 'Nach dem ersten Versuch jedes Schülers. Übungsrunden zählen nie.',
+    missedBy: 'Falsch bei {count}',
+    noneMissed: 'Noch keine falsch beantworteten Fragen.',
+    notFound: 'Diese Hausaufgabe ist nicht verfügbar.',
+    yourHomework: 'Hausaufgaben',
+    label_due: 'Abgabe {date}',
+    label_done: 'Erledigt ✓',
+    label_doneLate: 'Erledigt (verspätet)',
+    label_late: 'Verspätet · Abgabe war {date}',
+    familyTitle: 'Spiele als Hausaufgabe',
+    familyHint:
+      'Spiele, die die Lehrkraft als Hausaufgabe aufgegeben hat. Eine Note erscheint unter Noten, sobald die Lehrkraft sie bestätigt.',
+    family_done: 'Erledigt',
+    family_doneLate: 'Verspätet erledigt',
+    family_notYet: 'Noch nicht erledigt',
+    family_late: 'Nicht erledigt · überfällig',
+  },
+};

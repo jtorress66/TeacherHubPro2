@@ -119,6 +119,12 @@ import {
   RequestGameExplanations,
   GetExplanationsDraft,
   SaveGameGrading,
+  AssignGameHomework,
+  CloseGameHomework,
+  ReopenGameHomework,
+  DeleteGameHomework,
+  ListGameHomework,
+  GetHomeworkProgress,
   StartGameRound,
   FinishGameRound,
   StartPreviewRound,
@@ -793,6 +799,12 @@ export interface AppContainer {
   readonly requestGameExplanations: RequestGameExplanations;
   readonly getExplanationsDraft: GetExplanationsDraft;
   readonly saveGameGrading: SaveGameGrading;
+  readonly assignGameHomework: AssignGameHomework;
+  readonly closeGameHomework: CloseGameHomework;
+  readonly reopenGameHomework: ReopenGameHomework;
+  readonly deleteGameHomework: DeleteGameHomework;
+  readonly listGameHomework: ListGameHomework;
+  readonly getHomeworkProgress: GetHomeworkProgress;
   readonly startGameRound: StartGameRound;
   readonly finishGameRound: FinishGameRound;
   readonly startPreviewRound: StartPreviewRound;
@@ -1512,6 +1524,12 @@ export function createAppContainer(
     requestGameExplanations: new RequestGameExplanations(deps),
     getExplanationsDraft: new GetExplanationsDraft(deps),
     saveGameGrading: new SaveGameGrading(deps),
+    assignGameHomework: new AssignGameHomework(deps),
+    closeGameHomework: new CloseGameHomework(deps),
+    reopenGameHomework: new ReopenGameHomework(deps),
+    deleteGameHomework: new DeleteGameHomework(deps),
+    listGameHomework: new ListGameHomework(deps),
+    getHomeworkProgress: new GetHomeworkProgress(deps),
     startGameRound: new StartGameRound(deps),
     finishGameRound: new FinishGameRound(deps),
     startPreviewRound: new StartPreviewRound(deps),

@@ -10,6 +10,7 @@ import type { businessEn } from './business-en.ts';
 import type { blogEn } from './blog-en.ts';
 import type { lunchMenuEn } from './lunch-menu-en.ts';
 import type { followUpsEn } from './follow-ups-en.ts';
+import type { homeworkEn } from './homework-en.ts';
 
 type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Strings<T[K]> };
 
@@ -48,3 +49,6 @@ export type BlogMessages = Strings<typeof blogEn>;
 
 /** The automatic emails to leads and new accounts; English defines it, every language must match. */
 export type FollowUpsMessages = Strings<typeof followUpsEn>;
+
+/** Homework games; English defines it, every language must match. */
+export type HomeworkMessages = Strings<typeof homeworkEn>;

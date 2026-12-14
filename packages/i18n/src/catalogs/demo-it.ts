@@ -264,6 +264,11 @@ export const demoIt: DemoMessages = {
         text: 'Dopo un giro, lo studente tocca “Esercitati sugli errori” per rigiocare solo quelle domande, finché non le indovina tutte. La pratica non cambia mai un voto o un punteggio. Funziona anche dopo i giochi dal vivo.',
         alt: 'Il giro di pratica di uno studente con solo le domande sbagliate.',
       },
+      homework: {
+        title: 'Giochi come compiti',
+        text: 'Assegna qualsiasi gioco della classe come compito con una data di consegna. Gli studenti ci giocano con calma dal loro link, tutte le volte che vogliono; le famiglie lo vedono nel portale. Vedi chi ha finito, chi è in ritardo o non ha iniziato, il punteggio migliore di ogni studente e le domande più sbagliate. La valutazione resta spenta finché non la attivi.',
+        alt: 'La pagina dei progressi di un compito: studenti che hanno finito o non hanno iniziato, punteggi migliori e domande più sbagliate.',
+      },
       aiExplanations: {
         title: 'Spiegazioni scritte per Lei',
         text: 'Con un clic chiede all’IA di scrivere un breve “perché” per ogni carta che non ne ha. Lei le legge e le modifica prima di salvare.',
