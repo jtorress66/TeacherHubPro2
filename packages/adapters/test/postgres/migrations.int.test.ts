@@ -147,6 +147,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0075_live_teams',
           '0074_live_lessons',
           '0073_content_language',
           '0072_school_name_key',
@@ -304,6 +305,7 @@ describe('migrations', () => {
           '0072_school_name_key',
           '0073_content_language',
           '0074_live_lessons',
+          '0075_live_teams',
         ],
       },
     });
