@@ -395,6 +395,10 @@ export const marketingPt: MarketingMessages = {
       },
     },
     featuresPage: {
+      howTitle: 'Como funciona',
+      pointsTitle: 'O que você recebe',
+      relatedTitle: 'Recursos relacionados',
+      tourLink: 'Veja cada passo no tour do produto',
       faqTitle: 'Perguntas frequentes',
       metaTitle: 'Recursos: planos, notas e IA | TeacherHubPro',
       metaDescription:
@@ -448,6 +452,205 @@ export const marketingPt: MarketingMessages = {
       audiences: 'Para professores, escolas, tutores e famílias que educam em casa',
     },
     features: {
+      'prep-agent': {
+        faq1Q: 'Quanto tempo leva?',
+        faq1A:
+          'O agente trabalha em segundo plano e mostra o progresso passo a passo: o plano, depois os slides e as folhas de atividades, o quiz e o e-mail. A página se atualiza sozinha, então você pode continuar trabalhando.',
+        faq2Q: 'Os rascunhos podem ter erros?',
+        faq2A:
+          'Sim. Rascunhos da IA podem conter erros, e é por isso que você lê cada um antes de publicar. Os códigos dos padrões vêm das listas oficiais, e cada folha de atividades pode ser respaldada por fontes confiáveis em um clique.',
+        faq3Q: 'O que acontece depois que eu publico?',
+        faq3A:
+          'Cada rascunho que você manteve fica salvo na sua conta, e você pode editá-lo no editor de sempre, como qualquer coisa que você mesmo criou.',
+        faq4Q: 'E se o agente parar antes de terminar?',
+        faq4A:
+          'Clique em Retomar para continuar de onde ele parou, ou em Tentar novamente para recomeçar o lote.',
+        metaDescription:
+          'Escreva uma frase sobre a próxima semana. O Agente de Preparação rascunha plano, slides, folhas de atividades, quiz e e-mail às famílias para você revisar.',
+        metaTitle: 'Agente de Preparação: uma semana de aulas em uma frase',
+        title: 'Agente de Preparação',
+        description:
+          'Uma frase vira uma semana: plano, slides, folhas de atividades, um quiz de sexta-feira e um e-mail aos pais para revisar.',
+        intro:
+          'Escreva uma frase sobre a próxima semana. O Agente de Preparação rascunha a semana inteira enquanto você faz outra coisa, e nada sai sem a sua aprovação.',
+        p1Title: 'Uma frase, uma semana inteira',
+        p1Text:
+          'Escolha a turma, a semana e quantas aulas. Diga o que a semana vai abordar, como “Unidade 3 de História: a Guerra Civil”, e escolha a disciplina, a série e o idioma dos rascunhos.',
+        p2Title: 'Tudo de que a semana precisa',
+        p2Text:
+          'Um plano semanal, slides e uma folha de atividades para cada aula, um quiz de sexta-feira lançado na categoria do diário de notas que você escolher e um e-mail para as famílias. Deixe de fora o que não precisar.',
+        p3Title: 'Você aprova antes de qualquer coisa sair',
+        p3Text:
+          'Marque o que manter, leia cada rascunho e edite o e-mail às famílias. Nada é publicado nem enviado até você aprovar.',
+        p4Title: 'Famílias no próprio idioma',
+        p4Text:
+          'A IA pode traduzir o e-mail para o idioma de cada família. Você confere cada tradução antes do envio; famílias sem tradução recebem o e-mail como você o escreveu.',
+      },
+      games: {
+        faq1Q: 'Os alunos precisam de conta?',
+        faq1A:
+          'Não. Num jogo ao vivo, eles entram com um PIN e escolhem o próprio nome na lista da sua turma. Para praticar no próprio ritmo, jogam pelo link privado de aluno.',
+        faq2Q: 'Os jogos podem valer nota?',
+        faq2A:
+          'Sim, se você quiser. As rodadas que os alunos jogam pelo link podem contar como a melhor pontuação, a primeira ou a média, e essas notas aguardam a sua confirmação. Jogos ao vivo são para praticar e nunca viram nota.',
+        faq3Q: 'Os alunos podem jogar no celular?',
+        faq3A:
+          'Sim. Os jogos funcionam no navegador de celulares, tablets e computadores, sem instalar nada.',
+        faq4Q: 'Em que idiomas os jogos podem estar?',
+        faq4A:
+          'A IA rascunha o conteúdo dos jogos no idioma que você escolher: inglês, espanhol, francês, português, alemão, italiano ou chinês.',
+        metaDescription:
+          'Onze modos de jogo com uma explicação para cada resposta, acompanhamento de padrões e jogos ao vivo em que os alunos entram com um PIN.',
+        metaTitle: 'Jogos educativos e jogos ao vivo em sala de aula',
+        title: 'Jogos e jogos ao vivo',
+        description:
+          'Jogos educativos em vários modos e jogos ao vivo em sala, em que os alunos entram com um PIN.',
+        intro:
+          'Transforme qualquer tema em um jogo em minutos e jogue com a turma toda na tela grande, ou deixe os alunos praticarem sozinhos.',
+        p1Title: 'Onze modos de jogo',
+        p1Text:
+          'Quiz, contra o relógio, verdadeiro ou falso, preencher as lacunas, cartões de memorização, associação, jogo da memória, caça-palavras, palavras cruzadas, sequência e arrastar e soltar. Escreva as perguntas você mesmo ou peça que a IA as rascunhe.',
+        p2Title: 'Um “porquê” para cada resposta',
+        p2Text:
+          'Depois de uma rodada, os alunos veem o que erraram, com a resposta certa e uma breve explicação. A IA pode rascunhar as explicações para você ler e editar.',
+        p3Title: 'Jogos ao vivo na tela grande',
+        p3Text:
+          'Os alunos entram com um PIN de 6 dígitos e tocam no próprio nome na sua lista de alunos. Respondem no próprio dispositivo, com pontos por rapidez e por sequências de acertos, e a tela grande mostra como a turma respondeu.',
+        p4Title: 'Cobertura dos padrões',
+        p4Text:
+          'Marque as perguntas com padrões e veja o desempenho da turma em cada um, com um clique para retomar o que precisa de reforço.',
+      },
+      'learning-paths': {
+        faq1Q: 'As notas das verificações vão para o diário de notas?',
+        faq1A:
+          'Não. As trilhas de aprendizagem são só para praticar, então as notas das verificações nunca vão para o diário de notas.',
+        faq2Q: 'Posso imprimir uma trilha?',
+        faq2A: 'Sim. Imprima qualquer trilha, com o gabarito, se quiser.',
+        faq3Q: 'O que é enviado à IA?',
+        faq3A:
+          'Só o que a tarefa precisa. Instruções e trabalhos dos alunos nunca são gravados em registros, e a análise do aluno é rascunhada só a partir de números.',
+        faq4Q: 'O que acontece com uma trilha antiga?',
+        faq4A:
+          'Quando você atribui uma nova trilha em uma disciplina, a trilha anterior do aluno nessa disciplina é arquivada, então ele sempre vê a atual.',
+        metaDescription:
+          'Lições curtas rascunhadas pela IA, com verificações, no nível de cada aluno, revisadas pelo professor e atribuídas por um link privado.',
+        metaTitle: 'Trilhas de aprendizagem personalizadas para cada aluno',
+        title: 'Trilhas de aprendizagem',
+        description:
+          'Lições rascunhadas pela IA, com verificações, atribuídas aos alunos por links privados.',
+        intro:
+          'Dê a cada aluno uma curta série de lições no nível dele e veja quem pode precisar de ajuda antes que isso apareça nas notas.',
+        p1Title: 'Rascunhadas para cada aluno',
+        p1Text:
+          'Escolha um aluno ou a turma toda, a disciplina, a série e o número de lições. A IA rascunha uma trilha por aluno, no nível dele; deixe o tema em branco para continuar de onde cada aluno está.',
+        p2Title: 'Você revisa antes de os alunos verem',
+        p2Text:
+          'Edite o texto de leitura, o objetivo e cada pergunta de verificação e depois atribua a trilha. Ela só aparece no link privado do aluno depois que você a atribui.',
+        p3Title: 'Acompanha o aprendizado',
+        p3Text:
+          'Os alunos leem cada lição, respondem a uma verificação rápida e veem a nota. A próxima trilha se adapta aos resultados, em cinco níveis em cada disciplina.',
+        p4Title: 'Análises dos alunos',
+        p4Text:
+          'A página de cada aluno reúne notas, frequência e anotações, e um resumo da IA sugere próximos passos para você considerar.',
+      },
+      'command-center': {
+        faq1Q: 'Preciso configurar?',
+        faq1A:
+          'Não. Ela se preenche com suas turmas, horários, frequência, tarefas e planos de aula à medida que você usa o TeacherHubPro.',
+        faq2Q: 'Quem vê a lista de alunos que podem precisar de ajuda?',
+        faq2A: 'Ela aparece só no app do professor. Alunos e famílias nunca a veem.',
+        faq3Q: 'O que é o Aluno 360?',
+        faq3A:
+          'Uma página por aluno com a média, a frequência, os trabalhos pendentes, uma linha do tempo e suas anotações privadas.',
+        faq4Q: 'Funciona no celular?',
+        faq4A: 'Sim. O TeacherHubPro funciona no navegador de celulares, tablets e computadores.',
+        metaDescription:
+          'As turmas de hoje, a frequência, o que corrigir, os alunos que podem precisar de ajuda e as aulas da semana em um só painel do professor.',
+        metaTitle: 'Central de Comando: seu dia de aulas em uma só tela',
+        title: 'Central de Comando',
+        description:
+          'As turmas de hoje, o que falta corrigir, alunos que podem precisar de ajuda e sugestões.',
+        intro:
+          'Comece cada manhã sabendo o que precisa de você hoje, sem abrir cinco páginas diferentes.',
+        p1Title: 'As turmas de hoje',
+        p1Text:
+          'Cada turma que tem aula hoje, com o período, o número de alunos e se a chamada já foi feita, além de um botão para fazê-la.',
+        p2Title: 'O que corrigir',
+        p2Text:
+          'Trabalhos entregues à sua espera, tarefas sem nota e o que está atrasado, cada um a um clique.',
+        p3Title: 'Alunos que podem precisar de ajuda',
+        p3Text:
+          'Uma lista montada a partir de notas baixas e reprovações, trabalhos não entregues, faltas e atrasos, para você agir cedo. É um sinal para você, nunca um rótulo que alunos ou famílias veem.',
+        p4Title: 'Sugestões e o que vem a seguir',
+        p4Text:
+          'Sugestões marcadas como urgentes, em breve ou quando puder, suas aulas dos próximos 7 dias e um lembrete quando uma preparação semanal está pronta para revisão.',
+      },
+      'online-tests': {
+        faq1Q: 'Os alunos veem a nota sugerida pela IA?',
+        faq1A:
+          'Não. Uma sugestão continua como rascunho até você confirmar ou mudar. Só as notas confirmadas chegam ao diário de notas, aos boletins e às famílias.',
+        faq2Q: 'O PDF que eu envio fica guardado?',
+        faq2A: 'Não. O PDF é apagado assim que as questões são lidas.',
+        faq3Q: 'E se um aluno compartilhar o link?',
+        faq3A:
+          'Desative o link ou substitua-o por um novo. O link antigo para de funcionar na hora.',
+        faq4Q: 'O trabalho dos alunos é enviado à IA?',
+        faq4A:
+          'Só o que a correção precisa. Os nomes dos alunos não são enviados quando não são necessários, e as instruções e os trabalhos dos alunos não são gravados em registros.',
+        metaDescription:
+          'Transforme uma prova em PDF em uma tarefa on-line, compartilhe por links privados dos alunos e confirme as notas sugeridas pela IA.',
+        metaTitle: 'Provas on-line com sugestões de correção por IA',
+        title: 'Provas on-line e correção com IA',
+        description:
+          'Crie questões ou importe uma prova em PDF; os alunos respondem por um link; você confirma as notas sugeridas pela IA.',
+        intro:
+          'Transforme a prova que você já tem em uma tarefa on-line e dedique seu tempo de correção às respostas que precisam de você.',
+        p1Title: 'De PDF para prova on-line',
+        p1Text:
+          'Envie uma folha de atividades ou uma prova em PDF. A IA passa as questões para um editor, onde você confere cada uma antes de salvar. Ou escreva as questões você mesmo.',
+        p2Title: 'Links privados para os alunos',
+        p2Text:
+          'Cada aluno recebe um link privado, sem contas nem senhas. Cada resposta fica ligada ao aluno certo da sua lista, e você pode substituir ou desativar um link a qualquer momento.',
+        p3Title: 'Qualquer dispositivo, com leitura em voz alta',
+        p3Text:
+          'Os alunos respondem no celular, tablet ou computador e entregam. As questões podem ser lidas em voz alta para alunos que aprendem melhor ouvindo.',
+        p4Title: 'A IA sugere, você decide',
+        p4Text:
+          'As questões de múltipla escolha se corrigem sozinhas. Nas respostas escritas, a IA sugere uma nota e um comentário, e nada conta até você confirmar ou mudar.',
+      },
+      'family-portal': {
+        faq1Q: 'As famílias precisam de conta?',
+        faq1A:
+          'Não. Cada família recebe um link privado, e você pode substituí-lo ou desativá-lo a qualquer momento.',
+        faq2Q: 'Em que idiomas o portal está disponível?',
+        faq2A:
+          'Inglês, espanhol, francês, português, alemão, italiano e chinês. Os avisos e os resumos semanais também podem ser enviados por e-mail a cada família no seu idioma.',
+        faq3Q: 'As famílias podem ver as notas sugeridas pela IA?',
+        faq3A: 'Não. As famílias veem só as notas que você confirmou.',
+        faq4Q: 'Posso imprimir quem pode buscar uma criança?',
+        faq4A:
+          'Sim. Registre os pais e os contatos de emergência de cada criança e imprima a lista de retirada. As famílias conferem a sua no portal, com os números de telefone parcialmente ocultos.',
+        metaDescription:
+          'As famílias veem notas confirmadas, frequência, notícias da escola, formulários e mensagens por um link privado, sem precisar de conta.',
+        metaTitle: 'Portal dos pais: notas, frequência e notícias da escola',
+        title: 'Portal da família',
+        description:
+          'Cada família recebe um link privado, somente leitura, com as notas confirmadas e a frequência.',
+        intro:
+          'Mantenha as famílias informadas por um único link privado, no idioma delas, sem contas nem senhas.',
+        p1Title: 'Notas e frequência',
+        p1Text:
+          'Cada família vê as notas confirmadas e a frequência do filho. As notas sugeridas pela IA nunca aparecem antes de você confirmá-las.',
+        p2Title: 'Notícias da escola em um só lugar',
+        p2Text:
+          'Avisos, o calendário escolar dos próximos 90 dias, o cardápio da merenda com observações sobre alergias, e formulários e autorizações, tudo no portal.',
+        p3Title: 'Assinaturas e consentimento',
+        p3Text:
+          'As famílias assinam formulários, autorizações e boletins pelo celular, digitando o próprio nome. Você vê quem respondeu, lembra os demais e baixa o registro.',
+        p4Title: 'Mensagens com o professor',
+        p4Text:
+          'As famílias escrevem ao professor do filho pelo portal, e o professor responde no app. Os e-mails só avisam que há uma mensagem esperando, nunca o que ela diz.',
+      },
       'lesson-planning': {
         faq1Q: 'Quais padrões posso usar?',
         faq1A:
@@ -582,7 +785,8 @@ export const marketingPt: MarketingMessages = {
         faq2A:
           'Envie uma apresentação para uma turma do Google Classroom como Google Slides, abra no seu próprio Canva como design editável ou salve no OneDrive como PowerPoint.',
         faq3Q: 'Posso apresentar pelo TeacherHubPro?',
-        faq3A: 'Sim. Apresente em tela cheia no navegador ou imprima um slide por página.',
+        faq3A:
+          'Sim. Apresente em tela cheia no navegador, apresente ao vivo enquanto os alunos respondem no próprio dispositivo ou imprima um slide por página.',
         faq4Q: 'Em que idiomas os slides podem estar?',
         faq4A:
           'A IA escreve os slides no idioma que você escolher: inglês, espanhol, francês, português, alemão, italiano ou chinês.',
@@ -598,8 +802,9 @@ export const marketingPt: MarketingMessages = {
           'Informe um tema, uma disciplina e uma série, ou comece com uma apresentação vazia.',
         p2Title: 'Layouts e temas',
         p2Text: 'Layouts de título, conteúdo, duas colunas e citação, emojis, temas e transições.',
-        p3Title: 'Apresentar e imprimir',
-        p3Text: 'Apresente em tela cheia ou imprima um slide por página.',
+        p3Title: 'Apresente ao vivo, os alunos respondem',
+        p3Text:
+          'Apresente em tela cheia enquanto os alunos entram com um PIN e respondem a enquetes, nuvens de palavras, verificações rápidas e desenhos no próprio dispositivo. Depois, a IA pode rascunhar um resumo do que a turma não entendeu.',
         p4Title: 'Google Slides no Classroom',
         p4Text:
           'Envie uma apresentação para uma turma do Google Classroom como uma apresentação do Google Slides que os alunos podem ver.',

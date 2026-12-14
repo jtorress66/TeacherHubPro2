@@ -4,6 +4,8 @@ import { createTranslator } from '@thp/i18n';
 import type { ArtName } from '../../../../components/marketing-art.tsx';
 import { Faq, PageIntro, PlanCards, Points } from '../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
+import { TourWalkthrough } from '../../../../components/tour-walkthrough.tsx';
+import { stepsOf } from '../../../../server/feature-pages.ts';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 
@@ -39,6 +41,7 @@ export default async function EnterprisePage(props: LocaleParams) {
           }))}
         />
       </section>
+      <TourWalkthrough locale={locale} chapters={['schools']} steps={stepsOf(['schools'])} />
       <section className="m-section">
         <PlanCards locale={locale} full />
         <p className="m-actions">

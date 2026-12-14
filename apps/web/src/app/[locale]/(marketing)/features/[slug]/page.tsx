@@ -2,15 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createTranslator } from '@thp/i18n';
-import type { ArtName } from '../../../../../components/marketing-art.tsx';
-import { Faq, PageIntro, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
+import { Faq, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../../components/marketing-shell.tsx';
-import { marketingMetadata } from '../../../../../server/marketing-metadata.ts';
+import { TourWalkthrough } from '../../../../../components/tour-walkthrough.tsx';
 import {
-  featureSlugs,
-  isFeatureSlug,
-  type FeatureSlug,
-} from '../../../../../server/marketing-pages.ts';
+  featurePage,
+  featurePoints,
+  featureQuestions,
+} from '../../../../../server/feature-pages.ts';
+import { marketingMetadata } from '../../../../../server/marketing-metadata.ts';
+import { featureSlugs, isFeatureSlug } from '../../../../../server/marketing-pages.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; slug: string }> };
@@ -32,49 +33,72 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   );
 }
 
-const art: Readonly<Record<FeatureSlug, readonly [ArtName, ArtName, ArtName, ArtName]>> = {
-  'lesson-planning': ['lesson_planner', 'ai_assistant', 'check', 'command_center'],
-  gradebook: ['gradebook', 'check', 'lesson_planner', 'shield'],
-  attendance: ['attendance', 'lock', 'gradebook', 'command_center'],
-  'ai-tools': ['ai_assistant', 'assignments', 'check', 'learning'],
-  presentations: ['presentations', 'ai_assistant', 'gradebook', 'link'],
-  workflow: ['schools', 'command_center', 'families', 'prep_agent'],
-};
-
-const points = ['1', '2', '3', '4'] as const;
-const questions = ['1', '2', '3', '4'] as const;
-
-/** One feature area: what it does, in four points, and the questions teachers ask about it. */
+/**
+ * One feature, complete: what it promises, its narrated video, how it works screen by screen,
+ * what you get, the questions teachers ask, and where to go next.
+ */
 export default async function FeaturePage(props: Props) {
   const locale = await localeFrom(props);
   const { slug } = await props.params;
   if (!isFeatureSlug(slug)) notFound();
   const t = createTranslator(locale);
+  const page = featurePage(slug);
+  const title = t(`marketing.features.${slug}.title`);
   return (
     <MarketingShell locale={locale} path={`/features/${slug}`}>
       <p className="m-breadcrumb">
         <Link href={`/${locale}/features`}>← {t('marketing.featuresPage.allFeatures')}</Link>
       </p>
-      <PageIntro
-        title={t(`marketing.features.${slug}.title`)}
-        intro={t(`marketing.features.${slug}.intro`)}
-      />
-      <section className="m-section">
+      <section className="m-section m-intro">
+        <h1>{title}</h1>
+        <p className="tagline">{t(`marketing.features.${slug}.intro`)}</p>
+        <p>
+          <Link href={`/${locale}/signup`} className="button accent large">
+            {t('marketing.nav.startTrial')}
+          </Link>{' '}
+          <Link href={`/${locale}/try`} className="button large secondary">
+            {t('sampleSchool.navLink')}
+          </Link>
+        </p>
+      </section>
+
+      <TourWalkthrough locale={locale} chapters={page.chapters} steps={page.steps} />
+
+      <section className="m-section" aria-labelledby="feature-points">
+        <h2 id="feature-points">{t('marketing.featuresPage.pointsTitle')}</h2>
         <Points
-          items={points.map((n) => ({
+          items={featurePoints.map((n) => ({
             title: t(`marketing.features.${slug}.p${n}Title`),
             text: t(`marketing.features.${slug}.p${n}Text`),
-            art: art[slug][Number(n) - 1] ?? 'check',
+            art: page.art[Number(n) - 1] ?? 'check',
           }))}
         />
       </section>
+
       <Faq
         title={t('marketing.featuresPage.faqTitle')}
-        items={questions.map((n) => ({
+        items={featureQuestions.map((n) => ({
           q: t(`marketing.features.${slug}.faq${n}Q`),
           a: t(`marketing.features.${slug}.faq${n}A`),
         }))}
       />
+
+      <section className="m-section" aria-labelledby="feature-related">
+        <h2 id="feature-related">{t('marketing.featuresPage.relatedTitle')}</h2>
+        <ul className="m-grid feature-related">
+          {page.related.map((other) => (
+            <li key={other} className="card m-card">
+              <h3>
+                <Link href={`/${locale}/features/${other}`}>
+                  {t(`marketing.features.${other}.title`)}
+                </Link>
+              </h3>
+              <p>{t(`marketing.features.${other}.description`)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <TrialCta locale={locale} />
     </MarketingShell>
   );

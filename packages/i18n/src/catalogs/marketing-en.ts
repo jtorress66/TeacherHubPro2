@@ -385,6 +385,10 @@ export const marketingEn = {
       },
     },
     featuresPage: {
+      howTitle: 'How it works',
+      pointsTitle: 'What you get',
+      relatedTitle: 'Related features',
+      tourLink: 'See every step in the product tour',
       faqTitle: 'Common questions',
       metaTitle: 'Features: lesson plans, grading and AI | TeacherHubPro',
       metaDescription:
@@ -438,6 +442,201 @@ export const marketingEn = {
       audiences: 'For classroom teachers, schools, tutors and homeschool families',
     },
     features: {
+      'prep-agent': {
+        faq1Q: 'How long does it take?',
+        faq1A:
+          'The agent works in the background and shows its progress step by step: the plan, then slides and worksheets, the quiz and the email. The page updates on its own, so you can keep working.',
+        faq2Q: 'Can the drafts contain mistakes?',
+        faq2A:
+          'Yes. AI drafts can contain mistakes, which is why you read each one before publishing. Standards codes come from the official lists, and each worksheet can be backed by trusted sources in one click.',
+        faq3Q: 'What happens after I publish?',
+        faq3A:
+          'Each draft you kept is saved in your account, and you can edit it in its usual editor like anything you made yourself.',
+        faq4Q: 'What if the agent stops before finishing?',
+        faq4A: 'Press Resume to continue where it left off, or Try again to start the batch over.',
+        metaDescription:
+          'Type one sentence about next week. The Prep Agent drafts the plan, slides, worksheets, a Friday quiz and a parent email for you to review.',
+        metaTitle: 'Prep Agent: a week of lessons from one sentence',
+        title: 'Prep Agent',
+        description:
+          'One sentence becomes a week: plan, slides, worksheets, a Friday quiz and a parent email to review.',
+        intro:
+          'Type one sentence about next week. The Prep Agent drafts the whole week while you do something else, and nothing goes out until you approve it.',
+        p1Title: 'One sentence, a full week',
+        p1Text:
+          'Pick the class, the week and how many lessons. Say what the week covers, such as “Unit 3 History: the Civil War”, and choose the subject, grade and language of the drafts.',
+        p2Title: 'Everything the week needs',
+        p2Text:
+          'A weekly plan, slides and a worksheet for each lesson, a Friday quiz filed under the gradebook category you choose, and an email for families. Leave out anything you don’t need.',
+        p3Title: 'You approve before anything goes out',
+        p3Text:
+          'Tick what to keep, read each draft and edit the family email. Nothing is published or sent until you approve it.',
+        p4Title: 'Families in their own language',
+        p4Text:
+          'The AI can translate the family email into each family’s language. You check every translation before it is sent; families without one get your email as written.',
+      },
+      games: {
+        faq1Q: 'Do students need accounts?',
+        faq1A:
+          'No. In a live game they join with a PIN and pick their name from your class list. To practice at their own pace, they play from their private student link.',
+        faq2Q: 'Can games count as grades?',
+        faq2A:
+          'Yes, if you choose. Rounds students play from their link can count as their best, first or average score, and those grades wait for you to confirm them. Live games are practice and never become grades.',
+        faq3Q: 'Can students play on phones?',
+        faq3A:
+          'Yes. Games work in the browser on phones, tablets and computers, with nothing to install.',
+        faq4Q: 'Which languages can games be in?',
+        faq4A:
+          'The AI drafts game content in the language you choose: English, Spanish, French, Portuguese, German, Italian or Chinese.',
+        metaDescription:
+          'Eleven game modes with an explanation for every answer, standards tracking, and live classroom games students join with a PIN.',
+        metaTitle: 'Educational games and live classroom games',
+        title: 'Games and live games',
+        description:
+          'Educational games in many modes, and live classroom games students join with a PIN.',
+        intro:
+          'Turn any topic into a game in minutes, then play it together on the big screen or let students practice on their own.',
+        p1Title: 'Eleven game modes',
+        p1Text:
+          'Quiz, time attack, true or false, fill in the blanks, flashcards, matching, memory, word search, crossword, put in order, and drag and drop. Write the questions yourself or have the AI draft them.',
+        p2Title: 'A “why” for every answer',
+        p2Text:
+          'After a round, students see what they missed with the right answer and a short explanation. The AI can draft the explanations for you to read and edit.',
+        p3Title: 'Live games on the big screen',
+        p3Text:
+          'Students join with a 6-digit PIN and tap their name from your roster. They answer on their own device, with points for speed and streaks, and the big screen shows how the class answered.',
+        p4Title: 'Standards coverage',
+        p4Text:
+          'Tag questions with standards and see how the class did on each one, with one click to reteach what needs more work.',
+      },
+      'learning-paths': {
+        faq1Q: 'Do check scores go into the gradebook?',
+        faq1A: 'No. Learning paths are practice only, so check scores never go to the gradebook.',
+        faq2Q: 'Can I print a path?',
+        faq2A: 'Yes. Print any path, with its answer key if you want it.',
+        faq3Q: 'What is sent to the AI?',
+        faq3A:
+          'Only what the task needs. Prompts and student work are never written to logs, and the student insight is drafted from numbers only.',
+        faq4Q: 'What happens to an older path?',
+        faq4A:
+          'When you assign a new path in a subject, the student’s previous path in that subject is archived, so they always see the current one.',
+        metaDescription:
+          'Short AI-drafted lessons with checks, made for each student’s level, reviewed by the teacher and assigned through a private link.',
+        metaTitle: 'Personal learning paths for every student',
+        title: 'Learning paths',
+        description: 'AI-drafted lessons with checks, assigned to students through private links.',
+        intro:
+          'Give each student a short series of lessons at their own level, and see who may need help before it shows up in grades.',
+        p1Title: 'Drafted for each student',
+        p1Text:
+          'Choose one student or the whole class, the subject, grade and number of lessons. The AI drafts one path per student at their level; leave the topic blank to continue from where each student is.',
+        p2Title: 'You review before students see it',
+        p2Text:
+          'Edit the reading, the objective and each check question, then assign the path. It appears on the student’s private link only after you assign it.',
+        p3Title: 'Adapts as they learn',
+        p3Text:
+          'Students read each lesson, answer a quick check and see their score. The next path adapts to their results, across five levels in each subject.',
+        p4Title: 'Student insights',
+        p4Text:
+          'Each student’s page brings together grades, attendance and notes, and an AI summary suggests next steps for you to consider.',
+      },
+      'command-center': {
+        faq1Q: 'Do I need to set it up?',
+        faq1A:
+          'No. It fills in from your classes, schedules, attendance, assignments and lesson plans as you use TeacherHubPro.',
+        faq2Q: 'Who sees the list of students who may need help?',
+        faq2A: 'It appears only in the teacher app. Students and families never see it.',
+        faq3Q: 'What is Student 360?',
+        faq3A:
+          'One page per student with their average, attendance, missing work, a timeline and your private notes.',
+        faq4Q: 'Does it work on a phone?',
+        faq4A: 'Yes. TeacherHubPro works in the browser on phones, tablets and computers.',
+        metaDescription:
+          'Today’s classes, attendance, work to grade, students who may need help and the week’s lessons on one teacher dashboard.',
+        metaTitle: 'Command Center: your teaching day on one screen',
+        title: 'Command Center',
+        description: 'Today’s classes, what to grade, students who may need help, and suggestions.',
+        intro:
+          'Start each morning knowing what needs you today, without opening five different pages.',
+        p1Title: 'Today’s classes',
+        p1Text:
+          'Each class that meets today, with its period, its number of students and whether attendance is done, plus a button to take it.',
+        p2Title: 'What to grade',
+        p2Text:
+          'Work handed in and waiting for you, assignments without a grade, and what is overdue, each one a click away.',
+        p3Title: 'Students who may need help',
+        p3Text:
+          'A list built from low and failing grades, missing work, absences and tardies, so you can reach out early. It is a signal for you, never a label students or families see.',
+        p4Title: 'Suggestions and what’s next',
+        p4Text:
+          'Suggestions marked urgent, soon or when you can, your lessons for the next 7 days, and a reminder when a weekly prep is ready for review.',
+      },
+      'online-tests': {
+        faq1Q: 'Do students see the AI’s suggested grade?',
+        faq1A:
+          'No. A suggestion stays a draft until you confirm or change it. Only confirmed grades reach the gradebook, report cards and families.',
+        faq2Q: 'Is my uploaded PDF kept?',
+        faq2A: 'No. The PDF is deleted as soon as its questions are read.',
+        faq3Q: 'What if a student shares their link?',
+        faq3A:
+          'Turn the link off or replace it with a new one. The old link stops working right away.',
+        faq4Q: 'Is student work sent to the AI?',
+        faq4A:
+          'Only what grading needs. Student names are not sent when they are not needed, and prompts and student work are not written to logs.',
+        metaDescription:
+          'Turn a PDF test into an online assignment, share it through private student links, and confirm AI-suggested grades.',
+        metaTitle: 'Online tests with AI grading suggestions',
+        title: 'Online tests and AI grading',
+        description:
+          'Build questions or import a PDF test; students answer from a link; you confirm the AI’s suggested grades.',
+        intro:
+          'Turn the test you already have into an online assignment, and spend your grading time on the answers that need you.',
+        p1Title: 'From PDF to online test',
+        p1Text:
+          'Upload a worksheet or test as a PDF. The AI reads its questions into an editor where you check each one before saving. Or write the questions yourself.',
+        p2Title: 'Private student links',
+        p2Text:
+          'Each student gets a private link, with no accounts or passwords. Every answer is tied to the right student on your roster, and you can replace or turn off a link at any time.',
+        p3Title: 'Any device, read aloud',
+        p3Text:
+          'Students answer on a phone, tablet or computer and hand in. Questions can be read aloud for students who learn better by listening.',
+        p4Title: 'The AI suggests, you decide',
+        p4Text:
+          'Choice questions score themselves. For written answers the AI suggests a score and feedback, and nothing counts until you confirm or change it.',
+      },
+      'family-portal': {
+        faq1Q: 'Do families need an account?',
+        faq1A:
+          'No. Each family gets a private link, and you can replace or turn it off at any time.',
+        faq2Q: 'Which languages does the portal speak?',
+        faq2A:
+          'English, Spanish, French, Portuguese, German, Italian and Chinese. Announcements and weekly notes can also be emailed to each family in their language.',
+        faq3Q: 'Can families see grades the AI suggested?',
+        faq3A: 'No. Families see only grades you confirmed.',
+        faq4Q: 'Can I print who may pick up a child?',
+        faq4A:
+          'Yes. Keep each child’s parents and emergency contacts and print the pickup list. Families check theirs in the portal, with phone numbers partly hidden.',
+        metaDescription:
+          'Families see confirmed grades, attendance, school news, forms and messages through a private link, with no account needed.',
+        metaTitle: 'Parent portal: grades, attendance and school news',
+        title: 'Family portal',
+        description:
+          'Each family gets a private, read-only link to confirmed grades and attendance.',
+        intro:
+          'Keep families informed through one private link, in their own language, with no accounts or passwords.',
+        p1Title: 'Grades and attendance',
+        p1Text:
+          'Each family sees their child’s confirmed grades and attendance. AI-suggested grades never appear until you confirm them.',
+        p2Title: 'School news in one place',
+        p2Text:
+          'Announcements, the school calendar for the next 90 days, the lunch menu with allergy notes, and forms and permission slips, all in the portal.',
+        p3Title: 'Signatures and consent',
+        p3Text:
+          'Families sign forms, permission slips and report cards from their phone by typing their name. You see who answered, remind the rest and download the record.',
+        p4Title: 'Messages with the teacher',
+        p4Text:
+          'Families write to their child’s teacher from the portal and the teacher replies in the app. Emails only say a message is waiting, never what it says.',
+      },
       'lesson-planning': {
         faq1Q: 'Which standards can I use?',
         faq1A:
@@ -567,7 +766,8 @@ export const marketingEn = {
         faq2A:
           'Send a deck to a Google Classroom course as Google Slides, open it in your own Canva account as an editable design, or save it to OneDrive as PowerPoint.',
         faq3Q: 'Can I present from TeacherHubPro?',
-        faq3A: 'Yes. Present full screen in the browser, or print one slide per page.',
+        faq3A:
+          'Yes. Present full screen in the browser, present live while students answer on their own devices, or print one slide per page.',
         faq4Q: 'Which languages can the slides be in?',
         faq4A:
           'The AI writes slides in the language you choose: English, Spanish, French, Portuguese, German, Italian or Chinese.',
@@ -582,8 +782,9 @@ export const marketingEn = {
         p1Text: 'Give a topic, subject and grade, or start from an empty deck.',
         p2Title: 'Layouts and themes',
         p2Text: 'Title, content, two-column and quote layouts, emoji, themes and transitions.',
-        p3Title: 'Present and print',
-        p3Text: 'Present full screen, or print one slide per page.',
+        p3Title: 'Present live, students answer',
+        p3Text:
+          'Present full screen while students join with a PIN and answer polls, word clouds, quick checks and drawings on their own devices. Afterwards, the AI can draft a summary of what the class misunderstood.',
         p4Title: 'Google Slides in Classroom',
         p4Text:
           'Send a presentation to a Google Classroom course as a Google Slides deck students can view.',

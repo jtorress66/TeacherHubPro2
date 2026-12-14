@@ -5,7 +5,7 @@ import { onRequest, tools } from '../server/connected-tools.ts';
 import { tourImage, tourScreens, type TourStepId } from '../server/demo-tour.ts';
 import { testimonialsFor } from '../server/testimonials.ts';
 import { MarketingArt, type ArtName } from './marketing-art.tsx';
-import { featureCards, type FeatureKey } from './marketing-sections.tsx';
+import { featureCards, type FeatureKey } from '../server/feature-cards.ts';
 
 const check = (
   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">

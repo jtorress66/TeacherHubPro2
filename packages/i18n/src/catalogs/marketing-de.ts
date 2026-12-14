@@ -398,6 +398,10 @@ export const marketingDe: MarketingMessages = {
       },
     },
     featuresPage: {
+      howTitle: 'So funktioniert es',
+      pointsTitle: 'Was Sie erhalten',
+      relatedTitle: 'Verwandte Funktionen',
+      tourLink: 'Alle Schritte in der Produkttour ansehen',
       faqTitle: 'Häufige Fragen',
       metaTitle: 'Funktionen: Planung, Noten und KI | TeacherHubPro',
       metaDescription:
@@ -452,6 +456,206 @@ export const marketingDe: MarketingMessages = {
       audiences: 'Für Lehrkräfte, Schulen, Nachhilfelehrer und Familien mit Homeschooling',
     },
     features: {
+      'prep-agent': {
+        faq1Q: 'Wie lange dauert das?',
+        faq1A:
+          'Der Agent arbeitet im Hintergrund und zeigt seinen Fortschritt Schritt für Schritt: zuerst den Plan, dann Folien und Arbeitsblätter, das Quiz und die E-Mail. Die Seite aktualisiert sich von selbst, sodass Sie weiterarbeiten können.',
+        faq2Q: 'Können die Entwürfe Fehler enthalten?',
+        faq2A:
+          'Ja. KI-Entwürfe können Fehler enthalten, deshalb lesen Sie jeden Entwurf, bevor Sie ihn veröffentlichen. Standardcodes stammen aus den offiziellen Listen, und jedes Arbeitsblatt lässt sich mit einem Klick durch vertrauenswürdige Quellen belegen.',
+        faq3Q: 'Was passiert nach dem Veröffentlichen?',
+        faq3A:
+          'Jeder Entwurf, den Sie behalten haben, wird in Ihrem Konto gespeichert, und Sie können ihn im gewohnten Editor bearbeiten wie alles, was Sie selbst erstellt haben.',
+        faq4Q: 'Was, wenn der Agent vor dem Abschluss stehen bleibt?',
+        faq4A:
+          'Klicken Sie auf „Fortsetzen“, um dort weiterzumachen, wo er aufgehört hat, oder auf „Erneut versuchen“, um das Paket neu zu starten.',
+        metaDescription:
+          'Schreiben Sie einen Satz über die nächste Woche. Der Vorbereitungsagent entwirft Plan, Folien, Arbeitsblätter, ein Freitagsquiz und eine Elternmail zur Prüfung.',
+        metaTitle: 'Vorbereitungsagent: eine Unterrichtswoche aus einem Satz',
+        title: 'Vorbereitungsagent',
+        description:
+          'Aus einem Satz wird eine Woche: Plan, Folien, Arbeitsblätter, ein Freitagsquiz und eine Elternmail zur Prüfung.',
+        intro:
+          'Schreiben Sie einen Satz über die nächste Woche. Der Vorbereitungsagent entwirft die ganze Woche, während Sie etwas anderes tun, und nichts geht hinaus, bevor Sie es freigeben.',
+        p1Title: 'Ein Satz, eine ganze Woche',
+        p1Text:
+          'Wählen Sie die Klasse, die Woche und die Anzahl der Stunden. Sagen Sie, worum es in der Woche geht, etwa „Einheit 3 Geschichte: der Amerikanische Bürgerkrieg“, und wählen Sie Fach, Klassenstufe und Sprache der Entwürfe.',
+        p2Title: 'Alles, was die Woche braucht',
+        p2Text:
+          'Ein Wochenplan, Folien und ein Arbeitsblatt für jede Stunde, ein Freitagsquiz in der Notenbuchkategorie Ihrer Wahl und eine E-Mail an die Familien. Lassen Sie weg, was Sie nicht brauchen.',
+        p3Title: 'Sie geben frei, bevor etwas hinausgeht',
+        p3Text:
+          'Haken Sie an, was Sie behalten möchten, lesen Sie jeden Entwurf und bearbeiten Sie die E-Mail an die Familien. Nichts wird veröffentlicht oder verschickt, bevor Sie es freigeben.',
+        p4Title: 'Familien in ihrer eigenen Sprache',
+        p4Text:
+          'Die KI kann die E-Mail in die Sprache jeder Familie übersetzen. Sie prüfen jede Übersetzung vor dem Versand; Familien ohne Übersetzung erhalten Ihre E-Mail so, wie Sie sie geschrieben haben.',
+      },
+      games: {
+        faq1Q: 'Brauchen Schülerinnen und Schüler ein Konto?',
+        faq1A:
+          'Nein. Bei einem Live-Spiel treten sie mit einer PIN bei und wählen ihren Namen aus Ihrer Klassenliste. Um im eigenen Tempo zu üben, spielen sie über ihren privaten Schülerlink.',
+        faq2Q: 'Können Spiele als Noten zählen?',
+        faq2A:
+          'Ja, wenn Sie das möchten. Runden, die Schülerinnen und Schüler über ihren Link spielen, können mit dem besten, dem ersten oder dem durchschnittlichen Ergebnis zählen, und diese Noten warten auf Ihre Bestätigung. Live-Spiele dienen zum Üben und werden nie zu Noten.',
+        faq3Q: 'Können Schülerinnen und Schüler auf dem Handy spielen?',
+        faq3A:
+          'Ja. Die Spiele laufen im Browser auf Handys, Tablets und Computern, ohne dass etwas installiert werden muss.',
+        faq4Q: 'In welchen Sprachen können Spiele sein?',
+        faq4A:
+          'Die KI entwirft Spielinhalte in der Sprache Ihrer Wahl: Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch oder Chinesisch.',
+        metaDescription:
+          'Elf Spielmodi mit einer Erklärung zu jeder Antwort, Auswertung nach Standards und Live-Klassenspiele, denen Schüler mit einer PIN beitreten.',
+        metaTitle: 'Lernspiele und Live-Spiele für den Unterricht',
+        title: 'Spiele und Live-Spiele',
+        description:
+          'Lernspiele in vielen Modi und Live-Klassenspiele, denen Schülerinnen und Schüler mit einer PIN beitreten.',
+        intro:
+          'Machen Sie aus jedem Thema in wenigen Minuten ein Spiel, und spielen Sie es gemeinsam auf dem großen Bildschirm oder lassen Sie die Klasse selbstständig üben.',
+        p1Title: 'Elf Spielmodi',
+        p1Text:
+          'Quiz, Gegen die Zeit, Wahr oder falsch, Lückentext, Karteikarten, Zuordnen, Memory, Wortsuche, Kreuzworträtsel, Reihenfolge sowie Ziehen und ablegen. Schreiben Sie die Fragen selbst oder lassen Sie die KI sie entwerfen.',
+        p2Title: 'Ein „Warum“ zu jeder Antwort',
+        p2Text:
+          'Nach einer Runde sehen Schülerinnen und Schüler, was sie falsch hatten, mit der richtigen Antwort und einer kurzen Erklärung. Die KI kann die Erklärungen entwerfen; Sie lesen und bearbeiten sie.',
+        p3Title: 'Live-Spiele auf dem großen Bildschirm',
+        p3Text:
+          'Schülerinnen und Schüler treten mit einer 6-stelligen PIN bei und tippen auf ihren Namen in Ihrer Klassenliste. Sie antworten auf dem eigenen Gerät, mit Punkten für Tempo und Serien, und der große Bildschirm zeigt, wie die Klasse geantwortet hat.',
+        p4Title: 'Abdeckung der Standards',
+        p4Text:
+          'Versehen Sie Fragen mit Standards und sehen Sie, wie die Klasse bei jedem abgeschnitten hat. Mit einem Klick greifen Sie noch einmal auf, was mehr Übung braucht.',
+      },
+      'learning-paths': {
+        faq1Q: 'Fließen die Ergebnisse der Lernkontrollen ins Notenbuch ein?',
+        faq1A:
+          'Nein. Lernpfade dienen nur zum Üben, deshalb gelangen Ergebnisse der Lernkontrollen nie ins Notenbuch.',
+        faq2Q: 'Kann ich einen Lernpfad drucken?',
+        faq2A: 'Ja. Drucken Sie jeden Lernpfad, auf Wunsch mit Lösungsschlüssel.',
+        faq3Q: 'Was wird an die KI gesendet?',
+        faq3A:
+          'Nur, was die Aufgabe braucht. Eingaben und Arbeiten der Lernenden werden nie protokolliert, und die Einschätzung zu einem Kind wird nur anhand von Zahlen entworfen.',
+        faq4Q: 'Was passiert mit einem älteren Lernpfad?',
+        faq4A:
+          'Wenn Sie in einem Fach einen neuen Lernpfad zuweisen, wird der vorherige Lernpfad des Kindes in diesem Fach archiviert, sodass es immer den aktuellen sieht.',
+        metaDescription:
+          'Kurze, von der KI entworfene Lektionen mit Lernkontrollen auf dem Niveau jedes Kindes, von der Lehrkraft geprüft und über einen privaten Link zugewiesen.',
+        metaTitle: 'Persönliche Lernpfade für alle Schülerinnen und Schüler',
+        title: 'Lernpfade',
+        description:
+          'Von der KI entworfene Lektionen mit Lernkontrollen, über private Links an Schülerinnen und Schüler zugewiesen.',
+        intro:
+          'Geben Sie jedem Kind eine kurze Reihe von Lektionen auf seinem Niveau, und erkennen Sie, wer Hilfe brauchen könnte, bevor es sich in den Noten zeigt.',
+        p1Title: 'Für jedes Kind entworfen',
+        p1Text:
+          'Wählen Sie ein Kind oder die ganze Klasse, dazu Fach, Klassenstufe und Anzahl der Lektionen. Die KI entwirft für jedes Kind einen Lernpfad auf seinem Niveau; lassen Sie das Thema leer, um dort anzuknüpfen, wo jedes Kind gerade steht.',
+        p2Title: 'Sie prüfen, bevor die Lernenden ihn sehen',
+        p2Text:
+          'Bearbeiten Sie den Lesetext, das Lernziel und jede Kontrollfrage, und weisen Sie den Lernpfad dann zu. Er erscheint erst nach der Zuweisung auf dem privaten Link des Kindes.',
+        p3Title: 'Passt sich beim Lernen an',
+        p3Text:
+          'Die Lernenden lesen jede Lektion, beantworten eine kurze Lernkontrolle und sehen ihr Ergebnis. Der nächste Lernpfad passt sich an ihre Ergebnisse an, über fünf Niveaustufen in jedem Fach.',
+        p4Title: 'Einblicke zu jedem Kind',
+        p4Text:
+          'Die Seite jedes Kindes bündelt Noten, Anwesenheit und Notizen, und eine KI-Zusammenfassung schlägt nächste Schritte vor, die Sie in Betracht ziehen können.',
+      },
+      'command-center': {
+        faq1Q: 'Muss ich etwas einrichten?',
+        faq1A:
+          'Nein. Die Kommandozentrale füllt sich mit Ihren Klassen, Stundenplänen, Anwesenheiten, Aufgaben und Unterrichtsplänen, während Sie TeacherHubPro nutzen.',
+        faq2Q: 'Wer sieht die Liste der Schülerinnen und Schüler, die Hilfe brauchen könnten?',
+        faq2A:
+          'Sie erscheint nur in der App für Lehrkräfte. Schülerinnen, Schüler und Familien sehen sie nie.',
+        faq3Q: 'Was ist Schüler 360?',
+        faq3A:
+          'Eine Seite pro Kind mit Durchschnitt, Anwesenheit, fehlenden Arbeiten, einer Zeitleiste und Ihren privaten Notizen.',
+        faq4Q: 'Funktioniert sie auf dem Handy?',
+        faq4A: 'Ja. TeacherHubPro läuft im Browser auf Handys, Tablets und Computern.',
+        metaDescription:
+          'Die heutigen Klassen, Anwesenheit, zu bewertende Arbeiten, Lernende, die Hilfe brauchen könnten, und die Stunden der Woche auf einem Dashboard.',
+        metaTitle: 'Kommandozentrale: Ihr Unterrichtstag auf einen Blick',
+        title: 'Kommandozentrale',
+        description:
+          'Die heutigen Klassen, was zu bewerten ist, Schülerinnen und Schüler, die Hilfe brauchen könnten, und Vorschläge.',
+        intro:
+          'Wissen Sie jeden Morgen, was heute Ihre Aufmerksamkeit braucht, ohne fünf verschiedene Seiten zu öffnen.',
+        p1Title: 'Die heutigen Klassen',
+        p1Text:
+          'Jede Klasse, die heute Unterricht hat, mit Stunde, Anzahl der Schülerinnen und Schüler und dem Stand der Anwesenheit, dazu eine Schaltfläche, um sie zu erfassen.',
+        p2Title: 'Was zu bewerten ist',
+        p2Text:
+          'Abgegebene Arbeiten, die auf Sie warten, Aufgaben ohne Note und Überfälliges, jeweils nur einen Klick entfernt.',
+        p3Title: 'Lernende, die Hilfe brauchen könnten',
+        p3Text:
+          'Eine Liste aus schwachen und ungenügenden Noten, fehlenden Arbeiten, Fehlzeiten und Verspätungen, damit Sie früh reagieren können. Sie ist ein Hinweis für Sie, nie eine Einstufung, die Schülerinnen, Schüler oder Familien sehen.',
+        p4Title: 'Vorschläge und was als Nächstes ansteht',
+        p4Text:
+          'Vorschläge, markiert als dringend, bald oder bei Gelegenheit, Ihre Stunden der nächsten 7 Tage und ein Hinweis, wenn eine Wochenvorbereitung zur Prüfung bereitsteht.',
+      },
+      'online-tests': {
+        faq1Q: 'Sehen Schülerinnen und Schüler die von der KI vorgeschlagene Note?',
+        faq1A:
+          'Nein. Ein Vorschlag bleibt ein Entwurf, bis Sie ihn bestätigen oder ändern. Nur bestätigte Noten gelangen ins Notenbuch, in Zeugnisse und zu den Familien.',
+        faq2Q: 'Wird mein hochgeladenes PDF aufbewahrt?',
+        faq2A: 'Nein. Das PDF wird gelöscht, sobald seine Fragen ausgelesen sind.',
+        faq3Q: 'Was, wenn jemand seinen Schülerlink weitergibt?',
+        faq3A:
+          'Schalten Sie den Link ab oder ersetzen Sie ihn durch einen neuen. Der alte Link funktioniert sofort nicht mehr.',
+        faq4Q: 'Werden Arbeiten der Lernenden an die KI gesendet?',
+        faq4A:
+          'Nur, was die Bewertung braucht. Namen werden nicht gesendet, wenn sie nicht nötig sind, und Eingaben sowie Arbeiten der Lernenden werden nicht protokolliert.',
+        metaDescription:
+          'Machen Sie aus einem PDF-Test eine Online-Aufgabe, teilen Sie sie über private Schülerlinks und bestätigen Sie die von der KI vorgeschlagenen Noten.',
+        metaTitle: 'Online-Tests mit Bewertungsvorschlägen der KI',
+        title: 'Online-Tests und KI-Bewertung',
+        description:
+          'Erstellen Sie Fragen oder importieren Sie einen PDF-Test; Schülerinnen und Schüler antworten über einen Link; Sie bestätigen die von der KI vorgeschlagenen Noten.',
+        intro:
+          'Machen Sie aus Ihrem vorhandenen Test eine Online-Aufgabe, und nutzen Sie Ihre Korrekturzeit für die Antworten, die Sie wirklich brauchen.',
+        p1Title: 'Vom PDF zum Online-Test',
+        p1Text:
+          'Laden Sie ein Arbeitsblatt oder einen Test als PDF hoch. Die KI überträgt die Fragen in einen Editor, in dem Sie jede einzelne vor dem Speichern prüfen. Oder schreiben Sie die Fragen selbst.',
+        p2Title: 'Private Schülerlinks',
+        p2Text:
+          'Jedes Kind erhält einen privaten Link, ohne Konten oder Passwörter. Jede Antwort ist dem richtigen Kind in Ihrer Klassenliste zugeordnet, und Sie können einen Link jederzeit ersetzen oder abschalten.',
+        p3Title: 'Auf jedem Gerät, auch vorgelesen',
+        p3Text:
+          'Die Lernenden antworten auf Handy, Tablet oder Computer und geben ab. Fragen können vorgelesen werden, für Schülerinnen und Schüler, die besser durch Zuhören lernen.',
+        p4Title: 'Die KI schlägt vor, Sie entscheiden',
+        p4Text:
+          'Auswahlfragen werden automatisch bewertet. Bei schriftlichen Antworten schlägt die KI Punkte und Feedback vor, und nichts zählt, bevor Sie es bestätigen oder ändern.',
+      },
+      'family-portal': {
+        faq1Q: 'Brauchen Familien ein Konto?',
+        faq1A:
+          'Nein. Jede Familie erhält einen privaten Link, den Sie jederzeit ersetzen oder abschalten können.',
+        faq2Q: 'In welchen Sprachen ist das Portal verfügbar?',
+        faq2A:
+          'Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch und Chinesisch. Ankündigungen und Wochennotizen können außerdem jeder Familie in ihrer Sprache per E-Mail geschickt werden.',
+        faq3Q: 'Können Familien die von der KI vorgeschlagenen Noten sehen?',
+        faq3A: 'Nein. Familien sehen nur Noten, die Sie bestätigt haben.',
+        faq4Q: 'Kann ich ausdrucken, wer ein Kind abholen darf?',
+        faq4A:
+          'Ja. Hinterlegen Sie für jedes Kind die Eltern und Notfallkontakte, und drucken Sie die Abholliste. Familien prüfen ihre Angaben im Portal, mit teilweise verdeckten Telefonnummern.',
+        metaDescription:
+          'Familien sehen bestätigte Noten, Anwesenheit, Schulnachrichten, Formulare und Nachrichten über einen privaten Link, ganz ohne Konto.',
+        metaTitle: 'Elternportal: Noten, Anwesenheit und Schulnachrichten',
+        title: 'Familienportal',
+        description:
+          'Jede Familie erhält einen privaten Link mit Lesezugriff auf bestätigte Noten und die Anwesenheit.',
+        intro:
+          'Halten Sie Familien über einen einzigen privaten Link auf dem Laufenden, in ihrer eigenen Sprache und ohne Konten oder Passwörter.',
+        p1Title: 'Noten und Anwesenheit',
+        p1Text:
+          'Jede Familie sieht die bestätigten Noten und die Anwesenheit ihres Kindes. Von der KI vorgeschlagene Noten erscheinen erst, wenn Sie sie bestätigen.',
+        p2Title: 'Schulnachrichten an einem Ort',
+        p2Text:
+          'Ankündigungen, der Schulkalender für die nächsten 90 Tage, der Speiseplan mit Allergiehinweisen sowie Formulare und Einverständniserklärungen, alles im Portal.',
+        p3Title: 'Unterschriften und Einverständnis',
+        p3Text:
+          'Familien unterschreiben Formulare, Einverständniserklärungen und Zeugnisse auf dem Handy, indem sie ihren Namen eintippen. Sie sehen, wer geantwortet hat, erinnern die übrigen und laden den Nachweis herunter.',
+        p4Title: 'Nachrichten an die Lehrkraft',
+        p4Text:
+          'Familien schreiben der Lehrkraft ihres Kindes aus dem Portal, und die Lehrkraft antwortet in der App. E-Mails melden nur, dass eine Nachricht wartet, nie ihren Inhalt.',
+      },
       'lesson-planning': {
         faq1Q: 'Welche Standards kann ich verwenden?',
         faq1A:
@@ -590,7 +794,8 @@ export const marketingDe: MarketingMessages = {
         faq2A:
           'Senden Sie eine Präsentation als Google Slides an einen Google-Classroom-Kurs, öffnen Sie sie in Ihrem eigenen Canva-Konto als bearbeitbares Design oder speichern Sie sie als PowerPoint in OneDrive.',
         faq3Q: 'Kann ich aus TeacherHubPro heraus präsentieren?',
-        faq3A: 'Ja. Präsentieren Sie im Vollbild im Browser oder drucken Sie eine Folie pro Seite.',
+        faq3A:
+          'Ja. Präsentieren Sie im Vollbild im Browser, präsentieren Sie live, während Schülerinnen und Schüler auf ihren eigenen Geräten antworten, oder drucken Sie eine Folie pro Seite.',
         faq4Q: 'In welchen Sprachen können die Folien sein?',
         faq4A:
           'Die KI schreibt die Folien in der Sprache Ihrer Wahl: Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch oder Chinesisch.',
@@ -606,8 +811,9 @@ export const marketingDe: MarketingMessages = {
           'Geben Sie Thema, Fach und Klassenstufe an, oder beginnen Sie mit einem leeren Foliensatz.',
         p2Title: 'Layouts und Designs',
         p2Text: 'Layouts für Titel, Inhalt, zwei Spalten und Zitat, Emojis, Designs und Übergänge.',
-        p3Title: 'Präsentieren und drucken',
-        p3Text: 'Präsentieren Sie im Vollbild, oder drucken Sie eine Folie pro Seite.',
+        p3Title: 'Live präsentieren, die Klasse antwortet',
+        p3Text:
+          'Präsentieren Sie im Vollbild, während Schülerinnen und Schüler mit einer PIN beitreten und auf ihren eigenen Geräten Umfragen, Wortwolken, Schnellchecks und Zeichnungen beantworten. Danach kann die KI eine Zusammenfassung dessen entwerfen, was die Klasse nicht verstanden hat.',
         p4Title: 'Google Slides in Classroom',
         p4Text:
           'Senden Sie eine Präsentation als Google-Slides-Foliensatz, den Schülerinnen und Schüler ansehen können, an einen Google-Classroom-Kurs.',

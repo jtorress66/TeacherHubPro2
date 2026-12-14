@@ -28,11 +28,17 @@ describe('the marketing pages', () => {
 
   it('knows its feature, use-case and legal slugs', () => {
     expect(featureSlugs).toEqual([
+      'prep-agent',
       'lesson-planning',
-      'gradebook',
-      'attendance',
-      'ai-tools',
       'presentations',
+      'ai-tools',
+      'games',
+      'learning-paths',
+      'attendance',
+      'command-center',
+      'online-tests',
+      'gradebook',
+      'family-portal',
       'workflow',
     ]);
     expect(useCaseSlugs).toEqual(['classroom-teachers', 'homeschool', 'tutors', 'schools']);
