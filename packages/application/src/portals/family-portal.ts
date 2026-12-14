@@ -27,6 +27,7 @@ import type {
   AttendanceSessionRepository,
   ClassRepository,
   Clock,
+  GameHomeworkRepository,
   GamePlayRepository,
   GameRepository,
   GradeCategoryRepository,
@@ -47,6 +48,7 @@ import { openFamilyLink, type FamilyLinkDeps } from './family-link.ts';
 import { familyLunch, type FamilyLunch } from '../lunch/lunch-menu.ts';
 import { familyDocuments, type FamilyDocument } from '../school-documents/school-documents.ts';
 import { upcomingSchoolEvents } from '../school-news/school-news.ts';
+import { studentHomework, type StudentHomework } from '../games/homework.ts';
 
 export interface FamilyPortal {
   readonly firstName: string;
@@ -70,6 +72,8 @@ export interface FamilyPortal {
   readonly consents: readonly FamilyConsent[];
   /** Progress reports sent for the child, newest first, each with its signature once given. */
   readonly progressReports: readonly ProgressReport[];
+  /** The child's homework games still open (or late), soonest due first; never a grade. */
+  readonly homework: readonly StudentHomework[];
 }
 
 /**
@@ -104,6 +108,7 @@ export class OpenFamilyPortal {
       readonly lessonAttempts: LessonAttemptRepository;
       readonly games: GameRepository;
       readonly gamePlays: GamePlayRepository;
+      readonly gameHomework: GameHomeworkRepository;
       readonly announcements: AnnouncementRepository;
       readonly schoolEvents: SchoolEventRepository;
       readonly lunchMenus: LunchMenuRepository;
@@ -177,6 +182,7 @@ export class OpenFamilyPortal {
       contacts: await familyContacts(deps.studentContacts, schoolId, studentId),
       consents: await familyConsents(deps, schoolId, { classId: cls.id, studentId }),
       progressReports: await familyProgressReports(deps, schoolId, studentId),
+      homework: await studentHomework(deps, { schoolId, classId: cls.id, studentId }, games, now),
     });
   }
 }

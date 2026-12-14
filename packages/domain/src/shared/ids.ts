@@ -19,6 +19,7 @@ export type SubmissionId = Id<'Submission'>;
 export type AttendanceSessionId = Id<'AttendanceSession'>;
 export type GameId = Id<'Game'>;
 export type GamePlayId = Id<'GamePlay'>;
+export type GameHomeworkId = Id<'GameHomework'>;
 export type LiveSessionId = Id<'LiveSession'>;
 export type LivePlayerId = Id<'LivePlayer'>;
 export type LessonSessionId = Id<'LessonSession'>;

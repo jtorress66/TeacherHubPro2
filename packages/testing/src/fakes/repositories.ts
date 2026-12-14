@@ -25,6 +25,7 @@ import type {
   Email,
   Game,
   GameId,
+  GameHomework,
   GamePlay,
   LiveAnswer,
   LivePlayer,
@@ -74,6 +75,7 @@ import type {
   AttendanceSessionRepository,
   ClassRepository,
   GameRepository,
+  GameHomeworkRepository,
   GamePlayRepository,
   LiveAnswerRepository,
   LivePlayerRepository,
@@ -488,6 +490,28 @@ export class InMemoryGameRepository
 
   listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly Game[]> {
     return this.listWhere(schoolId, (game) => game.classId === classId);
+  }
+}
+
+export class InMemoryGameHomeworkRepository
+  extends InMemoryScopedRepository<GameHomework>
+  implements GameHomeworkRepository
+{
+  async listByGame(schoolId: SchoolId, gameId: GameId): Promise<readonly GameHomework[]> {
+    const rows = await this.listWhere(schoolId, (row) => row.gameId === gameId);
+    return [...rows].sort((a, b) => b.assignedAt.getTime() - a.assignedAt.getTime());
+  }
+
+  async listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly GameHomework[]> {
+    const rows = await this.listWhere(schoolId, (row) => row.classId === classId);
+    return [...rows].sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime());
+  }
+
+  deleteByGame(schoolId: SchoolId, gameId: GameId): Promise<void> {
+    for (const row of this.rows.values()) {
+      if (row.schoolId === schoolId && row.gameId === gameId) this.rows.delete(row.id);
+    }
+    return Promise.resolve();
   }
 }
 

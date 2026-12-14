@@ -102,6 +102,7 @@ const tables = [
   'live_answers',
   'live_players',
   'live_sessions',
+  'game_homework',
   'game_plays',
   'student_links',
   'assignment_attachments',

@@ -364,6 +364,17 @@ export {
 } from './games/game-explanations.ts';
 export { SaveGameGrading, type GameGradingInput } from './games/grade-settings.ts';
 export {
+  AssignGameHomework,
+  CloseGameHomework,
+  ReopenGameHomework,
+  DeleteGameHomework,
+  ListGameHomework,
+  GetHomeworkProgress,
+  type HomeworkSummary,
+  type HomeworkProgress,
+  type StudentHomework,
+} from './games/homework.ts';
+export {
   StartGameRound,
   FinishGameRound,
   StartPreviewRound,
