@@ -10,7 +10,7 @@ import {
   type GameContent,
   type StandardInfo,
 } from '@thp/domain';
-import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
+import { createTranslator, localeInfo, locales, type Locale, type MessageKey } from '@thp/i18n';
 import {
   confirmGameGradesAction,
   createGameAction,
@@ -234,12 +234,22 @@ function ContentField(props: {
         </p>
       ) : (
         <p id="game-content-hint" className="hint">
-          {asText ? t(`games.contentHint_${kind}`) : t('games.builderHint')}
+          {asText
+            ? [
+                t(`games.contentHint_${kind}`),
+                ...(extraTextHints[kind] ?? []).map((key) => t(key)),
+              ].join(' ')
+            : t('games.builderHint')}
         </p>
       )}
     </fieldset>
   );
 }
+
+/** More to say about typing a kind as text: question games also take other question types. */
+const extraTextHints: Partial<Record<ContentKind, readonly MessageKey[]>> = {
+  questions: ['games.contentHint_questionTypes'],
+};
 
 const kindOf = (values: GameEditorValues): ContentKind =>
   values.items?.kind ?? kindForMode(values.mode);

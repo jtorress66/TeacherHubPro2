@@ -17,15 +17,37 @@ const standards = z.array(z.string().max(80)).max(20).optional();
 const picture = z.object({ id: z.string().max(64), alt: z.string().max(maxPictureAltLength * 2) });
 const explanation = text.optional();
 
-const itemSchemas = {
-  questions: z.object({
-    prompt: text,
-    options: z.array(text).max(maxOptions * 2),
-    answer: z.number().int(),
-    picture: picture.optional(),
-    standards,
-    explanation,
+const questionExtras = { prompt: text, picture: picture.optional(), standards, explanation };
+const options = z.array(text).max(maxOptions * 2);
+/** An emptied number box arrives as null (JSON has no NaN); NaN lets the domain report it. */
+const sliderNumber = z
+  .number()
+  .nullable()
+  .transform((value) => value ?? Number.NaN);
+
+/** Each question type's shape; a choice question may leave `type` out. */
+const question = z.union([
+  z.object({ type: z.literal('typed'), accepted: z.array(text).max(12), ...questionExtras }),
+  z.object({
+    type: z.literal('slider'),
+    min: sliderNumber,
+    max: sliderNumber,
+    step: sliderNumber,
+    answer: sliderNumber,
+    margin: sliderNumber,
+    ...questionExtras,
   }),
+  z.object({ type: z.literal('poll'), options, ...questionExtras }),
+  z.object({
+    type: z.literal('choice').optional(),
+    options,
+    answer: z.number().int(),
+    ...questionExtras,
+  }),
+]);
+
+const itemSchemas = {
+  questions: question,
   statements: z.object({
     statement: text,
     isTrue: z.boolean(),

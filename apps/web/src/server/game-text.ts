@@ -1,4 +1,11 @@
-import { isChoiceQuestion, type ContentKind, type GameContent, type ItemOf } from '@thp/domain';
+import {
+  questionTypeOf,
+  type ContentKind,
+  type GameContent,
+  type GameQuestionType,
+  type ItemOf,
+  type QuestionItem,
+} from '@thp/domain';
 
 // Teachers type a game's content as one item per line; each kind has its own simple format.
 
@@ -41,19 +48,69 @@ const truthWords = new Set([
   '正确',
 ]);
 
+// Question types by the mark on their answers: *right option (choice), =accepted answer
+// (typed), ~right number with lowest..highest and ±margin (slider), ?choice (poll).
+const typedMark = '=';
+const sliderMark = '~';
+const pollMark = '?';
+
+const unmarked = (text: string, mark: string) => text.slice(mark.length).trim();
+
+/** A number as typed, accepting a decimal comma; NaN when there is none, for the checks. */
+const numberIn = (text: string | undefined): number =>
+  text === undefined || text.trim() === '' ? Number.NaN : Number(text.trim().replace(',', '.'));
+
+function readSlider(prompt: string, marked: readonly string[]): QuestionItem {
+  const find = (pattern: RegExp) => marked.map((m) => pattern.exec(m)).find((m) => m !== null);
+  const range = find(/^(-?[\d.,]+)\s*\.\.\s*(-?[\d.,]+)$/u);
+  const margin = find(/^±\s*([\d.,]+)$/u);
+  const step = find(/^step\s+([\d.,]+)$/iu);
+  return {
+    type: 'slider',
+    prompt,
+    min: numberIn(range?.[1]),
+    max: numberIn(range?.[2]),
+    step: step === undefined ? 1 : numberIn(step[1]),
+    answer: numberIn(unmarked(marked.find((m) => m.startsWith(sliderMark)) ?? '', sliderMark)),
+    margin: margin === undefined ? 0 : numberIn(margin[1]),
+  };
+}
+
+function readQuestion(line: string): QuestionItem {
+  const [prompt = '', ...marked] = parts(line, '|');
+  const all = (mark: string) => marked.length > 0 && marked.every((m) => m.startsWith(mark));
+  if (marked.some((m) => m.startsWith(sliderMark))) return readSlider(prompt, marked);
+  if (all(typedMark)) {
+    return { type: 'typed', prompt, accepted: marked.map((m) => unmarked(m, typedMark)) };
+  }
+  if (all(pollMark)) {
+    return { type: 'poll', prompt, options: marked.map((m) => unmarked(m, pollMark)) };
+  }
+  const options = marked.map((option) => option.replace(/^\*\s*/u, ''));
+  return { prompt, options, answer: marked.findIndex((o) => o.startsWith(correctMark)) };
+}
+
+/** How each question type is written as a line. A new type is a new entry. */
+const questionWriters: {
+  readonly [T in GameQuestionType]: (item: Extract<QuestionItem, { type?: T }>) => string[];
+} = {
+  choice: (item) => item.options.map((o, i) => (i === item.answer ? `${correctMark}${o}` : o)),
+  typed: (item) => item.accepted.map((answer) => `${typedMark}${answer}`),
+  slider: (item) => [
+    `${sliderMark}${String(item.answer)}`,
+    `${String(item.min)}..${String(item.max)}`,
+    `±${String(item.margin)}`,
+    ...(item.step === 1 ? [] : [`step ${String(item.step)}`]),
+  ],
+  poll: (item) => item.options.map((option) => `${pollMark}${option}`),
+};
+
 const questions: LineFormat<'questions'> = {
-  read(line) {
-    const [prompt = '', ...marked] = parts(line, '|');
-    const options = marked.map((option) => option.replace(/^\*\s*/u, ''));
-    return { prompt, options, answer: marked.findIndex((o) => o.startsWith(correctMark)) };
+  read: readQuestion,
+  write: (item) => {
+    const write = questionWriters[questionTypeOf(item)] as (item: QuestionItem) => string[];
+    return [item.prompt, ...write(item)].join(' | ');
   },
-  write: (item) =>
-    isChoiceQuestion(item)
-      ? [
-          item.prompt,
-          ...item.options.map((o, i) => (i === item.answer ? `${correctMark}${o}` : o)),
-        ].join(' | ')
-      : item.prompt,
 };
 
 const statements: LineFormat<'statements'> = {

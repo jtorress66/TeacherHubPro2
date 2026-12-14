@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import type { LiveQuestion, LiveStyle } from '@thp/domain';
 import type { GameRound, LiveView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
@@ -10,6 +11,7 @@ import {
 import { GamePlayer } from '../game-player.tsx';
 import { RevealExplanation } from './reveal-explanation.tsx';
 import { AnswerOptions } from './answer-options.tsx';
+import { SliderAnswerForm, TypedAnswerForm } from '../answer-inputs.tsx';
 import { useCountdown, useLiveSocket } from './use-live-socket.ts';
 import { LivePicture } from '../game-picture.tsx';
 import { colourOf, teamName } from './teams.tsx';
@@ -74,6 +76,77 @@ function YourTeam({ view, locale }: { readonly view: LiveView; readonly locale: 
   );
 }
 
+type LiveAnswer = { choice: number } | { text: string } | { value: number };
+
+interface InputProps {
+  readonly locale: Locale;
+  readonly question: LiveQuestion;
+  readonly onAnswer: (answer: LiveAnswer) => void;
+}
+
+function TapInput(props: InputProps) {
+  return (
+    <AnswerOptions
+      locale={props.locale}
+      question={props.question}
+      onChoose={(choice) => {
+        props.onAnswer({ choice });
+      }}
+    />
+  );
+}
+
+/** How each style of question is answered: tiles to tap, a box to type in, or a slider. */
+const inputs: Readonly<Record<LiveStyle, (props: InputProps) => ReactNode>> = {
+  choices: TapInput,
+  true_false: TapInput,
+  poll: TapInput,
+  typed: (props) => (
+    <TypedAnswerForm
+      locale={props.locale}
+      onSend={(text) => {
+        props.onAnswer({ text });
+      }}
+    />
+  ),
+  slider: (props) =>
+    props.question.slider === null ? null : (
+      <SliderAnswerForm
+        locale={props.locale}
+        {...props.question.slider}
+        onSend={(value) => {
+          props.onAnswer({ value });
+        }}
+      />
+    ),
+};
+
+function LiveAnswerInput(props: InputProps) {
+  const Input = inputs[props.question.style];
+  return <Input {...props} />;
+}
+
+/** How the student's answer went: right, wrong, missed, or thanks for a poll vote. */
+function RevealMessage({ view, locale }: { readonly view: LiveView; readonly locale: Locale }) {
+  const t = createTranslator(locale);
+  const last = view.you?.lastAnswer ?? null;
+  if (last?.scored === false)
+    return (
+      <p role="status" className="notice">
+        {t('play.voted')}
+      </p>
+    );
+  return (
+    <p role="status" className={last?.correct ? 'notice' : 'alert'}>
+      {last === null
+        ? t('play.missed')
+        : last.correct
+          ? t('play.correct', { points: last.points })
+          : t('play.wrong')}
+    </p>
+  );
+}
+
 /** A student's device during a session: answer buttons, then how it went. */
 export function PlayerScreen(props: {
   readonly locale: Locale;
@@ -117,11 +190,11 @@ export function PlayerScreen(props: {
           {view.you?.answeredCurrent ? (
             <p role="status">{t('play.answered')}</p>
           ) : (
-            <AnswerOptions
+            <LiveAnswerInput
               locale={props.locale}
               question={view.question}
-              onChoose={(choice) => {
-                send({ type: 'answer', question: view.current, choice });
+              onAnswer={(answer) => {
+                send({ type: 'answer', question: view.current, ...answer });
               }}
             />
           )}
@@ -130,13 +203,7 @@ export function PlayerScreen(props: {
 
       {view.status === 'reveal' ? (
         <>
-          <p role="status" className={view.you?.lastAnswer?.correct ? 'notice' : 'alert'}>
-            {view.you?.lastAnswer === null || view.you?.lastAnswer === undefined
-              ? t('play.missed')
-              : view.you.lastAnswer.correct
-                ? t('play.correct', { points: view.you.lastAnswer.points })
-                : t('play.wrong')}
-          </p>
+          <RevealMessage view={view} locale={props.locale} />
           <RevealExplanation locale={props.locale} explanation={view.reveal?.explanation ?? null} />
           <Standing view={view} locale={props.locale} />
         </>

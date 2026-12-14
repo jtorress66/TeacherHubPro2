@@ -107,4 +107,64 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await add.getByRole('button', { name: t('games.addFromSubmit') }).click();
     await expect(add.getByRole('alert')).toHaveText(t('games.addFrom_nothingNew'));
   });
+
+  test(`a teacher makes typed, slider and poll questions with the cards (${locale})`, async ({
+    page,
+  }) => {
+    await signUp(page, locale);
+    const form = await newGameForm(page, 'Mixed');
+
+    // A typed question with two accepted answers.
+    await card(form, 1)
+      .getByLabel(t('games.builderQuestion'), { exact: true })
+      .fill('Capital of Colombia?');
+    await card(form, 1).getByLabel(t('games.builderType')).selectOption('typed');
+    await card(form, 1)
+      .getByLabel(t('games.builderAccepted', { n: 1 }))
+      .fill('Bogotá');
+    await card(form, 1)
+      .getByRole('button', { name: t('games.builderAddAccepted') })
+      .click();
+    await card(form, 1)
+      .getByLabel(t('games.builderAccepted', { n: 2 }))
+      .fill('Santa Fe de Bogotá');
+
+    // A slider from 1800 to 1900, right at 1868, within 4.
+    await form.getByRole('button', { name: t('games.builderAdd_questions') }).click();
+    const slider = card(form, 2);
+    await slider.getByLabel(t('games.builderQuestion'), { exact: true }).fill('Grito de Lares?');
+    await slider.getByLabel(t('games.builderType')).selectOption('slider');
+    await slider.getByLabel(t('games.builderSliderMin')).fill('1800');
+    await slider.getByLabel(t('games.builderSliderMax')).fill('1900');
+    await slider.getByLabel(t('games.builderSliderAnswer')).fill('1868');
+    await slider.getByLabel(t('games.builderSliderMargin')).fill('4');
+
+    // A poll with two choices.
+    await form.getByRole('button', { name: t('games.builderAdd_questions') }).click();
+    const poll = card(form, 3);
+    await poll.getByLabel(t('games.builderQuestion'), { exact: true }).fill('Favourite planet?');
+    await poll.getByLabel(t('games.builderType')).selectOption('poll');
+    await poll.getByLabel(t('games.builderPollOption', { option: 1 })).fill('Mars');
+    await poll.getByLabel(t('games.builderPollOption', { option: 2 })).fill('Saturn');
+    await expect(poll.getByText(t('games.builderPollHint'))).toBeVisible();
+
+    // The text view writes each type with its mark.
+    await form.getByRole('button', { name: t('games.builderAsText') }).click();
+    await expect(form.getByRole('textbox', { name: t('games.content'), exact: true })).toHaveValue(
+      [
+        'Capital of Colombia? | =Bogotá | =Santa Fe de Bogotá',
+        'Grito de Lares? | ~1868 | 1800..1900 | ±4',
+        'Favourite planet? | ?Mars | ?Saturn',
+      ].join('\n'),
+    );
+    await form.getByRole('button', { name: t('games.builderAsCards') }).click();
+
+    await form.getByRole('button', { name: t('games.create') }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mixed');
+    const editor = page.getByRole('form', { name: t('games.save') });
+    await expect(card(editor, 2).getByLabel(t('games.builderSliderAnswer'))).toHaveValue('1868');
+    await expect(card(editor, 1).getByLabel(t('games.builderAccepted', { n: 2 }))).toHaveValue(
+      'Santa Fe de Bogotá',
+    );
+  });
 }

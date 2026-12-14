@@ -20,6 +20,11 @@ import {
   setPicture,
   textAsItems,
   withStartingCard,
+  withQuestionType,
+  addAccepted,
+  removeAccepted,
+  addPollOption,
+  removePollOption,
 } from './game-builder-state.ts';
 
 const q = (prompt: string, answer = 0): ChoiceQuestion => ({
@@ -152,5 +157,65 @@ describe('standards on cards', () => {
       { ...q('Two'), standards: ['A.1', 'B.2'] },
     ]);
     expect(addStandardsToAll(['Mix', 'Bake'], ['A.1'])).toEqual(['Mix', 'Bake']);
+  });
+});
+
+describe('question types in the builder', () => {
+  const choice: ChoiceQuestion = {
+    prompt: 'Largest planet?',
+    options: ['Mars', 'Jupiter'],
+    answer: 1,
+    explanation: 'Size.',
+  };
+
+  it('turns a choice question into a typed one, keeping the right option as an accepted answer', () => {
+    expect(withQuestionType(choice, 'typed')).toEqual({
+      type: 'typed',
+      prompt: 'Largest planet?',
+      accepted: ['Jupiter'],
+      explanation: 'Size.',
+    });
+  });
+
+  it('turns it into a poll keeping its options, and back into a choice question', () => {
+    const poll = withQuestionType(choice, 'poll');
+    expect(poll).toEqual({
+      type: 'poll',
+      prompt: 'Largest planet?',
+      options: ['Mars', 'Jupiter'],
+      explanation: 'Size.',
+    });
+    expect(withQuestionType(poll, 'choice')).toEqual({ ...choice, answer: 0 });
+  });
+
+  it('starts a slider from 0 to 10 with the answer in the middle', () => {
+    expect(withQuestionType(choice, 'slider')).toMatchObject({
+      type: 'slider',
+      min: 0,
+      max: 10,
+      step: 1,
+      answer: 5,
+      margin: 0,
+    });
+  });
+
+  it('keeps the same item when the type does not change', () => {
+    expect(withQuestionType(choice, 'choice')).toBe(choice);
+  });
+
+  it('adds and removes accepted answers, keeping at least one and at most six', () => {
+    const typed = { type: 'typed' as const, prompt: 'P', accepted: ['A'] };
+    expect(addAccepted(typed).accepted).toEqual(['A', '']);
+    expect(removeAccepted(typed, 0)).toBe(typed);
+    expect(removeAccepted({ ...typed, accepted: ['A', 'B'] }, 0).accepted).toEqual(['B']);
+    const full = { ...typed, accepted: ['1', '2', '3', '4', '5', '6'] };
+    expect(addAccepted(full)).toBe(full);
+  });
+
+  it('adds and removes poll options, between two and six', () => {
+    const poll = { type: 'poll' as const, prompt: 'P', options: ['A', 'B'] };
+    expect(addPollOption(poll).options).toEqual(['A', 'B', '']);
+    expect(removePollOption(poll, 0)).toBe(poll);
+    expect(removePollOption({ ...poll, options: ['A', 'B', 'C'] }, 1).options).toEqual(['A', 'C']);
   });
 });

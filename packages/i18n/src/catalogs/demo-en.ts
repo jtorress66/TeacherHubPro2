@@ -245,6 +245,11 @@ export const demoEn = {
         text: 'Write your own questions or have the AI draft them, then pick from eleven modes such as quiz, time attack, matching, memory and crossword.',
         alt: 'The game builder with question cards.',
       },
+      questionTypes: {
+        title: 'Typed, slider and poll questions',
+        text: 'Besides multiple choice, students can type the answer (accents and capitals don’t matter), pick a number on a slider for close-enough points, or vote in a poll that gives no points. After a live game you see what they typed, without names.',
+        alt: 'A question card switched to a slider, with its range, right number and margin.',
+      },
       gameReview: {
         title: 'Students learn why',
         text: 'After a round, students see the questions they missed with the right answer and a short explanation of why.',

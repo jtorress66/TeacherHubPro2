@@ -252,6 +252,11 @@ export const demoEs: DemoMessages = {
         text: 'Escriba sus propias preguntas o pida a la IA un borrador, y luego elija entre once modos, como Cuestionario, Contrarreloj, Emparejar, Memoria y Crucigrama.',
         alt: 'El creador de juegos con tarjetas de preguntas.',
       },
+      questionTypes: {
+        title: 'Preguntas para escribir, deslizador y encuesta',
+        text: 'Además de selección múltiple, los estudiantes pueden escribir la respuesta (no importan los acentos ni las mayúsculas), elegir un número en un deslizador con puntos por acercarse, o votar en una encuesta que no da puntos. Después de un juego en vivo ves lo que escribieron, sin nombres.',
+        alt: 'Una tarjeta de pregunta cambiada a deslizador, con su rango, número correcto y margen.',
+      },
       gameReview: {
         title: 'Los estudiantes aprenden el porqué',
         text: 'Después de una ronda, los estudiantes ven las preguntas que fallaron con la respuesta correcta y una breve explicación del porqué.',

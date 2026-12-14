@@ -249,6 +249,11 @@ export const demoPt: DemoMessages = {
         text: 'Escreva suas próprias perguntas ou peça um rascunho à IA, e depois escolha entre onze modos, como Quiz, Contra o relógio, Associação, Jogo da memória e Palavras cruzadas.',
         alt: 'O criador de jogos com cartões de perguntas.',
       },
+      questionTypes: {
+        title: 'Perguntas para digitar, controle deslizante e enquete',
+        text: 'Além de múltipla escolha, os alunos podem digitar a resposta (acentos e maiúsculas não importam), escolher um número num controle deslizante com pontos por chegar perto, ou votar numa enquete que não dá pontos. Depois de um jogo ao vivo você vê o que digitaram, sem nomes.',
+        alt: 'Um cartão de pergunta mudado para controle deslizante, com o intervalo, o número certo e a margem.',
+      },
       gameReview: {
         title: 'Os alunos entendem o porquê',
         text: 'Depois de uma rodada, os alunos veem as perguntas que erraram, com a resposta certa e uma breve explicação do porquê.',

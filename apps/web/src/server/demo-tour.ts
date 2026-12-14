@@ -54,7 +54,7 @@ const chapters = [
   { id: 'gradebook', steps: ['gradebook', 'reportCards'], hero: 'gradebook' },
   {
     id: 'games',
-    steps: ['gameBuilder', phone('gameReview'), 'aiExplanations', 'coverage'],
+    steps: ['gameBuilder', 'questionTypes', phone('gameReview'), 'aiExplanations', 'coverage'],
     hero: 'aiExplanations',
   },
   {

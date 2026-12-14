@@ -8,27 +8,38 @@ import {
   type GroupItem,
   type ItemOf,
   type PairItem,
+  gameQuestionTypes,
   isChoiceQuestion,
+  maxAcceptedAnswers,
+  questionTypeOf,
   type ChoiceQuestion,
+  type PollQuestion,
   type QuestionItem,
+  type SliderQuestion,
+  type TypedQuestion,
   type SentenceItem,
   type StandardInfo,
   type StatementItem,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
+  addAccepted,
   addItem,
   addMember,
+  addPollOption,
   addOption,
   addStandardsToAll,
   moveItem,
   removeItem,
   removeMember,
+  removeAccepted,
   removeOption,
+  removePollOption,
   replaceItem,
   setPicture,
   standardsText,
   textAsStandards,
+  withQuestionType,
 } from '../server/game-builder-state.ts';
 import { PictureField } from './game-picture.tsx';
 
@@ -128,7 +139,208 @@ function QuestionCard({
           onChange({ ...item, explanation });
         }}
       />
+      <QuestionTypeField t={t} item={item} onChange={onChange} />
       {isChoiceQuestion(item) ? <ChoiceFields t={t} item={item} onChange={onChange} /> : null}
+      {item.type === 'typed' ? <TypedFields t={t} item={item} onChange={onChange} /> : null}
+      {item.type === 'slider' ? <SliderFields t={t} item={item} onChange={onChange} /> : null}
+      {item.type === 'poll' ? <PollFields t={t} item={item} onChange={onChange} /> : null}
+    </>
+  );
+}
+
+/** Which kind of question the card is: multiple choice, typed, slider or poll. */
+function QuestionTypeField({
+  t,
+  item,
+  onChange,
+}: {
+  readonly t: T;
+  readonly item: QuestionItem;
+  readonly onChange: (item: QuestionItem) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="field">
+      <label htmlFor={id}>{t('games.builderType')}</label>
+      <select
+        id={id}
+        value={questionTypeOf(item)}
+        onChange={(event) => {
+          const type = gameQuestionTypes.find((choice) => choice === event.target.value);
+          if (type !== undefined) onChange(withQuestionType(item, type));
+        }}
+      >
+        {gameQuestionTypes.map((type) => (
+          <option key={type} value={type}>
+            {t(`games.builderType_${type}`)}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+/** The answers a typed question accepts. */
+function TypedFields({
+  t,
+  item,
+  onChange,
+}: {
+  readonly t: T;
+  readonly item: TypedQuestion;
+  readonly onChange: (item: QuestionItem) => void;
+}) {
+  return (
+    <>
+      <ul className="builder-options">
+        {item.accepted.map((answer, index) => {
+          const n = index + 1;
+          return (
+            <li key={index}>
+              <CardText
+                label={t('games.builderAccepted', { n })}
+                value={answer}
+                onChange={(value) => {
+                  onChange({ ...item, accepted: replaceItem(item.accepted, index, value) });
+                }}
+              />
+              <SmallButton
+                disabled={item.accepted.length <= 1}
+                onClick={() => {
+                  onChange(removeAccepted(item, index));
+                }}
+              >
+                {t('games.builderRemoveAccepted', { n })}
+              </SmallButton>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="hint">{t('games.builderAcceptedHint')}</p>
+      <p>
+        <SmallButton
+          disabled={item.accepted.length >= maxAcceptedAnswers}
+          onClick={() => {
+            onChange(addAccepted(item));
+          }}
+        >
+          {t('games.builderAddAccepted')}
+        </SmallButton>
+      </p>
+    </>
+  );
+}
+
+/** A labelled number box; an empty box holds NaN, which the checks report on saving. */
+function CardNumber(props: {
+  readonly label: string;
+  readonly value: number;
+  readonly onChange: (value: number) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="field">
+      <label htmlFor={id}>{props.label}</label>
+      <input
+        id={id}
+        type="number"
+        inputMode="decimal"
+        step="any"
+        value={Number.isNaN(props.value) ? '' : String(props.value)}
+        onChange={(event) => {
+          const text = event.target.value;
+          props.onChange(text === '' ? Number.NaN : Number(text));
+        }}
+      />
+    </div>
+  );
+}
+
+const sliderFields = ['min', 'max', 'step', 'answer', 'margin'] as const;
+const sliderLabels = {
+  min: 'games.builderSliderMin',
+  max: 'games.builderSliderMax',
+  step: 'games.builderSliderStep',
+  answer: 'games.builderSliderAnswer',
+  margin: 'games.builderSliderMargin',
+} as const;
+
+/** A slider's range, step, right number and how close counts. */
+function SliderFields({
+  t,
+  item,
+  onChange,
+}: {
+  readonly t: T;
+  readonly item: SliderQuestion;
+  readonly onChange: (item: QuestionItem) => void;
+}) {
+  return (
+    <>
+      <div className="field-row">
+        {sliderFields.map((field) => (
+          <CardNumber
+            key={field}
+            label={t(sliderLabels[field])}
+            value={item[field]}
+            onChange={(value) => {
+              onChange({ ...item, [field]: value });
+            }}
+          />
+        ))}
+      </div>
+      <p className="hint">{t('games.builderSliderHint')}</p>
+    </>
+  );
+}
+
+/** A poll's choices: no right one. */
+function PollFields({
+  t,
+  item,
+  onChange,
+}: {
+  readonly t: T;
+  readonly item: PollQuestion;
+  readonly onChange: (item: QuestionItem) => void;
+}) {
+  return (
+    <>
+      <ul className="builder-options">
+        {item.options.map((option, index) => {
+          const number = index + 1;
+          return (
+            <li key={index}>
+              <CardText
+                label={t('games.builderPollOption', { option: number })}
+                value={option}
+                onChange={(value) => {
+                  onChange({ ...item, options: replaceItem(item.options, index, value) });
+                }}
+              />
+              <SmallButton
+                disabled={item.options.length <= 2}
+                onClick={() => {
+                  onChange(removePollOption(item, index));
+                }}
+              >
+                {t('games.builderRemovePollOption', { option: number })}
+              </SmallButton>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="hint">{t('games.builderPollHint')}</p>
+      <p>
+        <SmallButton
+          disabled={item.options.length >= maxOptions}
+          onClick={() => {
+            onChange(addPollOption(item));
+          }}
+        >
+          {t('games.builderAddPollOption')}
+        </SmallButton>
+      </p>
     </>
   );
 }

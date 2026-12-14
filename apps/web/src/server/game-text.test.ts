@@ -94,3 +94,51 @@ describe('game content as text', () => {
     );
   });
 });
+
+describe('typed, slider and poll questions as text', () => {
+  const text = [
+    'Capital of Colombia? | =Bogotá | =Bogota',
+    'Grito de Lares? | ~1868 | 1800..1900 | ±4',
+    'Half of 3? | ~1.5 | 0..3 | ±0.5 | step 0.5',
+    'Favourite planet? | ?Mars | ?Saturn',
+    'Largest planet? | Mars | *Jupiter',
+  ].join('\n');
+
+  it('reads each type by its mark: = typed, ~ slider, ? poll', () => {
+    expect(parseContentText('questions', text)).toEqual({
+      kind: 'questions',
+      items: [
+        { type: 'typed', prompt: 'Capital of Colombia?', accepted: ['Bogotá', 'Bogota'] },
+        {
+          type: 'slider',
+          prompt: 'Grito de Lares?',
+          min: 1800,
+          max: 1900,
+          step: 1,
+          answer: 1868,
+          margin: 4,
+        },
+        {
+          type: 'slider',
+          prompt: 'Half of 3?',
+          min: 0,
+          max: 3,
+          step: 0.5,
+          answer: 1.5,
+          margin: 0.5,
+        },
+        { type: 'poll', prompt: 'Favourite planet?', options: ['Mars', 'Saturn'] },
+        { prompt: 'Largest planet?', options: ['Mars', 'Jupiter'], answer: 1 },
+      ],
+    });
+  });
+
+  it('writes them back as the same text', () => {
+    expect(contentText(parseContentText('questions', text))).toBe(text.replace(' | step 1', ''));
+  });
+
+  it('leaves a slider with a missing range or margin for the checks to report', () => {
+    const [slider] = parseContentText('questions', 'Year? | ~1868').items;
+    expect(slider).toMatchObject({ type: 'slider', answer: 1868, min: Number.NaN, margin: 0 });
+  });
+});

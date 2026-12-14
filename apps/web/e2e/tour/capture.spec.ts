@@ -510,6 +510,24 @@ async function games(tour: Tour) {
   await take(tour, 'gameReview', { page: student });
   await phone.close();
 
+  // A new card turned into a slider question: the class answers with a number.
+  await page.goto(`/${locale}/app/games`);
+  const form = page.getByRole('form', { name: t('games.newGame') });
+  await form.getByLabel(t('games.mode')).selectOption('quiz');
+  const card = form.getByRole('group', { name: t('games.builderLegend_questions', { number: 1 }) });
+  await card.getByLabel(t('games.builderQuestion'), { exact: true }).fill('1/2 + 1/4 = ?');
+  await card.getByLabel(t('games.builderType')).selectOption('slider');
+  for (const [label, value] of [
+    ['games.builderSliderMin', '0'],
+    ['games.builderSliderMax', '1'],
+    ['games.builderSliderStep', '0.05'],
+    ['games.builderSliderAnswer', '0.75'],
+    ['games.builderSliderMargin', '0.1'],
+  ] as const) {
+    await card.getByLabel(t(label)).fill(value);
+  }
+  await take(tour, 'questionTypes', { focus: card });
+
   await page.goto(`${tour.sampleClass}/standards`);
   await take(tour, 'coverage');
 }
