@@ -12,6 +12,7 @@ import { RevealExplanation } from './reveal-explanation.tsx';
 import { AnswerOptions } from './answer-options.tsx';
 import { useCountdown, useLiveSocket } from './use-live-socket.ts';
 import { LivePicture } from '../game-picture.tsx';
+import { colourOf, teamName } from './teams.tsx';
 
 /** A self-paced session: the student plays the game with the regular player. */
 function SelfPaced(props: {
@@ -46,10 +47,29 @@ function SelfPaced(props: {
 function Standing({ view, locale }: { readonly view: LiveView; readonly locale: Locale }) {
   const t = createTranslator(locale);
   if (view.you === null) return null;
+  const team = view.you.team;
+  const teamRank = view.teams.find((row) => row.team === team)?.rank;
   return (
-    <p className="live-standing">
-      {t('play.rank', { rank: view.you.rank, points: view.you.score })}
-      {view.you.streak > 1 ? ` ${t('play.streak', { count: view.you.streak })}` : ''}
+    <>
+      <p className="live-standing">
+        {t('play.rank', { rank: view.you.rank, points: view.you.score })}
+        {view.you.streak > 1 ? ` ${t('play.streak', { count: view.you.streak })}` : ''}
+      </p>
+      {teamRank === undefined ? null : (
+        <p className="live-standing">{t('play.teamRank', { rank: teamRank })}</p>
+      )}
+    </>
+  );
+}
+
+/** Which team the student is on, in its colour; nothing when everyone plays for themselves. */
+function YourTeam({ view, locale }: { readonly view: LiveView; readonly locale: Locale }) {
+  const team = view.you?.team ?? null;
+  const colour = colourOf(team);
+  if (colour === undefined) return null;
+  return (
+    <p className={`team-banner team-${colour}`}>
+      {createTranslator(locale)('play.yourTeam', { team: teamName(team, locale) })}
     </p>
   );
 }
@@ -72,6 +92,7 @@ export function PlayerScreen(props: {
     <div className="stack live-player">
       {state === 'closed' ? <p className="alert">{t('live.reconnecting')}</p> : null}
       <h1>{view.title}</h1>
+      <YourTeam view={view} locale={props.locale} />
 
       {view.kind === 'self_paced' && view.status === 'open' ? (
         <SelfPaced
@@ -116,10 +137,7 @@ export function PlayerScreen(props: {
                 ? t('play.correct', { points: view.you.lastAnswer.points })
                 : t('play.wrong')}
           </p>
-          <RevealExplanation
-            locale={props.locale}
-            explanation={view.reveal?.explanation ?? null}
-          />
+          <RevealExplanation locale={props.locale} explanation={view.reveal?.explanation ?? null} />
           <Standing view={view} locale={props.locale} />
         </>
       ) : null}

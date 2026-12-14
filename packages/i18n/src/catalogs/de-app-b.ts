@@ -1343,6 +1343,19 @@ export const deAppB = {
     question: 'Frage',
     student: 'Schüler/in',
     sessionsCount: 'Sitzungen',
+    teams: 'Teams',
+    teamsNone: 'Jeder für sich',
+    teamsCount: '{count} Teams',
+    teamsLiveOnly: 'Teams spielen nur live, nicht im eigenen Tempo.',
+    team_red: 'Team Rot',
+    team_blue: 'Team Blau',
+    team_green: 'Team Grün',
+    team_yellow: 'Team Gelb',
+    team_purple: 'Team Lila',
+    team_orange: 'Team Orange',
+    teamBoard: 'Punkte pro Team',
+    teamAverage: '{points} Pkt. im Schnitt',
+    teamMembers: '{count} Spieler',
     practiceNote: 'Nur zum Üben: Live-Sitzungen werden nie zu Noten.',
   },
   play: {
@@ -1362,6 +1375,8 @@ export const deAppB = {
     notFound:
       'Kein offenes Spiel und kein offener Unterricht mit dieser PIN. Prüfe die PIN auf dem Bildschirm.',
     chooseAnswer: 'Antwort {n}: {option}',
+    yourTeam: 'Du bist im {team}!',
+    teamRank: 'Dein Team ist auf Platz {rank}.',
   },
   esl: {
     label: 'ESL-Unterstützung',

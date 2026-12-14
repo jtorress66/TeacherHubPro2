@@ -35,10 +35,17 @@ async function createQuiz(page: Page, locale: Locale, title: string) {
 }
 
 /** Starts a session from the Play to Learn page and returns its PIN. */
-async function startSession(page: Page, t: T, locale: Locale, kind: 'live' | 'self_paced') {
+async function startSession(
+  page: Page,
+  t: T,
+  locale: Locale,
+  kind: 'live' | 'self_paced',
+  teams?: number,
+) {
   await page.goto(`/${locale}/app/live`);
   const form = page.getByRole('form', { name: t('live.startTitle') });
   await form.getByLabel(t(`live.kind_${kind}`)).check();
+  if (teams !== undefined) await form.getByLabel(t('live.teams')).selectOption(String(teams));
   await form.getByRole('button', { name: t('live.start') }).click();
   const pin = page.getByTestId('live-pin');
   await expect(pin).toHaveText(/^\d{6}$/);
@@ -129,6 +136,55 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(students.getByRole('row').filter({ hasText: 'Ana' })).toContainText('100%');
     await expect(students.getByRole('row').filter({ hasText: 'Ben' })).toContainText('33%');
     await expect(students.getByRole('row').filter({ hasText: 'Cara' })).toContainText('0%');
+    for (const student of [ana, ben, cara]) await student.context().close();
+  });
+
+  test(`a team game: players are spread over two teams and teams score by average (${locale})`, async ({
+    page,
+    browser,
+  }) => {
+    test.setTimeout(120_000);
+    await signUp(page, locale);
+    await classWithStudents(page, locale);
+    await createQuiz(page, locale, 'Planets teams');
+    const pin = await startSession(page, t, locale, 'live', 2);
+
+    const ana = await joinAs(browser, locale, pin, 'Ana');
+    const ben = await joinAs(browser, locale, pin, 'Ben');
+    const cara = await joinAs(browser, locale, pin, 'Cara');
+    const red = t('live.team_red');
+    const blue = t('live.team_blue');
+    await expect(ana.getByText(t('play.yourTeam', { team: red }))).toBeVisible();
+    await expect(ben.getByText(t('play.yourTeam', { team: blue }))).toBeVisible();
+    await expect(page.getByRole('list', { name: red }).getByRole('listitem')).toHaveText([
+      /Ana/u,
+      /Cara/u,
+    ]);
+    await expect(page.getByRole('list', { name: blue }).getByRole('listitem')).toHaveText([/Ben/u]);
+
+    await page.getByRole('button', { name: t('live.startGame') }).click();
+    for (let index = 0; index < questions.length; index += 1) {
+      const prompt = (await ana.locator('.live-question').textContent()) ?? '';
+      const question = questions.find((q) => q.prompt === prompt) ?? questions[0];
+      // Ben alone on blue gets every answer; red has Ana right and Cara wrong.
+      await answer(ana, question?.right ?? '');
+      await answer(ben, question?.right ?? '');
+      await answer(cara, question?.wrong ?? '');
+      await expect(
+        page.getByText(t('live.correctAnswer', { answer: question?.right ?? '' })),
+      ).toBeVisible();
+      const last = index === questions.length - 1;
+      await page.getByRole('button', { name: last ? t('live.finish') : t('live.next') }).click();
+    }
+
+    const teams = page.getByRole('list', { name: t('live.teamBoard') });
+    await expect(teams.getByRole('listitem')).toHaveCount(2);
+    await expect(teams.getByRole('listitem').first()).toContainText(blue);
+    await expect(ben.getByText(t('play.teamRank', { rank: 1 }))).toBeVisible();
+    await expect(ana.getByText(t('play.teamRank', { rank: 2 }))).toBeVisible();
+    expect(await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).toMatchObject({
+      violations: [],
+    });
     for (const student of [ana, ben, cara]) await student.context().close();
   });
 }

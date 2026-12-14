@@ -279,6 +279,11 @@ export const demoIt: DemoMessages = {
         text: 'Dopo ogni domanda il grande schermo mostra la risposta giusta, come ha risposto la classe e perché, poi la classifica.',
         alt: 'Il grande schermo con la risposta giusta, le risposte della classe e la spiegazione.',
       },
+      liveTeams: {
+        title: 'Giocare a squadre',
+        text: 'Dividi la classe in 2–6 squadre di colori. Ogni squadra ottiene la media dei suoi giocatori, quindi anche una squadra piccola può vincere.',
+        alt: 'Il grande schermo con le squadre di colori in ordine di media dei punti.',
+      },
       learningPath: {
         title: 'Percorsi di apprendimento personali',
         text: 'Prepari una breve serie di lezioni per uno studente sull’argomento di cui ha bisogno. Lei la modifica, poi la assegna al suo link.',

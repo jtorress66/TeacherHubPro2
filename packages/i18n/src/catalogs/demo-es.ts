@@ -282,6 +282,11 @@ export const demoEs: DemoMessages = {
         text: 'Después de cada pregunta, la pantalla grande muestra la respuesta correcta, cómo respondió la clase y por qué, y luego la tabla de posiciones.',
         alt: 'La pantalla grande con la respuesta correcta, las respuestas de la clase y la explicación.',
       },
+      liveTeams: {
+        title: 'Jueguen en equipos',
+        text: 'Divide la clase en 2 a 6 equipos de colores. Cada equipo suma el promedio de sus jugadores, así que un equipo pequeño también puede ganar.',
+        alt: 'La pantalla grande con los equipos de colores ordenados por su promedio de puntos.',
+      },
       learningPath: {
         title: 'Rutas de aprendizaje personales',
         text: 'Redacte una breve serie de lecciones para un estudiante sobre el tema que necesita. Usted la edita y luego la asigna a su enlace.',

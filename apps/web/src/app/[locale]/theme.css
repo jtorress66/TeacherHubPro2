@@ -2898,3 +2898,60 @@ html:has(.m-chat) {
   margin: 0;
   font-size: 1.1rem;
 }
+
+/* Live game teams: each team's name on its colour, white text at 4.5:1 or more. */
+.team-badge,
+.team-banner {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.team-badge::first-letter,
+.team-banner::first-letter {
+  text-transform: uppercase;
+}
+
+.team-banner {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  font-size: 1.15rem;
+}
+
+.team-red {
+  background: #b91c1c;
+}
+
+.team-blue {
+  background: #1d4ed8;
+}
+
+.team-green {
+  background: #15803d;
+}
+
+.team-yellow {
+  background: #854d0e;
+}
+
+.team-purple {
+  background: #7e22ce;
+}
+
+.team-orange {
+  background: #c2410c;
+}
+
+.live-teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.live-team h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}

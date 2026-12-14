@@ -280,6 +280,11 @@ export const demoDe: DemoMessages = {
         text: 'Nach jeder Frage zeigt die große Leinwand die richtige Antwort, wie die Klasse geantwortet hat und warum, danach die Bestenliste.',
         alt: 'Die große Leinwand mit der richtigen Antwort, den Antworten der Klasse und der Erklärung.',
       },
+      liveTeams: {
+        title: 'In Teams spielen',
+        text: 'Teilen Sie die Klasse in 2 bis 6 Farbteams. Jedes Team erhält den Durchschnitt seiner Spieler, also kann auch ein kleines Team gewinnen.',
+        alt: 'Der große Bildschirm mit den Farbteams, geordnet nach ihrem Punktedurchschnitt.',
+      },
       learningPath: {
         title: 'Persönliche Lernpfade',
         text: 'Entwerfen Sie eine kurze Lektionsreihe für einen Schüler zu genau dem Thema, das er braucht. Sie bearbeiten sie und weisen sie dann seinem Link zu.',

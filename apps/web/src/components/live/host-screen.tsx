@@ -6,6 +6,7 @@ import { AnswerOptions, optionLabel } from './answer-options.tsx';
 import { RevealExplanation } from './reveal-explanation.tsx';
 import { useCountdown, useLiveSocket } from './use-live-socket.ts';
 import { TableScroll } from '../table-scroll.tsx';
+import { TeamBoard, TeamLobby } from './teams.tsx';
 import { LivePicture } from '../game-picture.tsx';
 
 function Leaderboard({ view, locale }: { readonly view: LiveView; readonly locale: Locale }) {
@@ -99,23 +100,33 @@ export function HostScreen(props: {
           <p role="status">
             {players === 0 ? t('live.waiting') : t('live.players', { count: players })}
           </p>
-          <ul className="live-players" aria-label={t('live.players', { count: players })}>
-            {view.players.map((player) => (
-              <li key={player.id}>
-                <span>{player.firstName}</span>
-                <button
-                  type="button"
-                  className="link-button"
-                  aria-label={t('live.remove', { name: player.firstName })}
-                  onClick={() => {
-                    send({ type: 'remove', playerId: player.id });
-                  }}
-                >
-                  ✕
-                </button>
-              </li>
-            ))}
-          </ul>
+          {view.teamCount !== null ? (
+            <TeamLobby
+              view={view}
+              locale={props.locale}
+              onRemove={(playerId) => {
+                send({ type: 'remove', playerId });
+              }}
+            />
+          ) : (
+            <ul className="live-players" aria-label={t('live.players', { count: players })}>
+              {view.players.map((player) => (
+                <li key={player.id}>
+                  <span>{player.firstName}</span>
+                  <button
+                    type="button"
+                    className="link-button"
+                    aria-label={t('live.remove', { name: player.firstName })}
+                    onClick={() => {
+                      send({ type: 'remove', playerId: player.id });
+                    }}
+                  >
+                    ✕
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="button-row">
             <button
               type="button"
@@ -161,6 +172,7 @@ export function HostScreen(props: {
                 })}
               </p>
               <RevealExplanation locale={props.locale} explanation={view.reveal.explanation} />
+              <TeamBoard view={view} locale={props.locale} />
               <h3>{t('live.leaderboard')}</h3>
               <Leaderboard view={view} locale={props.locale} />
               <div className="button-row">
@@ -185,6 +197,8 @@ export function HostScreen(props: {
       {view.kind === 'live' && view.status === 'ended' ? (
         <>
           <h2>{t('live.finalResults')}</h2>
+          <TeamBoard view={view} locale={props.locale} />
+          <h3>{t('live.leaderboard')}</h3>
           <Leaderboard view={view} locale={props.locale} />
         </>
       ) : null}

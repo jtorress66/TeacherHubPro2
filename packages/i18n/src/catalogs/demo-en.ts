@@ -275,6 +275,11 @@ export const demoEn = {
         text: 'After each question the big screen shows the right answer, how the class answered and why, then the leaderboard.',
         alt: 'The big screen showing the right answer, the class’s answers and the explanation.',
       },
+      liveTeams: {
+        title: 'Play in teams',
+        text: 'Split the class into 2 to 6 colour teams. Each team scores its players’ average, so a smaller team can still win.',
+        alt: 'The big screen ranking the colour teams by their average points.',
+      },
       learningPath: {
         title: 'Personal learning paths',
         text: 'Draft a short series of lessons for one student on the topic they need. You edit it, then assign it to their link.',

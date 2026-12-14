@@ -279,6 +279,11 @@ export const demoPt: DemoMessages = {
         text: 'Depois de cada pergunta, o telão mostra a resposta certa, como a turma respondeu e por quê, e depois o placar.',
         alt: 'O telão mostrando a resposta certa, as respostas da turma e a explicação.',
       },
+      liveTeams: {
+        title: 'Jogue em equipes',
+        text: 'Divida a turma em 2 a 6 equipes de cores. Cada equipe marca a média dos seus jogadores, então uma equipe menor também pode vencer.',
+        alt: 'A tela grande com as equipes de cores ordenadas pela média de pontos.',
+      },
       learningPath: {
         title: 'Trilhas de aprendizagem personalizadas',
         text: 'Crie uma breve série de lições para um aluno sobre o tema de que ele precisa. Você edita e depois atribui ao link dele.',
