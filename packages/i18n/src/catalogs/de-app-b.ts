@@ -1104,6 +1104,11 @@ export const deAppB = {
     timeLeft: 'Verbleibende Zeit: {seconds} s',
     result: 'Du hast {score} von {total} Punkten ({percent} %)',
     playAgain: 'Nochmal spielen',
+    practiseMissed: 'Meine Fehler üben ({count})',
+    practiceNote:
+      'Übungsrunde: nur die, die du falsch hattest. Sie zählt nicht zu deiner Punktzahl.',
+    practiceAllRight: 'Alles richtig!',
+    practiseStillMissed: 'Die noch falschen üben ({count})',
     previewNote: 'Vorschau: Diese Runde wird nicht gespeichert.',
     back: 'Zurück',
     you: 'Du',

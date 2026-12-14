@@ -40,6 +40,40 @@ const renderers: {
   drag_drop: DragDropRound,
 };
 
+/** After a round: practise what was missed, or (after practice) say all are right now. */
+function PracticeChoices(props: {
+  readonly locale: Locale;
+  readonly practising: boolean;
+  readonly missed: readonly number[] | null;
+  readonly busy: boolean;
+  readonly onPractise: (missed: readonly number[]) => void;
+}) {
+  const t = createTranslator(props.locale);
+  const { missed } = props;
+  if (missed === null) return null;
+  if (missed.length === 0) {
+    return props.practising ? (
+      <p role="status" className="notice">
+        {t('gamePlay.practiceAllRight')}
+      </p>
+    ) : null;
+  }
+  return (
+    <button
+      type="button"
+      className="button"
+      disabled={props.busy}
+      onClick={() => {
+        props.onPractise(missed);
+      }}
+    >
+      {t(props.practising ? 'gamePlay.practiseStillMissed' : 'gamePlay.practiseMissed', {
+        count: missed.length,
+      })}
+    </button>
+  );
+}
+
 function Round(props: RendererProps<RoundView>) {
   const Renderer = renderers[props.view.mode] as ComponentType<RendererProps<RoundView>>;
   return <Renderer {...props} />;
@@ -47,7 +81,8 @@ function Round(props: RendererProps<RoundView>) {
 
 /**
  * Plays a game: the round comes from the server without its answers, and the answers go back to
- * be scored there. Play again asks for a new round (a new shuffle), free.
+ * be scored there. Play again asks for a new round (a new shuffle), free. After a round, the
+ * player can practise only the items they missed; practice is never saved and never counts.
  */
 export function GamePlayer(props: {
   readonly locale: Locale;
@@ -57,6 +92,8 @@ export function GamePlayer(props: {
   readonly pictures: PicturePlace;
   readonly start: (input: StartRoundInput) => Promise<RoundReply>;
   readonly finish: (input: FinishRoundInput) => Promise<FinishReply>;
+  /** False where only practice is offered (after a live game); full rounds by default. */
+  readonly fullRounds?: boolean;
 }) {
   const t = createTranslator(props.locale);
   const modeName = (mode: GameModeId) => t(`gameModes.${mode}`);
@@ -66,9 +103,13 @@ export function GamePlayer(props: {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const begin = async (mode: GameModeId) => {
+  const begin = async (mode: GameModeId, practice?: readonly number[]) => {
     setBusy(true);
-    const reply = await props.start({ gameId: round.gameId, mode });
+    const reply = await props.start({
+      gameId: round.gameId,
+      mode,
+      ...(practice === undefined ? {} : { practice: [...practice] }),
+    });
     setBusy(false);
     setFailed(!reply.ok);
     if (!reply.ok) return;
@@ -85,6 +126,7 @@ export function GamePlayer(props: {
       seed: round.seed,
       answers,
       durationMs: Date.now() - startedAt,
+      ...(round.practice === null ? {} : { practice: [...round.practice] }),
     });
     setBusy(false);
     setFailed(!reply.ok);
@@ -95,6 +137,9 @@ export function GamePlayer(props: {
     <PictureSourceProvider access={accessFor(props.pictures)}>
       <div className="stack game-player" lang={round.language}>
         {props.preview ? <p className="chip">{t('gamePlay.previewNote')}</p> : null}
+        {round.practice === null ? null : (
+          <p className="notice practice-note">{t('gamePlay.practiceNote')}</p>
+        )}
         {round.modes.length > 1 ? (
           <div className="field">
             <label htmlFor="game-mode">{t('gamePlay.chooseMode')}</label>
@@ -140,16 +185,27 @@ export function GamePlayer(props: {
               })}
             </p>
             <RoundReview locale={props.locale} items={result.review} />
-            <button
-              type="button"
-              className="button"
-              disabled={busy}
-              onClick={() => {
-                void begin(round.mode);
+            <PracticeChoices
+              locale={props.locale}
+              practising={round.practice !== null}
+              missed={result.missed}
+              busy={busy}
+              onPractise={(missed) => {
+                void begin(round.mode, missed);
               }}
-            >
-              {t('gamePlay.playAgain')}
-            </button>
+            />
+            {props.fullRounds === false ? null : (
+              <button
+                type="button"
+                className="button secondary"
+                disabled={busy}
+                onClick={() => {
+                  void begin(round.mode);
+                }}
+              >
+                {t('gamePlay.playAgain')}
+              </button>
+            )}
           </div>
         )}
       </div>

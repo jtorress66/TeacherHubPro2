@@ -1,6 +1,9 @@
 import {
   createGamePlay,
   err,
+  missedItems,
+  practiceModeOf,
+  practisedItems,
   ok,
   percentOf,
   roundReview,
@@ -39,13 +42,27 @@ export interface GameRound {
   /** Sent back with the answers, so the server rebuilds and scores the same round. */
   readonly seed: number;
   readonly view: RoundView;
+  /** The game items this round practises (sent back with the answers); null for a full round. */
+  readonly practice: readonly number[] | null;
 }
 
 export interface RoundResult extends RoundScore {
   readonly percent: number;
   /** The missed items; their answers are hidden when replaying could raise a grade. */
   readonly review: readonly RoundReviewItem[];
+  /**
+   * The game items missed, to practise them; null when the mode has no practice (a word search,
+   * memory...). Practice rounds are never saved and never count.
+   */
+  readonly missed: readonly number[] | null;
 }
+
+/** A practice round: only these game items, never saved. */
+export interface PracticeInput {
+  readonly practice?: readonly number[];
+}
+
+const badPractice = err({ field: 'practice', code: 'invalid_format' } as const);
 
 const maxSeed = 2 ** 31;
 const maxDurationMs = 2 * 60 * 60 * 1000;
@@ -60,28 +77,44 @@ function modeFor(
   return mode === undefined ? err({ field: 'mode', code: 'not_allowed' }) : ok({ mode, all });
 }
 
-/** A round of the game in the requested mode (or its first playable one) from a seed. */
+/**
+ * A round of the game in the requested mode (or its first playable one) from a seed; with
+ * `practice`, only those game items, in the mode practice uses (time attack practises as a quiz).
+ */
 export function roundOf(
   game: Game,
   modes: GameModeRegistry,
   requested: string | undefined,
   seed: number,
+  practice?: readonly number[],
 ): Result<GameRound, UseCaseError> {
-  const found = modeFor(game, modes, requested);
-  if (!found.ok) return found;
-  const { mode, all } = found.value;
+  const base = { gameId: game.id, title: game.title, language: game.language, seed };
+  if (practice === undefined) {
+    const found = modeFor(game, modes, requested);
+    if (!found.ok) return found;
+    const { mode, all } = found.value;
+    const view = mode.prepare(game.content, seed);
+    return ok({ ...base, mode: mode.id, modes: all.map((m) => m.id), view, practice: null });
+  }
+  const chosen = practiceOrPlayable(game, modes, {
+    mode: requested ?? practiceModeOf(playableModes(game, modes)[0]?.id ?? 'quiz'),
+    practice,
+  });
+  if (!chosen.ok) return chosen;
+  const mode = chosen.value;
+  const focused = mode.focus(game.content, practice);
+  if (focused === null) return badPractice;
+  const items = [...practice].sort((a, b) => a - b);
   return ok({
-    gameId: game.id,
-    title: game.title,
-    language: game.language,
+    ...base,
     mode: mode.id,
-    modes: all.map((m) => m.id),
-    seed,
-    view: mode.prepare(game.content, seed),
+    modes: [mode.id],
+    view: mode.prepare(focused, seed),
+    practice: items,
   });
 }
 
-export interface FinishInput {
+export interface FinishInput extends PracticeInput {
   readonly gameId: GameId;
   readonly mode: string;
   readonly seed: number;
@@ -102,12 +135,47 @@ export function scoreOf(
   if (!Number.isInteger(input.seed) || input.seed < 0 || input.seed >= maxSeed) {
     return err({ field: 'seed', code: 'out_of_range' });
   }
-  const found = modeFor(game, modes, input.mode);
-  if (!found.ok) return found;
-  const { mode } = found.value;
-  const score = mode.score(game.content, input.seed, input.answers);
-  const review = roundReview(mode.review(game.content, input.seed, input.answers), showAnswers);
-  return ok({ mode: mode.id, score: { ...score, percent: percentOf(score), review } });
+  const mode = practiceOrPlayable(game, modes, input);
+  if (!mode.ok) return mode;
+  const content =
+    input.practice === undefined ? game.content : mode.value.focus(game.content, input.practice);
+  if (content === null) return badPractice;
+  const { seed, answers } = input;
+  const score = mode.value.score(content, seed, answers);
+  const review = roundReview(mode.value.review(content, seed, answers), showAnswers);
+  const missed = missedItems(mode.value, content, seed, answers);
+  return ok({
+    mode: mode.value.id,
+    score: {
+      ...score,
+      percent: percentOf(score),
+      review,
+      missed:
+        missed === null || input.practice === undefined
+          ? missed
+          : practisedItems(input.practice, missed),
+    },
+  });
+}
+
+/**
+ * The round's mode: one the game plays; for practice, the mode practice uses for it, whether the
+ * player names the game's mode (time attack) or the practice round's own (quiz).
+ */
+function practiceOrPlayable(
+  game: Game,
+  modes: GameModeRegistry,
+  input: PracticeInput & { readonly mode: string },
+): Result<GameMode<RoundView>, UseCaseError> {
+  const playable = playableModes(game, modes);
+  const named = (id: GameModeId) =>
+    id === input.mode || (input.practice !== undefined && practiceModeOf(id) === input.mode);
+  const found = playable.find((m) => named(m.id));
+  const mode =
+    found === undefined
+      ? null
+      : modes.get(input.practice === undefined ? found.id : practiceModeOf(found.id));
+  return mode === null ? err({ field: 'mode', code: 'not_allowed' }) : ok(mode);
 }
 
 export const clampDuration = (ms: number): number =>
@@ -138,11 +206,12 @@ export class StartGameRound {
   constructor(private readonly deps: StudentGameDeps & { readonly seeds: SeedSource }) {}
 
   async execute(
-    input: StudentKey & { readonly gameId: GameId; readonly mode?: string },
+    input: StudentKey & PracticeInput & { readonly gameId: GameId; readonly mode?: string },
   ): Promise<Result<GameRound, UseCaseError>> {
     const found = await linkGame(this.deps, input, input.gameId);
     if (!found.ok) return found;
-    return roundOf(found.value.game, this.deps.gameModes, input.mode, this.deps.seeds.next());
+    const { game } = found.value;
+    return roundOf(game, this.deps.gameModes, input.mode, this.deps.seeds.next(), input.practice);
   }
 }
 
@@ -163,6 +232,8 @@ export class FinishGameRound {
     const { holder, game } = found.value;
     const scored = scoreOf(game, this.deps.gameModes, input);
     if (!scored.ok) return scored;
+    // Practice never counts: no play, no grade, no best score.
+    if (input.practice !== undefined) return ok(scored.value.score);
     const play = createGamePlay({
       id: this.deps.ids.next() as GamePlayId,
       schoolId: game.schoolId,
@@ -192,11 +263,12 @@ export class StartPreviewRound {
   constructor(private readonly deps: PreviewDeps & { readonly seeds: SeedSource }) {}
 
   async execute(
-    input: GameRef & { readonly mode?: string },
+    input: GameRef & PracticeInput & { readonly mode?: string },
   ): Promise<Result<GameRound, UseCaseError>> {
     const game = await findOwnGame(this.deps.games, input);
     if (!game.ok) return game;
-    return roundOf(game.value, this.deps.gameModes, input.mode, this.deps.seeds.next());
+    const seed = this.deps.seeds.next();
+    return roundOf(game.value, this.deps.gameModes, input.mode, seed, input.practice);
   }
 }
 

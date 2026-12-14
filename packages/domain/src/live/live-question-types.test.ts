@@ -7,6 +7,7 @@ import { defaultGameModes } from '../games/mode-registry.ts';
 import {
   liveAnswerResult,
   liveExplanation,
+  liveMissedItems,
   liveQuestions,
   liveRightAnswer,
 } from './live-questions.ts';
@@ -142,6 +143,36 @@ describe('live typed, slider and poll questions', () => {
     );
     expect(liveExplanation(game, 'quiz', seed, at('Largest planet?'), defaultGameModes)).toBe(
       'Size.',
+    );
+  });
+});
+
+describe('liveMissedItems: what a player can practise after a live game', () => {
+  const answer = (prompt: string, correct: boolean) => ({ question: at(prompt), correct });
+
+  it('names the game items asked and not answered right, never a poll, in the game’s order', () => {
+    const answers = [answer('Largest planet?', true), answer('Grito de Lares?', false)];
+    expect(liveMissedItems(game, 'quiz', seed, shown.length, answers, defaultGameModes)).toEqual([
+      1, 2,
+    ]);
+  });
+
+  it('leaves out questions the game never reached', () => {
+    const asked = at('Largest planet?') + 1;
+    const missed = liveMissedItems(game, 'quiz', seed, asked, [], defaultGameModes) ?? [];
+    expect(
+      missed.every((item) =>
+        shown.slice(0, asked).some((q) => q.prompt === content.items[item]?.prompt),
+      ),
+    ).toBe(true);
+  });
+
+  it('is empty when every question was right', () => {
+    const answers = ['Largest planet?', 'Capital of Colombia?', 'Grito de Lares?'].map((p) =>
+      answer(p, true),
+    );
+    expect(liveMissedItems(game, 'quiz', seed, shown.length, answers, defaultGameModes)).toEqual(
+      [],
     );
   });
 });

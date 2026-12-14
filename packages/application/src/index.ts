@@ -369,6 +369,7 @@ export {
   StartPreviewRound,
   FinishPreviewRound,
   type GameRound,
+  type PracticeInput,
   type RoundResult,
 } from './games/play.ts';
 export {
@@ -413,6 +414,8 @@ export {
   SubmitLiveAnswer,
   StartSelfPacedRound,
   FinishSelfPacedRound,
+  StartLivePractice,
+  FinishLivePractice,
   type SubmittedAnswer,
 } from './live/live-game.ts';
 export { GetLiveView, type LiveView, type LiveBoardRow } from './live/live-view.ts';

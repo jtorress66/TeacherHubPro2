@@ -262,6 +262,11 @@ export const demoEs: DemoMessages = {
         text: 'Después de una ronda, los estudiantes ven las preguntas que fallaron con la respuesta correcta y una breve explicación del porqué.',
         alt: 'El repaso de un estudiante después de un juego, con las respuestas correctas y las explicaciones.',
       },
+      practiseMistakes: {
+        title: 'Practicar solo lo que se falló',
+        text: 'Después de una ronda, el estudiante toca “Practicar lo que fallé” para repetir solo esas preguntas, hasta acertarlas todas. La práctica nunca cambia una nota ni una puntuación. También funciona después de los juegos en vivo.',
+        alt: 'La ronda de práctica de un estudiante con solo las preguntas que falló.',
+      },
       aiExplanations: {
         title: 'Explicaciones escritas para usted',
         text: 'Con un clic, la IA escribe un breve “porqué” para cada tarjeta que no lo tiene. Usted las lee y edita antes de guardar.',

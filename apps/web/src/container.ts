@@ -75,6 +75,8 @@ import {
   JoinLiveSession,
   StartSelfPacedRound,
   FinishSelfPacedRound,
+  FinishLivePractice,
+  StartLivePractice,
   VerifyLiveTicket,
   StartLessonSession,
   OpenLessonHost,
@@ -578,6 +580,8 @@ export interface AppContainer {
   readonly joinLessonSession: JoinLessonSession;
   readonly startSelfPacedRound: StartSelfPacedRound;
   readonly finishSelfPacedRound: FinishSelfPacedRound;
+  readonly startLivePractice: StartLivePractice;
+  readonly finishLivePractice: FinishLivePractice;
   readonly issuePortalLink: IssuePortalLink;
   readonly emailPortalLink: EmailPortalLink;
   readonly listPortalLinks: ListPortalLinks;
@@ -1238,6 +1242,8 @@ export function createAppContainer(
     joinLessonSession: new JoinLessonSession(deps),
     startSelfPacedRound: new StartSelfPacedRound(deps),
     finishSelfPacedRound: new FinishSelfPacedRound(deps),
+    startLivePractice: new StartLivePractice(deps),
+    finishLivePractice: new FinishLivePractice(deps),
     issuePortalLink: new IssuePortalLink(deps),
     emailPortalLink: new EmailPortalLink(deps),
     listPortalLinks: new ListPortalLinks(deps),

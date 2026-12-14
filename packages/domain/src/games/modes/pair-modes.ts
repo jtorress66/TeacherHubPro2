@@ -1,6 +1,6 @@
 import type { PairItem } from '../content.ts';
 import { defineMode, listOf, scored } from '../game-mode.ts';
-import { shuffle } from '../random.ts';
+import { shuffle, shuffledWithOrder } from '../random.ts';
 
 export interface FlashcardsView {
   readonly mode: 'flashcards';
@@ -12,9 +12,11 @@ export interface FlashcardsView {
 export const flashcardsMode = defineMode({
   id: 'flashcards',
   kind: 'pairs',
+  practises: true,
   prepare(content, random) {
-    const view: FlashcardsView = { mode: 'flashcards', cards: shuffle(content.items, random) };
-    return { view, key: view.cards.length };
+    const { order, items: cards } = shuffledWithOrder(content.items, random);
+    const view: FlashcardsView = { mode: 'flashcards', cards };
+    return { view, key: view.cards.length, order };
   },
   solve: (key) => Array.from({ length: key }, () => true),
   score(key, answers) {
@@ -33,15 +35,16 @@ export interface MatchingView {
 export const matchingMode = defineMode({
   id: 'matching',
   kind: 'pairs',
+  practises: true,
   prepare(content, random) {
-    const terms = shuffle(content.items, random);
+    const { order, items: terms } = shuffledWithOrder(content.items, random);
     const definitions = shuffle(content.items, random);
     const view: MatchingView = {
       mode: 'matching',
       terms: terms.map((pair) => pair.term),
       definitions: definitions.map((pair) => pair.definition),
     };
-    return { view, key: terms.map((pair) => definitions.indexOf(pair)) };
+    return { view, key: terms.map((pair) => definitions.indexOf(pair)), order };
   },
   solve: (key) => key,
   score(key, answers) {

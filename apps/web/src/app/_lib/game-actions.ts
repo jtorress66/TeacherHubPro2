@@ -16,6 +16,12 @@ import {
   parseGameForm,
   parseGradingForm,
 } from '../../server/game-forms.ts';
+import {
+  practiceOf,
+  roundFinishInput,
+  roundStartInput,
+  withoutPractice,
+} from '../../server/round-input.ts';
 import { requireUser } from './auth.ts';
 import { passFor } from './lti-pass.ts';
 
@@ -189,14 +195,8 @@ export type RoundReply = { readonly ok: true; readonly round: GameRound } | { re
 export type FinishReply =
   { readonly ok: true; readonly result: RoundResult } | { readonly ok: false };
 
-const startInput = z.object({ gameId: z.string().min(1), mode: z.string().optional() });
-const finishInput = z.object({
-  gameId: z.string().min(1),
-  mode: z.string().min(1),
-  seed: z.number(),
-  answers: z.unknown(),
-  durationMs: z.number(),
-});
+const startInput = roundStartInput;
+const finishInput = roundFinishInput;
 
 export type StartRoundInput = z.input<typeof startInput>;
 export type FinishRoundInput = z.input<typeof finishInput>;
@@ -220,6 +220,7 @@ export async function startStudentRoundAction(
       token,
       gameId: gameId as GameId,
       ...(mode === undefined ? {} : { mode }),
+      ...practiceOf(parsed.data),
     }),
   );
 }
@@ -233,7 +234,8 @@ export async function finishStudentRoundAction(
   return finishReply(
     await getAppContainer().finishGameRound.execute({
       token,
-      ...parsed.data,
+      ...withoutPractice(parsed.data),
+      ...practiceOf(parsed.data),
       gameId: parsed.data.gameId as GameId,
     }),
   );
@@ -253,6 +255,7 @@ export async function startPreviewRoundAction(
       actor: user,
       gameId: gameId as GameId,
       ...(mode === undefined ? {} : { mode }),
+      ...practiceOf(parsed.data),
     }),
   );
 }
@@ -267,7 +270,8 @@ export async function finishPreviewRoundAction(
   return finishReply(
     await getAppContainer().finishPreviewRound.execute({
       actor: user,
-      ...parsed.data,
+      ...withoutPractice(parsed.data),
+      ...practiceOf(parsed.data),
       gameId: parsed.data.gameId as GameId,
     }),
   );
@@ -284,6 +288,7 @@ export async function startPassRoundAction(input: StartRoundInput): Promise<Roun
       pass,
       gameId: gameId as GameId,
       ...(mode === undefined ? {} : { mode }),
+      ...practiceOf(parsed.data),
     }),
   );
 }
@@ -294,6 +299,11 @@ export async function finishPassRoundAction(input: FinishRoundInput): Promise<Fi
   const gameId = parsed.data.gameId as GameId;
   const pass = await passFor({ kind: 'game', id: gameId });
   return finishReply(
-    await getAppContainer().finishGameRound.execute({ pass, ...parsed.data, gameId }),
+    await getAppContainer().finishGameRound.execute({
+      pass,
+      ...withoutPractice(parsed.data),
+      ...practiceOf(parsed.data),
+      gameId,
+    }),
   );
 }

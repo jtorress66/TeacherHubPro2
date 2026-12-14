@@ -52,6 +52,16 @@ export interface GameMode<V extends ModeView = ModeView> {
   credit(content: GameContent, seed: number, answers: unknown): readonly number[];
   /** Whether each item counts toward the score (a poll does not). */
   counts(content: GameContent, seed: number): readonly boolean[];
+  /**
+   * Which game item each place of the round shows, for modes whose mistakes can be practised one
+   * by one; null for the others (a word search or memory has no single item to replay).
+   */
+  order(content: GameContent, seed: number): readonly number[] | null;
+  /**
+   * The content of only these game items (in the mode's own kind, in the game's order), to
+   * practise them; null when the mode has no practice or the item numbers are not the game's.
+   */
+  focus(content: GameContent, items: readonly number[]): GameContent | null;
 }
 
 export interface PreparedRound<V, Key> {
@@ -59,6 +69,8 @@ export interface PreparedRound<V, Key> {
   readonly key: Key;
   /** Each item's explanation in round order; never sent to the player before the review. */
   readonly explanations?: readonly (string | null)[];
+  /** Which content item each place shows (needed by modes that practise mistakes). */
+  readonly order?: readonly number[];
 }
 
 export interface ModeDefinition<K extends ContentKind, V extends ModeView, Key> {
@@ -74,6 +86,8 @@ export interface ModeDefinition<K extends ContentKind, V extends ModeView, Key> 
   readonly credit?: (key: Key, answers: unknown) => readonly number[];
   /** Whether each item counts; by default every item does. */
   readonly counts?: (key: Key) => readonly boolean[];
+  /** True when one mistake is one item, so missed items can be replayed (prepare gives `order`). */
+  readonly practises?: boolean;
 }
 
 /** Builds a mode from its typed parts: seeding and content conversion live here once. */
@@ -117,6 +131,25 @@ export function defineMode<K extends ContentKind, V extends ModeView, Key>(
       const { key } = round(content, seed);
       if (definition.counts !== undefined) return definition.counts(key);
       return definition.score(key, []).results.map(() => true);
+    },
+    order: (content, seed) =>
+      definition.practises === true ? (round(content, seed).order ?? null) : null,
+    focus(content, items) {
+      if (definition.practises !== true) return null;
+      // Converted once, the same way every time, so a practice round is the same set of items.
+      const own = contentFor(content, seededRandom(0));
+      const chosen = [...items].sort((a, b) => a - b);
+      const valid =
+        chosen.length > 0 &&
+        chosen.every(
+          (item, place) =>
+            Number.isInteger(item) &&
+            item >= 0 &&
+            item < own.items.length &&
+            item !== chosen[place - 1],
+        );
+      if (!valid) return null;
+      return { ...own, items: chosen.map((item) => own.items[item]) };
     },
   };
 }
