@@ -104,6 +104,7 @@ export * from './games/random.ts';
 export * from './games/game-mode.ts';
 export * from './games/game-review.ts';
 export * from './games/mode-registry.ts';
+export * from './games/game-practice.ts';
 export * from './games/modes/quiz.ts';
 export * from './games/modes/true-false.ts';
 export * from './games/modes/fill-blanks.ts';

@@ -25,5 +25,30 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
   return copy;
 }
 
+/**
+ * The places 0..length-1 shuffled. It draws the same numbers as `shuffle` on a list that long,
+ * so `order.map((i) => items[i])` equals `shuffle(items)` for the same seed.
+ */
+export const shuffledOrder = (length: number, random: Random): number[] =>
+  shuffle(
+    Array.from({ length }, (_, index) => index),
+    random,
+  );
+
+/** The items shuffled (as `shuffle` would), with which original place each one came from. */
+export function shuffledWithOrder<T>(
+  items: readonly T[],
+  random: Random,
+): { readonly order: number[]; readonly items: T[] } {
+  const order = shuffledOrder(items.length, random);
+  return {
+    order,
+    items: order.flatMap((index) => {
+      const item = items[index];
+      return item === undefined ? [] : [item];
+    }),
+  };
+}
+
 /** A whole number in [0, max). */
 export const randomInt = (random: Random, max: number): number => Math.floor(random() * max);

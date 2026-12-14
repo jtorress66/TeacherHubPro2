@@ -15,6 +15,7 @@ import {
   DeleteLiveSession,
   EndLiveSession,
   FindLiveSessionByPin,
+  FinishLivePractice,
   FinishSelfPacedRound,
   GetLiveInsights,
   GetLiveTypedAnswers,
@@ -26,6 +27,7 @@ import {
   RemoveLivePlayer,
   RevealLiveAnswer,
   StartLiveGame,
+  StartLivePractice,
   StartLiveSession,
   StartSelfPacedRound,
   SubmitLiveAnswer,
@@ -411,6 +413,21 @@ describe('Live sessions: playing', () => {
     expect((await view(world, host)).selfPaced).toEqual([
       { playerId: joined.playerId, firstName: 'Ana', plays: 1, bestPercent: 100 },
     ]);
+    const practice = valueOf(
+      await new StartSelfPacedRound(world).execute({ actor: ana, practice: [1] }),
+    );
+    const practised = valueOf(
+      await new FinishSelfPacedRound(world).execute({
+        actor: ana,
+        mode: practice.mode,
+        seed: practice.seed,
+        answers: [],
+        durationMs: 1000,
+        practice: [1],
+      }),
+    );
+    expect(practised).toMatchObject({ total: 1, missed: [1] });
+    expect(await world.gamePlays.listByGame(s.actor.schoolId, s.game.id)).toHaveLength(1);
     expect(await new StartSelfPacedRound(world).execute({ actor: s.host })).toEqual(forbidden);
     expect(await new StartLiveGame(world).execute({ actor: host })).toEqual({
       ok: false,
@@ -617,6 +634,47 @@ describe('Live sessions: typed, slider and poll questions', () => {
         ],
       }),
     ]);
+  });
+
+  it('after the game each player sees what they missed, and practises it without saving', async () => {
+    const world = makeWorld();
+    const { s, ana, ben, reveals } = await play(world);
+    expect(reveals.every((r) => r.ana.you?.missed === null)).toBe(true);
+    expect((await view(world, ana.actor)).you?.missed).toEqual([]);
+    expect((await view(world, ben.actor)).you?.missed).toEqual([0, 1, 2]);
+
+    const round = valueOf(
+      await new StartLivePractice(world).execute({ actor: ben.actor, practice: [0, 1, 2] }),
+    );
+    expect(round).toMatchObject({ mode: 'quiz', practice: [0, 1, 2] });
+    const answersBefore = await world.liveAnswers.listBySessions(s.actor.schoolId, [s.session.id]);
+    const result = valueOf(
+      await new FinishLivePractice(world).execute({
+        actor: ben.actor,
+        mode: round.mode,
+        seed: round.seed,
+        answers: [],
+        practice: [0, 1, 2],
+      }),
+    );
+    expect(result).toMatchObject({ score: 0, total: 3, missed: [0, 1, 2] });
+    expect(await world.liveAnswers.listBySessions(s.actor.schoolId, [s.session.id])).toEqual(
+      answersBefore,
+    );
+    expect(await world.gamePlays.listByGame(s.actor.schoolId, s.game.id)).toEqual([]);
+    expect(await new StartLivePractice(world).execute({ actor: s.host, practice: [0] })).toEqual(
+      forbidden,
+    );
+  });
+
+  it('practice opens only once the live game has ended', async () => {
+    const world = makeWorld();
+    const s = await setUp(world, { content: mixed });
+    const ana = await s.join(s.ana.id);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    expect(await new StartLivePractice(world).execute({ actor: ana.actor, practice: [0] })).toEqual(
+      { ok: false, error: { field: 'status', code: 'not_allowed' } },
+    );
   });
 
   it('typed answers stay hidden until the game ends, and from other teachers', async () => {

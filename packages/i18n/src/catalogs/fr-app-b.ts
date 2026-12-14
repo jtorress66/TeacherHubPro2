@@ -1101,6 +1101,11 @@ export const frAppB = {
     timeLeft: 'Temps restant : {seconds} s',
     result: 'Tu as obtenu {score} sur {total} ({percent} %)',
     playAgain: 'Rejouer',
+    practiseMissed: 'M’entraîner sur mes erreurs ({count})',
+    practiceNote:
+      'Entraînement : seulement celles que tu as manquées. Cela ne compte pas dans ton score.',
+    practiceAllRight: 'Tu as tout juste !',
+    practiseStillMissed: 'M’entraîner sur celles encore manquées ({count})',
     previewNote: "Aperçu : cette partie n'est pas enregistrée.",
     back: 'Retour',
     you: 'Toi',

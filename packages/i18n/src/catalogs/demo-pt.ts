@@ -259,6 +259,11 @@ export const demoPt: DemoMessages = {
         text: 'Depois de uma rodada, os alunos veem as perguntas que erraram, com a resposta certa e uma breve explicação do porquê.',
         alt: 'A revisão de um aluno depois de um jogo, com as respostas certas e as explicações.',
       },
+      practiseMistakes: {
+        title: 'Praticar só o que errou',
+        text: 'Depois de uma rodada, o aluno toca em “Praticar o que errei” para repetir só essas perguntas, até acertar todas. A prática nunca muda uma nota nem uma pontuação. Também funciona depois dos jogos ao vivo.',
+        alt: 'A rodada de prática de um aluno só com as perguntas que errou.',
+      },
       aiExplanations: {
         title: 'Explicações escritas para você',
         text: 'Com um clique, a IA escreve um breve “porquê” para cada cartão que não tem um. Você lê e edita antes de salvar.',

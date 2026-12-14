@@ -261,6 +261,11 @@ export const demoFr: DemoMessages = {
         text: 'Après une partie, les élèves revoient les questions manquées avec la bonne réponse et une courte explication.',
         alt: 'Le bilan d’un élève après un jeu, avec les bonnes réponses et les explications.',
       },
+      practiseMistakes: {
+        title: 'S’entraîner sur ses erreurs',
+        text: 'Après une partie, l’élève touche « M’entraîner sur mes erreurs » pour rejouer seulement ces questions, jusqu’à tout réussir. L’entraînement ne change jamais une note ni un score. Cela marche aussi après les jeux en direct.',
+        alt: 'La partie d’entraînement d’un élève avec seulement les questions manquées.',
+      },
       aiExplanations: {
         title: 'Des explications rédigées pour vous',
         text: 'En un clic, l’IA rédige un court « pourquoi » pour chaque carte qui n’en a pas. Vous les lisez et les modifiez avant d’enregistrer.',

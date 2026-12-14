@@ -508,6 +508,12 @@ async function games(tour: Tour) {
   await expect(student.getByRole('region', { name: t('gamePlay.reviewTitle') })).toBeVisible();
   await scrollTo(student, `section:has(h2:text-is("${t('gamePlay.reviewTitle')}"))`);
   await take(tour, 'gameReview', { page: student });
+
+  // Practise only the missed questions: a calm round that never counts.
+  const practise = t('gamePlay.practiseMissed', { count: 99 }).split('99')[0] ?? '';
+  await student.getByRole('button', { name: practise }).click();
+  await expect(student.getByText(t('gamePlay.practiceNote'))).toBeVisible();
+  await take(tour, 'practiseMistakes', { page: student });
   await phone.close();
 
   // A new card turned into a slider question: the class answers with a number.

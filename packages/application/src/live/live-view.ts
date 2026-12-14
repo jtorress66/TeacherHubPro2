@@ -3,6 +3,7 @@ import {
   liveExplanation,
   liveLeaderboard,
   liveRightAnswer,
+  liveMissedItems,
   liveQuestions,
   ok,
   percentOf,
@@ -99,6 +100,11 @@ export interface LiveView {
       readonly points: number;
       readonly scored: boolean;
     } | null;
+    /**
+     * Once a live game has ended: the game items the player missed, to practise them (empty when
+     * all were right). Null during the game, in self-paced sessions, and for modes without practice.
+     */
+    readonly missed: readonly number[] | null;
   } | null;
   /** Self-paced sessions, for the host: each player's plays and best score so far. */
   readonly selfPaced:
@@ -231,6 +237,17 @@ export class GetLiveView {
                       points: lastAnswer.points,
                       scored: lastAnswer.scored,
                     },
+              missed:
+                session.kind === 'live' && session.status === 'ended'
+                  ? liveMissedItems(
+                      game,
+                      session.mode,
+                      session.seed,
+                      Math.min(session.current + 1, session.questionCount),
+                      yourAnswers,
+                      this.deps.gameModes,
+                    )
+                  : null,
             },
       selfPaced:
         isHost && session.kind === 'self_paced'

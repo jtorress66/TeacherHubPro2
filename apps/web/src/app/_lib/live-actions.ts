@@ -8,6 +8,12 @@ import { isLocale, type Locale } from '@thp/i18n';
 import { callerAddress, throttle } from './limits.ts';
 import type { SubmittedValues } from '../../server/form-values.ts';
 import { getAppContainer } from '../../container.ts';
+import {
+  practiceOf,
+  roundFinishInput,
+  roundStartInput,
+  withoutPractice,
+} from '../../server/round-input.ts';
 import { messageFor, rejectedForm } from '../../server/error-messages.ts';
 import { requireUser } from './auth.ts';
 
@@ -102,14 +108,8 @@ export type SelfPacedRoundReply =
 export type SelfPacedFinishReply =
   { readonly ok: true; readonly result: RoundResult } | { readonly ok: false };
 
-const roundInput = z.object({ gameId: z.string().min(1), mode: z.string().optional() });
-const finishInput = z.object({
-  gameId: z.string().min(1),
-  mode: z.string().min(1),
-  seed: z.number(),
-  answers: z.unknown(),
-  durationMs: z.number(),
-});
+const roundInput = roundStartInput;
+const finishInput = roundFinishInput;
 
 async function actorOf(ticket: string) {
   const actor = await getAppContainer().verifyLiveTicket.execute({ ticket });
@@ -128,6 +128,7 @@ export async function startSelfPacedRoundAction(
   const round = await getAppContainer().startSelfPacedRound.execute({
     actor,
     ...(mode === undefined ? {} : { mode }),
+    ...practiceOf(parsed.data),
   });
   return round.ok ? { ok: true, round: round.value } : { ok: false };
 }
@@ -139,6 +140,40 @@ export async function finishSelfPacedRoundAction(
   const parsed = finishInput.safeParse(input);
   const actor = parsed.success ? await actorOf(ticket) : null;
   if (!parsed.success || actor === null) return { ok: false };
-  const result = await getAppContainer().finishSelfPacedRound.execute({ actor, ...parsed.data });
+  const result = await getAppContainer().finishSelfPacedRound.execute({
+    actor,
+    ...withoutPractice(parsed.data),
+    ...practiceOf(parsed.data),
+  });
+  return result.ok ? { ok: true, result: result.value } : { ok: false };
+}
+
+/** After a live game: a practice round of what the ticket's player missed. Never saved. */
+export async function startLivePracticeAction(
+  ticket: string,
+  input: z.input<typeof roundInput>,
+): Promise<SelfPacedRoundReply> {
+  const parsed = roundInput.safeParse(input);
+  const actor = parsed.success ? await actorOf(ticket) : null;
+  if (!parsed.success || actor === null || parsed.data.practice === undefined) return { ok: false };
+  const round = await getAppContainer().startLivePractice.execute({
+    actor,
+    practice: parsed.data.practice,
+  });
+  return round.ok ? { ok: true, round: round.value } : { ok: false };
+}
+
+export async function finishLivePracticeAction(
+  ticket: string,
+  input: z.input<typeof finishInput>,
+): Promise<SelfPacedFinishReply> {
+  const parsed = finishInput.safeParse(input);
+  const actor = parsed.success ? await actorOf(ticket) : null;
+  if (!parsed.success || actor === null || parsed.data.practice === undefined) return { ok: false };
+  const result = await getAppContainer().finishLivePractice.execute({
+    actor,
+    ...withoutPractice(parsed.data),
+    practice: parsed.data.practice,
+  });
   return result.ok ? { ok: true, result: result.value } : { ok: false };
 }

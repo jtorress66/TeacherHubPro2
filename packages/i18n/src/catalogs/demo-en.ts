@@ -255,6 +255,11 @@ export const demoEn = {
         text: 'After a round, students see the questions they missed with the right answer and a short explanation of why.',
         alt: 'A student’s review after a game, with the right answers and explanations.',
       },
+      practiseMistakes: {
+        title: 'Practise only what was missed',
+        text: 'After a round, students tap “Practise what I missed” to replay just those questions, again until all are right. Practice never changes a grade or score. It works after live games too.',
+        alt: 'A student’s practice round with only the questions they missed.',
+      },
       aiExplanations: {
         title: 'Explanations written for you',
         text: 'One click asks the AI to write a short “why” for every card that has none. You read and edit them before saving.',

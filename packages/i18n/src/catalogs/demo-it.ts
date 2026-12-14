@@ -259,6 +259,11 @@ export const demoIt: DemoMessages = {
         text: 'Dopo un round, gli studenti rivedono le domande sbagliate con la risposta giusta e una breve spiegazione del perché.',
         alt: 'La revisione di uno studente dopo un gioco, con le risposte giuste e le spiegazioni.',
       },
+      practiseMistakes: {
+        title: 'Esercitarsi solo sugli errori',
+        text: 'Dopo un giro, lo studente tocca “Esercitati sugli errori” per rigiocare solo quelle domande, finché non le indovina tutte. La pratica non cambia mai un voto o un punteggio. Funziona anche dopo i giochi dal vivo.',
+        alt: 'Il giro di pratica di uno studente con solo le domande sbagliate.',
+      },
       aiExplanations: {
         title: 'Spiegazioni scritte per Lei',
         text: 'Con un clic chiede all’IA di scrivere un breve “perché” per ogni carta che non ne ha. Lei le legge e le modifica prima di salvare.',

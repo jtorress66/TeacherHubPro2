@@ -84,6 +84,16 @@ async function slideTo(student: Page, value: number) {
   await student.locator('.answer-input button[type="submit"]').click();
 }
 
+/** Answers each practice question right, in whatever order they come. */
+async function answerPractice(student: Page, t: T, count: number) {
+  for (let left = count; left > 0; left -= 1) {
+    const prompt = (await student.locator('.game-question h2').textContent()) ?? '';
+    if (prompt === 'Capital of Colombia?') await typeAnswer(student, t, 'Bogotá');
+    else if (prompt === 'Grito de Lares?') await slideTo(student, 1868);
+    else await student.getByRole('button', { name: 'Jupiter', exact: true }).click();
+  }
+}
+
 /** Taps the answer with this option text on the question shown. */
 async function answer(student: Page, option: string) {
   await student.getByRole('button', { name: new RegExp(`: ${option}$`, 'u') }).click();
@@ -266,6 +276,19 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       t('live.typedWrong'),
     );
     await expect(page.getByRole('main').getByText(/\b(?:Ana|Ben)\b/u)).toHaveCount(0);
+
+    // After the game: Ben practises the three he missed on his phone; Ana got all right.
+    await expect(
+      ana.getByRole('button', { name: t('gamePlay.practiseMissed', { count: 3 }) }),
+    ).toHaveCount(0);
+    await ben.getByRole('button', { name: t('gamePlay.practiseMissed', { count: 3 }) }).click();
+    await expect(ben.getByText(t('gamePlay.practiceNote'))).toBeVisible();
+    await answerPractice(ben, t, 3);
+    await expect(
+      ben.getByText(t('gamePlay.result', { score: 3, total: 3, percent: 100 })),
+    ).toBeVisible();
+    await expect(ben.getByText(t('gamePlay.practiceAllRight'))).toBeVisible();
+    await expect(ben.getByRole('button', { name: t('gamePlay.playAgain') })).toHaveCount(0);
     for (const student of [ana, ben]) await student.context().close();
   });
 }
@@ -291,6 +314,43 @@ test('a self-paced round with typed, slider and poll questions is scored without
   await expect(
     ana.getByText(t('gamePlay.result', { score: 3, total: 3, percent: 100 })),
   ).toBeVisible();
+  await ana.context().close();
+});
+
+test('a student practises only what they missed, again until all are right; practice does not count', async ({
+  page,
+  browser,
+}) => {
+  const t = createTranslator('en');
+  await signUp(page, 'en');
+  await classWithStudents(page, 'en');
+  await createQuiz(page, 'en', 'Planets practice', mixed);
+  const pin = await startSession(page, t, 'en', 'self_paced');
+  const ana = await joinAs(browser, 'en', pin, 'Ana');
+  // Everything right but the largest planet.
+  for (let left = 4; left > 0; left -= 1) {
+    const prompt = (await ana.locator('.game-question h2').textContent()) ?? '';
+    if (prompt === 'Capital of Colombia?') await typeAnswer(ana, t, 'Bogota');
+    else if (prompt === 'Grito de Lares?') await slideTo(ana, 1868);
+    else if (prompt === 'Favourite planet?') {
+      await ana.getByRole('button', { name: 'Saturn', exact: true }).click();
+    } else await ana.getByRole('button', { name: 'Mars', exact: true }).click();
+  }
+  await expect(
+    ana.getByText(t('gamePlay.result', { score: 2, total: 3, percent: 67 })),
+  ).toBeVisible();
+
+  // Practice has only that question; missed again, then right.
+  await ana.getByRole('button', { name: t('gamePlay.practiseMissed', { count: 1 }) }).click();
+  await expect(ana.getByText(t('gamePlay.practiceNote'))).toBeVisible();
+  await expect(ana.locator('.game-question h2')).toHaveText('Largest planet?');
+  await ana.getByRole('button', { name: 'Mars', exact: true }).click();
+  await ana.getByRole('button', { name: t('gamePlay.practiseStillMissed', { count: 1 }) }).click();
+  await ana.getByRole('button', { name: 'Jupiter', exact: true }).click();
+  await expect(ana.getByText(t('gamePlay.practiceAllRight'))).toBeVisible();
+
+  // The host's table still shows one play at 67%: practice never counts.
+  await expect(page.getByRole('row').filter({ hasText: 'Ana' })).toContainText('67');
   await ana.context().close();
 });
 

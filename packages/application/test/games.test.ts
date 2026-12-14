@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ClassId, Game, JobId, StudentId } from '@thp/domain';
+import type { ClassId, Game, JobId, RoundView, StudentId } from '@thp/domain';
 import { aUser, FakeGameWriter, sampleGameContent } from '@thp/testing';
 import {
   ConfirmGameGrades,
@@ -433,7 +433,9 @@ describe('Games: the review after a round', () => {
       true,
     );
 
-    const first = valueOf(await new SaveGameGrading(world).execute({ ...grading, method: 'first' }));
+    const first = valueOf(
+      await new SaveGameGrading(world).execute({ ...grading, method: 'first' }),
+    );
     expect((await play(world, s.anaToken, first, 0)).review).toContainEqual(
       expect.objectContaining({ explanation: jupiter }),
     );
@@ -465,6 +467,190 @@ describe('Games: the review after a round', () => {
       }),
     );
     expect(result.review).toContainEqual(expect.objectContaining({ explanation: jupiter }));
+  });
+});
+
+describe('Games: practising missed items', () => {
+  const questionsOf = (round: { view: RoundView }) =>
+    'questions' in round.view ? round.view.questions : [];
+
+  /** Starts a practice round of these game items from the student's link. */
+  const practise = async (world: World, token: string, game: Game, items: readonly number[]) =>
+    valueOf(await new StartGameRound(world).execute({ token, gameId: game.id, practice: items }));
+
+  it('a finished round names the missed items, and a practice round has only those', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const result = await play(world, s.anaToken, s.game, 1);
+    expect(result.missed).toHaveLength(3);
+    const round = await practise(world, s.anaToken, s.game, result.missed ?? []);
+    expect(round.practice).toEqual(result.missed);
+    expect(round.modes).toEqual([round.mode]);
+    expect(round.view).toMatchObject({ mode: 'quiz' });
+    expect(questionsOf(round)).toHaveLength(3);
+  });
+
+  it('scores a practice round without saving it, and names what is still missed', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const missed = (await play(world, s.anaToken, s.game, 1)).missed ?? [];
+    const playsBefore = await world.gamePlays.listByGame(s.actor.schoolId, s.game.id);
+    const round = await practise(world, s.anaToken, s.game, missed);
+    const mode = world.gameModes.get(round.mode);
+    const focused = mode?.focus(s.game.content, missed);
+    if (mode === null || focused === null || focused === undefined) throw new Error('no practice');
+    const perfect = mode.solve(focused, round.seed) as number[];
+    const finish = (answers: unknown) =>
+      new FinishGameRound(world).execute({
+        token: s.anaToken,
+        gameId: s.game.id,
+        mode: round.mode,
+        seed: round.seed,
+        answers,
+        durationMs: 1000,
+        practice: missed,
+      });
+    const allRight = valueOf(await finish(perfect));
+    expect(allRight).toMatchObject({ score: 3, total: 3, missed: [] });
+    const oneWrong = valueOf(await finish(perfect.map((a, i) => (i === 0 ? -1 : a))));
+    expect(oneWrong.missed).toHaveLength(1);
+    expect(missed).toContain(oneWrong.missed?.[0]);
+    expect(await world.gamePlays.listByGame(s.actor.schoolId, s.game.id)).toEqual(playsBefore);
+  });
+
+  it('practises time attack as a calm quiz, and refuses a mode without practice', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const timed = valueOf(
+      await new CreateGame(world).execute({
+        actor: s.actor,
+        title: 'Planets against the clock',
+        mode: 'time_attack',
+        content: sampleGameContent.questions,
+        classId: s.cls.id,
+      }),
+    );
+    const round = valueOf(
+      await new StartGameRound(world).execute({
+        token: s.anaToken,
+        gameId: timed.id,
+        practice: [0, 1],
+      }),
+    );
+    expect(round.mode).toBe('quiz');
+    // After a full time-attack round the player names its mode; practice still plays as a quiz.
+    expect(
+      await new StartGameRound(world).execute({
+        token: s.anaToken,
+        gameId: timed.id,
+        mode: 'time_attack',
+        practice: [0],
+      }),
+    ).toMatchObject({ ok: true, value: { mode: 'quiz' } });
+    // Practising again names the practice round's own mode.
+    const again = await new StartGameRound(world).execute({
+      token: s.anaToken,
+      gameId: timed.id,
+      mode: 'quiz',
+      practice: [1],
+    });
+    expect(again).toMatchObject({ ok: true, value: { mode: 'quiz', practice: [1] } });
+    expect(
+      await new StartGameRound(world).execute({
+        token: s.anaToken,
+        gameId: timed.id,
+        mode: 'quiz',
+      }),
+    ).toEqual({ ok: false, error: { field: 'mode', code: 'not_allowed' } });
+    expect(
+      await new StartGameRound(world).execute({
+        token: s.anaToken,
+        gameId: s.game.id,
+        practice: [9],
+      }),
+    ).toEqual({ ok: false, error: { field: 'practice', code: 'invalid_format' } });
+  });
+
+  it('keeps answers hidden in practice when the grade keeps the best try', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const best = valueOf(
+      await new SaveGameGrading(world).execute({
+        actor: s.actor,
+        gameId: s.game.id,
+        countAsGrade: true,
+        method: 'best',
+        points: 10,
+        categoryId: s.category('Tareas'),
+      }),
+    );
+    const round = await practise(world, s.anaToken, best, [0, 1]);
+    const result = valueOf(
+      await new FinishGameRound(world).execute({
+        token: s.anaToken,
+        gameId: best.id,
+        mode: round.mode,
+        seed: round.seed,
+        answers: [],
+        durationMs: 1,
+        practice: [0, 1],
+      }),
+    );
+    expect(result.review).toHaveLength(2);
+    expect(result.review.every((item) => item.right === null)).toBe(true);
+  });
+
+  it('a teacher’s preview can practise too', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const round = valueOf(
+      await new StartPreviewRound(world).execute({
+        actor: s.actor,
+        gameId: s.game.id,
+        practice: [2],
+      }),
+    );
+    expect(questionsOf(round)).toHaveLength(1);
+    const result = valueOf(
+      await new FinishPreviewRound(world).execute({
+        actor: s.actor,
+        gameId: s.game.id,
+        mode: round.mode,
+        seed: round.seed,
+        answers: [],
+        practice: [2],
+      }),
+    );
+    expect(result).toMatchObject({ total: 1, missed: [2] });
+  });
+
+  it('a mode where one mistake is not one item offers no practice', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const pairs = valueOf(
+      await new CreateGame(world).execute({
+        actor: s.actor,
+        title: 'Space words',
+        mode: 'memory',
+        content: sampleGameContent.pairs,
+        classId: s.cls.id,
+      }),
+    );
+    const round = valueOf(
+      await new StartGameRound(world).execute({ token: s.anaToken, gameId: pairs.id }),
+    );
+    const result = valueOf(
+      await new FinishGameRound(world).execute({
+        token: s.anaToken,
+        gameId: pairs.id,
+        mode: round.mode,
+        seed: round.seed,
+        answers: [],
+        durationMs: 1,
+      }),
+    );
+    expect(result.missed).toBeNull();
+    expect(round.practice).toBeNull();
   });
 });
 

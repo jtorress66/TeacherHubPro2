@@ -1,6 +1,6 @@
 import type { GamePicture } from '../game-picture.ts';
 import { defineMode, explanationsOf, listOf, scored } from '../game-mode.ts';
-import { shuffle } from '../random.ts';
+import { shuffledWithOrder } from '../random.ts';
 
 export interface TrueFalseView {
   readonly mode: 'true_false';
@@ -13,14 +13,20 @@ export interface TrueFalseView {
 export const trueFalseMode = defineMode({
   id: 'true_false',
   kind: 'statements',
+  practises: true,
   prepare(content, random) {
-    const items = shuffle(content.items, random);
+    const { order, items } = shuffledWithOrder(content.items, random);
     const view: TrueFalseView = {
       mode: 'true_false',
       statements: items.map((i) => i.statement),
       pictures: items.map((i) => i.picture ?? null),
     };
-    return { view, key: items.map((item) => item.isTrue), explanations: explanationsOf(items) };
+    return {
+      view,
+      key: items.map((item) => item.isTrue),
+      explanations: explanationsOf(items),
+      order,
+    };
   },
   solve: (key) => key,
   score(key, answers) {

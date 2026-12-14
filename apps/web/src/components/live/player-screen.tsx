@@ -5,7 +5,9 @@ import type { LiveQuestion, LiveStyle } from '@thp/domain';
 import type { GameRound, LiveView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
+  finishLivePracticeAction,
   finishSelfPacedRoundAction,
+  startLivePracticeAction,
   startSelfPacedRoundAction,
 } from '../../app/_lib/live-actions.ts';
 import { GamePlayer } from '../game-player.tsx';
@@ -43,6 +45,51 @@ function SelfPaced(props: {
         return reply;
       }}
     />
+  );
+}
+
+/** After a live game: practise the questions missed on the phone, calmly; nothing is saved. */
+function LivePractice(props: {
+  readonly locale: Locale;
+  readonly ticket: string;
+  readonly missed: readonly number[] | null;
+}) {
+  const t = createTranslator(props.locale);
+  const [round, setRound] = useState<GameRound | null>(null);
+  const [busy, setBusy] = useState(false);
+  const { missed } = props;
+  if (missed === null || missed.length === 0) return null;
+  if (round !== null) {
+    return (
+      <GamePlayer
+        locale={props.locale}
+        initial={round}
+        preview={false}
+        fullRounds={false}
+        pictures={{ ticket: props.ticket }}
+        start={startLivePracticeAction.bind(null, props.ticket)}
+        finish={finishLivePracticeAction.bind(null, props.ticket)}
+      />
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="button large"
+      disabled={busy}
+      onClick={() => {
+        setBusy(true);
+        void startLivePracticeAction(props.ticket, {
+          gameId: 'live',
+          practice: [...missed],
+        }).then((reply) => {
+          setBusy(false);
+          if (reply.ok) setRound(reply.round);
+        });
+      }}
+    >
+      {t('gamePlay.practiseMissed', { count: missed.length })}
+    </button>
   );
 }
 
@@ -215,6 +262,11 @@ export function PlayerScreen(props: {
             {t('play.ended')}
           </p>
           {view.kind === 'live' ? <Standing view={view} locale={props.locale} /> : null}
+          <LivePractice
+            locale={props.locale}
+            ticket={props.ticket}
+            missed={view.you?.missed ?? null}
+          />
         </>
       ) : null}
     </div>

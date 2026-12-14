@@ -21,7 +21,7 @@ import {
   type SliderQuestion,
   type TypedQuestion,
 } from '../question-types.ts';
-import { shuffle, type Random } from '../random.ts';
+import { shuffle, shuffledWithOrder, type Random } from '../random.ts';
 
 interface Shown {
   readonly prompt: string;
@@ -164,7 +164,7 @@ function questionRound(
   content: ContentOf<'questions'>,
   random: Random,
 ): PreparedRound<readonly ShownQuestion[], readonly QuestionKey[]> {
-  const items = shuffle(content.items, random);
+  const { order, items } = shuffledWithOrder(content.items, random);
   const shown = items.map((item) => {
     const { shown: question, key } = roundOf(questionTypeOf(item)).show(item, random);
     return {
@@ -176,6 +176,7 @@ function questionRound(
     view: shown.map((s) => s.question),
     key: shown.map((s) => s.key),
     explanations: explanationsOf(items),
+    order,
   };
 }
 
@@ -225,6 +226,7 @@ const countQuestions = (key: readonly QuestionKey[]) => key.map((k) => roundOf(k
 export const quizMode = defineMode({
   id: 'quiz',
   kind: 'questions',
+  practises: true,
   prepare(content, random) {
     const round = questionRound(content, random);
     const view: QuizView = { mode: 'quiz', questions: round.view };
@@ -241,6 +243,7 @@ export const quizMode = defineMode({
 export const timeAttackMode = defineMode({
   id: 'time_attack',
   kind: 'questions',
+  practises: true,
   prepare(content, random) {
     const round = questionRound(content, random);
     const view: TimeAttackView = {

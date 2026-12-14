@@ -1,7 +1,7 @@
 import { blank } from '../content.ts';
 import type { GamePicture } from '../game-picture.ts';
 import { defineMode, explanationsOf, listOf, sameAnswer, scored, typedAt } from '../game-mode.ts';
-import { shuffle } from '../random.ts';
+import { shuffle, shuffledWithOrder } from '../random.ts';
 
 export interface ShownSentence {
   readonly before: string;
@@ -20,8 +20,9 @@ export interface FillBlanksView {
 export const fillBlanksMode = defineMode({
   id: 'fill_blanks',
   kind: 'sentences',
+  practises: true,
   prepare(content, random) {
-    const items = shuffle(content.items, random);
+    const { order, items } = shuffledWithOrder(content.items, random);
     const view: FillBlanksView = {
       mode: 'fill_blanks',
       sentences: items.map((item) => {
@@ -35,7 +36,12 @@ export const fillBlanksMode = defineMode({
         random,
       ),
     };
-    return { view, key: items.map((item) => item.answer), explanations: explanationsOf(items) };
+    return {
+      view,
+      key: items.map((item) => item.answer),
+      explanations: explanationsOf(items),
+      order,
+    };
   },
   solve: (key) => key,
   score(key, answers) {

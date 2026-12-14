@@ -36,6 +36,7 @@ import {
   roundOf,
   scoreOf,
   type GameRound,
+  type PracticeInput,
   type RoundResult,
 } from '../games/play.ts';
 import type { LiveActor } from './live-tickets.ts';
@@ -256,13 +257,13 @@ async function selfPaced(deps: PlayDeps, actor: LiveActor) {
 export class StartSelfPacedRound {
   constructor(private readonly deps: SelfPacedDeps) {}
 
-  async execute(input: {
-    readonly actor: LiveActor;
-    readonly mode?: string;
-  }): Promise<Result<GameRound, UseCaseError>> {
+  async execute(
+    input: PracticeInput & { readonly actor: LiveActor; readonly mode?: string },
+  ): Promise<Result<GameRound, UseCaseError>> {
     const found = await selfPaced(this.deps, input.actor);
     if (!found.ok) return found;
-    return roundOf(found.value.game, this.deps.gameModes, input.mode, this.deps.seeds.next());
+    const seed = this.deps.seeds.next();
+    return roundOf(found.value.game, this.deps.gameModes, input.mode, seed, input.practice);
   }
 }
 
@@ -275,18 +276,16 @@ export class FinishSelfPacedRound {
     },
   ) {}
 
-  async execute(input: {
-    readonly actor: LiveActor;
-    readonly mode: string;
-    readonly seed: number;
-    readonly answers: unknown;
-    readonly durationMs: number;
-  }): Promise<Result<RoundResult, UseCaseError>> {
+  async execute(
+    input: RoundAnswers & { readonly actor: LiveActor; readonly durationMs: number },
+  ): Promise<Result<RoundResult, UseCaseError>> {
     const found = await selfPaced(this.deps, input.actor);
     if (!found.ok) return found;
     const { session, game, player } = found.value;
     const scored = scoreOf(game, this.deps.gameModes, { ...input, gameId: game.id });
     if (!scored.ok) return scored;
+    // Practice never counts: no play, no best score on the host's table.
+    if (input.practice !== undefined) return ok(scored.value.score);
     const play = createGamePlay({
       id: this.deps.ids.next() as GamePlayId,
       schoolId: session.schoolId,
@@ -303,5 +302,53 @@ export class FinishSelfPacedRound {
     if (!play.ok) return play;
     await this.deps.gamePlays.save(play.value);
     return ok(scored.value.score);
+  }
+}
+
+/** A round's answers as the player sends them back, with the items it practised (if any). */
+interface RoundAnswers extends PracticeInput {
+  readonly mode: string;
+  readonly seed: number;
+  readonly answers: unknown;
+}
+
+/** A player of a live game that has ended, with the game, to practise what they missed. */
+async function endedLive(deps: PlayDeps, actor: LiveActor) {
+  if (actor.role !== 'player') return fail('forbidden');
+  const session = await sessionOf(deps, actor);
+  if (!session.ok) return session;
+  if (session.value.kind !== 'live' || session.value.status !== 'ended') return outOfOrder();
+  const game = await gameOf(deps, session.value);
+  return game.ok ? ok({ session: session.value, game: game.value }) : game;
+}
+
+/** After a live game: a calm round of only the items the player chose to practise. */
+export class StartLivePractice {
+  constructor(private readonly deps: SelfPacedDeps) {}
+
+  async execute(input: {
+    readonly actor: LiveActor;
+    readonly practice: readonly number[];
+  }): Promise<Result<GameRound, UseCaseError>> {
+    const found = await endedLive(this.deps, input.actor);
+    if (!found.ok) return found;
+    const { session, game } = found.value;
+    const seed = this.deps.seeds.next();
+    return roundOf(game, this.deps.gameModes, session.mode, seed, input.practice);
+  }
+}
+
+/** Scores a practice round after a live game. Never saved: the game's scores stay as played. */
+export class FinishLivePractice {
+  constructor(private readonly deps: PlayDeps) {}
+
+  async execute(
+    input: RoundAnswers & { readonly actor: LiveActor; readonly practice: readonly number[] },
+  ): Promise<Result<RoundResult, UseCaseError>> {
+    const found = await endedLive(this.deps, input.actor);
+    if (!found.ok) return found;
+    const { game } = found.value;
+    const scored = scoreOf(game, this.deps.gameModes, { ...input, gameId: game.id });
+    return scored.ok ? ok(scored.value.score) : scored;
   }
 }

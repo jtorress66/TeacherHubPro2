@@ -220,3 +220,28 @@ export function liveExplanation(
 ): string | null {
   return reviewOf(game, modeId, seed, modes)?.items[question]?.explanation ?? null;
 }
+
+/**
+ * The game items a player can practise after a live game: those asked (the first `asked`
+ * questions) and not answered right, smallest first; polls are never missed. Null when the mode
+ * has no practice.
+ */
+export function liveMissedItems(
+  game: Game,
+  modeId: string,
+  seed: number,
+  asked: number,
+  answers: readonly { readonly question: number; readonly correct: boolean }[],
+  modes: GameModeRegistry,
+): number[] | null {
+  const round = liveRound(game, modeId, modes);
+  const order = round?.mode.order(game.content, seed) ?? null;
+  if (round === null || order === null) return null;
+  const counts = round.mode.counts(game.content, seed);
+  const right = new Set(answers.filter((a) => a.correct).map((a) => a.question));
+  return order
+    .flatMap((item, place) =>
+      place < asked && counts[place] !== false && !right.has(place) ? [item] : [],
+    )
+    .sort((a, b) => a - b);
+}

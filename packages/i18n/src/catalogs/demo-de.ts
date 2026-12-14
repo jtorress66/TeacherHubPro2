@@ -260,6 +260,11 @@ export const demoDe: DemoMessages = {
         text: 'Nach einer Runde sehen die Schüler die verpassten Fragen mit der richtigen Antwort und einer kurzen Erklärung, warum sie stimmt.',
         alt: 'Der Rückblick eines Schülers nach einem Spiel, mit den richtigen Antworten und Erklärungen.',
       },
+      practiseMistakes: {
+        title: 'Nur die Fehler üben',
+        text: 'Nach einer Runde tippen Schüler auf „Meine Fehler üben“ und spielen nur diese Fragen erneut, bis alles stimmt. Üben ändert nie eine Note oder Punktzahl. Das geht auch nach Live-Spielen.',
+        alt: 'Die Übungsrunde eines Schülers nur mit den falsch beantworteten Fragen.',
+      },
       aiExplanations: {
         title: 'Erklärungen, für Sie geschrieben',
         text: 'Ein Klick, und die KI schreibt ein kurzes „Warum“ für jede Karte, die noch keines hat. Sie lesen und bearbeiten alles vor dem Speichern.',
