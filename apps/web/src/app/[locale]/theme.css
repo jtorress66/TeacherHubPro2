@@ -2955,3 +2955,32 @@ html:has(.m-chat) {
   margin: 0 0 0.5rem;
   font-size: 1.1rem;
 }
+
+/* Typed and slider answers, on a phone in a live game and in the self-paced player. */
+.answer-input {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 32rem;
+}
+
+.answer-input label {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.answer-input input[type='text'] {
+  min-height: 3rem;
+  font-size: 1.25rem;
+}
+
+.answer-input input[type='range'] {
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: var(--accent);
+}
+
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}

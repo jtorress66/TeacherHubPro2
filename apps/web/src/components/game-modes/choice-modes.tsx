@@ -2,23 +2,52 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  optionsOf,
   type GamePicture,
+  type ShownQuestion,
   type QuizView,
   type TimeAttackView,
   type TrueFalseView,
 } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { GamePictureImage } from '../game-picture.tsx';
+import { SliderAnswerForm, TypedAnswerForm } from '../answer-inputs.tsx';
 import type { RendererProps } from './renderer.ts';
 
-/** One question at a time; each click answers and moves on. */
+/** How a question is answered: by tapping a choice, typing, or moving a slider. */
+type AnswerControl =
+  | { readonly kind: 'choices'; readonly choices: readonly { label: string; value: unknown }[] }
+  | { readonly kind: 'typed' }
+  | { readonly kind: 'slider'; readonly min: number; readonly max: number; readonly step: number };
+
+const tapOptions = (options: readonly string[]): AnswerControl => ({
+  kind: 'choices',
+  choices: options.map((label, value) => ({ label, value })),
+});
+
+/** The control for each quiz question type. A new type is a new entry. */
+const controls: {
+  readonly [T in NonNullable<ShownQuestion['type']>]: (
+    q: Extract<ShownQuestion, { type?: T }>,
+  ) => AnswerControl;
+} = {
+  choice: (q) => tapOptions(q.options),
+  poll: (q) => tapOptions(q.options),
+  typed: () => ({ kind: 'typed' }),
+  slider: (q) => ({ kind: 'slider', min: q.min, max: q.max, step: q.step }),
+};
+
+const controlOf = (q: ShownQuestion | undefined): AnswerControl =>
+  q === undefined
+    ? tapOptions([])
+    : (controls[q.type ?? 'choice'] as (q: ShownQuestion) => AnswerControl)(q);
+
+/** One question at a time; each answer moves on. */
 function OneAtATime(props: {
   readonly total: number;
   readonly locale: RendererProps<QuizView>['locale'];
   readonly prompt: (index: number) => string;
   readonly picture: (index: number) => GamePicture | null | undefined;
-  readonly choices: (index: number) => readonly { label: string; value: unknown }[];
+  readonly control: (index: number) => AnswerControl;
   readonly onDone: (answers: unknown[]) => void;
   /** Called with the answers so far after each one. */
   readonly onAnswer?: (answers: unknown[]) => void;
@@ -27,28 +56,40 @@ function OneAtATime(props: {
   const [index, setIndex] = useState(0);
   const answers = useRef<unknown[]>([]);
   if (index >= props.total) return null;
+  const answer = (value: unknown) => {
+    answers.current = [...answers.current, value];
+    props.onAnswer?.(answers.current);
+    if (index + 1 === props.total) props.onDone(answers.current);
+    else setIndex(index + 1);
+  };
+  const control = props.control(index);
   return (
     <div className="stack game-question">
       <p className="muted small">{t('gamePlay.progress', { n: index + 1, total: props.total })}</p>
       <h2>{props.prompt(index)}</h2>
       <GamePictureImage picture={props.picture(index)} />
-      <div className="button-row">
-        {props.choices(index).map((choice) => (
-          <button
-            key={choice.label}
-            type="button"
-            className="button secondary"
-            onClick={() => {
-              answers.current = [...answers.current, choice.value];
-              props.onAnswer?.(answers.current);
-              if (index + 1 === props.total) props.onDone(answers.current);
-              else setIndex(index + 1);
-            }}
-          >
-            {choice.label}
-          </button>
-        ))}
-      </div>
+      {control.kind === 'typed' ? (
+        <TypedAnswerForm key={index} locale={props.locale} onSend={answer} />
+      ) : null}
+      {control.kind === 'slider' ? (
+        <SliderAnswerForm key={index} locale={props.locale} {...control} onSend={answer} />
+      ) : null}
+      {control.kind === 'choices' ? (
+        <div className="button-row">
+          {control.choices.map((choice) => (
+            <button
+              key={choice.label}
+              type="button"
+              className="button secondary"
+              onClick={() => {
+                answer(choice.value);
+              }}
+            >
+              {choice.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -60,7 +101,7 @@ export function QuizRound({ view, locale, onDone }: RendererProps<QuizView>) {
       total={view.questions.length}
       prompt={(i) => view.questions[i]?.prompt ?? ''}
       picture={(i) => view.questions[i]?.picture}
-      choices={(i) => optionsOf(view.questions[i] ?? {}).map((label, value) => ({ label, value }))}
+      control={(i) => controlOf(view.questions[i])}
       onDone={onDone}
     />
   );
@@ -98,9 +139,7 @@ export function TimeAttackRound({ view, locale, onDone }: RendererProps<TimeAtta
         total={view.questions.length}
         prompt={(i) => view.questions[i]?.prompt ?? ''}
         picture={(i) => view.questions[i]?.picture}
-        choices={(i) =>
-          optionsOf(view.questions[i] ?? {}).map((label, value) => ({ label, value }))
-        }
+        control={(i) => controlOf(view.questions[i])}
         onDone={finish}
         onAnswer={(given) => {
           answers.current = given;
@@ -118,10 +157,13 @@ export function TrueFalseRound({ view, locale, onDone }: RendererProps<TrueFalse
       total={view.statements.length}
       prompt={(i) => view.statements[i] ?? ''}
       picture={(i) => view.pictures[i]}
-      choices={() => [
-        { label: t('gamePlay.true'), value: true },
-        { label: t('gamePlay.false'), value: false },
-      ]}
+      control={() => ({
+        kind: 'choices',
+        choices: [
+          { label: t('gamePlay.true'), value: true },
+          { label: t('gamePlay.false'), value: false },
+        ],
+      })}
       onDone={onDone}
     />
   );

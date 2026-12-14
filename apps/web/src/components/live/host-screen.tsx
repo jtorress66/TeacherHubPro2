@@ -2,7 +2,8 @@
 
 import type { LiveView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { AnswerOptions, optionLabel } from './answer-options.tsx';
+import { AnswerOptions } from './answer-options.tsx';
+import { markedChoice, RevealDetails } from './reveal-details.tsx';
 import { RevealExplanation } from './reveal-explanation.tsx';
 import { useCountdown, useLiveSocket } from './use-live-socket.ts';
 import { TableScroll } from '../table-scroll.tsx';
@@ -30,6 +31,8 @@ export function HostScreen(props: {
   readonly realtimeUrl: string;
   readonly ticket: string;
   readonly joinUrl: string;
+  /** The page of what students typed, opened once the game is over. */
+  readonly typedUrl: string;
 }) {
   const t = createTranslator(props.locale);
   const { view, receivedAt, state, error, send } = useLiveSocket(props.realtimeUrl, props.ticket);
@@ -161,16 +164,12 @@ export function HostScreen(props: {
           <AnswerOptions
             locale={props.locale}
             question={view.question}
-            correct={view.reveal?.correctChoice ?? null}
+            correct={markedChoice(view.reveal)}
             counts={view.reveal?.stats.distribution ?? null}
           />
           {view.reveal ? (
             <>
-              <p role="status" className="notice">
-                {t('live.correctAnswer', {
-                  answer: optionLabel(view.question, view.reveal.correctChoice, props.locale),
-                })}
-              </p>
+              <RevealDetails locale={props.locale} question={view.question} reveal={view.reveal} />
               <RevealExplanation locale={props.locale} explanation={view.reveal.explanation} />
               <TeamBoard view={view} locale={props.locale} />
               <h3>{t('live.leaderboard')}</h3>
@@ -200,6 +199,11 @@ export function HostScreen(props: {
           <TeamBoard view={view} locale={props.locale} />
           <h3>{t('live.leaderboard')}</h3>
           <Leaderboard view={view} locale={props.locale} />
+          <p>
+            <a className="button secondary" href={props.typedUrl}>
+              {t('live.seeTyped')}
+            </a>
+          </p>
         </>
       ) : null}
     </div>

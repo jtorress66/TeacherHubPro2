@@ -9,9 +9,15 @@ import {
   type GroupItem,
   type ItemOf,
   type PairItem,
+  maxAcceptedAnswers,
   optionsOf,
+  questionTypeOf,
+  rightAnswerText,
   type ChoiceQuestion,
+  type GameQuestionType,
+  type PollQuestion,
   type QuestionItem,
+  type TypedQuestion,
   type SentenceItem,
   type StatementItem,
 } from '@thp/domain';
@@ -83,6 +89,72 @@ export function removeOption(item: ChoiceQuestion, index: number): ChoiceQuestio
   const answer = index === item.answer ? 0 : index < item.answer ? item.answer - 1 : item.answer;
   return { ...item, options, answer };
 }
+
+/** What every question keeps when its type changes: the prompt and the card's extras. */
+function sharedOf(item: QuestionItem) {
+  const { prompt, picture, explanation, standards } = item;
+  return {
+    prompt,
+    ...(picture === undefined ? {} : { picture }),
+    ...(explanation === undefined ? {} : { explanation }),
+    ...(standards === undefined ? {} : { standards }),
+  };
+}
+
+/** How a question becomes each type, keeping what it can. A new type is a new entry. */
+const toType: Readonly<Record<GameQuestionType, (item: QuestionItem) => QuestionItem>> = {
+  choice: (item) => {
+    const options = optionsOf(item);
+    return {
+      ...sharedOf(item),
+      options: options.length >= minOptions ? options : ['', ''],
+      answer: 0,
+    };
+  },
+  // The right option becomes the accepted answer; a poll has none, so it starts blank.
+  typed: (item) => ({ type: 'typed', ...sharedOf(item), accepted: [rightAnswerText(item) ?? ''] }),
+  slider: (item) => ({
+    type: 'slider',
+    ...sharedOf(item),
+    min: 0,
+    max: 10,
+    step: 1,
+    answer: 5,
+    margin: 0,
+  }),
+  poll: (item) => {
+    const options = optionsOf(item);
+    return {
+      type: 'poll',
+      ...sharedOf(item),
+      options: options.length >= minOptions ? options : ['', ''],
+    };
+  },
+};
+
+/** The question as another type; the same item when the type is unchanged. */
+export const withQuestionType = (item: QuestionItem, type: GameQuestionType): QuestionItem =>
+  questionTypeOf(item) === type ? item : toType[type](item);
+
+/** A typed question with one more empty accepted answer (up to the most allowed). */
+export const addAccepted = (item: TypedQuestion): TypedQuestion =>
+  item.accepted.length >= maxAcceptedAnswers ? item : { ...item, accepted: [...item.accepted, ''] };
+
+/** A typed question without one accepted answer, keeping at least one. */
+export const removeAccepted = (item: TypedQuestion, index: number): TypedQuestion =>
+  item.accepted.length <= 1
+    ? item
+    : { ...item, accepted: item.accepted.filter((_, i) => i !== index) };
+
+/** A poll with one more empty choice (up to the most allowed). */
+export const addPollOption = (item: PollQuestion): PollQuestion =>
+  item.options.length >= maxOptions ? item : { ...item, options: [...item.options, ''] };
+
+/** A poll without one choice, keeping at least two. */
+export const removePollOption = (item: PollQuestion, index: number): PollQuestion =>
+  item.options.length <= minOptions
+    ? item
+    : { ...item, options: item.options.filter((_, i) => i !== index) };
 
 /** A group with one more empty member, or without one (keeping at least two). */
 export const addMember = (item: GroupItem): GroupItem => ({

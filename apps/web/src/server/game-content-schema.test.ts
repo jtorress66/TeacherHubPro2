@@ -50,3 +50,34 @@ describe('parseContentJson', () => {
     expect(parseContentJson('steps', JSON.stringify(Array(100).fill('x')))).toBeNull();
   });
 });
+
+describe('typed, slider and poll questions from the builder', () => {
+  const items = [
+    { type: 'typed', prompt: 'Capital?', accepted: ['Bogotá'], explanation: 'Since 1538.' },
+    { type: 'slider', prompt: 'Year?', min: 1800, max: 1900, step: 1, answer: 1868, margin: 4 },
+    { type: 'poll', prompt: 'Favourite?', options: ['Mars', 'Saturn'] },
+    { prompt: 'Largest?', options: ['Mars', 'Jupiter'], answer: 1 },
+  ];
+
+  it('keeps each question’s type and its own fields', () => {
+    expect(parseContentJson('questions', JSON.stringify(items))).toEqual({
+      kind: 'questions',
+      items,
+    });
+  });
+
+  it('reads an emptied slider box (sent as null) as not a number, for the checks to report', () => {
+    const emptied = [{ ...items[1], max: null }];
+    const parsed = parseContentJson('questions', JSON.stringify(emptied));
+    expect(parsed?.items[0]).toMatchObject({ type: 'slider', max: Number.NaN });
+  });
+
+  it('refuses an unknown type or a typed question without its answers', () => {
+    expect(
+      parseContentJson('questions', JSON.stringify([{ type: 'essay', prompt: 'P' }])),
+    ).toBeNull();
+    expect(
+      parseContentJson('questions', JSON.stringify([{ type: 'typed', prompt: 'P' }])),
+    ).toBeNull();
+  });
+});

@@ -249,6 +249,11 @@ export const demoIt: DemoMessages = {
         text: 'Scriva le Sue domande o le faccia preparare all’IA, poi scelga tra undici modalità come Quiz, Contro il tempo, Abbinamenti, Memory e Cruciverba.',
         alt: 'L’editor dei giochi con le carte delle domande.',
       },
+      questionTypes: {
+        title: 'Domande da scrivere, cursore e sondaggio',
+        text: 'Oltre alla scelta multipla, gli studenti possono scrivere la risposta (accenti e maiuscole non contano), scegliere un numero su un cursore con punti se ci vanno vicino, o votare in un sondaggio che non dà punti. Dopo un gioco dal vivo vedi cosa hanno scritto, senza nomi.',
+        alt: 'Una scheda domanda trasformata in cursore, con intervallo, numero giusto e margine.',
+      },
       gameReview: {
         title: 'Gli studenti capiscono il perché',
         text: 'Dopo un round, gli studenti rivedono le domande sbagliate con la risposta giusta e una breve spiegazione del perché.',

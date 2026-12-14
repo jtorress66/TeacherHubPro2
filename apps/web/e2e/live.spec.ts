@@ -20,7 +20,7 @@ const content = [
 ].join('\n');
 
 /** A quiz shared with the class "Historia 6". */
-async function createQuiz(page: Page, locale: Locale, title: string) {
+async function createQuiz(page: Page, locale: Locale, title: string, text = content) {
   const t = createTranslator(locale);
   await page.goto(`/${locale}/app/games`);
   const form = page.getByRole('form', { name: t('games.newGame') });
@@ -28,7 +28,7 @@ async function createQuiz(page: Page, locale: Locale, title: string) {
   await form.getByLabel(t('games.mode')).selectOption('quiz');
   await form.getByLabel(t('games.class')).selectOption({ label: 'Historia 6' });
   await form.getByRole('button', { name: t('games.builderAsText') }).click();
-  await form.getByRole('textbox', { name: t('games.content'), exact: true }).fill(content);
+  await form.getByRole('textbox', { name: t('games.content'), exact: true }).fill(text);
   await form.getByRole('button', { name: t('games.create') }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
   return new URL(page.url()).pathname;
@@ -62,6 +62,26 @@ async function joinAs(browser: Browser, locale: Locale, pin: string, name: strin
   await student.getByRole('button', { name: t('play.join') }).click();
   await student.getByRole('button', { name, exact: true }).click();
   return student;
+}
+
+/** All four question types, one of each. */
+const mixed = [
+  'Largest planet? | Mars | *Jupiter',
+  'Capital of Colombia? | =Bogotá',
+  'Grito de Lares? | ~1868 | 1800..1900 | ±4',
+  'Favourite planet? | ?Mars | ?Saturn',
+].join('\n');
+
+/** Types an answer in the box and sends it. */
+async function typeAnswer(student: Page, t: T, text: string) {
+  await student.getByLabel(t('play.typeAnswer')).fill(text);
+  await student.getByRole('button', { name: t('play.send') }).click();
+}
+
+/** Moves the slider to a number and sends it. */
+async function slideTo(student: Page, value: number) {
+  await student.getByRole('slider').fill(String(value));
+  await student.locator('.answer-input button[type="submit"]').click();
 }
 
 /** Taps the answer with this option text on the question shown. */
@@ -187,7 +207,92 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     });
     for (const student of [ana, ben, cara]) await student.context().close();
   });
+
+  test(`typed, slider and poll questions in a live game, and what students typed after it (${locale})`, async ({
+    page,
+    browser,
+  }) => {
+    test.setTimeout(120_000);
+    await signUp(page, locale);
+    await classWithStudents(page, locale);
+    await createQuiz(page, locale, 'Planets mixed', mixed);
+    const pin = await startSession(page, t, locale, 'live');
+    const ana = await joinAs(browser, locale, pin, 'Ana');
+    const ben = await joinAs(browser, locale, pin, 'Ben');
+    await expect(page.getByRole('status')).toHaveText(t('live.players', { count: 2 }));
+    await page.getByRole('button', { name: t('live.startGame') }).click();
+
+    for (let index = 0; index < 4; index += 1) {
+      const prompt = (await ana.locator('.live-question').textContent()) ?? '';
+      const last = index === 3;
+      if (prompt === 'Capital of Colombia?') {
+        await typeAnswer(ana, t, 'bogota');
+        await typeAnswer(ben, t, 'Lima');
+        await expect(page.getByText(t('live.correctAnswer', { answer: 'Bogotá' }))).toBeVisible();
+        await expect(page.getByText(t('live.percentRight', { percent: 50 }))).toBeVisible();
+      } else if (prompt === 'Grito de Lares?') {
+        await slideTo(ana, 1868);
+        await slideTo(ben, 1890);
+        await expect(page.getByText(t('live.correctAnswer', { answer: '1868' }))).toBeVisible();
+        await expect(
+          page.getByRole('list', { name: t('live.sliderAnswers') }).getByRole('listitem'),
+        ).toHaveText(['1868', '1890']);
+        await expect(ana.getByRole('status')).toContainText(
+          before(t('play.correct', { points: '\u0000' })),
+        );
+      } else if (prompt === 'Favourite planet?') {
+        await answer(ana, 'Mars');
+        await answer(ben, 'Mars');
+        await expect(page.getByText(t('live.votes'))).toBeVisible();
+        await expect(ana.getByRole('status')).toHaveText(t('play.voted'));
+      } else {
+        await answer(ana, 'Jupiter');
+        await answer(ben, 'Mars');
+        await expect(page.getByText(t('live.correctAnswer', { answer: 'Jupiter' }))).toBeVisible();
+      }
+      await page.getByRole('button', { name: last ? t('live.finish') : t('live.next') }).click();
+    }
+
+    await expect(ana.locator('.live-standing').first()).toContainText(
+      before(t('play.rank', { rank: 1, points: '\u0000' })),
+    );
+    await page.getByRole('link', { name: t('live.seeTyped') }).click();
+    await expect(page.getByRole('heading', { name: t('live.typedTitle') })).toBeVisible();
+    const typed = page.getByRole('table', { name: 'Capital of Colombia?' });
+    await expect(typed.getByRole('row').filter({ hasText: 'bogota' })).toContainText(
+      t('live.typedRight'),
+    );
+    await expect(typed.getByRole('row').filter({ hasText: 'Lima' })).toContainText(
+      t('live.typedWrong'),
+    );
+    await expect(page.getByRole('main').getByText(/\b(?:Ana|Ben)\b/u)).toHaveCount(0);
+    for (const student of [ana, ben]) await student.context().close();
+  });
 }
+
+test('a self-paced round with typed, slider and poll questions is scored without the poll', async ({
+  page,
+  browser,
+}) => {
+  const t = createTranslator('en');
+  await signUp(page, 'en');
+  await classWithStudents(page, 'en');
+  await createQuiz(page, 'en', 'Planets mixed practice', mixed);
+  const pin = await startSession(page, t, 'en', 'self_paced');
+  const ana = await joinAs(browser, 'en', pin, 'Ana');
+  for (let left = 4; left > 0; left -= 1) {
+    const prompt = (await ana.locator('.game-question h2').textContent()) ?? '';
+    if (prompt === 'Capital of Colombia?') await typeAnswer(ana, t, 'Bogota');
+    else if (prompt === 'Grito de Lares?') await slideTo(ana, 1870);
+    else if (prompt === 'Favourite planet?') {
+      await ana.getByRole('button', { name: 'Saturn', exact: true }).click();
+    } else await ana.getByRole('button', { name: 'Jupiter', exact: true }).click();
+  }
+  await expect(
+    ana.getByText(t('gamePlay.result', { score: 3, total: 3, percent: 100 })),
+  ).toBeVisible();
+  await ana.context().close();
+});
 
 test('a self-paced session: a student plays on their own and the host sees their score', async ({
   page,

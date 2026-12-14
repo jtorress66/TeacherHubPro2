@@ -70,6 +70,7 @@ import {
   OpenLiveHost,
   DeleteLiveSession,
   GetLiveInsights,
+  GetLiveTypedAnswers,
   FindLiveSessionByPin,
   JoinLiveSession,
   StartSelfPacedRound,
@@ -562,6 +563,7 @@ export interface AppContainer {
   readonly openLiveHost: OpenLiveHost;
   readonly deleteLiveSession: DeleteLiveSession;
   readonly getLiveInsights: GetLiveInsights;
+  readonly getLiveTypedAnswers: GetLiveTypedAnswers;
   readonly findLiveSessionByPin: FindLiveSessionByPin;
   readonly joinLiveSession: JoinLiveSession;
   readonly verifyLiveTicket: VerifyLiveTicket;
@@ -1221,6 +1223,7 @@ export function createAppContainer(
     openLiveHost: new OpenLiveHost(deps),
     deleteLiveSession: new DeleteLiveSession(deps),
     getLiveInsights: new GetLiveInsights(deps),
+    getLiveTypedAnswers: new GetLiveTypedAnswers(deps),
     findLiveSessionByPin: new FindLiveSessionByPin(deps),
     joinLiveSession: new JoinLiveSession(deps),
     verifyLiveTicket: new VerifyLiveTicket(deps),
