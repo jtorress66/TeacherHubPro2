@@ -471,7 +471,16 @@ async function games(tour: Tour) {
     .getByRole('link', { name: t('sample.gameTitle') })
     .first()
     .click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('sample.gameTitle'));
+  const gamePath = new URL(page.url()).pathname;
   await take(tour, 'gameBuilder');
+
+  // The game is set as homework for the class, due in a week.
+  const homework = page.getByRole('region', { name: t('homework.title'), exact: true });
+  const dueDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  await homework.getByLabel(t('homework.dueDate')).fill(dueDate);
+  await homework.getByRole('button', { name: t('homework.assign') }).click();
+  await expect(homework.getByRole('status')).toHaveText(t('homework.assigned'));
 
   const ask = page.getByRole('region', { name: t('games.explainTitle') });
   await ask.getByRole('button', { name: t('games.explainButton') }).click();
@@ -497,7 +506,11 @@ async function games(tour: Tour) {
   const phone = await windowFor(browser, locale, 'phone');
   const student = await phone.newPage();
   await student.goto(samUrl);
-  await student.getByRole('link', { name: t('sample.gameTitle') }).click();
+  // The game is their homework now: it opens from the Homework list.
+  await student
+    .getByRole('list', { name: t('homework.yourHomework') })
+    .getByRole('link', { name: t('sample.gameTitle') })
+    .click();
   for (let n = 1; n <= 5; n += 1) {
     await expect(student.getByText(t('gamePlay.progress', { n, total: 5 }))).toBeVisible();
     await student
@@ -515,6 +528,15 @@ async function games(tour: Tour) {
   await expect(student.getByText(t('gamePlay.practiceNote'))).toBeVisible();
   await take(tour, 'practiseMistakes', { page: student });
   await phone.close();
+
+  // The homework's progress: who is done, who has not started, the most missed questions.
+  await page.goto(gamePath);
+  await page
+    .getByRole('region', { name: t('homework.title'), exact: true })
+    .getByRole('link', { name: t('homework.seeProgress') })
+    .click();
+  await expect(page.getByRole('table', { name: t('homework.students') })).toBeVisible();
+  await take(tour, 'homework');
 
   // A new card turned into a slider question: the class answers with a number.
   await page.goto(`/${locale}/app/games`);

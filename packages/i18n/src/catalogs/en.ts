@@ -2,6 +2,7 @@ import { demoEn } from './demo-en.ts';
 import { sampleSchoolEn } from './sample-school-en.ts';
 import { schoolNewsEn } from './school-news-en.ts';
 import { lunchMenuEn } from './lunch-menu-en.ts';
+import { homeworkEn } from './homework-en.ts';
 import { documentsEn } from './documents-en.ts';
 import { consentEn } from './consent-en.ts';
 import { progressEn } from './progress-en.ts';
@@ -34,6 +35,7 @@ export const en = {
   ...followUpsEn,
   ...blogEn,
   ...lunchMenuEn,
+  ...homeworkEn,
   app: {
     name: 'TeacherHubPro',
   },

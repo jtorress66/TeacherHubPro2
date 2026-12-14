@@ -59,6 +59,7 @@ const chapters = [
       'questionTypes',
       phone('gameReview'),
       phone('practiseMistakes'),
+      'homework',
       'aiExplanations',
       'coverage',
     ],

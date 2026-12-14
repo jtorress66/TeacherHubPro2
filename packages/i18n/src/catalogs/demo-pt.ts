@@ -264,6 +264,11 @@ export const demoPt: DemoMessages = {
         text: 'Depois de uma rodada, o aluno toca em “Praticar o que errei” para repetir só essas perguntas, até acertar todas. A prática nunca muda uma nota nem uma pontuação. Também funciona depois dos jogos ao vivo.',
         alt: 'A rodada de prática de um aluno só com as perguntas que errou.',
       },
+      homework: {
+        title: 'Jogos como tarefa de casa',
+        text: 'Passe qualquer jogo da turma como tarefa com data de entrega. Os alunos jogam com calma pelo link, quantas vezes quiserem; as famílias veem no portal. Você vê quem terminou, quem atrasou ou não começou, a melhor pontuação de cada aluno e as perguntas mais erradas. A avaliação fica desligada, a menos que você a ligue.',
+        alt: 'A página de progresso de uma tarefa: alunos que terminaram ou não começaram, melhores pontuações e as perguntas mais erradas.',
+      },
       aiExplanations: {
         title: 'Explicações escritas para você',
         text: 'Com um clique, a IA escreve um breve “porquê” para cada cartão que não tem um. Você lê e edita antes de salvar.',

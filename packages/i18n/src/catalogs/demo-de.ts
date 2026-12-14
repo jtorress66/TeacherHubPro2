@@ -265,6 +265,11 @@ export const demoDe: DemoMessages = {
         text: 'Nach einer Runde tippen Schüler auf „Meine Fehler üben“ und spielen nur diese Fragen erneut, bis alles stimmt. Üben ändert nie eine Note oder Punktzahl. Das geht auch nach Live-Spielen.',
         alt: 'Die Übungsrunde eines Schülers nur mit den falsch beantworteten Fragen.',
       },
+      homework: {
+        title: 'Spiele als Hausaufgabe',
+        text: 'Geben Sie jedes Klassenspiel mit Abgabedatum als Hausaufgabe auf. Die Schüler spielen es in Ruhe über ihren Link, so oft sie möchten; Familien sehen es im Portal. Sie sehen, wer fertig, verspätet oder noch nicht begonnen hat, das beste Ergebnis jedes Schülers und die am häufigsten falsch beantworteten Fragen. Die Bewertung bleibt aus, solange Sie sie nicht einschalten.',
+        alt: 'Die Fortschrittsseite einer Hausaufgabe: Schüler, die fertig sind oder noch nicht begonnen haben, beste Ergebnisse und die häufigsten Fehler.',
+      },
       aiExplanations: {
         title: 'Erklärungen, für Sie geschrieben',
         text: 'Ein Klick, und die KI schreibt ein kurzes „Warum“ für jede Karte, die noch keines hat. Sie lesen und bearbeiten alles vor dem Speichern.',

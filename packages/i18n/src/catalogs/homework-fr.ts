@@ -1,0 +1,65 @@
+import type { HomeworkMessages } from './marketing-types.ts';
+
+// Jeux en devoir, en français.
+export const homeworkFr: HomeworkMessages = {
+  homework: {
+    title: 'Devoirs',
+    intro:
+      'Donnez ce jeu en devoir à sa classe. Les élèves y jouent tranquillement depuis leur propre lien (sans minuterie à chaque question), autant de fois qu’ils le veulent. Le réglage Notation ci-dessus décide s’il compte comme note : désactivé sauf si vous l’activez.',
+    needsClass: 'Choisissez une classe pour ce jeu ci-dessus pour le donner en devoir.',
+    dueDate: 'Date de remise',
+    dueTime: 'Heure de remise',
+    dueTimeHint: 'Laissez l’heure vide pour la fin de la journée.',
+    assign: 'Donner en devoir',
+    assigned:
+      'Devoir donné. Les élèves le voient sur la page de leur lien, et les familles sur le portail famille.',
+    problem_dueRequired: 'Choisissez la date de remise.',
+    problem_dueRange:
+      'Choisissez une date et une heure de remise après maintenant et dans l’année.',
+    problem_needsClass: 'Choisissez d’abord une classe pour ce jeu.',
+    problem_failed: 'Le devoir n’a pas pu être donné. Veuillez réessayer.',
+    none: 'Ce jeu n’est pas encore un devoir.',
+    list: 'Devoirs de ce jeu',
+    dueOn: 'À rendre le {date}',
+    state_open: 'Ouvert',
+    state_late: 'En retard',
+    state_closed: 'Fermé',
+    counts: '{done} faits · {late} en retard · {notStarted} pas commencés',
+    seeProgress: 'Voir la progression',
+    close: 'Fermer le devoir',
+    reopen: 'Rouvrir le devoir',
+    delete: 'Supprimer le devoir',
+    closeHint:
+      'Après la date de remise, les élèves peuvent encore y jouer, marqué en retard. Fermez-le pour le retirer des pages des élèves et des familles ; les parties suivantes ne comptent pas. Vous pouvez le rouvrir. Supprimer le devoir garde le jeu et ses parties.',
+    progressTitle: 'Devoir : {title}',
+    backToGame: 'Retour au jeu',
+    students: 'Élèves',
+    student: 'Élève',
+    status: 'État',
+    tries: 'Essais',
+    best: 'Meilleur score',
+    firstPlayed: 'Première partie',
+    status_done: 'Fait',
+    status_late: 'Fait en retard',
+    status_not_started: 'Pas commencé',
+    noStudents: 'Cette classe n’a pas encore d’élèves.',
+    mostMissed: 'Questions les plus manquées',
+    mostMissedHint:
+      'D’après le premier essai de chaque élève. Les entraînements ne comptent jamais.',
+    missedBy: 'Manquée par {count}',
+    noneMissed: 'Aucune question manquée pour l’instant.',
+    notFound: 'Ce devoir n’est pas disponible.',
+    yourHomework: 'Devoirs',
+    label_due: 'À rendre le {date}',
+    label_done: 'Fait ✓',
+    label_doneLate: 'Fait (en retard)',
+    label_late: 'En retard · à rendre le {date}',
+    familyTitle: 'Jeux en devoir',
+    familyHint:
+      'Les jeux que l’enseignant a donnés en devoir. Une éventuelle note apparaît dans Notes une fois confirmée par l’enseignant.',
+    family_done: 'Fait',
+    family_doneLate: 'Fait en retard',
+    family_notYet: 'Pas encore fait',
+    family_late: 'Pas fait · en retard',
+  },
+};

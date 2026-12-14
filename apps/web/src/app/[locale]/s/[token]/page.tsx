@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
+import { StudentHomeworkList } from '../../../../components/homework.tsx';
 import { getAppContainer } from '../../../../container.ts';
+import { teacherTimeZone } from '../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; token: string }> };
@@ -33,7 +35,7 @@ export default async function StudentPortalPage(props: Props) {
       </main>
     );
   }
-  const { firstName, className, schoolName, assignments, games } = portal.value;
+  const { firstName, className, schoolName, assignments, games, homework } = portal.value;
   const learning = await app.listStudentPaths.execute({ token });
   const paths = learning.ok ? learning.value : [];
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -44,6 +46,12 @@ export default async function StudentPortalPage(props: Props) {
         {schoolName} · {className}
       </p>
       <h1>{t('student.hello', { name: firstName })}</h1>
+      <StudentHomeworkList
+        locale={locale}
+        timeZone={await teacherTimeZone()}
+        token={token}
+        homework={homework}
+      />
       <h2>{t('student.assignments')}</h2>
       {assignments.length === 0 ? (
         <p>{t('student.empty')}</p>

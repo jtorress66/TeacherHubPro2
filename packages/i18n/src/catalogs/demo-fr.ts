@@ -266,6 +266,11 @@ export const demoFr: DemoMessages = {
         text: 'Après une partie, l’élève touche « M’entraîner sur mes erreurs » pour rejouer seulement ces questions, jusqu’à tout réussir. L’entraînement ne change jamais une note ni un score. Cela marche aussi après les jeux en direct.',
         alt: 'La partie d’entraînement d’un élève avec seulement les questions manquées.',
       },
+      homework: {
+        title: 'Des jeux en devoir',
+        text: 'Donnez n’importe quel jeu de la classe en devoir avec une date de remise. Les élèves y jouent tranquillement depuis leur lien, autant qu’ils veulent ; les familles le voient sur leur portail. Vous voyez qui a fini, qui est en retard ou n’a pas commencé, le meilleur score de chaque élève et les questions les plus manquées. La notation reste désactivée sauf si vous l’activez.',
+        alt: 'La page de progression d’un devoir : élèves ayant fini ou pas commencé, meilleurs scores et questions les plus manquées.',
+      },
       aiExplanations: {
         title: 'Des explications rédigées pour vous',
         text: 'En un clic, l’IA rédige un court « pourquoi » pour chaque carte qui n’en a pas. Vous les lisez et les modifiez avant d’enregistrer.',

@@ -33,6 +33,8 @@ export function HostScreen(props: {
   readonly joinUrl: string;
   /** The page of what students typed, opened once the game is over. */
   readonly typedUrl: string;
+  /** The game page's homework section, offered once the live game has ended. */
+  readonly homeworkUrl: string;
 }) {
   const t = createTranslator(props.locale);
   const { view, receivedAt, state, error, send } = useLiveSocket(props.realtimeUrl, props.ticket);
@@ -202,6 +204,9 @@ export function HostScreen(props: {
           <p>
             <a className="button secondary" href={props.typedUrl}>
               {t('live.seeTyped')}
+            </a>{' '}
+            <a className="button secondary" href={props.homeworkUrl}>
+              {t('homework.assign')}
             </a>
           </p>
         </>

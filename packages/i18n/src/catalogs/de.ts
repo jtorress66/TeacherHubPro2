@@ -5,6 +5,7 @@ import { demoDe } from './demo-de.ts';
 import { sampleSchoolDe } from './sample-school-de.ts';
 import { schoolNewsDe } from './school-news-de.ts';
 import { lunchMenuDe } from './lunch-menu-de.ts';
+import { homeworkDe } from './homework-de.ts';
 import { documentsDe } from './documents-de.ts';
 import { consentDe } from './consent-de.ts';
 import { progressDe } from './progress-de.ts';
@@ -37,6 +38,7 @@ export const de: Messages = {
   ...followUpsDe,
   ...blogDe,
   ...lunchMenuDe,
+  ...homeworkDe,
   ...deAppA,
   ...deAppB,
 };
