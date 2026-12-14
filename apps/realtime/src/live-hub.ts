@@ -28,7 +28,14 @@ const handlers: { readonly [K in CommandMessage['type']]: Handler<K> } = {
   end: (c, actor) => c.end.execute({ actor }),
   refresh: () => Promise.resolve(ok(undefined)),
   remove: (c, actor, m) => c.remove.execute({ actor, playerId: m.playerId as LivePlayerId }),
-  answer: (c, actor, m) => c.answer.execute({ actor, question: m.question, choice: m.choice }),
+  answer: (c, actor, m) =>
+    c.answer.execute({
+      actor,
+      question: m.question,
+      ...(m.choice === undefined ? {} : { choice: m.choice }),
+      ...(m.text === undefined ? {} : { text: m.text }),
+      ...(m.value === undefined ? {} : { value: m.value }),
+    }),
 };
 
 const roomOf = (actor: LiveActor): string => `${actor.schoolId}:${actor.sessionId}`;

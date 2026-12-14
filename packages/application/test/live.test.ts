@@ -9,6 +9,7 @@ import {
   type LiveSessionId,
 } from '@thp/domain';
 import { aUser, sampleGameContent } from '@thp/testing';
+import type { GameContent } from '@thp/domain';
 import {
   CreateGame,
   DeleteLiveSession,
@@ -16,6 +17,7 @@ import {
   FindLiveSessionByPin,
   FinishSelfPacedRound,
   GetLiveInsights,
+  GetLiveTypedAnswers,
   GetLiveView,
   JoinLiveSession,
   ListLiveSessions,
@@ -36,14 +38,18 @@ import { makeWorld, type World } from './world.ts';
 const notFound = { ok: false, error: { code: 'not_found' } };
 const forbidden = { ok: false, error: { code: 'forbidden' } };
 
-async function setUp(world: World, options: { readonly teamCount?: number } = {}) {
+async function setUp(
+  world: World,
+  options: { readonly teamCount?: number; readonly content?: GameContent } = {},
+) {
   const setup = await gradedClass(world);
+  const { content = sampleGameContent.questions, ...sessionOptions } = options;
   const game = valueOf(
     await new CreateGame(world).execute({
       actor: setup.actor,
       title: 'Planets',
       mode: 'quiz',
-      content: sampleGameContent.questions,
+      content,
       classId: setup.cls.id,
     }),
   );
@@ -53,7 +59,7 @@ async function setUp(world: World, options: { readonly teamCount?: number } = {}
       gameId: game.id,
       classId: setup.cls.id,
       kind: 'live',
-      ...options,
+      ...sessionOptions,
     }),
   );
   const host = valueOf(
@@ -279,7 +285,7 @@ describe('Live sessions: playing', () => {
       const last = await new SubmitLiveAnswer(world).execute({
         actor: cara.actor,
         question: q,
-        choice: 99,
+        choice: right === 0 ? 1 : 0,
       });
       expect(valueOf(last).revealed).toBe(true);
       const revealed = await view(world, s.host);
@@ -463,7 +469,11 @@ describe('Live sessions: teams', () => {
       await new SubmitLiveAnswer(world).execute({ actor: ben.actor, question: 0, choice: right }),
     );
     valueOf(
-      await new SubmitLiveAnswer(world).execute({ actor: cara.actor, question: 0, choice: 99 }),
+      await new SubmitLiveAnswer(world).execute({
+        actor: cara.actor,
+        question: 0,
+        choice: right === 0 ? 1 : 0,
+      }),
     );
 
     const board = (await view(world, ana.actor)).teams;
@@ -491,6 +501,147 @@ describe('Live sessions: teams', () => {
     const hostView = await view(world, s.host);
     expect(hostView).toMatchObject({ teamCount: null, teams: [] });
     expect(hostView.players[0]?.team).toBeNull();
+  });
+});
+
+const mixed: GameContent = {
+  kind: 'questions',
+  items: [
+    { prompt: 'Largest planet?', options: ['Mars', 'Jupiter'], answer: 1 },
+    { type: 'typed', prompt: 'Capital of Colombia?', accepted: ['Bogotá'] },
+    {
+      type: 'slider',
+      prompt: 'Grito de Lares?',
+      min: 1800,
+      max: 1900,
+      step: 1,
+      answer: 1868,
+      margin: 4,
+    },
+    { type: 'poll', prompt: 'Favourite planet?', options: ['Mars', 'Saturn'] },
+  ],
+};
+
+describe('Live sessions: typed, slider and poll questions', () => {
+  /** Plays every question: Ana answers right (1866 on the slider), Ben wrong, both vote. */
+  async function play(world: World) {
+    const s = await setUp(world, { content: mixed });
+    const ana = await s.join(s.ana.id);
+    const ben = await s.join(s.ben.id);
+    const cara = await s.join(s.cara.id);
+    valueOf(await new RemoveLivePlayer(world).execute({ actor: s.host, playerId: cara.playerId }));
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    const answers = {
+      'Largest planet?': [{ choice: 0 }, { choice: 0 }],
+      'Capital of Colombia?': [{ text: 'bogota' }, { text: 'Lima' }],
+      'Grito de Lares?': [{ value: 1866 }, { value: 1890 }],
+      'Favourite planet?': [{ choice: 0 }, { choice: 0 }],
+    } as const;
+    const reveals = [];
+    for (let q = 0; q < 4; q += 1) {
+      const prompt = (await view(world, s.host)).question?.prompt ?? '';
+      const [forAna, given] = answers[prompt as keyof typeof answers];
+      const choice = rightChoice(s.game, s.session, q);
+      const largest = prompt === 'Largest planet?';
+      const right = largest ? { choice } : forAna;
+      const forBen = largest ? { choice: 1 - choice } : given;
+      valueOf(
+        await new SubmitLiveAnswer(world).execute({ actor: ana.actor, question: q, ...right }),
+      );
+      valueOf(
+        await new SubmitLiveAnswer(world).execute({ actor: ben.actor, question: q, ...forBen }),
+      );
+      reveals.push({ prompt, view: await view(world, s.host), ana: await view(world, ana.actor) });
+      valueOf(await new NextLiveQuestion(world).execute({ actor: s.host }));
+    }
+    return { s, ana, ben, reveals };
+  }
+
+  it('scores typed and slider answers, never polls, and keeps polls out of streaks', async () => {
+    const world = makeWorld();
+    const { reveals } = await play(world);
+    const at = (prompt: string) => reveals.find((r) => r.prompt === prompt);
+    expect(at('Capital of Colombia?')?.view.reveal).toMatchObject({
+      rightAnswer: 'Bogotá',
+      stats: { answered: 2, percentCorrect: 50 },
+    });
+    expect(at('Grito de Lares?')?.view.reveal).toMatchObject({
+      rightAnswer: '1868',
+      stats: { values: [1866, 1890] },
+    });
+    expect(at('Favourite planet?')?.view.reveal).toMatchObject({
+      rightAnswer: null,
+      stats: { percentCorrect: null, distribution: [2, 0] },
+    });
+    expect(at('Favourite planet?')?.ana.you?.lastAnswer).toEqual({
+      correct: false,
+      points: 0,
+      scored: false,
+    });
+    const end = reveals.at(-1)?.ana.you;
+    expect(end).toMatchObject({ correct: 3, streak: 3 });
+  });
+
+  it('never shows what was typed on the live screens', async () => {
+    const world = makeWorld();
+    const { reveals } = await play(world);
+    for (const r of reveals) {
+      expect(JSON.stringify([r.view, r.ana])).not.toMatch(/bogota"|"Lima/u);
+    }
+  });
+
+  it('refuses an answer of the wrong form for the question', async () => {
+    const world = makeWorld();
+    const s = await setUp(world, { content: mixed });
+    const ana = await s.join(s.ana.id);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    const prompt = (await view(world, s.host)).question?.prompt;
+    const wrongForm = prompt === 'Capital of Colombia?' ? { value: 3 } : { text: 'x' };
+    expect(
+      await new SubmitLiveAnswer(world).execute({ actor: ana.actor, question: 0, ...wrongForm }),
+    ).toEqual({ ok: false, error: { field: 'answer', code: 'invalid_format' } });
+  });
+
+  it('after the game the teacher sees what was typed, grouped, without names', async () => {
+    const world = makeWorld();
+    const { s } = await play(world);
+    const typed = valueOf(
+      await new GetLiveTypedAnswers(world).execute({ actor: s.actor, sessionId: s.session.id }),
+    );
+    expect(typed).toEqual([
+      expect.objectContaining({
+        prompt: 'Capital of Colombia?',
+        answers: [
+          { text: 'bogota', count: 1, correct: true },
+          { text: 'Lima', count: 1, correct: false },
+        ],
+      }),
+    ]);
+  });
+
+  it('typed answers stay hidden until the game ends, and from other teachers', async () => {
+    const world = makeWorld();
+    const s = await setUp(world, { content: mixed });
+    expect(
+      await new GetLiveTypedAnswers(world).execute({ actor: s.actor, sessionId: s.session.id }),
+    ).toEqual({ ok: false, error: { field: 'session', code: 'not_allowed' } });
+    valueOf(await new EndLiveSession(world).execute({ actor: s.host }));
+    expect(
+      await new GetLiveTypedAnswers(world).execute({
+        actor: colleagueOf(s.actor),
+        sessionId: s.session.id,
+      }),
+    ).toEqual(forbidden);
+    expect(
+      await new GetLiveTypedAnswers(world).execute({
+        actor: aUser({
+          id: 'outsider' as never,
+          schoolId: 'school-x' as never,
+          role: 'school_admin',
+        }),
+        sessionId: s.session.id,
+      }),
+    ).toEqual(notFound);
   });
 });
 

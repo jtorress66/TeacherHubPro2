@@ -1,4 +1,4 @@
-import type { ContentKind, GameContent, ItemOf } from '@thp/domain';
+import { isChoiceQuestion, type ContentKind, type GameContent, type ItemOf } from '@thp/domain';
 
 // Teachers type a game's content as one item per line; each kind has its own simple format.
 
@@ -48,10 +48,12 @@ const questions: LineFormat<'questions'> = {
     return { prompt, options, answer: marked.findIndex((o) => o.startsWith(correctMark)) };
   },
   write: (item) =>
-    [
-      item.prompt,
-      ...item.options.map((o, i) => (i === item.answer ? `${correctMark}${o}` : o)),
-    ].join(' | '),
+    isChoiceQuestion(item)
+      ? [
+          item.prompt,
+          ...item.options.map((o, i) => (i === item.answer ? `${correctMark}${o}` : o)),
+        ].join(' | ')
+      : item.prompt,
 };
 
 const statements: LineFormat<'statements'> = {

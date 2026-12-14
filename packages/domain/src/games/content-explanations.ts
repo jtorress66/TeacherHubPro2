@@ -1,4 +1,5 @@
 import type { ContentKind, GameContent, ItemOf } from './content.ts';
+import { optionsOf, rightAnswerText } from './question-types.ts';
 
 /** One item the AI is asked to explain: what is asked and the right answer, nothing else. */
 export interface UnexplainedItem {
@@ -12,13 +13,14 @@ export interface UnexplainedItem {
 
 type Asked = Omit<UnexplainedItem, 'index'>;
 
-/** How each kind that can be explained is asked about. A new kind is a new entry. */
-const askers: { readonly [K in ContentKind]?: (item: ItemOf<K>) => Asked } = {
-  questions: (item) => ({
-    question: item.prompt,
-    options: item.options,
-    answer: item.options[item.answer] ?? '',
-  }),
+/** How each kind that can be explained is asked about; null when there is nothing to explain. */
+const askers: { readonly [K in ContentKind]?: (item: ItemOf<K>) => Asked | null } = {
+  questions(item) {
+    const answer = rightAnswerText(item);
+    if (answer === null) return null;
+    const options = optionsOf(item);
+    return { question: item.prompt, ...(options.length === 0 ? {} : { options }), answer };
+  },
   statements: (item) => ({ question: item.statement, answer: item.isTrue ? 'true' : 'false' }),
   sentences: (item) => ({ question: item.text, answer: item.answer }),
 };
@@ -32,11 +34,12 @@ const hasExplanation = (item: unknown): boolean =>
 
 /** The items of the game with no explanation yet (none for kinds with nothing to explain). */
 export function unexplainedItems(content: GameContent): UnexplainedItem[] {
-  const ask = askers[content.kind] as ((item: unknown) => Asked) | undefined;
+  const ask = askers[content.kind] as ((item: unknown) => Asked | null) | undefined;
   if (ask === undefined) return [];
-  return (content.items as readonly unknown[]).flatMap((item, index) =>
-    hasExplanation(item) ? [] : [{ index, ...ask(item) }],
-  );
+  return (content.items as readonly unknown[]).flatMap((item, index) => {
+    const asked = hasExplanation(item) ? null : ask(item);
+    return asked === null ? [] : [{ index, ...asked }];
+  });
 }
 
 /** The content with drafted explanations put on the items that had none; others are untouched. */

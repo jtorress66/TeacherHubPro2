@@ -205,7 +205,22 @@ describe('LiveHub', () => {
     expect(s.anaScreen.lastError()).toBe('invalid_message');
     await s.send(s.anaScreen, { type: 'answer', question: -1, choice: 0 });
     expect(s.anaScreen.lastError()).toBe('invalid_message');
+    await s.send(s.anaScreen, { type: 'answer', question: 0, text: 'x'.repeat(101) });
+    expect(s.anaScreen.lastError()).toBe('invalid_message');
+    await s.send(s.anaScreen, { type: 'answer', question: 0, value: 'ten' });
+    expect(s.anaScreen.lastError()).toBe('invalid_message');
     expect(s.host.lastView()?.status).toBe('lobby');
+  });
+
+  it('passes a typed answer or a slider’s number on to be checked against the question', async () => {
+    const s = await setUp();
+    await s.send(s.host, { type: 'start' });
+    // The sample game's questions are multiple choice, so these are the wrong form for them.
+    await s.send(s.anaScreen, { type: 'answer', question: 0, text: 'Jupiter' });
+    expect(s.anaScreen.lastError()).toBe('invalid_format');
+    await s.send(s.anaScreen, { type: 'answer', question: 0, value: 4 });
+    expect(s.anaScreen.lastError()).toBe('invalid_format');
+    expect(s.host.lastView()?.answered).toBe(0);
   });
 
   it('removing a player updates the host, and a closed connection gets nothing more', async () => {

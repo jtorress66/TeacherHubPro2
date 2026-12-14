@@ -9,6 +9,8 @@ import {
   ok,
   playableModes,
   questionSecondsRange,
+  typedAnswerSummary,
+  type TypedAnswerGroup,
   type ClassId,
   type GameId,
   type GameModeRegistry,
@@ -191,6 +193,29 @@ export class DeleteLiveSession {
 }
 
 /** What a game's live sessions show about the class: practice only, never grades. */
+/**
+ * What students typed in a finished session, grouped and without names, so the teacher can spot
+ * common mistakes. Hidden while the game is on.
+ */
+export class GetLiveTypedAnswers {
+  constructor(
+    private readonly deps: {
+      readonly liveSessions: LiveSessionRepository;
+      readonly liveAnswers: LiveAnswerRepository;
+    },
+  ) {}
+
+  async execute(input: LiveSessionRef): Promise<Result<TypedAnswerGroup[], UseCaseError>> {
+    const session = await findOwnLiveSession(this.deps.liveSessions, input);
+    if (!session.ok) return session;
+    if (session.value.status !== 'ended') return err({ field: 'session', code: 'not_allowed' });
+    const answers = await this.deps.liveAnswers.listBySessions(session.value.schoolId, [
+      session.value.id,
+    ]);
+    return ok(typedAnswerSummary(answers));
+  }
+}
+
 export class GetLiveInsights {
   constructor(
     private readonly deps: {

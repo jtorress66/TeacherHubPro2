@@ -54,7 +54,10 @@ const answer = (playerId: string, question: number, points: number): LiveAnswer 
   question,
   prompt: `Question ${String(question)}`,
   choice: 0,
+  text: null,
+  value: null,
   correct: points > 0,
+  scored: true,
   ms: 1000,
   points,
 });

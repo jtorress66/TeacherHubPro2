@@ -1,7 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { GamePicture, QuizView, TimeAttackView, TrueFalseView } from '@thp/domain';
+import {
+  optionsOf,
+  type GamePicture,
+  type QuizView,
+  type TimeAttackView,
+  type TrueFalseView,
+} from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { GamePictureImage } from '../game-picture.tsx';
 import type { RendererProps } from './renderer.ts';
@@ -54,7 +60,7 @@ export function QuizRound({ view, locale, onDone }: RendererProps<QuizView>) {
       total={view.questions.length}
       prompt={(i) => view.questions[i]?.prompt ?? ''}
       picture={(i) => view.questions[i]?.picture}
-      choices={(i) => (view.questions[i]?.options ?? []).map((label, value) => ({ label, value }))}
+      choices={(i) => optionsOf(view.questions[i] ?? {}).map((label, value) => ({ label, value }))}
       onDone={onDone}
     />
   );
@@ -93,7 +99,7 @@ export function TimeAttackRound({ view, locale, onDone }: RendererProps<TimeAtta
         prompt={(i) => view.questions[i]?.prompt ?? ''}
         picture={(i) => view.questions[i]?.picture}
         choices={(i) =>
-          (view.questions[i]?.options ?? []).map((label, value) => ({ label, value }))
+          optionsOf(view.questions[i] ?? {}).map((label, value) => ({ label, value }))
         }
         onDone={finish}
         onAnswer={(given) => {

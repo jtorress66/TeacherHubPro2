@@ -392,6 +392,7 @@ export {
   OpenLiveHost,
   DeleteLiveSession,
   GetLiveInsights,
+  GetLiveTypedAnswers,
   findOwnLiveSession,
   type LiveHost,
   type StartLiveInput,

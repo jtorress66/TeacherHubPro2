@@ -3,7 +3,7 @@ import {
   createGamePlay,
   endSession,
   err,
-  isCorrectLiveAnswer,
+  liveAnswerResult,
   liveQuestions,
   nextQuestion,
   ok,
@@ -15,6 +15,7 @@ import {
   type GamePlayId,
   type LiveAnswer,
   type LivePlayerId,
+  type LiveResponse,
   type LiveSession,
   type LiveTransitionError,
   type Result,
@@ -155,6 +156,20 @@ export interface SubmittedAnswer {
   readonly revealed: boolean;
 }
 
+/** The one kind of answer sent; null when none or more than one was. */
+function responseOf(input: {
+  readonly choice?: number;
+  readonly text?: string;
+  readonly value?: number;
+}): LiveResponse | null {
+  const sent = [
+    input.choice === undefined ? null : { choice: input.choice },
+    input.text === undefined ? null : { text: input.text },
+    input.value === undefined ? null : { value: input.value },
+  ].filter((r) => r !== null);
+  return sent.length === 1 ? (sent[0] ?? null) : null;
+}
+
 /** A player's answer, timed and scored on the server; the last one in reveals the question. */
 export class SubmitLiveAnswer {
   constructor(private readonly deps: PlayDeps) {}
@@ -162,7 +177,10 @@ export class SubmitLiveAnswer {
   async execute(input: {
     readonly actor: LiveActor;
     readonly question: number;
-    readonly choice: number;
+    /** A tapped option, a typed answer or a slider's number: one of the three. */
+    readonly choice?: number;
+    readonly text?: string;
+    readonly value?: number;
   }): Promise<Result<SubmittedAnswer, UseCaseError>> {
     const { actor } = input;
     if (actor.role !== 'player') return fail('forbidden');
@@ -174,6 +192,12 @@ export class SubmitLiveAnswer {
     if (player === null) return fail('unauthenticated');
     const { seed, mode } = session.value;
     const modes = this.deps.gameModes;
+    const response = responseOf(input);
+    const result =
+      response === null
+        ? null
+        : liveAnswerResult(game.value, mode, seed, input.question, response, modes);
+    if (result === null) return err({ field: 'answer', code: 'invalid_format' });
     const all = await this.deps.liveAnswers.listBySessions(actor.schoolId, [session.value.id]);
     const answer = answerQuestion({
       session: session.value,
@@ -181,8 +205,7 @@ export class SubmitLiveAnswer {
       previous: all.filter((a) => a.playerId === player.id),
       question: input.question,
       prompt: liveQuestions(game.value, mode, seed, modes)?.[input.question]?.prompt ?? '',
-      choice: input.choice,
-      correct: isCorrectLiveAnswer(game.value, mode, seed, input.question, input.choice, modes),
+      ...result,
       now: this.deps.clock.now(),
     });
     if (!answer.ok) return answer;
