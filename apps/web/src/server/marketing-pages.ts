@@ -94,6 +94,8 @@ const staticPaths = [
   '/enterprise',
   '/contact',
   '/help',
+  '/help/games',
+  '/help/games/summary',
   '/free-tools',
   '/blog',
   '/resources',

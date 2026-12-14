@@ -39,6 +39,11 @@ export default async function HelpPage(props: LocaleParams) {
           </Link>
         </p>
       </section>
+      <p className="m-section">
+        <Link href={`/${locale}/help/games`} className="button secondary">
+          {t('gamesGuide.helpLink')}
+        </Link>
+      </p>
       <section className="m-section" aria-labelledby="help-videos">
         <h2 id="help-videos">{t('marketing.helpPage.videosTitle')}</h2>
         <p>{t('marketing.helpPage.videosIntro')}</p>

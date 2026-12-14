@@ -24,6 +24,9 @@ export default async function GamesPage(props: LocaleParams) {
       <h1>{t('games.title')}</h1>
       <TrialAiNotice locale={locale} />
       <p>{t('games.intro')}</p>
+      <p>
+        <Link href={`/${locale}/help/games`}>{t('gamesGuide.appLink')}</Link>
+      </p>
       <h2>{t('games.list')}</h2>
       {games.length === 0 ? (
         <p>{t('games.empty')}</p>
