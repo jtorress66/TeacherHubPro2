@@ -1809,8 +1809,14 @@ tr[aria-current='true'] {
   list-style: none;
 }
 
+.builder-cards > li,
 .builder-card {
   min-width: 0;
+}
+
+/* A long question type name (e.g. in Spanish) must not push the card past a 320px screen. */
+.builder-card select {
+  max-width: 100%;
 }
 
 .builder-card > legend {
