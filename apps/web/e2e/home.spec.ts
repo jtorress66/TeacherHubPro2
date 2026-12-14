@@ -231,12 +231,18 @@ for (const locale of ['en', 'es'] as const) {
       const t = createTranslator(locale);
       await page.goto(`/${locale}`);
       const section = page.getByRole('region', { name: t('marketing.landing.testimonialsTitle') });
-      await expect(section.locator('blockquote')).toHaveCount(2);
-      await expect(section).toContainText('Nancy F.');
-      await expect(section).toContainText('Omayra R.');
+      await expect(section.locator('blockquote')).toHaveCount(3);
+      for (const name of ['Nancy F.', 'Omayra R.', 'Johana G.']) {
+        await expect(section).toContainText(name);
+      }
       await expect(section).toContainText(t('marketing.testimonials.nancy'));
+      await expect(section).toContainText(t('marketing.testimonials.johana'));
+      // English quotes are marked on the Spanish page, and Johana's Spanish one on the English page.
       await expect(section.getByText(t('marketing.landing.translatedNote'))).toHaveCount(
         locale === 'en' ? 0 : 2,
+      );
+      await expect(section.getByText(t('marketing.landing.translatedFromSpanish'))).toHaveCount(
+        locale === 'en' ? 1 : 0,
       );
       expect(
         (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations,

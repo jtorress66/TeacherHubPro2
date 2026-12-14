@@ -190,7 +190,14 @@ export function Testimonials({ locale }: { readonly locale: Locale }) {
               <figcaption>
                 <strong>{item.name}</strong>, {t('marketing.landing.teacherRole')}
                 {item.translated ? (
-                  <span className="hint"> · {t('marketing.landing.translatedNote')}</span>
+                  <span className="hint">
+                    {' · '}
+                    {t(
+                      item.from === 'es'
+                        ? 'marketing.landing.translatedFromSpanish'
+                        : 'marketing.landing.translatedNote',
+                    )}
+                  </span>
                 ) : null}
               </figcaption>
             </figure>

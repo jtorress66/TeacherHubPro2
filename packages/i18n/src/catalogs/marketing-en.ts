@@ -39,8 +39,11 @@ export const marketingEn = {
         'TeacherHubPro has helped me simplify lesson planning, organize classroom activities, and reduce the time I spend on administrative tasks. Having these tools in one platform allows me to dedicate more time to teaching and addressing my students’ individual learning needs.',
       omayra:
         'TeacherHubPro provides practical tools that make classroom management and instructional planning more efficient. Its AI-assisted features help me prepare educational materials, support student engagement, and manage my daily teaching responsibilities more effectively.',
+      johana:
+        'I went into the app and explored the AI generation features: I created a class, chose standards, and made an assignment and a game, among other things. I found the app easy to use. It generated assignments quickly and let me save them as PDFs. I saw that it produces grades, score reports and presentations. I think it’s a good app to sell to schools, since it keeps up with the times with its AI tools.',
     },
     landing: {
+      translatedFromSpanish: 'Translated from Spanish',
       pilotCta: 'Request a school pilot',
       pillarPlanTitle: 'Plan & Create',
       pillarPlanText:

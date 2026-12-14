@@ -42,8 +42,11 @@ export const marketingDe: MarketingMessages = {
         'TeacherHubPro hat mir geholfen, die Unterrichtsplanung zu vereinfachen, Aktivitäten im Klassenzimmer zu organisieren und weniger Zeit mit Verwaltungsaufgaben zu verbringen. Da ich all diese Werkzeuge auf einer Plattform habe, kann ich mehr Zeit für den Unterricht und die individuellen Lernbedürfnisse meiner Schüler aufwenden.',
       omayra:
         'TeacherHubPro bietet praktische Werkzeuge, die Klassenführung und Unterrichtsplanung effizienter machen. Die KI-gestützten Funktionen helfen mir, Unterrichtsmaterialien vorzubereiten, die Beteiligung der Schüler zu fördern und meine täglichen Aufgaben als Lehrkraft wirksamer zu bewältigen.',
+      johana:
+        'Ich habe die App geöffnet und den Bereich zum Erstellen mit KI ausprobiert: Ich habe eine Klasse angelegt, Standards ausgewählt, eine Aufgabe und ein Spiel erstellt und einiges mehr. Die App war leicht zu bedienen. Sie hat die Aufgaben schnell erstellt und ließ mich sie als PDF speichern. Mir ist aufgefallen, dass sie Noten, Punkteberichte und Präsentationen erstellt. Ich halte sie für eine gute App, die man Schulen anbieten kann, denn mit ihren KI-Werkzeugen ist sie auf der Höhe der Zeit.',
     },
     landing: {
+      translatedFromSpanish: 'Aus dem Spanischen übersetzt',
       pilotCta: 'Pilotprojekt für Ihre Schule anfragen',
       pillarPlanTitle: 'Planen und gestalten',
       pillarPlanText:

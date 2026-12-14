@@ -42,8 +42,11 @@ export const marketingEs: MarketingMessages = {
         'TeacherHubPro me ha ayudado a simplificar la planificación de clases, organizar las actividades del salón y reducir el tiempo que dedico a tareas administrativas. Tener estas herramientas en una sola plataforma me permite dedicar más tiempo a enseñar y a atender las necesidades de aprendizaje individuales de mis estudiantes.',
       omayra:
         'TeacherHubPro ofrece herramientas prácticas que hacen más eficientes el manejo del salón y la planificación de la enseñanza. Sus funciones asistidas por IA me ayudan a preparar materiales educativos, fomentar la participación de los estudiantes y manejar con más eficacia mis responsabilidades diarias como docente.',
+      johana:
+        'Entré a la aplicación. Exploré la parte de generar con IA, hice una clase, escogí estándares, creé una tarea, juego, entre otras. Encontré fácil manejar la aplicación. Generó rápido las tareas, me permitió guardar en formato PDF. Observé que genera notas, informes de puntuaciones, presentaciones. Creo que es una buena aplicación para venderla a las escuelas, puesto que está al día con la modernidad con herramientas de IA.',
     },
     landing: {
+      translatedFromSpanish: 'Traducido del español',
       pilotCta: 'Solicite un piloto para su escuela',
       pillarPlanTitle: 'Planificar y crear',
       pillarPlanText:
