@@ -2984,3 +2984,44 @@ html:has(.m-chat) {
   justify-content: space-between;
   margin: 0;
 }
+
+/* The games guide (/help/games): screenshots from the product tour, the modes table. */
+.guide-shot {
+  margin: 1rem 0 1.5rem;
+  line-height: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  max-width: 56rem;
+}
+
+.guide-shot img {
+  width: 100%;
+  height: auto;
+}
+
+.guide-shot-phone {
+  max-width: 18rem;
+}
+
+.guide-list {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 48rem;
+}
+
+.guide-section p,
+.guide-section .m-numbered {
+  max-width: 48rem;
+}
+
+.guide-modes th[scope='row'] {
+  white-space: nowrap;
+}
+
+@media print {
+  .guide-summary {
+    break-inside: avoid;
+  }
+}

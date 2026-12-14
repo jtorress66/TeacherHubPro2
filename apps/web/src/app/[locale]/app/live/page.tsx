@@ -28,6 +28,9 @@ export default async function LivePage(props: Props) {
     <section className="stack">
       <h1>{t('live.title')}</h1>
       <p>{t('live.intro')}</p>
+      <p>
+        <Link href={`/${locale}/help/games`}>{t('gamesGuide.appLink')}</Link>
+      </p>
       <h2>{t('live.startTitle')}</h2>
       {games.length === 0 || classes.length === 0 ? (
         <p>{t('live.needGame')}</p>
