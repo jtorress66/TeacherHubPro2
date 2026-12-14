@@ -73,6 +73,7 @@ import * as progressReports from './0071_progress_reports.ts';
 import * as schoolNameKey from './0072_school_name_key.ts';
 import * as contentLanguage from './0073_content_language.ts';
 import * as liveLessons from './0074_live_lessons.ts';
+import * as liveTeams from './0075_live_teams.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -150,6 +151,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0072_school_name_key': schoolNameKey,
   '0073_content_language': contentLanguage,
   '0074_live_lessons': liveLessons,
+  '0075_live_teams': liveTeams,
 };
 
 export const migrationProvider: MigrationProvider = {

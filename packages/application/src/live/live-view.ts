@@ -7,6 +7,7 @@ import {
   percentOf,
   questionStats,
   standingOf,
+  teamLeaderboard,
   timeLeftMs,
   type Game,
   type GameModeId,
@@ -21,6 +22,7 @@ import {
   type LiveStatus,
   type QuestionStats,
   type Result,
+  type TeamRow,
 } from '@thp/domain';
 import type {
   Clock,
@@ -61,7 +63,15 @@ export interface LiveView {
   readonly question: LiveQuestion | null;
   /** How many have answered the question on screen. */
   readonly answered: number;
-  readonly players: readonly { readonly id: LivePlayerId; readonly firstName: string }[];
+  readonly players: readonly {
+    readonly id: LivePlayerId;
+    readonly firstName: string;
+    readonly team: number | null;
+  }[];
+  /** How many teams play; null when everyone plays for themselves. */
+  readonly teamCount: number | null;
+  /** Teams by their members' average points; empty without teams. */
+  readonly teams: readonly TeamRow[];
   readonly reveal: {
     readonly correctChoice: number;
     readonly stats: QuestionStats;
@@ -73,6 +83,7 @@ export interface LiveView {
   readonly you: {
     readonly playerId: LivePlayerId;
     readonly firstName: string;
+    readonly team: number | null;
     readonly rank: number;
     readonly score: number;
     readonly correct: number;
@@ -177,7 +188,9 @@ export class GetLiveView {
       answered: new Set(
         answers.filter((a) => a.question === session.current).map((a) => a.playerId),
       ).size,
-      players: players.map((p) => ({ id: p.id, firstName: p.firstName })),
+      players: players.map((p) => ({ id: p.id, firstName: p.firstName, team: p.team })),
+      teamCount: session.teamCount,
+      teams: teamLeaderboard(session.teamCount, players, answers),
       reveal:
         revealed && question !== null
           ? revealOf(game, session, question, answers, this.deps.gameModes)
@@ -196,6 +209,7 @@ export class GetLiveView {
           : {
               playerId: you.id,
               firstName: you.firstName,
+              team: you.team,
               rank: board.find((row) => row.playerId === you.id)?.rank ?? board.length,
               ...pick(standingOf(you.id, answers)),
               answeredCurrent: lastAnswer !== null,

@@ -15,9 +15,13 @@ export interface LivePlayer {
   readonly tokenHash: string;
   readonly joinedAt: Date;
   readonly removedAt: Date | null;
+  /** The player's team (0 = the first colour); null when everyone plays for themselves. */
+  readonly team: number | null;
 }
 
-export type LivePlayerInput = Omit<LivePlayer, 'removedAt'>;
+export type LivePlayerInput = Omit<LivePlayer, 'removedAt' | 'team'> & {
+  readonly team?: number | null;
+};
 
 /** One answer to one question; the server times and scores it. */
 export interface LiveAnswer {
@@ -35,7 +39,11 @@ export interface LiveAnswer {
 
 export function joinPlayer(input: LivePlayerInput): Result<LivePlayer, ValidationError> {
   const firstName = requiredText('firstName', input.firstName);
-  return firstName.ok ? ok({ ...input, firstName: firstName.value, removedAt: null }) : firstName;
+  if (!firstName.ok) return firstName;
+  const team = input.team ?? null;
+  if (team !== null && (!Number.isInteger(team) || team < 0))
+    return invalid('team', 'invalid_format');
+  return ok({ ...input, firstName: firstName.value, removedAt: null, team });
 }
 
 export const removePlayer = (player: LivePlayer, now: Date): LivePlayer => ({

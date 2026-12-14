@@ -157,6 +157,19 @@ export function liveRepositoryContract(name: string, make: () => LiveRepositorie
       expect(await answers.listBySessions(schoolA, [first.sessionId])).toEqual([]);
     });
   });
+
+  describe(`${name} (teams)`, () => {
+    it('keeps a session’s team count and each player’s team', async () => {
+      const { sessions: sessionRepo, players } = make();
+      const session = aLiveSession({ schoolId: schoolA, teamCount: 4 });
+      await sessionRepo.save(session);
+      const ana = aLivePlayer({ schoolId: schoolA, team: 3 });
+      await players.save(ana);
+
+      expect((await sessionRepo.findById(schoolA, session.id))?.teamCount).toBe(4);
+      expect((await players.findById(schoolA, ana.id))?.team).toBe(3);
+    });
+  });
 }
 
 export function ticketSignerContract(name: string, make: () => TicketSigner): void {

@@ -84,6 +84,7 @@ export * from './live/live-session.ts';
 export * from './live/live-questions.ts';
 export * from './live/live-player.ts';
 export * from './live/live-insights.ts';
+export * from './live/live-teams.ts';
 export * from './learning/path-request.ts';
 export * from './learning/learning-path.ts';
 export * from './learning/lesson-attempt.ts';

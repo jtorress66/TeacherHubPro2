@@ -40,6 +40,7 @@ describe('createLiveSession', () => {
       current: -1,
       questionStartedAt: null,
       endedAt: null,
+      teamCount: null,
     });
   });
 

@@ -36,7 +36,7 @@ import { makeWorld, type World } from './world.ts';
 const notFound = { ok: false, error: { code: 'not_found' } };
 const forbidden = { ok: false, error: { code: 'forbidden' } };
 
-async function setUp(world: World) {
+async function setUp(world: World, options: { readonly teamCount?: number } = {}) {
   const setup = await gradedClass(world);
   const game = valueOf(
     await new CreateGame(world).execute({
@@ -53,6 +53,7 @@ async function setUp(world: World) {
       gameId: game.id,
       classId: setup.cls.id,
       kind: 'live',
+      ...options,
     }),
   );
   const host = valueOf(
@@ -409,6 +410,87 @@ describe('Live sessions: playing', () => {
       ok: false,
       error: { field: 'status', code: 'not_allowed' },
     });
+  });
+});
+
+describe('Live sessions: teams', () => {
+  it('a teacher starts a team game; players are spread over the teams as they join', async () => {
+    const world = makeWorld();
+    const s = await setUp(world, { teamCount: 2 });
+    expect(s.session.teamCount).toBe(2);
+    await s.join(s.ana.id);
+    await s.join(s.ben.id);
+    const cara = await s.join(s.cara.id);
+
+    const hostView = await view(world, s.host);
+    expect(hostView.teamCount).toBe(2);
+    expect(hostView.players.map((p) => [p.firstName, p.team])).toEqual([
+      ['Ana', 0],
+      ['Ben', 1],
+      ['Cara', 0],
+    ]);
+    expect((await view(world, cara.actor)).you).toMatchObject({ firstName: 'Cara', team: 0 });
+  });
+
+  it('a player who rejoins keeps their team', async () => {
+    const world = makeWorld();
+    const s = await setUp(world, { teamCount: 3 });
+    await s.join(s.ana.id);
+    const ben = await s.join(s.ben.id);
+    const again = valueOf(
+      await new JoinLiveSession(world).execute({
+        pin: s.session.pin,
+        studentId: s.ben.id,
+        reconnectToken: ben.reconnectToken,
+      }),
+    );
+    expect((await world.livePlayers.findById(s.actor.schoolId, again.playerId))?.team).toBe(1);
+  });
+
+  it("the team board ranks teams by their members' average points", async () => {
+    const world = makeWorld();
+    const s = await setUp(world, { teamCount: 2 });
+    const ana = await s.join(s.ana.id);
+    const ben = await s.join(s.ben.id);
+    const cara = await s.join(s.cara.id);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    const right = rightChoice(s.game, s.session, 0);
+    world.clock.advanceBy(2000);
+    valueOf(
+      await new SubmitLiveAnswer(world).execute({ actor: ana.actor, question: 0, choice: right }),
+    );
+    valueOf(
+      await new SubmitLiveAnswer(world).execute({ actor: ben.actor, question: 0, choice: right }),
+    );
+    valueOf(
+      await new SubmitLiveAnswer(world).execute({ actor: cara.actor, question: 0, choice: 99 }),
+    );
+
+    const board = (await view(world, ana.actor)).teams;
+    const anaPoints = (await view(world, ana.actor)).you?.score ?? 0;
+    expect(board.map((row) => [row.team, row.members])).toEqual([
+      [1, 1],
+      [0, 2],
+    ]);
+    expect(board[1]?.score).toBe(Math.round(anaPoints / 2));
+  });
+
+  it('refuses teams in a self-paced session, and has no team board without teams', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    expect(
+      await new StartLiveSession(world).execute({
+        actor: s.actor,
+        gameId: s.game.id,
+        classId: s.cls.id,
+        kind: 'self_paced',
+        teamCount: 2,
+      }),
+    ).toEqual({ ok: false, error: { field: 'teamCount', code: 'not_allowed' } });
+    await s.join(s.ana.id);
+    const hostView = await view(world, s.host);
+    expect(hostView).toMatchObject({ teamCount: null, teams: [] });
+    expect(hostView.players[0]?.team).toBeNull();
   });
 });
 
