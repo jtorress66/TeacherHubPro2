@@ -2888,3 +2888,13 @@ html:has(.m-chat) {
 .m-plan-action {
   margin-top: auto;
 }
+
+/* Feature pages: the narrated video and related features */
+.feature-video {
+  max-width: 60rem;
+}
+
+.feature-related h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}

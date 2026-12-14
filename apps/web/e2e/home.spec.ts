@@ -200,7 +200,7 @@ for (const locale of ['en', 'es'] as const) {
         page
           .getByTestId('pillar-plan')
           .getByRole('link', { name: t('marketing.feature.prep_agent.title') }),
-      ).toHaveAttribute('href', `/${locale}/features/workflow`);
+      ).toHaveAttribute('href', `/${locale}/features/prep-agent`);
     });
 
     test('the yearly plan is the best value with its monthly cost; schools can ask for a pilot', async ({

@@ -4,11 +4,17 @@ import { locales, type Locale } from '@thp/i18n';
 // The public site's pages, for routing, the sitemap and search-engine metadata.
 
 export const featureSlugs = [
+  'prep-agent',
   'lesson-planning',
-  'gradebook',
-  'attendance',
-  'ai-tools',
   'presentations',
+  'ai-tools',
+  'games',
+  'learning-paths',
+  'attendance',
+  'command-center',
+  'online-tests',
+  'gradebook',
+  'family-portal',
   'workflow',
 ] as const;
 export type FeatureSlug = (typeof featureSlugs)[number];

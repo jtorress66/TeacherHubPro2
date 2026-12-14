@@ -401,6 +401,10 @@ export const marketingFr: MarketingMessages = {
       },
     },
     featuresPage: {
+      howTitle: 'Comment ça marche',
+      pointsTitle: 'Ce que vous obtenez',
+      relatedTitle: 'Fonctionnalités associées',
+      tourLink: 'Voir chaque étape dans la visite guidée',
       faqTitle: 'Questions fréquentes',
       metaTitle: 'Fonctionnalités | TeacherHubPro',
       metaDescription:
@@ -456,6 +460,207 @@ export const marketingFr: MarketingMessages = {
       audiences: 'Pour les enseignants, les écoles, les tuteurs et l’instruction en famille',
     },
     features: {
+      'prep-agent': {
+        faq1Q: 'Combien de temps cela prend-il ?',
+        faq1A:
+          'L’agent travaille en arrière-plan et affiche sa progression étape par étape : le plan, puis les diapositives et les fiches, le quiz et l’e-mail. La page se met à jour automatiquement, vous pouvez donc continuer à travailler.',
+        faq2Q: 'Les brouillons peuvent-ils contenir des erreurs ?',
+        faq2A:
+          'Oui. Les brouillons de l’IA peuvent contenir des erreurs, c’est pourquoi vous relisez chacun d’eux avant de publier. Les codes des normes viennent des listes officielles, et chaque fiche peut être appuyée sur des sources fiables en un clic.',
+        faq3Q: 'Que se passe-t-il après la publication ?',
+        faq3A:
+          'Chaque brouillon que vous avez gardé est enregistré dans votre compte, et vous pouvez le modifier dans son éditeur habituel, comme tout ce que vous créez vous-même.',
+        faq4Q: 'Et si l’agent s’arrête avant d’avoir terminé ?',
+        faq4A:
+          'Appuyez sur Reprendre pour continuer là où il s’est arrêté, ou sur Réessayer pour relancer la préparation depuis le début.',
+        metaDescription:
+          'Écrivez une phrase sur la semaine prochaine. L’Agent de préparation rédige plan, diapositives, fiches, quiz du vendredi et e-mail aux parents.',
+        metaTitle: 'Agent de préparation : une semaine en une phrase',
+        title: 'Agent de préparation',
+        description:
+          'Une phrase devient une semaine : plan, diapositives, fiches d’exercices, un quiz du vendredi et un e-mail aux parents à relire.',
+        intro:
+          'Écrivez une phrase sur la semaine prochaine. L’Agent de préparation rédige toute la semaine pendant que vous faites autre chose, et rien ne part sans votre accord.',
+        p1Title: 'Une phrase, une semaine complète',
+        p1Text:
+          'Choisissez la classe, la semaine et le nombre de cours. Indiquez ce que couvre la semaine, par exemple « Unité 3 d’histoire : la guerre de Sécession », puis choisissez la matière, le niveau et la langue des brouillons.',
+        p2Title: 'Tout ce dont la semaine a besoin',
+        p2Text:
+          'Un plan hebdomadaire, des diapositives et une fiche pour chaque cours, un quiz du vendredi classé dans la catégorie du carnet de notes de votre choix, et un e-mail pour les familles. Laissez de côté ce dont vous n’avez pas besoin.',
+        p3Title: 'Vous approuvez avant tout envoi',
+        p3Text:
+          'Cochez ce que vous gardez, relisez chaque brouillon et modifiez l’e-mail aux familles. Rien n’est publié ni envoyé avant votre approbation.',
+        p4Title: 'Les familles dans leur propre langue',
+        p4Text:
+          'L’IA peut traduire l’e-mail aux familles dans la langue de chacune. Vous vérifiez chaque traduction avant l’envoi ; les familles sans traduction reçoivent votre e-mail tel que vous l’avez écrit.',
+      },
+      games: {
+        faq1Q: 'Les élèves ont-ils besoin d’un compte ?',
+        faq1A:
+          'Non. Dans un jeu en direct, ils rejoignent la partie avec un code PIN et choisissent leur nom dans votre liste de classe. Pour s’entraîner à leur rythme, ils jouent depuis leur lien privé d’élève.',
+        faq2Q: 'Les jeux peuvent-ils compter comme notes ?',
+        faq2A:
+          'Oui, si vous le souhaitez. Les parties jouées depuis le lien de l’élève peuvent compter selon la meilleure tentative, la première tentative ou la moyenne des tentatives, et ces notes attendent votre confirmation. Les jeux en direct servent à l’entraînement et ne deviennent jamais des notes.',
+        faq3Q: 'Les élèves peuvent-ils jouer sur téléphone ?',
+        faq3A:
+          'Oui. Les jeux fonctionnent dans le navigateur sur téléphone, tablette et ordinateur, sans rien à installer.',
+        faq4Q: 'Dans quelles langues les jeux peuvent-ils être ?',
+        faq4A:
+          'L’IA rédige le contenu des jeux dans la langue de votre choix : anglais, espagnol, français, portugais, allemand, italien ou chinois.',
+        metaDescription:
+          'Onze modes de jeu avec une explication pour chaque réponse, le suivi des normes et des jeux en direct que les élèves rejoignent avec un code PIN.',
+        metaTitle: 'Jeux éducatifs et jeux en direct en classe',
+        title: 'Jeux et jeux en direct',
+        description:
+          'Des jeux éducatifs dans de nombreux modes, et des jeux en direct en classe que les élèves rejoignent avec un code PIN.',
+        intro:
+          'Transformez n’importe quel thème en jeu en quelques minutes, puis jouez ensemble sur le grand écran ou laissez les élèves s’entraîner en autonomie.',
+        p1Title: 'Onze modes de jeu',
+        p1Text:
+          'Quiz, contre la montre, vrai ou faux, textes à trous, cartes mémoire, association, memory, mots mêlés, mots croisés, séquence et glisser-déposer. Rédigez les questions vous-même ou laissez l’IA les préparer.',
+        p2Title: 'Un « pourquoi » pour chaque réponse',
+        p2Text:
+          'Après une partie, les élèves voient ce qu’ils ont manqué, avec la bonne réponse et une courte explication. L’IA peut rédiger les explications, que vous relisez et modifiez.',
+        p3Title: 'Des jeux en direct sur le grand écran',
+        p3Text:
+          'Les élèves rejoignent la partie avec un code PIN à 6 chiffres et touchent leur nom dans votre liste de classe. Ils répondent sur leur propre appareil, avec des points pour la rapidité et les séries, et le grand écran montre comment la classe a répondu.',
+        p4Title: 'Couverture des normes',
+        p4Text:
+          'Associez les questions à des normes et voyez les résultats de la classe pour chacune, avec un clic pour réexpliquer ce qui demande plus de travail.',
+      },
+      'learning-paths': {
+        faq1Q: 'Les scores des vérifications vont-ils dans le carnet de notes ?',
+        faq1A:
+          'Non. Les parcours d’apprentissage servent uniquement à l’entraînement : les scores des vérifications ne vont jamais dans le carnet de notes.',
+        faq2Q: 'Puis-je imprimer un parcours ?',
+        faq2A: 'Oui. Imprimez n’importe quel parcours, avec son corrigé si vous le souhaitez.',
+        faq3Q: 'Qu’est-ce qui est envoyé à l’IA ?',
+        faq3A:
+          'Seulement ce dont la tâche a besoin. Les consignes et les travaux des élèves ne sont jamais enregistrés dans les journaux, et l’analyse de l’élève est rédigée à partir de chiffres uniquement.',
+        faq4Q: 'Que devient un ancien parcours ?',
+        faq4A:
+          'Quand vous attribuez un nouveau parcours dans une matière, le parcours précédent de l’élève dans cette matière est archivé : l’élève voit toujours le parcours actuel.',
+        metaDescription:
+          'De courtes leçons avec vérifications, rédigées par l’IA au niveau de chaque élève, relues par l’enseignant et attribuées via un lien privé.',
+        metaTitle: 'Parcours d’apprentissage personnalisés pour chaque élève',
+        title: 'Parcours d’apprentissage',
+        description:
+          'Des leçons rédigées par l’IA avec des vérifications, attribuées aux élèves via des liens privés.',
+        intro:
+          'Proposez à chaque élève une courte série de leçons à son niveau, et repérez qui pourrait avoir besoin d’aide avant que cela se voie dans les notes.',
+        p1Title: 'Rédigé pour chaque élève',
+        p1Text:
+          'Choisissez un élève ou toute la classe, la matière, le niveau et le nombre de leçons. L’IA rédige un parcours par élève, à son niveau ; laissez le thème vide pour reprendre là où en est chaque élève.',
+        p2Title: 'Vous relisez avant que les élèves le voient',
+        p2Text:
+          'Modifiez la lecture, l’objectif et chaque question de vérification, puis attribuez le parcours. Il n’apparaît sur le lien privé de l’élève qu’une fois attribué.',
+        p3Title: 'S’adapte à leurs progrès',
+        p3Text:
+          'Les élèves lisent chaque leçon, répondent à une courte vérification et voient leur score. Le parcours suivant s’adapte à leurs résultats, sur cinq niveaux dans chaque matière.',
+        p4Title: 'Analyses des élèves',
+        p4Text:
+          'La page de chaque élève rassemble les notes, les présences et les observations, et un résumé de l’IA suggère des pistes que vous pouvez envisager.',
+      },
+      'command-center': {
+        faq1Q: 'Faut-il le configurer ?',
+        faq1A:
+          'Non. Il se remplit à partir de vos classes, emplois du temps, présences, devoirs et plans de cours à mesure que vous utilisez TeacherHubPro.',
+        faq2Q: 'Qui voit la liste des élèves qui pourraient avoir besoin d’aide ?',
+        faq2A:
+          'Elle n’apparaît que dans l’application de l’enseignant. Les élèves et les familles ne la voient jamais.',
+        faq3Q: 'Qu’est-ce qu’Élève 360 ?',
+        faq3A:
+          'Une page par élève avec sa moyenne, ses présences, les travaux manquants, une chronologie et vos notes privées.',
+        faq4Q: 'Fonctionne-t-il sur téléphone ?',
+        faq4A:
+          'Oui. TeacherHubPro fonctionne dans le navigateur sur téléphone, tablette et ordinateur.',
+        metaDescription:
+          'Classes du jour, présences, travaux à corriger, élèves qui pourraient avoir besoin d’aide et cours de la semaine, sur un seul tableau de bord.',
+        metaTitle: 'Centre de commande : votre journée sur un seul écran',
+        title: 'Centre de commande',
+        description:
+          'Les classes du jour, ce qu’il reste à corriger, les élèves qui pourraient avoir besoin d’aide, et des suggestions.',
+        intro:
+          'Commencez chaque matinée en sachant ce qui vous attend aujourd’hui, sans ouvrir cinq pages différentes.',
+        p1Title: 'Les classes du jour',
+        p1Text:
+          'Chaque classe qui a cours aujourd’hui, avec son créneau, son nombre d’élèves et l’état de l’appel, plus un bouton pour le faire.',
+        p2Title: 'Ce qu’il reste à corriger',
+        p2Text:
+          'Les travaux rendus qui vous attendent, les devoirs sans note et ce qui est en retard, chacun à un clic.',
+        p3Title: 'Les élèves qui pourraient avoir besoin d’aide',
+        p3Text:
+          'Une liste établie à partir des notes faibles et insuffisantes, des travaux manquants, des absences et des retards, pour que vous puissiez agir tôt. C’est un signal pour vous, jamais une étiquette visible par les élèves ou les familles.',
+        p4Title: 'Suggestions et prochaines étapes',
+        p4Text:
+          'Des suggestions classées urgentes, bientôt ou quand vous pouvez, vos cours des 7 prochains jours, et un rappel quand une préparation hebdomadaire est prête à être relue.',
+      },
+      'online-tests': {
+        faq1Q: 'Les élèves voient-ils la note suggérée par l’IA ?',
+        faq1A:
+          'Non. Une suggestion reste un brouillon jusqu’à ce que vous la confirmiez ou la modifiiez. Seules les notes confirmées arrivent au carnet de notes, aux bulletins et aux familles.',
+        faq2Q: 'Mon PDF téléversé est-il conservé ?',
+        faq2A: 'Non. Le PDF est supprimé dès que ses questions ont été lues.',
+        faq3Q: 'Et si un élève partage son lien ?',
+        faq3A:
+          'Désactivez le lien ou remplacez-le par un nouveau. L’ancien lien cesse de fonctionner immédiatement.',
+        faq4Q: 'Les travaux des élèves sont-ils envoyés à l’IA ?',
+        faq4A:
+          'Seulement ce dont la correction a besoin. Les noms des élèves ne sont pas envoyés quand ils ne sont pas nécessaires, et les consignes et les travaux des élèves ne sont pas enregistrés dans les journaux.',
+        metaDescription:
+          'Transformez une évaluation PDF en devoir en ligne, partagez-la via des liens privés d’élève et confirmez les notes suggérées par l’IA.',
+        metaTitle: 'Évaluations en ligne avec suggestions de notes par IA',
+        title: 'Évaluations en ligne et correction par IA',
+        description:
+          'Créez des questions ou importez une évaluation en PDF ; les élèves répondent depuis un lien ; vous confirmez les notes suggérées par l’IA.',
+        intro:
+          'Transformez l’évaluation que vous avez déjà en devoir en ligne, et consacrez votre temps de correction aux réponses qui ont besoin de vous.',
+        p1Title: 'Du PDF à l’évaluation en ligne',
+        p1Text:
+          'Téléversez une fiche ou une évaluation en PDF. L’IA en extrait les questions dans un éditeur où vous vérifiez chacune avant d’enregistrer. Ou rédigez les questions vous-même.',
+        p2Title: 'Des liens privés pour les élèves',
+        p2Text:
+          'Chaque élève reçoit un lien privé, sans compte ni mot de passe. Chaque réponse est rattachée au bon élève de votre liste de classe, et vous pouvez remplacer ou désactiver un lien à tout moment.',
+        p3Title: 'Sur tout appareil, avec lecture à voix haute',
+        p3Text:
+          'Les élèves répondent sur téléphone, tablette ou ordinateur, puis rendent leur travail. Les questions peuvent être lues à voix haute pour les élèves qui apprennent mieux en écoutant.',
+        p4Title: 'L’IA suggère, vous décidez',
+        p4Text:
+          'Les questions à choix se corrigent automatiquement. Pour les réponses rédigées, l’IA suggère une note et un commentaire, et rien ne compte tant que vous ne les avez pas confirmés ou modifiés.',
+      },
+      'family-portal': {
+        faq1Q: 'Les familles ont-elles besoin d’un compte ?',
+        faq1A:
+          'Non. Chaque famille reçoit un lien privé, que vous pouvez remplacer ou désactiver à tout moment.',
+        faq2Q: 'Dans quelles langues le portail est-il disponible ?',
+        faq2A:
+          'Anglais, espagnol, français, portugais, allemand, italien et chinois. Les annonces et les points hebdomadaires peuvent aussi être envoyés par e-mail à chaque famille dans sa langue.',
+        faq3Q: 'Les familles peuvent-elles voir les notes suggérées par l’IA ?',
+        faq3A: 'Non. Les familles ne voient que les notes que vous avez confirmées.',
+        faq4Q: 'Puis-je imprimer la liste des personnes autorisées à venir chercher un enfant ?',
+        faq4A:
+          'Oui. Enregistrez les parents et les contacts d’urgence de chaque enfant et imprimez la liste des personnes autorisées. Les familles vérifient la leur dans le portail, avec les numéros de téléphone partiellement masqués.',
+        metaDescription:
+          'Les familles voient notes confirmées, présences, actualités de l’école, formulaires et messages via un lien privé, sans compte.',
+        metaTitle: 'Portail des familles : notes, présences et actualités',
+        title: 'Portail des familles',
+        description:
+          'Chaque famille reçoit un lien privé, en lecture seule, vers les notes confirmées et les présences.',
+        intro:
+          'Tenez les familles informées grâce à un seul lien privé, dans leur propre langue, sans compte ni mot de passe.',
+        p1Title: 'Notes et présences',
+        p1Text:
+          'Chaque famille voit les notes confirmées et les présences de son enfant. Les notes suggérées par l’IA n’apparaissent jamais avant votre confirmation.',
+        p2Title: 'Les actualités de l’école au même endroit',
+        p2Text:
+          'Les annonces, le calendrier scolaire des 90 prochains jours, le menu de la cantine avec les informations sur les allergènes, ainsi que les formulaires et les autorisations parentales, le tout dans le portail.',
+        p3Title: 'Signatures et consentements',
+        p3Text:
+          'Les familles signent formulaires, autorisations parentales et bulletins depuis leur téléphone en tapant leur nom. Vous voyez qui a répondu, relancez les autres et téléchargez le registre.',
+        p4Title: 'Messages avec l’enseignant',
+        p4Text:
+          'Les familles écrivent à l’enseignant de leur enfant depuis le portail, et l’enseignant répond dans l’application. Les e-mails indiquent seulement qu’un message attend, jamais son contenu.',
+      },
       'lesson-planning': {
         faq1Q: 'Quelles normes puis-je utiliser ?',
         faq1A:
@@ -597,7 +802,7 @@ export const marketingFr: MarketingMessages = {
           'Envoyez une présentation à un cours Google Classroom en Google Slides, ouvrez-la dans votre propre compte Canva comme design modifiable, ou enregistrez-la sur OneDrive en PowerPoint.',
         faq3Q: 'Puis-je présenter depuis TeacherHubPro ?',
         faq3A:
-          'Oui. Présentez en plein écran dans le navigateur, ou imprimez une diapositive par page.',
+          'Oui. Présentez en plein écran dans le navigateur, présentez en direct pendant que les élèves répondent sur leur propre appareil, ou imprimez une diapositive par page.',
         faq4Q: 'Dans quelles langues peuvent être les diapositives ?',
         faq4A:
           "L'IA rédige les diapositives dans la langue de votre choix : anglais, espagnol, français, portugais, allemand, italien ou chinois.",
@@ -613,8 +818,9 @@ export const marketingFr: MarketingMessages = {
         p2Title: 'Mises en page et thèmes',
         p2Text:
           'Mises en page titre, contenu, deux colonnes et citation, emoji, thèmes et transitions.',
-        p3Title: 'Présenter et imprimer',
-        p3Text: 'Présentez en plein écran, ou imprimez une diapositive par page.',
+        p3Title: 'Présenter en direct, les élèves répondent',
+        p3Text:
+          'Présentez en plein écran pendant que les élèves rejoignent le cours avec un code PIN et répondent sur leur propre appareil : sondages, nuages de mots, vérifications rapides et dessins. Ensuite, l’IA peut rédiger un résumé de ce que la classe n’a pas compris.',
         p4Title: 'Google Slides dans Classroom',
         p4Text:
           'Envoyez une présentation vers un cours Google Classroom sous forme de diaporama Google Slides que les élèves peuvent consulter.',

@@ -396,6 +396,10 @@ export const marketingIt: MarketingMessages = {
       },
     },
     featuresPage: {
+      howTitle: 'Come funziona',
+      pointsTitle: 'Cosa ottiene',
+      relatedTitle: 'Funzionalità correlate',
+      tourLink: 'Veda ogni passaggio nella visita guidata',
       faqTitle: 'Domande frequenti',
       metaTitle: 'Funzionalità: piani, voti e IA | TeacherHubPro',
       metaDescription:
@@ -451,6 +455,205 @@ export const marketingIt: MarketingMessages = {
       audiences: 'Per insegnanti, scuole, tutor e famiglie che fanno istruzione parentale',
     },
     features: {
+      'prep-agent': {
+        faq1Q: 'Quanto tempo ci vuole?',
+        faq1A:
+          'L’agente lavora in background e mostra i progressi passo dopo passo: il piano, poi diapositive e schede, il quiz e l’email. La pagina si aggiorna da sola, così Lei può continuare a lavorare.',
+        faq2Q: 'Le bozze possono contenere errori?',
+        faq2A:
+          'Sì. Le bozze dell’IA possono contenere errori, ed è per questo che Lei legge ciascuna prima di pubblicarla. I codici degli standard provengono dagli elenchi ufficiali, e ogni scheda può essere supportata da fonti affidabili in un clic.',
+        faq3Q: 'Cosa succede dopo la pubblicazione?',
+        faq3A:
+          'Ogni bozza che ha tenuto viene salvata nel Suo account, e può modificarla nel suo editor abituale come qualsiasi cosa creata da Lei.',
+        faq4Q: 'E se l’agente si ferma prima di finire?',
+        faq4A:
+          'Prema Riprendi per continuare da dove si era fermato, oppure Riprova per ricominciare la preparazione da capo.',
+        metaDescription:
+          'Scriva una frase sulla prossima settimana. L’Agente di preparazione abbozza piano, diapositive, schede, quiz del venerdì ed email ai genitori.',
+        metaTitle: 'Agente di preparazione: una settimana da una frase',
+        title: 'Agente di preparazione',
+        description:
+          'Una frase diventa una settimana: piano, diapositive, schede di esercizi, un quiz del venerdì e un’email ai genitori da rivedere.',
+        intro:
+          'Scriva una frase sulla prossima settimana. L’Agente di preparazione abbozza l’intera settimana mentre Lei fa altro, e nulla parte senza la Sua approvazione.',
+        p1Title: 'Una frase, una settimana completa',
+        p1Text:
+          'Scelga la classe, la settimana e quante lezioni. Indichi cosa tratta la settimana, ad esempio «Unità 3 di storia: la guerra di secessione americana», e scelga materia, livello e lingua delle bozze.',
+        p2Title: 'Tutto ciò che serve alla settimana',
+        p2Text:
+          'Un piano settimanale, diapositive e una scheda per ogni lezione, un quiz del venerdì archiviato nella categoria del registro dei voti che sceglie, e un’email per le famiglie. Escluda tutto ciò che non Le serve.',
+        p3Title: 'Lei approva prima che parta qualsiasi cosa',
+        p3Text:
+          'Selezioni cosa tenere, legga ogni bozza e modifichi l’email per le famiglie. Nulla viene pubblicato o inviato finché Lei non lo approva.',
+        p4Title: 'Le famiglie nella propria lingua',
+        p4Text:
+          'L’IA può tradurre l’email per le famiglie nella lingua di ciascuna. Lei controlla ogni traduzione prima dell’invio; le famiglie senza traduzione ricevono la Sua email così come l’ha scritta.',
+      },
+      games: {
+        faq1Q: 'Gli studenti hanno bisogno di un account?',
+        faq1A:
+          'No. In un gioco dal vivo entrano con un PIN e scelgono il proprio nome dall’elenco della classe. Per esercitarsi al proprio ritmo, giocano dal loro link privato di studente.',
+        faq2Q: 'I giochi possono contare come voti?',
+        faq2A:
+          'Sì, se lo desidera. Le partite giocate dal link dello studente possono contare come tentativo migliore, primo tentativo o media dei tentativi, e quei voti attendono la Sua conferma. I giochi dal vivo sono esercitazione e non diventano mai voti.',
+        faq3Q: 'Gli studenti possono giocare dal telefono?',
+        faq3A:
+          'Sì. I giochi funzionano nel browser su telefoni, tablet e computer, senza nulla da installare.',
+        faq4Q: 'In quali lingue possono essere i giochi?',
+        faq4A:
+          'L’IA abbozza i contenuti dei giochi nella lingua che sceglie: inglese, spagnolo, francese, portoghese, tedesco, italiano o cinese.',
+        metaDescription:
+          'Undici modalità di gioco con una spiegazione per ogni risposta, monitoraggio degli standard e giochi dal vivo in classe a cui si entra con un PIN.',
+        metaTitle: 'Giochi educativi e giochi dal vivo in classe',
+        title: 'Giochi e giochi dal vivo',
+        description:
+          'Giochi educativi in molte modalità e giochi dal vivo in classe a cui gli studenti partecipano con un PIN.',
+        intro:
+          'Trasformi qualsiasi argomento in un gioco in pochi minuti, poi giochi insieme alla classe sullo schermo grande o lasci che gli studenti si esercitino da soli.',
+        p1Title: 'Undici modalità di gioco',
+        p1Text:
+          'Quiz, contro il tempo, vero o falso, completa gli spazi, flashcard, abbinamenti, memory, cerca parole, cruciverba, sequenza e trascina e rilascia. Scriva Lei le domande o lasci che l’IA le abbozzi.',
+        p2Title: 'Un «perché» per ogni risposta',
+        p2Text:
+          'Dopo una partita, gli studenti vedono cosa hanno sbagliato, con la risposta giusta e una breve spiegazione. L’IA può abbozzare le spiegazioni, che Lei legge e modifica.',
+        p3Title: 'Giochi dal vivo sullo schermo grande',
+        p3Text:
+          'Gli studenti entrano con un PIN di 6 cifre e toccano il proprio nome nel Suo elenco della classe. Rispondono dal proprio dispositivo, con punti per velocità e serie di risposte corrette, e lo schermo grande mostra come ha risposto la classe.',
+        p4Title: 'Copertura degli standard',
+        p4Text:
+          'Associ le domande agli standard e veda come è andata la classe su ciascuno, con un clic per rispiegare ciò che richiede più lavoro.',
+      },
+      'learning-paths': {
+        faq1Q: 'I punteggi delle verifiche vanno nel registro dei voti?',
+        faq1A:
+          'No. I percorsi di apprendimento servono solo per esercitarsi, quindi i punteggi delle verifiche non vanno mai nel registro dei voti.',
+        faq2Q: 'Posso stampare un percorso?',
+        faq2A: 'Sì. Stampi qualsiasi percorso, con le soluzioni se le desidera.',
+        faq3Q: 'Cosa viene inviato all’IA?',
+        faq3A:
+          'Solo ciò che serve al compito. Le richieste e i lavori degli studenti non vengono mai registrati nei log, e l’analisi dello studente viene abbozzata solo a partire dai numeri.',
+        faq4Q: 'Cosa succede a un percorso precedente?',
+        faq4A:
+          'Quando assegna un nuovo percorso in una materia, il percorso precedente dello studente in quella materia viene archiviato, così vede sempre quello attuale.',
+        metaDescription:
+          'Brevi lezioni con verifiche, abbozzate dall’IA al livello di ogni studente, riviste dal docente e assegnate tramite un link privato.',
+        metaTitle: 'Percorsi di apprendimento personalizzati per ogni studente',
+        title: 'Percorsi di apprendimento',
+        description:
+          'Lezioni abbozzate dall’IA con verifiche di comprensione, assegnate agli studenti tramite link privati.',
+        intro:
+          'Dia a ogni studente una breve serie di lezioni al suo livello, e scopra chi potrebbe aver bisogno di aiuto prima che si veda nei voti.',
+        p1Title: 'Abbozzati per ogni studente',
+        p1Text:
+          'Scelga uno studente o tutta la classe, la materia, il livello e il numero di lezioni. L’IA abbozza un percorso per ogni studente al suo livello; lasci vuoto l’argomento per proseguire da dove si trova ciascuno.',
+        p2Title: 'Lei rivede prima che gli studenti lo vedano',
+        p2Text:
+          'Modifichi la lettura, l’obiettivo e ogni domanda di verifica, poi assegni il percorso. Compare sul link privato dello studente solo dopo che Lei lo ha assegnato.',
+        p3Title: 'Si adatta mentre imparano',
+        p3Text:
+          'Gli studenti leggono ogni lezione, rispondono a una breve verifica e vedono il proprio punteggio. Il percorso successivo si adatta ai risultati, su cinque livelli per ogni materia.',
+        p4Title: 'Analisi sugli studenti',
+        p4Text:
+          'La pagina di ogni studente riunisce voti, presenze e note, e un riepilogo dell’IA suggerisce i prossimi passi da valutare.',
+      },
+      'command-center': {
+        faq1Q: 'Devo configurarlo?',
+        faq1A:
+          'No. Si compila da solo con le Sue classi, gli orari, le presenze, i compiti e i piani di lezione man mano che usa TeacherHubPro.',
+        faq2Q: 'Chi vede l’elenco degli studenti che potrebbero aver bisogno di aiuto?',
+        faq2A: 'Compare solo nell’app del docente. Studenti e famiglie non lo vedono mai.',
+        faq3Q: 'Che cos’è Studente 360?',
+        faq3A:
+          'Una pagina per ogni studente con media, presenze, lavori mancanti, una cronologia e le Sue note private.',
+        faq4Q: 'Funziona sul telefono?',
+        faq4A: 'Sì. TeacherHubPro funziona nel browser su telefoni, tablet e computer.',
+        metaDescription:
+          'Lezioni di oggi, presenze, lavori da correggere, studenti che potrebbero aver bisogno di aiuto e lezioni della settimana in un’unica dashboard.',
+        metaTitle: 'Centro di controllo: la giornata in una schermata',
+        title: 'Centro di controllo',
+        description:
+          'Le lezioni di oggi, cosa valutare, gli studenti che potrebbero aver bisogno di aiuto e suggerimenti.',
+        intro:
+          'Inizi ogni mattina sapendo cosa La aspetta oggi, senza aprire cinque pagine diverse.',
+        p1Title: 'Le lezioni di oggi',
+        p1Text:
+          'Ogni classe che ha lezione oggi, con l’ora, il numero di studenti e se l’appello è già stato fatto, più un pulsante per farlo.',
+        p2Title: 'Cosa valutare',
+        p2Text:
+          'I lavori consegnati che La aspettano, i compiti senza voto e ciò che è in ritardo, ciascuno a un clic di distanza.',
+        p3Title: 'Studenti che potrebbero aver bisogno di aiuto',
+        p3Text:
+          'Un elenco basato su voti bassi e insufficienti, lavori mancanti, assenze e ritardi, così può intervenire per tempo. È un segnale per Lei, mai un’etichetta visibile a studenti o famiglie.',
+        p4Title: 'Suggerimenti e prossimi passi',
+        p4Text:
+          'Suggerimenti contrassegnati come urgenti, a breve o quando può, le Sue lezioni dei prossimi 7 giorni e un promemoria quando una preparazione settimanale è pronta da rivedere.',
+      },
+      'online-tests': {
+        faq1Q: 'Gli studenti vedono il voto suggerito dall’IA?',
+        faq1A:
+          'No. Un suggerimento resta una bozza finché Lei non lo conferma o lo modifica. Solo i voti confermati arrivano al registro dei voti, alle pagelle e alle famiglie.',
+        faq2Q: 'Il PDF che carico viene conservato?',
+        faq2A: 'No. Il PDF viene eliminato non appena le sue domande sono state lette.',
+        faq3Q: 'E se uno studente condivide il proprio link?',
+        faq3A:
+          'Disattivi il link o lo sostituisca con uno nuovo. Il vecchio link smette subito di funzionare.',
+        faq4Q: 'I lavori degli studenti vengono inviati all’IA?',
+        faq4A:
+          'Solo ciò che serve alla valutazione. I nomi degli studenti non vengono inviati quando non servono, e le richieste e i lavori degli studenti non vengono registrati nei log.',
+        metaDescription:
+          'Trasformi una verifica in PDF in un compito online, la condivida con link privati per gli studenti e confermi i voti suggeriti dall’IA.',
+        metaTitle: 'Verifiche online con voti suggeriti dall’IA',
+        title: 'Verifiche online e valutazione con IA',
+        description:
+          'Crei domande o importi una verifica in PDF; gli studenti rispondono da un link; Lei conferma i voti suggeriti dall’IA.',
+        intro:
+          'Trasformi la verifica che ha già in un compito online, e dedichi il tempo della correzione alle risposte che hanno bisogno di Lei.',
+        p1Title: 'Da PDF a verifica online',
+        p1Text:
+          'Carichi una scheda o una verifica in PDF. L’IA ne estrae le domande in un editor dove Lei controlla ciascuna prima di salvare. Oppure scriva Lei le domande.',
+        p2Title: 'Link privati per gli studenti',
+        p2Text:
+          'Ogni studente riceve un link privato, senza account né password. Ogni risposta è collegata allo studente giusto del Suo elenco della classe, e può sostituire o disattivare un link in qualsiasi momento.',
+        p3Title: 'Qualsiasi dispositivo, con lettura ad alta voce',
+        p3Text:
+          'Gli studenti rispondono da telefono, tablet o computer e consegnano. Le domande possono essere lette ad alta voce per gli studenti che imparano meglio ascoltando.',
+        p4Title: 'L’IA suggerisce, Lei decide',
+        p4Text:
+          'Le domande a scelta si correggono da sole. Per le risposte scritte l’IA suggerisce un punteggio e un commento, e nulla conta finché Lei non lo conferma o lo modifica.',
+      },
+      'family-portal': {
+        faq1Q: 'Le famiglie hanno bisogno di un account?',
+        faq1A:
+          'No. Ogni famiglia riceve un link privato, che Lei può sostituire o disattivare in qualsiasi momento.',
+        faq2Q: 'In quali lingue è disponibile il portale?',
+        faq2A:
+          'Inglese, spagnolo, francese, portoghese, tedesco, italiano e cinese. Gli avvisi e gli aggiornamenti settimanali possono anche essere inviati via email a ogni famiglia nella sua lingua.',
+        faq3Q: 'Le famiglie possono vedere i voti suggeriti dall’IA?',
+        faq3A: 'No. Le famiglie vedono solo i voti che Lei ha confermato.',
+        faq4Q: 'Posso stampare l’elenco delle persone autorizzate al ritiro?',
+        faq4A:
+          'Sì. Registri i genitori e i contatti di emergenza di ogni studente e stampi l’elenco per il ritiro. Le famiglie controllano il proprio nel portale, con i numeri di telefono parzialmente nascosti.',
+        metaDescription:
+          'Le famiglie vedono voti confermati, presenze, notizie della scuola, moduli e messaggi tramite un link privato, senza bisogno di un account.',
+        metaTitle: 'Portale per le famiglie: voti, presenze e notizie',
+        title: 'Portale per le famiglie',
+        description:
+          'Ogni famiglia riceve un link privato, in sola lettura, ai voti confermati e alle presenze.',
+        intro:
+          'Tenga informate le famiglie con un unico link privato, nella loro lingua, senza account né password.',
+        p1Title: 'Voti e presenze',
+        p1Text:
+          'Ogni famiglia vede i voti confermati e le presenze dei propri figli. I voti suggeriti dall’IA non compaiono mai finché Lei non li conferma.',
+        p2Title: 'Le notizie della scuola in un unico posto',
+        p2Text:
+          'Avvisi, il calendario scolastico dei prossimi 90 giorni, il menù della mensa con le note sugli allergeni, e moduli e autorizzazioni, tutto nel portale.',
+        p3Title: 'Firme e consensi',
+        p3Text:
+          'Le famiglie firmano moduli, autorizzazioni e pagelle dal telefono digitando il proprio nome. Lei vede chi ha risposto, invia un promemoria agli altri e scarica il registro.',
+        p4Title: 'Messaggi con l’insegnante',
+        p4Text:
+          'Le famiglie scrivono all’insegnante dei propri figli dal portale e l’insegnante risponde nell’app. Le email avvisano solo che c’è un messaggio in attesa, mai cosa dice.',
+      },
       'lesson-planning': {
         faq1Q: 'Quali standard posso usare?',
         faq1A:
@@ -587,7 +790,7 @@ export const marketingIt: MarketingMessages = {
           'Invii una presentazione a un corso di Google Classroom come Google Slides, la apra nel Suo account Canva come design modificabile o la salvi su OneDrive come PowerPoint.',
         faq3Q: 'Posso presentare da TeacherHubPro?',
         faq3A:
-          'Sì. Presenti a schermo intero nel browser, oppure stampi una diapositiva per pagina.',
+          'Sì. Presenti a schermo intero nel browser, presenti dal vivo mentre gli studenti rispondono dal proprio dispositivo, oppure stampi una diapositiva per pagina.',
         faq4Q: 'In quali lingue possono essere le diapositive?',
         faq4A:
           "L'IA scrive le diapositive nella lingua che sceglie: inglese, spagnolo, francese, portoghese, tedesco, italiano o cinese.",
@@ -603,8 +806,9 @@ export const marketingIt: MarketingMessages = {
           'Indichi un argomento, una materia e una classe, oppure parta da una presentazione vuota.',
         p2Title: 'Layout e temi',
         p2Text: 'Layout con titolo, contenuto, due colonne e citazione, emoji, temi e transizioni.',
-        p3Title: 'Presentare e stampare',
-        p3Text: 'Presenti a schermo intero o stampi una diapositiva per pagina.',
+        p3Title: 'Presentare dal vivo, gli studenti rispondono',
+        p3Text:
+          'Presenti a schermo intero mentre gli studenti entrano con un PIN e rispondono dal proprio dispositivo a sondaggi, nuvole di parole, verifiche rapide e disegni. Al termine, l’IA può abbozzare un riepilogo di ciò che la classe non ha capito.',
         p4Title: 'Google Slides in Classroom',
         p4Text:
           'Invii una presentazione a un corso di Google Classroom come presentazione Google Slides consultabile dagli studenti.',
