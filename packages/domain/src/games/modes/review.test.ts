@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { optionsOf } from '../question-types.ts';
 import type { ContentOf } from '../content.ts';
 import { fillBlanksMode } from './fill-blanks.ts';
 import { matchingMode } from './pair-modes.ts';
@@ -24,7 +25,7 @@ describe('the review after a round', () => {
     const view = quizMode.prepare(questions, 9);
     const right = quizMode.solve(questions, 9) as number[];
     const largest = view.questions.findIndex((q) => q.prompt === 'Largest?');
-    const wrong = view.questions[largest]?.options.indexOf('Venus') ?? -1;
+    const wrong = optionsOf(view.questions[largest] ?? {}).indexOf('Venus');
     const answers = right.map((answer, index) => (index === largest ? wrong : answer));
 
     expect(quizMode.review(questions, 9, answers)).toEqual([

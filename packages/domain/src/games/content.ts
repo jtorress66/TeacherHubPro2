@@ -1,19 +1,11 @@
-import { ok, type Result } from '../shared/result.ts';
-import { invalid, requiredText, type ValidationError } from '../shared/validation.ts';
+import { ok } from '../shared/result.ts';
+import { invalid } from '../shared/validation.ts';
 import { typedStandardCodes } from '../lesson-plans/plan-standards.ts';
 import { checkPicture, type GamePicture } from './game-picture.ts';
+import { distinctTexts, itemText, sameText, type Checked } from './item-text.ts';
+import { checkQuestion, isScoredQuestion, type QuestionItem } from './question-types.ts';
 
-export interface QuestionItem {
-  readonly prompt: string;
-  readonly options: readonly string[];
-  /** The index of the correct option. */
-  readonly answer: number;
-  readonly picture?: GamePicture;
-  /** Why the right answer is right, shown to a student after they answer. */
-  readonly explanation?: string;
-  /** The standards this item practises (codes the teacher typed). */
-  readonly standards?: readonly string[];
-}
+export type { QuestionItem } from './question-types.ts';
 
 export interface StatementItem {
   readonly statement: string;
@@ -79,47 +71,7 @@ export type ItemOf<K extends ContentKind> = ContentOf<K>['items'][number];
 
 export const blank = '___';
 export const maxGameItems = 30;
-export const maxItemTextLength = 300;
-export const minOptions = 2;
-export const maxOptions = 6;
-
-/** Filler a model or a hurried teacher leaves behind (from the original app's validator). */
-const placeholderPatterns: readonly RegExp[] = [
-  /\btodo\b/i,
-  /lorem ipsum/i,
-  /your (answer|question|text) here/i,
-  /^option [a-f]$/i,
-  /\[insert/i,
-  /\bplaceholder\b/i,
-  /\btbd\b/i,
-];
-
-export const isPlaceholder = (text: string): boolean =>
-  placeholderPatterns.some((pattern) => pattern.test(text.trim()));
-
-const sameText = (a: string): string => a.trim().toLocaleLowerCase();
-
-type Checked<T> = Result<T, ValidationError>;
-
-/** A required, short, non-placeholder text. */
-function itemText(field: string, value: string): Checked<string> {
-  const text = requiredText(field, value, maxItemTextLength);
-  if (!text.ok) return text;
-  return isPlaceholder(text.value) ? invalid(field, 'not_allowed') : text;
-}
-
-function distinctTexts(field: string, values: readonly string[]): Checked<string[]> {
-  const texts: string[] = [];
-  for (const value of values) {
-    const text = itemText(field, value);
-    if (!text.ok) return text;
-    if (texts.some((seen) => sameText(seen) === sameText(text.value))) {
-      return invalid(field, 'duplicate');
-    }
-    texts.push(text.value);
-  }
-  return ok(texts);
-}
+export { isPlaceholder, maxItemTextLength, maxOptions, minOptions } from './item-text.ts';
 
 /** The most standards one item can be tagged with. */
 export const maxItemStandards = 5;
@@ -160,26 +112,18 @@ interface KindRules<K extends ContentKind> {
   readonly minItems: number;
   /** Checks one item; `others` are the items already accepted. */
   check(field: string, item: ItemOf<K>, others: readonly ItemOf<K>[]): Checked<ItemOf<K>>;
+  /** Rules about the items together, after each one passed; null when they suit. */
+  readonly checkAll?: (items: readonly ItemOf<K>[]) => Checked<never> | null;
 }
 
 const questionRules: KindRules<'questions'> = {
   minItems: 3,
   check(field, item) {
-    const prompt = itemText(field, item.prompt);
-    if (!prompt.ok) return prompt;
-    if (item.options.length < minOptions) return invalid(`${field}.options`, 'too_short');
-    if (item.options.length > maxOptions) return invalid(`${field}.options`, 'too_long');
-    const options = distinctTexts(`${field}.options`, item.options);
-    if (!options.ok) return options;
-    if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer >= options.value.length) {
-      return invalid(`${field}.answer`, 'out_of_range');
-    }
-    return withExtras(
-      field,
-      { prompt: prompt.value, options: options.value, answer: item.answer },
-      item,
-    );
+    const checked = checkQuestion(field, item);
+    return checked.ok ? withExtras(field, checked.value as QuestionItem, item) : checked;
   },
+  // Polls have no right answer, so a game needs at least one question that does.
+  checkAll: (items) => (items.some(isScoredQuestion) ? null : invalid('items', 'not_allowed')),
 };
 
 const statementRules: KindRules<'statements'> = {
@@ -294,7 +238,7 @@ function validateItems<K extends ContentKind>(
     if (!checked.ok) return checked;
     accepted.push(checked.value);
   }
-  return ok(accepted);
+  return rules.checkAll?.(accepted) ?? ok(accepted);
 }
 
 /** Checks and trims a game's content: the quality rules every game must meet before saving. */

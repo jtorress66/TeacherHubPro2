@@ -9,6 +9,8 @@ import {
   type GroupItem,
   type ItemOf,
   type PairItem,
+  optionsOf,
+  type ChoiceQuestion,
   type QuestionItem,
   type SentenceItem,
   type StatementItem,
@@ -71,11 +73,11 @@ export const replaceItem = <T>(items: readonly T[], index: number, item: T): rea
   items.map((current, i) => (i === index ? item : current));
 
 /** A question with one more empty answer choice (up to the most allowed). */
-export const addOption = (item: QuestionItem): QuestionItem =>
+export const addOption = (item: ChoiceQuestion): ChoiceQuestion =>
   item.options.length >= maxOptions ? item : { ...item, options: [...item.options, ''] };
 
 /** A question without one answer choice; the right answer stays on the same choice. */
-export function removeOption(item: QuestionItem, index: number): QuestionItem {
+export function removeOption(item: ChoiceQuestion, index: number): ChoiceQuestion {
   if (item.options.length <= minOptions) return item;
   const options = item.options.filter((_, i) => i !== index);
   const answer = index === item.answer ? 0 : index < item.answer ? item.answer - 1 : item.answer;
@@ -184,7 +186,7 @@ function withCleanStandards<T>(item: T): T {
 const allBlank = (...texts: readonly string[]) => texts.every((text) => text.trim() === '');
 
 const blanks: { readonly [K in ContentKind]: (item: ItemOf<K>) => boolean } = {
-  questions: (item) => !item.picture && allBlank(item.prompt, ...item.options),
+  questions: (item) => !item.picture && allBlank(item.prompt, ...optionsOf(item)),
   statements: (item) => !item.picture && allBlank(item.statement),
   sentences: (item) => !item.picture && allBlank(item.text, item.answer),
   pairs: (item) => !item.picture && allBlank(item.term, item.definition),

@@ -170,6 +170,25 @@ export function liveRepositoryContract(name: string, make: () => LiveRepositorie
       expect((await players.findById(schoolA, ana.id))?.team).toBe(3);
     });
   });
+
+  describe(`${name} (answer types)`, () => {
+    it('keeps a typed answer, a slider’s number and an unscored poll vote', async () => {
+      const { sessions: sessionRepo, players, answers } = make();
+      await sessionRepo.save(aLiveSession({ schoolId: schoolA }));
+      await players.save(aLivePlayer({ schoolId: schoolA }));
+      const typed = aLiveAnswer({ schoolId: schoolA, choice: -1, text: 'Bogota' });
+      const slid = aLiveAnswer({ schoolId: schoolA, question: 1, choice: -1, value: 1866.5 });
+      const vote = aLiveAnswer({
+        schoolId: schoolA,
+        question: 2,
+        correct: false,
+        scored: false,
+        points: 0,
+      });
+      for (const answer of [typed, slid, vote]) await answers.save(answer);
+      expect(await answers.listBySessions(schoolA, [typed.sessionId])).toEqual([typed, slid, vote]);
+    });
+  });
 }
 
 export function ticketSignerContract(name: string, make: () => TicketSigner): void {

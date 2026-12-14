@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { optionsOf, rightAnswerText } from './question-types.ts';
 import type { ContentOf, GameContent } from './content.ts';
 import { defineMode, gridLetters, listOf, sameAnswer } from './game-mode.ts';
 
@@ -59,8 +60,8 @@ describe('defineMode', () => {
     expect(view.items).toHaveLength(4);
     for (const item of view.items) {
       const pair = pairs.items.find((p) => p.term === item.prompt);
-      expect(item.options).toHaveLength(4);
-      expect(item.options[item.answer]).toBe(pair?.definition);
+      expect(optionsOf(item)).toHaveLength(4);
+      expect(rightAnswerText(item)).toBe(pair?.definition);
     }
   });
 

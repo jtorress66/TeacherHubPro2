@@ -1,13 +1,6 @@
 import { blank } from '../content.ts';
 import type { GamePicture } from '../game-picture.ts';
-import {
-  defineMode,
-  explanationsOf,
-  listOf,
-  sameAnswer,
-  scored,
-  typedAt,
-} from '../game-mode.ts';
+import { defineMode, explanationsOf, listOf, sameAnswer, scored, typedAt } from '../game-mode.ts';
 import { shuffle } from '../random.ts';
 
 export interface ShownSentence {

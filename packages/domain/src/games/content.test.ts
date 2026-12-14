@@ -345,7 +345,12 @@ describe('validateContent with explanations', () => {
             answer: 1,
             explanation: '  Jupiter is more than twice as massive as all other planets together. ',
           },
-          { prompt: 'Closest to the Sun?', options: ['Mercury', 'Earth'], answer: 0, explanation: ' ' },
+          {
+            prompt: 'Closest to the Sun?',
+            options: ['Mercury', 'Earth'],
+            answer: 0,
+            explanation: ' ',
+          },
           { prompt: 'The red planet?', options: ['Saturn', 'Mars'], answer: 1 },
         ],
       }),

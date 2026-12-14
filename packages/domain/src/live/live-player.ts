@@ -31,8 +31,15 @@ export interface LiveAnswer {
   readonly question: number;
   /** The question's text, so insights can match it across sessions (each shuffles its order). */
   readonly prompt: string;
+  /** The tapped option; -1 for a typed or slider answer. */
   readonly choice: number;
+  /** What a student typed: shown only to the teacher, after the game. */
+  readonly text: string | null;
+  /** A slider's number. */
+  readonly value: number | null;
   readonly correct: boolean;
+  /** False for a poll vote, which has no right answer and never counts. */
+  readonly scored: boolean;
   readonly ms: number;
   readonly points: number;
 }
@@ -68,11 +75,19 @@ export function livePoints(answer: {
   return speed + Math.min(answer.streakBefore * streakBonus, maxStreakBonus);
 }
 
-/** Correct answers in a row just before `question`; a wrong or missed one ends it. */
+/**
+ * Correct answers in a row just before `question`; a wrong or missed one ends it, and a poll
+ * vote is passed over.
+ */
 function streakBefore(previous: readonly LiveAnswer[], question: number): number {
   const byQuestion = new Map(previous.map((a) => [a.question, a]));
   let streak = 0;
-  for (let q = question - 1; q >= 0 && byQuestion.get(q)?.correct === true; q -= 1) streak += 1;
+  for (let q = question - 1; q >= 0; q -= 1) {
+    const answer = byQuestion.get(q);
+    if (answer?.scored === false) continue;
+    if (answer?.correct !== true) break;
+    streak += 1;
+  }
   return streak;
 }
 
@@ -84,7 +99,13 @@ export interface AnswerInput {
   readonly question: number;
   readonly prompt: string;
   readonly choice: number;
+  readonly text?: string | null;
+  readonly value?: number | null;
   readonly correct: boolean;
+  /** How much of the points it earns, from 0 to 1 (a close slider answer earns part). */
+  readonly credit?: number;
+  /** False for a poll vote. */
+  readonly scored?: boolean;
   readonly now: Date;
 }
 
@@ -98,6 +119,13 @@ export function answerQuestion(input: AnswerInput): Result<LiveAnswer, Validatio
   const ms = Math.max(0, input.now.getTime() - started);
   const limitMs = questionLimitMs(session);
   if (ms > limitMs) return invalid('answer', 'out_of_range');
+  const scored = input.scored ?? true;
+  const full = livePoints({
+    correct: scored && input.correct,
+    ms,
+    limitMs,
+    streakBefore: streakBefore(input.previous, question),
+  });
   return ok({
     schoolId: player.schoolId,
     sessionId: session.id,
@@ -105,14 +133,12 @@ export function answerQuestion(input: AnswerInput): Result<LiveAnswer, Validatio
     question,
     prompt: input.prompt,
     choice: input.choice,
-    correct: input.correct,
+    text: input.text ?? null,
+    value: input.value ?? null,
+    correct: scored && input.correct,
+    scored,
     ms,
-    points: livePoints({
-      correct: input.correct,
-      ms,
-      limitMs,
-      streakBefore: streakBefore(input.previous, question),
-    }),
+    points: Math.round(full * (input.credit ?? 1)),
   });
 }
 
@@ -128,13 +154,19 @@ export interface LiveStanding {
 
 export function standingOf(playerId: LivePlayerId, answers: readonly LiveAnswer[]): LiveStanding {
   const own = answers
-    .filter((a) => a.playerId === playerId)
+    .filter((a) => a.playerId === playerId && a.scored)
     .sort((a, b) => a.question - b.question);
   let streak = 0;
   let bestStreak = 0;
   let last = -1;
+  // Poll questions (anyone's vote shows which they are) never break a streak.
+  const polls = new Set(answers.filter((a) => !a.scored).map((a) => a.question));
+  const follows = (question: number) => {
+    for (let q = last + 1; q < question; q += 1) if (!polls.has(q)) return false;
+    return true;
+  };
   for (const a of own) {
-    streak = a.correct && a.question === last + 1 ? streak + 1 : a.correct ? 1 : 0;
+    streak = a.correct && follows(a.question) ? streak + 1 : a.correct ? 1 : 0;
     bestStreak = Math.max(bestStreak, streak);
     last = a.question;
   }
@@ -182,6 +214,8 @@ export interface QuestionStats {
   readonly percentCorrect: number | null;
   /** How many tapped each option. */
   readonly distribution: readonly number[];
+  /** Slider answers, smallest first (no names). */
+  readonly values: readonly number[];
 }
 
 export function questionStats(
@@ -190,7 +224,8 @@ export function questionStats(
   optionCount: number,
 ): QuestionStats {
   const forQuestion = answers.filter((a) => a.question === question);
-  const correct = forQuestion.filter((a) => a.correct).length;
+  const scored = forQuestion.filter((a) => a.scored);
+  const correct = scored.filter((a) => a.correct).length;
   const distribution = Array.from(
     { length: optionCount },
     (_, option) => forQuestion.filter((a) => a.choice === option).length,
@@ -198,9 +233,9 @@ export function questionStats(
   return {
     answered: forQuestion.length,
     correct,
-    percentCorrect:
-      forQuestion.length === 0 ? null : Math.round((correct / forQuestion.length) * 100),
+    percentCorrect: scored.length === 0 ? null : Math.round((correct / scored.length) * 100),
     distribution,
+    values: forQuestion.flatMap((a) => (a.value === null ? [] : [a.value])).sort((a, b) => a - b),
   };
 }
 

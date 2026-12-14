@@ -77,7 +77,10 @@ const answer = (
   question,
   prompt,
   choice: correct ? 1 : 0,
+  text: null,
+  value: null,
   correct,
+  scored: true,
   ms,
   points,
 });
@@ -244,12 +247,14 @@ describe('standings, leaderboard and question stats', () => {
       correct: 2,
       percentCorrect: 67,
       distribution: [1, 2, 0, 0],
+      values: [],
     });
     expect(questionStats(answers, 4, 2)).toEqual({
       answered: 0,
       correct: 0,
       percentCorrect: null,
       distribution: [0, 0],
+      values: [],
     });
   });
 });
@@ -312,5 +317,83 @@ describe('rosterNames', () => {
       { studentId: 's1', name: 'Ana Z.' },
       { studentId: 's2', name: 'Ben' },
     ]);
+  });
+});
+
+describe('typed, slider and poll answers', () => {
+  const ana = player('Ana');
+  const base = {
+    session: session(),
+    player: ana,
+    previous: [] as LiveAnswer[],
+    question: 0,
+    prompt: 'Q0',
+    now: after(0),
+  };
+
+  it('keeps what was typed or the slider’s number with the answer', () => {
+    const typed = valueOf(answerQuestion({ ...base, choice: -1, text: 'Bogota', correct: true }));
+    expect(typed).toMatchObject({ choice: -1, text: 'Bogota', value: null, points: 1000 });
+    const slid = valueOf(answerQuestion({ ...base, choice: -1, value: 1866, correct: true }));
+    expect(slid).toMatchObject({ text: null, value: 1866 });
+  });
+
+  it('scales the points by the credit a close slider answer earns', () => {
+    const close = valueOf(
+      answerQuestion({ ...base, choice: -1, value: 1866, correct: true, credit: 0.75 }),
+    );
+    expect(close.points).toBe(750);
+  });
+
+  it('a poll vote earns no points and is not scored', () => {
+    const vote = valueOf(answerQuestion({ ...base, choice: 1, correct: false, scored: false }));
+    expect(vote).toMatchObject({ scored: false, correct: false, points: 0 });
+  });
+
+  it('a poll neither ends nor adds to a streak, nor counts as correct', () => {
+    const poll = { ...answer(ana, 1, false, 1, 0), scored: false };
+    const previous = [answer(ana, 0, true, 1, 1000), poll];
+    const third = valueOf(
+      answerQuestion({
+        ...base,
+        session: { ...session(), current: 2 },
+        previous,
+        question: 2,
+        choice: 0,
+        correct: true,
+      }),
+    );
+    expect(third.points).toBe(1100);
+    expect(standingOf(ana.id, [...previous, third])).toMatchObject({
+      correct: 2,
+      answered: 2,
+      streak: 2,
+      bestStreak: 2,
+    });
+  });
+
+  it('question stats leave polls out of % correct, and list slider numbers in order', () => {
+    const ben = player('Ben');
+    const votes = [
+      { ...answer(ana, 0, false, 1, 0), scored: false, choice: 1 },
+      { ...answer(ben, 0, false, 1, 0), scored: false, choice: 1 },
+    ];
+    expect(questionStats(votes, 0, 2)).toMatchObject({
+      answered: 2,
+      percentCorrect: null,
+      distribution: [0, 2],
+    });
+    const slid = [
+      { ...answer(ana, 1, true, 1, 900), choice: -1, value: 1870 },
+      { ...answer(ben, 1, false, 1, 0), choice: -1, value: 1850 },
+    ];
+    expect(questionStats(slid, 1, 0)).toMatchObject({ percentCorrect: 50, values: [1850, 1870] });
+  });
+
+  it('insights leave poll votes out', () => {
+    const poll = { ...answer(ana, 0, false, 1, 0, 'Favourite?'), scored: false };
+    const insights = liveInsights(1, [ana], [poll, answer(ana, 1, true, 1, 1000)]);
+    expect(insights.questions.map((q) => q.prompt)).toEqual(['Q1']);
+    expect(insights.students[0]).toMatchObject({ answered: 1, accuracy: 100 });
   });
 });

@@ -8,6 +8,8 @@ import {
   type GroupItem,
   type ItemOf,
   type PairItem,
+  isChoiceQuestion,
+  type ChoiceQuestion,
   type QuestionItem,
   type SentenceItem,
   type StandardInfo,
@@ -103,7 +105,6 @@ function QuestionCard({
   readonly item: QuestionItem;
   readonly onChange: (item: QuestionItem) => void;
 }) {
-  const group = useId();
   return (
     <>
       <CardText
@@ -127,6 +128,24 @@ function QuestionCard({
           onChange({ ...item, explanation });
         }}
       />
+      {isChoiceQuestion(item) ? <ChoiceFields t={t} item={item} onChange={onChange} /> : null}
+    </>
+  );
+}
+
+/** A multiple-choice question's options and which one is right. */
+function ChoiceFields({
+  t,
+  item,
+  onChange,
+}: {
+  readonly t: T;
+  readonly item: ChoiceQuestion;
+  readonly onChange: (item: QuestionItem) => void;
+}) {
+  const group = useId();
+  return (
+    <>
       <ul className="builder-options">
         {item.options.map((option, index) => {
           const number = index + 1;

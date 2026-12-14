@@ -26,8 +26,10 @@ const percent = (part: number, whole: number): number => Math.round((part / whol
 export function liveInsights(
   sessionCount: number,
   players: readonly LivePlayer[],
-  answers: readonly LiveAnswer[],
+  allAnswers: readonly LiveAnswer[],
 ): LiveInsights {
+  // Poll votes have no right answer, so they say nothing about how the class is doing.
+  const answers = allAnswers.filter((a) => a.scored);
   const byPrompt = new Map<string, { answered: number; correct: number }>();
   for (const a of answers) {
     const entry = byPrompt.get(a.prompt) ?? { answered: 0, correct: 0 };

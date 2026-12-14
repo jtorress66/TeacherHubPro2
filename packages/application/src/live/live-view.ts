@@ -2,6 +2,7 @@ import {
   isCorrectLiveAnswer,
   liveExplanation,
   liveLeaderboard,
+  liveRightAnswer,
   liveQuestions,
   ok,
   percentOf,
@@ -73,7 +74,10 @@ export interface LiveView {
   /** Teams by their members' average points; empty without teams. */
   readonly teams: readonly TeamRow[];
   readonly reveal: {
+    /** The right option to tap; -1 for typed, slider and poll questions. */
     readonly correctChoice: number;
+    /** The right answer as text; null for a poll. */
+    readonly rightAnswer: string | null;
     readonly stats: QuestionStats;
     /** Why the answer is right, if the teacher wrote it; sent only at the reveal. */
     readonly explanation: string | null;
@@ -89,7 +93,12 @@ export interface LiveView {
     readonly correct: number;
     readonly streak: number;
     readonly answeredCurrent: boolean;
-    readonly lastAnswer: { readonly correct: boolean; readonly points: number } | null;
+    /** `scored` is false for a poll vote, which is neither right nor wrong. */
+    readonly lastAnswer: {
+      readonly correct: boolean;
+      readonly points: number;
+      readonly scored: boolean;
+    } | null;
   } | null;
   /** Self-paced sessions, for the host: each player's plays and best score so far. */
   readonly selfPaced:
@@ -126,6 +135,7 @@ function revealOf(
   );
   return {
     correctChoice,
+    rightAnswer: liveRightAnswer(game, session.mode, session.seed, session.current, modes),
     stats: questionStats(answers, session.current, question.options.length),
     explanation: liveExplanation(game, session.mode, session.seed, session.current, modes),
   };
@@ -216,7 +226,11 @@ export class GetLiveView {
               lastAnswer:
                 lastAnswer === null || !revealed
                   ? null
-                  : { correct: lastAnswer.correct, points: lastAnswer.points },
+                  : {
+                      correct: lastAnswer.correct,
+                      points: lastAnswer.points,
+                      scored: lastAnswer.scored,
+                    },
             },
       selfPaced:
         isHost && session.kind === 'self_paced'

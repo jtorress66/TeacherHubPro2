@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { optionsOf, rightAnswerText } from '../question-types.ts';
 import type { ContentOf } from '../content.ts';
 import { gridLetters } from '../game-mode.ts';
 import { seededRandom } from '../random.ts';
@@ -35,7 +36,7 @@ describe('quiz and time attack', () => {
     const view = quizMode.prepare(questions, 9);
     const answers = view.questions.map((q) => {
       const item = questions.items.find((i) => i.prompt === q.prompt);
-      return q.options.indexOf(item?.options[item.answer] ?? '');
+      return optionsOf(q).indexOf(item === undefined ? '' : (rightAnswerText(item) ?? ''));
     });
     expect(quizMode.score(questions, 9, answers).score).toBe(3);
     expect(quizMode.score(questions, 9, [answers[0], -1]).results).toEqual([true, false, false]);
@@ -57,7 +58,7 @@ describe('quiz and time attack', () => {
       'Planet',
       'Sun',
     ]);
-    expect(view.questions.every((q) => q.options.length === 4)).toBe(true);
+    expect(view.questions.every((q) => optionsOf(q).length === 4)).toBe(true);
   });
 });
 

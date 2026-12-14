@@ -46,6 +46,12 @@ export interface GameMode<V extends ModeView = ModeView> {
   score(content: GameContent, seed: number, answers: unknown): RoundScore;
   /** The missed items with their right answers; empty for modes without a review. */
   review(content: GameContent, seed: number, answers: unknown): readonly ReviewItem[];
+  /** Every item of the round as the review shows it, in round order (missed or not). */
+  reviewAll(content: GameContent, seed: number, answers: unknown): readonly ReviewItem[];
+  /** How much of each item's points the answers earn, from 0 to 1 (close slider answers earn part). */
+  credit(content: GameContent, seed: number, answers: unknown): readonly number[];
+  /** Whether each item counts toward the score (a poll does not). */
+  counts(content: GameContent, seed: number): readonly boolean[];
 }
 
 export interface PreparedRound<V, Key> {
@@ -64,6 +70,10 @@ export interface ModeDefinition<K extends ContentKind, V extends ModeView, Key> 
   score(key: Key, answers: unknown): RoundScore;
   /** Every item of the round as the review shows it, in round order (missed ones are kept). */
   readonly review?: (round: PreparedRound<V, Key>, answers: unknown) => readonly ReviewItem[];
+  /** Each item's credit from 0 to 1; by default 1 for a right answer and 0 otherwise. */
+  readonly credit?: (key: Key, answers: unknown) => readonly number[];
+  /** Whether each item counts; by default every item does. */
+  readonly counts?: (key: Key) => readonly boolean[];
 }
 
 /** Builds a mode from its typed parts: seeding and content conversion live here once. */
@@ -96,6 +106,17 @@ export function defineMode<K extends ContentKind, V extends ModeView, Key>(
       const prepared = round(content, seed);
       const { results } = definition.score(prepared.key, answers);
       return definition.review(prepared, answers).filter((_, index) => results[index] === false);
+    },
+    reviewAll: (content, seed, answers) => definition.review?.(round(content, seed), answers) ?? [],
+    credit(content, seed, answers) {
+      const { key } = round(content, seed);
+      if (definition.credit !== undefined) return definition.credit(key, answers);
+      return definition.score(key, answers).results.map((right) => (right ? 1 : 0));
+    },
+    counts(content, seed) {
+      const { key } = round(content, seed);
+      if (definition.counts !== undefined) return definition.counts(key);
+      return definition.score(key, []).results.map(() => true);
     },
   };
 }

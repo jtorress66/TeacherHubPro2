@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { maxGameItems, maxOptions, type QuestionItem } from '@thp/domain';
+import { maxGameItems, maxOptions, type ChoiceQuestion } from '@thp/domain';
 import {
   addItem,
   addMember,
@@ -22,7 +22,7 @@ import {
   withStartingCard,
 } from './game-builder-state.ts';
 
-const q = (prompt: string, answer = 0): QuestionItem => ({
+const q = (prompt: string, answer = 0): ChoiceQuestion => ({
   prompt,
   options: ['A', 'B', 'C'],
   answer,

@@ -1,5 +1,6 @@
 import type { AssistantSubject } from '../assistant/content-request.ts';
 import { validateContent } from '../games/content.ts';
+import { isChoiceQuestion } from '../games/question-types.ts';
 import { isPlaceholder } from '../games/content.ts';
 import type { ClassId, LearningPathId, SchoolId, StudentId, UserId } from '../shared/ids.ts';
 import { isLanguage, type Language } from '../shared/language.ts';
@@ -106,7 +107,10 @@ function checkLesson(field: string, lesson: LearningLesson): Checked<LearningLes
     objective: objective.value,
     minutes,
     content: content.value,
-    checks: checks.value.kind === 'questions' ? checks.value.items : lesson.checks,
+    checks:
+      checks.value.kind === 'questions'
+        ? checks.value.items.filter(isChoiceQuestion)
+        : lesson.checks,
   });
 }
 

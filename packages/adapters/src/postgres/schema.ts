@@ -693,7 +693,10 @@ export interface LiveAnswersTable {
   question: number;
   prompt: string;
   choice: number;
+  text: string | null;
+  value: number | null;
   correct: boolean;
+  scored: boolean;
   ms: number;
   points: number;
 }

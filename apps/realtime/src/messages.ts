@@ -11,10 +11,13 @@ export const clientMessage = z.discriminatedUnion('type', [
   // Something changed over HTTP (a self-paced round saved): resend everyone their view.
   z.object({ type: z.literal('refresh') }),
   z.object({ type: z.literal('remove'), playerId: z.string().min(1).max(200) }),
+  // One of: a tapped option, a typed answer or a slider's number; the use case checks which fits.
   z.object({
     type: z.literal('answer'),
     question: z.number().int().min(0).max(1000),
-    choice: z.number().int().min(0).max(50),
+    choice: z.number().int().min(0).max(50).optional(),
+    text: z.string().max(100).optional(),
+    value: z.number().optional(),
   }),
 ]);
 
