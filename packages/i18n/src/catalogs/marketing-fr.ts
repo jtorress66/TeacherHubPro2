@@ -42,8 +42,11 @@ export const marketingFr: MarketingMessages = {
         'TeacherHubPro m’a permis de simplifier la planification des cours, d’organiser les activités de classe et de réduire le temps que je consacre aux tâches administratives. Avoir ces outils sur une seule plateforme me permet de consacrer plus de temps à l’enseignement et aux besoins d’apprentissage individuels de mes élèves.',
       omayra:
         'TeacherHubPro offre des outils pratiques qui rendent la gestion de classe et la planification pédagogique plus efficaces. Ses fonctions assistées par l’IA m’aident à préparer du matériel pédagogique, à favoriser l’engagement des élèves et à gérer plus efficacement mes responsabilités quotidiennes d’enseignement.',
+      johana:
+        'J’ai ouvert l’application et exploré la partie génération par IA : j’ai créé une classe, choisi des normes, créé un devoir et un jeu, entre autres. J’ai trouvé l’application facile à utiliser. Elle a généré rapidement les devoirs et m’a permis de les enregistrer en PDF. J’ai remarqué qu’elle produit des notes, des rapports de résultats et des présentations. Je pense que c’est une bonne application à proposer aux écoles, car elle est de son temps, avec des outils d’IA.',
     },
     landing: {
+      translatedFromSpanish: 'Traduit de l’espagnol',
       pilotCta: 'Demander un projet pilote pour votre école',
       pillarPlanTitle: 'Planifier et créer',
       pillarPlanText:
