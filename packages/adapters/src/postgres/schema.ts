@@ -666,6 +666,7 @@ export interface LiveSessionsTable {
   seed: number;
   question_count: number;
   question_seconds: number;
+  team_count: number | null;
   status: string;
   current: number;
   question_started_at: Date | null;
@@ -682,6 +683,7 @@ export interface LivePlayersTable {
   token_hash: string;
   joined_at: Date;
   removed_at: Date | null;
+  team: number | null;
 }
 
 export interface LiveAnswersTable {

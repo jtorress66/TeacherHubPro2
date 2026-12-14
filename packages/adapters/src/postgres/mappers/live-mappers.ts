@@ -33,6 +33,7 @@ export const liveSessionMapper: TimedRowMapper<LiveSession, LiveSessionsTable> =
     seed: session.seed,
     question_count: session.questionCount,
     question_seconds: session.questionSeconds,
+    team_count: session.teamCount,
     status: session.status,
     current: session.current,
     question_started_at: session.questionStartedAt,
@@ -51,6 +52,7 @@ export const liveSessionMapper: TimedRowMapper<LiveSession, LiveSessionsTable> =
     seed: row.seed,
     questionCount: row.question_count,
     questionSeconds: row.question_seconds,
+    teamCount: row.team_count,
     status: oneOf(statuses, row.status, 'live_sessions.status'),
     current: row.current,
     questionStartedAt: row.question_started_at,
@@ -69,6 +71,7 @@ export const livePlayerMapper: RowMapper<LivePlayer, LivePlayersTable> = {
     token_hash: player.tokenHash,
     joined_at: player.joinedAt,
     removed_at: player.removedAt,
+    team: player.team,
   }),
   fromRow: (row) => ({
     id: row.id as LivePlayerId,
@@ -79,6 +82,7 @@ export const livePlayerMapper: RowMapper<LivePlayer, LivePlayersTable> = {
     tokenHash: row.token_hash,
     joinedAt: row.joined_at,
     removedAt: row.removed_at,
+    team: row.team,
   }),
 };
 

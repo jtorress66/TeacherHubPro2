@@ -64,6 +64,8 @@ export interface StartLiveInput {
   readonly kind: string;
   readonly mode?: string;
   readonly questionSeconds?: number;
+  /** 2–6 teams in a live session; left out, everyone plays for themselves. */
+  readonly teamCount?: number;
 }
 
 /**
@@ -115,6 +117,7 @@ export class StartLiveSession {
       seed,
       questionCount,
       questionSeconds: input.questionSeconds ?? questionSecondsRange.default,
+      teamCount: input.teamCount ?? null,
       createdAt: this.deps.clock.now(),
     });
     if (!session.ok) return session;

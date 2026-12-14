@@ -3,6 +3,7 @@ import {
   isStaleLiveSession,
   joinPlayer,
   ok,
+  teamForNewPlayer,
   rosterNames,
   type LivePlayerId,
   type LiveSession,
@@ -148,6 +149,7 @@ export class JoinLiveSession {
       firstName: name.name,
       tokenHash: await this.deps.tokenHasher.hash(reconnectToken),
       joinedAt: now,
+      team: teamForNewPlayer(session.teamCount, active),
     });
     if (!player.ok) return player;
     try {

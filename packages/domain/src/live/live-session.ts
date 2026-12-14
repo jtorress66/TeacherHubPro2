@@ -1,6 +1,7 @@
 import type { GameModeId } from '../games/mode-registry.ts';
 import type { ClassId, GameId, LiveSessionId, SchoolId, UserId } from '../shared/ids.ts';
 import { ok, type Result } from '../shared/result.ts';
+import { teamCountRange } from './live-teams.ts';
 import {
   guardTransition,
   type InvalidTransition,
@@ -43,6 +44,8 @@ export interface LiveSession {
   readonly seed: number;
   readonly questionCount: number;
   readonly questionSeconds: number;
+  /** How many teams play (live sessions only); null when everyone plays for themselves. */
+  readonly teamCount: number | null;
   readonly status: LiveStatus;
   /** The question on screen; -1 before the first. */
   readonly current: number;
@@ -53,8 +56,8 @@ export interface LiveSession {
 
 export type LiveSessionInput = Omit<
   LiveSession,
-  'status' | 'current' | 'questionStartedAt' | 'endedAt'
->;
+  'status' | 'current' | 'questionStartedAt' | 'endedAt' | 'teamCount'
+> & { readonly teamCount?: number | null };
 
 export const questionSecondsRange = { min: 5, max: 120, default: 20 } as const;
 /** Open sessions close by themselves after this long. */
@@ -67,8 +70,14 @@ export function createLiveSession(input: LiveSessionInput): Result<LiveSession, 
   if (!isWholeNumberIn(seconds, questionSecondsRange)) {
     return outOfRange('questionSeconds', questionSecondsRange);
   }
+  const teamCount = input.teamCount ?? null;
+  if (teamCount !== null) {
+    if (input.kind !== 'live') return invalid('teamCount', 'not_allowed');
+    if (!isWholeNumberIn(teamCount, teamCountRange)) return outOfRange('teamCount', teamCountRange);
+  }
   return ok({
     ...input,
+    teamCount,
     status: input.kind === 'live' ? 'lobby' : 'open',
     current: -1,
     questionStartedAt: null,
