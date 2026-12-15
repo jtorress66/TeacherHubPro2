@@ -17,6 +17,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   }) => {
     // From the site's menu to the sample school's page, then into the app.
     await page.goto(`/${locale}`);
+    // The hero says what the button opens: a sample school, with no sign-up.
+    await expect(
+      page.locator('.hero').getByRole('link', { name: t('sampleSchool.tryButton') }),
+    ).toHaveAttribute('href', `/${locale}/try`);
     await page
       .getByRole('navigation', { name: t('marketing.nav.label') })
       .getByRole('link', { name: t('sampleSchool.navLink') })

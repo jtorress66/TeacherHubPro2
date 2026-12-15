@@ -51,7 +51,7 @@ export default async function TryPage(
         <p className="tagline">{t(ended ? 'sampleSchool.endedText' : 'sampleSchool.intro')}</p>
       </section>
       <section className="m-section m-cta card stack" data-testid="try-sample">
-        <ul className="stack">
+        <ul className="stack try-points">
           <li>{t('sampleSchool.pointHours', { hours: sampleSchoolHours })}</li>
           <li>{t('sampleSchool.pointAi', { tries: sampleAiTries, prep: prepWeekAiTries })}</li>
           <li>{t('sampleSchool.pointOff')}</li>
@@ -65,7 +65,7 @@ export default async function TryPage(
           </p>
         )}
         {inRealSchool ? <p className="notice">{t('sampleSchool.signedInNote')}</p> : null}
-        <form action={startSampleSchoolAction} className="actions">
+        <form action={startSampleSchoolAction} className="actions try-actions">
           <input type="hidden" name="locale" value={locale} />
           <button type="submit" className="button accent large">
             {t('sampleSchool.start')}

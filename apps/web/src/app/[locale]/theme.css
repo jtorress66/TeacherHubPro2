@@ -3025,3 +3025,36 @@ html:has(.m-chat) {
     break-inside: avoid;
   }
 }
+
+/* The hero's third action: a quiet text link on its own line, never like the two buttons. */
+.hero-more {
+  margin: 0.25rem 0 0;
+}
+
+.hero-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hero-text-link span {
+  font-size: 0.8em;
+  text-decoration: none;
+}
+
+/* "Try it now": the sample school's points read as one left-aligned block in the centred card. */
+.try-points {
+  text-align: left;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline-start: 1.25rem;
+}
+
+.try-actions {
+  justify-content: center;
+}
