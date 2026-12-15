@@ -63,6 +63,37 @@ describe('trustedSources', () => {
       site: 'nasa.gov',
     });
   });
+
+  const titleOf = (title: string) =>
+    trustedSources([{ url: 'https://ssec.si.edu/page', title }])[0]?.title;
+
+  it('drops a site section prefix such as "Standards::" from a title', () => {
+    expect(titleOf('Standards:: Weather and Climate Basics')).toBe('Weather and Climate Basics');
+    expect(titleOf('Standards::Science::Ecosystems for kids')).toBe('Ecosystems for kids');
+  });
+
+  it('keeps only a section name when nothing else is left of the title', () => {
+    expect(titleOf('Standards::')).toBe('Standards');
+    expect(titleOf('::')).toBe('si.edu');
+  });
+
+  it('collapses runs of spaces and line breaks in a title', () => {
+    expect(titleOf('  Plate\n  tectonics   explained ')).toBe('Plate tectonics explained');
+  });
+
+  it('shortens a long title at a word break, ending it with an ellipsis', () => {
+    const long = `${'Fractions on a number line '.repeat(8)}end`;
+    const title = titleOf(long) ?? '';
+    expect(title.length).toBeLessThanOrEqual(120);
+    expect(title.endsWith('…')).toBe(true);
+    const kept = title.slice(0, -1);
+    expect(long.startsWith(kept)).toBe(true);
+    expect(long[kept.length]).toBe(' ');
+  });
+
+  it('cuts a long title with no spaces at the limit', () => {
+    expect(titleOf('x'.repeat(300))).toBe(`${'x'.repeat(119)}…`);
+  });
 });
 
 describe('sourceCacheKey', () => {
