@@ -161,8 +161,34 @@ describe('AnthropicWebSearchClient', () => {
           HttpResponse.json({ type: 'error', error: { type: 'x', message: 'x' } }, { status }),
         ),
       );
-      expect(await client().search(request)).toEqual({ ok: false, error: { code } });
+      expect(await client().search(request)).toEqual({
+        ok: false,
+        error: { code, detail: `${String(status)} x: x` },
+      });
     }
+  });
+
+  it('says what the service answered, for the log, without anything from the request', async () => {
+    server.use(
+      http.post(endpoint, () =>
+        HttpResponse.json(
+          {
+            type: 'error',
+            error: { type: 'invalid_request_error', message: 'Web search is not enabled.' },
+          },
+          { status: 400 },
+        ),
+      ),
+    );
+    const failed = await client().search(request);
+    expect(failed).toEqual({
+      ok: false,
+      error: {
+        code: 'invalid_request',
+        detail: '400 invalid_request_error: Web search is not enabled.',
+      },
+    });
+    expect(JSON.stringify(failed)).not.toContain(request.prompt);
   });
 });
 

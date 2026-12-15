@@ -34,6 +34,8 @@ export interface LlmResponse {
 
 export interface LlmError {
   readonly code: 'rate_limited' | 'unavailable' | 'invalid_request' | 'refused';
+  /** What the service answered (status and its message), for the operator's log; never request text. */
+  readonly detail?: string;
 }
 
 /** A text-in, text-out language model. Callers send only the fields a task needs. */

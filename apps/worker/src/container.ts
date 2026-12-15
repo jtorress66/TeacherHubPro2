@@ -33,6 +33,7 @@ import {
   ensureStripePrices,
   LocalLlmClient,
   UsageReportingLlmClient,
+  ReportingWebSearchClient,
   TokenCostMeter,
   formatUsage,
   migrateToLatest,
@@ -195,9 +196,12 @@ function llmClient(config: LlmConfig): LlmClient {
 /** Web search for "Add sources": Claude's search tool, or a free stand-in with the local model. */
 function webSearchClient(config: LlmConfig): WebSearchClient {
   if (config.provider === 'local') return new LocalWebSearchClient();
-  return new AnthropicWebSearchClient({
+  const claude = new AnthropicWebSearchClient({
     apiKey: config.apiKey,
     ...(config.model === null ? {} : { model: config.model }),
+  });
+  return new ReportingWebSearchClient(claude, (line) => {
+    process.stdout.write(`${line}\n`);
   });
 }
 
