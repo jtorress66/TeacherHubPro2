@@ -100,6 +100,25 @@ export const isTrustedSourceUrl = (url: string): boolean => trustedSiteOf(url) !
 /** At most this many sources are listed. */
 export const maxSources = 6;
 
+/** A listed title is at most this long, ellipsis included. */
+const maxTitleLength = 120;
+
+/**
+ * A page title made readable: a site's section prefix ("Standards::Science::Ecosystems") keeps
+ * only its last part, spaces collapse, and a long title is shortened at a word break with "…".
+ */
+function tidyTitle(raw: string, site: string): string {
+  const parts = raw
+    .split('::')
+    .map((part) => part.replace(/\s+/gu, ' ').trim())
+    .filter((part) => part !== '');
+  const title = parts.at(-1) ?? site;
+  if (title.length <= maxTitleLength) return title;
+  const cut = title.slice(0, maxTitleLength - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.–-]+$/u, '')}…`;
+}
+
 /** The links found, kept once each when on an approved site; at most `maxSources`. */
 export function trustedSources(
   found: readonly { readonly url: string; readonly title: string }[],
@@ -108,7 +127,7 @@ export function trustedSources(
   for (const { url, title } of found) {
     const site = trustedSiteOf(url);
     if (site === null || kept.some((s) => s.url === url)) continue;
-    kept.push({ url, title: title.trim() === '' ? site : title.trim().slice(0, 200), site });
+    kept.push({ url, title: tidyTitle(title, site), site });
     if (kept.length === maxSources) break;
   }
   return kept;
