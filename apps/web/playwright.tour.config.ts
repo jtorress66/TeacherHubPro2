@@ -13,7 +13,10 @@ export default defineConfig({
   testDir: './e2e/tour',
   testIgnore: [],
   workers: 1,
-  retries: 1,
+  // With real Claude a retry costs money and an hour is all the run has: a language that fails
+  // is not taken again, and two failed languages mean something is wrong, so the run stops.
+  retries: claude ? 0 : 1,
+  maxFailures: claude ? 2 : 0,
   reporter: 'list',
   // A step that cannot happen fails in seconds instead of waiting out the whole run.
   use: { ...base.use, actionTimeout: 30_000 },
