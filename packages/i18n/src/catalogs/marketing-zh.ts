@@ -72,7 +72,7 @@ export const marketingZh: MarketingMessages = {
       sourcesTitle: '值得信赖的 AI，有来源支持',
       sources1Title: '有可信来源支持',
       sources1Text:
-        '只需一键，练习单就会附上支持其内容的可信、适合儿童的网站链接，例如 NASA、大英百科全书、国家地理和可汗学院。',
+        '只需一键，练习单就会附上支持其内容的可信、适合儿童的网站链接，例如 NASA、史密森学会、国家地理和可汗学院。',
       sources2Title: '标出无法证实的内容',
       sources2Text: '这些网站未能支持的任何陈述都会列出来供您核对。',
       sources3Title: '最终由您决定',

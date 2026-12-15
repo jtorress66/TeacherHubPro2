@@ -173,7 +173,7 @@ export const demoFr: DemoMessages = {
       },
       assistantSources: {
         title: 'Appuyée par des sources fiables',
-        text: 'Chaque brouillon est prêt à l’emploi tel quel. Si vous le souhaitez, ajoutez des liens vers des sites web fiables et adaptés aux enfants, comme la NASA, Britannica et National Geographic, qui l’appuient ; ce qu’ils ne confirment pas est listé pour que vous le vérifiiez.',
+        text: 'Chaque brouillon est prêt à l’emploi tel quel. Si vous le souhaitez, ajoutez des liens vers des sites web fiables et adaptés aux enfants, comme la NASA, le Smithsonian et National Geographic, qui l’appuient ; ce qu’ils ne confirment pas est listé pour que vous le vérifiiez.',
         alt: 'Une fiche avec ses sources issues de sites web fiables et les affirmations à vérifier.',
       },
       rubric: {

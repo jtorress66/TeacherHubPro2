@@ -174,7 +174,7 @@ export const demoEs: DemoMessages = {
       },
       assistantSources: {
         title: 'Respaldada por fuentes confiables',
-        text: 'Cada borrador está listo para usar tal como está. Si lo desea, añada enlaces a sitios web confiables y seguros para niños, como NASA, Britannica y National Geographic, que lo respaldan; lo que no confirman aparece en una lista para que lo revise.',
+        text: 'Cada borrador está listo para usar tal como está. Si lo desea, añada enlaces a sitios web confiables y seguros para niños, como NASA, Smithsonian y National Geographic, que lo respaldan; lo que no confirman aparece en una lista para que lo revise.',
         alt: 'Una hoja de trabajo con sus fuentes de sitios web confiables y las afirmaciones por verificar.',
       },
       rubric: {

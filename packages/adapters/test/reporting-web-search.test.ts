@@ -6,7 +6,7 @@ import { ReportingWebSearchClient } from '../src/ai/reporting-web-search.ts';
 const request = {
   system: 'S',
   prompt: 'Topic: Fractions',
-  allowedDomains: ['britannica.com'],
+  allowedDomains: ['si.edu'],
   maxSearches: 2,
   maxTokens: 100,
 };

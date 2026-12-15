@@ -74,7 +74,7 @@ export const marketingEn = {
       sourcesTitle: 'AI you can trust, backed by sources',
       sources1Title: 'Backed by trusted sources',
       sources1Text:
-        'With one click, a worksheet gets links to trusted, child-safe websites such as NASA, Britannica, National Geographic and Khan Academy that support its facts.',
+        'With one click, a worksheet gets links to trusted, child-safe websites such as NASA, Smithsonian, National Geographic and Khan Academy that support its facts.',
       sources2Title: 'Flags what it can’t confirm',
       sources2Text: 'Any statement those sites don’t support is listed for you to double-check.',
       sources3Title: 'You have the final say',

@@ -167,7 +167,7 @@ export const demoEn = {
       },
       assistantSources: {
         title: 'Backed by trusted sources',
-        text: 'Every draft is ready to use as it is. If you want, add links to trusted, child-safe websites such as NASA, Britannica and National Geographic that support it; anything they don’t confirm is listed for you to check.',
+        text: 'Every draft is ready to use as it is. If you want, add links to trusted, child-safe websites such as NASA, Smithsonian and National Geographic that support it; anything they don’t confirm is listed for you to check.',
         alt: 'A worksheet with its sources from trusted websites and the statements to check.',
       },
       rubric: {

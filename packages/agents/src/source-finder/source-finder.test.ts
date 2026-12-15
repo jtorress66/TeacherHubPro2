@@ -14,16 +14,16 @@ const request = (overrides: Partial<SourceRequest> = {}): SourceRequest => ({
   ...overrides,
 });
 
-const britannica = {
-  url: 'https://www.britannica.com/science/photosynthesis',
-  title: 'Photosynthesis | Britannica',
+const smithsonian = {
+  url: 'https://www.si.edu/science/photosynthesis',
+  title: 'Photosynthesis | Smithsonian',
 };
 
 describe('SourceAgent', () => {
   it('searches only the trusted sites and lists the pages the search tool cited', async () => {
     const web = new FakeWebSearchClient().replyWith(
       JSON.stringify({ unconfirmed: ['Plants eat soil.'] }),
-      [britannica, { url: 'https://www.random-blog.com/plants', title: 'A blog' }, britannica],
+      [smithsonian, { url: 'https://www.random-blog.com/plants', title: 'A blog' }, smithsonian],
       2,
     );
 
@@ -32,7 +32,7 @@ describe('SourceAgent', () => {
     expect(found).toEqual({
       ok: true,
       value: {
-        sources: [{ ...britannica, site: 'britannica.com' }],
+        sources: [{ ...smithsonian, site: 'si.edu' }],
         unconfirmed: ['Plants eat soil.'],
       },
     });
@@ -48,19 +48,19 @@ describe('SourceAgent', () => {
     const nasa = { url: 'https://science.nasa.gov/photosynthesis', title: 'Photosynthesis | NASA' };
     const web = new FakeWebSearchClient().replyWith(
       JSON.stringify({
-        supporting: [nasa.url, 'https://www.britannica.com/made-up-page', britannica.url],
+        supporting: [nasa.url, 'https://www.si.edu/made-up-page', smithsonian.url],
         unconfirmed: [],
       }),
-      [britannica],
+      [smithsonian],
       2,
-      [britannica, nasa, { url: 'https://www.ck12.org/unused', title: 'Not named' }],
+      [smithsonian, nasa, { url: 'https://www.ck12.org/unused', title: 'Not named' }],
     );
 
     const found = await new SourceAgent(web).find(request());
 
     // The cited page first, then the named ones the search returned; the made-up link is dropped.
     expect(found.ok && found.value.sources).toEqual([
-      { ...britannica, site: 'britannica.com' },
+      { ...smithsonian, site: 'si.edu' },
       { ...nasa, site: 'nasa.gov' },
     ]);
     expect(sourceSystemPrompt).toContain('"supporting"');
@@ -70,17 +70,17 @@ describe('SourceAgent', () => {
     const long = 'x'.repeat(400);
     const web = new FakeWebSearchClient().replyWith(
       `Here is what I found:\n${JSON.stringify({ unconfirmed: ['a', 'b', 'c', 'd', 'e', 'f', long, 7] })}`,
-      [britannica],
+      [smithsonian],
     );
     const found = await new SourceAgent(web).find(request());
     expect(found.ok && found.value.unconfirmed).toEqual(['a', 'b', 'c', 'd', 'e']);
   });
 
   it('lists the sources even when the reply has no readable JSON, and says so when none were found', async () => {
-    const noJson = new FakeWebSearchClient().replyWith('Everything checks out.', [britannica]);
+    const noJson = new FakeWebSearchClient().replyWith('Everything checks out.', [smithsonian]);
     expect(await new SourceAgent(noJson).find(request())).toEqual({
       ok: true,
-      value: { sources: [{ ...britannica, site: 'britannica.com' }], unconfirmed: [] },
+      value: { sources: [{ ...smithsonian, site: 'si.edu' }], unconfirmed: [] },
     });
     const nothing = new FakeWebSearchClient().replyWith('{"unconfirmed": []}', []);
     expect(await new SourceAgent(nothing).find(request())).toEqual({

@@ -28,7 +28,21 @@ export class AnthropicWebSearchClient implements WebSearchClient {
     this.model = config.model ?? defaultClaudeModel;
   }
 
+  /**
+   * Searches; when Anthropic refuses because some allowed sites block its crawler, searches once
+   * more without them, so one site's choice never breaks the search for everyone.
+   */
   async search(request: WebSearchRequest): Promise<Result<WebSearchResponse, LlmError>> {
+    const first = await this.ask(request);
+    if (first.ok) return first;
+    const blocked = blockedDomainsIn(first.error.detail);
+    const allowedDomains = request.allowedDomains.filter((domain) => !blocked.includes(domain));
+    const fewer = allowedDomains.length < request.allowedDomains.length;
+    if (!fewer || allowedDomains.length === 0) return first;
+    return this.ask({ ...request, allowedDomains });
+  }
+
+  private async ask(request: WebSearchRequest): Promise<Result<WebSearchResponse, LlmError>> {
     try {
       const response = await this.client.beta.messages.create({
         model: this.model,
@@ -87,6 +101,15 @@ export class AnthropicWebSearchClient implements WebSearchClient {
       return err({ code: retryable ? 'unavailable' : 'invalid_request', ...withDetail });
     }
   }
+}
+
+/** The sites Anthropic named as blocking its crawler, from its error, e.g. ['britannica.com']. */
+function blockedDomainsIn(detail: string | undefined): string[] {
+  const list = /not accessible to our user agent: \[([^\]]*)\]/u.exec(detail ?? '')?.[1] ?? '';
+  return list
+    .split(',')
+    .map((item) => item.trim().replace(/^['"]|['"]$/gu, ''))
+    .filter((item) => item !== '');
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

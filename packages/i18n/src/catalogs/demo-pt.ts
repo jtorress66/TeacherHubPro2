@@ -171,7 +171,7 @@ export const demoPt: DemoMessages = {
       },
       assistantSources: {
         title: 'Respaldada por fontes confiáveis',
-        text: 'Cada rascunho está pronto para usar como está. Se quiser, adicione links para sites confiáveis e seguros para crianças, como NASA, Britannica e National Geographic, que o confirmam; o que eles não confirmam aparece numa lista para você verificar.',
+        text: 'Cada rascunho está pronto para usar como está. Se quiser, adicione links para sites confiáveis e seguros para crianças, como NASA, Smithsonian e National Geographic, que o confirmam; o que eles não confirmam aparece numa lista para você verificar.',
         alt: 'Uma ficha com as fontes de sites confiáveis e as afirmações a verificar.',
       },
       rubric: {

@@ -79,7 +79,7 @@ export const marketingIt: MarketingMessages = {
       sourcesTitle: 'Un’IA di cui fidarsi, supportata da fonti',
       sources1Title: 'Supportata da fonti affidabili',
       sources1Text:
-        'Con un clic, una scheda riceve link a siti web affidabili e adatti ai bambini, come NASA, Britannica, National Geographic e Khan Academy, che ne confermano i fatti.',
+        'Con un clic, una scheda riceve link a siti web affidabili e adatti ai bambini, come NASA, Smithsonian, National Geographic e Khan Academy, che ne confermano i fatti.',
       sources2Title: 'Segnala ciò che non può confermare',
       sources2Text:
         'Ogni affermazione che quei siti non confermano viene elencata perché Lei la controlli.',

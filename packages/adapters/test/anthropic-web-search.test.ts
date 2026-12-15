@@ -22,7 +22,7 @@ const client = () => new AnthropicWebSearchClient({ apiKey: 'sk-test', baseURL, 
 const request = {
   system: 'Check the facts.',
   prompt: 'Topic: Photosynthesis',
-  allowedDomains: ['britannica.com', 'nasa.gov'],
+  allowedDomains: ['si.edu', 'nasa.gov'],
   maxSearches: 2,
   maxTokens: 1500,
 };
@@ -48,8 +48,8 @@ const reply = {
       content: [
         {
           type: 'web_search_result',
-          url: 'https://www.britannica.com/science/photosynthesis',
-          title: 'Photosynthesis | Britannica',
+          url: 'https://www.si.edu/science/photosynthesis',
+          title: 'Photosynthesis | Smithsonian',
           encrypted_content: 'x',
           page_age: null,
         },
@@ -61,8 +61,8 @@ const reply = {
       citations: [
         {
           type: 'web_search_result_location',
-          url: 'https://www.britannica.com/science/photosynthesis',
-          title: 'Photosynthesis | Britannica',
+          url: 'https://www.si.edu/science/photosynthesis',
+          title: 'Photosynthesis | Smithsonian',
           cited_text: 'Photosynthesis is the process…',
           encrypted_index: 'y',
         },
@@ -95,7 +95,7 @@ describe('AnthropicWebSearchClient', () => {
       {
         type: 'web_search_20260209',
         name: 'web_search',
-        allowed_domains: ['britannica.com', 'nasa.gov'],
+        allowed_domains: ['si.edu', 'nasa.gov'],
         max_uses: 2,
         allowed_callers: ['direct'],
       },
@@ -106,14 +106,14 @@ describe('AnthropicWebSearchClient', () => {
         text: 'Plants make food from sunlight.{"unconfirmed": ["Plants eat soil."]}',
         citations: [
           {
-            url: 'https://www.britannica.com/science/photosynthesis',
-            title: 'Photosynthesis | Britannica',
+            url: 'https://www.si.edu/science/photosynthesis',
+            title: 'Photosynthesis | Smithsonian',
           },
         ],
         results: [
           {
-            url: 'https://www.britannica.com/science/photosynthesis',
-            title: 'Photosynthesis | Britannica',
+            url: 'https://www.si.edu/science/photosynthesis',
+            title: 'Photosynthesis | Smithsonian',
           },
         ],
         searches: 1,
@@ -142,8 +142,8 @@ describe('AnthropicWebSearchClient', () => {
     const found = await client().search(request);
     expect(found.ok && found.value.results).toEqual([
       {
-        url: 'https://www.britannica.com/science/photosynthesis',
-        title: 'Photosynthesis | Britannica',
+        url: 'https://www.si.edu/science/photosynthesis',
+        title: 'Photosynthesis | Smithsonian',
       },
     ]);
   });
@@ -166,6 +166,56 @@ describe('AnthropicWebSearchClient', () => {
         error: { code, detail: `${String(status)} x: x` },
       });
     }
+  });
+
+  it('searches again without the sites that block the search, once', async () => {
+    const sent: unknown[] = [];
+    server.use(
+      http.post(endpoint, async ({ request: call }) => {
+        const body = (await call.json()) as { tools: { allowed_domains: string[] }[] };
+        sent.push(body.tools[0]?.allowed_domains);
+        if (sent.length === 1) {
+          return HttpResponse.json(
+            {
+              type: 'error',
+              error: {
+                type: 'invalid_request_error',
+                message:
+                  "The following domains are not accessible to our user agent: ['si.edu']. Read more: https://support.anthropic.com/x",
+              },
+            },
+            { status: 400 },
+          );
+        }
+        return HttpResponse.json(reply);
+      }),
+    );
+    const found = await client().search(request);
+    expect(found.ok).toBe(true);
+    expect(sent).toEqual([['si.edu', 'nasa.gov'], ['nasa.gov']]);
+  });
+
+  it('gives up when every allowed site blocks the search', async () => {
+    let calls = 0;
+    server.use(
+      http.post(endpoint, () => {
+        calls += 1;
+        return HttpResponse.json(
+          {
+            type: 'error',
+            error: {
+              type: 'invalid_request_error',
+              message:
+                "The following domains are not accessible to our user agent: ['si.edu', 'nasa.gov'].",
+            },
+          },
+          { status: 400 },
+        );
+      }),
+    );
+    const failed = await client().search(request);
+    expect(failed.ok).toBe(false);
+    expect(calls).toBe(1);
   });
 
   it('says what the service answered, for the log, without anything from the request', async () => {
@@ -197,12 +247,12 @@ describe('LocalWebSearchClient', () => {
     const found = await new LocalWebSearchClient().search({
       ...request,
       prompt: 'Topic: Fractions on a number line',
-      allowedDomains: ['nasa.gov', 'noaa.gov', 'britannica.com', 'khanacademy.org'],
+      allowedDomains: ['nasa.gov', 'noaa.gov', 'si.edu', 'khanacademy.org'],
     });
     expect(found.ok && found.value.citations).toEqual([
       {
-        url: 'https://www.britannica.com/fractions-on-a-number-line',
-        title: 'Fractions on a number line | Britannica',
+        url: 'https://www.si.edu/fractions-on-a-number-line',
+        title: 'Fractions on a number line | Smithsonian',
       },
       {
         url: 'https://www.khanacademy.org/fractions-on-a-number-line',
@@ -219,15 +269,15 @@ describe('LocalWebSearchClient', () => {
         text: '{"unconfirmed": []}',
         citations: [
           {
-            url: 'https://www.britannica.com/photosynthesis',
-            title: 'Photosynthesis | Britannica',
+            url: 'https://www.si.edu/photosynthesis',
+            title: 'Photosynthesis | Smithsonian',
           },
           { url: 'https://www.nasa.gov/photosynthesis', title: 'Photosynthesis | nasa.gov' },
         ],
         results: [
           {
-            url: 'https://www.britannica.com/photosynthesis',
-            title: 'Photosynthesis | Britannica',
+            url: 'https://www.si.edu/photosynthesis',
+            title: 'Photosynthesis | Smithsonian',
           },
           { url: 'https://www.nasa.gov/photosynthesis', title: 'Photosynthesis | nasa.gov' },
         ],

@@ -9,17 +9,29 @@ import {
 
 describe('isTrustedSourceUrl', () => {
   it('accepts the approved sites and their subdomains, over https', () => {
-    expect(isTrustedSourceUrl('https://www.britannica.com/science/photosynthesis')).toBe(true);
+    expect(isTrustedSourceUrl('https://www.ck12.org/science/photosynthesis')).toBe(true);
     expect(isTrustedSourceUrl('https://climate.nasa.gov/evidence/')).toBe(true);
     expect(isTrustedSourceUrl('https://www.khanacademy.org/science/biology')).toBe(true);
   });
 
   it('refuses other sites, look-alikes and anything not https', () => {
     expect(isTrustedSourceUrl('https://www.example.com/photosynthesis')).toBe(false);
-    expect(isTrustedSourceUrl('https://britannica.com.evil.example/page')).toBe(false);
+    expect(isTrustedSourceUrl('https://ck12.org.evil.example/page')).toBe(false);
     expect(isTrustedSourceUrl('https://notnasa.gov/page')).toBe(false);
-    expect(isTrustedSourceUrl('http://www.britannica.com/page')).toBe(false);
+    expect(isTrustedSourceUrl('http://www.ck12.org/page')).toBe(false);
     expect(isTrustedSourceUrl('not a url')).toBe(false);
+  });
+
+  // On 2026-12-15 Anthropic's search refused every request listing britannica.com: the site
+  // blocks its crawler, so naming it failed "Add sources" for everyone.
+  it("leaves out sites that block Anthropic's search", () => {
+    expect(trustedSourceDomains).not.toContain('britannica.com');
+  });
+
+  it('offers many sites, within the 64 the search tool accepts, each once', () => {
+    expect(trustedSourceDomains.length).toBeGreaterThanOrEqual(50);
+    expect(trustedSourceDomains.length).toBeLessThanOrEqual(64);
+    expect(new Set(trustedSourceDomains).size).toBe(trustedSourceDomains.length);
   });
 
   it('lists only plain domain names, which the search tool accepts', () => {
@@ -30,8 +42,8 @@ describe('isTrustedSourceUrl', () => {
 describe('trustedSources', () => {
   it('keeps trusted links once each, at most six, with a site name and a title', () => {
     const found = trustedSources([
-      { url: 'https://www.britannica.com/science/photosynthesis', title: 'Photosynthesis' },
-      { url: 'https://www.britannica.com/science/photosynthesis', title: 'Again' },
+      { url: 'https://www.ck12.org/science/photosynthesis', title: 'Photosynthesis' },
+      { url: 'https://www.ck12.org/science/photosynthesis', title: 'Again' },
       { url: 'https://www.example.com/x', title: 'Not trusted' },
       { url: 'https://www.nasa.gov/plants', title: '' },
       ...Array.from({ length: 8 }, (_, i) => ({
@@ -41,9 +53,9 @@ describe('trustedSources', () => {
     ]);
     expect(found).toHaveLength(6);
     expect(found[0]).toEqual({
-      url: 'https://www.britannica.com/science/photosynthesis',
+      url: 'https://www.ck12.org/science/photosynthesis',
       title: 'Photosynthesis',
-      site: 'britannica.com',
+      site: 'ck12.org',
     });
     expect(found[1]).toEqual({
       url: 'https://www.nasa.gov/plants',

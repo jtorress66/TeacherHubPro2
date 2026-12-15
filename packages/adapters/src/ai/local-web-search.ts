@@ -3,13 +3,13 @@ import type { LlmError, WebSearchClient, WebSearchRequest, WebSearchResponse } f
 
 /** Sites that fit any school topic, tried first, with the names they go by. */
 const preferredSites: Readonly<Record<string, string>> = {
-  'britannica.com': 'Britannica',
+  'si.edu': 'Smithsonian',
   'khanacademy.org': 'Khan Academy',
 };
 
 /**
  * A free stand-in for web search during development and tests: two encyclopedia-style pages
- * about the prompt's topic, on Britannica and Khan Academy when they are allowed (otherwise the
+ * about the prompt's topic, on the Smithsonian and Khan Academy when they are allowed (otherwise the
  * first allowed sites), and nothing left unconfirmed.
  */
 export class LocalWebSearchClient implements WebSearchClient {

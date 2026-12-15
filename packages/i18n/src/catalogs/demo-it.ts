@@ -171,7 +171,7 @@ export const demoIt: DemoMessages = {
       },
       assistantSources: {
         title: 'Supportata da fonti affidabili',
-        text: 'Ogni bozza è pronta all’uso così com’è. Se vuole, aggiunga link a siti web affidabili e adatti ai bambini, come NASA, Britannica e National Geographic, che la confermano; ciò che non confermano viene elencato perché Lei lo controlli.',
+        text: 'Ogni bozza è pronta all’uso così com’è. Se vuole, aggiunga link a siti web affidabili e adatti ai bambini, come NASA, Smithsonian e National Geographic, che la confermano; ciò che non confermano viene elencato perché Lei lo controlli.',
         alt: 'Una scheda con le fonti da siti web affidabili e le affermazioni da controllare.',
       },
       rubric: {

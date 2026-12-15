@@ -10,36 +10,75 @@ import type { Language } from '../shared/language.ts';
  * and well-known education sites, safe for children. Subdomains count (climate.nasa.gov).
  */
 export const trustedSourceDomains = [
+  // US government science, health and history
   'nasa.gov',
   'noaa.gov',
+  'weather.gov',
   'usgs.gov',
   'nih.gov',
   'cdc.gov',
+  'epa.gov',
+  'energy.gov',
+  'nsf.gov',
+  'fws.gov',
+  'census.gov',
   'loc.gov',
   'archives.gov',
   'nps.gov',
+  // Museums and science centres
   'si.edu',
-  'britannica.com',
-  'khanacademy.org',
-  'pbs.org',
-  'pbslearningmedia.org',
-  'nationalgeographic.com',
-  'nationalgeographic.org',
-  'ck12.org',
-  'merriam-webster.com',
-  'rae.es',
+  'amnh.org',
+  'exploratorium.edu',
+  'metmuseum.org',
+  'britishmuseum.org',
+  'nhm.ac.uk',
+  // International bodies
   'who.int',
   'unesco.org',
   'un.org',
-  'amnh.org',
-  'nature.com',
+  'esa.int',
+  'nobelprize.org',
+  // Lessons, open textbooks and science for students
+  'khanacademy.org',
+  'ck12.org',
+  'openstax.org',
   'oercommons.org',
+  'pbs.org',
+  'pbslearningmedia.org',
+  'bbc.co.uk',
+  'phet.colorado.edu',
+  'nrich.maths.org',
+  'snexplores.org',
+  'nationalgeographic.com',
+  'nationalgeographic.org',
+  'nature.com',
+  'ourworldindata.org',
+  // Reading, poetry and public-domain books
+  'readwritethink.org',
+  'poetryfoundation.org',
+  'folger.edu',
+  'gutenberg.org',
+  // Dictionaries and encyclopedias in each language taught
+  'merriam-webster.com',
+  'rae.es',
+  'cervantesvirtual.com',
+  'enciclopediapr.org',
+  'larousse.fr',
+  'lumni.fr',
+  'bnf.fr',
+  'duden.de',
+  'dwds.de',
+  'planet-schule.de',
+  'treccani.it',
+  'infopedia.pt',
+  'priberam.org',
+  'zdic.net',
 ] as const;
 
 export interface Source {
   readonly url: string;
   readonly title: string;
-  /** The approved site it belongs to, e.g. britannica.com. */
+  /** The approved site it belongs to, e.g. nasa.gov. */
   readonly site: string;
 }
 
