@@ -39,8 +39,9 @@
   }
 }
 
-/* The two buttons sit side by side and move to the next line when there is no room; on a phone
-   they stack. A label wraps inside its button only when it cannot fit. "See it work" is a link below them. */
+/* The two buttons keep one layout in every language: side by side on a laptop, one under the
+   other on a tablet or phone. A label wraps inside its button only when it cannot fit. "See it
+   work" is a link below them. */
 .hero .actions {
   display: flex;
   flex-wrap: wrap;
@@ -53,7 +54,7 @@
   text-align: center;
 }
 
-@media (max-width: 30rem) {
+@media (max-width: 75rem) {
   .hero .actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

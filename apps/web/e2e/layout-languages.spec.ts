@@ -106,9 +106,9 @@ for (const screen of screens) {
       }
     }
     if (screen.width >= 1270) {
-      // A laptop or wider shows one header row and the three hero buttons side by side.
+      // A laptop or wider shows one header row and the two hero buttons side by side.
       expect(english.header.every((row) => row === 0)).toBe(true);
-      expect(english.heroButtons).toEqual([0, 0, 0]);
+      expect(english.heroButtons).toEqual([0, 0]);
     }
   });
 }
