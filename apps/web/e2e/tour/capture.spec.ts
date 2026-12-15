@@ -40,6 +40,20 @@ const rosterOf = (words: TourWords) =>
 /** How long an AI job may take: real Claude drafting a whole week takes minutes. */
 const worker = { timeout: process.env.TOUR_AI === 'claude' ? 6 * 60_000 : 90_000 };
 
+/**
+ * Waits for an AI job's page to open its result; if the job fails, stops at once with the
+ * message it shows instead of waiting out the whole time (a paid run once lost an hour so).
+ */
+async function jobResult(page: Page, result: RegExp): Promise<void> {
+  const failed = page.locator('p.alert[role="alert"]');
+  const state = async () => {
+    if (result.test(page.url())) return 'done';
+    return (await failed.isVisible()) ? `failed: ${(await failed.textContent()) ?? ''}` : 'waiting';
+  };
+  await expect.poll(state, { ...worker, intervals: [2000] }).not.toBe('waiting');
+  expect(await state(), 'the AI job').toBe('done');
+}
+
 interface Tour {
   readonly locale: Locale;
   readonly t: Translate;
@@ -252,7 +266,7 @@ async function assistant(tour: Tour) {
   await form.getByLabel(t('esl.label')).check();
   await take(tour, 'assistantForm', { focus: form.getByLabel(t('esl.label')) });
   await form.getByRole('button', { name: t('assistant.submit') }).click();
-  await expect(page).toHaveURL(/\/assistant\/[^/]+$/u, worker);
+  await jobResult(page, /\/assistant\/[^/]+$/u);
   await expect(page).not.toHaveURL(/\/jobs\//u);
   await take(tour, 'assistantResult');
 
