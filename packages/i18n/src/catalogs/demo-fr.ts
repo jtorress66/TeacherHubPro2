@@ -251,6 +251,11 @@ export const demoFr: DemoMessages = {
         text: 'Écrivez vos propres questions ou laissez l’IA les rédiger, puis choisissez parmi onze modes, comme Quiz, Contre la montre, Association, Memory et Mots croisés.',
         alt: 'Le créateur de jeux avec des cartes de questions.',
       },
+      sortGroups: {
+        title: 'Trier en groupes',
+        text: 'Les élèves placent chaque élément dans son groupe : seuls, en devoir ou en direct, où chacun touche sur son téléphone le groupe de chaque élément. Ensuite, ils peuvent s’entraîner uniquement sur les groupes manqués.',
+        alt: 'Le créateur de jeux en Trier en groupes : le groupe « Plus de 1/2 » avec trois fractions.',
+      },
       questionTypes: {
         title: 'Questions à écrire, curseur et sondage',
         text: 'En plus du choix multiple, les élèves peuvent écrire la réponse (accents et majuscules ne comptent pas), choisir un nombre sur un curseur avec des points s’ils s’en approchent, ou voter dans un sondage qui ne donne pas de points. Après un jeu en direct, vous voyez ce qu’ils ont écrit, sans noms.',

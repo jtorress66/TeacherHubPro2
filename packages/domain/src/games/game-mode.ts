@@ -1,6 +1,7 @@
 import type { ValidationError } from '../shared/validation.ts';
 import type { ContentKind, ContentOf, GameContent } from './content.ts';
 import { convertContent, converts } from './conversions.ts';
+import { practisedItems } from './game-practice.ts';
 import { seededRandom, type Random } from './random.ts';
 
 /** How a finished round went: one result per scorable item. */
@@ -62,6 +63,10 @@ export interface GameMode<V extends ModeView = ModeView> {
    * practise them; null when the mode has no practice or the item numbers are not the game's.
    */
   focus(content: GameContent, items: readonly number[]): GameContent | null;
+  /** Whether students can practise what they missed in this mode. */
+  readonly practises: boolean;
+  /** A practice round's misses (`missed`, as the practice content numbers them) as game items. */
+  practised(focus: readonly number[], missed: readonly number[]): number[];
 }
 
 export interface PreparedRound<V, Key> {
@@ -88,6 +93,11 @@ export interface ModeDefinition<K extends ContentKind, V extends ModeView, Key> 
   readonly counts?: (key: Key) => readonly boolean[];
   /** True when one mistake is one item, so missed items can be replayed (prepare gives `order`). */
   readonly practises?: boolean;
+  /**
+   * The practice content for the chosen game items, when it is not simply those items: it must
+   * keep every item in its place, so a practice round's misses keep the game's numbers.
+   */
+  readonly practiceContent?: (content: ContentOf<K>, chosen: readonly number[]) => ContentOf<K>;
 }
 
 /** Builds a mode from its typed parts: seeding and content conversion live here once. */
@@ -149,8 +159,12 @@ export function defineMode<K extends ContentKind, V extends ModeView, Key>(
             item !== chosen[place - 1],
         );
       if (!valid) return null;
+      if (definition.practiceContent !== undefined) return definition.practiceContent(own, chosen);
       return { ...own, items: chosen.map((item) => own.items[item]) };
     },
+    practises: definition.practises === true,
+    practised: (focus, missed) =>
+      definition.practiceContent === undefined ? practisedItems(focus, missed) : [...missed],
   };
 }
 

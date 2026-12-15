@@ -19,13 +19,19 @@ const content = [
   'The red planet? | Saturn | *Mars',
 ].join('\n');
 
-/** A quiz shared with the class "Historia 6". */
-async function createQuiz(page: Page, locale: Locale, title: string, text = content) {
+/** A quiz (or a game of another mode) shared with the class "Historia 6". */
+async function createQuiz(
+  page: Page,
+  locale: Locale,
+  title: string,
+  text = content,
+  mode = 'quiz',
+) {
   const t = createTranslator(locale);
   await page.goto(`/${locale}/app/games`);
   const form = page.getByRole('form', { name: t('games.newGame') });
   await form.getByLabel(t('games.titleLabel')).fill(title);
-  await form.getByLabel(t('games.mode')).selectOption('quiz');
+  await form.getByLabel(t('games.mode')).selectOption(mode);
   await form.getByLabel(t('games.class')).selectOption({ label: 'Historia 6' });
   await form.getByRole('button', { name: t('games.builderAsText') }).click();
   await form.getByRole('textbox', { name: t('games.content'), exact: true }).fill(text);
@@ -71,6 +77,10 @@ const mixed = [
   'Grito de Lares? | ~1868 | 1800..1900 | ±4',
   'Favourite planet? | ?Mars | ?Saturn',
 ].join('\n');
+
+/** A sort-into-groups game: two groups of two animals. */
+const animals = ['Mammals: Cat, Dog', 'Birds: Owl, Hen'].join('\n');
+const groupOf = (animal: string) => (animal === 'Owl' || animal === 'Hen' ? 'Birds' : 'Mammals');
 
 /** Types an answer in the box and sends it. */
 async function typeAnswer(student: Page, t: T, text: string) {
@@ -289,6 +299,47 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     ).toBeVisible();
     await expect(ben.getByText(t('gamePlay.practiceAllRight'))).toBeVisible();
     await expect(ben.getByRole('button', { name: t('gamePlay.playAgain') })).toHaveCount(0);
+    for (const student of [ana, ben]) await student.context().close();
+  });
+
+  test(`sort into groups live: players tap each item's group, then practise the group they missed (${locale})`, async ({
+    page,
+    browser,
+  }) => {
+    test.setTimeout(120_000);
+    await signUp(page, locale);
+    await classWithStudents(page, locale);
+    await createQuiz(page, locale, 'Animals sort', animals, 'drag_drop');
+    const pin = await startSession(page, t, locale, 'live');
+    const ana = await joinAs(browser, locale, pin, 'Ana');
+    const ben = await joinAs(browser, locale, pin, 'Ben');
+    await expect(page.getByRole('status')).toHaveText(t('live.players', { count: 2 }));
+    await page.getByRole('button', { name: t('live.startGame') }).click();
+
+    // Ana sorts every animal right; Ben puts the owl with the mammals.
+    for (let index = 0; index < 4; index += 1) {
+      const animal = (await ana.locator('.live-question').textContent()) ?? '';
+      await answer(ana, groupOf(animal));
+      await answer(ben, animal === 'Owl' ? 'Mammals' : groupOf(animal));
+      await expect(
+        page.getByText(t('live.correctAnswer', { answer: groupOf(animal) })),
+      ).toBeVisible();
+      await page
+        .getByRole('button', { name: index === 3 ? t('live.finish') : t('live.next') })
+        .click();
+    }
+
+    // Ben practises the birds again, still choosing between both groups.
+    await ben.getByRole('button', { name: t('gamePlay.practiseMissed', { count: 1 }) }).click();
+    await expect(ben.getByText(t('gamePlay.practiceNote'))).toBeVisible();
+    await expect(ben.getByLabel(t('gamePlay.groupFor', { item: 'Cat' }))).toHaveCount(0);
+    for (const bird of ['Owl', 'Hen']) {
+      const choice = ben.getByLabel(t('gamePlay.groupFor', { item: bird }));
+      await expect(choice.getByRole('option')).toHaveCount(3);
+      await choice.selectOption({ label: 'Birds' });
+    }
+    await ben.getByRole('button', { name: t('gamePlay.check') }).click();
+    await expect(ben.getByText(t('gamePlay.practiceAllRight'))).toBeVisible();
     for (const student of [ana, ben]) await student.context().close();
   });
 }

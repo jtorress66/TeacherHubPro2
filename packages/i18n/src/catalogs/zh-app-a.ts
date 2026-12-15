@@ -755,6 +755,8 @@ export const zhAppA = {
     game3: '几个四分之一组成一个整体？',
     game4: '哪个分数等于 2/4？',
     game5: '一个比萨平均切成 8 块，你吃了 3 块。你吃了几分之几？',
+    sortLess: '小于 1/2',
+    sortMore: '大于 1/2',
   },
   tour: {
     label: '欢迎导览',

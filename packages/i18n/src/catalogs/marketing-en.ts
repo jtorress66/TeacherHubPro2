@@ -501,7 +501,7 @@ export const marketingEn = {
           'Turn any topic into a game in minutes, then play it together on the big screen or let students practice on their own.',
         p1Title: 'Eleven game modes',
         p1Text:
-          'Quiz, time attack, true or false, fill in the blanks, flashcards, matching, memory, word search, crossword, put in order, and drag and drop. Write the questions yourself or have the AI draft them.',
+          'Quiz, time attack, true or false, fill in the blanks, flashcards, matching, memory, word search, crossword, put in order, and sort into groups. Write the questions yourself or have the AI draft them.',
         p2Title: 'A “why” for every answer',
         p2Text:
           'After a round, students see what they missed with the right answer and a short explanation. The AI can draft the explanations for you to read and edit.',

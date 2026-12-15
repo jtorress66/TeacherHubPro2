@@ -80,7 +80,7 @@ export const gamesGuideEs: GamesGuideMessages = {
 
     liveTitle: 'Dirigir un juego en vivo',
     liveIntro:
-      'Los juegos en vivo funcionan con juegos de Cuestionario y de Verdadero o falso, y con juegos de “Todos los modos” hechos de preguntas o afirmaciones.',
+      'Los juegos en vivo funcionan con juegos de Cuestionario, de Verdadero o falso y de Clasificar en grupos, y con juegos de “Todos los modos” hechos de preguntas o afirmaciones.',
     live1:
       'Abra Juegos en vivo y elija el juego. Elija En vivo (todos responden a la vez, en su pizarra) o A su ritmo (cada estudiante juega por su cuenta durante la clase).',
     live2:
@@ -147,7 +147,7 @@ export const gamesGuideEs: GamesGuideMessages = {
     q4: '¿Por qué mis estudiantes no ven las respuestas correctas después de una ronda?',
     a4: 'El juego cuenta como nota y se queda con el mejor intento o con el promedio. Mostrar las respuestas permitiría subir la nota repitiendo. Elija El primer intento, o apague la calificación, para mostrarlas.',
     q5: '¿Qué juegos puedo jugar en vivo?',
-    a5: 'Los de Cuestionario y Verdadero o falso, y los de “Todos los modos” hechos de preguntas o afirmaciones. Todo juego se puede jugar desde los enlaces de los estudiantes y como tarea.',
+    a5: 'Los de Cuestionario, Verdadero o falso y Clasificar en grupos, y los de “Todos los modos” hechos de preguntas o afirmaciones. Todo juego se puede jugar desde los enlaces de los estudiantes y como tarea.',
     q6: '¿Los estudiantes necesitan una cuenta?',
     a6: 'No. Usan su enlace personal, o el PIN y su nombre en un juego en vivo.',
     q7: '¿Qué hace “Todos los modos”?',

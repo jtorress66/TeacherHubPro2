@@ -245,6 +245,11 @@ export const demoEn = {
         text: 'Write your own questions or have the AI draft them, then pick from eleven modes such as quiz, time attack, matching, memory and crossword.',
         alt: 'The game builder with question cards.',
       },
+      sortGroups: {
+        title: 'Sort into groups',
+        text: 'Students put each item in its group: on their own, as homework, or live, where everyone taps each item’s group on their phone. Afterwards they can practise just the groups they missed.',
+        alt: 'The game builder in Sort into groups: the group “More than 1/2” with three fractions.',
+      },
       questionTypes: {
         title: 'Typed, slider and poll questions',
         text: 'Besides multiple choice, students can type the answer (accents and capitals don’t matter), pick a number on a slider for close-enough points, or vote in a poll that gives no points. After a live game you see what they typed, without names.',

@@ -1067,7 +1067,7 @@ export const deAppB = {
     word_search: 'Wortsuche',
     crossword: 'Kreuzworträtsel',
     sequence: 'Reihenfolge',
-    drag_drop: 'Ziehen und ablegen',
+    drag_drop: 'In Gruppen sortieren',
   },
   gamePlay: {
     reviewTitle: 'Deine Antworten im Rückblick',

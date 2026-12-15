@@ -986,7 +986,7 @@ export const zhAppB = {
     word_search: '找单词',
     crossword: '填字游戏',
     sequence: '排序',
-    drag_drop: '拖放',
+    drag_drop: '分组归类',
   },
   gamePlay: {
     reviewTitle: '回顾你的答案',

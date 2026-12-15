@@ -515,7 +515,7 @@ export const marketingEs: MarketingMessages = {
           'Convierta cualquier tema en un juego en minutos; luego juéguelo con toda la clase en la pantalla grande o deje que los estudiantes practiquen por su cuenta.',
         p1Title: 'Once modos de juego',
         p1Text:
-          'Cuestionario, contrarreloj, verdadero o falso, completa los espacios, tarjetas, emparejar, memoria, sopa de letras, crucigrama, secuencia y arrastrar y soltar. Escriba usted las preguntas o deje que la IA las redacte.',
+          'Cuestionario, contrarreloj, verdadero o falso, completa los espacios, tarjetas, emparejar, memoria, sopa de letras, crucigrama, secuencia y clasificar en grupos. Escriba usted las preguntas o deje que la IA las redacte.',
         p2Title: 'Un “porqué” para cada respuesta',
         p2Text:
           'Después de una ronda, los estudiantes ven lo que fallaron, con la respuesta correcta y una breve explicación. La IA puede redactar las explicaciones para que usted las lea y las edite.',

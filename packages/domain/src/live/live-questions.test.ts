@@ -6,9 +6,12 @@ import { createGame, type Game } from '../games/game.ts';
 import { defaultGameModes } from '../games/mode-registry.ts';
 import {
   isCorrectLiveAnswer,
+  liveAnswerResult,
   liveExplanation,
+  liveMissedItems,
   liveModes,
   liveQuestions,
+  liveRightAnswer,
 } from './live-questions.ts';
 
 const questions: GameContent = {
@@ -192,5 +195,49 @@ describe('liveExplanation', () => {
     expect(liveExplanation(game, 'true_false', 6, moon, defaultGameModes)).toBeNull();
     expect(liveExplanation(game, 'true_false', 6, 99, defaultGameModes)).toBeNull();
     expect(shown.every((q) => !('explanation' in q))).toBe(true);
+  });
+});
+
+describe('sort into groups, live', () => {
+  const groups: GameContent = {
+    kind: 'groups',
+    items: [
+      { name: 'Mammals', members: ['Cat', 'Dog'] },
+      { name: 'Birds', members: ['Owl', 'Hen'] },
+    ],
+  };
+  const game = gameOf(groups, 'drag_drop');
+  const shown = liveQuestions(game, 'drag_drop', 4, defaultGameModes) ?? [];
+
+  it('can run live, one item at a time, with the groups to tap', () => {
+    expect(liveModes(game, defaultGameModes)).toEqual(['drag_drop']);
+    expect(shown.map((q) => q.prompt).sort()).toEqual(['Cat', 'Dog', 'Hen', 'Owl']);
+    for (const q of shown) {
+      expect(q.style).toBe('choices');
+      expect([...q.options].sort()).toEqual(['Birds', 'Mammals']);
+    }
+  });
+
+  it('marks the tap on the item’s own group right, and shows that group at the reveal', () => {
+    const cat = shown.findIndex((q) => q.prompt === 'Cat');
+    const mammals = shown[cat]?.options.indexOf('Mammals') ?? -1;
+    const birds = shown[cat]?.options.indexOf('Birds') ?? -1;
+    const answer = (choice: number) =>
+      liveAnswerResult(game, 'drag_drop', 4, cat, { choice }, defaultGameModes)?.correct;
+    expect(answer(mammals)).toBe(true);
+    expect(answer(birds)).toBe(false);
+    expect(liveRightAnswer(game, 'drag_drop', 4, cat, defaultGameModes)).toBe('Mammals');
+  });
+
+  it('gives a player the groups they missed to practise, each once', () => {
+    const owl = shown.findIndex((q) => q.prompt === 'Owl');
+    const hen = shown.findIndex((q) => q.prompt === 'Hen');
+    const answers = shown.map((_, question) => ({
+      question,
+      correct: question !== owl && question !== hen,
+    }));
+    expect(liveMissedItems(game, 'drag_drop', 4, shown.length, answers, defaultGameModes)).toEqual([
+      1,
+    ]);
   });
 });

@@ -1064,7 +1064,7 @@ export const frAppB = {
     word_search: 'Mots mêlés',
     crossword: 'Mots croisés',
     sequence: 'Séquence',
-    drag_drop: 'Glisser-déposer',
+    drag_drop: 'Trier en groupes',
   },
   gamePlay: {
     reviewTitle: 'Revois tes réponses',

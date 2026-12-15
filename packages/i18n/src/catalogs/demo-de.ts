@@ -250,6 +250,11 @@ export const demoDe: DemoMessages = {
         text: 'Schreiben Sie eigene Fragen oder lassen Sie die KI sie entwerfen, und wählen Sie dann aus elf Modi wie Quiz, Gegen die Zeit, Zuordnen, Memory und Kreuzworträtsel.',
         alt: 'Der Spieleditor mit Fragekarten.',
       },
+      sortGroups: {
+        title: 'In Gruppen sortieren',
+        text: 'Die Schüler ordnen jedes Element seiner Gruppe zu: allein, als Hausaufgabe oder live, wobei alle auf dem Handy die Gruppe jedes Elements antippen. Danach können sie nur die verpassten Gruppen üben.',
+        alt: 'Der Spiel-Editor in In Gruppen sortieren: die Gruppe „Mehr als 1/2“ mit drei Brüchen.',
+      },
       questionTypes: {
         title: 'Fragen zum Eintippen, Schieberegler und Umfragen',
         text: 'Neben Multiple Choice können Schüler die Antwort eintippen (Akzente und Großschreibung spielen keine Rolle), auf einem Schieberegler eine Zahl wählen und Punkte bekommen, wenn sie nah dran sind, oder in einer Umfrage ohne Punkte abstimmen. Nach einem Live-Spiel sehen Sie, was eingetippt wurde, ohne Namen.',

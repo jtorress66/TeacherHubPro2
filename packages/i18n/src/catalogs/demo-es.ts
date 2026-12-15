@@ -252,6 +252,11 @@ export const demoEs: DemoMessages = {
         text: 'Escriba sus propias preguntas o pida a la IA un borrador, y luego elija entre once modos, como Cuestionario, Contrarreloj, Emparejar, Memoria y Crucigrama.',
         alt: 'El creador de juegos con tarjetas de preguntas.',
       },
+      sortGroups: {
+        title: 'Clasificar en grupos',
+        text: 'Los estudiantes colocan cada elemento en su grupo: por su cuenta, como tarea o en vivo, donde todos tocan en su teléfono el grupo de cada elemento. Después pueden practicar solo los grupos que fallaron.',
+        alt: 'El creador de juegos en Clasificar en grupos: el grupo “Más de 1/2” con tres fracciones.',
+      },
       questionTypes: {
         title: 'Preguntas para escribir, deslizador y encuesta',
         text: 'Además de selección múltiple, los estudiantes pueden escribir la respuesta (no importan los acentos ni las mayúsculas), elegir un número en un deslizador con puntos por acercarse, o votar en una encuesta que no da puntos. Después de un juego en vivo ves lo que escribieron, sin nombres.',

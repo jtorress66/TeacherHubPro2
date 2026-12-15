@@ -80,7 +80,7 @@ export const gamesGuideIt: GamesGuideMessages = {
 
     liveTitle: 'Guidare un gioco dal vivo',
     liveIntro:
-      'I giochi dal vivo funzionano con i giochi Quiz e Vero o falso, e con i giochi “Tutte le modalità” fatti di domande o affermazioni.',
+      'I giochi dal vivo funzionano con i giochi Quiz, Vero o falso e Smista nei gruppi, e con i giochi “Tutte le modalità” fatti di domande o affermazioni.',
     live1:
       'Apri Giochi dal vivo e scegli il gioco. Scegli Dal vivo (tutti rispondono insieme, sulla tua lavagna) o Al proprio ritmo (ogni studente gioca da solo durante la lezione).',
     live2:
@@ -147,7 +147,7 @@ export const gamesGuideIt: GamesGuideMessages = {
     q4: 'Perché i miei studenti non vedono le risposte giuste dopo un giro?',
     a4: 'Il gioco conta come voto che tiene il tentativo migliore o la media. Mostrare le risposte permetterebbe di alzare il voto rigiocando. Scegli Primo tentativo, o spegni la valutazione, per mostrarle.',
     q5: 'Quali giochi posso giocare dal vivo?',
-    a5: 'I giochi Quiz e Vero o falso, e i giochi “Tutte le modalità” fatti di domande o affermazioni. Ogni gioco si può giocare dai link degli studenti e come compito.',
+    a5: 'I giochi Quiz, Vero o falso e Smista nei gruppi, e i giochi “Tutte le modalità” fatti di domande o affermazioni. Ogni gioco si può giocare dai link degli studenti e come compito.',
     q6: 'Gli studenti hanno bisogno di un account?',
     a6: 'No. Usano il loro link personale, oppure il PIN e il proprio nome in un gioco dal vivo.',
     q7: 'Cosa fa “Tutte le modalità”?',

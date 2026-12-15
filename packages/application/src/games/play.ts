@@ -3,7 +3,6 @@ import {
   err,
   missedItems,
   practiceModeOf,
-  practisedItems,
   ok,
   percentOf,
   roundReview,
@@ -153,7 +152,7 @@ export function scoreOf(
       missed:
         missed === null || input.practice === undefined
           ? missed
-          : practisedItems(input.practice, missed),
+          : mode.value.practised(input.practice, missed),
     },
   });
 }

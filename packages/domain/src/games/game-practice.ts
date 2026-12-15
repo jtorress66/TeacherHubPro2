@@ -16,9 +16,9 @@ export function missedItems(
   if (order === null) return null;
   const { results } = mode.score(content, seed, answers);
   const counts = mode.counts(content, seed);
-  return order
-    .filter((_, place) => counts[place] !== false && results[place] !== true)
-    .sort((a, b) => a - b);
+  // An item may show in several places (each item of a group to sort): it is missed once.
+  const missed = order.filter((_, place) => counts[place] !== false && results[place] !== true);
+  return [...new Set(missed)].sort((a, b) => a - b);
 }
 
 /**

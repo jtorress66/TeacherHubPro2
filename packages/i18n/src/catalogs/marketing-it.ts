@@ -515,7 +515,7 @@ export const marketingIt: MarketingMessages = {
           'Trasformi qualsiasi argomento in un gioco in pochi minuti, poi giochi insieme alla classe sullo schermo grande o lasci che gli studenti si esercitino da soli.',
         p1Title: 'Undici modalità di gioco',
         p1Text:
-          'Quiz, contro il tempo, vero o falso, completa gli spazi, flashcard, abbinamenti, memory, cerca parole, cruciverba, sequenza e trascina e rilascia. Scriva Lei le domande o lasci che l’IA le abbozzi.',
+          'Quiz, contro il tempo, vero o falso, completa gli spazi, flashcard, abbinamenti, memory, cerca parole, cruciverba, sequenza e smista nei gruppi. Scriva Lei le domande o lasci che l’IA le abbozzi.',
         p2Title: 'Un «perché» per ogni risposta',
         p2Text:
           'Dopo una partita, gli studenti vedono cosa hanno sbagliato, con la risposta giusta e una breve spiegazione. L’IA può abbozzare le spiegazioni, che Lei legge e modifica.',
