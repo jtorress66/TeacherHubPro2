@@ -172,7 +172,7 @@ export const demoDe: DemoMessages = {
       },
       assistantSources: {
         title: 'Durch vertrauenswürdige Quellen belegt',
-        text: 'Jeder Entwurf ist sofort einsetzbar. Wenn Sie möchten, fügen Sie Links zu vertrauenswürdigen, kindgerechten Websites wie NASA, Britannica und National Geographic hinzu, die ihn belegen; was sie nicht bestätigen, wird Ihnen zur Prüfung aufgelistet.',
+        text: 'Jeder Entwurf ist sofort einsetzbar. Wenn Sie möchten, fügen Sie Links zu vertrauenswürdigen, kindgerechten Websites wie NASA, Smithsonian und National Geographic hinzu, die ihn belegen; was sie nicht bestätigen, wird Ihnen zur Prüfung aufgelistet.',
         alt: 'Ein Arbeitsblatt mit seinen Quellen von vertrauenswürdigen Websites und den zu prüfenden Aussagen.',
       },
       rubric: {

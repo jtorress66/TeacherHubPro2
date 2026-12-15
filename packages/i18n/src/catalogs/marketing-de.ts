@@ -78,7 +78,7 @@ export const marketingDe: MarketingMessages = {
       sourcesTitle: 'KI, der Sie vertrauen können – mit Quellen belegt',
       sources1Title: 'Durch vertrauenswürdige Quellen belegt',
       sources1Text:
-        'Mit einem Klick erhält ein Arbeitsblatt Links zu vertrauenswürdigen, kindgerechten Websites wie NASA, Britannica, National Geographic und Khan Academy, die seine Fakten belegen.',
+        'Mit einem Klick erhält ein Arbeitsblatt Links zu vertrauenswürdigen, kindgerechten Websites wie NASA, Smithsonian, National Geographic und Khan Academy, die seine Fakten belegen.',
       sources2Title: 'Zeigt, was sich nicht bestätigen lässt',
       sources2Text:
         'Jede Aussage, die diese Websites nicht belegen, wird Ihnen zur Prüfung aufgelistet.',
