@@ -77,10 +77,28 @@ export class AnthropicWebSearchClient implements WebSearchClient {
         },
       });
     } catch (error) {
-      if (error instanceof Anthropic.RateLimitError) return err({ code: 'rate_limited' });
+      const detail = detailOf(error);
+      const withDetail = detail === undefined ? {} : { detail };
+      if (error instanceof Anthropic.RateLimitError) {
+        return err({ code: 'rate_limited', ...withDetail });
+      }
       const status: unknown = error instanceof Anthropic.APIError ? error.status : undefined;
       const retryable = typeof status !== 'number' || status >= 500 || [408, 409].includes(status);
-      return err({ code: retryable ? 'unavailable' : 'invalid_request' });
+      return err({ code: retryable ? 'unavailable' : 'invalid_request', ...withDetail });
     }
   }
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
+/** The status and the service's own error type and message: never anything from the request. */
+function detailOf(error: unknown): string | undefined {
+  if (!(error instanceof Anthropic.APIError)) return undefined;
+  const body: unknown = error.error;
+  const inner = isRecord(body) && isRecord(body.error) ? body.error : {};
+  const type = typeof inner.type === 'string' ? inner.type : 'error';
+  const message = typeof inner.message === 'string' ? inner.message : error.message;
+  const status = typeof error.status === 'number' ? `${String(error.status)} ` : '';
+  return `${status}${type}: ${message}`.slice(0, 300);
 }
