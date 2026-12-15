@@ -4,6 +4,7 @@ import type { SampleSchoolMessages } from './marketing-types.ts';
 export const sampleSchoolZh: SampleSchoolMessages = {
   sampleSchool: {
     navLink: '立即试用',
+    tryButton: '试用示例学校（无需注册）',
     schoolName: '河畔小学',
     teacherName: '示例教师',
     metaTitle: '立即试用 TeacherHubPro，无需注册',

@@ -50,15 +50,28 @@ async function menuLines(page: Page): Promise<{ widest: number; room: number }> 
       const box = link.getBoundingClientRect();
       const top = Math.round(box.top);
       const line = lines.get(top) ?? { left: box.left, right: box.right };
-      lines.set(top, { left: Math.min(line.left, box.left), right: Math.max(line.right, box.right) });
+      lines.set(top, {
+        left: Math.min(line.left, box.left),
+        right: Math.max(line.right, box.right),
+      });
     }
     const widths = [...lines.values()].map((line) => line.right - line.left);
     return { widest: Math.max(...widths), room: nav.getBoundingClientRect().width };
   });
 }
 
+/** How wide the hero's buttons are side by side (with the gap between them), and their room. */
+async function heroButtonsWidth(page: Page): Promise<{ needed: number; room: number }> {
+  return page.locator('.hero .actions').evaluate((actions) => {
+    const buttons = [...actions.querySelectorAll('a')].map((a) => a.getBoundingClientRect().width);
+    const gap = parseFloat(getComputedStyle(actions).columnGap) || 0;
+    const needed = buttons.reduce((sum, width) => sum + width, 0) + gap * (buttons.length - 1);
+    return { needed, room: actions.getBoundingClientRect().width };
+  });
+}
+
 /** The home page's shape: rows of the logo, the menu, the two header buttons and the hero buttons. */
-async function shape(page: Page, locale: Locale, menuWraps: boolean) {
+async function shape(page: Page, locale: Locale, menuWraps: boolean, sideBySide: boolean) {
   await page.goto(`/${locale}`);
   const header = page.locator('.m-header');
   const nav = header.getByRole('navigation');
@@ -70,6 +83,14 @@ async function shape(page: Page, locale: Locale, menuWraps: boolean) {
       Math.ceil(menu.widest * fontSpare),
       `${locale}: the menu needs more room than it has`,
     ).toBeLessThanOrEqual(Math.floor(menu.room));
+  // Side-by-side hero buttons need the same room to spare as the menu.
+  if (sideBySide) {
+    const hero = await heroButtonsWidth(page);
+    expect(
+      Math.ceil(hero.needed * fontSpare),
+      `${locale}: the hero buttons need more room than they have`,
+    ).toBeLessThanOrEqual(Math.floor(hero.room));
+  }
   return {
     header: await rows([
       header.locator('.brand'),
@@ -95,9 +116,10 @@ for (const screen of screens) {
   test(`every language has the same home page layout (${screen.name})`, async ({ page }) => {
     await page.setViewportSize({ width: screen.width, height: 900 });
     const wraps = screen.name === 'phone';
-    const english = await shape(page, 'en', wraps);
+    const sideBySide = screen.width >= 1270;
+    const english = await shape(page, 'en', wraps, sideBySide);
     for (const locale of locales.filter((l) => l !== 'en')) {
-      const theirs = await shape(page, locale, wraps);
+      const theirs = await shape(page, locale, wraps, sideBySide);
       expect(theirs.header, `${locale} header`).toEqual(english.header);
       expect(theirs.heroButtons, `${locale} hero buttons`).toEqual(english.heroButtons);
       // On a phone the menu wraps with its words; wider screens keep it on one line.
@@ -105,10 +127,10 @@ for (const screen of screens) {
         expect(theirs.menuLinks, `${locale} menu`).toEqual(english.menuLinks);
       }
     }
-    if (screen.width >= 1270) {
-      // A laptop or wider shows one header row and the three hero buttons side by side.
+    if (sideBySide) {
+      // A laptop or wider shows one header row and the two hero buttons side by side.
       expect(english.header.every((row) => row === 0)).toBe(true);
-      expect(english.heroButtons).toEqual([0, 0, 0]);
+      expect(english.heroButtons).toEqual([0, 0]);
     }
   });
 }

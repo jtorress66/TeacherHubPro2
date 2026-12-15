@@ -34,7 +34,7 @@ export default async function DemoPage(props: LocaleParams) {
             {t('marketing.nav.startTrial')}
           </Link>{' '}
           <Link href={`/${locale}/try`} className="button large secondary">
-            {t('sampleSchool.navLink')}
+            {t('sampleSchool.tryButton')}
           </Link>
         </p>
       </section>

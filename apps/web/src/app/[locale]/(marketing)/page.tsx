@@ -143,10 +143,12 @@ export default async function HomePage({
                 {t('home.getStarted')}
               </Link>
               <Link href={`/${locale}/try`} className="button large secondary">
-                {t('sampleSchool.navLink')}
+                {t('sampleSchool.tryButton')}
               </Link>
-              <a href="#demo" className="button large ghost">
-                {t('marketing.home.seeItWork')}
+            </p>
+            <p className="hero-more">
+              <a href="#demo" className="hero-text-link">
+                <span aria-hidden="true">▶</span> {t('marketing.home.seeItWork')}
               </a>
             </p>
             <MarketplaceBadge locale={locale} />

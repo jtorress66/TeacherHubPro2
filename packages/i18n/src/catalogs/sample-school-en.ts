@@ -4,6 +4,7 @@
 export const sampleSchoolEn = {
   sampleSchool: {
     navLink: 'Try it now',
+    tryButton: 'Try a sample school (no sign-up)',
     schoolName: 'Riverside Elementary',
     teacherName: 'Sample Teacher',
     metaTitle: 'Try TeacherHubPro now, without signing up',
