@@ -2,7 +2,7 @@
 
 Place this file at `docs/BUILD_STEPS.md`. Work on one step at a time. Tick a step only when its gate passes and the Definition of Done in `CLAUDE.md` is met. For each step, read its section in `docs/FEATURES.md` first.
 
-**Current step:** all 21 steps done (launched 2026-11-16)
+**Current step:** TeacherHubPro 2.0, step 2.1 (all 21 build steps done; launched 2026-11-16)
 
 | # | Step | Scope | Gate (must pass before next step) | Done |
 | --- | --- | --- | --- | --- |
@@ -27,6 +27,28 @@ Place this file at `docs/BUILD_STEPS.md`. Work on one step at a time. Tick a ste
 | 19 | Data migration | Importer from the old MongoDB export and uploaded files into Postgres and file storage; dry run report; old shared links keep working; bcrypt password hashes accepted and rehashed on login | Dry run on a copy of production data: every count matches, spot checks pass, a migrated teacher logs in with their old password | Skipped (owner's decision, 2026-11-06: no data is moved from the old app; everyone starts fresh) |
 | 20 | Hardening for beta | Security review, privacy review (FERPA/COPPA), rate limits, monitoring, audit log, eval thresholds guarded | Beta checklist complete (`docs/BETA_CHECKLIST.md`) | [x] |
 | 21 | Launch and cutover | Deploy web, worker and realtime; final migration; DNS for teacherhubpro.com; Stripe webhooks; monitor; shut down the Emergent app | Live site passes the smoke checklist for a week; Emergent subscription cancelled | [x] |
+
+## TeacherHubPro 2.0: the Learning Impact Engine
+
+Approved by the owner on 2026-12-15. The guide is the owner's strategy document "TeacherHubPro 2.0, Education Transformation Strategy" (December 2026). 2.0 is an upgrade of this app, not a rebuild: every current feature keeps working. It connects the modules in one cycle (plan, teach, assess, understand, support, verify) instead of adding unrelated tools.
+
+Rules for every 2.0 step, on top of `CLAUDE.md`:
+
+- **Measured exactly, drafted by AI.** Mastery, averages, groupings, evidence counts and outcomes are deterministic calculations from teacher-confirmed data. AI only explains, suggests and drafts content. AI never invents a grade, a mastery level or an outcome.
+- **The teacher decides.** Every AI recommendation is a draft until the teacher approves it, and each approval is recorded in the Approvals log.
+- **Behind the 2.0 preview switch.** New 2.0 screens show only in schools whose "2.0 preview" switch is on (set by the owner on the super admin school page) until the owner releases them to everyone.
+- **No claims before it ships.** Marketing pages change only after the feature is live, and impact claims come only from recorded pilot evidence.
+- Default skill levels, from the same cut-offs as the standards coverage report: demonstrated 80% and above, needs practice 70% to 79%, needs reteaching below 70%, and "not enough evidence yet" below a minimum number of scored items.
+
+| # | Step | Scope | Gate (must pass before next step) | Done |
+| --- | --- | --- | --- | --- |
+| 2.1 | Standards on every question | The 2.0 preview switch per school; tag each assignment or online-test question with the standards it tests (game questions already have them); AI suggests tags for the teacher to confirm | E2E: teacher tags questions by hand and with AI suggestions, then saves; a school without the preview sees no change | [ ] |
+| 2.2 | Student skill levels | Deterministic mastery per student and standard from confirmed per-question scores, games and live games; evidence counts; shown on Student 360 | Unit tests for every decision rule; E2E: confirmed grades produce the expected levels | [ ] |
+| 2.3 | Classroom Intelligence | Command Center redesign: skill bars per class, three groups per skill (enrichment, reinforcement, targeted support) with the evidence behind each | E2E: a class with confirmed results shows the right groups and evidence | [ ] |
+| 2.4 | Support plans | AI drafts a plan per group (objective, strategy, activities, worksheet or game, follow-up check, review date); teacher edits and approves; materials made with existing tools; approvals logged | Evals meet thresholds; E2E: draft, edit, approve, materials created | [ ] |
+| 2.5 | Did it work? | Follow-up check linked to the plan; before and after results; teacher records the outcome; time saved this week (honest, labelled method) | E2E: plan, follow-up results, outcome shown | [ ] |
+
+Phase 2 (learning profiles, student learning companion, family learning partnership, Real-World Learning Studio), Phase 3 (school dashboard, professional development coach, pilot program) and Phase 4 (collaboration network, impact reports, more curriculum frameworks) are planned after Phase 1, each with its own plan for approval.
 
 ## Paid checks deferred to go-live
 
