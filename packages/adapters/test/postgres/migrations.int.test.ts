@@ -312,6 +312,7 @@ describe('migrations', () => {
           '0075_live_teams',
           '0076_live_answer_types',
           '0077_game_homework',
+          '0078_school_preview',
         ],
       },
     });
