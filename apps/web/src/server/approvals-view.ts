@@ -53,6 +53,7 @@ export function approvalsSearch(params: SearchParams, locale: Locale): string {
 const countKeys: Partial<Record<AuditAction, MessageKey>> = {
   prep_approved: 'approvals.familyEmails',
   grades_sent_to_course: 'approvals.gradesSent',
+  ai_standards_approved: 'approvals.questionsTagged',
 };
 
 /** What was approved, in words, with the kept/changed note or the count; never content. */

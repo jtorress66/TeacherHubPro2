@@ -7,6 +7,7 @@ import {
   graderSystemPrompt,
   insightSystemPrompt,
   misconceptionSystemPrompt,
+  standardsSystemPrompt,
   briefSystemPrompt,
   blogPostSystemPrompt,
   blogTopicSystemPrompt,
@@ -694,6 +695,25 @@ function outreachReply(request: LlmRequest): string {
   );
 }
 
+/** Suggests the assignment's first standard for every question (a stand-in for local runs). */
+function standardsReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const line = (label: string) =>
+    prompt
+      .split('\n')
+      .find((text) => text.startsWith(label))
+      ?.slice(label.length) ?? '[]';
+  const standards = JSON.parse(line('Standards: ')) as readonly { readonly code: string }[];
+  const questions = JSON.parse(line('Questions: ')) as readonly { readonly id: string }[];
+  const first = standards[0]?.code;
+  return JSON.stringify({
+    questions: questions.map((question) => ({
+      id: question.id,
+      codes: first === undefined ? [] : [first],
+    })),
+  });
+}
+
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([
   [contentSystemPrompt, contentReply],
   [slidesSystemPrompt, slidesReply],
@@ -712,6 +732,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [gameWriterSystemPrompt, gameReply],
   [explanationSystemPrompt, explanationReply],
   [misconceptionSystemPrompt, misconceptionReply],
+  [standardsSystemPrompt, standardsReply],
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],

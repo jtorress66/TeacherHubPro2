@@ -152,6 +152,17 @@ export const frAppB = {
     questionTagsTooMany:
       'Une question peut évaluer au maximum 5 standards, et un devoir au maximum 12.',
     questionTagsInvalid: 'Un code ne peut pas contenir d’espaces ni dépasser 40 caractères.',
+    suggestButton: 'Suggérer des standards avec l’IA',
+    suggestHint:
+      'L’IA lit seulement les questions et les standards de ce devoir, jamais le travail des élèves. Vous vérifiez chaque suggestion avant tout enregistrement.',
+    suggestTitle: 'Standards suggérés',
+    suggestWorking: 'L’IA lit les questions…',
+    suggestDraftNote:
+      'Ce sont des suggestions de l’IA, déjà cochées. Décochez celles avec lesquelles vous n’êtes pas d’accord ou cochez-en d’autres, puis approuvez. Rien n’est enregistré avant.',
+    suggestApprove: 'Approuver ces standards',
+    suggestNone: 'L’IA n’a trouvé aucun standard qui convient à cette question.',
+    suggestBadge: 'Suggéré',
+    suggestBack: 'Retour aux questions',
     source_typed: 'Votre propre code',
     title: 'Codes US Common Core',
     intro:
@@ -1527,6 +1538,8 @@ export const frAppB = {
     nothing_to_explain: 'Toutes les cartes ont déjà une explication.',
     lesson_not_ended: 'Terminez d’abord le cours, pour que l’IA puisse lire toutes ses réponses.',
     no_answers: 'Ce cours n’a pas encore de réponses à lire.',
+    no_standards: 'Ajoutez d’abord les standards évalués par ce devoir, sur la page du devoir.',
+    no_questions: 'Ajoutez d’abord des questions, pour que l’IA ait quelque chose à lire.',
     over_budget:
       'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
     sample_school:

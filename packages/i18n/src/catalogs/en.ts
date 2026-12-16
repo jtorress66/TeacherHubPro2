@@ -323,6 +323,7 @@ export const en = {
     action_prep_approved: 'Approved a weekly prep',
     action_learning_path_assigned: 'Assigned a learning path',
     action_grades_sent_to_course: 'Sent grades to a course system',
+    action_ai_standards_approved: 'Approved AI-suggested standards',
     action_lti_platform_added: 'Added a course system',
     action_lti_platform_removed: 'Removed a course system',
     action_school_data_exported: 'Downloaded all school data',
@@ -358,6 +359,7 @@ export const en = {
     type_prep_approved: 'Weekly prep',
     type_learning_path_assigned: 'Learning paths',
     type_grades_sent_to_course: 'Grades sent to a course',
+    type_ai_standards_approved: 'AI-suggested standards',
     fromDate: 'From',
     toDate: 'To',
     teacher: 'Teacher',
@@ -373,6 +375,7 @@ export const en = {
     familyEmails: 'family emails sent: {count}',
     grades: 'grades saved: {count}',
     gradesSent: 'grades sent: {count}',
+    questionsTagged: 'questions tagged: {count}',
     limit: 'Showing the latest {count}. Narrow the dates to see older approvals.',
     item: 'Item',
     week: 'Week of {date}',
@@ -1519,6 +1522,17 @@ export const en = {
     questionTagsSaved: 'Standards saved.',
     questionTagsTooMany: 'A question can test at most 5 standards, and an assignment at most 12.',
     questionTagsInvalid: "A code can't contain spaces or be longer than 40 characters.",
+    suggestButton: 'Suggest standards with AI',
+    suggestHint:
+      "The AI reads only the questions and this assignment's standards, never student work. You check every suggestion before anything is saved.",
+    suggestTitle: 'Suggested standards',
+    suggestWorking: 'The AI is reading the questions…',
+    suggestDraftNote:
+      'These are AI suggestions, ticked for you. Untick any you disagree with or tick others, then approve. Nothing is saved until you do.',
+    suggestApprove: 'Approve these standards',
+    suggestNone: 'The AI found no standard that fits this question.',
+    suggestBadge: 'Suggested',
+    suggestBack: 'Back to the questions',
     source_typed: 'Your own code',
     title: 'US Common Core codes',
     intro:
@@ -2862,6 +2876,8 @@ export const en = {
     nothing_to_explain: 'Every card already has an explanation.',
     lesson_not_ended: 'End the lesson first, so the AI can read all of its answers.',
     no_answers: 'This lesson has no answers to read yet.',
+    no_standards: 'Add the standards this assignment tests first, on the assignment page.',
+    no_questions: 'Add questions first, so the AI has something to read.',
     over_budget:
       'This month’s AI budget for the business assistant is used up. It starts again next month.',
     sample_school:

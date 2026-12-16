@@ -292,6 +292,7 @@ export const deAppA = {
     action_prep_approved: 'Eine Wochenvorbereitung freigegeben',
     action_learning_path_assigned: 'Einen Lernpfad zugewiesen',
     action_grades_sent_to_course: 'Noten an ein Kurssystem gesendet',
+    action_ai_standards_approved: 'Hat von der KI vorgeschlagene Standards genehmigt',
     action_lti_platform_added: 'Ein Kurssystem hinzugefügt',
     action_lti_platform_removed: 'Ein Kurssystem entfernt',
     action_school_data_exported: 'Alle Schuldaten heruntergeladen',
@@ -329,6 +330,7 @@ export const deAppA = {
     type_prep_approved: 'Wochenvorbereitung',
     type_learning_path_assigned: 'Lernpfade',
     type_grades_sent_to_course: 'An einen Kurs gesendete Noten',
+    type_ai_standards_approved: 'Von der KI vorgeschlagene Standards',
     fromDate: 'Von',
     toDate: 'Bis',
     teacher: 'Lehrkraft',
@@ -344,6 +346,7 @@ export const deAppA = {
     familyEmails: 'E-Mails an Familien gesendet: {count}',
     grades: 'Noten gespeichert: {count}',
     gradesSent: 'Noten gesendet: {count}',
+    questionsTagged: 'Fragen zugeordnet: {count}',
     limit:
       'Die neuesten {count} werden angezeigt. Grenzen Sie die Daten ein, um ältere Freigaben zu sehen.',
     item: 'Element',

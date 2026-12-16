@@ -150,6 +150,17 @@ export const ptAppB = {
     questionTagsTooMany:
       'Uma pergunta pode avaliar no máximo 5 padrões, e uma tarefa no máximo 12.',
     questionTagsInvalid: 'Um código não pode ter espaços nem mais de 40 caracteres.',
+    suggestButton: 'Sugerir padrões com IA',
+    suggestHint:
+      'A IA lê apenas as perguntas e os padrões desta tarefa, nunca o trabalho dos alunos. Você confere cada sugestão antes de salvar qualquer coisa.',
+    suggestTitle: 'Padrões sugeridos',
+    suggestWorking: 'A IA está lendo as perguntas…',
+    suggestDraftNote:
+      'Estas são sugestões da IA, já marcadas. Desmarque as que não aprovar ou marque outras e depois aprove. Nada é salvo antes disso.',
+    suggestApprove: 'Aprovar estes padrões',
+    suggestNone: 'A IA não encontrou nenhum padrão que combine com esta pergunta.',
+    suggestBadge: 'Sugerido',
+    suggestBack: 'Voltar às perguntas',
     source_typed: 'Código próprio',
     title: 'Códigos US Common Core',
     intro:
@@ -1505,6 +1516,8 @@ export const ptAppB = {
     nothing_to_explain: 'Todos os cartões já têm uma explicação.',
     lesson_not_ended: 'Encerre a aula primeiro, para que a IA possa ler todas as respostas.',
     no_answers: 'Esta aula ainda não tem respostas para ler.',
+    no_standards: 'Primeiro adicione os padrões que esta tarefa avalia, na página da tarefa.',
+    no_questions: 'Primeiro adicione perguntas, para que a IA tenha algo para ler.',
     over_budget:
       'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
     sample_school:

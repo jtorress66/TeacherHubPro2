@@ -328,6 +328,7 @@ export const es: Messages = {
     action_prep_approved: 'Aprobó una preparación semanal',
     action_learning_path_assigned: 'Asignó una ruta de aprendizaje',
     action_grades_sent_to_course: 'Envió notas a un sistema de cursos',
+    action_ai_standards_approved: 'Aprobó estándares sugeridos por la IA',
     action_lti_platform_added: 'Añadió un sistema de cursos',
     action_lti_platform_removed: 'Quitó un sistema de cursos',
     action_school_data_exported: 'Descargó todos los datos de la escuela',
@@ -363,6 +364,7 @@ export const es: Messages = {
     type_prep_approved: 'Preparación semanal',
     type_learning_path_assigned: 'Rutas de aprendizaje',
     type_grades_sent_to_course: 'Notas enviadas a un curso',
+    type_ai_standards_approved: 'Estándares sugeridos por la IA',
     fromDate: 'Desde',
     toDate: 'Hasta',
     teacher: 'Maestro',
@@ -378,6 +380,7 @@ export const es: Messages = {
     familyEmails: 'correos a familias enviados: {count}',
     grades: 'notas guardadas: {count}',
     gradesSent: 'notas enviadas: {count}',
+    questionsTagged: 'preguntas etiquetadas: {count}',
     limit: 'Se muestran las últimas {count}. Acota las fechas para ver aprobaciones anteriores.',
     item: 'Elemento',
     week: 'Semana del {date}',
@@ -1538,6 +1541,17 @@ export const es: Messages = {
     questionTagsTooMany:
       'Una pregunta puede evaluar como máximo 5 estándares, y una asignación como máximo 12.',
     questionTagsInvalid: 'Un código no puede tener espacios ni más de 40 caracteres.',
+    suggestButton: 'Sugerir estándares con IA',
+    suggestHint:
+      'La IA lee solo las preguntas y los estándares de esta asignación, nunca el trabajo de los estudiantes. Usted revisa cada sugerencia antes de guardar nada.',
+    suggestTitle: 'Estándares sugeridos',
+    suggestWorking: 'La IA está leyendo las preguntas…',
+    suggestDraftNote:
+      'Estas son sugerencias de la IA, ya marcadas. Desmarque las que no comparta o marque otras, y luego apruebe. No se guarda nada hasta que lo haga.',
+    suggestApprove: 'Aprobar estos estándares',
+    suggestNone: 'La IA no encontró ningún estándar que encaje con esta pregunta.',
+    suggestBadge: 'Sugerido',
+    suggestBack: 'Volver a las preguntas',
     source_typed: 'Código propio',
     title: 'Códigos US Common Core',
     intro:
@@ -2897,6 +2911,9 @@ export const es: Messages = {
     nothing_to_explain: 'Todas las tarjetas ya tienen una explicación.',
     lesson_not_ended: 'Primero termina la clase, para que la IA pueda leer todas sus respuestas.',
     no_answers: 'Esta clase aún no tiene respuestas que leer.',
+    no_standards:
+      'Primero añada los estándares que evalúa esta asignación, en la página de la asignación.',
+    no_questions: 'Primero añada preguntas, para que la IA tenga algo que leer.',
     over_budget:
       'Se agotó el presupuesto de IA del asistente de negocio de este mes. Vuelve el próximo mes.',
     sample_school:

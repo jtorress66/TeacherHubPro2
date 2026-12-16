@@ -52,6 +52,29 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(first.getByRole('checkbox', { name: /MY\.CODE\.1/u })).toBeChecked();
     expect(await axe(page)).toEqual([]);
 
+    // The AI suggests standards (the local stand-in picks the first); the teacher approves.
+    await tags
+      .getByRole('form', { name: t('standards.suggestButton') })
+      .getByRole('button', { name: t('standards.suggestButton') })
+      .click();
+    await expect(page.getByText(t('standards.suggestDraftNote'))).toBeVisible({ timeout: 30_000 });
+    const draft = page.getByRole('form', { name: t('standards.suggestTitle') });
+    const suggested = draft.getByRole('group', { name: t('questions.question', { number: 1 }) });
+    await expect(suggested.getByRole('checkbox', { name: /4\.NF\.A\.1/u })).toBeChecked();
+    await expect(suggested.getByText(t('standards.suggestBadge'))).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+    await suggested.getByRole('checkbox', { name: /MY\.CODE\.1/u }).uncheck();
+    await draft.getByRole('button', { name: t('standards.suggestApprove') }).click();
+    await expect(tags.getByRole('status')).toHaveText(t('standards.questionTagsSaved'));
+    await expect(first.getByRole('checkbox', { name: /MY\.CODE\.1/u })).not.toBeChecked();
+
+    // The approval is in the Approvals log.
+    await page.goto(`/${locale}/app/approvals`);
+    await expect(
+      page.getByRole('cell', { name: new RegExp(t('activity.action_ai_standards_approved')) }),
+    ).toBeVisible();
+    await page.goBack();
+
     // Without the preview, the questions page is as it was.
     await setPreviewOf(email, false);
     await page.reload();

@@ -293,6 +293,7 @@ export const itAppA = {
     action_prep_approved: 'Ha approvato una preparazione settimanale',
     action_learning_path_assigned: 'Ha assegnato un percorso di apprendimento',
     action_grades_sent_to_course: 'Ha inviato i voti a una piattaforma dei corsi',
+    action_ai_standards_approved: 'Ha approvato standard suggeriti dall’IA',
     action_lti_platform_added: 'Ha aggiunto una piattaforma dei corsi',
     action_lti_platform_removed: 'Ha rimosso una piattaforma dei corsi',
     action_school_data_exported: 'Ha scaricato tutti i dati della scuola',
@@ -328,6 +329,7 @@ export const itAppA = {
     type_prep_approved: 'Preparazione settimanale',
     type_learning_path_assigned: 'Percorsi di apprendimento',
     type_grades_sent_to_course: 'Voti inviati a un corso',
+    type_ai_standards_approved: 'Standard suggeriti dall’IA',
     fromDate: 'Dal',
     toDate: 'Al',
     teacher: 'Docente',
@@ -343,6 +345,7 @@ export const itAppA = {
     familyEmails: 'email alle famiglie inviate: {count}',
     grades: 'voti salvati: {count}',
     gradesSent: 'voti inviati: {count}',
+    questionsTagged: 'domande etichettate: {count}',
     limit:
       'Sono mostrate le {count} più recenti. Restringi le date per vedere approvazioni precedenti.',
     item: 'Elemento',

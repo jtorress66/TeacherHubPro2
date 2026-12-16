@@ -137,6 +137,17 @@ export const zhAppB = {
     questionTagsSaved: '标准已保存。',
     questionTagsTooMany: '一道题最多考查 5 个标准，一项作业最多 12 个。',
     questionTagsInvalid: '代码不能包含空格，也不能超过 40 个字符。',
+    suggestButton: '用 AI 建议标准',
+    suggestHint:
+      'AI 只读取题目和这项作业的标准，从不读取学生的作业。保存之前，您会检查每一条建议。',
+    suggestTitle: '建议的标准',
+    suggestWorking: 'AI 正在阅读题目…',
+    suggestDraftNote:
+      '这些是 AI 的建议，已为您勾选。取消您不同意的，或勾选其他标准，然后批准。在您批准之前不会保存任何内容。',
+    suggestApprove: '批准这些标准',
+    suggestNone: 'AI 没有找到适合这道题的标准。',
+    suggestBadge: '建议',
+    suggestBack: '返回题目',
     source_typed: '自定义代码',
     title: 'US Common Core 代码',
     intro:
@@ -1424,6 +1435,8 @@ export const zhAppB = {
     nothing_to_explain: '每张卡片都已有解释。',
     lesson_not_ended: '请先结束课堂，这样 AI 才能读取所有回答。',
     no_answers: '这节课还没有可读取的回答。',
+    no_standards: '请先在作业页面添加这项作业考查的标准。',
+    no_questions: '请先添加题目，让 AI 有内容可读。',
     over_budget: '本月业务助手的 AI 预算已用完，下个月恢复。',
     sample_school: '免费试用中可用。示例学校不会发送邮件、不收取付款，也不连接其他应用。',
     sample_ai_used_up: '这所示例学校的 AI 次数已用完。在免费试用中可以继续使用 AI。',

@@ -97,5 +97,10 @@
     "grounded": 1,
     "brief": 1,
     "personal": 0.9
+  },
+  "standards-suggester": {
+    "structure": 1,
+    "matches": 0.9,
+    "precision": 0.9
   }
 }
