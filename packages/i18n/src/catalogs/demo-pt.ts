@@ -214,6 +214,11 @@ export const demoPt: DemoMessages = {
         text: 'Leia cada item, mantenha ou descarte e edite o e-mail para as famílias. Nada é publicado nem enviado até você autorizar.',
         alt: 'A revisão do Agente de preparação com o plano da semana, as fichas, o quiz e o e-mail para as famílias.',
       },
+      assignmentList: {
+        title: 'Todas as suas tarefas em um só lugar',
+        text: 'Tarefas, no menu, lista as tarefas de cada turma com a data de entrega, se os alunos já podem vê-las e quem já entregou. Crie uma nova no topo e vá direto para as perguntas.',
+        alt: 'A página de Tarefas de uma turma: um formulário de nova tarefa acima da lista de tarefas com datas e entregas.',
+      },
       pdfImport: {
         title: 'Transforme um PDF em uma tarefa online',
         text: 'Envie uma ficha ou uma prova em PDF. A IA leva as questões para um editor onde você confere cada uma antes de salvar.',

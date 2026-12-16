@@ -409,7 +409,14 @@ async function prep(tour: Tour) {
 
 async function assignments(tour: Tour) {
   const { page, t, browser, locale } = tour;
-  await page.goto(`${tour.importedClass}/gradebook`);
+  await page.goto(`${tour.sampleClass}/assignments`);
+  await scrollTo(page, '#assignment-list-heading');
+  await take(tour, 'assignmentList', {
+    focus: page.getByRole('list', { name: t('assignmentsPage.title') }),
+  });
+
+  // A new assignment from the Assignments page goes straight to its questions.
+  await page.goto(`${tour.importedClass}/assignments`);
   const title = tour.words.quizTitle;
   const form = page.getByRole('form', { name: t('gradebook.newAssignment') });
   await form.getByLabel(t('gradebook.assignmentTitle')).fill(title);
@@ -417,8 +424,7 @@ async function assignments(tour: Tour) {
     .getByLabel(t('gradebook.category'), { exact: true })
     .selectOption({ label: t('gradebook.standard_test') });
   await form.getByRole('button', { name: t('gradebook.createAssignment') }).click();
-  await page.getByRole('link', { name: t('gradebook.openCreated', { title }) }).click();
-  await page.getByRole('link', { name: t('questions.open') }).click();
+  await expect(page).toHaveURL(/\/questions$/u);
   const importForm = page.getByRole('form', { name: t('pdfImport.title') });
   await importForm.getByLabel(t('pdfImport.file')).setInputFiles({
     name: 'space-quiz.pdf',

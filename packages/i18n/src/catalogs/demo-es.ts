@@ -217,6 +217,11 @@ export const demoEs: DemoMessages = {
         text: 'Lea cada pieza, consérvela o descártela y edite el correo para las familias. Nada se publica ni se envía hasta que usted lo indique.',
         alt: 'La revisión del Agente de preparación con el plan de la semana, las hojas de trabajo, la prueba y el correo para las familias.',
       },
+      assignmentList: {
+        title: 'Todas sus asignaciones en un lugar',
+        text: 'Asignaciones, en el menú, muestra las asignaciones de cada clase con su fecha de entrega, si los estudiantes ya pueden verlas y quién las ha entregado. Cree una nueva arriba y pase directo a añadir sus preguntas.',
+        alt: 'La página de Asignaciones de una clase: un formulario para una nueva asignación sobre la lista de asignaciones con sus fechas y entregas.',
+      },
       pdfImport: {
         title: 'Convierta un PDF en una asignación en línea',
         text: 'Suba una hoja de trabajo o un examen en PDF. La IA pasa sus preguntas a un editor donde usted revisa cada una antes de guardar.',

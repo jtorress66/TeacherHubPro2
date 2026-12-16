@@ -216,6 +216,11 @@ export const demoFr: DemoMessages = {
         text: 'Lisez chaque élément, gardez-le ou retirez-le, et modifiez l’e-mail aux familles. Rien n’est publié ni envoyé sans votre accord.',
         alt: 'La vérification de l’Agent de préparation avec le plan de la semaine, les fiches, le quiz et l’e-mail aux familles.',
       },
+      assignmentList: {
+        title: 'Tous vos devoirs au même endroit',
+        text: 'Devoirs, dans le menu, liste les devoirs de chaque classe avec leur date de remise, s’ils sont déjà visibles par les élèves et qui les a remis. Créez-en un en haut et passez directement à ses questions.',
+        alt: 'La page Devoirs d’une classe : un formulaire de nouveau devoir au-dessus de la liste des devoirs avec leurs dates et remises.',
+      },
       pdfImport: {
         title: 'Transformez un PDF en devoir en ligne',
         text: 'Téléversez une fiche ou un contrôle en PDF. L’IA en extrait les questions dans un éditeur où vous vérifiez chacune avant d’enregistrer.',

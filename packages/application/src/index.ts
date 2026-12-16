@@ -320,6 +320,11 @@ export {
   type AssignmentOverview,
 } from './assignments/assignment-overview.ts';
 export {
+  ListAssignmentSummaries,
+  type AssignmentSummaries,
+  type AssignmentSummary,
+} from './assignments/assignment-summaries.ts';
+export {
   StartClassroomConnect,
   FinishClassroomConnect,
   DisconnectClassroom,

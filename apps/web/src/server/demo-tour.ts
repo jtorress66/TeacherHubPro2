@@ -48,7 +48,7 @@ const chapters = [
   { id: 'prep', steps: ['prepStart', 'prepReview'], hero: 'prepReview' },
   {
     id: 'assignments',
-    steps: ['pdfImport', 'studentLinks', phone('studentAnswer'), 'aiGrading'],
+    steps: ['assignmentList', 'pdfImport', 'studentLinks', phone('studentAnswer'), 'aiGrading'],
     hero: 'aiGrading',
   },
   { id: 'gradebook', steps: ['gradebook', 'reportCards'], hero: 'gradebook' },

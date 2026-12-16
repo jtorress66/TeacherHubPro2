@@ -59,7 +59,9 @@ export default async function AssignmentPage(props: Props) {
   return (
     <section className="stack">
       <p>
-        <Link href={gradebook}>← {t('gradebook.back')}</Link>
+        <Link href={`${base}/assignments`}>← {t('assignmentsPage.back')}</Link>
+        {' · '}
+        <Link href={gradebook}>{t('gradebook.back')}</Link>
       </p>
       <h1>
         {t('gradebook.enterGrades')}: {assignment.title}

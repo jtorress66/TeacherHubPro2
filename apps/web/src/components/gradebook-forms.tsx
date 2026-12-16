@@ -143,6 +143,8 @@ export function AssignmentForm(
   props: ClassFormProps & {
     readonly categories: readonly GradeCategory[];
     readonly assignment?: Assignment;
+    /** After creating, go straight to the new assignment's questions (the Assignments page). */
+    readonly openQuestions?: boolean;
   },
 ) {
   const t = createTranslator(props.locale);
@@ -160,6 +162,7 @@ export function AssignmentForm(
     >
       <Hidden {...props} />
       <input type="hidden" name="assignmentId" value={assignment?.id ?? ''} />
+      {props.openQuestions === true ? <input type="hidden" name="next" value="questions" /> : null}
       <FormAlert message={state.errors?.form} />
       <Saved message={assignment && state.saved && t('settings.saved')} />
       {assignment || state.created === undefined ? null : (

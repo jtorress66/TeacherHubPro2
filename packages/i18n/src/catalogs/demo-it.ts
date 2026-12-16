@@ -214,6 +214,11 @@ export const demoIt: DemoMessages = {
         text: 'Legga ogni elemento, lo tenga o lo scarti, e modifichi l’email alle famiglie. Nulla viene pubblicato o inviato finché non lo decide Lei.',
         alt: 'La revisione dell’Agente di preparazione con il piano della settimana, le schede, il quiz e l’email alle famiglie.',
       },
+      assignmentList: {
+        title: 'Tutti i compiti in un unico posto',
+        text: 'Compiti, nel menu, elenca i compiti di ogni classe con la scadenza, se gli studenti li vedono già e chi li ha consegnati. Creane uno nuovo in alto e passa subito alle sue domande.',
+        alt: 'La pagina Compiti di una classe: un modulo per un nuovo compito sopra l’elenco dei compiti con scadenze e consegne.',
+      },
       pdfImport: {
         title: 'Trasformi un PDF in un compito online',
         text: 'Carichi una scheda o una verifica in PDF. L’IA ne legge le domande in un editor dove Lei controlla ognuna prima di salvare.',
