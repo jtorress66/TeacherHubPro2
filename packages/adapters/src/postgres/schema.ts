@@ -22,6 +22,8 @@ export interface SchoolsTable {
   student_flags_enabled: boolean;
   student_links_need_consent: boolean;
   ai_use_rule: string;
+  /** Whether the school sees the 2.0 screens first (a pilot school). */
+  preview_enabled: boolean;
   /** The name as names are compared (see `schoolNameKey`). */
   name_key: string;
   created_at: CreatedAt;

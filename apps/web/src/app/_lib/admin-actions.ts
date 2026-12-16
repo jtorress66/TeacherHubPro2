@@ -195,6 +195,23 @@ export async function endTrialAction(
   return next(state, { notice: 'trialEndedNow' });
 }
 
+/** The owner turns the TeacherHubPro 2.0 preview on or off for a school. */
+export async function schoolPreviewAction(
+  state: AdminFormState,
+  data: FormData,
+): Promise<AdminFormState> {
+  const { locale, actor } = await actorOf(data);
+  const schoolId = text(data, 'schoolId') as SchoolId;
+  const changed = await getAppContainer().setSchoolPreview.execute({
+    actor,
+    schoolId,
+    on: text(data, 'on') === 'true',
+  });
+  if (!changed.ok) return rejectedForm(changed.error, locale, data);
+  revalidatePath(`/${locale}/app/super-admin/schools/${schoolId}`);
+  return next(state, { notice: 'saved' });
+}
+
 /** The owner deletes a school whose trial or plan has ended, with all its data, at once. */
 export async function eraseSchoolAction(
   _state: AdminFormState,

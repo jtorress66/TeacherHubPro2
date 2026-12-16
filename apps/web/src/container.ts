@@ -286,6 +286,7 @@ import {
   EndSchoolTrial,
   EraseEndedSchool,
   ExtendSchoolTrial,
+  SetSchoolPreview,
   ListAllUsers,
   CreateUser,
   UpdateUser,
@@ -755,6 +756,7 @@ export interface AppContainer {
   readonly listSchoolClasses: ListSchoolClasses;
   readonly getSchoolTrial: GetSchoolTrial;
   readonly extendSchoolTrial: ExtendSchoolTrial;
+  readonly setSchoolPreview: SetSchoolPreview;
   readonly endSchoolTrial: EndSchoolTrial;
   readonly eraseEndedSchool: EraseEndedSchool;
   readonly listAllUsers: ListAllUsers;
@@ -1480,6 +1482,7 @@ export function createAppContainer(
     listSchoolClasses: new ListSchoolClasses(deps),
     getSchoolTrial: new GetSchoolTrial(deps),
     extendSchoolTrial: new ExtendSchoolTrial(deps),
+    setSchoolPreview: new SetSchoolPreview(deps),
     endSchoolTrial: new EndSchoolTrial(deps),
     eraseEndedSchool: new EraseEndedSchool(deps),
     listAllUsers: new ListAllUsers(deps),

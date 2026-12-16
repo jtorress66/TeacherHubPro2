@@ -295,6 +295,8 @@ export const zhAppA = {
     action_school_student_flags_turned_off: '关闭了学生提醒和分析',
     action_school_trial_extended: '延长了学校的免费试用',
     action_school_trial_ended: '结束了免费试用',
+    action_school_preview_turned_on: '开启了 2.0 预览',
+    action_school_preview_turned_off: '关闭了 2.0 预览',
     action_school_erased: '删除了一所学校及其所有数据',
     action_curriculum_uploaded: '添加了课程指南',
     action_curriculum_removed: '删除了课程指南',
@@ -361,6 +363,12 @@ export const zhAppA = {
   },
   superAdmin: {
     trialHeading: '免费试用',
+    previewHeading: 'TeacherHubPro 2.0 预览',
+    previewOn: '这所学校比其他人更早看到新的 2.0 页面。',
+    previewOff: '这所学校看到的 TeacherHubPro 与目前所有人看到的相同。',
+    previewHint: '适用于试点学校。只有应用所有者可以更改。',
+    previewTurnOn: '开启 2.0 预览',
+    previewTurnOff: '关闭 2.0 预览',
     trialHint:
       '为学校增加免费天数，每次最多 90 天，例如用于应用审核人员或试点学校。此操作会记录在学校的活动日志中。',
     trialEnds: '试用将于 {date} 结束。',

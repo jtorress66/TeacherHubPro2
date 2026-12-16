@@ -18,6 +18,11 @@ export interface School {
   readonly features: SchoolFeatures;
   /** What families must agree to first; both off unless whoever runs the school turns them on. */
   readonly consent: ConsentRules;
+  /**
+   * Whether the school sees the TeacherHubPro 2.0 screens before everyone does. Only the platform
+   * owner turns it on (pilot schools); it goes away when 2.0 is released to everyone.
+   */
+  readonly preview: boolean;
 }
 
 /** School-wide switches, both on unless an admin turns them off. */
@@ -55,6 +60,7 @@ export interface SchoolInput {
   readonly planFormat?: string;
   readonly features?: SchoolFeatures;
   readonly consent?: ConsentRules;
+  readonly preview?: boolean;
 }
 
 export function createSchool(input: SchoolInput): Result<School, ValidationError> {
@@ -79,10 +85,14 @@ export function createSchool(input: SchoolInput): Result<School, ValidationError
     planFormat,
     features: input.features ?? defaultSchoolFeatures,
     consent: input.consent ?? defaultConsentRules,
+    preview: input.preview ?? false,
   });
 }
 
-export type SchoolDetails = Omit<SchoolInput, 'id' | 'logoKey' | 'features' | 'consent'>;
+export type SchoolDetails = Omit<
+  SchoolInput,
+  'id' | 'logoKey' | 'features' | 'consent' | 'preview'
+>;
 
 /**
  * Replaces the school's details, with the same rules as creating one. The logo and the features
@@ -99,12 +109,19 @@ export function updateSchoolDetails(
     logoKey: school.logoKey,
     features: school.features,
     consent: school.consent,
+    preview: school.preview,
   });
 }
 
 export const setSchoolLogo = (school: School, logoKey: string | null): School => ({
   ...school,
   logoKey,
+});
+
+/** Turns the 2.0 preview on or off for the school. */
+export const setSchoolPreview = (school: School, preview: boolean): School => ({
+  ...school,
+  preview,
 });
 
 export const setConsentRules = (school: School, consent: ConsentRules): School => ({
