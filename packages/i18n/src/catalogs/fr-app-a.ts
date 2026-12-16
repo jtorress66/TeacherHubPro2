@@ -292,6 +292,7 @@ export const frAppA = {
     action_prep_approved: 'A approuvé une préparation hebdomadaire',
     action_learning_path_assigned: 'A attribué un parcours d’apprentissage',
     action_grades_sent_to_course: 'A envoyé des notes à une plateforme de cours',
+    action_ai_standards_approved: 'A approuvé des standards suggérés par l’IA',
     action_lti_platform_added: 'A ajouté une plateforme de cours',
     action_lti_platform_removed: 'A retiré une plateforme de cours',
     action_school_data_exported: 'A téléchargé toutes les données de l’école',
@@ -328,6 +329,7 @@ export const frAppA = {
     type_prep_approved: 'Préparation hebdomadaire',
     type_learning_path_assigned: 'Parcours d’apprentissage',
     type_grades_sent_to_course: 'Notes envoyées à un cours',
+    type_ai_standards_approved: 'Standards suggérés par l’IA',
     fromDate: 'Du',
     toDate: 'Au',
     teacher: 'Enseignant',
@@ -343,6 +345,7 @@ export const frAppA = {
     familyEmails: 'e-mails aux familles envoyés : {count}',
     grades: 'notes enregistrées : {count}',
     gradesSent: 'notes envoyées : {count}',
+    questionsTagged: 'questions étiquetées : {count}',
     limit:
       'Affichage des {count} plus récentes. Réduisez la période pour voir les approbations plus anciennes.',
     item: 'Élément',

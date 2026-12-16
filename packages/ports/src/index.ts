@@ -21,6 +21,7 @@ export type * from './ai/submission-grader.ts';
 export type * from './ai/game-writer.ts';
 export type * from './ai/explanation-writer.ts';
 export type * from './ai/misconception-writer.ts';
+export type * from './ai/standards-suggester.ts';
 export type * from './ai/path-writer.ts';
 export type * from './ai/quiz-writer.ts';
 export type * from './ai/brief-writer.ts';

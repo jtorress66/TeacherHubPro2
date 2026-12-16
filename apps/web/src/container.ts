@@ -221,6 +221,9 @@ import {
   SetAssignmentStandards,
   ListAssignmentSummaries,
   TagQuestionStandards,
+  RequestStandardSuggestions,
+  GetStandardSuggestions,
+  ApproveStandardSuggestions,
   ConfirmEmail,
   ResendEmailConfirmation,
   SuspendUser,
@@ -650,6 +653,9 @@ export interface AppContainer {
   readonly setAssignmentStandards: SetAssignmentStandards;
   readonly listAssignmentSummaries: ListAssignmentSummaries;
   readonly tagQuestionStandards: TagQuestionStandards;
+  readonly requestStandardSuggestions: RequestStandardSuggestions;
+  readonly getStandardSuggestions: GetStandardSuggestions;
+  readonly approveStandardSuggestions: ApproveStandardSuggestions;
   readonly getStandardsCoverage: GetStandardsCoverage;
   readonly getSchoolStandardsCoverage: GetSchoolStandardsCoverage;
   readonly requestAiGrading: RequestAiGrading;
@@ -1320,6 +1326,9 @@ export function createAppContainer(
     setAssignmentStandards: new SetAssignmentStandards(deps),
     listAssignmentSummaries: new ListAssignmentSummaries(deps),
     tagQuestionStandards: new TagQuestionStandards(deps),
+    requestStandardSuggestions: new RequestStandardSuggestions(deps),
+    getStandardSuggestions: new GetStandardSuggestions(deps),
+    approveStandardSuggestions: new ApproveStandardSuggestions(deps),
     getStandardsCoverage: new GetStandardsCoverage(deps),
     getSchoolStandardsCoverage: new GetSchoolStandardsCoverage(deps),
     requestAiGrading: new RequestAiGrading(deps),

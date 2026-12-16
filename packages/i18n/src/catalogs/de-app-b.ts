@@ -153,6 +153,17 @@ export const deAppB = {
     questionTagsTooMany: 'Eine Frage kann höchstens 5 Standards prüfen, eine Aufgabe höchstens 12.',
     questionTagsInvalid:
       'Ein Code darf keine Leerzeichen enthalten und nicht länger als 40 Zeichen sein.',
+    suggestButton: 'Standards mit KI vorschlagen',
+    suggestHint:
+      'Die KI liest nur die Fragen und die Standards dieser Aufgabe, nie die Arbeit der Schüler. Sie prüfen jeden Vorschlag, bevor etwas gespeichert wird.',
+    suggestTitle: 'Vorgeschlagene Standards',
+    suggestWorking: 'Die KI liest die Fragen…',
+    suggestDraftNote:
+      'Das sind Vorschläge der KI, bereits angekreuzt. Entfernen Sie Häkchen, mit denen Sie nicht einverstanden sind, oder setzen Sie andere, und genehmigen Sie dann. Vorher wird nichts gespeichert.',
+    suggestApprove: 'Diese Standards genehmigen',
+    suggestNone: 'Die KI hat keinen passenden Standard für diese Frage gefunden.',
+    suggestBadge: 'Vorgeschlagen',
+    suggestBack: 'Zurück zu den Fragen',
     source_typed: 'Eigener Code',
     title: 'US-Common-Core-Codes',
     intro:
@@ -1526,6 +1537,8 @@ export const deAppB = {
     nothing_to_explain: 'Jede Karte hat bereits eine Erklärung.',
     lesson_not_ended: 'Beenden Sie zuerst den Unterricht, damit die KI alle Antworten lesen kann.',
     no_answers: 'Dieser Unterricht hat noch keine Antworten zum Lesen.',
+    no_standards: 'Fügen Sie zuerst auf der Seite der Aufgabe die Standards hinzu, die sie prüft.',
+    no_questions: 'Fügen Sie zuerst Fragen hinzu, damit die KI etwas lesen kann.',
     over_budget:
       'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
     sample_school:

@@ -20,6 +20,7 @@ import {
   ChatbotAgent,
   SubmissionGrader,
   SnippetAgent,
+  StandardsSuggester,
   InboxReplyAgent,
   SocialAgent,
   OutreachAgent,
@@ -79,6 +80,26 @@ describe('the local stand-in replies', () => {
       const larger = String(Math.max(...check.options.map(Number)));
       expect(check.options[check.answer]).toBe(larger);
     }
+  });
+
+  it('suggests the assignment’s first standard for every question', async () => {
+    const suggestions = unwrap(
+      await new StandardsSuggester(local()).suggest({
+        title: 'Fractions',
+        standards: [
+          { code: '4.NF.A.1', description: null },
+          { code: '4.NF.A.2', description: null },
+        ],
+        questions: [
+          { id: 'q1' as QuestionId, type: 'short_answer', prompt: '1/2 = 2/4?', options: [] },
+          { id: 'q2' as QuestionId, type: 'short_answer', prompt: 'Why?', options: [] },
+        ],
+      }),
+    );
+    expect(suggestions).toEqual([
+      { questionId: 'q1', codes: ['4.NF.A.1'] },
+      { questionId: 'q2', codes: ['4.NF.A.1'] },
+    ]);
   });
 
   it('writes a usable worksheet with a table and blanks', async () => {

@@ -62,6 +62,7 @@ export * from './jobs/job.ts';
 
 export * from './gradebook/grade-category.ts';
 export * from './gradebook/question.ts';
+export * from './gradebook/standard-suggestions.ts';
 export * from './gradebook/assignment.ts';
 export * from './gradebook/grade.ts';
 export * from './gradebook/grade-calculations.ts';

@@ -72,6 +72,12 @@ export {
 } from './misconception-writer/misconception-writer.ts';
 export * from './misconception-writer/misconception-scorecard.ts';
 export {
+  reviewStandardSuggestions,
+  StandardsSuggester,
+  standardsSystemPrompt,
+} from './standards-suggester/standards-suggester.ts';
+export * from './standards-suggester/standards-scorecard.ts';
+export {
   BriefWriter,
   briefSystemPrompt,
   inventedNumbers,

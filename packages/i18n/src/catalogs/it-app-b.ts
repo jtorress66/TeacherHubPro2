@@ -150,6 +150,17 @@ export const itAppB = {
     questionTagsTooMany:
       'Una domanda può valutare al massimo 5 standard, e un compito al massimo 12.',
     questionTagsInvalid: 'Un codice non può contenere spazi né superare i 40 caratteri.',
+    suggestButton: 'Suggerisci standard con l’IA',
+    suggestHint:
+      'L’IA legge solo le domande e gli standard di questo compito, mai il lavoro degli studenti. Controlli ogni suggerimento prima che venga salvato qualcosa.',
+    suggestTitle: 'Standard suggeriti',
+    suggestWorking: 'L’IA sta leggendo le domande…',
+    suggestDraftNote:
+      'Questi sono suggerimenti dell’IA, già spuntati. Togli la spunta a quelli che non condividi o spuntane altri, poi approva. Nulla viene salvato prima.',
+    suggestApprove: 'Approva questi standard',
+    suggestNone: 'L’IA non ha trovato nessuno standard adatto a questa domanda.',
+    suggestBadge: 'Suggerito',
+    suggestBack: 'Torna alle domande',
     source_typed: 'Codice proprio',
     title: 'Codici US Common Core',
     intro:
@@ -1509,6 +1520,9 @@ export const itAppB = {
     nothing_to_explain: 'Ogni scheda ha già una spiegazione.',
     lesson_not_ended: 'Termini prima la lezione, così l’IA può leggere tutte le risposte.',
     no_answers: 'Questa lezione non ha ancora risposte da leggere.',
+    no_standards:
+      'Aggiungi prima gli standard valutati da questo compito, nella pagina del compito.',
+    no_questions: 'Aggiungi prima delle domande, così l’IA ha qualcosa da leggere.',
     over_budget:
       'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
     sample_school:

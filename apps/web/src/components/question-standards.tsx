@@ -2,6 +2,7 @@ import type { StandardInfo } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { saveQuestionTagsAction } from '../app/_lib/assignment-standards-actions.ts';
 import type { QuestionTagsProblem } from '../server/assignment-standards-form.ts';
+import { SuggestStandardsForm } from './suggest-standards-form.tsx';
 
 interface TaggedQuestion {
   readonly id: string;
@@ -41,7 +42,13 @@ export function QuestionStandards(props: Props) {
       )}
       {props.standards.length === 0 ? (
         <p className="muted">{t('standards.questionTagsNoStandards')}</p>
-      ) : null}
+      ) : (
+        <SuggestStandardsForm
+          locale={props.locale}
+          classId={props.classId}
+          assignmentId={props.assignmentId}
+        />
+      )}
       <form action={saveQuestionTagsAction} className="stack">
         <input type="hidden" name="locale" value={props.locale} />
         <input type="hidden" name="classId" value={props.classId} />

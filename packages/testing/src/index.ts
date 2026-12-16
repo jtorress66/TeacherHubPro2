@@ -47,6 +47,7 @@ export * from './fakes/canva.ts';
 export * from './fakes/microsoft.ts';
 export * from './fakes/games.ts';
 export * from './fakes/misconceptions.ts';
+export * from './fakes/standards-suggester.ts';
 export * from './fakes/learning.ts';
 
 export { clockContract } from './contracts/clock.contract.ts';

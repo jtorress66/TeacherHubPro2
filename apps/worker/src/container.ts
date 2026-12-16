@@ -56,6 +56,7 @@ import {
   RubricWriter,
   ExplanationWriter,
   MisconceptionWriter,
+  StandardsSuggester,
   GameWriter,
   PathWriter,
   QuestionExtractor,
@@ -81,6 +82,7 @@ import {
   GameDraftHandler,
   GameExplanationsHandler,
   LessonMisconceptionsHandler,
+  StandardSuggestionsHandler,
   LearningPathHandler,
   GenerationHandler,
   GradingHandler,
@@ -503,6 +505,10 @@ export function createJobRunner(
     new LessonMisconceptionsHandler({
       ...repos,
       misconceptionWriter: new MisconceptionWriter(model),
+    }),
+    new StandardSuggestionsHandler({
+      assignments,
+      standardsSuggester: new StandardsSuggester(model),
     }),
     new StudentInsightHandler({
       ...repos,
