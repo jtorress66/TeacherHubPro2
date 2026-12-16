@@ -91,13 +91,7 @@ describe('order: which game item each round place shows', () => {
   });
 
   it('is null for modes where one mistake is not one item', () => {
-    for (const mode of [
-      memoryMode,
-      wordSearchMode,
-      crosswordMode,
-      sequenceMode,
-      dragDropMode,
-    ] as const) {
+    for (const mode of [memoryMode, wordSearchMode, crosswordMode, sequenceMode] as const) {
       expect(mode.order(pairs, 1)).toBeNull();
     }
   });
@@ -179,5 +173,49 @@ describe('practiceModeOf', () => {
   it('practises time attack as a quiz without the clock, and other modes as themselves', () => {
     expect(practiceModeOf('time_attack')).toBe('quiz');
     expect(practiceModeOf('matching')).toBe('matching');
+  });
+});
+
+describe('sort into groups: practice by group', () => {
+  const groups: ContentOf<'groups'> = {
+    kind: 'groups',
+    items: [
+      { name: 'Mammals', members: ['Cat', 'Dog'] },
+      { name: 'Birds', members: ['Owl', 'Hen'] },
+      { name: 'Fish', members: ['Cod', 'Eel'] },
+    ],
+  };
+  const groupOf = (member: string) => groups.items.findIndex((g) => g.members.includes(member));
+  /** The answers that put every item in its group, except the ones named. */
+  const sortedExcept = (content: ContentOf<'groups'>, seed: number, wrong: readonly string[]) => {
+    const view = dragDropMode.prepare(content, seed);
+    return view.items.map((item) =>
+      wrong.includes(item) ? -1 : view.groups.indexOf(groups.items[groupOf(item)]?.name ?? ''),
+    );
+  };
+
+  it('numbers each shown item by the game group it belongs to', () => {
+    const view = dragDropMode.prepare(groups, 5);
+    expect(dragDropMode.order(groups, 5)).toEqual(view.items.map(groupOf));
+  });
+
+  it('misses each group once, whatever number of its items went wrong', () => {
+    const answers = sortedExcept(groups, 5, ['Cat', 'Dog', 'Cod']);
+    expect(missedItems(dragDropMode, groups, 5, answers)).toEqual([0, 2]);
+  });
+
+  it('practises the missed groups’ items while keeping every group to sort into', () => {
+    const focused = dragDropMode.focus(groups, [2]);
+    const view = dragDropMode.prepare(focused ?? groups, 7);
+    expect([...view.groups].sort()).toEqual(['Birds', 'Fish', 'Mammals']);
+    expect([...view.items].sort()).toEqual(['Cod', 'Eel']);
+  });
+
+  it('keeps the game’s group numbers for a practice round’s misses', () => {
+    const focused = dragDropMode.focus(groups, [0, 2]);
+    expect(focused).not.toBeNull();
+    const content = (focused ?? groups) as ContentOf<'groups'>;
+    const missed = missedItems(dragDropMode, content, 3, sortedExcept(content, 3, ['Eel'])) ?? [];
+    expect(dragDropMode.practised([0, 2], missed)).toEqual([2]);
   });
 });

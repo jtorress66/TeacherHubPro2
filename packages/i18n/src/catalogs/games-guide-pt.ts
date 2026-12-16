@@ -81,7 +81,7 @@ export const gamesGuidePt: GamesGuideMessages = {
 
     liveTitle: 'Conduzir um jogo ao vivo',
     liveIntro:
-      'Os jogos ao vivo funcionam com jogos de Quiz e de Verdadeiro ou falso, e com jogos de “Todos os modos” feitos de perguntas ou afirmações.',
+      'Os jogos ao vivo funcionam com jogos de Quiz, de Verdadeiro ou falso e de Separar em grupos, e com jogos de “Todos os modos” feitos de perguntas ou afirmações.',
     live1:
       'Abra Jogos ao vivo e escolha o jogo. Escolha Ao vivo (todos respondem juntos, no seu quadro) ou No próprio ritmo (cada aluno joga sozinho durante a aula).',
     live2:
@@ -147,7 +147,7 @@ export const gamesGuidePt: GamesGuideMessages = {
     q4: 'Por que meus alunos não veem as respostas certas depois de uma rodada?',
     a4: 'O jogo conta como uma nota que fica com a melhor tentativa ou com a média. Mostrar as respostas deixaria a nota subir jogando de novo. Escolha Primeira tentativa, ou desligue a avaliação, para mostrá-las.',
     q5: 'Quais jogos posso jogar ao vivo?',
-    a5: 'Os de Quiz e Verdadeiro ou falso, e os de “Todos os modos” feitos de perguntas ou afirmações. Todo jogo pode ser jogado pelos links dos alunos e como tarefa de casa.',
+    a5: 'Os de Quiz, Verdadeiro ou falso e Separar em grupos, e os de “Todos os modos” feitos de perguntas ou afirmações. Todo jogo pode ser jogado pelos links dos alunos e como tarefa de casa.',
     q6: 'Os alunos precisam de uma conta?',
     a6: 'Não. Usam o link pessoal, ou o PIN e o seu nome em um jogo ao vivo.',
     q7: 'O que faz “Todos os modos”?',

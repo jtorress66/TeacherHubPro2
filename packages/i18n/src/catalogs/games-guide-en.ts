@@ -79,7 +79,7 @@ export const gamesGuideEn = {
 
     liveTitle: 'Running a live game',
     liveIntro:
-      'Live games work with Quiz and True or false games, and with “All modes” games of questions or statements.',
+      'Live games work with Quiz, True or false and Sort into groups games, and with “All modes” games of questions or statements.',
     live1:
       'Open Live games and pick the game. Choose Live (everyone answers together, on your board) or Self-paced (each student plays on their own during class).',
     live2:
@@ -144,7 +144,7 @@ export const gamesGuideEn = {
     q4: 'Why don’t my students see the right answers after a round?',
     a4: 'The game counts as a grade that keeps the best or the average try. Showing the answers would let a replay raise the grade. Choose First attempt, or turn grading off, to show them.',
     q5: 'Which games can I play live?',
-    a5: 'Quiz and True or false games, and “All modes” games of questions or statements. Every game can be played from student links and as homework.',
+    a5: 'Quiz, True or false and Sort into groups games, and “All modes” games of questions or statements. Every game can be played from student links and as homework.',
     q6: 'Do students need an account?',
     a6: 'No. They use their personal link, or the PIN and their name in a live game.',
     q7: 'What does “All modes” do?',

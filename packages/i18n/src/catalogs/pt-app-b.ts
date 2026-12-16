@@ -1052,7 +1052,7 @@ export const ptAppB = {
     word_search: 'Caça-palavras',
     crossword: 'Palavras cruzadas',
     sequence: 'Sequência',
-    drag_drop: 'Arrastar e soltar',
+    drag_drop: 'Separar em grupos',
   },
   gamePlay: {
     reviewTitle: 'Revise suas respostas',

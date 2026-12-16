@@ -82,7 +82,7 @@ export const gamesGuideDe: GamesGuideMessages = {
 
     liveTitle: 'Ein Live-Spiel leiten',
     liveIntro:
-      'Live-Spiele funktionieren mit Quiz- und Wahr-oder-falsch-Spielen sowie mit „Alle Modi“-Spielen aus Fragen oder Aussagen.',
+      'Live-Spiele funktionieren mit Quiz-, Wahr-oder-falsch- und In-Gruppen-sortieren-Spielen sowie mit „Alle Modi“-Spielen aus Fragen oder Aussagen.',
     live1:
       'Öffnen Sie Live-Spiele und wählen Sie das Spiel. Wählen Sie Live (alle antworten gleichzeitig, an Ihrer Tafel) oder Im eigenen Tempo (jede/r spielt im Unterricht für sich).',
     live2:
@@ -149,7 +149,7 @@ export const gamesGuideDe: GamesGuideMessages = {
     q4: 'Warum sehen meine Schüler nach einer Runde die richtigen Antworten nicht?',
     a4: 'Das Spiel zählt als Note, die den besten Versuch oder den Durchschnitt behält. Würden die Antworten gezeigt, könnte erneutes Spielen die Note verbessern. Wählen Sie Erster Versuch oder schalten Sie die Bewertung aus, um sie zu zeigen.',
     q5: 'Welche Spiele kann ich live spielen?',
-    a5: 'Quiz- und Wahr-oder-falsch-Spiele sowie „Alle Modi“-Spiele aus Fragen oder Aussagen. Jedes Spiel lässt sich über Schülerlinks und als Hausaufgabe spielen.',
+    a5: 'Quiz-, Wahr-oder-falsch- und In-Gruppen-sortieren-Spiele sowie „Alle Modi“-Spiele aus Fragen oder Aussagen. Jedes Spiel lässt sich über Schülerlinks und als Hausaufgabe spielen.',
     q6: 'Brauchen Schüler ein Konto?',
     a6: 'Nein. Sie nutzen ihren persönlichen Link oder, in einem Live-Spiel, die PIN und ihren Namen.',
     q7: 'Was bewirkt „Alle Modi“?',

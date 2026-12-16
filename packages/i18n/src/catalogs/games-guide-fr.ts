@@ -81,7 +81,7 @@ export const gamesGuideFr: GamesGuideMessages = {
 
     liveTitle: 'Animer un jeu en direct',
     liveIntro:
-      'Les jeux en direct fonctionnent avec les jeux Quiz et Vrai ou faux, et avec les jeux « Tous les modes » faits de questions ou d’affirmations.',
+      'Les jeux en direct fonctionnent avec les jeux Quiz, Vrai ou faux et Trier en groupes, et avec les jeux « Tous les modes » faits de questions ou d’affirmations.',
     live1:
       'Ouvrez Jeux en direct et choisissez le jeu. Choisissez En direct (tout le monde répond en même temps, sur votre tableau) ou À son rythme (chaque élève joue de son côté pendant le cours).',
     live2:
@@ -148,7 +148,7 @@ export const gamesGuideFr: GamesGuideMessages = {
     q4: 'Pourquoi mes élèves ne voient-ils pas les bonnes réponses après une partie ?',
     a4: 'Le jeu compte comme une note qui garde la meilleure tentative ou la moyenne. Montrer les réponses permettrait de monter la note en rejouant. Choisissez Première tentative, ou désactivez la notation, pour les montrer.',
     q5: 'Quels jeux puis-je jouer en direct ?',
-    a5: 'Les jeux Quiz et Vrai ou faux, et les jeux « Tous les modes » faits de questions ou d’affirmations. Tout jeu peut se jouer depuis les liens des élèves et en devoir.',
+    a5: 'Les jeux Quiz, Vrai ou faux et Trier en groupes, et les jeux « Tous les modes » faits de questions ou d’affirmations. Tout jeu peut se jouer depuis les liens des élèves et en devoir.',
     q6: 'Les élèves ont-ils besoin d’un compte ?',
     a6: 'Non. Ils utilisent leur lien personnel, ou le PIN et leur nom dans un jeu en direct.',
     q7: 'Que fait « Tous les modes » ?',

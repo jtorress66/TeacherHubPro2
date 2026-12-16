@@ -57,6 +57,7 @@ const chapters = [
     steps: [
       'gameBuilder',
       'questionTypes',
+      'sortGroups',
       phone('gameReview'),
       phone('practiseMistakes'),
       'homework',

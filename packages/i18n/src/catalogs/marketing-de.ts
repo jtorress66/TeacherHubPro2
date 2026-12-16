@@ -516,7 +516,7 @@ export const marketingDe: MarketingMessages = {
           'Machen Sie aus jedem Thema in wenigen Minuten ein Spiel, und spielen Sie es gemeinsam auf dem großen Bildschirm oder lassen Sie die Klasse selbstständig üben.',
         p1Title: 'Elf Spielmodi',
         p1Text:
-          'Quiz, Gegen die Zeit, Wahr oder falsch, Lückentext, Karteikarten, Zuordnen, Memory, Wortsuche, Kreuzworträtsel, Reihenfolge sowie Ziehen und ablegen. Schreiben Sie die Fragen selbst oder lassen Sie die KI sie entwerfen.',
+          'Quiz, Gegen die Zeit, Wahr oder falsch, Lückentext, Karteikarten, Zuordnen, Memory, Wortsuche, Kreuzworträtsel, Reihenfolge sowie In Gruppen sortieren. Schreiben Sie die Fragen selbst oder lassen Sie die KI sie entwerfen.',
         p2Title: 'Ein „Warum“ zu jeder Antwort',
         p2Text:
           'Nach einer Runde sehen Schülerinnen und Schüler, was sie falsch hatten, mit der richtigen Antwort und einer kurzen Erklärung. Die KI kann die Erklärungen entwerfen; Sie lesen und bearbeiten sie.',

@@ -323,6 +323,30 @@ describe('sequence and drag and drop', () => {
     expect(dragDropMode.score(groups, 2, answers).score).toBe(4);
     expect(view.items).toHaveLength(4);
   });
+
+  it('sort into groups reviews each misplaced item with the group it belongs to', () => {
+    const groups: ContentOf<'groups'> = {
+      kind: 'groups',
+      items: [
+        { name: 'Mammals', members: ['Cat', 'Dog'] },
+        { name: 'Birds', members: ['Owl', 'Hen'] },
+      ],
+    };
+    const view = dragDropMode.prepare(groups, 2);
+    const birds = view.groups.indexOf('Birds');
+    const answers = view.items.map((item) =>
+      item === 'Cat'
+        ? birds
+        : item === 'Dog'
+          ? -1
+          : view.groups.indexOf(item === 'Owl' || item === 'Hen' ? 'Birds' : 'Mammals'),
+    );
+    const review = dragDropMode.review(groups, 2, answers);
+    expect([...review].sort((a, b) => a.prompt.localeCompare(b.prompt))).toEqual([
+      { prompt: 'Cat', given: { text: 'Birds' }, right: { text: 'Mammals' }, explanation: null },
+      { prompt: 'Dog', given: null, right: { text: 'Mammals' }, explanation: null },
+    ]);
+  });
 });
 
 describe('pictures in rounds', () => {

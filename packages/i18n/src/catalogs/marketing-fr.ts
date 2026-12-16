@@ -520,7 +520,7 @@ export const marketingFr: MarketingMessages = {
           'Transformez n’importe quel thème en jeu en quelques minutes, puis jouez ensemble sur le grand écran ou laissez les élèves s’entraîner en autonomie.',
         p1Title: 'Onze modes de jeu',
         p1Text:
-          'Quiz, contre la montre, vrai ou faux, textes à trous, cartes mémoire, association, memory, mots mêlés, mots croisés, séquence et glisser-déposer. Rédigez les questions vous-même ou laissez l’IA les préparer.',
+          'Quiz, contre la montre, vrai ou faux, textes à trous, cartes mémoire, association, memory, mots mêlés, mots croisés, séquence et trier en groupes. Rédigez les questions vous-même ou laissez l’IA les préparer.',
         p2Title: 'Un « pourquoi » pour chaque réponse',
         p2Text:
           'Après une partie, les élèves voient ce qu’ils ont manqué, avec la bonne réponse et une courte explication. L’IA peut rédiger les explications, que vous relisez et modifiez.',

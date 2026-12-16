@@ -249,6 +249,11 @@ export const demoIt: DemoMessages = {
         text: 'Scriva le Sue domande o le faccia preparare all’IA, poi scelga tra undici modalità come Quiz, Contro il tempo, Abbinamenti, Memory e Cruciverba.',
         alt: 'L’editor dei giochi con le carte delle domande.',
       },
+      sortGroups: {
+        title: 'Smista nei gruppi',
+        text: 'Gli studenti mettono ogni elemento nel suo gruppo: da soli, come compito o dal vivo, quando tutti toccano sul telefono il gruppo di ogni elemento. Poi possono esercitarsi solo sui gruppi sbagliati.',
+        alt: 'Il creatore di giochi in Smista nei gruppi: il gruppo “Più di 1/2” con tre frazioni.',
+      },
       questionTypes: {
         title: 'Domande da scrivere, cursore e sondaggio',
         text: 'Oltre alla scelta multipla, gli studenti possono scrivere la risposta (accenti e maiuscole non contano), scegliere un numero su un cursore con punti se ci vanno vicino, o votare in un sondaggio che non dà punti. Dopo un gioco dal vivo vedi cosa hanno scritto, senza nomi.',

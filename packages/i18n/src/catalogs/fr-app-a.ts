@@ -797,6 +797,8 @@ export const frAppA = {
     game3: 'Combien de quarts font un tout ?',
     game4: 'Quelle fraction est égale à 2/4 ?',
     game5: 'Une pizza a 8 parts égales et tu en manges 3. Quelle fraction as-tu mangée ?',
+    sortLess: 'Moins de 1/2',
+    sortMore: 'Plus de 1/2',
   },
   tour: {
     label: 'Visite de bienvenue',

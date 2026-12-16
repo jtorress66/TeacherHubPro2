@@ -1053,7 +1053,7 @@ export const itAppB = {
     word_search: 'Cerca parole',
     crossword: 'Cruciverba',
     sequence: 'Sequenza',
-    drag_drop: 'Trascina e rilascia',
+    drag_drop: 'Smista nei gruppi',
   },
   gamePlay: {
     reviewTitle: 'Rivedi le tue risposte',

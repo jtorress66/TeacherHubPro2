@@ -249,6 +249,11 @@ export const demoPt: DemoMessages = {
         text: 'Escreva suas próprias perguntas ou peça um rascunho à IA, e depois escolha entre onze modos, como Quiz, Contra o relógio, Associação, Jogo da memória e Palavras cruzadas.',
         alt: 'O criador de jogos com cartões de perguntas.',
       },
+      sortGroups: {
+        title: 'Separar em grupos',
+        text: 'Os alunos colocam cada item no seu grupo: sozinhos, como tarefa de casa ou ao vivo, quando todos tocam no celular o grupo de cada item. Depois, podem praticar só os grupos que erraram.',
+        alt: 'O criador de jogos em Separar em grupos: o grupo “Mais de 1/2” com três frações.',
+      },
       questionTypes: {
         title: 'Perguntas para digitar, controle deslizante e enquete',
         text: 'Além de múltipla escolha, os alunos podem digitar a resposta (acentos e maiúsculas não importam), escolher um número num controle deslizante com pontos por chegar perto, ou votar numa enquete que não dá pontos. Depois de um jogo ao vivo você vê o que digitaram, sem nomes.',

@@ -814,6 +814,8 @@ export const en = {
     game3: 'How many fourths make a whole?',
     game4: 'Which fraction equals 2/4?',
     game5: 'A pizza has 8 equal slices and you eat 3. What fraction did you eat?',
+    sortLess: 'Less than 1/2',
+    sortMore: 'More than 1/2',
   },
   tour: {
     label: 'Welcome tour',
@@ -2374,7 +2376,7 @@ export const en = {
     word_search: 'Word search',
     crossword: 'Crossword',
     sequence: 'Sequence',
-    drag_drop: 'Drag and drop',
+    drag_drop: 'Sort into groups',
   },
   gamePlay: {
     reviewTitle: 'Review your answers',

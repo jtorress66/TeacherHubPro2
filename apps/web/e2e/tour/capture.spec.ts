@@ -570,6 +570,34 @@ async function games(tour: Tour) {
   }
   await take(tour, 'questionTypes', { focus: card });
 
+  // Sort into groups: fractions less or more than one half (numbers read the same everywhere).
+  await page.goto(`/${locale}/app/games`);
+  const sortForm = page.getByRole('form', { name: t('games.newGame') });
+  await sortForm.getByLabel(t('games.mode')).selectOption('drag_drop');
+  const sorted = [
+    [t('sample.sortLess'), ['1/4', '1/8', '1/3']],
+    [t('sample.sortMore'), ['3/4', '5/8', '2/3']],
+  ] as const;
+  for (const [index, [name, members]] of sorted.entries()) {
+    const group = sortForm.getByRole('group', {
+      name: t('games.builderLegend_groups', { number: index + 1 }),
+    });
+    if ((await group.count()) === 0) {
+      await sortForm.getByRole('button', { name: t('games.builderAdd_groups') }).click();
+    }
+    await group.getByLabel(t('games.builderGroupName')).fill(name);
+    for (const [place, member] of members.entries()) {
+      const field = group.getByLabel(t('games.builderMember', { member: place + 1 }));
+      if ((await field.count()) === 0) {
+        await group.getByRole('button', { name: t('games.builderAddMember') }).click();
+      }
+      await field.fill(member);
+    }
+  }
+  await take(tour, 'sortGroups', {
+    focus: sortForm.getByRole('group', { name: t('games.builderLegend_groups', { number: 1 }) }),
+  });
+
   await page.goto(`${tour.sampleClass}/standards`);
   await take(tour, 'coverage');
 }

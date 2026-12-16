@@ -121,17 +121,37 @@ const trueFalseFormat: LiveFormat = {
   answerFor: (g) => g.choice === 0,
 };
 
+/** Sort into groups, live: each item is a question whose options are the groups. */
+const sortFormat: LiveFormat = {
+  questions: (view) =>
+    view.mode === 'drag_drop'
+      ? view.items.map((item) => ({
+          prompt: item,
+          options: view.groups,
+          style: 'choices',
+          slider: null,
+          picture: null,
+        }))
+      : [],
+  answerFor: (g) => g.choice,
+};
+
 /** The modes that can run live, one question at a time. A new one is a new entry. */
 const liveFormats: Partial<Readonly<Record<GameModeId, LiveFormat>>> = {
   quiz: quizFormat,
   true_false: trueFalseFormat,
+  drag_drop: sortFormat,
 };
+
+/** Whether a mode can run live at all (the game's content decides the rest). */
+export const runsLive = (modeId: string): boolean =>
+  liveFormats[modeId as GameModeId] !== undefined;
 
 /** The modes this game can be played live in. */
 export const liveModes = (game: Game, modes: GameModeRegistry): GameModeId[] =>
   playableModes(game, modes)
     .map((mode) => mode.id)
-    .filter((id) => liveFormats[id] !== undefined);
+    .filter(runsLive);
 
 function liveRound(game: Game, modeId: string, modes: GameModeRegistry) {
   const format = liveFormats[modeId as GameModeId];
@@ -239,9 +259,8 @@ export function liveMissedItems(
   if (round === null || order === null) return null;
   const counts = round.mode.counts(game.content, seed);
   const right = new Set(answers.filter((a) => a.correct).map((a) => a.question));
-  return order
-    .flatMap((item, place) =>
-      place < asked && counts[place] !== false && !right.has(place) ? [item] : [],
-    )
-    .sort((a, b) => a - b);
+  const missed = order.flatMap((item, place) =>
+    place < asked && counts[place] !== false && !right.has(place) ? [item] : [],
+  );
+  return [...new Set(missed)].sort((a, b) => a - b);
 }

@@ -801,6 +801,8 @@ export const deAppA = {
     game3: 'Wie viele Viertel ergeben ein Ganzes?',
     game4: 'Welcher Bruch ist gleich 2/4?',
     game5: 'Eine Pizza hat 8 gleiche Stücke und du isst 3. Welchen Bruchteil hast du gegessen?',
+    sortLess: 'Weniger als 1/2',
+    sortMore: 'Mehr als 1/2',
   },
   tour: {
     label: 'Willkommenstour',

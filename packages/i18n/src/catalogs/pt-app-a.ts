@@ -788,6 +788,8 @@ export const ptAppA = {
     game3: 'Quantos quartos formam um inteiro?',
     game4: 'Que fração é igual a 2/4?',
     game5: 'Uma pizza tem 8 fatias iguais e você come 3. Que fração você comeu?',
+    sortLess: 'Menos de 1/2',
+    sortMore: 'Mais de 1/2',
   },
   tour: {
     label: 'Tour de boas-vindas',

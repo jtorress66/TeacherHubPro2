@@ -1,4 +1,10 @@
-import { defaultGameModes, type ContentKind, type GameModeId } from '@thp/domain';
+import {
+  defaultGameModes,
+  practiceModeOf,
+  runsLive,
+  type ContentKind,
+  type GameModeId,
+} from '@thp/domain';
 import type { TourStepId } from './demo-tour.ts';
 
 // The games guide (/help/games): its sections in order, each a list of blocks. The words live in
@@ -91,19 +97,6 @@ export const guideSections: readonly GuideSection[] = [
   { id: 'faq', blocks: [{ kind: 'faq', count: faqCount }] },
 ];
 
-/** Modes whose students get "Practise what I missed" (time attack practises without its clock). */
-export const practisedModes: ReadonlySet<GameModeId> = new Set<GameModeId>([
-  'quiz',
-  'time_attack',
-  'true_false',
-  'fill_blanks',
-  'matching',
-  'flashcards',
-]);
-
-/** Modes a live game can run in, one question at a time. */
-export const liveModeIds: ReadonlySet<GameModeId> = new Set<GameModeId>(['quiz', 'true_false']);
-
 export interface ModeRow {
   readonly id: GameModeId;
   readonly kind: ContentKind;
@@ -115,8 +108,9 @@ export interface ModeRow {
 export const modeRows: readonly ModeRow[] = defaultGameModes.all().map((mode) => ({
   id: mode.id,
   kind: mode.kind,
-  practise: practisedModes.has(mode.id),
-  live: liveModeIds.has(mode.id),
+  // Time attack practises as a quiz, without its clock.
+  practise: mode.practises || practiceModeOf(mode.id) !== mode.id,
+  live: runsLive(mode.id),
 }));
 
 type BlockOf<K extends GuideBlock['kind']> = Extract<GuideBlock, { readonly kind: K }>;

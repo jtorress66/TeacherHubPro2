@@ -797,6 +797,8 @@ export const itAppA = {
     game3: 'Quanti quarti formano un intero?',
     game4: 'Quale frazione è uguale a 2/4?',
     game5: 'Una pizza ha 8 fette uguali e ne mangi 3. Che frazione hai mangiato?',
+    sortLess: 'Meno di 1/2',
+    sortMore: 'Più di 1/2',
   },
   tour: {
     label: 'Tour di benvenuto',

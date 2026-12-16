@@ -512,7 +512,7 @@ export const marketingPt: MarketingMessages = {
           'Transforme qualquer tema em um jogo em minutos e jogue com a turma toda na tela grande, ou deixe os alunos praticarem sozinhos.',
         p1Title: 'Onze modos de jogo',
         p1Text:
-          'Quiz, contra o relógio, verdadeiro ou falso, preencher as lacunas, cartões de memorização, associação, jogo da memória, caça-palavras, palavras cruzadas, sequência e arrastar e soltar. Escreva as perguntas você mesmo ou peça que a IA as rascunhe.',
+          'Quiz, contra o relógio, verdadeiro ou falso, preencher as lacunas, cartões de memorização, associação, jogo da memória, caça-palavras, palavras cruzadas, sequência e separar em grupos. Escreva as perguntas você mesmo ou peça que a IA as rascunhe.',
         p2Title: 'Um “porquê” para cada resposta',
         p2Text:
           'Depois de uma rodada, os alunos veem o que erraram, com a resposta certa e uma breve explicação. A IA pode rascunhar as explicações para você ler e editar.',

@@ -40,28 +40,59 @@ export interface DragDropView {
   readonly items: readonly string[];
 }
 
-/** Drag each item into its group; answers give the chosen group index per item. */
+/**
+ * Sort into groups: drag each item into its group (or choose it). Answers give the chosen group
+ * index per item. A group is one game item: practice replays the items of the groups missed,
+ * still sorting into every group.
+ */
 export const dragDropMode = defineMode({
   id: 'drag_drop',
   kind: 'groups',
+  practises: true,
   prepare(content, random) {
-    const groups = shuffle(content.items, random);
+    const groups = shuffle(
+      content.items.map((group, gameIndex) => ({ group, gameIndex })),
+      random,
+    );
     const items = shuffle(
-      groups.flatMap((group, groupIndex) =>
-        group.members.map((member) => ({ member, groupIndex })),
+      groups.flatMap(({ group, gameIndex }, groupIndex) =>
+        group.members.map((member) => ({ member, groupIndex, gameIndex })),
       ),
       random,
     );
     const view: DragDropView = {
       mode: 'drag_drop',
-      groups: groups.map((group) => group.name),
+      groups: groups.map(({ group }) => group.name),
       items: items.map((item) => item.member),
     };
-    return { view, key: items.map((item) => item.groupIndex) };
+    return {
+      view,
+      key: items.map((item) => item.groupIndex),
+      order: items.map((item) => item.gameIndex),
+    };
   },
   solve: (key) => key,
   score(key, answers) {
     const chosen = listOf(answers);
     return scored(key.map((group, index) => chosen[index] === group));
   },
+  review({ view, key }, answers) {
+    const chosen = listOf(answers);
+    return view.items.map((item, index) => {
+      const given = chosen[index];
+      const givenGroup = typeof given === 'number' ? view.groups[given] : undefined;
+      return {
+        prompt: item,
+        given: givenGroup === undefined ? null : { text: givenGroup },
+        right: { text: view.groups[key[index] ?? -1] ?? '' },
+        explanation: null,
+      };
+    });
+  },
+  practiceContent: (content, chosen) => ({
+    ...content,
+    items: content.items.map((group, index) =>
+      chosen.includes(index) ? group : { ...group, members: [] },
+    ),
+  }),
 });

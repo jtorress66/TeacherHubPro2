@@ -825,6 +825,8 @@ export const es: Messages = {
     game3: '¿Cuántos cuartos forman un entero?',
     game4: '¿Qué fracción es igual a 2/4?',
     game5: 'Una pizza tiene 8 porciones iguales y te comes 3. ¿Qué fracción te comiste?',
+    sortLess: 'Menos de 1/2',
+    sortMore: 'Más de 1/2',
   },
   tour: {
     label: 'Recorrido de bienvenida',
@@ -2405,7 +2407,7 @@ export const es: Messages = {
     word_search: 'Sopa de letras',
     crossword: 'Crucigrama',
     sequence: 'Secuencia',
-    drag_drop: 'Arrastrar y soltar',
+    drag_drop: 'Clasificar en grupos',
   },
   gamePlay: {
     reviewTitle: 'Repasa tus respuestas',
