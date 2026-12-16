@@ -170,6 +170,22 @@ export const en = {
     planning_action: 'Plan lessons',
   },
   skills: {
+    barCount: '{level}: {count}',
+    legend: 'What the colours mean',
+    group_reteach: 'Targeted support (needs reteaching)',
+    group_practice: 'Reinforcement (needs practice)',
+    group_demonstrated: 'Enrichment (demonstrated)',
+    group_not_enough: 'Not enough evidence yet',
+    intelligenceTitle: 'Classroom Intelligence',
+    intelligenceIntro:
+      'How each class is doing on the standards that need attention most, from the grades you confirmed. No AI: fixed rules, the same as on each student’s page.',
+    seeAll: 'See all skills →',
+    classEmpty: 'No student has enough confirmed work on a standard yet.',
+    attentionFor: 'Standards needing attention in {name}',
+    classTitle: 'Skills: {name}',
+    basedOn: 'Based on {questions} confirmed questions on {assignments} assignments',
+    groupEmpty: 'Nobody',
+    open: 'Skills',
     heading: 'Skills',
     intro:
       'Levels come only from grades you confirmed. The latest assignments covering at least {count} questions decide each level: 80% or more is demonstrated, 70–79% needs practice, under 70% needs reteaching. Games show as practice and never change a level.',

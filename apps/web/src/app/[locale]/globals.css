@@ -2001,3 +2001,119 @@ tr[aria-current='true'] {
 .m-video-list li {
   margin-block-end: 0.4rem;
 }
+
+/*
+ * Classroom Intelligence skill bars: status colours (reteach, practice, demonstrated) checked
+ * for colour-blind separation on the dark screen surface and on paper; "not enough" is a
+ * neutral grey. Counts are always written beside the bar.
+ */
+.skill-reteach {
+  --skill: #c8321f;
+}
+
+.skill-practice {
+  --skill: #c48a10;
+}
+
+.skill-demonstrated {
+  --skill: #137a3a;
+}
+
+.skill-not_enough {
+  --skill: #a3abb8;
+}
+
+@media screen {
+  .skill-reteach {
+    --skill: #e0466a;
+  }
+
+  .skill-practice {
+    --skill: #c49120;
+  }
+
+  .skill-demonstrated {
+    --skill: #14915e;
+  }
+
+  .skill-not_enough {
+    --skill: #4b5568;
+  }
+}
+
+.skill-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-bar-segment {
+  min-width: 6px;
+  background: var(--skill);
+  print-color-adjust: exact;
+}
+
+.skill-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 4px;
+  border-radius: 2px;
+  background: var(--skill);
+  vertical-align: baseline;
+  print-color-adjust: exact;
+}
+
+.skill-bar-row {
+  display: grid;
+  gap: 4px;
+}
+
+.skill-bar-counts {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.skill-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.skill-standard {
+  display: grid;
+  gap: 6px;
+  padding-block: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.skill-standard:first-of-type {
+  border-top: 0;
+}
+
+.skill-groups {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.skill-groups dt {
+  font-weight: 600;
+}
+
+.skill-groups dd {
+  margin: 0;
+}
+
+.skill-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

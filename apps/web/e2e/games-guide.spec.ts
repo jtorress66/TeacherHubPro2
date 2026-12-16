@@ -2,7 +2,17 @@ import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { signUp } from './helpers.ts';
 
-const sections = ['bigPicture', 'modes', 'make', 'own', 'live', 'homework', 'grading', 'see', 'faq'];
+const sections = [
+  'bigPicture',
+  'modes',
+  'make',
+  'own',
+  'live',
+  'homework',
+  'grading',
+  'see',
+  'faq',
+];
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);

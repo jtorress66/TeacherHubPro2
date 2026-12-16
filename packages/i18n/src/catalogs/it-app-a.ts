@@ -135,6 +135,22 @@ export const itAppA = {
     planning_action: 'Pianifica le lezioni',
   },
   skills: {
+    barCount: '{level}: {count}',
+    legend: 'Cosa significano i colori',
+    group_reteach: 'Supporto mirato (da rispiegare)',
+    group_practice: 'Rinforzo (richiede esercizio)',
+    group_demonstrated: 'Potenziamento (dimostrato)',
+    group_not_enough: 'Prove non ancora sufficienti',
+    intelligenceTitle: 'Intelligenza della classe',
+    intelligenceIntro:
+      'Come va ogni classe sugli standard che richiedono più attenzione, in base ai voti che hai confermato. Senza IA: regole fisse, le stesse della pagina di ogni studente.',
+    seeAll: 'Vedi tutte le competenze →',
+    classEmpty: 'Nessuno studente ha ancora abbastanza lavoro confermato su uno standard.',
+    attentionFor: 'Standard che richiedono attenzione in {name}',
+    classTitle: 'Competenze: {name}',
+    basedOn: 'In base a {questions} domande confermate in {assignments} compiti',
+    groupEmpty: 'Nessuno',
+    open: 'Competenze',
     heading: 'Competenze',
     intro:
       'I livelli derivano solo dai voti che hai confermato. I compiti più recenti che sommano almeno {count} domande decidono ogni livello: 80% o più è dimostrato, 70–79% richiede esercizio, sotto il 70% va rispiegato. I giochi appaiono come esercizio e non cambiano mai un livello.',

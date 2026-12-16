@@ -133,6 +133,22 @@ export const zhAppA = {
     planning_action: '规划课程',
   },
   skills: {
+    barCount: '{level}：{count}',
+    legend: '颜色的含义',
+    group_reteach: '重点支持（需要重新教学）',
+    group_practice: '巩固（需要练习）',
+    group_demonstrated: '拓展（已掌握）',
+    group_not_enough: '依据还不够',
+    intelligenceTitle: '课堂洞察',
+    intelligenceIntro:
+      '根据您确认过的成绩，显示每个班在最需要关注的标准上的情况。不使用 AI：采用固定规则，与每个学生页面上的相同。',
+    seeAll: '查看全部技能 →',
+    classEmpty: '还没有学生在某个标准上有足够的已确认作业。',
+    attentionFor: '{name} 中需要关注的标准',
+    classTitle: '技能：{name}',
+    basedOn: '依据 {assignments} 项作业中的 {questions} 道已确认题目',
+    groupEmpty: '无',
+    open: '技能',
     heading: '技能',
     intro:
       '等级只来自您确认过的成绩。由最近的作业（合计至少 {count} 道题）决定每个等级：80% 及以上为已掌握，70–79% 需要练习，低于 70% 需要重新教学。游戏只作为练习显示，从不改变等级。',

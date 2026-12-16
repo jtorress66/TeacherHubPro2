@@ -11,6 +11,7 @@ import { getAppContainer } from '../../../container.ts';
 import { formatDate, planName } from '../../../server/lesson-plan-display.ts';
 import { planBadge, trialAiLabel } from '../../../server/plan-display.ts';
 import { requireUser } from '../../_lib/auth.ts';
+import { ClassroomIntelligence } from '../../../components/classroom-intelligence.tsx';
 import { teacherTimeZone } from '../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../locale-param.ts';
 
@@ -40,6 +41,9 @@ export default async function DashboardPage(props: LocaleParams) {
   const readyPrep = await app.countReadyPrepBatches.execute({ actor: user });
   const timeZone = await teacherTimeZone();
   const center = await app.getCommandCenter.execute({ actor: user, timeZone });
+  const intelligence = school.preview
+    ? await app.getClassroomIntelligence.execute({ actor: user })
+    : [];
   const news = (await app.listAnnouncements.execute({ actor: user })).announcements.slice(0, 3);
   const coming = upcomingSchoolEvents(
     (await app.listSchoolEvents.execute({ actor: user, today: localDateIn(new Date(), timeZone) }))
@@ -95,6 +99,9 @@ export default async function DashboardPage(props: LocaleParams) {
       <OnboardingChecklist locale={locale} state={onboarding} />
       {ownClasses.length === 0 ? <SampleClassOffer locale={locale} /> : null}
       <WelcomeTour locale={locale} />
+      {intelligence.length === 0 ? null : (
+        <ClassroomIntelligence locale={locale} classes={intelligence} />
+      )}
       {newApplications === 0 ? null : (
         <p className="card prep-ready" data-testid="new-applications">
           {t('admissions.newCount', { count: newApplications })}{' '}

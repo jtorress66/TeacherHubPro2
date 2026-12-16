@@ -3,43 +3,11 @@ import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { setPreviewOf } from './database.ts';
 import { classWithStudents, signUp, uniqueEmail } from './helpers.ts';
+import { gradedTest } from './skills-helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
     .violations;
-
-/** A 10-point test on the given standards, with Ana's confirmed score. */
-async function gradedTest(
-  page: Page,
-  locale: Locale,
-  title: string,
-  codes: readonly string[],
-  score: number,
-) {
-  const t = createTranslator(locale);
-  const gradebook = page.url();
-  const form = page.getByRole('form', { name: t('gradebook.newAssignment') });
-  await form.getByLabel(t('gradebook.assignmentTitle')).fill(title);
-  await form
-    .getByLabel(t('gradebook.category'), { exact: true })
-    .selectOption({ label: t('gradebook.standard_test') });
-  await form.getByLabel(t('gradebook.points')).fill('10');
-  await form.getByRole('button', { name: t('gradebook.createAssignment') }).click();
-  await page.getByRole('link', { name: title, exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(title);
-  for (const code of codes) {
-    await page.getByLabel(t('standards.assignmentCode')).fill(code);
-    await page.getByRole('button', { name: t('standards.assignmentAdd') }).click();
-    await expect(page.getByRole('list', { name: t('standards.assignmentTitle') })).toContainText(
-      code,
-    );
-  }
-  await page.getByLabel(t('gradebook.scoreFor', { name: 'Zayas, Ana' })).fill(String(score));
-  await page.getByLabel(t('gradebook.statusFor', { name: 'Zayas, Ana' })).selectOption('');
-  await page.getByRole('button', { name: t('gradebook.saveGrades') }).click();
-  await expect(page.getByText(t('gradebook.gradesSaved'))).toBeVisible();
-  await page.goto(gradebook);
-}
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -56,10 +24,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await page.getByRole('button', { name: t('gradebook.useStandard') }).click();
     await expect(page.getByRole('button', { name: t('gradebook.useStandard') })).toBeHidden();
 
-    await gradedTest(page, locale, 'Fractions 1', ['4.NF.A.1', '4.NF.B.3'], 9);
-    await gradedTest(page, locale, 'Fractions 2', ['4.NF.A.1'], 8);
-    await gradedTest(page, locale, 'Compare 1', ['4.NF.A.2'], 5);
-    await gradedTest(page, locale, 'Compare 2', ['4.NF.A.2'], 6);
+    await gradedTest(page, locale, 'Fractions 1', ['4.NF.A.1', '4.NF.B.3'], { 'Zayas, Ana': 9 });
+    await gradedTest(page, locale, 'Fractions 2', ['4.NF.A.1'], { 'Zayas, Ana': 8 });
+    await gradedTest(page, locale, 'Compare 1', ['4.NF.A.2'], { 'Zayas, Ana': 5 });
+    await gradedTest(page, locale, 'Compare 2', ['4.NF.A.2'], { 'Zayas, Ana': 6 });
 
     const studentPage = `${classPath}/students`;
     await page.goto(classPath);

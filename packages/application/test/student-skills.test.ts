@@ -9,7 +9,13 @@ import {
   aSubmission,
   sampleGameContent,
 } from '@thp/testing';
-import { GetStudentSkills, SaveQuestions, SetAssignmentStandards } from '../src/index.ts';
+import {
+  GetClassroomIntelligence,
+  GetClassSkills,
+  GetStudentSkills,
+  SaveQuestions,
+  SetAssignmentStandards,
+} from '../src/index.ts';
 import { colleagueOf, gradedClass, valueOf } from './classroom.ts';
 import { makeWorld, type World } from './world.ts';
 
@@ -176,5 +182,73 @@ describe('Student skill levels on the student page', () => {
         studentId: other.ana.id,
       }),
     ).toEqual({ ok: false, error: { code: 'not_found' } });
+  });
+});
+
+describe('Classroom Intelligence: a class’s skills in groups', () => {
+  /** A second graded quiz on nf: Ana 10/10, Ben 5/10, Cara missing. */
+  async function twoQuizzes(world: World, email?: string) {
+    const s = await quizClass(world, email);
+    const second = await s.assign('Fractions 2', 'Pruebas cortas', 10, '2026-12-08');
+    valueOf(
+      await new SetAssignmentStandards(world).execute({
+        actor: s.actor,
+        classId: s.cls.id,
+        assignmentId: second.id,
+        standards: [nf],
+      }),
+    );
+    await s.grade(second.id, [
+      { studentId: s.ana.id, status: 'graded', score: 10 },
+      { studentId: s.ben.id, status: 'graded', score: 5 },
+      { studentId: s.cara.id, status: 'missing' },
+    ]);
+    return s;
+  }
+
+  it('groups the roster on each standard, with the evidence behind each group', async () => {
+    const world = makeWorld();
+    const s = await twoQuizzes(world);
+
+    const { skills } = valueOf(
+      await new GetClassSkills(world).execute({ actor: s.actor, classId: s.cls.id }),
+    );
+
+    const fractions = skills.find((k) => k.standard.code === nf);
+    // Ana: 20 of 20 on two quizzes. Ben: one 10-point quiz only. Cara: nothing confirmed.
+    expect(fractions?.groups.demonstrated).toEqual([
+      { studentId: s.ana.id, name: 'Ana Zayas', percent: 100, questions: 3 },
+    ]);
+    expect(fractions?.groups.not_enough.map((m) => m.name)).toEqual(['Ben Acosta', 'Cara Morales']);
+    expect(fractions).toMatchObject({ questions: 4, assignments: 2 });
+  });
+
+  it('shows each of the teacher’s classes with the standards needing attention', async () => {
+    const world = makeWorld();
+    const s = await twoQuizzes(world);
+
+    const classes = await new GetClassroomIntelligence(world).execute({ actor: s.actor });
+
+    expect(classes.map((c) => c.cls.id)).toEqual([s.cls.id]);
+    // cmp has one question on one quiz for everyone: nobody is levelled yet, so it waits.
+    expect(classes[0]?.skills.map((k) => k.standard.code)).toEqual([nf]);
+    expect(
+      await new GetClassroomIntelligence(world).execute({ actor: colleagueOf(s.actor) }),
+    ).toEqual([]);
+  });
+
+  it('is for the class’s teacher or an admin; another school finds nothing', async () => {
+    const world = makeWorld();
+    const s = await twoQuizzes(world);
+    const outsider = (await gradedClass(world, 'outsider@other.edu')).actor;
+    const asActor = (actor: typeof s.actor) =>
+      new GetClassSkills(world).execute({ actor, classId: s.cls.id });
+
+    expect(await asActor(colleagueOf(s.actor))).toEqual({
+      ok: false,
+      error: { code: 'forbidden' },
+    });
+    expect((await asActor(colleagueOf(s.actor, 'school_admin'))).ok).toBe(true);
+    expect(await asActor(outsider)).toEqual({ ok: false, error: { code: 'not_found' } });
   });
 });

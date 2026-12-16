@@ -31,7 +31,7 @@ export default async function ClassPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { classId } = await props.params;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const found = await app.getClass.execute({ actor: user, classId: classId as ClassId });
   if (!found.ok) notFound();
@@ -87,6 +87,11 @@ export default async function ClassPage(props: Props) {
         <Link href={`/${locale}/app/classes/${cls.id}/standards`} className="button secondary">
           {t('standards.coverageOpen')}
         </Link>
+        {school.preview ? (
+          <Link href={`/${locale}/app/classes/${cls.id}/skills`} className="button secondary">
+            {t('skills.open')}
+          </Link>
+        ) : null}
         <Link href={`/${locale}/app/classes/${cls.id}/student-links`} className="button secondary">
           {t('studentLinks.open')}
         </Link>
