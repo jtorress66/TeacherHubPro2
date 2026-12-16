@@ -34,6 +34,15 @@ export function schoolRepositoryContract(name: string, make: () => SchoolReposit
       expect(await repository.findById(schoolA)).toEqual({ ...school, name: 'Renamed' });
       expect(await repository.findById(schoolB)).toBeNull();
     });
+
+    it('keeps whether the school sees the 2.0 preview', async () => {
+      const repository = make();
+      const school = aSchool({ id: schoolA });
+      await repository.save({ ...school, preview: true });
+      expect((await repository.findById(schoolA))?.preview).toBe(true);
+      await repository.save(school);
+      expect((await repository.findById(schoolA))?.preview).toBe(false);
+    });
   });
 }
 

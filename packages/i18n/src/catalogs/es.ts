@@ -338,6 +338,8 @@ export const es: Messages = {
     action_school_student_flags_turned_off: 'Apagó los avisos y la información sobre estudiantes',
     action_school_trial_extended: 'Extendió la prueba gratis de la escuela',
     action_school_trial_ended: 'Terminó la prueba gratis',
+    action_school_preview_turned_on: 'Activó la vista previa 2.0',
+    action_school_preview_turned_off: 'Desactivó la vista previa 2.0',
     action_school_erased: 'Borró una escuela y todos sus datos',
     action_curriculum_uploaded: 'Añadió una guía curricular',
     action_curriculum_removed: 'Quitó una guía curricular',
@@ -406,6 +408,12 @@ export const es: Messages = {
   },
   superAdmin: {
     trialHeading: 'Prueba gratis',
+    previewHeading: 'Vista previa de TeacherHubPro 2.0',
+    previewOn: 'Esta escuela ve las nuevas pantallas 2.0 antes que los demás.',
+    previewOff: 'Esta escuela ve TeacherHubPro como todos lo ven hoy.',
+    previewHint: 'Para escuelas piloto. Solo el dueño de la aplicación puede cambiarlo.',
+    previewTurnOn: 'Activar la vista previa 2.0',
+    previewTurnOff: 'Desactivar la vista previa 2.0',
     trialHint:
       'Dale a la escuela más días gratis, hasta 90 cada vez, por ejemplo para quien revisa una app o para una escuela piloto. Queda anotado en el registro de actividad de la escuela.',
     trialEnds: 'La prueba termina el {date}.',

@@ -303,6 +303,8 @@ export const deAppA = {
       'Hat Hinweise und Einschätzungen zu Schülern ausgeschaltet',
     action_school_trial_extended: 'Hat die kostenlose Testphase der Schule verlängert',
     action_school_trial_ended: 'Hat die kostenlose Testphase beendet',
+    action_school_preview_turned_on: 'Hat die 2.0-Vorschau eingeschaltet',
+    action_school_preview_turned_off: 'Hat die 2.0-Vorschau ausgeschaltet',
     action_school_erased: 'Hat eine Schule und alle ihre Daten gelöscht',
     action_curriculum_uploaded: 'Hat einen Lehrplan hinzugefügt',
     action_curriculum_removed: 'Hat einen Lehrplan entfernt',
@@ -373,6 +375,12 @@ export const deAppA = {
   },
   superAdmin: {
     trialHeading: 'Kostenlose Testphase',
+    previewHeading: 'TeacherHubPro 2.0 Vorschau',
+    previewOn: 'Diese Schule sieht die neuen 2.0-Seiten vor allen anderen.',
+    previewOff: 'Diese Schule sieht TeacherHubPro so wie heute alle anderen.',
+    previewHint: 'Für Pilotschulen. Nur der Inhaber der App kann das ändern.',
+    previewTurnOn: '2.0-Vorschau einschalten',
+    previewTurnOff: '2.0-Vorschau ausschalten',
     trialHint:
       'Geben Sie der Schule weitere kostenlose Tage, bis zu 90 auf einmal, zum Beispiel für die Prüfung einer App oder für eine Pilotschule. Das wird im Aktivitätsprotokoll der Schule festgehalten.',
     trialEnds: 'Die Testphase endet am {date}.',

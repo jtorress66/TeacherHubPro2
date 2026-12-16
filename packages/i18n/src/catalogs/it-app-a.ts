@@ -303,6 +303,8 @@ export const itAppA = {
     action_school_student_flags_turned_off: 'Ha spento avvisi e analisi sugli studenti',
     action_school_trial_extended: 'Ha esteso la prova gratuita della scuola',
     action_school_trial_ended: 'Ha terminato la prova gratuita',
+    action_school_preview_turned_on: 'Ha attivato l’anteprima 2.0',
+    action_school_preview_turned_off: 'Ha disattivato l’anteprima 2.0',
     action_school_erased: 'Ha eliminato una scuola e tutti i suoi dati',
     action_curriculum_uploaded: 'Ha aggiunto una guida al curricolo',
     action_curriculum_removed: 'Ha rimosso una guida al curricolo',
@@ -372,6 +374,12 @@ export const itAppA = {
   },
   superAdmin: {
     trialHeading: 'Prova gratuita',
+    previewHeading: 'Anteprima di TeacherHubPro 2.0',
+    previewOn: 'Questa scuola vede le nuove schermate 2.0 prima di tutti.',
+    previewOff: 'Questa scuola vede TeacherHubPro come lo vedono tutti oggi.',
+    previewHint: 'Per le scuole pilota. Solo il titolare dell’app può cambiarlo.',
+    previewTurnOn: 'Attiva l’anteprima 2.0',
+    previewTurnOff: 'Disattiva l’anteprima 2.0',
     trialHint:
       "Dai alla scuola altri giorni gratuiti, fino a 90 alla volta, ad esempio per chi valuta un'app o per una scuola pilota. Viene annotato nel registro attività della scuola.",
     trialEnds: 'La prova termina il {date}.',

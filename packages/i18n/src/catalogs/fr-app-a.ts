@@ -302,6 +302,8 @@ export const frAppA = {
     action_school_student_flags_turned_off: 'A désactivé les alertes et analyses sur les élèves',
     action_school_trial_extended: "A prolongé l'essai gratuit de l'école",
     action_school_trial_ended: "A terminé l'essai gratuit",
+    action_school_preview_turned_on: 'A activé l’aperçu 2.0',
+    action_school_preview_turned_off: 'A désactivé l’aperçu 2.0',
     action_school_erased: 'A supprimé une école et toutes ses données',
     action_curriculum_uploaded: 'A ajouté un guide de programme',
     action_curriculum_removed: 'A retiré un guide de programme',
@@ -372,6 +374,12 @@ export const frAppA = {
   },
   superAdmin: {
     trialHeading: 'Essai gratuit',
+    previewHeading: 'Aperçu de TeacherHubPro 2.0',
+    previewOn: 'Cette école voit les nouveaux écrans 2.0 avant tout le monde.',
+    previewOff: 'Cette école voit TeacherHubPro comme tout le monde aujourd’hui.',
+    previewHint: 'Pour les écoles pilotes. Seul le propriétaire de l’application peut le changer.',
+    previewTurnOn: 'Activer l’aperçu 2.0',
+    previewTurnOff: 'Désactiver l’aperçu 2.0',
     trialHint:
       "Donnez à l'école plus de jours gratuits, jusqu'à 90 à la fois, par exemple pour la personne qui évalue une app ou pour une école pilote. C'est noté dans le journal d'activité de l'école.",
     trialEnds: "L'essai se termine le {date}.",

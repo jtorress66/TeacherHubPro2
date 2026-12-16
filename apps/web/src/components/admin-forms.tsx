@@ -14,6 +14,7 @@ import {
   extendTrialAction,
   importSchoolStudentsAction,
   importTeachersAction,
+  schoolPreviewAction,
   sendPasswordLinkAction,
   transferClassesAction,
   updateSchoolAction,
@@ -301,6 +302,26 @@ export function EndTrialForm(props: { readonly locale: Locale; readonly schoolId
       />
       <p>
         <Submit label={t('superAdmin.endTrial')} tone="danger" />
+      </p>
+    </form>
+  );
+}
+
+/** The owner turns the 2.0 preview on or off for a school (a pilot school sees 2.0 first). */
+export function PreviewForm(props: {
+  readonly locale: Locale;
+  readonly schoolId: string;
+  readonly on: boolean;
+}) {
+  const t = createTranslator(props.locale);
+  const [state, action] = useActionState(schoolPreviewAction, initial);
+  const label = props.on ? t('superAdmin.previewTurnOff') : t('superAdmin.previewTurnOn');
+  return (
+    <form action={action} className="stack" aria-label={label}>
+      <Hidden values={{ locale: props.locale, schoolId: props.schoolId, on: String(!props.on) }} />
+      <FormAlert message={alertOf(state)} />
+      <p>
+        <Submit label={label} />
       </p>
     </form>
   );

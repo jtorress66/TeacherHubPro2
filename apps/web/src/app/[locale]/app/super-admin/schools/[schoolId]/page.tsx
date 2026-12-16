@@ -10,6 +10,7 @@ import {
   EndTrialForm,
   EraseSchoolForm,
   NewUserForm,
+  PreviewForm,
   SchoolDetailsForm,
   TransferForm,
   TrialForm,
@@ -95,6 +96,14 @@ export default async function SchoolPage(props: Props) {
         ) : null}
         {owner && trialState.running ? <EndTrialForm locale={locale} schoolId={school.id} /> : null}
         {owner ? null : <p className="hint">{t('superAdmin.ownerOnlyControls')}</p>}
+      </section>
+      <section className="card stack" aria-labelledby="school-preview-heading">
+        <h2 id="school-preview-heading">{t('superAdmin.previewHeading')}</h2>
+        <p>{school.preview ? t('superAdmin.previewOn') : t('superAdmin.previewOff')}</p>
+        <p className="hint">{t('superAdmin.previewHint')}</p>
+        {app.setSchoolPreview.isOpenTo(user) ? (
+          <PreviewForm locale={locale} schoolId={school.id} on={school.preview} />
+        ) : null}
       </section>
       <section className="card stack" aria-labelledby="school-users-heading">
         <h2 id="school-users-heading">{t('superAdmin.schoolUsers')}</h2>

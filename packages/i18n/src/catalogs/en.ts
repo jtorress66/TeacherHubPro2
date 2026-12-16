@@ -333,6 +333,8 @@ export const en = {
     action_school_student_flags_turned_off: 'Turned off student flags and insights',
     action_school_trial_extended: "Extended the school's free trial",
     action_school_trial_ended: 'Ended the free trial',
+    action_school_preview_turned_on: 'Turned on the 2.0 preview',
+    action_school_preview_turned_off: 'Turned off the 2.0 preview',
     action_school_erased: 'Deleted a school and all its data',
     action_curriculum_uploaded: 'Added a curriculum guide',
     action_curriculum_removed: 'Removed a curriculum guide',
@@ -401,6 +403,12 @@ export const en = {
   },
   superAdmin: {
     trialHeading: 'Free trial',
+    previewHeading: 'TeacherHubPro 2.0 preview',
+    previewOn: 'This school sees the new 2.0 screens before everyone else.',
+    previewOff: 'This school sees TeacherHubPro as everyone does today.',
+    previewHint: 'For pilot schools. Only the app owner can change it.',
+    previewTurnOn: 'Turn on the 2.0 preview',
+    previewTurnOff: 'Turn off the 2.0 preview',
     trialHint:
       "Give the school more free days, up to 90 at a time, for example for an app reviewer or a pilot school. It is written in the school's activity log.",
     trialEnds: 'The trial ends on {date}.',

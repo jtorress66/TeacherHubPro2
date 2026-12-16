@@ -39,6 +39,8 @@ export const auditActions = [
   'curriculum_uploaded',
   'curriculum_removed',
   'consent_rules_changed',
+  'school_preview_turned_on',
+  'school_preview_turned_off',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 

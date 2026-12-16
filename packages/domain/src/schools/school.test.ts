@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { type SchoolId } from '../shared/ids.ts';
 import { errorOf, valueOf } from '../test-support.ts';
-import { createSchool, setConsentRules, setSchoolLogo, updateSchoolDetails } from './school.ts';
+import {
+  createSchool,
+  setConsentRules,
+  setSchoolLogo,
+  setSchoolPreview,
+  updateSchoolDetails,
+} from './school.ts';
 
 const id = 'school-1' as SchoolId;
 
@@ -17,6 +23,7 @@ describe('createSchool', () => {
       planFormat: 'classic',
       features: { ai: true, studentFlags: true },
       consent: { studentLinks: false, aiUse: 'off' },
+      preview: false,
     });
   });
 
@@ -91,6 +98,7 @@ describe('updateSchoolDetails', () => {
       planFormat: 'classic',
       features: { ai: true, studentFlags: true },
       consent: { studentLinks: false, aiUse: 'off' },
+      preview: false,
     });
   });
 
@@ -130,5 +138,18 @@ describe('the family consent rules', () => {
       studentLinks: true,
       aiUse: 'opt_in',
     });
+  });
+});
+
+describe('the 2.0 preview', () => {
+  it('is off for a new school, turns on and off, and is kept when the details change', () => {
+    const school = valueOf(createSchool({ id, name: 'Riverside' }));
+    expect(school.preview).toBe(false);
+    const previewing = setSchoolPreview(school, true);
+    expect(previewing.preview).toBe(true);
+    expect(valueOf(updateSchoolDetails(previewing, { name: 'Riverside Elementary' })).preview).toBe(
+      true,
+    );
+    expect(setSchoolPreview(previewing, false)).toEqual(school);
   });
 });

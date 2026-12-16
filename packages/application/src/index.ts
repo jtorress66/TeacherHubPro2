@@ -724,6 +724,7 @@ export {
   type SchoolTrial,
 } from './admin/school-trial.ts';
 export { EraseEndedSchool } from './admin/school-erase.ts';
+export { SetSchoolPreview } from './admin/school-preview.ts';
 export {
   GetSchoolOverview,
   SetSchoolFeatures,

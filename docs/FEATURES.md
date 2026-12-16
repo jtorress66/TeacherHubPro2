@@ -393,3 +393,9 @@ Added at the teacher's request, between steps 14 and 15 (not in the old app).
 
 - Emergent editor scripts, the visual-edits and health-check plugins, the badge-hiding code, Emergent auth, the `emergentintegrations` library and the one-off video generation scripts.
 - The old repo's committed `cookies.txt`, test credentials, `test_reports/` and `backend/uploads/` test files.
+
+## TeacherHubPro 2.0 (Learning Impact Engine)
+
+See `docs/BUILD_STEPS.md` → TeacherHubPro 2.0 for the rules and steps.
+
+- **2.0 preview switch** (step 2.1a): a per-school switch (`schools.preview_enabled`, off by default) on Super admin → Schools → (school). Only the platform owner (OWNER_EMAIL) turns it on or off; other super admins see whether it is on. Each change is written in the school's activity log (`school_preview_turned_on` / `school_preview_turned_off`). 2.0 screens show only in schools with the preview on. The switch is removed when 2.0 is released to everyone (owner's decision, 2026-12-15: no "classic" option).

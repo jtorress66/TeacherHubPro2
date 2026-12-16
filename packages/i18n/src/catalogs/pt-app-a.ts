@@ -300,6 +300,8 @@ export const ptAppA = {
     action_school_student_flags_turned_off: 'Desligou os alertas e análises dos alunos',
     action_school_trial_extended: 'Estendeu o teste grátis da escola',
     action_school_trial_ended: 'Encerrou o teste gratuito',
+    action_school_preview_turned_on: 'Ativou a prévia 2.0',
+    action_school_preview_turned_off: 'Desativou a prévia 2.0',
     action_school_erased: 'Excluiu uma escola e todos os seus dados',
     action_curriculum_uploaded: 'Adicionou um guia curricular',
     action_curriculum_removed: 'Removeu um guia curricular',
@@ -368,6 +370,12 @@ export const ptAppA = {
   },
   superAdmin: {
     trialHeading: 'Teste grátis',
+    previewHeading: 'Prévia do TeacherHubPro 2.0',
+    previewOn: 'Esta escola vê as novas telas 2.0 antes de todos.',
+    previewOff: 'Esta escola vê o TeacherHubPro como todos veem hoje.',
+    previewHint: 'Para escolas piloto. Só o dono do aplicativo pode mudar isso.',
+    previewTurnOn: 'Ativar a prévia 2.0',
+    previewTurnOff: 'Desativar a prévia 2.0',
     trialHint:
       'Dê à escola mais dias grátis, até 90 de cada vez, por exemplo para quem avalia um app ou para uma escola piloto. Fica registrado no registro de atividades da escola.',
     trialEnds: 'O teste termina em {date}.',
