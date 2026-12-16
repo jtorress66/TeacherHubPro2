@@ -65,6 +65,9 @@ export default async function GradebookPage(props: Props) {
         {t('gradebook.open')}: {cls.name}
       </h1>
       <p className="actions">
+        <Link href={`${base}/assignments`} className="button secondary">
+          {t('assignmentsPage.open')}
+        </Link>
         <Link href={`${base}/gradebook/report`} className="button secondary">
           {t('gradebook.report')}
         </Link>

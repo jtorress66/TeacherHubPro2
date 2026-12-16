@@ -215,6 +215,11 @@ export const demoDe: DemoMessages = {
         text: 'Lesen Sie jeden Teil, behalten oder verwerfen Sie ihn und bearbeiten Sie die E-Mail an die Familien. Nichts wird veröffentlicht oder gesendet, bevor Sie es sagen.',
         alt: 'Die Prüfansicht des Prep-Agents mit Wochenplan, Arbeitsblättern, Quiz und E-Mail an die Familien.',
       },
+      assignmentList: {
+        title: 'Alle Aufgaben an einem Ort',
+        text: 'Aufgaben im Menü listet die Aufgaben jeder Klasse mit Abgabedatum, ob die Schüler sie schon sehen und wer sie abgegeben hat. Erstellen Sie oben eine neue und fügen Sie gleich ihre Fragen hinzu.',
+        alt: 'Die Aufgabenseite einer Klasse: ein Formular für eine neue Aufgabe über der Liste der Aufgaben mit Daten und Abgaben.',
+      },
       pdfImport: {
         title: 'Aus einer PDF eine Online-Aufgabe machen',
         text: 'Laden Sie ein Arbeitsblatt oder einen Test als PDF hoch. Die KI überträgt die Fragen in einen Editor, in dem Sie jede vor dem Speichern prüfen.',

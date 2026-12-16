@@ -210,6 +210,11 @@ export const demoEn = {
         text: 'Read each piece, keep or drop it, and edit the email to families. Nothing is published or sent until you say so.',
         alt: 'The Prep Agent review with the week’s plan, worksheets, quiz and family email.',
       },
+      assignmentList: {
+        title: 'All your assignments in one place',
+        text: 'Assignments in the menu lists each class’s assignments with their due date, whether students can see them yet, and who has handed them in. Make a new one at the top and go straight to adding its questions.',
+        alt: 'A class’s Assignments page: a new assignment form above a list of assignments with their due dates and hand-ins.',
+      },
       pdfImport: {
         title: 'Turn a PDF into an online assignment',
         text: 'Upload a worksheet or test as a PDF. The AI reads its questions into an editor where you check each one before saving.',

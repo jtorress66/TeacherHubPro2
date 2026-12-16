@@ -151,6 +151,7 @@ Seven interface languages: English, Spanish, French, Portuguese, German, Italian
 
 - Question types: multiple choice, true/false, fill in the blank, short answer, matching (left items with a dropdown each), essay. Per-question instructions. Every question has a `question_id`.
 - File uploads on assignments; students see all attachments, PDFs included.
+- **Assignments page** (added 2026-12-16, owner's request: assignments were hard to find inside the gradebook): "Assignments" in the menu lists the teacher's classes; each class has an Assignments page with the new-assignment form (it goes straight to the new assignment's questions) and every assignment, earliest due first, with its category, points, whether students can see it yet, question count, hand-ins out of the roster and how many wait for the teacher's grade (standards shown to 2.0 preview schools). Linked from the class page, the gradebook and each assignment ("← All assignments").
 - **PDF → online test:** extract text, then the AI splits it into individual questions (one per fill-in sentence, true/false statement or multiple-choice item), with word banks and section instructions in `instructions`. Async with retries. The teacher reviews and edits before saving.
 - Student assignment page from a link; the student submits answers.
 - AI grading per submission; the teacher reviews and **confirms** before the grade counts (new rule). Grades flow into the gradebook, grade report and report card.

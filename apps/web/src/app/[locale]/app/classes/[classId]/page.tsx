@@ -75,6 +75,9 @@ export default async function ClassPage(props: Props) {
         >
           {t('attendance.report')}
         </Link>
+        <Link href={`/${locale}/app/classes/${cls.id}/assignments`} className="button secondary">
+          {t('assignmentsPage.open')}
+        </Link>
         <Link href={`/${locale}/app/classes/${cls.id}/gradebook`} className="button secondary">
           {t('gradebook.open')}
         </Link>

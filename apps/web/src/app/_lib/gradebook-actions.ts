@@ -47,6 +47,7 @@ function refresh(locale: Locale, classId: string): void {
   revalidatePath(`${base}/gradebook`);
   revalidatePath(`${base}/gradebook/report`);
   revalidatePath(`${base}/report-cards`);
+  revalidatePath(`${base}/assignments`);
   revalidatePath(`${base}/assignments/[assignmentId]`, 'page');
 }
 
@@ -126,6 +127,10 @@ export async function saveAssignmentAction(
   if (!result.ok)
     return { errors: gradeEntryMessages(result.error, form.locale), values: submittedValues(data) };
   refresh(form.locale, form.classId);
+  // From the Assignments page, a new assignment's next step is its questions.
+  if (form.assignmentId === '' && text(data, 'next') === 'questions') {
+    redirect(`${classPath(form.locale, form.classId)}/assignments/${result.value.id}/questions`);
+  }
   const created =
     form.assignmentId === '' ? { id: result.value.id, title: result.value.title } : null;
   return created === null ? done(state) : { ...done(state), created };
