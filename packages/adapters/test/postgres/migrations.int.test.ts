@@ -148,6 +148,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0078_school_preview',
           '0077_game_homework',
           '0076_live_answer_types',
           '0075_live_teams',
