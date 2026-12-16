@@ -1,5 +1,6 @@
 import {
   defaultQuestionPoints,
+  questionStandards,
   type Question,
   type QuestionId,
   type QuestionInput,
@@ -20,6 +21,8 @@ export interface QuestionDraft {
   readonly modelAnswer: string;
   readonly pairsText: string;
   readonly rubric: string;
+  /** Kept as saved: the builder does not change them (the standards form does). */
+  readonly standards: readonly string[];
 }
 
 const lines = (text: string): string[] =>
@@ -41,6 +44,7 @@ export const blankDraft = (type: QuestionType, id: string): QuestionDraft => ({
   modelAnswer: '',
   pairsText: '',
   rubric: '',
+  standards: [],
 });
 
 type QuestionOf<T extends QuestionType> = Extract<Question, { type: T }>;
@@ -62,6 +66,7 @@ export function draftOf(question: Question): QuestionDraft {
     prompt: question.prompt,
     points: String(question.points),
     instructions: question.instructions ?? '',
+    standards: questionStandards(question),
     ...fieldsOf(question),
   };
 }
@@ -92,6 +97,7 @@ export function inputOf(draft: QuestionDraft): QuestionInput {
     type: draft.type,
     prompt: draft.prompt,
     instructions: orNull(draft.instructions),
+    standards: draft.standards,
     ...(draft.points.trim() === '' || !Number.isFinite(points) ? {} : { points }),
     ...bodies[draft.type](draft),
   } as QuestionInput;

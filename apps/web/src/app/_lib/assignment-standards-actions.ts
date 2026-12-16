@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import type { AssignmentId, ClassId } from '@thp/domain';
 import { isLocale, type Locale } from '@thp/i18n';
 import { getAppContainer } from '../../container.ts';
-import { nextStandards } from '../../server/assignment-standards-form.ts';
+import { nextStandards, questionTags } from '../../server/assignment-standards-form.ts';
 import { requireUser } from './auth.ts';
 
 const text = (data: FormData, key: string): string => {
@@ -30,4 +30,24 @@ export async function saveAssignmentStandardsAction(data: FormData): Promise<voi
   revalidatePath(page);
   const outcome = result.ok ? 'standards=saved' : `standardsError=${result.error.code}`;
   redirect(`${page}?${outcome}#standards-heading`);
+}
+
+/** Saves the standards each question tests, then shows the questions page with the outcome. */
+export async function saveQuestionTagsAction(data: FormData): Promise<void> {
+  const raw = data.get('locale');
+  const locale: Locale = isLocale(raw) ? raw : 'en';
+  const { user } = await requireUser(locale);
+  const classId = text(data, 'classId');
+  const assignmentId = text(data, 'assignmentId');
+  const result = await getAppContainer().tagQuestionStandards.execute({
+    actor: user,
+    classId: classId as ClassId,
+    assignmentId: assignmentId as AssignmentId,
+    tags: questionTags(data),
+  });
+  const page = `/${locale}/app/classes/${classId}/assignments/${assignmentId}`;
+  revalidatePath(page);
+  revalidatePath(`${page}/questions`);
+  const outcome = result.ok ? 'tags=saved' : `tagsError=${result.error.code}`;
+  redirect(`${page}/questions?${outcome}#question-standards-heading`);
 }

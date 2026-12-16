@@ -108,6 +108,25 @@ export async function setTrialAiUsed(email: string, used: number): Promise<void>
   }
 }
 
+/** Test-only: the TeacherHubPro 2.0 preview on or off for the school of this account. */
+export async function setPreviewOf(email: string, on: boolean): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const { school_id: schoolId } = await db
+      .selectFrom('users')
+      .select('school_id')
+      .where('email', '=', email.toLowerCase())
+      .executeTakeFirstOrThrow();
+    await db
+      .updateTable('schools')
+      .set({ preview_enabled: on })
+      .where('id', '=', schoolId)
+      .execute();
+  } finally {
+    await db.destroy();
+  }
+}
+
 /** Test-only: the school's paid plan is canceled, as when Stripe ends it. */
 export async function cancelPlanOf(email: string): Promise<void> {
   const db = createDatabase(databaseUrl);

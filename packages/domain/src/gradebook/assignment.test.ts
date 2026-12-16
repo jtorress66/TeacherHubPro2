@@ -14,10 +14,11 @@ import {
   replaceQuestions,
   setAssignmentStandards,
   setInstructions,
+  tagQuestions,
   updateAssignment,
 } from './assignment.ts';
 import { createGradeCategory, standardCategories, updateGradeCategory } from './grade-category.ts';
-import { createQuestion } from './question.ts';
+import { createQuestion, type Question } from './question.ts';
 
 const schoolId = 'school-1' as SchoolId;
 const classId = 'class-1' as ClassId;
@@ -233,5 +234,113 @@ describe('setAssignmentStandards', () => {
 
     expect(valueOf(updateAssignment(tagged, details)).standards).toEqual(['4.L.1']);
     expect(valueOf(replaceQuestions(tagged, [])).standards).toEqual(['4.L.1']);
+  });
+
+  it('removes a standard from the questions when it is removed from the assignment', () => {
+    const tested = valueOf(
+      createQuestion({
+        type: 'true_false',
+        id: 'q2' as QuestionId,
+        prompt: 'Sun?',
+        answer: true,
+        standards: ['4.L.1', '4.OA.A.1'],
+      }),
+    );
+    const tagged = valueOf(
+      replaceQuestions(valueOf(setAssignmentStandards(assignment, ['4.L.1', '4.OA.A.1'])), [
+        tested,
+      ]),
+    );
+
+    const narrowed = valueOf(setAssignmentStandards(tagged, ['4.OA.A.1']));
+
+    expect(narrowed.questions[0]?.standards).toEqual(['4.OA.A.1']);
+  });
+
+  it('gives questions saved before questions had standards an empty list', () => {
+    // As stored before questions had standards.
+    const saved = { ...question('q2', 4), standards: undefined } as unknown as Question;
+
+    const assignment = valueOf(createAssignment({ ...base, questions: [saved] }));
+
+    expect(assignment.questions[0]?.standards).toEqual([]);
+  });
+
+  it("adds a question's typed code to the assignment's standards too", () => {
+    const tested = valueOf(
+      createQuestion({
+        type: 'true_false',
+        id: 'q2' as QuestionId,
+        prompt: 'Sun?',
+        answer: true,
+        standards: ['4.L.1', 'PR.MAT.4'],
+      }),
+    );
+    const tagged = valueOf(setAssignmentStandards(assignment, ['4.L.1']));
+
+    expect(valueOf(replaceQuestions(tagged, [tested])).standards).toEqual(['4.L.1', 'PR.MAT.4']);
+  });
+
+  it(`refuses question codes that would take the assignment past ${String(maxAssignmentStandards)}`, () => {
+    const full = valueOf(
+      setAssignmentStandards(
+        assignment,
+        Array.from({ length: maxAssignmentStandards }, (_, i) => `C.${String(i)}`),
+      ),
+    );
+    const tested = valueOf(
+      createQuestion({
+        type: 'true_false',
+        id: 'q2' as QuestionId,
+        prompt: 'Sun?',
+        answer: true,
+        standards: ['NEW.1'],
+      }),
+    );
+
+    expect(errorOf(replaceQuestions(full, [tested]))).toEqual({
+      field: 'standards',
+      code: 'out_of_range',
+    });
+  });
+});
+
+describe('tagQuestions', () => {
+  const assignment = valueOf(
+    setAssignmentStandards(
+      valueOf(createAssignment({ ...base, questions: [question('q1', 4), question('q2', 6)] })),
+      ['4.L.1', '4.OA.A.1'],
+    ),
+  );
+
+  it('sets the standards of the questions named, keeping the others', () => {
+    const once = valueOf(tagQuestions(assignment, { q1: ['4.L.1'], q2: ['4.OA.A.1'] }));
+    const tagged = valueOf(tagQuestions(once, { q1: [' 4.OA.A.1 ', '4.L.1'] }));
+
+    expect(tagged.questions.map((q) => q.standards)).toEqual([['4.OA.A.1', '4.L.1'], ['4.OA.A.1']]);
+    expect(tagged.questions.map((q) => q.prompt)).toEqual(['Why?', 'Why?']);
+  });
+
+  it("adds a typed code to the assignment's standards", () => {
+    expect(valueOf(tagQuestions(assignment, { q2: ['PR.MAT.4'] })).standards).toEqual([
+      '4.L.1',
+      '4.OA.A.1',
+      'PR.MAT.4',
+    ]);
+  });
+
+  it('names the question whose codes break a rule, and refuses an unknown question', () => {
+    expect(errorOf(tagQuestions(assignment, { q2: ['A', 'B', 'C', 'D', 'E', 'F'] }))).toEqual({
+      field: 'questions.1.standards',
+      code: 'out_of_range',
+    });
+    expect(errorOf(tagQuestions(assignment, { q1: ['4 L'] }))).toEqual({
+      field: 'questions.0.standards',
+      code: 'invalid_format',
+    });
+    expect(errorOf(tagQuestions(assignment, { q9: ['4.L.1'] }))).toEqual({
+      field: 'questions',
+      code: 'not_allowed',
+    });
   });
 });

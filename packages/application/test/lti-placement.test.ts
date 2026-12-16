@@ -36,6 +36,7 @@ const question: Question = {
   answer: true,
   points: 2,
   instructions: null,
+  standards: [],
 };
 
 const assignment = (id: string): LtiPlacedItem => ({ kind: 'assignment', id: id as AssignmentId });

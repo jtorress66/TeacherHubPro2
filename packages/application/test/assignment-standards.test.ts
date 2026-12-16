@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { SchoolId, UserId } from '@thp/domain';
+import type { QuestionId, SchoolId, UserId } from '@thp/domain';
 import { aUser } from '@thp/testing';
-import { CreatePlan, GetAssignmentStandards, SetAssignmentStandards } from '../src/index.ts';
+import {
+  CreatePlan,
+  GetAssignmentStandards,
+  SaveQuestions,
+  SetAssignmentStandards,
+  TagQuestionStandards,
+} from '../src/index.ts';
 import { colleagueOf, gradedClass, valueOf } from './classroom.ts';
 import { makeWorld } from './world.ts';
 
@@ -93,6 +99,80 @@ describe('assignment standards', () => {
         actor: outsider,
         standards: [fractions],
       }),
+    ).toEqual({ ok: false, error: { code: 'not_found' } });
+  });
+});
+
+describe('standards per question', () => {
+  async function withQuestions() {
+    const tagged = await taggedSetup();
+    const { world, base } = tagged;
+    valueOf(await new SetAssignmentStandards(world).execute({ ...base, standards: [fractions] }));
+    valueOf(
+      await new SaveQuestions(world).execute({
+        ...base,
+        questions: [
+          { id: 'q1' as QuestionId, type: 'true_false', prompt: '1/2 = 2/4?', answer: true },
+          { id: 'q2' as QuestionId, type: 'true_false', prompt: '1/3 > 1/2?', answer: false },
+        ],
+      }),
+    );
+    return tagged;
+  }
+
+  it('tags each question with the standards it tests; a typed code joins the assignment', async () => {
+    const { world, base } = await withQuestions();
+
+    const saved = valueOf(
+      await new TagQuestionStandards(world).execute({
+        ...base,
+        tags: { q1: [fractions], q2: [fractions, 'MY.CODE.1'] },
+      }),
+    );
+
+    expect(saved.questions.map((q) => q.standards)).toEqual([
+      [fractions],
+      [fractions, 'MY.CODE.1'],
+    ]);
+    const found = await world.assignments.findById(saved.schoolId, saved.id);
+    expect(found?.standards).toEqual([fractions, 'MY.CODE.1']);
+    expect(found?.questions[1]?.standards).toEqual([fractions, 'MY.CODE.1']);
+  });
+
+  it('keeps the tags when the questions are saved again without changing them', async () => {
+    const { world, base } = await withQuestions();
+    const tagged = valueOf(
+      await new TagQuestionStandards(world).execute({ ...base, tags: { q1: [fractions] } }),
+    );
+
+    const again = valueOf(
+      await new SaveQuestions(world).execute({ ...base, questions: tagged.questions }),
+    );
+
+    expect(again.questions[0]?.standards).toEqual([fractions]);
+  });
+
+  it('names the question whose codes break a rule', async () => {
+    const { world, base } = await withQuestions();
+
+    expect(
+      await new TagQuestionStandards(world).execute({ ...base, tags: { q2: ['4 NF'] } }),
+    ).toEqual({ ok: false, error: { field: 'questions.1.standards', code: 'invalid_format' } });
+  });
+
+  it('refuses another teacher and another school', async () => {
+    const { world, setup, base } = await withQuestions();
+    const tags = { q1: [fractions] };
+
+    expect(
+      await new TagQuestionStandards(world).execute({
+        ...base,
+        actor: colleagueOf(setup.actor),
+        tags,
+      }),
+    ).toEqual({ ok: false, error: { code: 'forbidden' } });
+    expect(
+      await new TagQuestionStandards(world).execute({ ...base, actor: outsider, tags }),
     ).toEqual({ ok: false, error: { code: 'not_found' } });
   });
 });

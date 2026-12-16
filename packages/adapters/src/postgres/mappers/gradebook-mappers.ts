@@ -10,6 +10,7 @@ import {
   type GradeCategory,
   type GradeCategoryId,
   type GradeId,
+  questionStandards,
   type Question,
   type QuestionId,
   type ReportCardComment,
@@ -68,7 +69,10 @@ export const assignmentMapper: RowMapper<Assignment, AssignmentsTable> = {
     points: row.points,
     dueDate: row.due_date === null ? null : localDate(row.due_date, 'assignments.due_date'),
     instructions: row.instructions,
-    questions: readJson(row.questions) as readonly Question[],
+    questions: (readJson(row.questions) as readonly Question[]).map((question) => ({
+      ...question,
+      standards: questionStandards(question),
+    })),
     standards: readJson(row.standards) as readonly string[],
   }),
 };

@@ -3,7 +3,7 @@ import { parseLocalDate, type LocalDate } from '../shared/local-date.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 import { typedStandardCodes } from '../lesson-plans/plan-standards.ts';
-import type { Question } from './question.ts';
+import { maxQuestionStandards, questionStandards, type Question } from './question.ts';
 
 /** Points for an assignment without questions (as in the original app). */
 export const defaultAssignmentPoints = 100;
@@ -56,11 +56,19 @@ export function createAssignment(input: AssignmentInput): Result<Assignment, Val
     maxAssignmentInstructionsLength,
   );
   if (!instructions.ok) return instructions;
-  const questions = input.questions ?? [];
+  const questions = (input.questions ?? []).map((question) => ({
+    ...question,
+    standards: questionStandards(question),
+  }));
   if (new Set(questions.map((question) => question.id)).size !== questions.length) {
     return invalid('questions', 'duplicate');
   }
-  const standards = typedStandardCodes('standards', input.standards ?? [], maxAssignmentStandards);
+  // A code typed on a question is one the assignment tests too.
+  const standards = typedStandardCodes(
+    'standards',
+    [...(input.standards ?? []), ...questions.flatMap((question) => question.standards)],
+    maxAssignmentStandards,
+  );
   if (!standards.ok) return standards;
 
   return ok({
@@ -112,11 +120,54 @@ export const setInstructions = (
   instructions: string | null,
 ): Result<Assignment, ValidationError> => rebuild(assignment, { instructions });
 
-/** The standards the assignment tests; an empty list clears them. */
-export const setAssignmentStandards = (
+/**
+ * The standards the assignment tests; an empty list clears them. A code removed here is removed
+ * from the questions that tested it too.
+ */
+export function setAssignmentStandards(
   assignment: Assignment,
   standards: readonly string[],
-): Result<Assignment, ValidationError> => rebuild(assignment, { standards });
+): Result<Assignment, ValidationError> {
+  const chosen = typedStandardCodes('standards', standards, maxAssignmentStandards);
+  if (!chosen.ok) return chosen;
+  const kept = new Set(chosen.value);
+  const questions = assignment.questions.map((question) => ({
+    ...question,
+    standards: questionStandards(question).filter((code) => kept.has(code)),
+  }));
+  return rebuild(assignment, { standards: chosen.value, questions });
+}
+
+/**
+ * Sets the standards of the questions named (by question id), keeping the others. A typed code
+ * becomes one the assignment tests too. Tags change no answer or score, so they may change after
+ * students have handed in their work.
+ */
+export function tagQuestions(
+  assignment: Assignment,
+  tags: Readonly<Record<string, readonly string[]>>,
+): Result<Assignment, ValidationError> {
+  const ids = new Set(assignment.questions.map((question) => question.id));
+  if (Object.keys(tags).some((id) => !ids.has(id as Question['id']))) {
+    return invalid('questions', 'not_allowed');
+  }
+  const questions: Question[] = [];
+  for (const [index, question] of assignment.questions.entries()) {
+    const codes = tags[question.id];
+    if (codes === undefined) {
+      questions.push(question);
+      continue;
+    }
+    const checked = typedStandardCodes(
+      `questions.${String(index)}.standards`,
+      codes,
+      maxQuestionStandards,
+    );
+    if (!checked.ok) return checked;
+    questions.push({ ...question, standards: checked.value });
+  }
+  return rebuild(assignment, { questions });
+}
 
 /** The maximum score: the sum of question points, or `points` when there are no questions. */
 export function maxPoints(assignment: Pick<Assignment, 'points' | 'questions'>): number {

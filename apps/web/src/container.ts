@@ -219,6 +219,7 @@ import {
   RequestPasswordReset,
   SetPassword,
   SetAssignmentStandards,
+  TagQuestionStandards,
   ConfirmEmail,
   ResendEmailConfirmation,
   SuspendUser,
@@ -646,6 +647,7 @@ export interface AppContainer {
   readonly getAssignmentOverview: GetAssignmentOverview;
   readonly getAssignmentStandards: GetAssignmentStandards;
   readonly setAssignmentStandards: SetAssignmentStandards;
+  readonly tagQuestionStandards: TagQuestionStandards;
   readonly getStandardsCoverage: GetStandardsCoverage;
   readonly getSchoolStandardsCoverage: GetSchoolStandardsCoverage;
   readonly requestAiGrading: RequestAiGrading;
@@ -1314,6 +1316,7 @@ export function createAppContainer(
     getAssignmentOverview: new GetAssignmentOverview(deps),
     getAssignmentStandards: new GetAssignmentStandards(deps),
     setAssignmentStandards: new SetAssignmentStandards(deps),
+    tagQuestionStandards: new TagQuestionStandards(deps),
     getStandardsCoverage: new GetStandardsCoverage(deps),
     getSchoolStandardsCoverage: new GetSchoolStandardsCoverage(deps),
     requestAiGrading: new RequestAiGrading(deps),

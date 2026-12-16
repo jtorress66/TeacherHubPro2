@@ -139,6 +139,17 @@ export const ptAppB = {
     assignmentSaved: 'Padrões salvos.',
     assignmentTooLong: 'Um código pode ter no máximo 40 caracteres.',
     assignmentTooMany: 'Uma tarefa pode avaliar no máximo 12 padrões.',
+    questionTagsTitle: 'Padrões de cada pergunta',
+    questionTagsHint:
+      'Marque os padrões que cada pergunta avalia, até 5 por pergunta. Um código digitado também é adicionado aos padrões da tarefa. Você pode mudá-los mesmo depois que os alunos entregarem o trabalho.',
+    questionTagsNoStandards:
+      'Esta tarefa ainda não tem padrões. Adicione-os na página da tarefa ou digite um código para uma pergunta abaixo.',
+    questionTagsTyped: 'Outro código para a pergunta {number}',
+    questionTagsSave: 'Salvar padrões',
+    questionTagsSaved: 'Padrões salvos.',
+    questionTagsTooMany:
+      'Uma pergunta pode avaliar no máximo 5 padrões, e uma tarefa no máximo 12.',
+    questionTagsInvalid: 'Um código não pode ter espaços nem mais de 40 caracteres.',
     source_typed: 'Código próprio',
     title: 'Códigos US Common Core',
     intro:

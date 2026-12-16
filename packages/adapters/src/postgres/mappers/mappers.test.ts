@@ -11,6 +11,7 @@ import {
   type GradeCategoryId,
   type GradeId,
   type PlanFolderId,
+  type Question,
   type QuestionId,
   type SemesterId,
   type StudentId,
@@ -191,6 +192,26 @@ describe('row mappers round-trip every entity unchanged', () => {
         stored(assignmentMapper.toRow(assignment), ['questions', 'standards']),
       ),
     ).toEqual(assignment);
+  });
+
+  it('reads questions saved before questions had standards with none', () => {
+    // As stored before questions had standards.
+    const saved = {
+      ...unwrap(
+        createQuestion({
+          type: 'true_false',
+          id: 'q1' as QuestionId,
+          prompt: 'Sun?',
+          answer: true,
+        }),
+      ),
+      standards: undefined,
+    } as unknown as Question;
+    const row = { ...assignmentMapper.toRow(anAssignment()), questions: JSON.stringify([saved]) };
+
+    expect(assignmentMapper.fromRow(stored(row, ['questions', 'standards'])).questions).toEqual([
+      { ...saved, standards: [] },
+    ]);
   });
 
   it('report card comment', () => {

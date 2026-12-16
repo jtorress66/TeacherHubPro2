@@ -90,6 +90,7 @@ const quiz: ExtractedTest = {
       prompt: 'The war began in 1861.',
       points: 1,
       instructions: null,
+      standards: [],
       answer: true,
     },
   ],

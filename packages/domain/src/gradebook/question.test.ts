@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { type QuestionId } from '../shared/ids.ts';
 import { errorOf, valueOf } from '../test-support.ts';
-import { createQuestion, questionTypes } from './question.ts';
+import { createQuestion, questionStandards, questionTypes, type Question } from './question.ts';
 
 const id = 'q1' as QuestionId;
 
@@ -28,7 +28,41 @@ describe('createQuestion', () => {
       prompt: 'The sun is a star',
       points: 10,
       instructions: null,
+      standards: [],
       answer: true,
+    });
+  });
+
+  it('reads no standards on a question saved before questions had them', () => {
+    // As stored before questions had standards.
+    const saved = {
+      ...valueOf(
+        createQuestion({
+          type: 'true_false',
+          id,
+          prompt: 'Sun?',
+          answer: true,
+          standards: ['4.L.1'],
+        }),
+      ),
+      standards: undefined,
+    } as unknown as Question;
+
+    expect(questionStandards(saved)).toEqual([]);
+  });
+
+  it('keeps the standards a question tests, trimmed and once each, up to five', () => {
+    const tagged = (standards: readonly string[]) =>
+      createQuestion({ type: 'true_false', id, prompt: 'Sun?', answer: true, standards });
+
+    expect(valueOf(tagged([' 4.OA.A.1 ', '4.L.1', '4.OA.A.1', ''])).standards).toEqual([
+      '4.OA.A.1',
+      '4.L.1',
+    ]);
+    expect(errorOf(tagged(['4 OA']))).toEqual({ field: 'standards', code: 'invalid_format' });
+    expect(errorOf(tagged(['A', 'B', 'C', 'D', 'E', 'F']))).toEqual({
+      field: 'standards',
+      code: 'out_of_range',
     });
   });
 
