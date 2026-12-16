@@ -134,6 +134,24 @@ export const frAppA = {
     grading_action: 'Carnet de notes',
     planning_action: 'Planifier des cours',
   },
+  skills: {
+    heading: 'Compétences',
+    intro:
+      'Les niveaux viennent uniquement des notes que vous avez confirmées. Les devoirs les plus récents totalisant au moins {count} questions décident chaque niveau : 80 % ou plus est acquis, 70–79 % demande de l’entraînement, moins de 70 % demande un nouvel enseignement. Les jeux apparaissent comme entraînement et ne changent jamais un niveau.',
+    empty:
+      'Aucun standard sur les devoirs ou les jeux de cette classe pour l’instant. Ajoutez des standards à un devoir pour voir les niveaux ici.',
+    standard: 'Standard',
+    level: 'Niveau',
+    evidence: 'Preuves',
+    level_demonstrated: 'Acquis',
+    level_practice: 'À entraîner',
+    level_reteach: 'À réenseigner',
+    level_not_enough: 'Pas encore assez de preuves',
+    graded: 'Questions notées : {questions} · devoirs : {assignments}',
+    noGraded: 'Aucune note confirmée pour l’instant',
+    practice:
+      'Entraînement dans les jeux ({games}) : {percent} % de bonnes réponses sur {answered}',
+  },
   student360: {
     back: 'Retour à la classe',
     edit: 'Modifier les informations',

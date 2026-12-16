@@ -6,6 +6,7 @@ import { createTranslator, type Locale } from '@thp/i18n';
 import { ContactsForm } from '../../../../../../../components/contacts-form.tsx';
 import { JobProgress } from '../../../../../../../components/job-progress.tsx';
 import { AddNoteForm, InsightForm } from '../../../../../../../components/student360-forms.tsx';
+import { StudentSkills } from '../../../../../../../components/student-skills.tsx';
 import { getAppContainer } from '../../../../../../../container.ts';
 import { formatRate } from '../../../../../../../server/attendance-display.ts';
 import { formatPercent } from '../../../../../../../server/gradebook-display.ts';
@@ -58,7 +59,7 @@ export default async function Student360Page(props: Props) {
   const t = createTranslator(locale);
   const { classId, studentId } = await props.params;
   const { job } = await props.searchParams;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const view = await getAppContainer().getStudent360.execute({
     actor: user,
     classId: classId as ClassId,
@@ -71,6 +72,13 @@ export default async function Student360Page(props: Props) {
   const path = `/${locale}/app/classes/${classId}/students/${studentId}`;
   const ids = { locale, classId, studentId };
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const skills = school.preview
+    ? await getAppContainer().getStudentSkills.execute({
+        actor: user,
+        classId: cls.id,
+        studentId: student.id,
+      })
+    : null;
   const contacts = await getAppContainer().getStudentContacts.execute({
     actor: user,
     studentId: student.id,
@@ -106,6 +114,10 @@ export default async function Student360Page(props: Props) {
           <dd data-testid="student-missing">{stats.missing}</dd>
         </div>
       </dl>
+
+      {skills?.ok === true ? (
+        <StudentSkills locale={locale} classId={cls.id} skills={skills.value} />
+      ) : null}
 
       {contacts.ok ? (
         <section id="contacts" className="card stack" aria-labelledby="contacts-heading">

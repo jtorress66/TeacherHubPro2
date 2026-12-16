@@ -132,6 +132,22 @@ export const zhAppA = {
     grading_action: '成绩册',
     planning_action: '规划课程',
   },
+  skills: {
+    heading: '技能',
+    intro:
+      '等级只来自您确认过的成绩。由最近的作业（合计至少 {count} 道题）决定每个等级：80% 及以上为已掌握，70–79% 需要练习，低于 70% 需要重新教学。游戏只作为练习显示，从不改变等级。',
+    empty: '这个班的作业和游戏还没有标准。给作业添加标准后，这里会显示等级。',
+    standard: '标准',
+    level: '等级',
+    evidence: '依据',
+    level_demonstrated: '已掌握',
+    level_practice: '需要练习',
+    level_reteach: '需要重新教学',
+    level_not_enough: '依据还不够',
+    graded: '已评分题目：{questions} · 作业：{assignments}',
+    noGraded: '还没有已确认的成绩',
+    practice: '游戏练习（{games}）：{answered} 个回答中答对 {percent}%',
+  },
   student360: {
     back: '返回班级',
     edit: '编辑详细信息',

@@ -134,6 +134,23 @@ export const ptAppA = {
     grading_action: 'Diário de notas',
     planning_action: 'Planejar aulas',
   },
+  skills: {
+    heading: 'Habilidades',
+    intro:
+      'Os níveis vêm apenas das notas que você confirmou. As tarefas mais recentes que somam pelo menos {count} perguntas decidem cada nível: 80% ou mais é demonstrado, 70–79% precisa de prática, menos de 70% precisa ser reensinado. Os jogos aparecem como prática e nunca mudam um nível.',
+    empty:
+      'Ainda não há padrões nas tarefas nem nos jogos desta turma. Adicione padrões a uma tarefa para ver os níveis aqui.',
+    standard: 'Padrão',
+    level: 'Nível',
+    evidence: 'Evidências',
+    level_demonstrated: 'Demonstrado',
+    level_practice: 'Precisa de prática',
+    level_reteach: 'Precisa ser reensinado',
+    level_not_enough: 'Ainda não há evidências suficientes',
+    graded: 'Perguntas corrigidas: {questions} · tarefas: {assignments}',
+    noGraded: 'Ainda não há notas confirmadas',
+    practice: 'Prática em jogos ({games}): {percent}% de acertos em {answered} respostas',
+  },
   student360: {
     back: 'Voltar para a turma',
     edit: 'Editar dados',

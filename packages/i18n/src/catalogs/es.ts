@@ -171,6 +171,23 @@ export const es: Messages = {
     grading_action: 'Calificaciones',
     planning_action: 'Planificar',
   },
+  skills: {
+    heading: 'Destrezas',
+    intro:
+      'Los niveles salen solo de las notas que usted confirmó. Las asignaciones más recientes que suman al menos {count} preguntas deciden cada nivel: 80 % o más es dominado, 70–79 % necesita práctica, menos de 70 % necesita volver a enseñarse. Los juegos se muestran como práctica y nunca cambian un nivel.',
+    empty:
+      'Aún no hay estándares en las asignaciones ni en los juegos de esta clase. Añada estándares a una asignación para ver niveles aquí.',
+    standard: 'Estándar',
+    level: 'Nivel',
+    evidence: 'Evidencia',
+    level_demonstrated: 'Dominado',
+    level_practice: 'Necesita práctica',
+    level_reteach: 'Necesita volver a enseñarse',
+    level_not_enough: 'Aún no hay suficiente evidencia',
+    graded: 'Preguntas calificadas: {questions} · asignaciones: {assignments}',
+    noGraded: 'Aún no hay notas confirmadas',
+    practice: 'Práctica en juegos ({games}): {percent} % de aciertos en {answered} respuestas',
+  },
   student360: {
     back: 'Volver a la clase',
     edit: 'Editar datos',
