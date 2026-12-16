@@ -1,6 +1,7 @@
 import type { QuestionId } from '../shared/ids.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
+import { typedStandardCodes } from '../lesson-plans/plan-standards.ts';
 
 export const questionTypes = [
   'multiple_choice',
@@ -17,6 +18,8 @@ export type QuestionType = (typeof questionTypes)[number];
 export const defaultQuestionPoints = 10;
 /** The longest an essay question's rubric may be. */
 export const maxEssayRubricLength = 2000;
+/** The most standards one question may test. */
+export const maxQuestionStandards = 5;
 
 export interface MatchingPair {
   readonly left: string;
@@ -47,6 +50,8 @@ interface Common {
   readonly prompt: string;
   readonly points: number;
   readonly instructions: string | null;
+  /** The standards this question tests (codes from its assignment); empty when untagged. */
+  readonly standards: readonly string[];
 }
 
 interface CommonInput {
@@ -54,6 +59,7 @@ interface CommonInput {
   readonly prompt: string;
   readonly points?: number;
   readonly instructions?: string | null;
+  readonly standards?: readonly string[];
 }
 
 export type Question = {
@@ -117,6 +123,12 @@ function validateBody<T extends QuestionType>(
   return (bodyRules[type] as BodyRule<T>)(input);
 }
 
+/** The codes a question tests; a question saved before questions had standards has none. */
+export const questionStandards = (question: {
+  readonly id: QuestionId;
+  readonly standards?: readonly string[];
+}): readonly string[] => question.standards ?? [];
+
 export function createQuestion(input: QuestionInput): Result<Question, ValidationError> {
   const prompt = requiredText('prompt', input.prompt, 2000);
   if (!prompt.ok) return prompt;
@@ -124,6 +136,8 @@ export function createQuestion(input: QuestionInput): Result<Question, Validatio
   if (!(points > 0) || !Number.isFinite(points)) return invalid('points', 'out_of_range');
   const instructions = optionalText('instructions', input.instructions, 2000);
   if (!instructions.ok) return instructions;
+  const standards = typedStandardCodes('standards', input.standards ?? [], maxQuestionStandards);
+  if (!standards.ok) return standards;
   const body = validateBody(input.type, input);
   if (!body.ok) return body;
 
@@ -133,6 +147,7 @@ export function createQuestion(input: QuestionInput): Result<Question, Validatio
     prompt: prompt.value,
     points,
     instructions: instructions.value,
+    standards: standards.value,
     ...body.value,
   } as Question);
 }

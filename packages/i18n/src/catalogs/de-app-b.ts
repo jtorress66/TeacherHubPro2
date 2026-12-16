@@ -142,6 +142,17 @@ export const deAppB = {
     assignmentSaved: 'Standards gespeichert.',
     assignmentTooLong: 'Ein Code darf höchstens 40 Zeichen lang sein.',
     assignmentTooMany: 'Eine Aufgabe kann höchstens 12 Standards prüfen.',
+    questionTagsTitle: 'Standards pro Frage',
+    questionTagsHint:
+      'Kreuzen Sie die Standards an, die jede Frage prüft, bis zu 5 pro Frage. Ein eingegebener Code wird auch zu den Standards der Aufgabe hinzugefügt. Sie können sie auch ändern, nachdem Schüler ihre Arbeit abgegeben haben.',
+    questionTagsNoStandards:
+      'Diese Aufgabe hat noch keine Standards. Fügen Sie sie auf der Seite der Aufgabe hinzu oder geben Sie unten einen Code für eine Frage ein.',
+    questionTagsTyped: 'Weiterer Code für Frage {number}',
+    questionTagsSave: 'Standards speichern',
+    questionTagsSaved: 'Standards gespeichert.',
+    questionTagsTooMany: 'Eine Frage kann höchstens 5 Standards prüfen, eine Aufgabe höchstens 12.',
+    questionTagsInvalid:
+      'Ein Code darf keine Leerzeichen enthalten und nicht länger als 40 Zeichen sein.',
     source_typed: 'Eigener Code',
     title: 'US-Common-Core-Codes',
     intro:

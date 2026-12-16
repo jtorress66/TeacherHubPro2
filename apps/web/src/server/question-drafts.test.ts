@@ -25,6 +25,7 @@ describe('question drafts', () => {
         prompt: 'True?',
         answer: false,
         instructions: 'Read',
+        standards: ['4.L.1', 'MY.CODE.1'],
       }),
       question({
         id: 'q3' as QuestionId,

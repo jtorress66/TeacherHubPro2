@@ -128,6 +128,15 @@ export const zhAppB = {
     assignmentSaved: '标准已保存。',
     assignmentTooLong: '代码最多 40 个字符。',
     assignmentTooMany: '一项作业最多考查 12 个标准。',
+    questionTagsTitle: '每道题的标准',
+    questionTagsHint:
+      '勾选每道题考查的标准，每题最多 5 个。您输入的代码也会添加到作业的标准中。即使学生已交作业，您也可以更改。',
+    questionTagsNoStandards: '这项作业还没有标准。请在作业页面添加，或在下方为某道题输入代码。',
+    questionTagsTyped: '第 {number} 题的其他代码',
+    questionTagsSave: '保存标准',
+    questionTagsSaved: '标准已保存。',
+    questionTagsTooMany: '一道题最多考查 5 个标准，一项作业最多 12 个。',
+    questionTagsInvalid: '代码不能包含空格，也不能超过 40 个字符。',
     source_typed: '自定义代码',
     title: 'US Common Core 代码',
     intro:

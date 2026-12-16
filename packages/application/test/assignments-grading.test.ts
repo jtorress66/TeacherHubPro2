@@ -45,6 +45,7 @@ import {
   ShareAssignment,
   StartClassroomConnect,
   SubmitAnswers,
+  TagQuestionStandards,
   UploadAttachment,
 } from '../src/index.ts';
 import { colleagueOf, gradedClass, valueOf } from './classroom.ts';
@@ -150,6 +151,25 @@ describe('Question builder', () => {
     });
   });
 
+  it('still tags questions with standards once students have submitted', async () => {
+    const world = makeWorld();
+    const setup = await classWithQuiz(world);
+    const token = await link(world, setup);
+    valueOf(
+      await new SubmitAnswers(world).execute({
+        token,
+        assignmentId: setup.assignment.id,
+        answers: { q1: '0' },
+      }),
+    );
+
+    const tagged = valueOf(
+      await new TagQuestionStandards(world).execute({ ...setup.base, tags: { q1: ['5-ESS1-1'] } }),
+    );
+
+    expect(tagged.questions[0]?.standards).toEqual(['5-ESS1-1']);
+  });
+
   it('refuses another school and a teacher who does not manage the class', async () => {
     const world = makeWorld();
     const { base, actor } = await classWithQuiz(world);
@@ -238,6 +258,7 @@ describe('PDF → online test', () => {
         prompt: 'Sun is a star',
         points: 2,
         instructions: null,
+        standards: [],
         answer: true,
       },
     ],

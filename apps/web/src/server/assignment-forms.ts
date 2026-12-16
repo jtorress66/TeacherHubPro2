@@ -1,15 +1,19 @@
 import { z } from 'zod';
-import type { QuestionInput } from '@thp/domain';
+import type { QuestionId, QuestionInput } from '@thp/domain';
 import type { Locale } from '@thp/i18n';
 
 // Form shapes for the question builder and the student answer form. Only the shape is read
 // here: the domain checks the values.
 
 const common = {
-  id: z.string().min(1),
+  id: z
+    .string()
+    .min(1)
+    .transform((id) => id as QuestionId),
   prompt: z.string(),
   points: z.number().optional(),
   instructions: z.string().nullish(),
+  standards: z.array(z.string()).default([]),
 };
 
 const questionShape = z.discriminatedUnion('type', [

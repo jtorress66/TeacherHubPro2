@@ -28,7 +28,7 @@ const assignmentWith = (
   questions,
 });
 
-const common = { id: 'q1' as QuestionId, points: 5, instructions: null };
+const common = { id: 'q1' as QuestionId, points: 5, instructions: null, standards: [] };
 
 describe('toFormsQuiz', () => {
   it('keeps the title and general instructions', () => {

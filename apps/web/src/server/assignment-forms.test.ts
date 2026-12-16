@@ -19,7 +19,14 @@ describe('parseQuestionsJson', () => {
         points: 4,
         extra: 1,
       },
-      { id: 'q2', type: 'true_false', prompt: 'True?', answer: false, instructions: 'Read' },
+      {
+        id: 'q2',
+        type: 'true_false',
+        prompt: 'True?',
+        answer: false,
+        instructions: 'Read',
+        standards: ['4.L.1'],
+      },
       { id: 'q3', type: 'fill_blank', prompt: 'The ___', acceptedAnswers: ['sun'] },
       { id: 'q4', type: 'short_answer', prompt: 'Why?', modelAnswer: null },
       { id: 'q5', type: 'matching', prompt: 'Match', pairs: [{ left: 'a', right: 'b' }] },
@@ -41,8 +48,13 @@ describe('parseQuestionsJson', () => {
       options: ['a', 'b'],
       correctOption: 1,
       points: 4,
+      standards: [],
     });
-    expect(questions?.[1]).toMatchObject({ answer: false, instructions: 'Read' });
+    expect(questions?.[1]).toMatchObject({
+      answer: false,
+      instructions: 'Read',
+      standards: ['4.L.1'],
+    });
   });
 
   it('returns null for anything that is not a list of questions', () => {

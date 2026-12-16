@@ -139,6 +139,17 @@ export const itAppB = {
     assignmentSaved: 'Standard salvati.',
     assignmentTooLong: 'Un codice può avere al massimo 40 caratteri.',
     assignmentTooMany: 'Un compito può valutare al massimo 12 standard.',
+    questionTagsTitle: 'Standard di ogni domanda',
+    questionTagsHint:
+      'Spunta gli standard valutati da ogni domanda, fino a 5 per domanda. Un codice digitato viene aggiunto anche agli standard del compito. Puoi cambiarli anche dopo che gli studenti hanno consegnato il lavoro.',
+    questionTagsNoStandards:
+      'Questo compito non ha ancora standard. Aggiungili nella pagina del compito o digita un codice per una domanda qui sotto.',
+    questionTagsTyped: 'Altro codice per la domanda {number}',
+    questionTagsSave: 'Salva gli standard',
+    questionTagsSaved: 'Standard salvati.',
+    questionTagsTooMany:
+      'Una domanda può valutare al massimo 5 standard, e un compito al massimo 12.',
+    questionTagsInvalid: 'Un codice non può contenere spazi né superare i 40 caratteri.',
     source_typed: 'Codice proprio',
     title: 'Codici US Common Core',
     intro:

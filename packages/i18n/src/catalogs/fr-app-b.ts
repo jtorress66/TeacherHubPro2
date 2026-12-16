@@ -141,6 +141,17 @@ export const frAppB = {
     assignmentSaved: 'Standards enregistrés.',
     assignmentTooLong: 'Un code peut compter au maximum 40 caractères.',
     assignmentTooMany: 'Un devoir peut évaluer au maximum 12 standards.',
+    questionTagsTitle: 'Standards de chaque question',
+    questionTagsHint:
+      'Cochez les standards évalués par chaque question, jusqu’à 5 par question. Un code que vous tapez est aussi ajouté aux standards du devoir. Vous pouvez les modifier même après la remise des travaux des élèves.',
+    questionTagsNoStandards:
+      'Ce devoir n’a pas encore de standards. Ajoutez-les sur la page du devoir, ou tapez un code pour une question ci-dessous.',
+    questionTagsTyped: 'Autre code pour la question {number}',
+    questionTagsSave: 'Enregistrer les standards',
+    questionTagsSaved: 'Standards enregistrés.',
+    questionTagsTooMany:
+      'Une question peut évaluer au maximum 5 standards, et un devoir au maximum 12.',
+    questionTagsInvalid: 'Un code ne peut pas contenir d’espaces ni dépasser 40 caractères.',
     source_typed: 'Votre propre code',
     title: 'Codes US Common Core',
     intro:

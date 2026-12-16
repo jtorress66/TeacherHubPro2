@@ -1501,6 +1501,17 @@ export const es: Messages = {
     assignmentSaved: 'Estándares guardados.',
     assignmentTooLong: 'Un código puede tener como máximo 40 caracteres.',
     assignmentTooMany: 'Una asignación puede evaluar como máximo 12 estándares.',
+    questionTagsTitle: 'Estándares de cada pregunta',
+    questionTagsHint:
+      'Marque los estándares que evalúa cada pregunta, hasta 5 por pregunta. Un código que escriba también se añade a los estándares de la asignación. Puede cambiarlos incluso después de que los estudiantes entreguen su trabajo.',
+    questionTagsNoStandards:
+      'Esta asignación aún no tiene estándares. Añádalos en la página de la asignación o escriba un código para una pregunta abajo.',
+    questionTagsTyped: 'Otro código para la pregunta {number}',
+    questionTagsSave: 'Guardar estándares',
+    questionTagsSaved: 'Estándares guardados.',
+    questionTagsTooMany:
+      'Una pregunta puede evaluar como máximo 5 estándares, y una asignación como máximo 12.',
+    questionTagsInvalid: 'Un código no puede tener espacios ni más de 40 caracteres.',
     source_typed: 'Código propio',
     title: 'Códigos US Common Core',
     intro:

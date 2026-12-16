@@ -10,6 +10,8 @@ import {
   ShareToClassroomForm,
 } from '../../../../../../../../components/assignment-tools.tsx';
 import { QuestionBuilder } from '../../../../../../../../components/question-builder.tsx';
+import { QuestionStandards } from '../../../../../../../../components/question-standards.tsx';
+import { questionTagsProblem } from '../../../../../../../../server/assignment-standards-form.ts';
 import { getAppContainer } from '../../../../../../../../container.ts';
 import { deleteAttachmentAction } from '../../../../../../../_lib/assignment-actions.ts';
 import { requireUser } from '../../../../../../../_lib/auth.ts';
@@ -18,7 +20,7 @@ import { TrialAiNotice } from '../../../../../../../../components/trial-ai-notic
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; classId: string; assignmentId: string }>;
-  readonly searchParams: Promise<{ saved?: string }>;
+  readonly searchParams: Promise<{ saved?: string; tags?: string; tagsError?: string }>;
 };
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
@@ -31,8 +33,9 @@ export default async function AssignmentQuestionsPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { classId, assignmentId } = await props.params;
-  const imported = (await props.searchParams).saved === '1';
-  const { user } = await requireUser(locale);
+  const query = await props.searchParams;
+  const imported = query.saved === '1';
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const ref = {
     actor: user,
@@ -54,6 +57,11 @@ export default async function AssignmentQuestionsPage(props: Props) {
   const made = quiz.ok ? quiz.value : null;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
   const locked = rows.some((row) => row.submission !== null);
+  // TeacherHubPro 2.0 preview: standards per question, for pilot schools only.
+  const tagged =
+    school.preview && assignment.questions.length > 0
+      ? await app.getAssignmentStandards.execute(ref)
+      : null;
   const base = `/${locale}/app/classes/${classId}/assignments/${assignmentId}`;
   const ids = { locale, classId, assignmentId };
 
@@ -86,6 +94,18 @@ export default async function AssignmentQuestionsPage(props: Props) {
         locked={locked}
         rubrics={rubrics}
       />
+
+      {tagged?.ok === true ? (
+        <QuestionStandards
+          locale={locale}
+          classId={classId}
+          assignmentId={assignmentId}
+          questions={assignment.questions}
+          standards={tagged.value.standards}
+          saved={query.tags === 'saved'}
+          problem={questionTagsProblem(query.tagsError)}
+        />
+      ) : null}
 
       {locked ? null : (
         <section className="card stack" aria-labelledby="pdf-import-heading">

@@ -1483,6 +1483,16 @@ export const en = {
     assignmentSaved: 'Standards saved.',
     assignmentTooLong: 'A code can be at most 40 characters long.',
     assignmentTooMany: 'An assignment can test at most 12 standards.',
+    questionTagsTitle: 'Standards for each question',
+    questionTagsHint:
+      "Tick the standards each question tests, up to 5 per question. A code you type is added to the assignment's standards too. You can change these even after students hand in their work.",
+    questionTagsNoStandards:
+      'This assignment has no standards yet. Add them on the assignment page, or type a code for a question below.',
+    questionTagsTyped: 'Another code for question {number}',
+    questionTagsSave: 'Save standards',
+    questionTagsSaved: 'Standards saved.',
+    questionTagsTooMany: 'A question can test at most 5 standards, and an assignment at most 12.',
+    questionTagsInvalid: "A code can't contain spaces or be longer than 40 characters.",
     source_typed: 'Your own code',
     title: 'US Common Core codes',
     intro:

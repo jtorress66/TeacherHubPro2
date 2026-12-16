@@ -3,6 +3,8 @@ import {
   ok,
   planStandardCodes,
   setAssignmentStandards,
+  tagQuestions,
+  type Assignment,
   type Result,
   type StandardInfo,
   type User,
@@ -58,6 +60,28 @@ export class SetAssignmentStandards {
     if (!tagged.ok) return tagged;
     await this.deps.assignments.save(tagged.value);
     return ok(true);
+  }
+}
+
+/**
+ * Tags each question with the standards it tests (by question id); a typed code joins the
+ * assignment's standards. Tags change no answer or score, so they may change after students
+ * have handed in their work.
+ */
+export class TagQuestionStandards {
+  constructor(private readonly deps: Omit<AssignmentStandardsDeps, 'lessonPlans'>) {}
+
+  async execute(
+    input: AssignmentInput & { readonly tags: Readonly<Record<string, readonly string[]>> },
+  ): Promise<Result<Assignment, UseCaseError>> {
+    const cls = await findEditableClass(this.deps.classes, input.actor, input.classId);
+    if (!cls.ok) return cls;
+    const found = await findClassAssignment(this.deps.assignments, cls.value, input.assignmentId);
+    if (!found.ok) return found;
+    const tagged = tagQuestions(found.value, input.tags);
+    if (!tagged.ok) return tagged;
+    await this.deps.assignments.save(tagged.value);
+    return tagged;
   }
 }
 

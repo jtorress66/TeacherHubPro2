@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { nextStandards, standardsProblem } from './assignment-standards-form.ts';
+import {
+  nextStandards,
+  questionTags,
+  questionTagsProblem,
+  standardsProblem,
+} from './assignment-standards-form.ts';
 
 const form = (entries: [string, string][]) => {
   const data = new FormData();
@@ -39,5 +44,33 @@ describe('standardsProblem', () => {
     expect(standardsProblem('out_of_range')).toBe('tooMany');
     expect(standardsProblem('whatever')).toBeNull();
     expect(standardsProblem(undefined)).toBeNull();
+  });
+});
+
+describe('questionTags', () => {
+  it('reads the ticked and typed codes of every question on the form, none when cleared', () => {
+    const data = form([
+      ['question', 'q1'],
+      ['question', 'q2'],
+      ['tag.q1', '4.N.1.1'],
+      ['tag.q1', '4.N.1.2'],
+      ['typed.q1', ' MY.1, MY.2 '],
+      ['typed.q2', ''],
+    ]);
+
+    expect(questionTags(data)).toEqual({
+      q1: ['4.N.1.1', '4.N.1.2', 'MY.1', 'MY.2'],
+      q2: [],
+    });
+  });
+});
+
+describe('questionTagsProblem', () => {
+  it('names too many codes, a malformed code, and nothing else', () => {
+    expect(questionTagsProblem('out_of_range')).toBe('tooMany');
+    expect(questionTagsProblem('invalid_format')).toBe('invalid');
+    expect(questionTagsProblem('too_long')).toBe('invalid');
+    expect(questionTagsProblem('forbidden')).toBeNull();
+    expect(questionTagsProblem(undefined)).toBeNull();
   });
 });
