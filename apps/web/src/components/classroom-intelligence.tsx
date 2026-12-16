@@ -1,0 +1,58 @@
+import Link from 'next/link';
+import type { ClassIntelligence } from '@thp/application';
+import { createTranslator, type Locale } from '@thp/i18n';
+import { SkillBar, SkillBarLegend } from './skill-bar.tsx';
+
+/**
+ * TeacherHubPro 2.0, on the Command Center: for each of the teacher's classes, the standards
+ * needing attention first, as coloured bars, with a link to the class's groups.
+ */
+export function ClassroomIntelligence(props: {
+  readonly locale: Locale;
+  readonly classes: readonly ClassIntelligence[];
+}) {
+  const { locale } = props;
+  const t = createTranslator(locale);
+  return (
+    <section
+      id="classroom-intelligence"
+      className="card stack"
+      aria-labelledby="classroom-intelligence-heading"
+    >
+      <h2 id="classroom-intelligence-heading">{t('skills.intelligenceTitle')}</h2>
+      <p className="hint">{t('skills.intelligenceIntro')}</p>
+      <SkillBarLegend locale={locale} />
+      {props.classes.map(({ cls, skills }) => (
+        <section key={cls.id} className="stack" aria-label={cls.name}>
+          <h3>
+            {cls.name}{' '}
+            <Link className="hint" href={`/${locale}/app/classes/${cls.id}/skills`}>
+              {t('skills.seeAll')}
+            </Link>
+          </h3>
+          {skills.length === 0 ? (
+            <p className="muted">{t('skills.classEmpty')}</p>
+          ) : (
+            <ul className="skill-list" aria-label={t('skills.attentionFor', { name: cls.name })}>
+              {skills.map((skill) => (
+                <li
+                  key={skill.standard.code}
+                  className="skill-standard"
+                  data-testid="skill-summary"
+                >
+                  <span>
+                    <span className="standard-code">{skill.standard.code}</span>
+                    {skill.standard.description === null ? null : (
+                      <span className="muted"> · {skill.standard.description}</span>
+                    )}
+                  </span>
+                  <SkillBar locale={locale} skill={skill} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+    </section>
+  );
+}

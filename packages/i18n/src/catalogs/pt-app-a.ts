@@ -135,6 +135,22 @@ export const ptAppA = {
     planning_action: 'Planejar aulas',
   },
   skills: {
+    barCount: '{level}: {count}',
+    legend: 'O que as cores significam',
+    group_reteach: 'Apoio direcionado (reensinar)',
+    group_practice: 'Reforço (precisa de prática)',
+    group_demonstrated: 'Enriquecimento (demonstrado)',
+    group_not_enough: 'Ainda não há evidências suficientes',
+    intelligenceTitle: 'Inteligência da sala de aula',
+    intelligenceIntro:
+      'Como cada turma está nos padrões que mais precisam de atenção, com base nas notas que você confirmou. Sem IA: regras fixas, as mesmas da página de cada aluno.',
+    seeAll: 'Ver todas as habilidades →',
+    classEmpty: 'Nenhum aluno tem ainda trabalho confirmado suficiente em um padrão.',
+    attentionFor: 'Padrões que precisam de atenção em {name}',
+    classTitle: 'Habilidades: {name}',
+    basedOn: 'Com base em {questions} perguntas confirmadas em {assignments} tarefas',
+    groupEmpty: 'Ninguém',
+    open: 'Habilidades',
     heading: 'Habilidades',
     intro:
       'Os níveis vêm apenas das notas que você confirmou. As tarefas mais recentes que somam pelo menos {count} perguntas decidem cada nível: 80% ou mais é demonstrado, 70–79% precisa de prática, menos de 70% precisa ser reensinado. Os jogos aparecem como prática e nunca mudam um nível.',

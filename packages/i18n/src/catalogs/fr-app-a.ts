@@ -135,6 +135,22 @@ export const frAppA = {
     planning_action: 'Planifier des cours',
   },
   skills: {
+    barCount: '{level} : {count}',
+    legend: 'Ce que signifient les couleurs',
+    group_reteach: 'Soutien ciblé (à réenseigner)',
+    group_practice: 'Renforcement (à entraîner)',
+    group_demonstrated: 'Approfondissement (acquis)',
+    group_not_enough: 'Pas encore assez de preuves',
+    intelligenceTitle: 'Intelligence de classe',
+    intelligenceIntro:
+      'Où en est chaque classe sur les standards qui demandent le plus d’attention, d’après les notes que vous avez confirmées. Sans IA : des règles fixes, les mêmes que sur la page de chaque élève.',
+    seeAll: 'Voir toutes les compétences →',
+    classEmpty: 'Aucun élève n’a encore assez de travail confirmé sur un standard.',
+    attentionFor: 'Standards à surveiller dans {name}',
+    classTitle: 'Compétences : {name}',
+    basedOn: 'D’après {questions} questions confirmées sur {assignments} devoirs',
+    groupEmpty: 'Personne',
+    open: 'Compétences',
     heading: 'Compétences',
     intro:
       'Les niveaux viennent uniquement des notes que vous avez confirmées. Les devoirs les plus récents totalisant au moins {count} questions décident chaque niveau : 80 % ou plus est acquis, 70–79 % demande de l’entraînement, moins de 70 % demande un nouvel enseignement. Les jeux apparaissent comme entraînement et ne changent jamais un niveau.',

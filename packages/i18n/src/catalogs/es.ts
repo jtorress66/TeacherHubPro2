@@ -172,6 +172,22 @@ export const es: Messages = {
     planning_action: 'Planificar',
   },
   skills: {
+    barCount: '{level}: {count}',
+    legend: 'Qué significan los colores',
+    group_reteach: 'Apoyo focalizado (volver a enseñar)',
+    group_practice: 'Refuerzo (necesita práctica)',
+    group_demonstrated: 'Enriquecimiento (dominado)',
+    group_not_enough: 'Aún no hay suficiente evidencia',
+    intelligenceTitle: 'Inteligencia del aula',
+    intelligenceIntro:
+      'Cómo va cada clase en los estándares que más atención necesitan, según las notas que usted confirmó. Sin IA: reglas fijas, las mismas de la página de cada estudiante.',
+    seeAll: 'Ver todas las destrezas →',
+    classEmpty: 'Ningún estudiante tiene aún suficiente trabajo confirmado en un estándar.',
+    attentionFor: 'Estándares que necesitan atención en {name}',
+    classTitle: 'Destrezas: {name}',
+    basedOn: 'Basado en {questions} preguntas confirmadas en {assignments} asignaciones',
+    groupEmpty: 'Nadie',
+    open: 'Destrezas',
     heading: 'Destrezas',
     intro:
       'Los niveles salen solo de las notas que usted confirmó. Las asignaciones más recientes que suman al menos {count} preguntas deciden cada nivel: 80 % o más es dominado, 70–79 % necesita práctica, menos de 70 % necesita volver a enseñarse. Los juegos se muestran como práctica y nunca cambian un nivel.',

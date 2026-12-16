@@ -135,6 +135,22 @@ export const deAppA = {
     planning_action: 'Stunden planen',
   },
   skills: {
+    barCount: '{level}: {count}',
+    legend: 'Was die Farben bedeuten',
+    group_reteach: 'Gezielte Förderung (neu erklären)',
+    group_practice: 'Festigung (braucht Übung)',
+    group_demonstrated: 'Vertiefung (beherrscht)',
+    group_not_enough: 'Noch nicht genug Nachweise',
+    intelligenceTitle: 'Klassen-Überblick',
+    intelligenceIntro:
+      'Wie jede Klasse bei den Standards steht, die am meisten Aufmerksamkeit brauchen, nach den Noten, die Sie bestätigt haben. Ohne KI: feste Regeln, dieselben wie auf der Seite jedes Schülers.',
+    seeAll: 'Alle Kompetenzen ansehen →',
+    classEmpty: 'Noch hat kein Schüler genug bestätigte Arbeit zu einem Standard.',
+    attentionFor: 'Standards mit Handlungsbedarf in {name}',
+    classTitle: 'Kompetenzen: {name}',
+    basedOn: 'Grundlage: {questions} bestätigte Fragen in {assignments} Aufgaben',
+    groupEmpty: 'Niemand',
+    open: 'Kompetenzen',
     heading: 'Kompetenzen',
     intro:
       'Die Stufen stammen nur aus Noten, die Sie bestätigt haben. Die neuesten Aufgaben mit zusammen mindestens {count} Fragen entscheiden jede Stufe: ab 80 % beherrscht, 70–79 % braucht Übung, unter 70 % muss neu erklärt werden. Spiele erscheinen als Übung und ändern nie eine Stufe.',
