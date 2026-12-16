@@ -169,6 +169,23 @@ export const en = {
     grading_action: 'Gradebook',
     planning_action: 'Plan lessons',
   },
+  skills: {
+    heading: 'Skills',
+    intro:
+      'Levels come only from grades you confirmed. The latest assignments covering at least {count} questions decide each level: 80% or more is demonstrated, 70–79% needs practice, under 70% needs reteaching. Games show as practice and never change a level.',
+    empty:
+      'No standards on this class’s assignments or games yet. Add standards to an assignment to see levels here.',
+    standard: 'Standard',
+    level: 'Level',
+    evidence: 'Evidence',
+    level_demonstrated: 'Demonstrated',
+    level_practice: 'Needs practice',
+    level_reteach: 'Needs reteaching',
+    level_not_enough: 'Not enough evidence yet',
+    graded: 'Graded questions: {questions} · assignments: {assignments}',
+    noGraded: 'No confirmed grades yet',
+    practice: 'Practice in games ({games}): {percent}% right of {answered} answers',
+  },
   student360: {
     back: 'Back to the class',
     edit: 'Edit details',

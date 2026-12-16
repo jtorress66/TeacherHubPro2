@@ -134,6 +134,23 @@ export const deAppA = {
     grading_action: 'Notenbuch',
     planning_action: 'Stunden planen',
   },
+  skills: {
+    heading: 'Kompetenzen',
+    intro:
+      'Die Stufen stammen nur aus Noten, die Sie bestätigt haben. Die neuesten Aufgaben mit zusammen mindestens {count} Fragen entscheiden jede Stufe: ab 80 % beherrscht, 70–79 % braucht Übung, unter 70 % muss neu erklärt werden. Spiele erscheinen als Übung und ändern nie eine Stufe.',
+    empty:
+      'Die Aufgaben und Spiele dieser Klasse haben noch keine Standards. Fügen Sie einer Aufgabe Standards hinzu, um hier Stufen zu sehen.',
+    standard: 'Standard',
+    level: 'Stufe',
+    evidence: 'Nachweise',
+    level_demonstrated: 'Beherrscht',
+    level_practice: 'Braucht Übung',
+    level_reteach: 'Neu erklären',
+    level_not_enough: 'Noch nicht genug Nachweise',
+    graded: 'Bewertete Fragen: {questions} · Aufgaben: {assignments}',
+    noGraded: 'Noch keine bestätigten Noten',
+    practice: 'Übung in Spielen ({games}): {percent} % richtig bei {answered} Antworten',
+  },
   student360: {
     back: 'Zurück zur Klasse',
     edit: 'Angaben bearbeiten',

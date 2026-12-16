@@ -42,7 +42,7 @@ Rules for every 2.0 step, on top of `CLAUDE.md`:
 
 | # | Step | Scope | Gate (must pass before next step) | Done |
 | --- | --- | --- | --- | --- |
-| 2.1 | Standards on every question | The 2.0 preview switch per school; tag each assignment or online-test question with the standards it tests (game questions already have them); AI suggests tags for the teacher to confirm | E2E: teacher tags questions by hand and with AI suggestions, then saves; a school without the preview sees no change | [ ] |
+| 2.1 | Standards on every question | The 2.0 preview switch per school; tag each assignment or online-test question with the standards it tests (game questions already have them); AI suggests tags for the teacher to confirm | E2E: teacher tags questions by hand and with AI suggestions, then saves; a school without the preview sees no change | [x] |
 | 2.2 | Student skill levels | Deterministic mastery per student and standard from confirmed per-question scores, games and live games; evidence counts; shown on Student 360 | Unit tests for every decision rule; E2E: confirmed grades produce the expected levels | [ ] |
 | 2.3 | Classroom Intelligence | Command Center redesign: skill bars per class, three groups per skill (enrichment, reinforcement, targeted support) with the evidence behind each | E2E: a class with confirmed results shows the right groups and evidence | [ ] |
 | 2.4 | Support plans | AI drafts a plan per group (objective, strategy, activities, worksheet or game, follow-up check, review date); teacher edits and approves; materials made with existing tools; approvals logged | Evals meet thresholds; E2E: draft, edit, approve, materials created | [ ] |

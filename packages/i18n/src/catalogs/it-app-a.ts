@@ -134,6 +134,23 @@ export const itAppA = {
     grading_action: 'Registro dei voti',
     planning_action: 'Pianifica le lezioni',
   },
+  skills: {
+    heading: 'Competenze',
+    intro:
+      'I livelli derivano solo dai voti che hai confermato. I compiti più recenti che sommano almeno {count} domande decidono ogni livello: 80% o più è dimostrato, 70–79% richiede esercizio, sotto il 70% va rispiegato. I giochi appaiono come esercizio e non cambiano mai un livello.',
+    empty:
+      'Non ci sono ancora standard nei compiti o nei giochi di questa classe. Aggiungi standard a un compito per vedere qui i livelli.',
+    standard: 'Standard',
+    level: 'Livello',
+    evidence: 'Prove',
+    level_demonstrated: 'Dimostrato',
+    level_practice: 'Richiede esercizio',
+    level_reteach: 'Da rispiegare',
+    level_not_enough: 'Prove non ancora sufficienti',
+    graded: 'Domande valutate: {questions} · compiti: {assignments}',
+    noGraded: 'Nessun voto confermato per ora',
+    practice: 'Esercizio nei giochi ({games}): {percent}% di risposte giuste su {answered}',
+  },
   student360: {
     back: 'Torna alla classe',
     edit: 'Modifica i dati',
