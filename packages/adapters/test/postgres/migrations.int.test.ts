@@ -63,6 +63,7 @@ describe('migrations', () => {
       'curriculum_guides',
       'email_confirmations',
       'email_opt_outs',
+      'family_cards',
       'family_messages',
       'fixed_costs',
       'follow_up_settings',
@@ -150,6 +151,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0083_family_cards',
           '0082_skill_paths',
           '0081_student_profiles',
           '0080_support_plan_follow_up',
@@ -323,10 +325,11 @@ describe('migrations', () => {
           '0080_support_plan_follow_up',
           '0081_student_profiles',
           '0082_skill_paths',
+          '0083_family_cards',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(107);
+    expect(await tableNames()).toHaveLength(108);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

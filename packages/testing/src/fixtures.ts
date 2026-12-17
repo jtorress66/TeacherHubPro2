@@ -29,6 +29,7 @@ import {
   createGame,
   createGameHomework,
   createSupportPlan,
+  newFamilyCard,
   createGamePlay,
   createLiveSession,
   createLearningPath,
@@ -111,6 +112,8 @@ import type {
   UserId,
   SupportPlan,
   SupportPlanId,
+  FamilyCard,
+  FamilyCardId,
   SupportPlanFacts,
   StudentProfile,
   SupportPlanEdits,
@@ -656,6 +659,27 @@ export const aSchoolEvent = (overrides: Partial<SchoolEventInput> = {}) =>
       ...overrides,
     }),
   );
+
+/** class-1's unshared family card on a fractions standard, in English. */
+export const aFamilyCard = (overrides: Partial<FamilyCard> = {}): FamilyCard => ({
+  ...newFamilyCard(
+    {
+      id: 'card-1' as FamilyCardId,
+      schoolId,
+      classId,
+      standard: 'CCSS.Math.Content.4.NF.A.2',
+      language: 'en',
+    },
+    {
+      title: 'Comparing fractions',
+      meaning: 'Your child is learning to tell which of two fractions is bigger.',
+      steps: ['Cut one sandwich into 4 and one into 8.', 'Ask: is 3/4 or 3/8 more to eat?'],
+      minutes: 10,
+    },
+    new Date('2026-12-17T15:00:00Z'),
+  ),
+  ...overrides,
+});
 
 /** Supports and interests a teacher set for student-1. */
 export const aStudentProfile = (overrides: Partial<StudentProfile> = {}): StudentProfile => ({

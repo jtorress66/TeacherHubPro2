@@ -61,6 +61,7 @@ import {
 import { liveRepositoryContract } from '../contracts/live.contract.ts';
 import { supportPlanRepositoryContract } from '../contracts/support-plans.contract.ts';
 import { studentProfileRepositoryContract } from '../contracts/student-profiles.contract.ts';
+import { familyCardRepositoryContract } from '../contracts/family-cards.contract.ts';
 import { learningRepositoryContract } from '../contracts/learning.contract.ts';
 import { portalRepositoryContract } from '../contracts/portals.contract.ts';
 import {
@@ -84,6 +85,7 @@ import {
   InMemoryGameHomeworkRepository,
   InMemorySupportPlanRepository,
   InMemoryStudentProfileRepository,
+  InMemoryFamilyCardRepository,
   InMemoryGamePlayRepository,
   InMemoryLiveAnswerRepository,
   InMemoryLearningPathRepository,
@@ -290,6 +292,7 @@ gamePlayRepositoryContract('InMemory', () => new InMemoryGamePlayRepository());
 gameHomeworkRepositoryContract('InMemory', () => new InMemoryGameHomeworkRepository());
 supportPlanRepositoryContract('InMemory', () => new InMemorySupportPlanRepository());
 studentProfileRepositoryContract('InMemory', () => new InMemoryStudentProfileRepository());
+familyCardRepositoryContract('InMemory', () => new InMemoryFamilyCardRepository());
 
 scopedRepositoryContract('InMemorySubscriptionRepository', {
   make: () => new InMemorySubscriptionRepository(),

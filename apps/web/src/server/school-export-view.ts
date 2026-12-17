@@ -1,5 +1,5 @@
 import type { SchoolExport } from '@thp/application';
-import type { Translate } from '@thp/i18n';
+import { localeInfo, type Translate } from '@thp/i18n';
 import type { ZipEntry } from '@thp/ports';
 import { csvText } from './csv.ts';
 
@@ -353,6 +353,30 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         row.schoolYear,
         text(row.notes),
         text(row.staffNotes),
+      ]),
+    ]),
+    file(t('skills.file_familyCards'), [
+      [
+        t('schoolExport.col_class'),
+        t('skills.standard'),
+        t('language.label'),
+        t('skills.familyCardFieldTitle'),
+        t('skills.familyCardFieldMeaning'),
+        t('skills.familyCardFieldSteps'),
+        t('skills.familyCardFieldMinutes'),
+        t('skills.familyCardShared'),
+        t('skills.familyCardTranslations'),
+      ],
+      ...data.familyCards.map((row) => [
+        row.className,
+        row.standard,
+        localeInfo[row.language].nativeName,
+        row.title,
+        row.meaning,
+        row.steps.join('; '),
+        String(row.minutes),
+        row.sharedAt === null ? '' : localDateTime(row.sharedAt, timeZone),
+        row.translations.map((language) => localeInfo[language].nativeName).join('; '),
       ]),
     ]),
     ...data.files.map((item) => ({

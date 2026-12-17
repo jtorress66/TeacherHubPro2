@@ -769,6 +769,21 @@ export interface StudentProfilesTable {
   updated_at: Date | null;
 }
 
+export interface FamilyCardsTable {
+  id: string;
+  school_id: string;
+  class_id: string;
+  standard: string;
+  language: string;
+  title: string;
+  meaning: string;
+  steps: Json;
+  minutes: number;
+  translations: Json | null;
+  shared_at: Date | null;
+  updated_at: Date;
+}
+
 export interface SupportPlansTable {
   id: string;
   school_id: string;
@@ -1280,6 +1295,7 @@ export interface Database {
   game_plays: GamePlaysTable;
   game_homework: GameHomeworkTable;
   support_plans: SupportPlansTable;
+  family_cards: FamilyCardsTable;
   student_profiles: StudentProfilesTable;
   live_sessions: LiveSessionsTable;
   live_players: LivePlayersTable;

@@ -1,5 +1,6 @@
 import type {
   Attachment,
+  FamilyCard,
   CalendarFeed,
   CanvaConnection,
   MicrosoftConnection,
@@ -299,6 +300,18 @@ export interface SupportPlanRepository
   extends ScopedRepository<SupportPlan>, BatchFindable<SupportPlan> {
   /** Newest approval first. */
   listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly SupportPlan[]>;
+}
+
+/** TeacherHubPro 2.0: one family card per standard of a class. */
+export interface FamilyCardRepository
+  extends ScopedRepository<FamilyCard>, BatchFindable<FamilyCard> {
+  findByStandard(
+    schoolId: SchoolId,
+    classId: ClassId,
+    standard: string,
+  ): Promise<FamilyCard | null>;
+  /** Most recently changed first. */
+  listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly FamilyCard[]>;
 }
 
 export interface GamePlayRepository extends ScopedRepository<GamePlay> {

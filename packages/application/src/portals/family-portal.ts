@@ -1,5 +1,9 @@
 import {
+  classSkills,
   contactsForFamily,
+  familyLearning,
+  type Class,
+  type FamilyLearning,
   type SchoolId,
   type StudentId,
   type FamilyContacts,
@@ -40,7 +44,13 @@ import type {
   SemesterRepository,
   StudentRepository,
   TokenHasher,
+  FamilyCardRepository,
+  SubmissionRepository,
+  LiveSessionRepository,
+  LivePlayerRepository,
+  LiveAnswerRepository,
 } from '@thp/ports';
+import { loadClassEvidence } from '../students/class-evidence.ts';
 import { familyConsents, type FamilyConsent } from '../consents/consents.ts';
 import { familyProgressReports } from '../progress/progress-reports.ts';
 import { fail, type UseCaseError } from '../errors.ts';
@@ -74,6 +84,8 @@ export interface FamilyPortal {
   readonly progressReports: readonly ProgressReport[];
   /** The child's homework games still open (or late), soonest due first; never a grade. */
   readonly homework: readonly StudentHomework[];
+  /** TeacherHubPro 2.0: the skills the teacher shared with families, with the child's progress. */
+  readonly learning: readonly FamilyLearning[];
 }
 
 /**
@@ -118,6 +130,11 @@ export class OpenFamilyPortal {
       readonly consentRequests: ConsentRequestRepository;
       readonly consentAnswers: ConsentAnswerRepository;
       readonly progressReports: ProgressReportRepository;
+      readonly familyCards: FamilyCardRepository;
+      readonly submissions: SubmissionRepository;
+      readonly liveSessions: LiveSessionRepository;
+      readonly livePlayers: LivePlayerRepository;
+      readonly liveAnswers: LiveAnswerRepository;
     },
   ) {}
 
@@ -183,6 +200,15 @@ export class OpenFamilyPortal {
       consents: await familyConsents(deps, schoolId, { classId: cls.id, studentId }),
       progressReports: await familyProgressReports(deps, schoolId, studentId),
       homework: await studentHomework(deps, { schoolId, classId: cls.id, studentId }, games, now),
+      learning: school?.preview === true ? await this.learning(cls, studentId) : [],
     });
+  }
+
+  /** The shared family cards, with the child's progress from the class's confirmed results. */
+  private async learning(cls: Class, studentId: StudentId): Promise<FamilyLearning[]> {
+    const cards = await this.deps.familyCards.listByClass(cls.schoolId, cls.id);
+    if (!cards.some((card) => card.sharedAt !== null)) return [];
+    const evidence = await loadClassEvidence(this.deps, cls);
+    return familyLearning(cards, classSkills(evidence), studentId);
   }
 }

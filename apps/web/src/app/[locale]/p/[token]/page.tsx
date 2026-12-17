@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { familyCardIn } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
+import { FamilyCardItem } from '../../../../components/family-card-view.tsx';
 import { PrintButton } from '../../../../components/browser-helpers.tsx';
 import { ConsentAnswerForm } from '../../../../components/consent-forms.tsx';
 import { FamilyProgressReports } from '../../../../components/progress-report-view.tsx';
@@ -58,6 +60,7 @@ export default async function FamilyPortalPage(props: Props) {
     consents,
     progressReports,
     homework,
+    learning,
   } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
@@ -89,6 +92,26 @@ export default async function FamilyPortalPage(props: Props) {
       <p className="no-print">
         <PrintButton locale={locale} label={t('family.print')} />
       </p>
+
+      {learning.length === 0 ? null : (
+        <section className="stack family-learning" aria-labelledby="family-learning-heading">
+          <h2 id="family-learning-heading">
+            {t('skills.familyLearningTitle', { name: firstName })}
+          </h2>
+          <p className="hint">{t('skills.familyLearningIntro', { name: firstName })}</p>
+          <div className="family-cards">
+            {learning.map(({ card, progress }) => (
+              <FamilyCardItem
+                key={card.id}
+                locale={locale}
+                view={familyCardIn(card, locale)}
+                progress={progress}
+              />
+            ))}
+          </div>
+          <p className="hint">{t('skills.familyProgressNote')}</p>
+        </section>
+      )}
 
       {progressReports.length === 0 ? null : (
         <FamilyProgressReports

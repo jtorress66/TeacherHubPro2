@@ -9,6 +9,7 @@ import {
   misconceptionSystemPrompt,
   standardsSystemPrompt,
   supportPlanSystemPrompt,
+  familyCardSystemPrompt,
   briefSystemPrompt,
   blogPostSystemPrompt,
   blogTopicSystemPrompt,
@@ -742,6 +743,28 @@ function supportPlanReply(request: LlmRequest): string {
   });
 }
 
+/**
+ * A family card for the standard (a stand-in for local runs). Its words are in none of the
+ * language checker's lists, so it passes for a teacher in any language.
+ */
+function familyCardReply(request: LlmRequest): string {
+  const label = 'The standard: ';
+  const line =
+    promptOf(request)
+      .split('\n')
+      .find((text) => text.startsWith(label))
+      ?.slice(label.length) ?? '{}';
+  const found = JSON.parse(line) as { readonly standard?: { readonly code?: string } };
+  const code = found.standard?.code ?? '';
+  return JSON.stringify({
+    standard: code,
+    title: `Local card: ${code}`.slice(0, 80),
+    meaning: 'Local draft: model it, practise it, check it.',
+    steps: ['Warm-up: 5 quick questions', 'Practice: 3 more'],
+    minutes: 10,
+  });
+}
+
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([
   [contentSystemPrompt, contentReply],
   [slidesSystemPrompt, slidesReply],
@@ -762,6 +785,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [misconceptionSystemPrompt, misconceptionReply],
   [standardsSystemPrompt, standardsReply],
   [supportPlanSystemPrompt, supportPlanReply],
+  [familyCardSystemPrompt, familyCardReply],
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],

@@ -57,6 +57,7 @@ import type {
   Subscription,
   SupportPlan,
   StudentProfile,
+  FamilyCard,
   User,
   UserId,
 } from '@thp/domain';
@@ -103,6 +104,7 @@ import type {
   SubscriptionRepository,
   SupportPlanRepository,
   StudentProfileRepository,
+  FamilyCardRepository,
   UserRepository,
   CanvaConnectionRepository,
   CalendarFeedRepository,
@@ -526,6 +528,28 @@ export class InMemorySupportPlanRepository
   async listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly SupportPlan[]> {
     const rows = await this.listWhere(schoolId, (row) => row.classId === classId);
     return [...rows].sort((a, b) => b.approvedAt.getTime() - a.approvedAt.getTime());
+  }
+}
+
+export class InMemoryFamilyCardRepository
+  extends InMemoryScopedRepository<FamilyCard>
+  implements FamilyCardRepository
+{
+  async findByStandard(
+    schoolId: SchoolId,
+    classId: ClassId,
+    standard: string,
+  ): Promise<FamilyCard | null> {
+    const rows = await this.listWhere(
+      schoolId,
+      (row) => row.classId === classId && row.standard === standard,
+    );
+    return rows[0] ?? null;
+  }
+
+  async listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly FamilyCard[]> {
+    const rows = await this.listWhere(schoolId, (row) => row.classId === classId);
+    return [...rows].sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   }
 }
 

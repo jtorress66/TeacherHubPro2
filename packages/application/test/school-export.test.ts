@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { QuestionId } from '@thp/domain';
+import { aFamilyCard } from '@thp/testing';
 import {
   SetStudentSupports,
   AddSchoolEvent,
@@ -199,6 +200,40 @@ describe('ExportSchoolData', () => {
     expect(data.classes.map((c) => [c.name, c.archived])).toEqual([['Ciencias 5', true]]);
     expect(new Set(data.students.map((s) => s.className))).toEqual(new Set(['Ciencias 5']));
     expect(data.attendance).toEqual([]);
+  });
+
+  it('includes each class’s family cards, with whether families see them', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    await world.familyCards.save(
+      aFamilyCard({
+        schoolId: room.actor.schoolId,
+        classId: room.cls.id,
+        sharedAt: new Date('2026-09-02T14:05:00Z'),
+        translations: {
+          status: 'ready',
+          languages: ['zh'],
+          source: { title: 'x', meaning: 'x', steps: ['x'] },
+          items: [{ language: 'zh', title: '分数', meaning: '比较。', steps: ['一'] }],
+        },
+      }),
+    );
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.familyCards).toEqual([
+      {
+        className: 'Ciencias 5',
+        standard: 'CCSS.Math.Content.4.NF.A.2',
+        language: 'en',
+        title: 'Comparing fractions',
+        meaning: 'Your child is learning to tell which of two fractions is bigger.',
+        steps: ['Cut one sandwich into 4 and one into 8.', 'Ask: is 3/4 or 3/8 more to eat?'],
+        minutes: 10,
+        sharedAt: new Date('2026-09-02T14:05:00Z'),
+        translations: ['zh'],
+      },
+    ]);
   });
 
   it("includes the school's curriculum guides, with their text", async () => {
@@ -663,6 +698,7 @@ describe('ExportSchoolData', () => {
     expect(data.files).toEqual([]);
     expect(data.messages).toEqual([]);
     expect(data.applications).toEqual([]);
+    expect(data.familyCards).toEqual([]);
   });
 
   it('is open to the school’s admins and refused to its other teachers', async () => {

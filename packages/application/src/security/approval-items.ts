@@ -4,6 +4,7 @@ import {
   type AssignmentId,
   type AssistantSubject,
   type AuditEvent,
+  type FamilyCardId,
   type GameId,
   type LearningPathId,
   type LocalDate,
@@ -15,6 +16,7 @@ import {
 } from '@thp/domain';
 import type {
   AssignmentRepository,
+  FamilyCardRepository,
   GameRepository,
   LearningPathRepository,
   PrepBatchRepository,
@@ -38,6 +40,7 @@ export interface ApprovalItemDeps {
   readonly games: Pick<GameRepository, 'findByIds'>;
   readonly prepBatches: Pick<PrepBatchRepository, 'find'>;
   readonly learningPaths: Pick<LearningPathRepository, 'findByIds'>;
+  readonly familyCards: Pick<FamilyCardRepository, 'findByIds'>;
   readonly supportPlans: Pick<SupportPlanRepository, 'findByIds'>;
 }
 
@@ -106,6 +109,11 @@ const resolvers: Readonly<Record<ApprovalAction, ItemResolver>> = {
   ai_support_plan_approved: async (deps, schoolId, events) => {
     const plans = await deps.supportPlans.findByIds(schoolId, targetIds<SupportPlanId>(events));
     return new Map(plans.map((plan) => [plan.id, title(plan.standard)]));
+  },
+  // A family card is named by its standard's code: it is about a skill, never a student.
+  ai_family_card_shared: async (deps, schoolId, events) => {
+    const cards = await deps.familyCards.findByIds(schoolId, targetIds<FamilyCardId>(events));
+    return new Map(cards.map((card) => [card.id, title(card.standard)]));
   },
   learning_path_assigned: async (deps, schoolId, events) => {
     const paths = await deps.learningPaths.findByIds(schoolId, targetIds<LearningPathId>(events));
