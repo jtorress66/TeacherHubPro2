@@ -170,7 +170,10 @@ export function tagQuestions(
 }
 
 /** The maximum score: the sum of question points, or `points` when there are no questions. */
-export function maxPoints(assignment: Pick<Assignment, 'points' | 'questions'>): number {
+export function maxPoints(assignment: {
+  readonly points: number;
+  readonly questions: readonly Pick<Question, 'points'>[];
+}): number {
   if (assignment.questions.length === 0) return assignment.points;
   return assignment.questions.reduce((sum, question) => sum + question.points, 0);
 }

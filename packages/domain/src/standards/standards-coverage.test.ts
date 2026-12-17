@@ -20,6 +20,7 @@ const assignment = (id: string, standards: readonly string[], points = 10): Cove
   id: id as AssignmentId,
   points,
   standards,
+  questions: [],
 });
 
 const grade = (
@@ -90,6 +91,19 @@ describe('standardsCoverage', () => {
       studentsBelow: 1,
       status: 'watch',
     });
+  });
+
+  it('scores an online quiz out of its questions’ points, not the 100 it was saved with', () => {
+    const [row] = standardsCoverage({
+      plannedWeeks: [],
+      assignments: [
+        { ...assignment('a1', ['4.N.1.1'], 100), questions: [{ points: 3 }, { points: 7 }] },
+      ],
+      grades: [grade(ana, 'a1', 10), grade(ben, 'a1', 9)],
+      studentIds: [ana, ben],
+    });
+
+    expect(row).toMatchObject({ average: 95, studentsBelow: 0, status: 'on_track' });
   });
 
   it('counts only teacher-confirmed scores from students still on the roster', () => {

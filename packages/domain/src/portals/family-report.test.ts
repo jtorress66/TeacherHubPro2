@@ -132,6 +132,19 @@ describe('buildFamilyReport', () => {
     expect(JSON.stringify(report)).not.toContain('"score":9');
   });
 
+  it('shows an online quiz out of its questions’ points, not the 100 it was saved with', () => {
+    const quiz = {
+      ...assignment('a9', 'Fractions check', 100, '2026-10-21'),
+      questions: [{ points: 3 }, { points: 2 }, { points: 5 }],
+    } as unknown as Assignment;
+    const report = buildFamilyReport({
+      ...input(),
+      assignments: [quiz],
+      grades: [grade('a9', 'graded', 10)],
+    });
+    expect(report.assignments).toMatchObject([{ title: 'Fractions check', points: 10, score: 10 }]);
+  });
+
   it('shows the teacher’s comment on a confirmed grade, never on a pending one', () => {
     const report = buildFamilyReport(
       input({
