@@ -13,10 +13,20 @@ import { SkillBar, SkillBarLegend } from '../../../../../../components/skill-bar
 import { SupportPlanCard } from '../../../../../../components/support-plan-card.tsx';
 import { DraftSupportPlanForm } from '../../../../../../components/support-plan-forms.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
+import { classSkillSummary } from '../../../../../../server/class-skill-summary.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { teacherTimeZone } from '../../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
+
+/** "Ana Zayas" → "AZ". */
+const initialsOf = (name: string): string =>
+  name
+    .split(/\s+/)
+    .filter((part) => part !== '')
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join('');
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; classId: string }>;
@@ -51,6 +61,7 @@ export default async function ClassSkillsPage(props: Props) {
   });
   const planList = plans.ok ? plans.value : [];
   const saved = (await props.searchParams).plan === 'saved';
+  const summary = classSkillSummary(skills, planList);
   const studentHref = (id: string) => `/${locale}/app/classes/${cls.id}/students/${id}#skills`;
 
   return (
@@ -58,13 +69,55 @@ export default async function ClassSkillsPage(props: Props) {
       <p>
         <Link href={`/${locale}/app/classes/${cls.id}`}>← {cls.name}</Link>
       </p>
-      <h1>{t('skills.classTitle', { name: cls.name })}</h1>
+      <header className="page-hero card">
+        <div className="page-hero-text">
+          <p className="profile-eyebrow">{t('skills.intelligenceTitle')}</p>
+          <h1>{t('skills.classTitle', { name: cls.name })}</h1>
+          <p className="hint">{t('skills.intro', { count: recentSkillQuestions })}</p>
+        </div>
+        <dl className="profile-stats" aria-label={t('skills.classTitle', { name: cls.name })}>
+          {[
+            {
+              key: 'standards',
+              label: t('skills.statStandards'),
+              value: summary.standards,
+              tone: '',
+            },
+            {
+              key: 'reteach',
+              label: t('skills.statNeedReteach'),
+              value: summary.needReteach,
+              tone: summary.needReteach > 0 ? 'skill-reteach' : '',
+            },
+            {
+              key: 'plans',
+              label: t('skills.statPlans'),
+              value: summary.plans,
+              tone: summary.plans > 0 ? 'skill-demonstrated' : '',
+            },
+            {
+              key: 'reviews',
+              label: t('skills.statReviewsDue'),
+              value: summary.reviewsDue,
+              tone: summary.reviewsDue > 0 ? 'skill-practice' : '',
+            },
+          ].map((stat) => (
+            <div
+              key={stat.key}
+              className={`profile-stat ${stat.tone}`}
+              data-testid={`class-stat-${stat.key}`}
+            >
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
       {saved ? (
         <p className="notice" role="status">
           {t('skills.planSaved')}
         </p>
       ) : null}
-      <p className="hint">{t('skills.intro', { count: recentSkillQuestions })}</p>
       <SkillBarLegend locale={locale} />
       {skills.length === 0 ? (
         <p className="muted">{t('skills.empty')}</p>
@@ -72,43 +125,56 @@ export default async function ClassSkillsPage(props: Props) {
         skills.map((skill) => (
           <section
             key={skill.standard.code}
-            className="card stack"
+            className="card stack class-skill"
             aria-label={skill.standard.code}
             data-testid="class-skill"
           >
-            <h2>
-              <span className="standard-code">{skill.standard.code}</span>
-              {skill.standard.description === null ? null : (
-                <span className="hint standard-description"> {skill.standard.description}</span>
-              )}
-            </h2>
+            <div className="class-skill-head">
+              <h2>
+                <span className="standard-chip">{skill.standard.code}</span>
+                {skill.standard.description === null ? null : (
+                  <span className="hint standard-description"> {skill.standard.description}</span>
+                )}
+              </h2>
+              <p className="muted class-skill-evidence">
+                {t('skills.basedOn', {
+                  questions: skill.questions,
+                  assignments: skill.assignments,
+                })}
+              </p>
+            </div>
             <SkillBar locale={locale} skill={skill} />
-            <p className="muted">
-              {t('skills.basedOn', {
-                questions: skill.questions,
-                assignments: skill.assignments,
-              })}
-            </p>
             <dl className="skill-groups">
               {skillLevels.map((level) => (
-                <div key={level} data-testid={`group-${level}`}>
+                <div
+                  key={level}
+                  className={`skill-group skill-${level}`}
+                  data-testid={`group-${level}`}
+                >
                   <dt>
-                    <span className={`skill-swatch skill-${level}`} aria-hidden="true" />
-                    {t(`skills.group_${level}`)} ({skill.counts[level]})
+                    <span className="skill-swatch" aria-hidden="true" />
+                    {t(`skills.group_${level}`)}
+                    <span className="count-pill">{skill.counts[level]}</span>
                   </dt>
                   <dd>
                     {skill.groups[level].length === 0 ? (
                       <span className="muted">{t('skills.groupEmpty')}</span>
                     ) : (
-                      skill.groups[level].map((member, index) => (
-                        <span key={member.studentId}>
-                          {index === 0 ? null : ' · '}
-                          <Link href={studentHref(member.studentId)}>{member.name}</Link>
-                          {member.percent === null
-                            ? null
-                            : ` ${formatPercent(member.percent, locale)}`}
-                        </span>
-                      ))
+                      <ul className="member-chips">
+                        {skill.groups[level].map((member) => (
+                          <li key={member.studentId} className="member-chip">
+                            <span className="member-initials" aria-hidden="true">
+                              {initialsOf(member.name)}
+                            </span>
+                            <Link href={studentHref(member.studentId)}>{member.name}</Link>
+                            {member.percent === null ? null : (
+                              <span className="member-percent">
+                                {formatPercent(member.percent, locale)}
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                     {isSupportLevel(level) && skill.groups[level].length > 0 ? (
                       <DraftSupportPlanForm
@@ -123,7 +189,7 @@ export default async function ClassSkillsPage(props: Props) {
               ))}
             </dl>
             {supportLevels.some((level) => skill.groups[level].length > 0) ? (
-              <p className="hint">{t('skills.planDraftHint')}</p>
+              <p className="hint ai-hint">{t('skills.planDraftHint')}</p>
             ) : null}
             {planList.some(({ plan }) => plan.standard === skill.standard.code) ? (
               <section className="stack" aria-label={t('skills.plansTitle')}>

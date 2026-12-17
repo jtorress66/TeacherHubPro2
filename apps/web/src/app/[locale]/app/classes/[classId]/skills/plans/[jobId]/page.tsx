@@ -67,16 +67,22 @@ export default async function SupportPlanDraftPage(props: Props) {
   return (
     <section className="stack">
       {back}
-      <h1>{t('skills.planTitle')}</h1>
-      <p>
-        <span className="standard-code">{standard.code}</span>
-        {standard.description === null ? null : (
-          <span className="hint standard-description"> {standard.description}</span>
-        )}
-      </p>
-      <p className="muted">
-        {cls.name} · {t('skills.planFor', { group: t(`skills.group_${level}`), count: students })}
-      </p>
+      <header className={`page-hero card skill-${level}`}>
+        <div className="page-hero-text">
+          <p className="profile-eyebrow">{t('skills.planEyebrow')}</p>
+          <h1>{t('skills.planTitle')}</h1>
+          <p>
+            <span className="standard-chip">{standard.code}</span>
+            {standard.description === null ? null : (
+              <span className="hint standard-description"> {standard.description}</span>
+            )}
+          </p>
+          <p className="muted">
+            {cls.name} ·{' '}
+            {t('skills.planFor', { group: t(`skills.group_${level}`), count: students })}
+          </p>
+        </div>
+      </header>
       <p className="notice">{t('skills.planDraftNote')}</p>
       <SupportPlanForm
         locale={locale}

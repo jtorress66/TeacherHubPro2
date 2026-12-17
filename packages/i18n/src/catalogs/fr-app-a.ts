@@ -286,6 +286,11 @@ export const frAppA = {
     tabProfile: 'Profil d’apprentissage',
     tabWork: 'Notes et travaux',
     tabNotes: 'Remarques et analyse',
+    statStandards: 'Normes',
+    statNeedReteach: 'À réenseigner',
+    statPlans: 'Plans de soutien',
+    statReviewsDue: 'Bilans à faire',
+    planEyebrow: 'Brouillon de l’IA · vous décidez',
     graded: 'Questions notées : {questions} · devoirs : {assignments}',
     noGraded: 'Aucune note confirmée pour l’instant',
     practice:

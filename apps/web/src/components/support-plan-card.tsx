@@ -20,10 +20,16 @@ export function SupportPlanCard(props: {
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: props.timeZone });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   return (
-    <article id={`plan-${plan.id}`} className="support-plan stack" data-testid="support-plan">
-      <h4>
-        <span className={`skill-swatch skill-${plan.level}`} aria-hidden="true" />
-        {t(`skills.group_${plan.level}`)}
+    <article
+      id={`plan-${plan.id}`}
+      className={`support-plan stack skill-${plan.level}`}
+      data-testid="support-plan"
+    >
+      <h4 className="support-plan-head">
+        <span className="level-badge">
+          <span className="skill-swatch" aria-hidden="true" />
+          {t(`skills.group_${plan.level}`)}
+        </span>
       </h4>
       <p className="muted">
         {t('skills.planApproved', {
@@ -53,7 +59,7 @@ export function SupportPlanCard(props: {
       {plan.materials.length === 0 ? null : (
         <>
           <p className="hint">{t('skills.planMakeHint')}</p>
-          <p className="button-row">
+          <p className="button-row support-plan-materials">
             {plan.materials.map((material) => (
               <Link
                 key={material}

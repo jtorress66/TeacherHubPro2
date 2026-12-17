@@ -67,7 +67,7 @@ export function SupportPlanForm(
     <form
       key={sent.key}
       action={action}
-      className="stack"
+      className="stack card plan-form"
       noValidate
       aria-label={t('skills.planTitle')}
     >
@@ -93,7 +93,10 @@ export function SupportPlanForm(
           {t('skills.planActivitiesHint')}
         </p>
         {activityRows(draft.activities, state.values).map((row, index) => (
-          <div key={index} className="field-row">
+          <div key={index} className="activity-row">
+            <span className="activity-number" aria-hidden="true">
+              {index + 1}
+            </span>
             <Field
               id={`activity-text-${String(index)}`}
               name="activityText"
@@ -114,6 +117,7 @@ export function SupportPlanForm(
         {errors?.activities ? <p className="field-error">{errors.activities}</p> : null}
       </fieldset>
       <Checks
+        chips
         legend={t('skills.planMaterials')}
         name="materials"
         values={supportMaterials}
@@ -136,7 +140,9 @@ export function SupportPlanForm(
         defaultValue={sent.text('reviewDate', props.reviewDate)}
         error={errors?.reviewDate}
       />
-      <Submit label={t('skills.planApprove')} />
+      <div className="sticky-actions">
+        <Submit label={t('skills.planApprove')} />
+      </div>
     </form>
   );
 }
@@ -158,17 +164,17 @@ export function OutcomeForm(props: {
     <form key={sent.key} action={action} className="stack" aria-label={t('skills.outcomeTitle')}>
       <Hidden values={{ locale: props.locale, classId: props.classId, planId: props.planId }} />
       <FormAlert message={errors?.form} />
-      <fieldset className="checks">
+      <fieldset className="toggle-chips">
         <legend>{t('skills.outcomeTitle')}</legend>
         {supportOutcomes.map((outcome) => (
-          <label key={outcome} className="checkbox">
+          <label key={outcome} className={`toggle-chip outcome-choice outcome-choice-${outcome}`}>
             <input
               type="radio"
               name="outcome"
               value={outcome}
               defaultChecked={chosen === outcome}
-            />{' '}
-            {t(`skills.outcome_${outcome}`)}
+            />
+            <span>{t(`skills.outcome_${outcome}`)}</span>
           </label>
         ))}
         {errors?.outcome ? <p className="field-error">{errors.outcome}</p> : null}
