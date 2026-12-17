@@ -48,6 +48,8 @@ export type ApplicationErrorCode =
   | 'no_answers'
   | 'no_standards'
   | 'no_questions'
+  /** A skill group with nobody in it: there is no one to plan for. */
+  | 'empty_group'
   | 'name_taken'
   | 'email_failed'
   | 'google_reconnect'

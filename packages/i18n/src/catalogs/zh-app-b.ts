@@ -818,6 +818,7 @@ export const zhAppB = {
     openDoc: '打开文件',
   },
   games: {
+    prefilled: '已按您的支持计划填好。在 AI 写游戏之前，请检查并修改任何内容。',
     explainTitle: 'AI 撰写解释',
     explainIntro:
       '没有“原因”的卡片：{count} 张。AI 为每张卡片起草一条解释；保存前由你审阅和修改。你自己写的解释会保留。',
@@ -1437,6 +1438,7 @@ export const zhAppB = {
     no_answers: '这节课还没有可读取的回答。',
     no_standards: '请先在作业页面添加这项作业考查的标准。',
     no_questions: '请先添加题目，让 AI 有内容可读。',
+    empty_group: '这个小组现在没有学生，所以没有可以计划的对象。',
     over_budget: '本月业务助手的 AI 预算已用完，下个月恢复。',
     sample_school: '免费试用中可用。示例学校不会发送邮件、不收取付款，也不连接其他应用。',
     sample_ai_used_up: '这所示例学校的 AI 次数已用完。在免费试用中可以继续使用 AI。',

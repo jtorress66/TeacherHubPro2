@@ -77,6 +77,7 @@ import * as liveTeams from './0075_live_teams.ts';
 import * as liveAnswerTypes from './0076_live_answer_types.ts';
 import * as gameHomework from './0077_game_homework.ts';
 import * as schoolPreview from './0078_school_preview.ts';
+import * as supportPlans from './0079_support_plans.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -158,6 +159,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0076_live_answer_types': liveAnswerTypes,
   '0077_game_homework': gameHomework,
   '0078_school_preview': schoolPreview,
+  '0079_support_plans': supportPlans,
 };
 
 export const migrationProvider: MigrationProvider = {

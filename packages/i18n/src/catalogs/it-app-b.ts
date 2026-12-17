@@ -874,6 +874,8 @@ export const itAppB = {
     openDoc: 'Apri il file',
   },
   games: {
+    prefilled:
+      'Compilato dal tuo piano di supporto. Controllalo e cambia quello che vuoi prima che l’IA scriva il gioco.',
     explainTitle: 'Spiegazioni con l’IA',
     explainIntro:
       'Schede senza “Perché”: {count}. L’IA ne scrive una per ciascuna; tu le controlli e modifichi prima di salvare. Le tue spiegazioni restano.',
@@ -1523,6 +1525,8 @@ export const itAppB = {
     no_standards:
       'Aggiungi prima gli standard valutati da questo compito, nella pagina del compito.',
     no_questions: 'Aggiungi prima delle domande, così l’IA ha qualcosa da leggere.',
+    empty_group:
+      'Al momento nel gruppo non c’è nessuno, quindi non c’è nessuno per cui pianificare.',
     over_budget:
       'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
     sample_school:

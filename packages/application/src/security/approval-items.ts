@@ -10,6 +10,7 @@ import {
   type PrepBatchId,
   type SchoolId,
   type SubmissionId,
+  type SupportPlanId,
   type UserId,
 } from '@thp/domain';
 import type {
@@ -18,6 +19,7 @@ import type {
   LearningPathRepository,
   PrepBatchRepository,
   SubmissionRepository,
+  SupportPlanRepository,
 } from '@thp/ports';
 
 /**
@@ -36,6 +38,7 @@ export interface ApprovalItemDeps {
   readonly games: Pick<GameRepository, 'findByIds'>;
   readonly prepBatches: Pick<PrepBatchRepository, 'find'>;
   readonly learningPaths: Pick<LearningPathRepository, 'findByIds'>;
+  readonly supportPlans: Pick<SupportPlanRepository, 'findByIds'>;
 }
 
 type Items = ReadonlyMap<string, ApprovalItem>;
@@ -98,6 +101,11 @@ const resolvers: Readonly<Record<ApprovalAction, ItemResolver>> = {
   ai_standards_approved: async (deps, schoolId, events) => {
     const assignments = await deps.assignments.findByIds(schoolId, targetIds<AssignmentId>(events));
     return new Map(assignments.map((a) => [a.id, title(a.title)]));
+  },
+  // A plan is named by its standard's code: never by the students in it.
+  ai_support_plan_approved: async (deps, schoolId, events) => {
+    const plans = await deps.supportPlans.findByIds(schoolId, targetIds<SupportPlanId>(events));
+    return new Map(plans.map((plan) => [plan.id, title(plan.standard)]));
   },
   learning_path_assigned: async (deps, schoolId, events) => {
     const paths = await deps.learningPaths.findByIds(schoolId, targetIds<LearningPathId>(events));

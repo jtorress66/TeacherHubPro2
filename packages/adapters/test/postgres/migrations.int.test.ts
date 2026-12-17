@@ -136,6 +136,7 @@ describe('migrations', () => {
       'sub_packets',
       'submissions',
       'subscriptions',
+      'support_plans',
       'tool_keys',
       'trial_reminders',
       'used_tickets',
@@ -148,6 +149,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0079_support_plans',
           '0078_school_preview',
           '0077_game_homework',
           '0076_live_answer_types',
@@ -313,10 +315,11 @@ describe('migrations', () => {
           '0076_live_answer_types',
           '0077_game_homework',
           '0078_school_preview',
+          '0079_support_plans',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(105);
+    expect(await tableNames()).toHaveLength(106);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

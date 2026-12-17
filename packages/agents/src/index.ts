@@ -78,6 +78,12 @@ export {
 } from './standards-suggester/standards-suggester.ts';
 export * from './standards-suggester/standards-scorecard.ts';
 export {
+  reviewSupportPlan,
+  SupportPlanWriter,
+  supportPlanSystemPrompt,
+} from './support-plan-writer/support-plan-writer.ts';
+export * from './support-plan-writer/support-plan-scorecard.ts';
+export {
   BriefWriter,
   briefSystemPrompt,
   inventedNumbers,

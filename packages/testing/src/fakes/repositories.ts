@@ -55,6 +55,7 @@ import type {
   StudentId,
   Submission,
   Subscription,
+  SupportPlan,
   User,
   UserId,
 } from '@thp/domain';
@@ -99,6 +100,7 @@ import type {
   StudentRepository,
   SubmissionRepository,
   SubscriptionRepository,
+  SupportPlanRepository,
   UserRepository,
   CanvaConnectionRepository,
   CalendarFeedRepository,
@@ -512,6 +514,16 @@ export class InMemoryGameHomeworkRepository
       if (row.schoolId === schoolId && row.gameId === gameId) this.rows.delete(row.id);
     }
     return Promise.resolve();
+  }
+}
+
+export class InMemorySupportPlanRepository
+  extends InMemoryScopedRepository<SupportPlan>
+  implements SupportPlanRepository
+{
+  async listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly SupportPlan[]> {
+    const rows = await this.listWhere(schoolId, (row) => row.classId === classId);
+    return [...rows].sort((a, b) => b.approvedAt.getTime() - a.approvedAt.getTime());
   }
 }
 

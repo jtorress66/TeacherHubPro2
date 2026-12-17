@@ -200,6 +200,41 @@ export const es: Messages = {
     level_practice: 'Necesita práctica',
     level_reteach: 'Necesita volver a enseñarse',
     level_not_enough: 'Aún no hay suficiente evidencia',
+    planDraft: 'Redactar un plan de apoyo con IA',
+    planDraftHint:
+      'La IA ve el estándar, cuántos estudiantes hay en el grupo, su rango de notas y las preguntas que más fallaron. Nunca los nombres.',
+    planTitle: 'Plan de apoyo',
+    planWorking: 'Escribiendo el plan de apoyo…',
+    planBack: 'Volver a las destrezas',
+    planFor: '{group} · estudiantes en el grupo: {count}',
+    planDraftNote:
+      'Este es el borrador de la IA. Cambie lo que quiera: no se guarda nada hasta que lo apruebe.',
+    planGoal: 'Objetivo',
+    planStrategy: 'Estrategia',
+    planActivities: 'Actividades',
+    planActivity: 'Actividad {number}',
+    planMinutes: 'Minutos',
+    planActivitiesHint:
+      'Hasta 4 actividades, de 5 a 60 minutos cada una. Deje una fila en blanco para quitarla.',
+    planMaterials: 'Materiales para crear',
+    planMaterial_worksheet: 'Hoja de trabajo',
+    planMaterial_quiz: 'Prueba corta',
+    planMaterial_game: 'Juego',
+    planCheck: 'Comprobación de seguimiento',
+    planReviewDate: 'Fecha de revisión',
+    planReviewHint: 'Cuándo comprobar si el plan funcionó, dentro de los próximos 60 días.',
+    planApprove: 'Aprobar el plan',
+    planSaved: 'Plan de apoyo aprobado y guardado.',
+    plansTitle: 'Planes de apoyo',
+    planApproved: 'Aprobado el {date} · revisión el {review} · estudiantes en el grupo: {count}',
+    planActivityLine: '{text} ({minutes} min)',
+    planMake_worksheet: 'Crear la hoja de trabajo',
+    planMake_quiz: 'Crear la prueba corta',
+    planMake_game: 'Crear el juego',
+    planMakeHint:
+      'Cada uno abre una herramienta que ya tiene, completada con este plan. La IA solo escribe cuando usted pulsa su botón allí.',
+    planWorksheetInstructions: 'Práctica para un grupo de {group}. Objetivo: {goal}',
+    planQuizInstructions: 'Una comprobación corta de seguimiento para un grupo de {group}: {check}',
     graded: 'Preguntas calificadas: {questions} · asignaciones: {assignments}',
     noGraded: 'Aún no hay notas confirmadas',
     practice: 'Práctica en juegos ({games}): {percent} % de aciertos en {answered} respuestas',
@@ -362,6 +397,7 @@ export const es: Messages = {
     action_learning_path_assigned: 'Asignó una ruta de aprendizaje',
     action_grades_sent_to_course: 'Envió notas a un sistema de cursos',
     action_ai_standards_approved: 'Aprobó estándares sugeridos por la IA',
+    action_ai_support_plan_approved: 'Aprobó un plan de apoyo de la IA',
     action_lti_platform_added: 'Añadió un sistema de cursos',
     action_lti_platform_removed: 'Quitó un sistema de cursos',
     action_school_data_exported: 'Descargó todos los datos de la escuela',
@@ -398,6 +434,7 @@ export const es: Messages = {
     type_learning_path_assigned: 'Rutas de aprendizaje',
     type_grades_sent_to_course: 'Notas enviadas a un curso',
     type_ai_standards_approved: 'Estándares sugeridos por la IA',
+    type_ai_support_plan_approved: 'Planes de apoyo de la IA',
     fromDate: 'Desde',
     toDate: 'Hasta',
     teacher: 'Maestro',
@@ -414,6 +451,7 @@ export const es: Messages = {
     grades: 'notas guardadas: {count}',
     gradesSent: 'notas enviadas: {count}',
     questionsTagged: 'preguntas etiquetadas: {count}',
+    studentsInPlan: 'estudiantes en el grupo: {count}',
     limit: 'Se muestran las últimas {count}. Acota las fechas para ver aprobaciones anteriores.',
     item: 'Elemento',
     week: 'Semana del {date}',
@@ -2298,6 +2336,8 @@ export const es: Messages = {
     openDoc: 'Abrir el archivo',
   },
   games: {
+    prefilled:
+      'Completado con su plan de apoyo. Revíselo y cambie lo que quiera antes de que la IA escriba el juego.',
     explainTitle: 'Explicaciones con IA',
     explainIntro:
       'Tarjetas sin «Por qué»: {count}. La IA redacta una para cada una; usted las revisa y edita antes de guardar. Sus propias explicaciones se conservan.',
@@ -2947,6 +2987,7 @@ export const es: Messages = {
     no_standards:
       'Primero añada los estándares que evalúa esta asignación, en la página de la asignación.',
     no_questions: 'Primero añada preguntas, para que la IA tenga algo que leer.',
+    empty_group: 'Ahora no hay nadie en este grupo, así que no hay para quién planificar.',
     over_budget:
       'Se agotó el presupuesto de IA del asistente de negocio de este mes. Vuelve el próximo mes.',
     sample_school:

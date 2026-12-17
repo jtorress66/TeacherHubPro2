@@ -54,6 +54,7 @@ const countKeys: Partial<Record<AuditAction, MessageKey>> = {
   prep_approved: 'approvals.familyEmails',
   grades_sent_to_course: 'approvals.gradesSent',
   ai_standards_approved: 'approvals.questionsTagged',
+  ai_support_plan_approved: 'approvals.studentsInPlan',
 };
 
 /** What was approved, in words, with the kept/changed note or the count; never content. */

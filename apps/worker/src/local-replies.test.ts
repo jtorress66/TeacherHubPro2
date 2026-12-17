@@ -21,6 +21,7 @@ import {
   SubmissionGrader,
   SnippetAgent,
   StandardsSuggester,
+  SupportPlanWriter,
   InboxReplyAgent,
   SocialAgent,
   OutreachAgent,
@@ -100,6 +101,25 @@ describe('the local stand-in replies', () => {
       { questionId: 'q1', codes: ['4.NF.A.1'] },
       { questionId: 'q2', codes: ['4.NF.A.1'] },
     ]);
+  });
+
+  it('drafts a support plan for the group’s standard that passes in every language', async () => {
+    for (const language of languages) {
+      const plan = unwrap(
+        await new SupportPlanWriter(local()).write({
+          standard: { code: '4.NF.A.2', description: null },
+          level: 'reteach',
+          students: 3,
+          range: { low: 40, high: 60 },
+          subject: null,
+          grade: null,
+          language,
+          missedQuestions: ['Which is greater: 3/8 or 3/5?'],
+        }),
+      );
+      expect(plan.goal).toContain('4.NF.A.2');
+      expect(plan.materials).toEqual(['worksheet', 'quiz', 'game']);
+    }
   });
 
   it('writes a usable worksheet with a table and blanks', async () => {

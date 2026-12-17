@@ -28,6 +28,7 @@ import {
   createClass,
   createGame,
   createGameHomework,
+  createSupportPlan,
   createGamePlay,
   createLiveSession,
   createLearningPath,
@@ -108,6 +109,11 @@ import type {
   SubmissionId,
   SubscriptionId,
   UserId,
+  SupportPlan,
+  SupportPlanId,
+  SupportPlanFacts,
+  SupportPlanEdits,
+  LocalDate,
 } from '@thp/domain';
 import { sampleGameContent } from './game-content.ts';
 import { unwrap } from './unwrap.ts';
@@ -648,4 +654,38 @@ export const aSchoolEvent = (overrides: Partial<SchoolEventInput> = {}) =>
       createdBy: teacherId,
       ...overrides,
     }),
+  );
+
+/** An approved plan for class-1's reteach group on a fractions standard, by teacher-1. */
+export const aSupportPlan = (
+  overrides: Partial<SupportPlanFacts> = {},
+  edits: Partial<SupportPlanEdits> = {},
+): SupportPlan =>
+  unwrap(
+    createSupportPlan(
+      {
+        id: 'plan-1' as SupportPlanId,
+        schoolId,
+        classId,
+        teacherId,
+        standard: 'CCSS.Math.Content.4.NF.A.2',
+        level: 'reteach',
+        students: ['student-1' as StudentId],
+        approvedAt: new Date('2026-12-16T15:00:00Z'),
+        ...overrides,
+      },
+      {
+        goal: 'Compare two fractions with different denominators',
+        strategy: 'Fraction strips first, then benchmarks such as 1/2.',
+        activities: [
+          { text: 'Build both fractions with strips', minutes: 10 },
+          { text: 'Sort cards: greater or less than 1/2', minutes: 15 },
+        ],
+        materials: ['worksheet', 'quiz'],
+        check: 'A 5-question quiz on comparing fractions',
+        reviewDate: '2026-12-30',
+        ...edits,
+      },
+      '2026-12-16' as LocalDate,
+    ),
   );

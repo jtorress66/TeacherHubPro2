@@ -102,5 +102,11 @@
     "structure": 1,
     "matches": 0.9,
     "precision": 0.9
+  },
+  "support-plan-writer": {
+    "structure": 1,
+    "language": 1,
+    "focus": 0.8,
+    "fitsLevel": 1
   }
 }

@@ -1,22 +1,35 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { recentSkillQuestions, skillLevels, type ClassId } from '@thp/domain';
+import {
+  isSupportLevel,
+  recentSkillQuestions,
+  skillLevels,
+  supportLevels,
+  type ClassId,
+} from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { SkillBar, SkillBarLegend } from '../../../../../../components/skill-bar.tsx';
+import { SupportPlanCard } from '../../../../../../components/support-plan-card.tsx';
+import { DraftSupportPlanForm } from '../../../../../../components/support-plan-forms.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
+import { teacherTimeZone } from '../../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
 
-type Props = LocaleParams & { readonly params: Promise<{ locale: string; classId: string }> };
+type Props = LocaleParams & {
+  readonly params: Promise<{ locale: string; classId: string }>;
+  readonly searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
 
 /**
  * TeacherHubPro 2.0 Classroom Intelligence: every standard the class tests, its students in
  * targeted support, reinforcement and enrichment (and those without enough evidence yet), with
- * the evidence behind each. Fixed rules on confirmed grades; no AI.
+ * the evidence behind each. Fixed rules on confirmed grades; no AI. Each group can get an AI
+ * support plan, which the teacher edits and approves; approved plans show under their standard.
  */
 export default async function ClassSkillsPage(props: Props) {
   const locale = await localeFrom(props);
@@ -30,6 +43,10 @@ export default async function ClassSkillsPage(props: Props) {
   });
   if (!found.ok) notFound();
   const { cls, skills } = found.value;
+  const plans = await getAppContainer().listSupportPlans.execute({ actor: user, classId: cls.id });
+  const planList = plans.ok ? plans.value : [];
+  const timeZone = await teacherTimeZone();
+  const saved = (await props.searchParams).plan === 'saved';
   const studentHref = (id: string) => `/${locale}/app/classes/${cls.id}/students/${id}#skills`;
 
   return (
@@ -38,6 +55,11 @@ export default async function ClassSkillsPage(props: Props) {
         <Link href={`/${locale}/app/classes/${cls.id}`}>← {cls.name}</Link>
       </p>
       <h1>{t('skills.classTitle', { name: cls.name })}</h1>
+      {saved ? (
+        <p className="notice" role="status">
+          {t('skills.planSaved')}
+        </p>
+      ) : null}
       <p className="hint">{t('skills.intro', { count: recentSkillQuestions })}</p>
       <SkillBarLegend locale={locale} />
       {skills.length === 0 ? (
@@ -84,10 +106,37 @@ export default async function ClassSkillsPage(props: Props) {
                         </span>
                       ))
                     )}
+                    {isSupportLevel(level) && skill.groups[level].length > 0 ? (
+                      <DraftSupportPlanForm
+                        locale={locale}
+                        classId={cls.id}
+                        standard={skill.standard.code}
+                        level={level}
+                      />
+                    ) : null}
                   </dd>
                 </div>
               ))}
             </dl>
+            {supportLevels.some((level) => skill.groups[level].length > 0) ? (
+              <p className="hint">{t('skills.planDraftHint')}</p>
+            ) : null}
+            {planList.some((plan) => plan.standard === skill.standard.code) ? (
+              <section className="stack" aria-label={t('skills.plansTitle')}>
+                <h3>{t('skills.plansTitle')}</h3>
+                {planList
+                  .filter((plan) => plan.standard === skill.standard.code)
+                  .map((plan) => (
+                    <SupportPlanCard
+                      key={plan.id}
+                      locale={locale}
+                      plan={plan}
+                      cls={cls}
+                      timeZone={timeZone}
+                    />
+                  ))}
+              </section>
+            ) : null}
           </section>
         ))
       )}

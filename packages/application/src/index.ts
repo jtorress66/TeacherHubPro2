@@ -529,6 +529,7 @@ export {
   type StudentView,
 } from './students/student-360.ts';
 export * from './students/student-skills.ts';
+export * from './students/support-plans.ts';
 export {
   StartPrepBatch,
   PrepStepHandler,

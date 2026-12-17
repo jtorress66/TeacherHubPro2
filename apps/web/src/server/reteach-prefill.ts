@@ -36,7 +36,7 @@ interface ClassInfo {
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
 
 /** The assistant subject a class's typed subject names, in any language, when there is one. */
-function subjectOf(subject: string | null): AssistantSubject | undefined {
+export function subjectOf(subject: string | null): AssistantSubject | undefined {
   if (subject === null) return undefined;
   const wanted = fold(subject);
   return assistantSubjects.find(
@@ -49,7 +49,7 @@ function subjectOf(subject: string | null): AssistantSubject | undefined {
 }
 
 /** A class grade such as "4", "4th" or "K", when it is one the assistant knows. */
-function gradeOf(grade: string | null): GradeLevel | undefined {
+export function gradeOf(grade: string | null): GradeLevel | undefined {
   const match = /^(k|\d{1,2})(st|nd|rd|th|º|°|o)?$/iu.exec(grade?.trim() ?? '');
   const level = match?.[1]?.toUpperCase();
   return gradeLevels.find((g) => g === level);

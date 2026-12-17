@@ -886,6 +886,8 @@ export const deAppB = {
     openDoc: 'Datei öffnen',
   },
   games: {
+    prefilled:
+      'Aus Ihrem Förderplan ausgefüllt. Prüfen und ändern Sie alles, bevor die KI das Spiel schreibt.',
     explainTitle: 'Erklärungen per KI',
     explainIntro:
       'Karten ohne „Warum“: {count}. Die KI entwirft für jede eine; Sie prüfen und bearbeiten sie vor dem Speichern. Ihre eigenen Erklärungen bleiben erhalten.',
@@ -1539,6 +1541,7 @@ export const deAppB = {
     no_answers: 'Dieser Unterricht hat noch keine Antworten zum Lesen.',
     no_standards: 'Fügen Sie zuerst auf der Seite der Aufgabe die Standards hinzu, die sie prüft.',
     no_questions: 'Fügen Sie zuerst Fragen hinzu, damit die KI etwas lesen kann.',
+    empty_group: 'In dieser Gruppe ist gerade niemand, also gibt es niemanden zu planen.',
     over_budget:
       'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',
     sample_school:

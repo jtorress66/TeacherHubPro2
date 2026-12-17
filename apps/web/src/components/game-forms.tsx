@@ -326,6 +326,9 @@ export function GameDraftForm(props: {
   readonly gameId?: string;
   readonly mode?: string;
   readonly topic?: string;
+  /** Starting subject and grade, as a support plan's link gives them. */
+  readonly subject?: string;
+  readonly grade?: string;
 }) {
   const [state, action] = useActionState(requestGameDraftAction, initial);
   const sent = prefill(state.values);
@@ -359,7 +362,7 @@ function DraftForm(
           name="subject"
           label={t('games.subject')}
           options={assistantSubjects.map((s) => option(s, t(`assistant.subject_${s}`)))}
-          defaultValue={sent.text('subject', 'science')}
+          defaultValue={sent.text('subject', props.subject ?? 'science')}
           error={errors?.subject}
         />
         <Select
@@ -367,7 +370,7 @@ function DraftForm(
           name="grade"
           label={t('games.grade')}
           options={gradeLevels.map((g) => option(g, g === 'K' ? t('drafts.grade_K') : g))}
-          defaultValue={sent.text('grade', '4')}
+          defaultValue={sent.text('grade', props.grade ?? '4')}
           error={errors?.grade}
         />
       </div>
