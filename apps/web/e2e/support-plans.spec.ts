@@ -57,6 +57,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     );
     await expect(form).not.toContainText('Zayas');
     expect(await axe(page)).toEqual([]);
+    await page.screenshot({
+      path: test.info().outputPath(`plan-draft-${locale}.png`),
+      fullPage: true,
+    });
 
     // A minutes value out of range comes back with the problem, keeping the teacher's edits.
     const goal = 'Compare fractions using 1/2 as a benchmark';

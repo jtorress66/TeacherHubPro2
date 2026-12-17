@@ -19,18 +19,24 @@ export function ClassroomIntelligence(props: {
   return (
     <section
       id="classroom-intelligence"
-      className="card stack"
+      className="card stack intel-card"
       aria-labelledby="classroom-intelligence-heading"
     >
-      <h2 id="classroom-intelligence-heading">{t('skills.intelligenceTitle')}</h2>
-      <p className="hint">{t('skills.intelligenceIntro')}</p>
-      {props.timeSaved === null ? null : <TimeSavedLine locale={locale} saved={props.timeSaved} />}
+      <div className="intel-head">
+        <div className="stack intel-title">
+          <h2 id="classroom-intelligence-heading">{t('skills.intelligenceTitle')}</h2>
+          <p className="hint">{t('skills.intelligenceIntro')}</p>
+        </div>
+        {props.timeSaved === null ? null : (
+          <TimeSavedLine locale={locale} saved={props.timeSaved} />
+        )}
+      </div>
       <SkillBarLegend locale={locale} />
       {props.classes.map(({ cls, skills }) => (
-        <section key={cls.id} className="stack" aria-label={cls.name}>
-          <h3>
+        <section key={cls.id} className="stack intel-class" aria-label={cls.name}>
+          <h3 className="intel-class-head">
             {cls.name}{' '}
-            <Link className="hint" href={`/${locale}/app/classes/${cls.id}/skills`}>
+            <Link className="pill-link" href={`/${locale}/app/classes/${cls.id}/skills`}>
               {t('skills.seeAll')}
             </Link>
           </h3>
@@ -44,8 +50,8 @@ export function ClassroomIntelligence(props: {
                   className="skill-standard"
                   data-testid="skill-summary"
                 >
-                  <span>
-                    <span className="standard-code">{skill.standard.code}</span>
+                  <span className="intel-skill-name">
+                    <span className="standard-chip">{skill.standard.code}</span>
                     {skill.standard.description === null ? null : (
                       <span className="muted"> · {skill.standard.description}</span>
                     )}

@@ -97,22 +97,36 @@ export function Checks<T extends string | number>(props: {
   readonly chosen: readonly (string | number)[] | undefined;
   readonly label: (value: T) => string;
   readonly error?: string | undefined;
+  /** Shown as toggle chips rather than plain checkboxes. */
+  readonly chips?: boolean;
 }) {
   const chosen = new Set(props.chosen ?? []);
   return (
-    <fieldset className="checks">
+    <fieldset className={props.chips === true ? 'checks toggle-chips' : 'checks'}>
       <legend>{props.legend}</legend>
-      {props.values.map((value) => (
-        <label key={String(value)} className="checkbox">
-          <input
-            type="checkbox"
-            name={props.name}
-            value={String(value)}
-            defaultChecked={chosen.has(value)}
-          />{' '}
-          {props.label(value)}
-        </label>
-      ))}
+      {props.values.map((value) =>
+        props.chips === true ? (
+          <label key={String(value)} className="toggle-chip">
+            <input
+              type="checkbox"
+              name={props.name}
+              value={String(value)}
+              defaultChecked={chosen.has(value)}
+            />
+            <span>{props.label(value)}</span>
+          </label>
+        ) : (
+          <label key={String(value)} className="checkbox">
+            <input
+              type="checkbox"
+              name={props.name}
+              value={String(value)}
+              defaultChecked={chosen.has(value)}
+            />{' '}
+            {props.label(value)}
+          </label>
+        ),
+      )}
       {props.error ? <p className="field-error">{props.error}</p> : null}
     </fieldset>
   );

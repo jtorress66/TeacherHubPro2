@@ -80,6 +80,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await page
       .getByTestId('support-plan')
       .screenshot({ path: test.info().outputPath(`follow-up-${locale}.png`) });
+    await page.screenshot({
+      path: test.info().outputPath(`skills-plans-${locale}.png`),
+      fullPage: true,
+    });
 
     // The Command Center counts the approved plan as time saved, with how it counts.
     await page.goto(`/${locale}/app`);

@@ -10,9 +10,13 @@ export function TimeSavedLine(props: { readonly locale: Locale; readonly saved: 
   const t = createTranslator(props.locale);
   const { saved } = props;
   return (
-    <section className="stack" aria-labelledby="time-saved-heading" data-testid="time-saved">
+    <section
+      className="time-saved-tile"
+      aria-labelledby="time-saved-heading"
+      data-testid="time-saved"
+    >
       <h3 id="time-saved-heading">{t('skills.timeSavedTitle')}</h3>
-      <p>
+      <p className={saved.minutes === 0 ? 'time-saved-value is-empty' : 'time-saved-value'}>
         {saved.minutes === 0
           ? t('skills.timeSavedNone')
           : saved.minutes < 60

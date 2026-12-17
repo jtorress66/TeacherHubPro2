@@ -71,6 +71,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(compare.getByTestId('group-not_enough')).toContainText('Ben Acosta');
     await expect(compare.getByTestId('group-not_enough')).toContainText('Cara Morales');
     expect(await axe(page)).toEqual([]);
+    await page.screenshot({ path: test.info().outputPath(`skills-${locale}.png`), fullPage: true });
 
     // Each name opens the student's own Skills section, which agrees.
     await fractions.getByRole('link', { name: 'Cara Morales' }).click();
