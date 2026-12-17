@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
+import { StudentPathFocus } from '../../../../../../components/learning/path-focus.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
 
@@ -39,6 +40,7 @@ export default async function StudentPathPage(props: Props) {
         <Link href={home}>← {t('learning.yourPaths')}</Link>
       </p>
       <h1>{path.title}</h1>
+      {path.focus === null ? null : <StudentPathFocus locale={locale} focus={path.focus} />}
       {path.description === '' ? null : <p>{path.description}</p>}
       <progress
         max={path.total}

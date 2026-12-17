@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
 import { DraftJobs } from '../../../../components/learning/draft-jobs.tsx';
 import { DraftPathForm } from '../../../../components/learning/draft-path-form.tsx';
+import { PathFocusChips } from '../../../../components/learning/path-focus.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -87,6 +88,7 @@ export default async function LearningPage(props: Props) {
           {drafts.map((path) => (
             <li key={path.id}>
               <Link href={`${base}/${path.id}`}>{path.title}</Link>{' '}
+              <PathFocusChips locale={locale} focus={path.focus} standards={path.standards} />{' '}
               <span className="chip">
                 {t('learning.forStudent', { name: names.get(path.studentId) ?? '' })}
               </span>{' '}

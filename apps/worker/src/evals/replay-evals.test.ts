@@ -26,7 +26,7 @@ import { gameCases, runGameEvals } from './game-evals.ts';
 import { misconceptionCases, runMisconceptionEvals } from './misconception-evals.ts';
 import { runStandardsEvals, standardsCases } from './standards-evals.ts';
 import { runSupportPlanEvals, supportPlanCases, supportPlanKey } from './support-plan-evals.ts';
-import { pathCases, runPathEvals } from './path-evals.ts';
+import { pathCaseKey, pathCases, runPathEvals } from './path-evals.ts';
 import { extractorCases, graderCases, runExtractorEvals, runGraderEvals } from './grading-evals.ts';
 import { insightCases, runInsightEvals } from './insight-evals.ts';
 import { quizCases, runQuizEvals } from './quiz-evals.ts';
@@ -73,7 +73,7 @@ describe('replay evals (saved replies, no API calls)', () => {
     expect(topics('assistant')).toEqual(assistantCases.map((c) => c.topic).sort());
     expect(topics('presentations')).toEqual(presentationCases.map((c) => c.topic).sort());
     expect(topics('games')).toEqual(gameCases.map((c) => c.topic).sort());
-    expect(topics('paths')).toEqual(pathCases.map((c) => c.topic).sort());
+    expect(topics('paths')).toEqual(pathCases.map(pathCaseKey).sort());
   });
 
   it('the lesson planner meets its thresholds', async () => {

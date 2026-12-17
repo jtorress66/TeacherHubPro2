@@ -7,12 +7,29 @@ import {
   scorePath,
   type PathMetric,
 } from '@thp/agents';
-import { createPathRequest, type PathRequestInput } from '@thp/domain';
+import { createPathRequest, findStandard, type PathRequestInput } from '@thp/domain';
 import type { LlmClient } from '@thp/ports';
 import { problemOf, Recording, type CaseResult, type EvalReport } from './eval-report.ts';
 
 /** Six languages, levels 1 to 4, with and without objectives to review; each topic keys its saved reply. */
-export const pathCases: readonly (PathRequestInput & { readonly topic: string })[] = [
+/** A case's saved reply is found by its topic or, for a skill path, its first standard's code. */
+export const pathCaseKey = (input: PathRequestInput): string =>
+  input.topic ?? input.standards?.[0]?.code ?? '';
+
+const descriptionOf = (code: string): string | null => findStandard(code)?.description ?? null;
+
+/** Skill paths (2.0 step 2.7): reteach, practice and stretch, from official standards. */
+const skillCase = (
+  input: Omit<PathRequestInput, 'standards' | 'topic'>,
+  codes: readonly string[],
+): PathRequestInput => ({
+  ...input,
+  topic: null,
+  lessonCount: 4,
+  standards: codes.map((code) => ({ code, description: descriptionOf(code) })),
+});
+
+export const pathCases: readonly PathRequestInput[] = [
   {
     subject: 'math',
     grade: '4',
@@ -57,6 +74,16 @@ export const pathCases: readonly (PathRequestInput & { readonly topic: string })
     mastered: ['Was ist eine Zelle'],
   },
   { subject: 'math', grade: '3', language: 'zh', level: 3, lessonCount: 3, topic: '乘法的意义' },
+  skillCase({ subject: 'math', grade: '4', language: 'es', level: 2, focus: 'reteach' }, [
+    'CCSS.Math.Content.4.NF.A.1',
+    'CCSS.Math.Content.4.NF.A.2',
+  ]),
+  skillCase({ subject: 'math', grade: '3', language: 'en', level: 3, focus: 'practice' }, [
+    'CCSS.Math.Content.3.OA.C.7',
+  ]),
+  skillCase({ subject: 'math', grade: '5', language: 'fr', level: 4, focus: 'stretch' }, [
+    'CCSS.Math.Content.5.NF.B.4',
+  ]),
 ];
 
 export type PathReport = EvalReport<PathMetric>;
@@ -69,7 +96,7 @@ export async function runPathEvals(
   const results: CaseResult<PathMetric>[] = [];
   for (const input of cases) {
     const request = createPathRequest(input);
-    if (!request.ok) throw new Error(`Invalid eval case ${input.topic}`);
+    if (!request.ok) throw new Error(`Invalid eval case ${pathCaseKey(input)}`);
     const recording = new Recording(llm);
     const draft = await new PathWriter(recording).write(request.value);
     results.push({

@@ -86,6 +86,26 @@ export default async function Student360Page(props: Props) {
     studentId: student.id,
   });
 
+  // Learning paths the student was given, as practice on the profile (drafts are not theirs yet).
+  const learning =
+    profile?.ok === true
+      ? await getAppContainer().getStudentLearning.execute({ actor: user, studentId: student.id })
+      : null;
+  const practice =
+    learning?.ok === true
+      ? learning.value.paths
+          .filter(({ path }) => path.status !== 'draft')
+          .map(({ path, progress }) => ({
+            id: path.id,
+            title: path.title,
+            focus: path.focus,
+            standards: path.standards,
+            done: progress.done,
+            total: progress.total,
+            average: progress.average,
+          }))
+      : [];
+
   // In the 2.0 preview the insight lives on the Notes tab.
   const insightHref = profile?.ok === true ? `${path}?tab=notes` : path;
   const statsPart = (
@@ -248,6 +268,7 @@ export default async function Student360Page(props: Props) {
             stats={stats}
             editHref={`${path}/edit`}
             saved={saved === 'supports'}
+            practice={practice}
           />
         ) : (
           <header className="profile-hero profile-hero-compact card">

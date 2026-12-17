@@ -2,6 +2,7 @@ import {
   assistantSubjects,
   gradeLevels,
   languages,
+  pathFocuses,
   type ClassId,
   type LearningLesson,
   type LearningPath,
@@ -22,6 +23,14 @@ function lessonsOf(value: unknown): readonly LearningLesson[] {
   const lessons = readJson(value);
   if (!Array.isArray(lessons)) throw new Error('Unexpected value in learning_paths.lessons');
   return lessons as LearningLesson[];
+}
+
+function standardsOf(value: unknown): readonly string[] {
+  const codes = readJson(value);
+  if (!Array.isArray(codes) || !codes.every((code) => typeof code === 'string')) {
+    throw new Error('Unexpected value in learning_paths.standards');
+  }
+  return codes;
 }
 
 function answersOf(value: unknown): readonly (number | null)[] {
@@ -47,6 +56,8 @@ export const learningPathMapper: TimedRowMapper<LearningPath, LearningPathsTable
     status: path.status,
     created_at: path.createdAt,
     assigned_at: path.assignedAt,
+    focus: path.focus,
+    standards: toJson(path.standards),
   }),
   fromRow: (row) => ({
     id: row.id as LearningPathId,
@@ -64,6 +75,8 @@ export const learningPathMapper: TimedRowMapper<LearningPath, LearningPathsTable
     status: oneOf(statuses, row.status, 'learning_paths.status'),
     createdAt: row.created_at,
     assignedAt: row.assigned_at,
+    focus: row.focus === null ? null : oneOf(pathFocuses, row.focus, 'learning_paths.focus'),
+    standards: standardsOf(row.standards),
   }),
 };
 

@@ -150,6 +150,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0082_skill_paths',
           '0081_student_profiles',
           '0080_support_plan_follow_up',
           '0079_support_plans',
@@ -321,6 +322,7 @@ describe('migrations', () => {
           '0079_support_plans',
           '0080_support_plan_follow_up',
           '0081_student_profiles',
+          '0082_skill_paths',
         ],
       },
     });

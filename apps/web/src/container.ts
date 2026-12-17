@@ -93,6 +93,8 @@ import {
   RevokePortalLink,
   OpenFamilyPortal,
   RequestLearningPath,
+  RequestSkillPaths,
+  SuggestSkillPaths,
   GetClassLearning,
   GetLearningPath,
   UpdateLearningPath,
@@ -616,6 +618,8 @@ export interface AppContainer {
   /** The stand-in's mailbox, outside production only. */
   readonly sentMailbox: SentMailbox | null;
   readonly requestLearningPath: RequestLearningPath;
+  readonly suggestSkillPaths: SuggestSkillPaths;
+  readonly requestSkillPaths: RequestSkillPaths;
   readonly getClassLearning: GetClassLearning;
   readonly getLearningPath: GetLearningPath;
   readonly updateLearningPath: UpdateLearningPath;
@@ -1301,6 +1305,8 @@ export function createAppContainer(
     sentMailbox:
       config.mail.provider === 'local' && config.env !== 'production' ? localMailer : null,
     requestLearningPath: new RequestLearningPath(deps),
+    suggestSkillPaths: new SuggestSkillPaths(deps),
+    requestSkillPaths: new RequestSkillPaths(deps),
     getClassLearning: new GetClassLearning(deps),
     getLearningPath: new GetLearningPath(deps),
     updateLearningPath: new UpdateLearningPath(deps),

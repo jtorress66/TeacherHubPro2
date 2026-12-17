@@ -93,6 +93,7 @@ export * from './learning/learning-path.ts';
 export * from './learning/lesson-attempt.ts';
 export * from './learning/adaptive-level.ts';
 export * from './learning/learning-progress.ts';
+export * from './learning/skill-path.ts';
 export * from './portals/portal-link.ts';
 export * from './portals/family-report.ts';
 export * from './billing/trial-reminders.ts';

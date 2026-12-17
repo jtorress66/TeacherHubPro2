@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
 import { StudentHomeworkList } from '../../../../components/homework.tsx';
+import { StudentPathFocus } from '../../../../components/learning/path-focus.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { teacherTimeZone } from '../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -80,6 +81,9 @@ export default async function StudentPortalPage(props: Props) {
             {paths.map((path) => (
               <li key={path.id} className="stack">
                 <Link href={`/${locale}/s/${token}/learn/${path.id}`}>{path.title}</Link>
+                {path.focus === null ? null : (
+                  <StudentPathFocus locale={locale} focus={path.focus} />
+                )}
                 <progress
                   max={path.total}
                   value={path.done}

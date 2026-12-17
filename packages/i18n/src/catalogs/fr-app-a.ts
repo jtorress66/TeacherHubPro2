@@ -291,6 +291,38 @@ export const frAppA = {
     statPlans: 'Plans de soutien',
     statReviewsDue: 'Bilans à faire',
     planEyebrow: 'Brouillon de l’IA · vous décidez',
+    pathsTitle: 'Parcours d’apprentissage selon les compétences',
+    pathsIntro:
+      'Les niveaux confirmés de chaque élève suggèrent un court parcours : réenseigner ce qui manque, s’entraîner sur ce qui est presque acquis, approfondir ce qui est démontré. L’IA rédige, vous relisez et attribuez.',
+    pathsAi:
+      'L’IA voit la matière, le niveau scolaire, le type de parcours et les normes. Jamais de noms ni de notes.',
+    pathsLessons:
+      '{count} courtes leçons chacun. Les parcours sont de l’entraînement : ils ne changent jamais un niveau.',
+    focus_reteach: 'Réenseigner',
+    focus_practice: 'Entraînement',
+    focus_stretch: 'Approfondissement',
+    focusHint_reteach: 'Reconstruire les bases, pas à pas',
+    focusHint_practice: 'Plus d’essais au niveau de la classe',
+    focusHint_stretch: 'Aller au-delà du niveau de la classe',
+    pathsStudent: 'Élève',
+    pathsSuggested: 'Parcours suggéré',
+    pathsNone: 'Pas encore assez de preuves',
+    pathsChoose: 'Préparer un parcours pour {name}',
+    pathsDraft: 'Préparer les parcours avec l’IA',
+    pathsOpen_draft: 'Brouillon prêt à relire',
+    pathsOpen_assigned: 'Attribué',
+    pathsEmpty:
+      'Aucun élève n’a encore assez de preuves. Confirmez des notes sur des devoirs associés à des normes pour voir des suggestions.',
+    pathsReady: '{count} prêts à préparer',
+    studentFocus_reteach: 'Retour aux bases',
+    studentFocus_practice: 'Entraînement',
+    studentFocus_stretch: 'Défi',
+    practiceOnly: 'Entraînement seulement : cela ne change pas ta note.',
+    practiceTitle: 'Entraînement sur les parcours',
+    practiceHint:
+      'Les parcours sont de l’entraînement : leurs résultats ne changent jamais un niveau.',
+    practiceNone: 'Pas encore de parcours.',
+    practiceOpen: 'Ouvrir le parcours',
     graded: 'Questions notées : {questions} · devoirs : {assignments}',
     noGraded: 'Aucune note confirmée pour l’instant',
     practice:

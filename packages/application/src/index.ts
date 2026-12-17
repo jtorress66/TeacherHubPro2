@@ -505,6 +505,12 @@ export {
   type StudentPathSummary,
 } from './learning/student-learning.ts';
 export {
+  RequestSkillPaths,
+  SuggestSkillPaths,
+  type SkillPathRow,
+  type SkillPathsInput,
+} from './learning/skill-paths.ts';
+export {
   EmailPortalLink,
   IssuePortalLink,
   ListPortalLinks,

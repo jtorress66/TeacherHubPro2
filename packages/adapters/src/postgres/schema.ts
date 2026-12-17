@@ -719,6 +719,8 @@ export interface LearningPathsTable {
   status: string;
   created_at: Date;
   assigned_at: Date | null;
+  focus: string | null;
+  standards: Json;
 }
 
 export interface LessonAttemptsTable {

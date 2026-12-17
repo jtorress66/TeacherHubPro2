@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { LearningProfileView } from '@thp/application';
 import type { StudentSkill } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { PracticePaths, type PracticePath } from './learning/practice-paths.tsx';
 import { formatRate } from '../server/attendance-display.ts';
 import { formatPercent } from '../server/gradebook-display.ts';
 import { PrintButton } from './browser-helpers.tsx';
@@ -60,6 +61,7 @@ export function LearningProfile(props: {
   };
   readonly editHref: string;
   readonly saved: boolean;
+  readonly practice: readonly PracticePath[];
 }) {
   const { locale, view, stats } = props;
   const { student, cls, profile } = view;
@@ -218,6 +220,8 @@ export function LearningProfile(props: {
           </ol>
         )}
       </section>
+
+      <PracticePaths locale={locale} paths={props.practice} />
 
       <section id="supports" className="card stack profile-card" aria-labelledby="supports-heading">
         <h2 id="supports-heading">{t('skills.supportsTitle')}</h2>
