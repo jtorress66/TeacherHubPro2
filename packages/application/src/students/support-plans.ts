@@ -265,6 +265,7 @@ export class ApproveSupportPlan {
         level: input.level,
         students: members.map((m) => m.studentId),
         approvedAt: now,
+        baseline: Object.fromEntries(members.map((m) => [m.studentId, m.percent])),
       },
       input.edits,
       localDateIn(now, input.timeZone),
@@ -280,24 +281,5 @@ export class ApproveSupportPlan {
       count: plan.value.students.length,
     });
     return plan;
-  }
-}
-
-/** A class's approved plans, newest first. For the class's teacher or a school admin. */
-export class ListSupportPlans {
-  constructor(
-    private readonly deps: {
-      readonly classes: ClassRepository;
-      readonly supportPlans: SupportPlanRepository;
-    },
-  ) {}
-
-  async execute(input: {
-    readonly actor: User;
-    readonly classId: ClassId;
-  }): Promise<Result<readonly SupportPlan[], UseCaseError>> {
-    const cls = await findManagedClass(this.deps.classes, input.actor, input.classId);
-    if (!cls.ok) return cls;
-    return ok(await this.deps.supportPlans.listByClass(cls.value.schoolId, cls.value.id));
   }
 }

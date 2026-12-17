@@ -306,6 +306,9 @@ import {
   GetSupportPlanDraft,
   ApproveSupportPlan,
   ListSupportPlans,
+  LinkFollowUpCheck,
+  RecordSupportOutcome,
+  GetTimeSaved,
   GetClassroomIntelligence,
   GetStudentContacts,
   SaveStudentContacts,
@@ -790,6 +793,9 @@ export interface AppContainer {
   readonly getSupportPlanDraft: GetSupportPlanDraft;
   readonly approveSupportPlan: ApproveSupportPlan;
   readonly listSupportPlans: ListSupportPlans;
+  readonly linkFollowUpCheck: LinkFollowUpCheck;
+  readonly recordSupportOutcome: RecordSupportOutcome;
+  readonly getTimeSaved: GetTimeSaved;
   readonly getClassroomIntelligence: GetClassroomIntelligence;
   readonly getStudentContacts: GetStudentContacts;
   readonly saveStudentContacts: SaveStudentContacts;
@@ -1527,6 +1533,9 @@ export function createAppContainer(
     getSupportPlanDraft: new GetSupportPlanDraft(deps),
     approveSupportPlan: new ApproveSupportPlan(deps),
     listSupportPlans: new ListSupportPlans(deps),
+    linkFollowUpCheck: new LinkFollowUpCheck(deps),
+    recordSupportOutcome: new RecordSupportOutcome(deps),
+    getTimeSaved: new GetTimeSaved(deps),
     getClassroomIntelligence: new GetClassroomIntelligence(deps),
     getStudent360: new GetStudent360(deps),
     getStudentContacts: new GetStudentContacts(deps),

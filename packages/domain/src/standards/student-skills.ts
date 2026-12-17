@@ -157,8 +157,32 @@ function levelOf(evidence: readonly Evidence[]): { level: SkillLevel; percent: n
     recent.reduce((sum, e) => sum + e.earned, 0),
     possible,
   );
-  if (percent >= onTrackPercent) return { level: 'demonstrated', percent };
-  return { level: percent >= watchPercent ? 'practice' : 'reteach', percent };
+  return { level: levelForPercent(percent), percent };
+}
+
+/** The level a whole percent shows, at the coverage report's cut-offs. */
+export function levelForPercent(percent: number): Exclude<SkillLevel, 'not_enough'> {
+  if (percent >= onTrackPercent) return 'demonstrated';
+  return percent >= watchPercent ? 'practice' : 'reteach';
+}
+
+/**
+ * One student's whole percent on a standard in one assignment, by the same rules as their level:
+ * confirmed per-question scores on the standard's questions, otherwise the confirmed grade when
+ * the assignment tests the standard. Null when there is no confirmed result.
+ */
+export function percentOnStandard(
+  code: string,
+  assignment: SkillAssignment,
+  grade: SkillGrade | undefined,
+  submission: SkillSubmission | undefined,
+): number | null {
+  const score = scoredGrade(grade);
+  if (score === null) return null;
+  const evidence = evidenceFor(code, assignment, score, submission);
+  return evidence === null || evidence.possible <= 0
+    ? null
+    : percentOf(evidence.earned, evidence.possible);
 }
 
 function practiceFor(code: string, practice: readonly SkillPractice[]): StudentSkill['practice'] {

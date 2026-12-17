@@ -43,9 +43,13 @@ export default async function ClassSkillsPage(props: Props) {
   });
   if (!found.ok) notFound();
   const { cls, skills } = found.value;
-  const plans = await getAppContainer().listSupportPlans.execute({ actor: user, classId: cls.id });
-  const planList = plans.ok ? plans.value : [];
   const timeZone = await teacherTimeZone();
+  const plans = await getAppContainer().listSupportPlans.execute({
+    actor: user,
+    classId: cls.id,
+    timeZone,
+  });
+  const planList = plans.ok ? plans.value : [];
   const saved = (await props.searchParams).plan === 'saved';
   const studentHref = (id: string) => `/${locale}/app/classes/${cls.id}/students/${id}#skills`;
 
@@ -121,16 +125,16 @@ export default async function ClassSkillsPage(props: Props) {
             {supportLevels.some((level) => skill.groups[level].length > 0) ? (
               <p className="hint">{t('skills.planDraftHint')}</p>
             ) : null}
-            {planList.some((plan) => plan.standard === skill.standard.code) ? (
+            {planList.some(({ plan }) => plan.standard === skill.standard.code) ? (
               <section className="stack" aria-label={t('skills.plansTitle')}>
                 <h3>{t('skills.plansTitle')}</h3>
                 {planList
-                  .filter((plan) => plan.standard === skill.standard.code)
-                  .map((plan) => (
+                  .filter(({ plan }) => plan.standard === skill.standard.code)
+                  .map((view) => (
                     <SupportPlanCard
-                      key={plan.id}
+                      key={view.plan.id}
                       locale={locale}
-                      plan={plan}
+                      view={view}
                       cls={cls}
                       timeZone={timeZone}
                     />

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { isSupportLevel, type ClassId } from '@thp/domain';
+import { isSupportLevel, type AssignmentId, type ClassId, type SupportPlanId } from '@thp/domain';
 import { isLocale, type Locale } from '@thp/i18n';
 import { getAppContainer } from '../../container.ts';
 import { rejectedForm } from '../../server/error-messages.ts';
@@ -64,4 +64,46 @@ export async function approveSupportPlanAction(
   const page = `/${locale}/app/classes/${group.classId}/skills`;
   revalidatePath(page);
   redirect(`${page}?plan=saved#plan-${plan.value.id}`);
+}
+
+/** Links the assignment that checks whether a plan worked (an empty choice unlinks it). */
+export async function linkFollowUpAction(data: FormData): Promise<void> {
+  const raw = data.get('locale');
+  const locale: Locale = isLocale(raw) ? raw : 'en';
+  const { user } = await requireUser(locale);
+  const classId = text(data, 'classId') as ClassId;
+  const planId = text(data, 'planId') as SupportPlanId;
+  const chosen = text(data, 'assignmentId');
+  await getAppContainer().linkFollowUpCheck.execute({
+    actor: user,
+    classId,
+    planId,
+    assignmentId: chosen === '' ? null : (chosen as AssignmentId),
+  });
+  const page = `/${locale}/app/classes/${classId}/skills`;
+  revalidatePath(page);
+  redirect(`${page}#plan-${planId}`);
+}
+
+/** Saves the teacher's verdict on a plan; a refused form comes back with what they sent. */
+export async function recordOutcomeAction(
+  _state: LiveFormState,
+  data: FormData,
+): Promise<LiveFormState> {
+  const raw = data.get('locale');
+  const locale: Locale = isLocale(raw) ? raw : 'en';
+  const { user } = await requireUser(locale);
+  const classId = text(data, 'classId') as ClassId;
+  const planId = text(data, 'planId') as SupportPlanId;
+  const plan = await getAppContainer().recordSupportOutcome.execute({
+    actor: user,
+    classId,
+    planId,
+    outcome: text(data, 'outcome'),
+    note: text(data, 'note'),
+  });
+  if (!plan.ok) return rejectedForm(plan.error, locale, data);
+  const page = `/${locale}/app/classes/${classId}/skills`;
+  revalidatePath(page);
+  redirect(`${page}#plan-${planId}`);
 }

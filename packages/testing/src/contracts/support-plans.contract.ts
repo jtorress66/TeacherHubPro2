@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ClassId, SchoolId, SupportPlanId } from '@thp/domain';
+import type { AssignmentId, ClassId, SchoolId, SupportPlanId } from '@thp/domain';
 import type { SupportPlanRepository } from '@thp/ports';
 import { aSupportPlan } from '../fixtures.ts';
 import { batchFindableContract, scopedRepositoryContract } from './scoped-repository.contract.ts';
@@ -18,7 +18,15 @@ export function supportPlanRepositoryContract(
   };
   scopedRepositoryContract(`${name} support plans`, {
     ...plans,
-    change: (plan) => ({ ...plan, goal: 'Order three fractions', materials: [] }),
+    change: (plan) => ({
+      ...plan,
+      goal: 'Order three fractions',
+      materials: [],
+      followUpAssignmentId: 'assignment-1' as AssignmentId,
+      outcome: 'partly' as const,
+      outcomeNote: 'Two of three moved up.',
+      outcomeAt: new Date('2026-12-30T15:00:00Z'),
+    }),
     lists: [
       {
         name: 'listByClass',
@@ -45,10 +53,15 @@ export function supportPlanRepositoryContract(
         },
         { materials: ['game'], activities: [{ text: 'Design a fraction puzzle', minutes: 20 }] },
       );
-      await repo.save(older);
+      // Plans approved before 2.5 have no recorded "before".
+      const unrecorded = { ...older, baseline: null };
+      await repo.save(unrecorded);
       await repo.save(newer);
 
-      expect(await repo.listByClass('school-a' as SchoolId, older.classId)).toEqual([newer, older]);
+      expect(await repo.listByClass('school-a' as SchoolId, older.classId)).toEqual([
+        newer,
+        unrecorded,
+      ]);
       expect(await repo.listByClass('school-a' as SchoolId, 'class-9' as ClassId)).toEqual([]);
     });
   });

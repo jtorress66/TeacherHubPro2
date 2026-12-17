@@ -490,7 +490,7 @@ withParents(parentsFor.games, () => {
   }));
 });
 
-withParents(parentsFor.class, () => {
+withParents(parentsFor.grading, () => {
   supportPlanRepositoryContract('Postgres', () => repos.supportPlans);
 });
 

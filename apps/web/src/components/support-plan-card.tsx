@@ -1,19 +1,21 @@
 import Link from 'next/link';
-import type { SupportPlan } from '@thp/domain';
+import type { SupportPlanView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { materialHref } from '../server/support-plan-links.ts';
+import { SupportPlanFollowUp } from './support-plan-follow-up.tsx';
 
 /**
  * An approved support plan, as the teacher saved it, with a link per material that opens a tool
- * they already have, filled in from the plan. No student is named on it.
+ * they already have, filled in from the plan, and its follow-up: did it work?
  */
 export function SupportPlanCard(props: {
   readonly locale: Locale;
-  readonly plan: SupportPlan;
+  readonly view: SupportPlanView;
   readonly cls: { readonly subject: string | null; readonly grade: string | null };
   readonly timeZone: string;
 }) {
-  const { locale, plan } = props;
+  const { locale, view } = props;
+  const { plan } = view;
   const t = createTranslator(locale);
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: props.timeZone });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -64,6 +66,7 @@ export function SupportPlanCard(props: {
           </p>
         </>
       )}
+      <SupportPlanFollowUp locale={locale} view={view} timeZone={props.timeZone} />
     </article>
   );
 }
