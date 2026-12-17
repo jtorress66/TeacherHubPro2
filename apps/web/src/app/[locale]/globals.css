@@ -3017,14 +3017,13 @@ tr[aria-current='true'] {
   gap: 0.75rem;
 }
 
+/* A small rise only: no fade, so the panel's text is at full contrast from its first frame. */
 @keyframes profile-rise {
   from {
-    opacity: 0;
     transform: translateY(4px);
   }
 
   to {
-    opacity: 1;
     transform: none;
   }
 }
