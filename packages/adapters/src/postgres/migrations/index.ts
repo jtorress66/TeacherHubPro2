@@ -79,6 +79,7 @@ import * as gameHomework from './0077_game_homework.ts';
 import * as schoolPreview from './0078_school_preview.ts';
 import * as supportPlans from './0079_support_plans.ts';
 import * as supportPlanFollowUp from './0080_support_plan_follow_up.ts';
+import * as studentProfiles from './0081_student_profiles.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -162,6 +163,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0078_school_preview': schoolPreview,
   '0079_support_plans': supportPlans,
   '0080_support_plan_follow_up': supportPlanFollowUp,
+  '0081_student_profiles': studentProfiles,
 };
 
 export const migrationProvider: MigrationProvider = {

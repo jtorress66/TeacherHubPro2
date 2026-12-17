@@ -62,6 +62,7 @@ import type {
   GameRepository,
   GameHomeworkRepository,
   SupportPlanRepository,
+  StudentProfileRepository,
   GamePlayRepository,
   LiveAnswerRepository,
   LessonParticipantRepository,
@@ -153,6 +154,7 @@ import {
 import { PostgresGameRepository } from './repositories/postgres-game-repository.ts';
 import { PostgresGameHomeworkRepository } from './repositories/postgres-game-homework-repository.ts';
 import { PostgresSupportPlanRepository } from './repositories/postgres-support-plan-repository.ts';
+import { PostgresStudentProfileRepository } from './repositories/postgres-student-profile-repository.ts';
 import { PostgresGamePlayRepository } from './repositories/postgres-game-play-repository.ts';
 import {
   PostgresLiveAnswerRepository,
@@ -326,6 +328,7 @@ export interface PostgresRepositories {
   readonly gamePlays: GamePlayRepository;
   readonly gameHomework: GameHomeworkRepository;
   readonly supportPlans: SupportPlanRepository;
+  readonly studentProfiles: StudentProfileRepository;
   readonly liveSessions: LiveSessionRepository;
   readonly livePlayers: LivePlayerRepository;
   readonly liveAnswers: LiveAnswerRepository;
@@ -432,6 +435,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     gamePlays: new PostgresGamePlayRepository(db),
     gameHomework: new PostgresGameHomeworkRepository(db),
     supportPlans: new PostgresSupportPlanRepository(db),
+    studentProfiles: new PostgresStudentProfileRepository(db),
     liveSessions: new PostgresLiveSessionRepository(db),
     livePlayers: new PostgresLivePlayerRepository(db),
     liveAnswers: new PostgresLiveAnswerRepository(db),

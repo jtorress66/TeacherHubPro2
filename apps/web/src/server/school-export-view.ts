@@ -62,6 +62,8 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         t('schoolExport.col_parentEmail'),
         t('schoolExport.col_accommodations'),
         t('students.familyLanguage'),
+        t('skills.supportsTitle'),
+        t('skills.interestsTitle'),
       ],
       ...data.students.map((row) => [
         row.className,
@@ -71,6 +73,8 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         text(row.parentEmail),
         text(row.accommodations),
         text(row.familyLanguage),
+        row.supports.map((support) => t(`skills.support_${support}`)).join('; '),
+        row.interests.join('; '),
       ]),
     ]),
     file(t('schoolExport.file_assignments'), [

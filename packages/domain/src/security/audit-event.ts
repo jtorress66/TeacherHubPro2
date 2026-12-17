@@ -44,6 +44,7 @@ export const auditActions = [
   'ai_standards_approved',
   'ai_support_plan_approved',
   'support_plan_outcome_recorded',
+  'student_supports_updated',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 

@@ -10,6 +10,7 @@ import {
   type GradeLevel,
   type GradeStatus,
   type Language,
+  type StudentSupport,
   type LocalDate,
   type SchoolEventKind,
   type ReturnStatus,
@@ -42,6 +43,7 @@ import type {
   FamilyMessageRepository,
   ApplicationRepository,
   StudentContactsRepository,
+  StudentProfileRepository,
   FileStore,
   GradeCategoryRepository,
   GradeRepository,
@@ -75,6 +77,8 @@ export interface SchoolExport {
     parentEmail: string | null;
     accommodations: string | null;
     familyLanguage: Language | null;
+    supports: readonly StudentSupport[];
+    interests: readonly string[];
   }[];
   /** Each student's guardians, then emergency contacts. */
   readonly contacts: readonly {
@@ -251,6 +255,7 @@ export interface ExportSchoolDataDeps {
   readonly familyMessages: FamilyMessageRepository;
   readonly applications: ApplicationRepository;
   readonly studentContacts: StudentContactsRepository;
+  readonly studentProfiles: StudentProfileRepository;
   readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
@@ -525,7 +530,13 @@ export class ExportSchoolData {
     const order = new Map(students.map((student, i) => [student.id, i]));
     const byStudent = <T extends { studentId: Student['id'] }>(a: T, b: T) =>
       (order.get(a.studentId) ?? 0) - (order.get(b.studentId) ?? 0);
+    const profiles = await this.deps.studentProfiles.findByIds(
+      schoolId,
+      students.map((s) => s.id),
+    );
+    const profileOf = new Map(profiles.map((p) => [p.id, p]));
     for (const student of students) {
+      const profile = profileOf.get(student.id);
       tables.students.push({
         className,
         student: fullName(student),
@@ -535,6 +546,8 @@ export class ExportSchoolData {
         parentEmail: student.parentEmail,
         accommodations: student.accommodations,
         familyLanguage: student.familyLanguage,
+        supports: profile?.supports ?? [],
+        interests: profile?.interests ?? [],
       });
     }
     const contacts = await this.deps.studentContacts.findMany(

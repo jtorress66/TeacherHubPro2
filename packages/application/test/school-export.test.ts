@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { QuestionId } from '@thp/domain';
 import {
+  SetStudentSupports,
   AddSchoolEvent,
   AnswerConsent,
   PostConsentRequest,
@@ -81,6 +82,21 @@ describe('ExportSchoolData', () => {
     const world = makeWorld();
     const room = await busyClass(world);
 
+    // Ben's teacher set what helps him learn.
+    const ben = (await world.students.listByClass(room.actor.schoolId, room.cls.id)).find(
+      (s) => s.firstName === 'Ben',
+    );
+    if (ben === undefined) throw new Error('no Ben');
+    valueOf(
+      await new SetStudentSupports(world).execute({
+        actor: room.actor,
+        classId: room.cls.id,
+        studentId: ben.id,
+        supports: ['read_aloud'],
+        interests: ['Chess'],
+      }),
+    );
+
     const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
 
     expect(data.teachers).toEqual([
@@ -111,7 +127,10 @@ describe('ExportSchoolData', () => {
       parentEmail: null,
       accommodations: null,
       familyLanguage: null,
+      supports: ['read_aloud'],
+      interests: ['Chess'],
     });
+    expect(data.students[1]).toMatchObject({ supports: [], interests: [] });
     expect(data.assignments).toEqual([
       {
         className: 'Ciencias 5',

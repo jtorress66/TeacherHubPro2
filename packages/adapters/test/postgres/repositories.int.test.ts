@@ -75,6 +75,7 @@ import {
   auditLogContract,
   gameHomeworkRepositoryContract,
   supportPlanRepositoryContract,
+  studentProfileRepositoryContract,
   gamePlayRepositoryContract,
   liveRepositoryContract,
   lessonRepositoryContract,
@@ -492,6 +493,7 @@ withParents(parentsFor.games, () => {
 
 withParents(parentsFor.grading, () => {
   supportPlanRepositoryContract('Postgres', () => repos.supportPlans);
+  studentProfileRepositoryContract('Postgres', () => repos.studentProfiles);
 });
 
 withParents(parentsFor.lessons, () => {

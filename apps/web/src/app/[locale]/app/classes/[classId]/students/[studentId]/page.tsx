@@ -6,7 +6,9 @@ import { createTranslator, type Locale } from '@thp/i18n';
 import { ContactsForm } from '../../../../../../../components/contacts-form.tsx';
 import { JobProgress } from '../../../../../../../components/job-progress.tsx';
 import { AddNoteForm, InsightForm } from '../../../../../../../components/student360-forms.tsx';
-import { StudentSkills } from '../../../../../../../components/student-skills.tsx';
+import { LearningProfile } from '../../../../../../../components/learning-profile.tsx';
+import { StudentTabs } from '../../../../../../../components/student-tabs.tsx';
+import { studentTabOf } from '../../../../../../../server/student-tabs.ts';
 import { getAppContainer } from '../../../../../../../container.ts';
 import { formatRate } from '../../../../../../../server/attendance-display.ts';
 import { formatPercent } from '../../../../../../../server/gradebook-display.ts';
@@ -19,7 +21,7 @@ import { TrialAiNotice } from '../../../../../../../components/trial-ai-notice.t
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; classId: string; studentId: string }>;
-  readonly searchParams: Promise<{ job?: string }>;
+  readonly searchParams: Promise<{ job?: string; tab?: string; saved?: string }>;
 };
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
@@ -58,7 +60,7 @@ export default async function Student360Page(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { classId, studentId } = await props.params;
-  const { job } = await props.searchParams;
+  const { job, tab, saved } = await props.searchParams;
   const { user, school } = await requireUser(locale);
   const view = await getAppContainer().getStudent360.execute({
     actor: user,
@@ -72,8 +74,8 @@ export default async function Student360Page(props: Props) {
   const path = `/${locale}/app/classes/${classId}/students/${studentId}`;
   const ids = { locale, classId, studentId };
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
-  const skills = school.preview
-    ? await getAppContainer().getStudentSkills.execute({
+  const profile = school.preview
+    ? await getAppContainer().getLearningProfile.execute({
         actor: user,
         classId: cls.id,
         studentId: student.id,
@@ -84,19 +86,10 @@ export default async function Student360Page(props: Props) {
     studentId: student.id,
   });
 
-  return (
-    <section className="stack">
-      <p>
-        <Link href={`/${locale}/app/classes/${cls.id}`}>← {t('student360.back')}</Link>
-      </p>
-      <h1>
-        {student.firstName} {student.lastName}
-      </h1>
-      <TrialAiNotice locale={locale} />
-      <p className="muted">
-        {cls.name} · <Link href={`${path}/edit`}>{t('student360.edit')}</Link>
-      </p>
-
+  // In the 2.0 preview the insight lives on the Notes tab.
+  const insightHref = profile?.ok === true ? `${path}?tab=notes` : path;
+  const statsPart = (
+    <>
       <dl className="stats" aria-label={student.firstName}>
         <div>
           <dt>{t('student360.average')}</dt>
@@ -114,11 +107,10 @@ export default async function Student360Page(props: Props) {
           <dd data-testid="student-missing">{stats.missing}</dd>
         </div>
       </dl>
-
-      {skills?.ok === true ? (
-        <StudentSkills locale={locale} classId={cls.id} skills={skills.value} />
-      ) : null}
-
+    </>
+  );
+  const contactsPart = (
+    <>
       {contacts.ok ? (
         <section id="contacts" className="card stack" aria-labelledby="contacts-heading">
           <h2 id="contacts-heading">{t('contacts.heading')}</h2>
@@ -131,7 +123,10 @@ export default async function Student360Page(props: Props) {
           />
         </section>
       ) : null}
-
+    </>
+  );
+  const missingPart = (
+    <>
       <section className="card stack" aria-labelledby="missing-heading">
         <h2 id="missing-heading">{t('student360.missing')}</h2>
         {summary.missing.length === 0 ? (
@@ -147,7 +142,10 @@ export default async function Student360Page(props: Props) {
           </ul>
         )}
       </section>
-
+    </>
+  );
+  const insightPart = (
+    <>
       {insightsOn ? (
         <section id="insight" className="card stack" aria-labelledby="insight-heading">
           <h2 id="insight-heading">{t('student360.insight')}</h2>
@@ -156,8 +154,8 @@ export default async function Student360Page(props: Props) {
             <JobProgress
               locale={locale}
               jobId={job}
-              doneHref={path}
-              retryHref={path}
+              doneHref={insightHref}
+              retryHref={insightHref}
               labels={{
                 working: t('student360.working'),
                 failed: t('drafts.failed'),
@@ -181,7 +179,10 @@ export default async function Student360Page(props: Props) {
           {job === undefined ? <InsightForm {...ids} again={insight !== null} /> : null}
         </section>
       ) : null}
-
+    </>
+  );
+  const notesPart = (
+    <>
       <section className="card stack" aria-labelledby="notes-heading">
         <h2 id="notes-heading">{t('student360.notes')}</h2>
         <p className="hint">{t('student360.notesHint')}</p>
@@ -207,7 +208,10 @@ export default async function Student360Page(props: Props) {
         )}
         <AddNoteForm {...ids} />
       </section>
-
+    </>
+  );
+  const timelinePart = (
+    <>
       <section className="card stack" aria-labelledby="timeline-heading">
         <h2 id="timeline-heading">{t('student360.timeline')}</h2>
         {summary.timeline.length === 0 ? (
@@ -225,6 +229,72 @@ export default async function Student360Page(props: Props) {
           </ol>
         )}
       </section>
+    </>
+  );
+
+  if (profile?.ok === true) {
+    const current = job === undefined ? studentTabOf(tab) : 'notes';
+    return (
+      <section className="stack">
+        <p className="no-print">
+          <Link href={`/${locale}/app/classes/${cls.id}`}>← {t('student360.back')}</Link>
+        </p>
+        <TrialAiNotice locale={locale} />
+        <StudentTabs locale={locale} path={path} current={current} />
+        {current === 'profile' ? (
+          <LearningProfile
+            locale={locale}
+            view={profile.value}
+            stats={stats}
+            editHref={`${path}/edit`}
+            saved={saved === 'supports'}
+          />
+        ) : (
+          <header className="profile-hero profile-hero-compact card">
+            <h1>
+              {student.firstName} {student.lastName}
+            </h1>
+            <p className="muted">
+              {cls.name} · <Link href={`${path}/edit`}>{t('student360.edit')}</Link>
+            </p>
+          </header>
+        )}
+        {current === 'work' ? (
+          <>
+            {statsPart}
+            {contactsPart}
+            {missingPart}
+            {timelinePart}
+          </>
+        ) : null}
+        {current === 'notes' ? (
+          <>
+            {insightPart}
+            {notesPart}
+          </>
+        ) : null}
+      </section>
+    );
+  }
+
+  return (
+    <section className="stack">
+      <p>
+        <Link href={`/${locale}/app/classes/${cls.id}`}>← {t('student360.back')}</Link>
+      </p>
+      <h1>
+        {student.firstName} {student.lastName}
+      </h1>
+      <TrialAiNotice locale={locale} />
+      <p className="muted">
+        {cls.name} · <Link href={`${path}/edit`}>{t('student360.edit')}</Link>
+      </p>
+      {statsPart}
+      {contactsPart}
+      {missingPart}
+      {insightPart}
+      {notesPart}
+      {timelinePart}
     </section>
   );
 }

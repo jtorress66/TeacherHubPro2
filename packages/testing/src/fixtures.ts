@@ -112,6 +112,7 @@ import type {
   SupportPlan,
   SupportPlanId,
   SupportPlanFacts,
+  StudentProfile,
   SupportPlanEdits,
   LocalDate,
 } from '@thp/domain';
@@ -655,6 +656,16 @@ export const aSchoolEvent = (overrides: Partial<SchoolEventInput> = {}) =>
       ...overrides,
     }),
   );
+
+/** Supports and interests a teacher set for student-1. */
+export const aStudentProfile = (overrides: Partial<StudentProfile> = {}): StudentProfile => ({
+  id: 'student-1' as StudentId,
+  schoolId,
+  supports: ['extra_time', 'visuals'],
+  interests: ['Baseball'],
+  updatedAt: new Date('2026-12-17T15:00:00Z'),
+  ...overrides,
+});
 
 /** An approved plan for class-1's reteach group on a fractions standard, by teacher-1. */
 export const aSupportPlan = (
