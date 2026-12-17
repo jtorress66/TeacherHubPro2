@@ -22,6 +22,7 @@ import {
   SnippetAgent,
   StandardsSuggester,
   SupportPlanWriter,
+  FamilyCardWriter,
   InboxReplyAgent,
   SocialAgent,
   OutreachAgent,
@@ -119,6 +120,21 @@ describe('the local stand-in replies', () => {
       );
       expect(plan.goal).toContain('4.NF.A.2');
       expect(plan.materials).toEqual(['worksheet', 'quiz', 'game']);
+    }
+  });
+
+  it('drafts a family card for the standard that passes in every language', async () => {
+    for (const language of languages) {
+      const card = unwrap(
+        await new FamilyCardWriter(local()).write({
+          standard: { code: '4.NF.A.2', description: null },
+          subject: null,
+          grade: null,
+          language,
+        }),
+      );
+      expect(card.title).toContain('4.NF.A.2');
+      expect(card.steps.length).toBeGreaterThan(1);
     }
   });
 

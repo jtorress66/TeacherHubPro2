@@ -49,6 +49,7 @@ export * from './fakes/games.ts';
 export * from './fakes/misconceptions.ts';
 export * from './fakes/standards-suggester.ts';
 export * from './fakes/support-plan-writer.ts';
+export * from './fakes/family-card-writer.ts';
 export * from './fakes/learning.ts';
 
 export { clockContract } from './contracts/clock.contract.ts';
@@ -76,6 +77,7 @@ export { gameModeContract } from './contracts/game-mode.contract.ts';
 export * from './contracts/games.contract.ts';
 export * from './contracts/support-plans.contract.ts';
 export * from './contracts/student-profiles.contract.ts';
+export * from './contracts/family-cards.contract.ts';
 export * from './contracts/live.contract.ts';
 export * from './contracts/learning.contract.ts';
 export * from './contracts/portals.contract.ts';

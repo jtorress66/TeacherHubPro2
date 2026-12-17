@@ -3202,6 +3202,197 @@ tr[aria-current='true'] {
   }
 }
 
+/*
+ * TeacherHubPro 2.0 family cards: a skill explained for families, with an activity to try at
+ * home. Progress words wear text colour; a dot beside them carries the colour, which never
+ * reuses the teacher's red "reteach" for a family.
+ */
+.family-card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+}
+
+.family-card-row-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.family-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.family-status {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.family-status::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--border-strong);
+  content: '';
+}
+
+.family-status.is-shared {
+  border-color: #14915e;
+  color: var(--text);
+}
+
+.family-status.is-shared::before {
+  background: #14915e;
+}
+
+.family-hero {
+  align-items: center;
+}
+
+.family-card-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .family-card-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .family-preview {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.family-step-row {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.family-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.family-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.family-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--family, var(--accent));
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  animation: profile-rise 0.25s ease;
+}
+
+.family-card p {
+  margin: 0;
+}
+
+.family-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.family-card-head h3 {
+  margin: 0;
+  color: var(--heading);
+  font-size: 1.1rem;
+}
+
+.family-shows_it {
+  --family: #14915e;
+}
+
+.family-almost_there {
+  --family: #c49120;
+}
+
+.family-working_on_it {
+  --family: var(--accent);
+}
+
+.family-just_started {
+  --family: var(--border-strong);
+}
+
+.family-progress {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--family, var(--border-strong));
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.family-progress-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--family, var(--border-strong));
+}
+
+.family-home {
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.family-home summary {
+  padding: 0.6rem 0.85rem;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.family-home ol {
+  margin: 0;
+  padding: 0 1rem 0.85rem 2.25rem;
+}
+
+.family-home li + li {
+  margin-top: 0.35rem;
+}
+
+.family-translated {
+  font-style: italic;
+}
+
 /* Student 360 in the menu: search, class chips and a card per student. */
 .finder-search {
   max-width: 28rem;
@@ -3305,6 +3496,7 @@ tr[aria-current='true'] {
 @media (prefers-reduced-motion: reduce) {
   .student-tab,
   .pill-link,
+  .family-card,
   .finder-card,
   .finder-class,
   .skill-path-row,
@@ -3315,7 +3507,8 @@ tr[aria-current='true'] {
     transition: none;
   }
 
-  .growth-panel {
+  .growth-panel,
+  .family-card {
     animation: none;
   }
 

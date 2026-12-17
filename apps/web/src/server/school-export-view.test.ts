@@ -122,6 +122,19 @@ const data: SchoolExport = {
       canPickUp: null,
     },
   ],
+  familyCards: [
+    {
+      className: 'Ciencias 5',
+      standard: 'CCSS.Math.Content.4.NF.A.2',
+      language: 'en',
+      title: 'Comparing fractions',
+      meaning: 'Which fraction is bigger.',
+      steps: ['Cut a sandwich.', 'Ask which is bigger.'],
+      minutes: 10,
+      sharedAt: new Date('2026-09-02T14:05:00Z'),
+      translations: ['es', 'zh'],
+    },
+  ],
   applications: [
     {
       submittedAt: new Date('2026-09-05T14:05:00Z'),
@@ -249,6 +262,7 @@ describe('schoolExportFiles', () => {
       'messages.csv',
       'contacts.csv',
       'applications.csv',
+      'family-cards.csv',
       'documents/Field trip (doc-1)/slip.pdf',
       'returned-forms/Ciencias 5/Ben Acosta/Field trip (ret-1) signed.jpg',
     ]);
@@ -282,6 +296,11 @@ describe('schoolExportFiles', () => {
       'Class,Student,Type,Name,Relationship,Email,Phones,May pick the child up',
       'Ciencias 5,Ben Acosta,Parent or guardian,María Acosta,Mother,maria@example.com,787-555-0100,Yes',
       'Ciencias 5,Ben Acosta,Emergency contact,Rosa Díaz,Grandparent,,787-555-0199,',
+      '',
+    ]);
+    expect(lines(file('family-cards.csv'))).toEqual([
+      'Class,Standard,Language,Skill in plain words,What it means,Try this at home,About how many minutes,Shared with families,Translations for families',
+      'Ciencias 5,CCSS.Math.Content.4.NF.A.2,English,Comparing fractions,Which fraction is bigger.,Cut a sandwich.; Ask which is bigger.,10,2026-09-02 10:05,Español; 中文',
       '',
     ]);
     expect(lines(file('applications.csv'))).toEqual([

@@ -58,6 +58,7 @@ import {
   MisconceptionWriter,
   StandardsSuggester,
   SupportPlanWriter,
+  FamilyCardWriter,
   GameWriter,
   PathWriter,
   QuestionExtractor,
@@ -85,6 +86,8 @@ import {
   LessonMisconceptionsHandler,
   StandardSuggestionsHandler,
   SupportPlanHandler,
+  FamilyCardHandler,
+  TranslateFamilyCardHandler,
   LearningPathHandler,
   GenerationHandler,
   GradingHandler,
@@ -522,6 +525,16 @@ export function createJobRunner(
       clock,
     }),
     new LearningPathHandler({ pathWriter: new PathWriter(model), learningPaths, ids, clock }),
+    new FamilyCardHandler({
+      ...repos,
+      ids,
+      clock,
+      familyCardWriter: new FamilyCardWriter(model),
+    }),
+    new TranslateFamilyCardHandler({
+      familyCards: repos.familyCards,
+      messageTranslator: new MessageTranslator(model),
+    }),
     new TranslateEmailHandler({
       prepBatches: repos.prepBatches,
       messageTranslator: new MessageTranslator(model),

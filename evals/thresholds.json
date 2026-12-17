@@ -108,5 +108,11 @@
     "language": 1,
     "focus": 0.8,
     "fitsLevel": 1
+  },
+  "family-card-writer": {
+    "structure": 1,
+    "language": 1,
+    "focus": 0.8,
+    "plainWords": 1
   }
 }

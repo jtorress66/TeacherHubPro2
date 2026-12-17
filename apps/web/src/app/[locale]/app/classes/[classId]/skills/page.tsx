@@ -8,11 +8,12 @@ import {
   supportLevels,
   type ClassId,
 } from '@thp/domain';
-import { createTranslator } from '@thp/i18n';
+import { createTranslator, type Locale } from '@thp/i18n';
 import { SkillBar, SkillBarLegend } from '../../../../../../components/skill-bar.tsx';
 import { SkillPathsPanel } from '../../../../../../components/skill-paths-panel.tsx';
 import { SupportPlanCard } from '../../../../../../components/support-plan-card.tsx';
 import { DraftSupportPlanForm } from '../../../../../../components/support-plan-forms.tsx';
+import { DraftFamilyCardForm } from '../../../../../../components/family-card-forms.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { classSkillSummary } from '../../../../../../server/class-skill-summary.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
@@ -28,6 +29,45 @@ const initialsOf = (name: string): string =>
     .slice(0, 2)
     .map((part) => part.charAt(0).toUpperCase())
     .join('');
+
+/** A standard's family card: its status and a link to it, or a button to draft one. */
+function FamilyCardRow(props: {
+  readonly locale: Locale;
+  readonly classId: string;
+  readonly standard: string;
+  readonly href: string;
+  readonly drafted: boolean;
+  readonly shared: boolean;
+}) {
+  const t = createTranslator(props.locale);
+  return (
+    <div className="family-card-row" data-testid="family-card-row">
+      <span className="family-card-row-label">
+        <svg className="family-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 11 12 3l9 8M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+        </svg>
+        {props.drafted ? (
+          <>
+            <Link className="pill-link" href={props.href}>
+              {t('skills.familyCardOpen')} →
+            </Link>
+            <span className={`family-status ${props.shared ? 'is-shared' : ''}`}>
+              {props.shared ? t('skills.familyCardShared') : t('skills.familyCardNotShared')}
+            </span>
+          </>
+        ) : (
+          <DraftFamilyCardForm
+            locale={props.locale}
+            classId={props.classId}
+            standard={props.standard}
+            label={t('skills.familyCardDraft')}
+          />
+        )}
+      </span>
+      {props.drafted ? null : <p className="hint">{t('skills.familyCardHint')}</p>}
+    </div>
+  );
+}
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; classId: string }>;
@@ -66,6 +106,15 @@ export default async function ClassSkillsPage(props: Props) {
     classId: cls.id,
   });
   const pathRows = suggestions.ok ? suggestions.value.rows : [];
+  const familyCards = await getAppContainer().listFamilyCards.execute({
+    actor: user,
+    classId: cls.id,
+  });
+  const cardFor = new Map(
+    (familyCards.ok ? familyCards.value : []).map((card) => [card.standard, card]),
+  );
+  const familyHref = (code: string) =>
+    `/${locale}/app/classes/${cls.id}/skills/family?standard=${encodeURIComponent(code)}`;
   const saved = (await props.searchParams).plan === 'saved';
   const summary = classSkillSummary(skills, planList);
   const studentHref = (id: string) => `/${locale}/app/classes/${cls.id}/students/${id}#skills`;
@@ -136,6 +185,7 @@ export default async function ClassSkillsPage(props: Props) {
         skills.map((skill) => (
           <section
             key={skill.standard.code}
+            id={`skill-${skill.standard.code}`}
             className="card stack class-skill"
             aria-label={skill.standard.code}
             data-testid="class-skill"
@@ -202,6 +252,14 @@ export default async function ClassSkillsPage(props: Props) {
             {supportLevels.some((level) => skill.groups[level].length > 0) ? (
               <p className="hint ai-hint">{t('skills.planDraftHint')}</p>
             ) : null}
+            <FamilyCardRow
+              locale={locale}
+              classId={cls.id}
+              standard={skill.standard.code}
+              href={familyHref(skill.standard.code)}
+              shared={(cardFor.get(skill.standard.code)?.sharedAt ?? null) !== null}
+              drafted={cardFor.has(skill.standard.code)}
+            />
             {planList.some(({ plan }) => plan.standard === skill.standard.code) ? (
               <section className="stack" aria-label={t('skills.plansTitle')}>
                 <h3>{t('skills.plansTitle')}</h3>

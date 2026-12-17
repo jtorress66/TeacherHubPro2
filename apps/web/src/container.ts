@@ -308,6 +308,13 @@ import {
   GetSupportPlanDraft,
   ApproveSupportPlan,
   ListSupportPlans,
+  RequestFamilyCard,
+  GetFamilyCard,
+  ListFamilyCards,
+  UpdateFamilyCard,
+  RequestFamilyCardTranslations,
+  ShareFamilyCard,
+  StopSharingFamilyCard,
   LinkFollowUpCheck,
   RecordSupportOutcome,
   GetTimeSaved,
@@ -799,6 +806,13 @@ export interface AppContainer {
   readonly getSupportPlanDraft: GetSupportPlanDraft;
   readonly approveSupportPlan: ApproveSupportPlan;
   readonly listSupportPlans: ListSupportPlans;
+  readonly requestFamilyCard: RequestFamilyCard;
+  readonly getFamilyCard: GetFamilyCard;
+  readonly listFamilyCards: ListFamilyCards;
+  readonly updateFamilyCard: UpdateFamilyCard;
+  readonly requestFamilyCardTranslations: RequestFamilyCardTranslations;
+  readonly shareFamilyCard: ShareFamilyCard;
+  readonly stopSharingFamilyCard: StopSharingFamilyCard;
   readonly linkFollowUpCheck: LinkFollowUpCheck;
   readonly recordSupportOutcome: RecordSupportOutcome;
   readonly getTimeSaved: GetTimeSaved;
@@ -1543,6 +1557,13 @@ export function createAppContainer(
     getSupportPlanDraft: new GetSupportPlanDraft(deps),
     approveSupportPlan: new ApproveSupportPlan(deps),
     listSupportPlans: new ListSupportPlans(deps),
+    requestFamilyCard: new RequestFamilyCard(deps),
+    getFamilyCard: new GetFamilyCard(deps),
+    listFamilyCards: new ListFamilyCards(deps),
+    updateFamilyCard: new UpdateFamilyCard(deps),
+    requestFamilyCardTranslations: new RequestFamilyCardTranslations(deps),
+    shareFamilyCard: new ShareFamilyCard(deps),
+    stopSharingFamilyCard: new StopSharingFamilyCard(deps),
     linkFollowUpCheck: new LinkFollowUpCheck(deps),
     recordSupportOutcome: new RecordSupportOutcome(deps),
     getTimeSaved: new GetTimeSaved(deps),

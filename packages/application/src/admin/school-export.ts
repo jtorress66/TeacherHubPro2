@@ -44,6 +44,7 @@ import type {
   ApplicationRepository,
   StudentContactsRepository,
   StudentProfileRepository,
+  FamilyCardRepository,
   FileStore,
   GradeCategoryRepository,
   GradeRepository,
@@ -133,6 +134,20 @@ export interface SchoolExport {
     title: string;
     body: string;
     emailed: boolean;
+  }[];
+  /** TeacherHubPro 2.0: each class's family cards, a standard explained for families. */
+  readonly familyCards: readonly {
+    className: string;
+    standard: string;
+    language: Language;
+    title: string;
+    meaning: string;
+    steps: readonly string[];
+    minutes: number;
+    /** When families started seeing it; null while it is a draft or no longer shared. */
+    sharedAt: Date | null;
+    /** The languages of its checked translations. */
+    translations: readonly Language[];
   }[];
   /** Applications from families, oldest first, one row per child applying. */
   readonly applications: readonly {
@@ -256,6 +271,7 @@ export interface ExportSchoolDataDeps {
   readonly applications: ApplicationRepository;
   readonly studentContacts: StudentContactsRepository;
   readonly studentProfiles: StudentProfileRepository;
+  readonly familyCards: FamilyCardRepository;
   readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
@@ -315,6 +331,7 @@ export class ExportSchoolData {
       files: [],
       messages: [],
       applications: [],
+      familyCards: [],
       contacts: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
@@ -581,6 +598,23 @@ export class ExportSchoolData {
           canPickUp: null,
         });
       }
+    }
+
+    for (const card of await this.deps.familyCards.listByClass(schoolId, cls.id)) {
+      tables.familyCards.push({
+        className,
+        standard: card.standard,
+        language: card.language,
+        title: card.title,
+        meaning: card.meaning,
+        steps: card.steps,
+        minutes: card.minutes,
+        sharedAt: card.sharedAt,
+        translations:
+          card.translations?.status === 'ready'
+            ? card.translations.items.map((item) => item.language)
+            : [],
+      });
     }
 
     const categories = await this.deps.gradeCategories.listByClass(schoolId, cls.id);
