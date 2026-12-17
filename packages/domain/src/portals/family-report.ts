@@ -9,7 +9,7 @@ import {
   type AttendanceStatus,
 } from '../attendance/attendance-session.ts';
 import type { GamePlay } from '../games/game-play.ts';
-import type { Assignment } from '../gradebook/assignment.ts';
+import { maxPoints, type Assignment } from '../gradebook/assignment.ts';
 import type { WeightedCategory } from '../gradebook/grade-calculations.ts';
 import type { Grade, GradeStatus } from '../gradebook/grade.ts';
 import { studentGradeSummary } from '../gradebook/student-grades.ts';
@@ -122,7 +122,7 @@ export function buildFamilyReport(input: FamilyReportInput): FamilyReport {
       return {
         title: assignment.title,
         dueDate: assignment.dueDate,
-        points: assignment.points,
+        points: maxPoints(assignment),
         status: grade === undefined ? 'not_graded' : (grade.status as FamilyGradeStatus),
         score: grade !== undefined && scoredStatuses.includes(grade.status) ? grade.score : null,
         comment: grade?.comment ?? null,

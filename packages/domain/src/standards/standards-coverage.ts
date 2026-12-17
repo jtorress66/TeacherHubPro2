@@ -1,4 +1,6 @@
+import { maxPoints } from '../gradebook/assignment.ts';
 import type { Grade } from '../gradebook/grade.ts';
+import type { Question } from '../gradebook/question.ts';
 import type { PlannedWeek } from '../lesson-plans/plan-standards.ts';
 import type { AssignmentId, StudentId } from '../shared/ids.ts';
 import { compareDates, type LocalDate } from '../shared/local-date.ts';
@@ -24,6 +26,8 @@ export interface CoverageAssignment {
   readonly id: AssignmentId;
   readonly points: number;
   readonly standards: readonly string[];
+  /** An online assignment is out of its questions' points, as in the gradebook. */
+  readonly questions: readonly Pick<Question, 'points'>[];
 }
 
 export type CoverageGrade = Pick<Grade, 'studentId' | 'assignmentId' | 'status' | 'score'>;
@@ -68,7 +72,7 @@ function studentPercents(
   grades: readonly CoverageGrade[],
   roster: ReadonlySet<StudentId>,
 ): number[] {
-  const points = new Map(assignments.map((a) => [a.id, a.points]));
+  const points = new Map(assignments.map((a) => [a.id, maxPoints(a)]));
   const totals = new Map<StudentId, { earned: number; possible: number }>();
   for (const grade of grades) {
     const possible = points.get(grade.assignmentId);

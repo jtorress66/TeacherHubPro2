@@ -114,6 +114,26 @@ describe('Student skill levels', () => {
     expect(skill).toMatchObject({ level: 'demonstrated', percent: 88, questions: 4 });
   });
 
+  it('scores an untagged quiz out of its questions’ points, not the 100 it was saved with', () => {
+    // An online quiz keeps its default 100 points; its 3 questions are worth 3 + 2 + 5.
+    const quiz: SkillAssignment = {
+      ...anAssignment('a', 1, [[], [], []], [nf]),
+      points: 100,
+      questions: [3, 2, 5].map((points, i) => ({
+        id: `a-q${String(i + 1)}` as QuestionId,
+        points,
+        standards: [],
+      })),
+    };
+    const skill = skillFor(nf, {
+      assignments: [quiz],
+      grades: [graded('a', 10)],
+      submissions: [confirmed('a', [3, 2, 5])],
+      ...noPractice,
+    });
+    expect(skill).toMatchObject({ level: 'demonstrated', percent: 100, questions: 3 });
+  });
+
   it('ignores per-question scores the teacher overrode with a different total', () => {
     const quiz = anAssignment('a', 1, [[nf], [nf], [cmp]]);
     const input = {

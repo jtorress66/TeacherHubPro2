@@ -1,3 +1,4 @@
+import { maxPoints } from '../gradebook/assignment.ts';
 import type { Grade } from '../gradebook/grade.ts';
 import type { Question } from '../gradebook/question.ts';
 import type { AssignmentId, QuestionId } from '../shared/ids.ts';
@@ -115,11 +116,12 @@ function evidenceFor(
       questions: tagged.length,
     };
   }
-  if (!assignment.standards.includes(code) || assignment.points <= 0) return null;
+  const possible = maxPoints(assignment);
+  if (!assignment.standards.includes(code) || possible <= 0) return null;
   return {
     assignment,
     earned: score,
-    possible: assignment.points,
+    possible,
     questions: Math.max(1, assignment.questions.length),
   };
 }
