@@ -202,3 +202,5 @@ export * from './standards/class-skills.ts';
 export * from './standards/support-plan.ts';
 export * from './standards/follow-up.ts';
 export * from './standards/time-saved.ts';
+export * from './standards/learning-profile.ts';
+export * from './students/student-profile.ts';

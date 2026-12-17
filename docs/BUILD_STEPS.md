@@ -43,10 +43,20 @@ Rules for every 2.0 step, on top of `CLAUDE.md`:
 | # | Step | Scope | Gate (must pass before next step) | Done |
 | --- | --- | --- | --- | --- |
 | 2.1 | Standards on every question | The 2.0 preview switch per school; tag each assignment or online-test question with the standards it tests (game questions already have them); AI suggests tags for the teacher to confirm | E2E: teacher tags questions by hand and with AI suggestions, then saves; a school without the preview sees no change | [x] |
-| 2.2 | Student skill levels | Deterministic mastery per student and standard from confirmed per-question scores, games and live games; evidence counts; shown on Student 360 | Unit tests for every decision rule; E2E: confirmed grades produce the expected levels | [ ] |
+| 2.2 | Student skill levels | Deterministic mastery per student and standard from confirmed per-question scores, games and live games; evidence counts; shown on Student 360 | Unit tests for every decision rule; E2E: confirmed grades produce the expected levels || [x] |
 | 2.3 | Classroom Intelligence | Command Center redesign: skill bars per class, three groups per skill (enrichment, reinforcement, targeted support) with the evidence behind each | E2E: a class with confirmed results shows the right groups and evidence | [x] |
 | 2.4 | Support plans | AI drafts a plan per group (objective, strategy, activities, worksheet or game, follow-up check, review date); teacher edits and approves; materials made with existing tools; approvals logged | Evals meet thresholds; E2E: draft, edit, approve, materials created | [x] |
 | 2.5 | Did it work? | Follow-up check linked to the plan; before and after results; teacher records the outcome; time saved this week (honest, labelled method) | E2E: plan, follow-up results, outcome shown | [x] |
+
+Phase 2, Personalized Learning (approved 2026-12-17). Every new screen is designed to be modern and polished (layout, motion, phone, print), and the Phase 1 screens are restyled to match.
+
+| # | Step | Scope | Gate (must pass before next step) | Done |
+| --- | --- | --- | --- | --- |
+| 2.6 | Learning profiles | Student 360 opens on a learning profile (preview schools): headline numbers, strengths and standards being worked on, a skill map with a growth line per standard, support history with before/after and outcome, what helps (fixed list) and up to 5 interests set by the teacher, print view; tabs for grades and work, notes and insight. Evidence and teacher entries only: no learning styles, no AI-guessed traits | E2E: profile matches confirmed grades; supports persist; another school gets a 404 | [x] |
+| 2.7 | Adaptive learning paths | Paths suggested from each student's skill levels (reteach, practice, stretch); the teacher approves; results show as practice and never change a level | E2E: levels suggest a path; teacher approves; student sees it on their link | [ ] |
+| 2.8 | Enhanced family portal | The parent link shows, in plain words and the family's language, what the child is working on and their progress (confirmed results only), plus a "try this at home" activity AI drafts and the teacher approves; never group labels | E2E: parent sees approved content only, in their language | [ ] |
+| 2.9 | Controlled student learning companion | AI study helper on the student link, tied to the class's material and current standards; guides instead of answering; topic limits, Claude Haiku 5.5, 20 questions per student per day (teacher can lower); minors' safety rules; teacher sees every conversation and can turn it off per class or student | E2E: helper stays on topic, refuses off-limits requests, teacher sees the log | [ ] |
+| 2.10 | Real-World Learning Studio | AI drafts real-world projects tied to standards (steps, rubric, materials); the teacher edits and approves; students submit through their link; grading uses the teacher-confirms flow | E2E: draft, approve, student submits, teacher grades | [ ] |
 
 Phase 2 (learning profiles, student learning companion, family learning partnership, Real-World Learning Studio), Phase 3 (school dashboard, professional development coach, pilot program) and Phase 4 (collaboration network, impact reports, more curriculum frameworks) are planned after Phase 1, each with its own plan for approval.
 

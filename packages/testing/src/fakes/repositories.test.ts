@@ -60,6 +60,7 @@ import {
 } from '../contracts/games.contract.ts';
 import { liveRepositoryContract } from '../contracts/live.contract.ts';
 import { supportPlanRepositoryContract } from '../contracts/support-plans.contract.ts';
+import { studentProfileRepositoryContract } from '../contracts/student-profiles.contract.ts';
 import { learningRepositoryContract } from '../contracts/learning.contract.ts';
 import { portalRepositoryContract } from '../contracts/portals.contract.ts';
 import {
@@ -82,6 +83,7 @@ import {
   InMemoryGameRepository,
   InMemoryGameHomeworkRepository,
   InMemorySupportPlanRepository,
+  InMemoryStudentProfileRepository,
   InMemoryGamePlayRepository,
   InMemoryLiveAnswerRepository,
   InMemoryLearningPathRepository,
@@ -287,6 +289,7 @@ batchFindableContract('InMemoryGameRepository', games);
 gamePlayRepositoryContract('InMemory', () => new InMemoryGamePlayRepository());
 gameHomeworkRepositoryContract('InMemory', () => new InMemoryGameHomeworkRepository());
 supportPlanRepositoryContract('InMemory', () => new InMemorySupportPlanRepository());
+studentProfileRepositoryContract('InMemory', () => new InMemoryStudentProfileRepository());
 
 scopedRepositoryContract('InMemorySubscriptionRepository', {
   make: () => new InMemorySubscriptionRepository(),

@@ -9,6 +9,7 @@ import type {
   PrepBatch,
   PrepBatchId,
   StudentNote,
+  StudentProfile,
   StudentNoteId,
   StudentLink,
   AiGeneration,
@@ -290,6 +291,10 @@ export interface GameHomeworkRepository extends ScopedRepository<GameHomework> {
 }
 
 /** Support plans teachers approved for skill groups. */
+/** Each student's supports and interests; a student without one has never had any set. */
+export interface StudentProfileRepository
+  extends ScopedRepository<StudentProfile>, BatchFindable<StudentProfile> {}
+
 export interface SupportPlanRepository
   extends ScopedRepository<SupportPlan>, BatchFindable<SupportPlan> {
   /** Newest approval first. */

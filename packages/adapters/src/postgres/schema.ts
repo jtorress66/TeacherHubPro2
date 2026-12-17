@@ -759,6 +759,14 @@ export interface GameHomeworkTable {
   closed_at: Date | null;
 }
 
+export interface StudentProfilesTable {
+  id: string;
+  school_id: string;
+  supports: Json;
+  interests: Json;
+  updated_at: Date | null;
+}
+
 export interface SupportPlansTable {
   id: string;
   school_id: string;
@@ -1270,6 +1278,7 @@ export interface Database {
   game_plays: GamePlaysTable;
   game_homework: GameHomeworkTable;
   support_plans: SupportPlansTable;
+  student_profiles: StudentProfilesTable;
   live_sessions: LiveSessionsTable;
   live_players: LivePlayersTable;
   live_answers: LiveAnswersTable;

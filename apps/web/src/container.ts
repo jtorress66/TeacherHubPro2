@@ -309,6 +309,8 @@ import {
   LinkFollowUpCheck,
   RecordSupportOutcome,
   GetTimeSaved,
+  GetLearningProfile,
+  SetStudentSupports,
   GetClassroomIntelligence,
   GetStudentContacts,
   SaveStudentContacts,
@@ -796,6 +798,8 @@ export interface AppContainer {
   readonly linkFollowUpCheck: LinkFollowUpCheck;
   readonly recordSupportOutcome: RecordSupportOutcome;
   readonly getTimeSaved: GetTimeSaved;
+  readonly getLearningProfile: GetLearningProfile;
+  readonly setStudentSupports: SetStudentSupports;
   readonly getClassroomIntelligence: GetClassroomIntelligence;
   readonly getStudentContacts: GetStudentContacts;
   readonly saveStudentContacts: SaveStudentContacts;
@@ -1536,6 +1540,8 @@ export function createAppContainer(
     linkFollowUpCheck: new LinkFollowUpCheck(deps),
     recordSupportOutcome: new RecordSupportOutcome(deps),
     getTimeSaved: new GetTimeSaved(deps),
+    getLearningProfile: new GetLearningProfile(deps),
+    setStudentSupports: new SetStudentSupports(deps),
     getClassroomIntelligence: new GetClassroomIntelligence(deps),
     getStudent360: new GetStudent360(deps),
     getStudentContacts: new GetStudentContacts(deps),

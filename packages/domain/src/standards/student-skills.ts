@@ -237,3 +237,40 @@ export function studentSkills(input: StudentSkillsInput): StudentSkill[] {
     )
     .map((entry) => entry.skill);
 }
+
+/** One point of a standard's growth line: the student's percent on one confirmed assignment. */
+export interface GrowthPoint {
+  readonly assignmentId: AssignmentId;
+  readonly title: string;
+  readonly dueDate: LocalDate | null;
+  readonly percent: number;
+}
+
+/**
+ * The student's percent on a standard in each assignment with a confirmed result, oldest first
+ * (undated work counts as the oldest), by the same rules as their level.
+ */
+export function standardGrowth(code: string, input: StudentSkillsInput): GrowthPoint[] {
+  const grades = new Map(input.grades.map((g) => [g.assignmentId, g]));
+  const submissions = new Map(input.submissions.map((s) => [s.assignmentId, s]));
+  return newestFirst(input.assignments)
+    .reverse()
+    .flatMap((assignment) => {
+      const percent = percentOnStandard(
+        code,
+        assignment,
+        grades.get(assignment.id),
+        submissions.get(assignment.id),
+      );
+      return percent === null
+        ? []
+        : [
+            {
+              assignmentId: assignment.id,
+              title: assignment.title,
+              dueDate: assignment.dueDate,
+              percent,
+            },
+          ];
+    });
+}

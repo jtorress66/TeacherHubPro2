@@ -132,6 +132,7 @@ describe('migrations', () => {
       'student_insights',
       'student_links',
       'student_notes',
+      'student_profiles',
       'students',
       'sub_packets',
       'submissions',
@@ -149,6 +150,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0081_student_profiles',
           '0080_support_plan_follow_up',
           '0079_support_plans',
           '0078_school_preview',
@@ -318,10 +320,11 @@ describe('migrations', () => {
           '0078_school_preview',
           '0079_support_plans',
           '0080_support_plan_follow_up',
+          '0081_student_profiles',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(106);
+    expect(await tableNames()).toHaveLength(107);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

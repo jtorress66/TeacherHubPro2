@@ -2195,3 +2195,522 @@ tr[aria-current='true'] {
     grid-template-columns: 1fr;
   }
 }
+
+/*
+ * TeacherHubPro 2.0 learning profile: a hero with the student's headline numbers, the skill map
+ * with its growth line, support history and the supports editor. Level colours come from the
+ * skill classes above; motion is turned off for anyone who asks for less.
+ */
+.student-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  align-self: flex-start;
+}
+
+.student-tab {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.student-tab:hover {
+  color: var(--heading);
+}
+
+.student-tab[aria-current='page'] {
+  background: var(--surface);
+  color: var(--heading);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      color-mix(in srgb, var(--green) 14%, transparent),
+      transparent 50%
+    ),
+    var(--surface);
+}
+
+.profile-hero-compact {
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--green));
+  color: var(--on-accent);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow);
+}
+
+.profile-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.profile-eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-stats,
+.profile-privacy {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+.profile-stat {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--skill, var(--border-strong));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+}
+
+.profile-stat dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.profile-stat dd {
+  margin: 0.15rem 0 0;
+  color: var(--heading);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.profile-card {
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.2s ease;
+}
+
+.profile-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.profile-skills,
+.profile-plans,
+.skill-tiles {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-skill {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.profile-skill-head,
+.profile-plan-head,
+.profile-plan-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.profile-skill-head {
+  justify-content: space-between;
+}
+
+.profile-skill-percent {
+  color: var(--heading);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-meter {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.profile-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--skill);
+  print-color-adjust: exact;
+}
+
+.profile-skill-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.skill-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+}
+
+.skill-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--skill);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--skill) 12%, var(--surface));
+  color: var(--fg);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.skill-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.skill-tile[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: var(--shadow);
+}
+
+.skill-tile-code {
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skill-tile-percent {
+  color: var(--heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-tile-level {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.growth-panel {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  animation: profile-rise 0.25s ease;
+}
+
+.growth-panel h3 {
+  margin: 0;
+}
+
+.growth-chart {
+  position: relative;
+}
+
+.growth-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.growth-cutoff line {
+  stroke: var(--border-strong);
+  stroke-dasharray: 4 4;
+}
+
+.growth-cutoff text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.growth-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.growth-point {
+  fill: var(--accent);
+  stroke: var(--surface-2);
+  stroke-width: 2;
+  pointer-events: none;
+  transition: r 0.15s ease;
+}
+
+.growth-point.is-active {
+  r: 7;
+}
+
+.growth-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.growth-hit:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+.growth-tooltip {
+  position: absolute;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.growth-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.growth-list li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.growth-value {
+  fill: var(--heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profile-plan {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--skill);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.profile-pill {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+}
+
+.outcome-badge {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.outcome-worked {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.outcome-partly {
+  background: color-mix(in srgb, var(--amber) 18%, var(--surface));
+  color: var(--heading);
+}
+
+.outcome-not_worked {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.outcome-none {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.toggle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.toggle-chip {
+  position: relative;
+}
+
+.toggle-chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.toggle-chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--field-border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 600;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.toggle-chip input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.toggle-chip input:checked + span::before {
+  content: '✓';
+}
+
+.toggle-chip input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.interest-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+@keyframes profile-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .profile-hero {
+    grid-template-columns: auto 1fr;
+  }
+
+  .profile-hero-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-tab,
+  .profile-card,
+  .skill-tile,
+  .growth-point,
+  .toggle-chip span {
+    transition: none;
+  }
+
+  .growth-panel {
+    animation: none;
+  }
+
+  .skill-tile:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .profile-hero {
+    background: none;
+  }
+
+  .profile .card,
+  .growth-panel {
+    break-inside: avoid;
+  }
+
+  .profile form button,
+  .toggle-chip:has(input:not(:checked)) {
+    display: none;
+  }
+}

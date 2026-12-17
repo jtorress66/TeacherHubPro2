@@ -56,6 +56,7 @@ import type {
   Submission,
   Subscription,
   SupportPlan,
+  StudentProfile,
   User,
   UserId,
 } from '@thp/domain';
@@ -101,6 +102,7 @@ import type {
   SubmissionRepository,
   SubscriptionRepository,
   SupportPlanRepository,
+  StudentProfileRepository,
   UserRepository,
   CanvaConnectionRepository,
   CalendarFeedRepository,
@@ -526,6 +528,10 @@ export class InMemorySupportPlanRepository
     return [...rows].sort((a, b) => b.approvedAt.getTime() - a.approvedAt.getTime());
   }
 }
+
+export class InMemoryStudentProfileRepository
+  extends InMemoryScopedRepository<StudentProfile>
+  implements StudentProfileRepository {}
 
 export class InMemoryGamePlayRepository
   extends InMemoryScopedRepository<GamePlay>
