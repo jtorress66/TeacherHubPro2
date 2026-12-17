@@ -3017,14 +3017,13 @@ tr[aria-current='true'] {
   gap: 0.75rem;
 }
 
+/* A small rise only: no fade, so the panel's text is at full contrast from its first frame. */
 @keyframes profile-rise {
   from {
-    opacity: 0;
     transform: translateY(4px);
   }
 
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -3203,9 +3202,111 @@ tr[aria-current='true'] {
   }
 }
 
+/* Student 360 in the menu: search, class chips and a card per student. */
+.finder-search {
+  max-width: 28rem;
+}
+
+.finder-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.finder-class {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.finder-class:hover {
+  border-color: var(--accent);
+}
+
+.finder-class[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.finder-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.finder-card {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  height: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.finder-card:hover,
+.finder-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.finder-avatar {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+.finder-card-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.finder-card-text strong {
+  overflow: hidden;
+  color: var(--heading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finder-card-text .muted {
+  font-size: 0.85rem;
+}
+
+.finder-card-go {
+  color: var(--accent);
+  font-weight: 800;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .student-tab,
   .pill-link,
+  .finder-card,
+  .finder-class,
   .skill-path-row,
   .profile-card,
   .skill-tile,
@@ -3218,7 +3319,9 @@ tr[aria-current='true'] {
     animation: none;
   }
 
-  .skill-tile:hover {
+  .skill-tile:hover,
+  .finder-card:hover,
+  .finder-card:focus-visible {
     transform: none;
   }
 }

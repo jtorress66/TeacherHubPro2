@@ -329,6 +329,18 @@ export const frAppA = {
       'Entraînement dans les jeux ({games}) : {percent} % de bonnes réponses sur {answered}',
   },
   student360: {
+    navLink: 'Élève 360',
+    finderTitle: 'Élève 360',
+    finderIntro:
+      'Chaque élève au même endroit : notes, présences, observations et, dans TeacherHubPro 2.0, son profil d’apprentissage. Trouvez un élève et ouvrez sa page.',
+    finderCount: '{students} élèves · {classes} classes',
+    finderSearch: 'Rechercher des élèves',
+    finderSearchHint: 'Prénom ou nom',
+    finderClasses: 'Classes',
+    finderAll: 'Toutes les classes',
+    finderNone: 'Aucun élève ne correspond à la recherche.',
+    finderEmpty: 'Pas encore d’élèves. Ajoutez des élèves à une classe pour les voir ici.',
+    finderOpen: 'Ouvrir Élève 360 de {name}',
     back: 'Retour à la classe',
     edit: 'Modifier les informations',
     average: 'Moyenne',

@@ -364,6 +364,18 @@ export const es: Messages = {
     practice: 'Práctica en juegos ({games}): {percent} % de aciertos en {answered} respuestas',
   },
   student360: {
+    navLink: 'Estudiante 360',
+    finderTitle: 'Estudiante 360',
+    finderIntro:
+      'Cada estudiante en un solo lugar: notas, asistencia, apuntes y, en TeacherHubPro 2.0, su perfil de aprendizaje. Busque a un estudiante y abra su página.',
+    finderCount: '{students} estudiantes · {classes} clases',
+    finderSearch: 'Buscar estudiantes',
+    finderSearchHint: 'Nombre o apellido',
+    finderClasses: 'Clases',
+    finderAll: 'Todas las clases',
+    finderNone: 'Ningún estudiante coincide con la búsqueda.',
+    finderEmpty: 'Aún no hay estudiantes. Añada estudiantes a una clase para verlos aquí.',
+    finderOpen: 'Abrir Estudiante 360 de {name}',
     back: 'Volver a la clase',
     edit: 'Editar datos',
     average: 'Promedio',

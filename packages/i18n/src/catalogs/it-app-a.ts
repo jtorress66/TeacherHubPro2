@@ -327,6 +327,18 @@ export const itAppA = {
     practice: 'Esercizio nei giochi ({games}): {percent}% di risposte giuste su {answered}',
   },
   student360: {
+    navLink: 'Studente 360',
+    finderTitle: 'Studente 360',
+    finderIntro:
+      'Ogni studente in un unico posto: voti, presenze, note e, in TeacherHubPro 2.0, il profilo di apprendimento. Trova uno studente e apri la sua pagina.',
+    finderCount: '{students} studenti · {classes} classi',
+    finderSearch: 'Cerca studenti',
+    finderSearchHint: 'Nome o cognome',
+    finderClasses: 'Classi',
+    finderAll: 'Tutte le classi',
+    finderNone: 'Nessuno studente corrisponde alla ricerca.',
+    finderEmpty: 'Ancora nessuno studente. Aggiungi studenti a una classe per vederli qui.',
+    finderOpen: 'Apri Studente 360 di {name}',
     back: 'Torna alla classe',
     edit: 'Modifica i dati',
     average: 'Media',

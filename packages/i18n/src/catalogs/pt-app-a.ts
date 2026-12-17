@@ -325,6 +325,18 @@ export const ptAppA = {
     practice: 'Prática em jogos ({games}): {percent}% de acertos em {answered} respostas',
   },
   student360: {
+    navLink: 'Aluno 360',
+    finderTitle: 'Aluno 360',
+    finderIntro:
+      'Cada aluno num só lugar: notas, frequência, anotações e, no TeacherHubPro 2.0, o perfil de aprendizagem. Encontre um aluno e abra a página dele.',
+    finderCount: '{students} alunos · {classes} turmas',
+    finderSearch: 'Pesquisar alunos',
+    finderSearchHint: 'Nome ou sobrenome',
+    finderClasses: 'Turmas',
+    finderAll: 'Todas as turmas',
+    finderNone: 'Nenhum aluno corresponde à pesquisa.',
+    finderEmpty: 'Ainda não há alunos. Adicione alunos a uma turma para vê-los aqui.',
+    finderOpen: 'Abrir Aluno 360 de {name}',
     back: 'Voltar para a turma',
     edit: 'Editar dados',
     average: 'Média',

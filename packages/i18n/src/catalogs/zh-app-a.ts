@@ -313,6 +313,18 @@ export const zhAppA = {
     practice: '游戏练习（{games}）：{answered} 个回答中答对 {percent}%',
   },
   student360: {
+    navLink: '学生 360',
+    finderTitle: '学生 360',
+    finderIntro:
+      '每位学生的信息集中在一处：成绩、出勤、笔记，以及 TeacherHubPro 2.0 中的学习档案。找到学生并打开其页面。',
+    finderCount: '{students} 名学生 · {classes} 个班级',
+    finderSearch: '搜索学生',
+    finderSearchHint: '名或姓',
+    finderClasses: '班级',
+    finderAll: '所有班级',
+    finderNone: '没有符合搜索的学生。',
+    finderEmpty: '还没有学生。将学生添加到班级后即可在此看到。',
+    finderOpen: '打开 {name} 的学生 360',
     back: '返回班级',
     edit: '编辑详细信息',
     average: '平均分',

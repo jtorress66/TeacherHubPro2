@@ -357,6 +357,18 @@ export const en = {
     practice: 'Practice in games ({games}): {percent}% right of {answered} answers',
   },
   student360: {
+    navLink: 'Student 360',
+    finderTitle: 'Student 360',
+    finderIntro:
+      'Every student in one place: grades, attendance, notes and, in TeacherHubPro 2.0, their learning profile. Find a student and open their page.',
+    finderCount: '{students} students · {classes} classes',
+    finderSearch: 'Search students',
+    finderSearchHint: 'First or last name',
+    finderClasses: 'Classes',
+    finderAll: 'All classes',
+    finderNone: 'No students match your search.',
+    finderEmpty: 'No students yet. Add students to a class to see them here.',
+    finderOpen: 'Open Student 360 for {name}',
     back: 'Back to the class',
     edit: 'Edit details',
     average: 'Average',
