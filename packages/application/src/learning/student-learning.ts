@@ -9,6 +9,7 @@ import {
   type LearningPath,
   type LearningPathId,
   type LessonAttemptId,
+  type PathFocus,
   type Result,
 } from '@thp/domain';
 import type { IdGenerator, LearningPathRepository, LessonAttemptRepository } from '@thp/ports';
@@ -41,6 +42,9 @@ export interface StudentPathSummary {
   readonly description: string;
   readonly subject: string;
   readonly language: string;
+  /** Reteach, practice or stretch for a path suggested from skill levels. */
+  readonly focus: PathFocus | null;
+  readonly standards: readonly string[];
   readonly done: number;
   readonly total: number;
   readonly average: number | null;
@@ -78,6 +82,8 @@ export class ListStudentPaths {
           description: path.description,
           subject: path.subject,
           language: path.language,
+          focus: path.focus,
+          standards: path.standards,
           done: progress.done,
           total: progress.total,
           average: progress.average,

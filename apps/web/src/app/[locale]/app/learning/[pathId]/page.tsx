@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { LearningPathId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PathEditor } from '../../../../../components/learning/path-editor.tsx';
+import { PathFocusChips } from '../../../../../components/learning/path-focus.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import {
   archivePathAction,
@@ -54,6 +55,7 @@ export default async function LearningPathPage(props: Props) {
       </p>
       <h1>{path.title}</h1>
       <TrialAiNotice locale={locale} />
+      <PathFocusChips locale={locale} focus={path.focus} standards={path.standards} />
       <p>
         <span className="chip">{t(`learning.status_${path.status}`)}</span>{' '}
         {t('learning.forStudent', { name })} · {t(`assistant.subject_${path.subject}`)} ·{' '}

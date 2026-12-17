@@ -10,6 +10,7 @@ import {
 } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { SkillBar, SkillBarLegend } from '../../../../../../components/skill-bar.tsx';
+import { SkillPathsPanel } from '../../../../../../components/skill-paths-panel.tsx';
 import { SupportPlanCard } from '../../../../../../components/support-plan-card.tsx';
 import { DraftSupportPlanForm } from '../../../../../../components/support-plan-forms.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
@@ -60,6 +61,11 @@ export default async function ClassSkillsPage(props: Props) {
     timeZone,
   });
   const planList = plans.ok ? plans.value : [];
+  const suggestions = await getAppContainer().suggestSkillPaths.execute({
+    actor: user,
+    classId: cls.id,
+  });
+  const pathRows = suggestions.ok ? suggestions.value.rows : [];
   const saved = (await props.searchParams).plan === 'saved';
   const summary = classSkillSummary(skills, planList);
   const studentHref = (id: string) => `/${locale}/app/classes/${cls.id}/students/${id}#skills`;
@@ -74,6 +80,11 @@ export default async function ClassSkillsPage(props: Props) {
           <p className="profile-eyebrow">{t('skills.intelligenceTitle')}</p>
           <h1>{t('skills.classTitle', { name: cls.name })}</h1>
           <p className="hint">{t('skills.intro', { count: recentSkillQuestions })}</p>
+          <p>
+            <a className="pill-link" href="#skill-paths">
+              {t('skills.pathsTitle')} ↓
+            </a>
+          </p>
         </div>
         <dl className="profile-stats" aria-label={t('skills.classTitle', { name: cls.name })}>
           {[
@@ -210,6 +221,13 @@ export default async function ClassSkillsPage(props: Props) {
           </section>
         ))
       )}
+      <SkillPathsPanel
+        locale={locale}
+        classId={cls.id}
+        subject={cls.subject}
+        grade={cls.grade}
+        rows={pathRows}
+      />
     </section>
   );
 }

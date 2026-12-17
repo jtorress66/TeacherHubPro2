@@ -46,13 +46,19 @@ import { byName } from '../students/roster-order.ts';
 export const learningPathJobKind = 'learning.generate';
 
 /** What a draft job carries; only `request` reaches the AI. */
-interface LearningPathPayload {
+export interface LearningPathPayload {
   readonly request: PathRequest;
   readonly studentId: StudentId;
   readonly classId: ClassId;
 }
 
-interface PathDeps {
+/** A payload as stored: drafts queued before skill paths (2.0 step 2.7) lack these two. */
+type QueuedPayload = Omit<LearningPathPayload, 'request'> & {
+  readonly request: Omit<PathRequest, 'focus' | 'standards'> &
+    Partial<Pick<PathRequest, 'focus' | 'standards'>>;
+};
+
+export interface PathDeps {
   readonly learningPaths: LearningPathRepository;
   readonly lessonAttempts: LessonAttemptRepository;
   readonly classes: ClassRepository;
@@ -71,7 +77,12 @@ async function findOwnPath(
 }
 
 /** Paths the student was given in a subject (drafts are not theirs yet), and their attempts. */
-async function historyOf(deps: PathDeps, actor: User, studentId: StudentId, subject: string) {
+export async function historyOf(
+  deps: PathDeps,
+  actor: User,
+  studentId: StudentId,
+  subject: string,
+) {
   const paths = (await deps.learningPaths.listByStudent(actor.schoolId, studentId)).filter(
     (path) => path.subject === subject && path.status !== 'draft',
   );
@@ -184,7 +195,9 @@ export class LearningPathHandler implements JobHandler {
   async handle(
     job: Job,
   ): Promise<Result<{ readonly pathId: LearningPathId }, { readonly code: JobFailure }>> {
-    const { request, studentId, classId } = job.payload as LearningPathPayload;
+    const { request: sent, studentId, classId } = job.payload as QueuedPayload;
+    // Drafts queued before skill paths (2.0 step 2.7) carry no kind or standards.
+    const request = { ...sent, focus: sent.focus ?? null, standards: sent.standards ?? [] };
     const draft = await this.deps.pathWriter.write(request);
     if (!draft.ok) return draft;
     const path = createLearningPath({
@@ -197,6 +210,8 @@ export class LearningPathHandler implements JobHandler {
       grade: request.grade,
       language: request.language,
       level: request.level,
+      focus: request.focus,
+      standards: request.standards.map((standard) => standard.code),
       ...draft.value,
       createdAt: this.deps.clock.now(),
     });

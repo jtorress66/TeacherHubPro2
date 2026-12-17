@@ -45,6 +45,24 @@ export function learningRepositoryContract(name: string, make: () => LearningRep
   batchFindableContract(`${name} learning paths`, paths);
 
   describe(`${name} (LearningPathRepository)`, () => {
+    it("keeps a skill path's kind and standards, and none on other paths", async () => {
+      const repo = make().paths;
+      const skill = aLearningPath({
+        schoolId: schoolA,
+        id: 'path-1' as LearningPathId,
+        focus: 'reteach',
+        standards: ['4.NF.A.1', '4.NF.A.2'],
+      });
+      const plain = aLearningPath({ schoolId: schoolA, id: 'path-2' as LearningPathId });
+      await repo.save(skill);
+      await repo.save(plain);
+      expect(await repo.findById(schoolA, skill.id)).toMatchObject({
+        focus: 'reteach',
+        standards: ['4.NF.A.1', '4.NF.A.2'],
+      });
+      expect(await repo.findById(schoolA, plain.id)).toMatchObject({ focus: null, standards: [] });
+    });
+
     it('lists oldest first, only the student’s or the class’s', async () => {
       const repo = make().paths;
       const newer = aLearningPath({

@@ -96,6 +96,43 @@ describe('PathWriter', () => {
     expect(prompt).not.toContain('Review first');
   });
 
+  it("names a skill path's kind and the standards it covers, never a student", async () => {
+    const llm = new FakeLlmClient().replyWith(pathReply());
+    await new PathWriter(llm).write(
+      requestOf({
+        topic: null,
+        level: 2,
+        focus: 'reteach',
+        standards: [
+          { code: '4.NF.A.1', description: 'Explain why two fractions are equivalent' },
+          { code: 'MY.1', description: null },
+        ],
+      }),
+    );
+    const prompt = llm.requests[0]?.messages[0]?.content ?? '';
+    expect(prompt).toContain('Topic: the standards below\n');
+    expect(prompt).toContain(
+      'Kind of path: reteach. The student has not shown these standards yet: rebuild them from the basics, one small step at a time.',
+    );
+    expect(prompt).toContain(
+      'Standards to cover: 4.NF.A.1 (Explain why two fractions are equivalent); MY.1',
+    );
+    expect(prompt).toContain(
+      'Start the objective of each lesson with the code of the standard it covers, like "4.NF.A.1: …". Cover every standard.',
+    );
+  });
+
+  it('describes practice and stretch paths in their own words', async () => {
+    const llm = new FakeLlmClient().replyWith(pathReply()).replyWith(pathReply());
+    const writer = new PathWriter(llm);
+    await writer.write(requestOf({ focus: 'practice' }));
+    await writer.write(requestOf({ focus: 'stretch' }));
+    const [practice, stretch] = llm.requests.map((sent) => sent.messages[0]?.content ?? '');
+    expect(practice).toContain('Kind of path: practice.');
+    expect(stretch).toContain('Kind of path: stretch.');
+    expect(practice).toContain('Topic: Comparing fractions\n');
+  });
+
   it('returns the checked path, with each right answer as its option', async () => {
     const llm = new FakeLlmClient().replyWith(pathReply());
     const draft = unwrap(await new PathWriter(llm).write(requestOf()));
@@ -159,6 +196,19 @@ describe('scorePath', () => {
     });
     expect(scorePath(requestOf({ language: 'es' }), draft).language).toBe(0);
     expect(scorePath(requestOf({ review: ['photosynthesis'] }), draft).focus).toBe(0);
+    const standards = [
+      { code: '4.NF.A.2', description: 'Compare two fractions' },
+      { code: '5.LS.1', description: null },
+    ];
+    const tagged = {
+      ...draft,
+      lessons: draft.lessons.map((lesson) => ({
+        ...lesson,
+        objective: `4.NF.A.2: ${lesson.objective}`,
+      })),
+    };
+    expect(scorePath(requestOf({ standards }), tagged).focus).toBe(0.5);
+    expect(scorePath(requestOf({ standards }), draft).focus).toBe(0);
     expect(scorePath(request, null)).toEqual(Object.fromEntries(pathMetrics.map((m) => [m, 0])));
   });
 });

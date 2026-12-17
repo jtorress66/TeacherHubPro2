@@ -3039,9 +3039,174 @@ tr[aria-current='true'] {
   }
 }
 
+/*
+ * TeacherHubPro 2.0 learning paths from skills: one row per student with their suggested kind
+ * of path (reteach, practice, stretch in their level's colour) and its standards.
+ */
+.skill-paths {
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 45%
+    ),
+    var(--surface);
+}
+
+.skill-paths-head {
+  gap: 0.4rem;
+}
+
+.skill-paths-head p {
+  margin: 0;
+}
+
+.focus-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.focus-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skill-path-rows {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-path-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(8rem, 12rem) minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--skill, var(--border));
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.skill-path-row:has(input:checked) {
+  background: color-mix(in srgb, var(--skill) 9%, var(--surface-2));
+}
+
+.skill-path-row.is-none {
+  border-inline-start-color: var(--border);
+  opacity: 0.8;
+}
+
+.skill-path-tick {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.skill-path-name {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skill-path-focus,
+.path-focus {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.skill-path-none {
+  font-size: 0.9rem;
+}
+
+.skill-paths-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.path-focus-student {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+}
+
+.practice-paths {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practice-path {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.practice-path-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-weight: 700;
+}
+
+.practice-path-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.practice-path-bar progress {
+  flex: 1 1 10rem;
+  height: 0.5rem;
+  accent-color: var(--green);
+}
+
+@media (max-width: 700px) {
+  .skill-path-row {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .skill-path-focus,
+  .skill-path-none,
+  .skill-path-row > .pill-link {
+    grid-column: 3;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .student-tab,
   .pill-link,
+  .skill-path-row,
   .profile-card,
   .skill-tile,
   .growth-point,

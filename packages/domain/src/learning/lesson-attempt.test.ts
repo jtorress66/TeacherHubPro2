@@ -34,6 +34,8 @@ const path = (overrides: Partial<LearningPath> = {}): LearningPath => ({
   status: 'assigned',
   createdAt: new Date('2026-11-01T10:00:00Z'),
   assignedAt: new Date('2026-11-01T11:00:00Z'),
+  focus: null,
+  standards: [],
   ...overrides,
 });
 

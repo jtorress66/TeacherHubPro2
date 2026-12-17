@@ -107,6 +107,19 @@ describe('RequestLearningPath', () => {
     }
   });
 
+  it('still drafts a job queued before skill paths, as a path with no kind', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const [job] = valueOf(await s.request({ studentId: s.ana.id }));
+    if (job === undefined) throw new Error('no job');
+    const { request, ...rest } = job.payload as { request: Record<string, unknown> };
+    const older = Object.fromEntries(
+      Object.entries(request).filter(([key]) => key !== 'focus' && key !== 'standards'),
+    );
+    const path = await s.run({ ...job, payload: { ...rest, request: older } });
+    expect(path).toMatchObject({ focus: null, standards: [] });
+  });
+
   it('adapts the next path to the scores: up a level, with mastered objectives', async () => {
     const world = makeWorld();
     const s = await setUp(world);

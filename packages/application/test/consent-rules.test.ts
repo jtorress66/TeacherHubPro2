@@ -16,6 +16,7 @@ import {
   PostConsentRequest,
   RequestAiGrading,
   RequestLearningPath,
+  RequestSkillPaths,
   RequestStudentInsight,
   SaveQuestions,
   SetConsentRules,
@@ -23,6 +24,7 @@ import {
   SubmitAnswers,
 } from '../src/index.ts';
 import { colleagueOf, gradedClass, valueOf } from './classroom.ts';
+import { groupedClass } from './support-plan-class.ts';
 import { makeWorld, type World } from './world.ts';
 
 const forbidden = { ok: false, error: { code: 'forbidden' } };
@@ -253,6 +255,31 @@ describe('AI use with family permission', () => {
 
     const job = valueOf(await new RequestAiGrading(world).execute(base));
     expect(job?.payload).toMatchObject({ studentIds: [setup.ana.id] });
+  });
+
+  it('skips students whose family said no in paths suggested from skills', async () => {
+    const world = makeWorld();
+    const setup = await groupedClass(world);
+    valueOf(await setRules(world, setup.actor, false, 'opt_out'));
+    await familyAnswers(
+      world,
+      setup,
+      setup.ben.id,
+      await ask(world, setup.actor, 'ai_use'),
+      'declined',
+    );
+    const skillPaths = (studentIds: readonly StudentId[]) =>
+      new RequestSkillPaths(world).execute({
+        actor: setup.actor,
+        classId: setup.cls.id,
+        studentIds,
+        subject: 'math',
+        grade: '4',
+      });
+    expect(valueOf(await skillPaths([setup.ana.id, setup.ben.id])).map((j) => j.payload)).toEqual([
+      expect.objectContaining({ studentId: setup.ana.id }),
+    ]);
+    expect(await skillPaths([setup.ben.id])).toEqual(noAiPermission);
   });
 
   it('skips students without permission in learning paths and student insights', async () => {

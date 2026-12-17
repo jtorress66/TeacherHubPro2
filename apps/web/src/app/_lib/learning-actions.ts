@@ -56,6 +56,34 @@ export async function requestLearningPathsAction(
   redirect(`${learningPath(locale)}?class=${encodeURIComponent(classId)}&jobs=${ids}`);
 }
 
+/**
+ * TeacherHubPro 2.0: drafts the skill paths of the ticked students, then waits on the learning
+ * page. The use case works out each student's kind and standards again from their levels.
+ */
+export async function requestSkillPathsAction(
+  _state: LearningFormState,
+  data: FormData,
+): Promise<LearningFormState> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale);
+  const classId = text(data, 'classId');
+  const studentIds = data
+    .getAll('studentId')
+    .filter((value): value is string => typeof value === 'string' && value !== '')
+    .slice(0, 200) as StudentId[];
+  const jobs = await getAppContainer().requestSkillPaths.execute({
+    actor: user,
+    classId: classId as ClassId,
+    studentIds,
+    subject: text(data, 'subject'),
+    grade: text(data, 'grade'),
+    language: text(data, 'language'),
+  });
+  if (!jobs.ok) return rejectedForm(jobs.error, locale, data);
+  const ids = jobs.value.map((job) => job.id).join(',');
+  redirect(`${learningPath(locale)}?class=${encodeURIComponent(classId)}&jobs=${ids}`);
+}
+
 const check = z.object({
   prompt: z.string().max(400),
   options: z.array(z.string().max(400)).max(10),

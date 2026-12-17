@@ -9,6 +9,7 @@ import {
   type ValidationError,
 } from '../shared/validation.ts';
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
+import { isPathFocus, maxPathStandards, type PathFocus, type PathStandard } from './skill-path.ts';
 
 /** 1 rebuilds foundations, 3 is on grade level, 5 stretches past it. */
 export const learningLevels = { min: 1, onGrade: 3, max: 5 } as const;
@@ -35,6 +36,10 @@ export interface PathRequest {
   readonly mastered: readonly string[];
   /** Written for English learners (WIDA levels, vocabulary, sentence frames). */
   readonly esl: boolean;
+  /** For a path suggested from skill levels: reteach, practice or stretch; otherwise null. */
+  readonly focus: PathFocus | null;
+  /** The standards a skill path covers (codes and official descriptions), at most 3. */
+  readonly standards: readonly PathStandard[];
 }
 
 export interface PathRequestInput {
@@ -47,6 +52,8 @@ export interface PathRequestInput {
   readonly review?: readonly string[];
   readonly mastered?: readonly string[];
   readonly esl?: boolean;
+  readonly focus?: string | null;
+  readonly standards?: readonly PathStandard[];
 }
 
 export const isSubject = (value: string): value is AssistantSubject =>
@@ -61,6 +68,18 @@ const focus = (items: readonly string[] | undefined): string[] =>
     .filter((item) => item !== '')
     .slice(0, maxFocus);
 
+const pathStandards = (items: readonly PathStandard[] | undefined): PathStandard[] =>
+  (items ?? [])
+    .map((item) => {
+      const description = (item.description ?? '').trim().slice(0, maxObjectiveLength);
+      return {
+        code: item.code.trim().slice(0, 40),
+        description: description === '' ? null : description,
+      };
+    })
+    .filter((item) => item.code !== '')
+    .slice(0, maxPathStandards);
+
 export function createPathRequest(input: PathRequestInput): Result<PathRequest, ValidationError> {
   if (!isSubject(input.subject)) return invalid('subject', 'invalid_format');
   if (!isGradeLevel(input.grade)) return invalid('grade', 'invalid_format');
@@ -72,6 +91,8 @@ export function createPathRequest(input: PathRequestInput): Result<PathRequest, 
   }
   const topic = optionalText('topic', input.topic);
   if (!topic.ok) return topic;
+  const kind = input.focus ?? null;
+  if (kind !== null && !isPathFocus(kind)) return invalid('focus', 'invalid_format');
   return ok({
     subject: input.subject,
     grade: input.grade,
@@ -82,5 +103,7 @@ export function createPathRequest(input: PathRequestInput): Result<PathRequest, 
     review: focus(input.review),
     mastered: focus(input.mastered),
     esl: input.esl === true,
+    focus: kind,
+    standards: pathStandards(input.standards),
   });
 }

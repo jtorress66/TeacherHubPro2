@@ -8,6 +8,7 @@ import { ok, type Result } from '../shared/result.ts';
 import { invalid, requiredText, type ValidationError } from '../shared/validation.ts';
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
 import { isLearningLevel, isSubject, lessonCountRange } from './path-request.ts';
+import { isPathFocus, maxPathStandards, type PathFocus } from './skill-path.ts';
 
 /** One multiple-choice question that checks a lesson; `answer` is the right option's index. */
 export interface LessonCheck {
@@ -47,6 +48,10 @@ export interface LearningPath {
   readonly status: PathStatus;
   readonly createdAt: Date;
   readonly assignedAt: Date | null;
+  /** TeacherHubPro 2.0: reteach, practice or stretch when suggested from skill levels. */
+  readonly focus: PathFocus | null;
+  /** The standard codes a skill path covers. */
+  readonly standards: readonly string[];
 }
 
 export interface LearningPathInput {
@@ -63,6 +68,8 @@ export interface LearningPathInput {
   readonly description: string;
   readonly lessons: readonly LearningLesson[];
   readonly createdAt: Date;
+  readonly focus?: PathFocus | null;
+  readonly standards?: readonly string[];
 }
 
 export const lessonMinutesRange = { min: 5, max: 60 } as const;
@@ -161,6 +168,8 @@ export function createLearningPath(input: LearningPathInput): Checked<LearningPa
     status: 'draft',
     createdAt: input.createdAt,
     assignedAt: null,
+    focus: isPathFocus(input.focus) ? input.focus : null,
+    standards: (input.standards ?? []).slice(0, maxPathStandards),
   });
 }
 

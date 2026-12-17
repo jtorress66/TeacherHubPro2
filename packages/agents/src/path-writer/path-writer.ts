@@ -6,6 +6,7 @@ import {
   validatePathDraft,
   type LearningLesson,
   type PathDraft,
+  type PathFocus,
   type PathRequest,
   type Result,
 } from '@thp/domain';
@@ -50,13 +51,37 @@ const levelWords: Readonly<Record<number, string>> = {
   5: 'a challenge well above grade level',
 };
 
+/** What each kind of skill path asks of the writer. */
+const focusWords: Readonly<Record<PathFocus, string>> = {
+  reteach:
+    'reteach. The student has not shown these standards yet: rebuild them from the basics, one small step at a time.',
+  practice:
+    'practice. The student is close on these standards: give varied practice at grade level so they become secure.',
+  stretch:
+    'stretch. The student has shown these standards: extend them with harder problems and new contexts.',
+};
+
+const standardText = (standard: PathRequest['standards'][number]): string =>
+  standard.description === null ? standard.code : `${standard.code} (${standard.description})`;
+
 function prompt(request: PathRequest): string {
-  const topic = request.topic ?? 'the next step in this subject for this grade';
+  const topic =
+    request.topic ??
+    (request.standards.length > 0
+      ? 'the standards below'
+      : 'the next step in this subject for this grade');
   return [
     stablePrefix + `Write ${String(request.lessonCount)} lessons.`,
     `Subject: ${subjectNames[request.subject]}. Grade: ${request.grade}.`,
     `Topic: ${topic}\n`,
     `Level ${String(request.level)} of ${String(learningLevels.max)}: ${levelWords[request.level] ?? 'on grade level'}.`,
+    ...(request.focus === null ? [] : [`Kind of path: ${focusWords[request.focus]}`]),
+    ...(request.standards.length > 0
+      ? [
+          `Standards to cover: ${request.standards.map(standardText).join('; ')}`,
+          `Start the objective of each lesson with the code of the standard it covers, like "${request.standards[0]?.code ?? ''}: …". Cover every standard.`,
+        ]
+      : []),
     ...(request.review.length > 0 ? [`Review first: ${request.review.join('; ')}`] : []),
     ...(request.mastered.length > 0
       ? [`Already mastered (build on it, do not repeat): ${request.mastered.join('; ')}`]
@@ -104,7 +129,8 @@ export function reviewPath(request: PathRequest, reply: LlmResponse): Result<Pat
 
 /**
  * Drafts a learning path for the teacher to review. It is sent the subject, grade, language,
- * level and the objectives to review or already mastered: never the student's name or any ID.
+ * level, the objectives to review or already mastered and, for a skill path, its kind and
+ * standards: never the student's name, scores or any ID.
  */
 export class PathWriter implements PathWriterPort {
   constructor(private readonly llm: LlmClient) {}

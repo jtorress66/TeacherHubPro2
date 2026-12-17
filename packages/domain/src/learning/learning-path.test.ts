@@ -47,7 +47,18 @@ const input = (overrides: Partial<LearningPathInput> = {}): LearningPathInput =>
 describe('createLearningPath', () => {
   it('starts as a draft the teacher reviews', () => {
     const path = createLearningPath(input());
-    expect(path.ok && path.value).toMatchObject({ status: 'draft', assignedAt: null, level: 3 });
+    expect(path.ok && path.value).toMatchObject({
+      status: 'draft',
+      assignedAt: null,
+      level: 3,
+      focus: null,
+      standards: [],
+    });
+  });
+
+  it('remembers the kind and standards of a path suggested from skills', () => {
+    const path = createLearningPath(input({ focus: 'stretch', standards: ['4.NF.A.1'] }));
+    expect(path.ok && path.value).toMatchObject({ focus: 'stretch', standards: ['4.NF.A.1'] });
   });
 
   it('needs 3 to 8 lessons', () => {
@@ -171,7 +182,35 @@ describe('createPathRequest', () => {
         review: ['Compare fractions'],
         mastered: [],
         esl: false,
+        focus: null,
+        standards: [],
       },
+    });
+  });
+
+  it("carries a skill path's kind and up to 3 standards, trimmed", () => {
+    const skill = createPathRequest({
+      ...request,
+      focus: 'reteach',
+      standards: [
+        { code: ' 4.NF.A.1 ', description: ' Explain equivalent fractions ' },
+        { code: '4.NF.A.2', description: null },
+        { code: '  ', description: null },
+        { code: '4.NF.B.3', description: null },
+        { code: '4.NF.B.4', description: null },
+      ],
+    });
+    expect(skill.ok && skill.value).toMatchObject({
+      focus: 'reteach',
+      standards: [
+        { code: '4.NF.A.1', description: 'Explain equivalent fractions' },
+        { code: '4.NF.A.2', description: null },
+        { code: '4.NF.B.3', description: null },
+      ],
+    });
+    expect(createPathRequest({ ...request, focus: 'sideways' })).toMatchObject({
+      ok: false,
+      error: { field: 'focus', code: 'invalid_format' },
     });
   });
 
