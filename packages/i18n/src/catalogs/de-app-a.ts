@@ -326,6 +326,19 @@ export const deAppA = {
     practice: 'Übung in Spielen ({games}): {percent} % richtig bei {answered} Antworten',
   },
   student360: {
+    navLink: 'Schüler 360',
+    finderTitle: 'Schüler 360',
+    finderIntro:
+      'Alle Schülerinnen und Schüler an einem Ort: Noten, Anwesenheit, Notizen und in TeacherHubPro 2.0 das Lernprofil. Suchen Sie ein Kind und öffnen Sie seine Seite.',
+    finderCount: '{students} Schüler/innen · {classes} Klassen',
+    finderSearch: 'Schüler/innen suchen',
+    finderSearchHint: 'Vor- oder Nachname',
+    finderClasses: 'Klassen',
+    finderAll: 'Alle Klassen',
+    finderNone: 'Niemand passt zur Suche.',
+    finderEmpty:
+      'Noch keine Schüler/innen. Fügen Sie einer Klasse Schüler/innen hinzu, um sie hier zu sehen.',
+    finderOpen: 'Schüler 360 für {name} öffnen',
     back: 'Zurück zur Klasse',
     edit: 'Angaben bearbeiten',
     average: 'Durchschnitt',
