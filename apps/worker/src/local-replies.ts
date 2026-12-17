@@ -8,6 +8,7 @@ import {
   insightSystemPrompt,
   misconceptionSystemPrompt,
   standardsSystemPrompt,
+  supportPlanSystemPrompt,
   briefSystemPrompt,
   blogPostSystemPrompt,
   blogTopicSystemPrompt,
@@ -714,6 +715,33 @@ function standardsReply(request: LlmRequest): string {
   });
 }
 
+/**
+ * A short plan for the group's standard (a stand-in for local runs). Its words are in none of the
+ * language checker's lists, so it passes for a teacher in any language.
+ */
+function supportPlanReply(request: LlmRequest): string {
+  const label = 'The group: ';
+  const line =
+    promptOf(request)
+      .split('\n')
+      .find((text) => text.startsWith(label))
+      ?.slice(label.length) ?? '{}';
+  const group = JSON.parse(line) as { readonly standard?: { readonly code?: string } };
+  const code = group.standard?.code ?? '';
+  return JSON.stringify({
+    standard: code,
+    goal: `Local draft: ${code}`,
+    strategy: 'Local draft: model it, practise it, check it.',
+    activities: [
+      { text: 'Warm-up: 5 quick questions', minutes: 10 },
+      { text: 'Practice in pairs', minutes: 15 },
+    ],
+    materials: ['worksheet', 'quiz', 'game'],
+    check: 'Quick quiz: 5 questions',
+    reviewInDays: 10,
+  });
+}
+
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([
   [contentSystemPrompt, contentReply],
   [slidesSystemPrompt, slidesReply],
@@ -733,6 +761,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [explanationSystemPrompt, explanationReply],
   [misconceptionSystemPrompt, misconceptionReply],
   [standardsSystemPrompt, standardsReply],
+  [supportPlanSystemPrompt, supportPlanReply],
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],

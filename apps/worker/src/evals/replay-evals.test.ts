@@ -6,6 +6,7 @@ import type {
   ExplanationMetric,
   MisconceptionMetric,
   StandardsMetric,
+  SupportPlanMetric,
   GameMetric,
   PathMetric,
   InsightMetric,
@@ -24,6 +25,7 @@ import { explanationCases, runExplanationEvals } from './explanation-evals.ts';
 import { gameCases, runGameEvals } from './game-evals.ts';
 import { misconceptionCases, runMisconceptionEvals } from './misconception-evals.ts';
 import { runStandardsEvals, standardsCases } from './standards-evals.ts';
+import { runSupportPlanEvals, supportPlanCases, supportPlanKey } from './support-plan-evals.ts';
 import { pathCases, runPathEvals } from './path-evals.ts';
 import { extractorCases, graderCases, runExtractorEvals, runGraderEvals } from './grading-evals.ts';
 import { insightCases, runInsightEvals } from './insight-evals.ts';
@@ -52,6 +54,7 @@ const thresholds = JSON.parse(
   'explanation-writer': Record<ExplanationMetric, number>;
   'misconception-writer': Record<MisconceptionMetric, number>;
   'standards-suggester': Record<StandardsMetric, number>;
+  'support-plan-writer': Record<SupportPlanMetric, number>;
   'path-writer': Record<PathMetric, number>;
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
@@ -159,6 +162,18 @@ describe('replay evals (saved replies, no API calls)', () => {
     const report = await runStandardsEvals(replay('standards'), thresholds['standards-suggester']);
     expect(report.failing, formatReport(report)).toEqual([]);
     expect(report.average).toEqual({ structure: 1, matches: 1, precision: 1 });
+  });
+
+  it('the support plan writer has a saved reply for every group and meets its thresholds', async () => {
+    expect(Object.keys(loadReplays('support-plans')).sort()).toEqual(
+      supportPlanCases.map(supportPlanKey).sort(),
+    );
+    const report = await runSupportPlanEvals(
+      replay('support-plans'),
+      thresholds['support-plan-writer'],
+    );
+    expect(report.failing, formatReport(report)).toEqual([]);
+    expect(report.average).toEqual({ structure: 1, language: 1, focus: 1, fitsLevel: 1 });
   });
 
   it('the path writer meets its thresholds', async () => {

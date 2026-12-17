@@ -874,6 +874,8 @@ export const ptAppB = {
     openDoc: 'Abrir o arquivo',
   },
   games: {
+    prefilled:
+      'Preenchido com o seu plano de apoio. Confira e mude o que quiser antes de a IA escrever o jogo.',
     explainTitle: 'Explicações com IA',
     explainIntro:
       'Cartões sem “Por quê”: {count}. A IA escreve uma para cada um; você as revisa e edita antes de salvar. Suas próprias explicações são mantidas.',
@@ -1518,6 +1520,7 @@ export const ptAppB = {
     no_answers: 'Esta aula ainda não tem respostas para ler.',
     no_standards: 'Primeiro adicione os padrões que esta tarefa avalia, na página da tarefa.',
     no_questions: 'Primeiro adicione perguntas, para que a IA tenha algo para ler.',
+    empty_group: 'Não há ninguém neste grupo agora, então não há para quem planejar.',
     over_budget:
       'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',
     sample_school:

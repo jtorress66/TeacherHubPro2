@@ -6,6 +6,7 @@ import type {
   ExplanationMetric,
   MisconceptionMetric,
   StandardsMetric,
+  SupportPlanMetric,
   GameMetric,
   PathMetric,
   InsightMetric,
@@ -23,6 +24,7 @@ import { formatReport, type EvalReport } from './evals/eval-report.ts';
 import { runExplanationEvals } from './evals/explanation-evals.ts';
 import { runMisconceptionEvals } from './evals/misconception-evals.ts';
 import { runStandardsEvals } from './evals/standards-evals.ts';
+import { runSupportPlanEvals } from './evals/support-plan-evals.ts';
 import { runGameEvals } from './evals/game-evals.ts';
 import { runInsightEvals } from './evals/insight-evals.ts';
 import { runQuizEvals } from './evals/quiz-evals.ts';
@@ -59,6 +61,7 @@ const thresholds = JSON.parse(
   'explanation-writer': Record<ExplanationMetric, number>;
   'misconception-writer': Record<MisconceptionMetric, number>;
   'standards-suggester': Record<StandardsMetric, number>;
+  'support-plan-writer': Record<SupportPlanMetric, number>;
   'path-writer': Record<PathMetric, number>;
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
@@ -93,6 +96,7 @@ const suites: readonly [string, () => Promise<EvalReport<string>>][] = [
     () => runMisconceptionEvals(llm, thresholds['misconception-writer']),
   ],
   ['Standards suggester evals', () => runStandardsEvals(llm, thresholds['standards-suggester'])],
+  ['Support plan writer evals', () => runSupportPlanEvals(llm, thresholds['support-plan-writer'])],
   ['Path writer evals', () => runPathEvals(llm, thresholds['path-writer'])],
   ['Insight writer evals', () => runInsightEvals(llm, thresholds['insight-writer'])],
   ['Quiz writer evals', () => runQuizEvals(llm, thresholds['quiz-writer'])],

@@ -56,6 +56,7 @@ import type {
   StudentId,
   Submission,
   Subscription,
+  SupportPlan,
   User,
   UserId,
 } from '@thp/domain';
@@ -286,6 +287,13 @@ export interface GameHomeworkRepository extends ScopedRepository<GameHomework> {
   listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly GameHomework[]>;
   delete(schoolId: SchoolId, id: GameHomeworkId): Promise<void>;
   deleteByGame(schoolId: SchoolId, gameId: GameId): Promise<void>;
+}
+
+/** Support plans teachers approved for skill groups. */
+export interface SupportPlanRepository
+  extends ScopedRepository<SupportPlan>, BatchFindable<SupportPlan> {
+  /** Newest approval first. */
+  listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly SupportPlan[]>;
 }
 
 export interface GamePlayRepository extends ScopedRepository<GamePlay> {

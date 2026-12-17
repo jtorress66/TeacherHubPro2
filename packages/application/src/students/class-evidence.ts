@@ -1,5 +1,6 @@
 import {
   standardsOf,
+  type Assignment,
   type Class,
   type ClassSkillsInput,
   type Game,
@@ -28,6 +29,11 @@ export interface ClassEvidenceDeps {
   readonly liveSessions: LiveSessionRepository;
   readonly livePlayers: LivePlayerRepository;
   readonly liveAnswers: LiveAnswerRepository;
+}
+
+/** A class's evidence, with the tested assignments whole (their questions' text included). */
+export interface ClassEvidence extends ClassSkillsInput {
+  readonly assignments: readonly Assignment[];
 }
 
 type Practice = SkillPractice & { readonly studentId: StudentId };
@@ -73,7 +79,7 @@ async function practiceIn(deps: ClassEvidenceDeps, cls: Class, game: Game): Prom
 export async function loadClassEvidence(
   deps: ClassEvidenceDeps,
   cls: Class,
-): Promise<ClassSkillsInput> {
+): Promise<ClassEvidence> {
   const [roster, assignments, games] = await Promise.all([
     deps.students.listByClass(cls.schoolId, cls.id),
     deps.assignments.listByClass(cls.schoolId, cls.id),

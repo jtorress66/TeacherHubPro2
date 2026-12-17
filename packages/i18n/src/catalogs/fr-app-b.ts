@@ -885,6 +885,8 @@ export const frAppB = {
     openDoc: 'Ouvrir le fichier',
   },
   games: {
+    prefilled:
+      'Prérempli avec votre plan de soutien. Vérifiez-le et modifiez ce que vous voulez avant que l’IA écrive le jeu.',
     explainTitle: 'Explications par l’IA',
     explainIntro:
       'Cartes sans « Pourquoi » : {count}. L’IA en rédige une pour chacune ; vous les relisez et les modifiez avant d’enregistrer. Vos propres explications sont conservées.',
@@ -1540,6 +1542,7 @@ export const frAppB = {
     no_answers: 'Ce cours n’a pas encore de réponses à lire.',
     no_standards: 'Ajoutez d’abord les standards évalués par ce devoir, sur la page du devoir.',
     no_questions: 'Ajoutez d’abord des questions, pour que l’IA ait quelque chose à lire.',
+    empty_group: 'Ce groupe est vide pour l’instant : il n’y a personne pour qui planifier.',
     over_budget:
       'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',
     sample_school:

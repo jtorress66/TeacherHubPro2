@@ -759,6 +759,23 @@ export interface GameHomeworkTable {
   closed_at: Date | null;
 }
 
+export interface SupportPlansTable {
+  id: string;
+  school_id: string;
+  class_id: string;
+  teacher_id: string;
+  standard: string;
+  level: string;
+  students: Json;
+  goal: string;
+  strategy: string;
+  activities: Json;
+  materials: Json;
+  follow_up_check: string;
+  review_date: DateText;
+  approved_at: Date;
+}
+
 type Cents = ColumnType<string, number, number>;
 
 export interface BusinessHealthWeeksTable {
@@ -1247,6 +1264,7 @@ export interface Database {
   games: GamesTable;
   game_plays: GamePlaysTable;
   game_homework: GameHomeworkTable;
+  support_plans: SupportPlansTable;
   live_sessions: LiveSessionsTable;
   live_players: LivePlayersTable;
   live_answers: LiveAnswersTable;
