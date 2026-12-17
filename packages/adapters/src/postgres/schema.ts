@@ -774,6 +774,11 @@ export interface SupportPlansTable {
   follow_up_check: string;
   review_date: DateText;
   approved_at: Date;
+  baseline: Json | null;
+  follow_up_assignment_id: string | null;
+  outcome: string | null;
+  outcome_note: string | null;
+  outcome_at: Date | null;
 }
 
 type Cents = ColumnType<string, number, number>;

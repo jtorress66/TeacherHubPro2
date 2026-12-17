@@ -1,80 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { describeStandard, type JobId, type QuestionId, type SupportPlanEdits } from '@thp/domain';
-import { aSubmission } from '@thp/testing';
+import { describeStandard, type JobId } from '@thp/domain';
 import {
   ApproveSupportPlan,
   GetSupportPlanDraft,
   ListApprovals,
   ListSupportPlans,
   RequestSupportPlan,
-  SaveQuestions,
-  SetAssignmentStandards,
   SupportPlanHandler,
   supportPlanJobKind,
 } from '../src/index.ts';
 import { colleagueOf, gradedClass, valueOf } from './classroom.ts';
+import { edits, groupedClass, nf, prompts, timeZone } from './support-plan-class.ts';
 import { advanceDays, makeWorld, type World } from './world.ts';
-
-const nf = 'CCSS.Math.Content.4.NF.A.2';
-const prompts = {
-  q1: 'Which is greater: 3/8 or 3/5?',
-  q2: 'Is 1/2 equal to 2/4?',
-  q3: 'Is 5/12 more or less than 1/2?',
-  q4: 'Order 2/3, 3/4 and 5/8.',
-};
-const timeZone = 'America/Puerto_Rico';
-
-/**
- * A four-question quiz on one standard, confirmed per question: Ana 16 of 40 and Ben 22 of 40,
- * so both need targeted support; Cara has no grade. Ana's and Ben's names never reach the AI.
- */
-async function groupedClass(world: World, email?: string) {
-  const s = await gradedClass(world, email);
-  const quiz = await s.assign('Fractions quiz', 'Pruebas cortas', 40, '2026-08-25');
-  const base = { actor: s.actor, classId: s.cls.id, assignmentId: quiz.id };
-  valueOf(await new SetAssignmentStandards(world).execute({ ...base, standards: [nf] }));
-  valueOf(
-    await new SaveQuestions(world).execute({
-      ...base,
-      questions: Object.entries(prompts).map(([id, prompt]) => ({
-        id: id as QuestionId,
-        type: 'short_answer' as const,
-        prompt,
-        modelAnswer: '3/5',
-        points: 10,
-        standards: [nf],
-      })),
-    }),
-  );
-  const confirmed = async (student: { id: (typeof s.ana)['id'] }, scores: number[]) => {
-    const total = scores.reduce((sum, score) => sum + score, 0);
-    await world.submissions.save({
-      ...aSubmission({
-        id: `sub-${student.id}` as ReturnType<typeof aSubmission>['id'],
-        schoolId: s.actor.schoolId,
-        assignmentId: quiz.id,
-        studentId: student.id,
-        maxPoints: 40,
-        questionScores: Object.fromEntries(
-          scores.map((score, i) => [
-            `q${String(i + 1)}`,
-            { score, feedback: null, source: 'auto' as const },
-          ]),
-        ),
-      }),
-      status: 'confirmed',
-      finalScore: total,
-      confirmedBy: s.actor.id,
-    });
-    return { studentId: student.id, status: 'graded' as const, score: total };
-  };
-  await s.grade(quiz.id, [
-    await confirmed(s.ana, [0, 10, 2, 4]),
-    await confirmed(s.ben, [2, 10, 6, 4]),
-  ]);
-  const group = { actor: s.actor, classId: s.cls.id, standard: nf, level: 'reteach' as const };
-  return { ...s, quiz, group };
-}
 
 /** Runs the queued job the way the worker does. */
 async function runJob(world: World) {
@@ -84,16 +21,6 @@ async function runJob(world: World) {
   if (result.ok) await world.jobs.complete(claimed.id, result.value);
   return result;
 }
-
-const edits = (overrides: Partial<SupportPlanEdits> = {}): SupportPlanEdits => ({
-  goal: 'Compare fractions with benchmarks',
-  strategy: 'Fraction strips first.',
-  activities: [{ text: 'Strips', minutes: 10 }],
-  materials: ['worksheet', 'quiz'],
-  check: 'A 5-question quiz',
-  reviewDate: '2026-09-15',
-  ...overrides,
-});
 
 describe('Support plans: the AI drafts a plan for a skill group', () => {
   it('sends the standard, the group’s size and range and its most-missed questions, never names', async () => {
@@ -176,9 +103,10 @@ describe('Support plans: the teacher edits and approves', () => {
       reviewDate: '2026-09-15',
       approvedAt: world.clock.now(),
     });
-    expect(
-      valueOf(await new ListSupportPlans(world).execute({ actor: s.actor, classId: s.cls.id })),
-    ).toEqual([plan]);
+    const listed = valueOf(
+      await new ListSupportPlans(world).execute({ actor: s.actor, classId: s.cls.id, timeZone }),
+    );
+    expect(listed.map((view) => view.plan)).toEqual([plan]);
     const approvals = valueOf(
       await new ListApprovals(world).execute({
         actor: s.actor,
@@ -215,7 +143,9 @@ describe('Support plans: the teacher edits and approves', () => {
       }),
     ).toEqual({ ok: false, error: { code: 'empty_group' } });
     expect(
-      valueOf(await new ListSupportPlans(world).execute({ actor: s.actor, classId: s.cls.id })),
+      valueOf(
+        await new ListSupportPlans(world).execute({ actor: s.actor, classId: s.cls.id, timeZone }),
+      ),
     ).toEqual([]);
   });
 });
@@ -230,7 +160,7 @@ describe('Support plans: who can see and make them', () => {
     const approve = (actor: typeof s.actor) =>
       new ApproveSupportPlan(world).execute({ ...s.group, actor, timeZone, edits: edits() });
     const list = (actor: typeof s.actor) =>
-      new ListSupportPlans(world).execute({ actor, classId: s.cls.id });
+      new ListSupportPlans(world).execute({ actor, classId: s.cls.id, timeZone });
 
     const forbidden = { ok: false, error: { code: 'forbidden' } };
     const notFound = { ok: false, error: { code: 'not_found' } };

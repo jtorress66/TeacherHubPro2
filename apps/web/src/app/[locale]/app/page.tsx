@@ -44,6 +44,7 @@ export default async function DashboardPage(props: LocaleParams) {
   const intelligence = school.preview
     ? await app.getClassroomIntelligence.execute({ actor: user })
     : [];
+  const saved = school.preview ? await app.getTimeSaved.execute({ actor: user, timeZone }) : null;
   const news = (await app.listAnnouncements.execute({ actor: user })).announcements.slice(0, 3);
   const coming = upcomingSchoolEvents(
     (await app.listSchoolEvents.execute({ actor: user, today: localDateIn(new Date(), timeZone) }))
@@ -100,7 +101,11 @@ export default async function DashboardPage(props: LocaleParams) {
       {ownClasses.length === 0 ? <SampleClassOffer locale={locale} /> : null}
       <WelcomeTour locale={locale} />
       {intelligence.length === 0 ? null : (
-        <ClassroomIntelligence locale={locale} classes={intelligence} />
+        <ClassroomIntelligence
+          locale={locale}
+          classes={intelligence}
+          timeSaved={saved?.ok === true ? saved.value : null}
+        />
       )}
       {newApplications === 0 ? null : (
         <p className="card prep-ready" data-testid="new-applications">

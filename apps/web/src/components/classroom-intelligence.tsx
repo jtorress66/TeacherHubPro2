@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import type { ClassIntelligence } from '@thp/application';
+import type { TimeSaved } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { SkillBar, SkillBarLegend } from './skill-bar.tsx';
+import { TimeSavedLine } from './time-saved.tsx';
 
 /**
  * TeacherHubPro 2.0, on the Command Center: for each of the teacher's classes, the standards
@@ -10,6 +12,7 @@ import { SkillBar, SkillBarLegend } from './skill-bar.tsx';
 export function ClassroomIntelligence(props: {
   readonly locale: Locale;
   readonly classes: readonly ClassIntelligence[];
+  readonly timeSaved: TimeSaved | null;
 }) {
   const { locale } = props;
   const t = createTranslator(locale);
@@ -21,6 +24,7 @@ export function ClassroomIntelligence(props: {
     >
       <h2 id="classroom-intelligence-heading">{t('skills.intelligenceTitle')}</h2>
       <p className="hint">{t('skills.intelligenceIntro')}</p>
+      {props.timeSaved === null ? null : <TimeSavedLine locale={locale} saved={props.timeSaved} />}
       <SkillBarLegend locale={locale} />
       {props.classes.map(({ cls, skills }) => (
         <section key={cls.id} className="stack" aria-label={cls.name}>

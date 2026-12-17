@@ -2152,6 +2152,44 @@ tr[aria-current='true'] {
   padding-left: 1.25rem;
 }
 
+.support-plan-follow-up {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.follow-up-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+}
+
+.follow-up-link .field {
+  flex: 1 1 14rem;
+}
+
+.follow-up-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.follow-up-table caption {
+  text-align: start;
+  font-weight: 600;
+}
+
+.follow-up-table th,
+.follow-up-table td {
+  text-align: start;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.time-saved-method {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
 @media (max-width: 600px) {
   .support-plan-parts {
     grid-template-columns: 1fr;

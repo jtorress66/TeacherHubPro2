@@ -4,7 +4,9 @@ import { useActionState } from 'react';
 import {
   activityMinutesRange,
   supportMaterials,
+  supportOutcomes,
   type SupportLevel,
+  type SupportOutcome,
   type SupportPlanDraft,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
@@ -12,6 +14,7 @@ import type { LiveFormState } from '../app/_lib/live-actions.ts';
 import {
   approveSupportPlanAction,
   draftSupportPlanAction,
+  recordOutcomeAction,
 } from '../app/_lib/support-plan-actions.ts';
 import { prefill } from '../server/form-values.ts';
 import { activityRows } from '../server/support-plan-form.ts';
@@ -134,6 +137,51 @@ export function SupportPlanForm(
         error={errors?.reviewDate}
       />
       <Submit label={t('skills.planApprove')} />
+    </form>
+  );
+}
+
+/** "Did it work?": the teacher's verdict on an approved plan, with an optional note. */
+export function OutcomeForm(props: {
+  readonly locale: Locale;
+  readonly classId: string;
+  readonly planId: string;
+  readonly outcome: SupportOutcome | null;
+  readonly note: string | null;
+}) {
+  const t = createTranslator(props.locale);
+  const [state, action] = useActionState(recordOutcomeAction, initial);
+  const sent = prefill(state.values);
+  const errors = state.errors;
+  const chosen = sent.text('outcome', props.outcome ?? '');
+  return (
+    <form key={sent.key} action={action} className="stack" aria-label={t('skills.outcomeTitle')}>
+      <Hidden values={{ locale: props.locale, classId: props.classId, planId: props.planId }} />
+      <FormAlert message={errors?.form} />
+      <fieldset className="checks">
+        <legend>{t('skills.outcomeTitle')}</legend>
+        {supportOutcomes.map((outcome) => (
+          <label key={outcome} className="checkbox">
+            <input
+              type="radio"
+              name="outcome"
+              value={outcome}
+              defaultChecked={chosen === outcome}
+            />{' '}
+            {t(`skills.outcome_${outcome}`)}
+          </label>
+        ))}
+        {errors?.outcome ? <p className="field-error">{errors.outcome}</p> : null}
+      </fieldset>
+      <TextArea
+        id={`outcome-note-${props.planId}`}
+        name="note"
+        rows={2}
+        label={t('skills.outcomeNote')}
+        defaultValue={sent.text('note', props.note ?? '')}
+        error={errors?.outcomeNote}
+      />
+      <Submit label={t('skills.outcomeSave')} />
     </form>
   );
 }

@@ -2,6 +2,8 @@ import {
   activityMinutesRange,
   supportLevels,
   supportMaterials,
+  supportOutcomes,
+  type AssignmentId,
   type ClassId,
   type SchoolId,
   type StudentId,
@@ -34,6 +36,22 @@ const activity = (value: unknown): SupportActivity => {
   return { text, minutes };
 };
 
+/** Each student's percent when the plan was approved: a whole number or null. */
+function baselineOf(value: unknown): Record<string, number | null> {
+  const parsed = readJson(value);
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    throw new Error('Unexpected value in support_plans.baseline');
+  }
+  return Object.fromEntries(
+    Object.entries(parsed).map(([id, percent]) => {
+      if (percent !== null && typeof percent !== 'number') {
+        throw new Error('Unexpected value in support_plans.baseline');
+      }
+      return [id, percent];
+    }),
+  );
+}
+
 export const supportPlanMapper: RowMapper<SupportPlan, SupportPlansTable> = {
   toRow: (plan) => ({
     id: plan.id,
@@ -50,6 +68,11 @@ export const supportPlanMapper: RowMapper<SupportPlan, SupportPlansTable> = {
     follow_up_check: plan.check,
     review_date: plan.reviewDate,
     approved_at: plan.approvedAt,
+    baseline: plan.baseline === null ? null : toJson(plan.baseline),
+    follow_up_assignment_id: plan.followUpAssignmentId,
+    outcome: plan.outcome,
+    outcome_note: plan.outcomeNote,
+    outcome_at: plan.outcomeAt,
   }),
   fromRow: (row) => ({
     id: row.id as SupportPlanId,
@@ -68,5 +91,11 @@ export const supportPlanMapper: RowMapper<SupportPlan, SupportPlansTable> = {
     check: row.follow_up_check,
     reviewDate: localDate(row.review_date, 'support_plans.review_date'),
     approvedAt: row.approved_at,
+    baseline: row.baseline === null ? null : baselineOf(row.baseline),
+    followUpAssignmentId: row.follow_up_assignment_id as AssignmentId | null,
+    outcome:
+      row.outcome === null ? null : oneOf(supportOutcomes, row.outcome, 'support_plans.outcome'),
+    outcomeNote: row.outcome_note,
+    outcomeAt: row.outcome_at,
   }),
 };

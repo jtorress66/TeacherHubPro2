@@ -46,7 +46,7 @@ Rules for every 2.0 step, on top of `CLAUDE.md`:
 | 2.2 | Student skill levels | Deterministic mastery per student and standard from confirmed per-question scores, games and live games; evidence counts; shown on Student 360 | Unit tests for every decision rule; E2E: confirmed grades produce the expected levels | [ ] |
 | 2.3 | Classroom Intelligence | Command Center redesign: skill bars per class, three groups per skill (enrichment, reinforcement, targeted support) with the evidence behind each | E2E: a class with confirmed results shows the right groups and evidence | [x] |
 | 2.4 | Support plans | AI drafts a plan per group (objective, strategy, activities, worksheet or game, follow-up check, review date); teacher edits and approves; materials made with existing tools; approvals logged | Evals meet thresholds; E2E: draft, edit, approve, materials created | [x] |
-| 2.5 | Did it work? | Follow-up check linked to the plan; before and after results; teacher records the outcome; time saved this week (honest, labelled method) | E2E: plan, follow-up results, outcome shown | [ ] |
+| 2.5 | Did it work? | Follow-up check linked to the plan; before and after results; teacher records the outcome; time saved this week (honest, labelled method) | E2E: plan, follow-up results, outcome shown | [x] |
 
 Phase 2 (learning profiles, student learning companion, family learning partnership, Real-World Learning Studio), Phase 3 (school dashboard, professional development coach, pilot program) and Phase 4 (collaboration network, impact reports, more curriculum frameworks) are planned after Phase 1, each with its own plan for approval.
 

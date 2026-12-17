@@ -149,6 +149,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0080_support_plan_follow_up',
           '0079_support_plans',
           '0078_school_preview',
           '0077_game_homework',
@@ -316,6 +317,7 @@ describe('migrations', () => {
           '0077_game_homework',
           '0078_school_preview',
           '0079_support_plans',
+          '0080_support_plan_follow_up',
         ],
       },
     });

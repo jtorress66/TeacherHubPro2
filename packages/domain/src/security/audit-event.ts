@@ -43,6 +43,7 @@ export const auditActions = [
   'school_preview_turned_off',
   'ai_standards_approved',
   'ai_support_plan_approved',
+  'support_plan_outcome_recorded',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 

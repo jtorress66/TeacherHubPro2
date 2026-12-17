@@ -672,6 +672,7 @@ export const aSupportPlan = (
         level: 'reteach',
         students: ['student-1' as StudentId],
         approvedAt: new Date('2026-12-16T15:00:00Z'),
+        baseline: { 'student-1': 35 },
         ...overrides,
       },
       {

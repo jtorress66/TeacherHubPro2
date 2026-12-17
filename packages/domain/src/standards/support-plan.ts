@@ -77,7 +77,22 @@ export interface SupportPlan extends SupportPlanContent {
   readonly students: readonly StudentId[];
   readonly reviewDate: LocalDate;
   readonly approvedAt: Date;
+  /**
+   * Each student's whole percent on the standard when the plan was approved (null for a student
+   * without one); null for plans approved before it was recorded.
+   */
+  readonly baseline: Readonly<Record<string, number | null>> | null;
+  /** The assignment the teacher linked as the plan's follow-up check. */
+  readonly followUpAssignmentId: AssignmentId | null;
+  /** What the teacher recorded about whether the plan worked. */
+  readonly outcome: SupportOutcome | null;
+  readonly outcomeNote: string | null;
+  readonly outcomeAt: Date | null;
 }
+
+/** The teacher's verdict on a plan. */
+export const supportOutcomes = ['worked', 'partly', 'not_worked'] as const;
+export type SupportOutcome = (typeof supportOutcomes)[number];
 
 /** The plan as the teacher sent it from the form, before checking. */
 export interface SupportPlanEdits {
@@ -89,7 +104,11 @@ export interface SupportPlanEdits {
   readonly reviewDate: string;
 }
 
-export type SupportPlanFacts = Omit<SupportPlan, keyof SupportPlanContent | 'reviewDate'>;
+type FollowUpFields = 'followUpAssignmentId' | 'outcome' | 'outcomeNote' | 'outcomeAt';
+export type SupportPlanFacts = Omit<
+  SupportPlan,
+  keyof SupportPlanContent | 'reviewDate' | FollowUpFields
+>;
 
 function checkActivities(
   rows: SupportPlanEdits['activities'],
@@ -153,6 +172,10 @@ export function createSupportPlan(
     materials: materials.value,
     check: check.value,
     reviewDate: reviewDate.value,
+    followUpAssignmentId: null,
+    outcome: null,
+    outcomeNote: null,
+    outcomeAt: null,
   });
 }
 

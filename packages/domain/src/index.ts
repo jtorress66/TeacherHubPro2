@@ -200,3 +200,5 @@ export * from './standards/standards-coverage.ts';
 export * from './standards/student-skills.ts';
 export * from './standards/class-skills.ts';
 export * from './standards/support-plan.ts';
+export * from './standards/follow-up.ts';
+export * from './standards/time-saved.ts';

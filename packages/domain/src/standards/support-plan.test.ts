@@ -49,6 +49,7 @@ const plan = (overrides: Partial<SupportPlanEdits> = {}, students = [ana, ben]) 
       level: 'reteach',
       students,
       approvedAt: new Date('2026-12-16T15:00:00Z'),
+      baseline: null,
     },
     edits(overrides),
     today,
