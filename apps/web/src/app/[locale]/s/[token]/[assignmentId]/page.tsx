@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { AssignmentId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
+import { ProjectBrief } from '../../../../../components/project-view.tsx';
 import { StudentAssignment } from '../../../../../components/student-assignment.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
@@ -22,10 +23,12 @@ export default async function StudentAssignmentPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { token, assignmentId } = await props.params;
-  const found = await getAppContainer().getStudentAssignment.execute({
-    token,
-    assignmentId: assignmentId as AssignmentId,
-  });
+  const app = getAppContainer();
+  const key = { token, assignmentId: assignmentId as AssignmentId };
+  const [found, project] = await Promise.all([
+    app.getStudentAssignment.execute(key),
+    app.getStudentProject.execute(key),
+  ]);
   if (!found.ok) {
     return (
       <main className="student-page">
@@ -46,6 +49,22 @@ export default async function StudentAssignmentPage(props: Props) {
         view={found.value}
         token={token}
         fileHref={(fileId) => `/api/s/${token}/attachments/${fileId}`}
+        brief={
+          project.ok ? (
+            <section className="card stack project-student" aria-labelledby="project-heading">
+              <p className="profile-eyebrow" id="project-heading">
+                {t('skills.projectStudentEyebrow')}
+              </p>
+              <ProjectBrief
+                locale={locale}
+                language={project.value.language}
+                days={project.value.days}
+                materials={project.value.materials}
+                criteria={project.value.criteria}
+              />
+            </section>
+          ) : null
+        }
       />
     </main>
   );

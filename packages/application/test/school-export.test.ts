@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { QuestionId, StudyHelperTurnId } from '@thp/domain';
-import { aFamilyCard, aHelperTurn } from '@thp/testing';
+import { aFamilyCard, aHelperTurn, aProject } from '@thp/testing';
 import {
   SetStudentSupports,
   AddSchoolEvent,
@@ -278,6 +278,27 @@ describe('ExportSchoolData', () => {
         message: 'Help me',
         kind: 'concern',
         reply: null,
+      },
+    ]);
+  });
+
+  it('includes every real-world project, draft or assigned', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    await world.projects.save(
+      aProject({ schoolId: room.actor.schoolId, classId: room.cls.id, ownerId: room.actor.id }),
+    );
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.projects).toEqual([
+      {
+        className: 'Ciencias 5',
+        title: 'Rebuild the corner store',
+        standards: ['3.NF.A.1'],
+        status: 'draft',
+        scenario: 'After the storm, the corner store needs new shelves. Plan them with fractions.',
+        createdAt: new Date('2026-12-18T15:00:00Z'),
       },
     ]);
   });
@@ -746,6 +767,7 @@ describe('ExportSchoolData', () => {
     expect(data.applications).toEqual([]);
     expect(data.familyCards).toEqual([]);
     expect(data.studyHelper).toEqual([]);
+    expect(data.projects).toEqual([]);
   });
 
   it('is open to the school’s admins and refused to its other teachers', async () => {

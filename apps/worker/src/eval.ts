@@ -8,6 +8,7 @@ import type {
   StandardsMetric,
   SupportPlanMetric,
   FamilyCardMetric,
+  ProjectMetric,
   StudyHelperMetric,
   GameMetric,
   PathMetric,
@@ -29,6 +30,7 @@ import { runStandardsEvals } from './evals/standards-evals.ts';
 import { runSupportPlanEvals } from './evals/support-plan-evals.ts';
 import { runFamilyCardEvals } from './evals/family-card-evals.ts';
 import { runStudyHelperEvals } from './evals/study-helper-evals.ts';
+import { runProjectEvals } from './evals/project-evals.ts';
 import { studyHelperClaude } from './study-helper-model.ts';
 import { runGameEvals } from './evals/game-evals.ts';
 import { runInsightEvals } from './evals/insight-evals.ts';
@@ -69,6 +71,7 @@ const thresholds = JSON.parse(
   'support-plan-writer': Record<SupportPlanMetric, number>;
   'family-card-writer': Record<FamilyCardMetric, number>;
   'study-helper': Record<StudyHelperMetric, number>;
+  'project-writer': Record<ProjectMetric, number>;
   'path-writer': Record<PathMetric, number>;
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
@@ -109,6 +112,7 @@ const suites: readonly [string, () => Promise<EvalReport<string>>][] = [
   ['Support plan writer evals', () => runSupportPlanEvals(llm, thresholds['support-plan-writer'])],
   ['Family card writer evals', () => runFamilyCardEvals(llm, thresholds['family-card-writer'])],
   ['Study helper evals', () => runStudyHelperEvals(helperLlm, thresholds['study-helper'])],
+  ['Project writer evals', () => runProjectEvals(llm, thresholds['project-writer'])],
   ['Path writer evals', () => runPathEvals(llm, thresholds['path-writer'])],
   ['Insight writer evals', () => runInsightEvals(llm, thresholds['insight-writer'])],
   ['Quiz writer evals', () => runQuizEvals(llm, thresholds['quiz-writer'])],

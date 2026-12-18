@@ -122,6 +122,16 @@ const data: SchoolExport = {
       canPickUp: null,
     },
   ],
+  projects: [
+    {
+      className: 'Ciencias 5',
+      title: 'Shelves for the store',
+      standards: ['3.NF.A.1', '3.NF.A.2'],
+      status: 'assigned',
+      scenario: 'The store needs shelves.',
+      createdAt: new Date('2026-09-02T14:05:00Z'),
+    },
+  ],
   studyHelper: [
     {
       className: 'Ciencias 5',
@@ -282,6 +292,7 @@ describe('schoolExportFiles', () => {
       'messages.csv',
       'contacts.csv',
       'applications.csv',
+      'projects.csv',
       'study-helper.csv',
       'family-cards.csv',
       'documents/Field trip (doc-1)/slip.pdf',
@@ -317,6 +328,11 @@ describe('schoolExportFiles', () => {
       'Class,Student,Type,Name,Relationship,Email,Phones,May pick the child up',
       'Ciencias 5,Ben Acosta,Parent or guardian,María Acosta,Mother,maria@example.com,787-555-0100,Yes',
       'Ciencias 5,Ben Acosta,Emergency contact,Rosa Díaz,Grandparent,,787-555-0199,',
+      '',
+    ]);
+    expect(lines(file('projects.csv'))).toEqual([
+      'Class,Title,Standards,Status,Problem,Drafted',
+      'Ciencias 5,Shelves for the store,3.NF.A.1; 3.NF.A.2,Assigned,The store needs shelves.,2026-09-02 10:05',
       '',
     ]);
     expect(lines(file('study-helper.csv'))).toEqual([

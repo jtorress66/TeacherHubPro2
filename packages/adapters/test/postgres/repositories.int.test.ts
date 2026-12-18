@@ -78,6 +78,7 @@ import {
   studentProfileRepositoryContract,
   familyCardRepositoryContract,
   studyHelperContract,
+  projectRepositoryContract,
   gamePlayRepositoryContract,
   liveRepositoryContract,
   lessonRepositoryContract,
@@ -501,6 +502,7 @@ withParents(parentsFor.grading, () => {
     settings: repos.studyHelperSettings,
     turns: repos.studyHelperTurns,
   }));
+  projectRepositoryContract('Postgres', () => repos.projects);
 });
 
 withParents(parentsFor.lessons, () => {

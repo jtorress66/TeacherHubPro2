@@ -121,5 +121,11 @@
     "language": 1,
     "guides": 1,
     "brief": 1
+  },
+  "project-writer": {
+    "structure": 1,
+    "language": 1,
+    "focus": 0.8,
+    "realWorld": 0.8
   }
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ProjectWriter,
   BlogPostAgent,
   BlogTopicAgent,
   BlogTranslationAgent,
@@ -136,6 +137,24 @@ describe('the local stand-in replies', () => {
       );
       expect(card.title).toContain('4.NF.A.2');
       expect(card.steps.length).toBeGreaterThan(1);
+    }
+  });
+
+  it('drafts a real-world project with one entry per day that passes in every language', async () => {
+    for (const language of languages) {
+      const project = unwrap(
+        await new ProjectWriter(local()).write({
+          subject: null,
+          grade: null,
+          standards: [{ code: '3.NF.A.1', description: null }],
+          angle: null,
+          days: 4,
+          language,
+        }),
+      );
+      expect(project.title).toContain('Local project');
+      expect(project.days).toHaveLength(4);
+      expect(project.criteria.length).toBeGreaterThanOrEqual(2);
     }
   });
 

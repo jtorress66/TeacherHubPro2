@@ -45,6 +45,8 @@ export function StudentAssignment(props: {
   readonly token: string | null;
   /** Where each file opens. */
   readonly fileHref: (fileId: string) => string;
+  /** Shown after the instructions: a real-world project's steps, materials and rubric. */
+  readonly brief?: React.ReactNode;
 }) {
   const { locale, view, token } = props;
   const t = createTranslator(locale);
@@ -66,6 +68,7 @@ export function StudentAssignment(props: {
           </p>
         </div>
       )}
+      {props.brief}
       {attachments.length === 0 ? null : (
         <section className="stack" aria-labelledby="files-heading">
           <h2 id="files-heading">{t('student.files')}</h2>

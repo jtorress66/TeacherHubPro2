@@ -784,6 +784,26 @@ export interface FamilyCardsTable {
   updated_at: Date;
 }
 
+export interface ProjectsTable {
+  id: string;
+  school_id: string;
+  class_id: string;
+  owner_id: string;
+  standards: Json;
+  angle: string | null;
+  language: string;
+  title: string;
+  scenario: string;
+  days: Json;
+  materials: Json;
+  deliverables: Json;
+  criteria: Json;
+  status: string;
+  assignment_id: string | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
 export interface StudyHelperSettingsTable {
   class_id: string;
   school_id: string;
@@ -1323,6 +1343,7 @@ export interface Database {
   family_cards: FamilyCardsTable;
   study_helper_settings: StudyHelperSettingsTable;
   study_helper_turns: StudyHelperTurnsTable;
+  projects: ProjectsTable;
   student_profiles: StudentProfilesTable;
   live_sessions: LiveSessionsTable;
   live_players: LivePlayersTable;

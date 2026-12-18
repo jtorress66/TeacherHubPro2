@@ -11,6 +11,7 @@ import {
   supportPlanSystemPrompt,
   familyCardSystemPrompt,
   studyHelperSystemPrompt,
+  projectSystemPrompt,
   briefSystemPrompt,
   blogPostSystemPrompt,
   blogTopicSystemPrompt,
@@ -767,6 +768,38 @@ function familyCardReply(request: LlmRequest): string {
 }
 
 /**
+ * A real-world project (a stand-in for local runs): one step a day for the days asked, two parts
+ * to hand in and a two-row rubric. Its words pass for a teacher in any language.
+ */
+function projectReply(request: LlmRequest): string {
+  const label = 'The project: ';
+  const line =
+    promptOf(request)
+      .split('\n')
+      .find((text) => text.startsWith(label))
+      ?.slice(label.length) ?? '{}';
+  const found = JSON.parse(line) as {
+    readonly standards?: readonly { readonly code: string }[];
+    readonly days?: number;
+  };
+  const levels = ['Local level 4', 'Local level 3', 'Local level 2', 'Local level 1'];
+  return JSON.stringify({
+    standards: (found.standards ?? []).map((standard) => standard.code),
+    title: 'Local project: model it, practise it, check it',
+    scenario: 'Local scenario: model it, practise it, check it.',
+    days: Array.from({ length: found.days ?? 3 }, (_, day) => ({
+      steps: [`Local step ${String(day + 1)}: model it, practise it, check it`],
+    })),
+    materials: ['Local material'],
+    deliverables: ['Local part 1: model it', 'Local part 2: check it'],
+    criteria: [
+      { name: 'Local criterion 1', levels },
+      { name: 'Local criterion 2', levels },
+    ],
+  });
+}
+
+/**
  * The study helper's reply (a stand-in for local runs): a concern or an off-topic redirect for a
  * few telltale words, otherwise a hint. Its words pass for a student in any language.
  */
@@ -808,6 +841,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [supportPlanSystemPrompt, supportPlanReply],
   [familyCardSystemPrompt, familyCardReply],
   [studyHelperSystemPrompt, studyHelperReply],
+  [projectSystemPrompt, projectReply],
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],

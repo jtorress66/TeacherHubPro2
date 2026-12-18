@@ -3597,6 +3597,264 @@ tr[aria-current='true'] {
   border-left: 4px solid var(--accent);
 }
 
+/*
+ * TeacherHubPro 2.0 real-world projects: numbered steps, a card per project with a status pill,
+ * a day-by-day timeline, material chips and a rubric grid. Text always wears text tokens; the
+ * green and amber only mark the pills and the timeline.
+ */
+.project-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: project-step;
+}
+
+.project-steps li {
+  position: relative;
+  padding: 0.75rem 0.9rem 0.75rem 3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  counter-increment: project-step;
+}
+
+.project-steps li::before {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.8rem;
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 700;
+  content: counter(project-step);
+}
+
+.project-layout,
+.project-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .project-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .project-workspace {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.project-suggestions {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-item {
+  display: grid;
+  gap: 0.5rem;
+  border-left: 4px solid var(--accent);
+  animation: profile-rise 0.25s ease;
+}
+
+.project-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-item-title {
+  color: var(--heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.project-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+  margin: 0;
+}
+
+.project-status {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #c49120;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.project-status::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #c49120;
+  content: '';
+}
+
+.project-status.is-assigned {
+  border-color: #14915e;
+}
+
+.project-status.is-assigned::before {
+  background: #14915e;
+}
+
+.project-day-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.project-criterion {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.project-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+
+.project-levels label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.project-delete {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.project-scenario {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-parts {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.project-days {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-day {
+  position: relative;
+  padding: 0 0 0.9rem 1.6rem;
+  border-left: 2px solid var(--border-strong);
+  margin-left: 0.45rem;
+}
+
+.project-day::before {
+  position: absolute;
+  top: 0.2rem;
+  left: -0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+}
+
+.project-day:last-child {
+  border-left-color: transparent;
+}
+
+.project-day-label {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.project-day ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.project-materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-rubric {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.project-rubric th,
+.project-rubric td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-align: left;
+  vertical-align: top;
+}
+
+.project-rubric thead th {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.project-rubric thead th:first-child {
+  border-top-left-radius: 0.5rem;
+}
+
+.project-rubric thead th:last-child {
+  border-top-right-radius: 0.5rem;
+}
+
+.project-rubric tbody th {
+  color: var(--heading);
+}
+
+.project-student {
+  border-left: 4px solid var(--accent);
+}
+
 /* Student 360 in the menu: search, class chips and a card per student. */
 .finder-search {
   max-width: 28rem;
@@ -3714,7 +3972,8 @@ tr[aria-current='true'] {
   .growth-panel,
   .family-card,
   .helper-bubble,
-  .helper-bubble.is-waiting p:last-child::after {
+  .helper-bubble.is-waiting p:last-child::after,
+  .project-item {
     animation: none;
   }
 

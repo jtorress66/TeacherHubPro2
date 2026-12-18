@@ -101,6 +101,11 @@ const resolvers: Readonly<Record<ApprovalAction, ItemResolver>> = {
     const assignments = await deps.assignments.findByIds(schoolId, targetIds<AssignmentId>(events));
     return new Map(assignments.map((a) => [a.id, title(a.title)]));
   },
+  // A project is named by the assignment it became.
+  ai_project_assigned: async (deps, schoolId, events) => {
+    const assignments = await deps.assignments.findByIds(schoolId, targetIds<AssignmentId>(events));
+    return new Map(assignments.map((a) => [a.id, title(a.title)]));
+  },
   ai_standards_approved: async (deps, schoolId, events) => {
     const assignments = await deps.assignments.findByIds(schoolId, targetIds<AssignmentId>(events));
     return new Map(assignments.map((a) => [a.id, title(a.title)]));

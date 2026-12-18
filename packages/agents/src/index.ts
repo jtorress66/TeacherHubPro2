@@ -96,6 +96,13 @@ export {
 } from './study-helper/study-helper.ts';
 export * from './study-helper/study-helper-scorecard.ts';
 export {
+  ProjectWriter,
+  projectSystemPrompt,
+  projectWords,
+  reviewProject,
+} from './project-writer/project-writer.ts';
+export * from './project-writer/project-scorecard.ts';
+export {
   BriefWriter,
   briefSystemPrompt,
   inventedNumbers,

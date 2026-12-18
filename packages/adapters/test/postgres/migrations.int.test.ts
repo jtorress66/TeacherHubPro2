@@ -106,6 +106,7 @@ describe('migrations', () => {
       'prep_batches',
       'presentations',
       'progress_reports',
+      'projects',
       'rate_limits',
       'referral_codes',
       'referrals',
@@ -153,6 +154,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0085_projects',
           '0084_study_helper',
           '0083_family_cards',
           '0082_skill_paths',
@@ -330,10 +332,11 @@ describe('migrations', () => {
           '0082_skill_paths',
           '0083_family_cards',
           '0084_study_helper',
+          '0085_projects',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(110);
+    expect(await tableNames()).toHaveLength(111);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

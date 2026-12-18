@@ -97,6 +97,11 @@ export default async function ClassPage(props: Props) {
             {t('skills.helperNav')}
           </Link>
         ) : null}
+        {school.preview ? (
+          <Link href={`/${locale}/app/classes/${cls.id}/projects`} className="button secondary">
+            {t('skills.projectNav')}
+          </Link>
+        ) : null}
         <Link href={`/${locale}/app/classes/${cls.id}/student-links`} className="button secondary">
           {t('studentLinks.open')}
         </Link>
