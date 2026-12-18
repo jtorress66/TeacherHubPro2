@@ -28,8 +28,10 @@ import type {
   IdGenerator,
   StudentProfileRepository,
   SupportPlanRepository,
+  RecordViewLog,
 } from '@thp/ports';
 import { findManagedClass } from '../classes/managed-class.ts';
+import { noteViews } from '../privacy/record-views.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { loadClassEvidence, type ClassEvidenceDeps } from './class-evidence.ts';
 
@@ -87,6 +89,8 @@ export class GetLearningProfile {
       readonly classes: ClassRepository;
       readonly supportPlans: SupportPlanRepository;
       readonly studentProfiles: StudentProfileRepository;
+      readonly recordViews: RecordViewLog;
+      readonly clock: Clock;
     },
   ) {}
 
@@ -94,6 +98,7 @@ export class GetLearningProfile {
     const found = await findClassStudent(this.deps, input);
     if (!found.ok) return found;
     const { cls, student } = found.value;
+    await noteViews(this.deps, input.actor, cls, [student.id], 'learning_profile');
     const [evidence, plans, saved] = await Promise.all([
       loadClassEvidence(this.deps, cls),
       this.deps.supportPlans.listByClass(cls.schoolId, cls.id),

@@ -28,14 +28,19 @@ const superAdmin = person('sa', 'super_admin', 's9');
 const teacher = person('t1', 'teacher');
 
 describe('assignableRoles', () => {
-  it('lets a school admin give teacher or school admin, and only the owner give super admin', () => {
-    expect(assignableRoles(schoolAdmin, ownerEmail)).toEqual(['teacher', 'school_admin']);
-    expect(assignableRoles(owner, ownerEmail)).toEqual(['teacher', 'school_admin', 'super_admin']);
+  it('lets a school admin give teacher, principal or school admin, and only the owner give super admin', () => {
+    const school = ['teacher', 'principal', 'school_admin'];
+    expect(assignableRoles(schoolAdmin, ownerEmail)).toEqual(school);
+    expect(assignableRoles(owner, ownerEmail)).toEqual([...school, 'super_admin']);
     // Another super admin gives everything but super admin.
-    expect(assignableRoles(superAdmin, ownerEmail)).toEqual(['teacher', 'school_admin']);
+    expect(assignableRoles(superAdmin, ownerEmail)).toEqual(school);
     // With no owner set, no one gives super admin.
-    expect(assignableRoles(owner, null)).toEqual(['teacher', 'school_admin']);
+    expect(assignableRoles(owner, null)).toEqual(school);
     expect(assignableRoles(teacher, ownerEmail)).toEqual([]);
+  });
+
+  it('gives a principal nothing to give: the role only views', () => {
+    expect(assignableRoles(person('p1', 'principal'), ownerEmail)).toEqual([]);
   });
 });
 

@@ -804,6 +804,16 @@ export interface ProjectsTable {
   updated_at: Date;
 }
 
+export interface RecordViewsTable {
+  school_id: string;
+  viewer_id: string;
+  student_id: string;
+  class_id: string;
+  kind: string;
+  day: DateText;
+  opened_at: Date;
+}
+
 export interface GrowthGoalsTable {
   id: string;
   school_id: string;
@@ -1385,6 +1395,7 @@ export interface Database {
   study_helper_turns: StudyHelperTurnsTable;
   projects: ProjectsTable;
   growth_goals: GrowthGoalsTable;
+  record_views: RecordViewsTable;
   reflections: ReflectionsTable;
   material_reviews: MaterialReviewsTable;
   student_profiles: StudentProfilesTable;

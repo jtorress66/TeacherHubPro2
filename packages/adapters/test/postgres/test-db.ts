@@ -104,6 +104,7 @@ const tables = [
   'live_answers',
   'live_players',
   'live_sessions',
+  'record_views',
   'support_plans',
   'material_reviews',
   'reflections',

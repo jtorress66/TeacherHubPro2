@@ -1,5 +1,5 @@
 import {
-  isAdminOf,
+  viewsSchool,
   ok,
   rateRules,
   type AuditAction,
@@ -71,7 +71,7 @@ export class RecordActivity {
 
 export const maxListedActivity = 200;
 
-/** A school's latest activity, for its admins and super admins only. */
+/** A school's latest activity, for its admins, principal and super admins only. */
 export class ListActivity {
   constructor(private readonly deps: { readonly auditLog: AuditLog }) {}
 
@@ -79,7 +79,7 @@ export class ListActivity {
     actor: User;
     schoolId: SchoolId;
   }): Promise<Result<readonly AuditEvent[], UseCaseError>> {
-    if (!isAdminOf(input.actor, input.schoolId)) return fail('forbidden');
+    if (!viewsSchool(input.actor, input.schoolId)) return fail('forbidden');
     return ok(await this.deps.auditLog.listForSchool(input.schoolId, maxListedActivity));
   }
 }

@@ -69,8 +69,8 @@ describe('createUser picture', () => {
 });
 
 describe('roles', () => {
-  it('has teacher, school admin and super admin', () => {
-    expect([...roles]).toEqual(['teacher', 'school_admin', 'super_admin']);
+  it('has teacher, principal, school admin and super admin', () => {
+    expect([...roles]).toEqual(['teacher', 'principal', 'school_admin', 'super_admin']);
   });
 
   it('a school admin administers only their own school', () => {

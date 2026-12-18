@@ -32,8 +32,10 @@ import type {
   StudentRepository,
   SubmissionRepository,
   SupportPlanRepository,
+  RecordViewLog,
 } from '@thp/ports';
 import { findManagedClass } from '../classes/managed-class.ts';
+import { noteViews } from '../privacy/record-views.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { maxListedApprovals } from '../security/approvals.ts';
 
@@ -94,6 +96,7 @@ export class ListSupportPlans {
       readonly assignments: AssignmentRepository;
       readonly grades: GradeRepository;
       readonly submissions: SubmissionRepository;
+      readonly recordViews: RecordViewLog;
       readonly clock: Clock;
     },
   ) {}
@@ -108,6 +111,8 @@ export class ListSupportPlans {
     const { schoolId, id } = cls.value;
     const plans = await this.deps.supportPlans.listByClass(schoolId, id);
     if (plans.length === 0) return ok([]);
+    const planned = plans.flatMap((plan) => plan.students);
+    await noteViews(this.deps, input.actor, cls.value, planned, 'support_plans');
     const [roster, assignments] = await Promise.all([
       this.deps.students.listByClass(schoolId, id),
       this.deps.assignments.listByClass(schoolId, id),

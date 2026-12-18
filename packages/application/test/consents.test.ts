@@ -13,6 +13,7 @@ import {
   DeleteConsentRequest,
   DeleteStudent,
   GetConsentAnswers,
+  GetConsentOverview,
   IssuePortalLink,
   ListConsentRequests,
   OpenFamilyPortal,
@@ -358,5 +359,49 @@ describe('reminding families', () => {
       }),
     ).toEqual(notFound);
     expect(s.world.mailer.outbox).toEqual([]);
+  });
+});
+
+describe('GetConsentOverview', () => {
+  it("shows the school's leaders every request with counts per class, and no family names", async () => {
+    const s = await school();
+    const photos = valueOf(await ask(s.world, s.owner, null, 'Photo release'));
+    valueOf(await ask(s.world, s.teacher, s.art.id, 'Museum trip'));
+    await answer(s.world, await linkFor(s.world, s.owner, s.science.id, s.ana.id), photos.id);
+    await answer(
+      s.world,
+      await linkFor(s.world, s.teacher, s.art.id, s.dani.id),
+      photos.id,
+      'declined',
+    );
+    const principal = colleagueOf(s.owner, 'principal');
+
+    for (const actor of [s.owner, principal]) {
+      const overview = valueOf(await new GetConsentOverview(s.world).execute({ actor }));
+      expect(overview.requests.map((row) => row.request.title)).toEqual([
+        'Museum trip',
+        'Photo release',
+      ]);
+      expect(overview.requests[1]).toMatchObject({
+        counts: { approved: 1, declined: 1, waiting: 2 },
+        classes: [
+          { className: 'Arte 3', counts: { approved: 0, declined: 1, waiting: 0 } },
+          { className: 'Ciencias 5', counts: { approved: 1, declined: 0, waiting: 2 } },
+        ],
+      });
+      expect(JSON.stringify(overview)).not.toContain('Zayas');
+    }
+    // Whoever runs the school opens each request; the principal only views the counts.
+    expect(valueOf(await new GetConsentOverview(s.world).execute({ actor: s.owner })).canOpen).toBe(
+      true,
+    );
+    expect(
+      valueOf(await new GetConsentOverview(s.world).execute({ actor: principal })).canOpen,
+    ).toBe(false);
+  });
+
+  it('keeps the overview from teachers', async () => {
+    const s = await school();
+    expect(await new GetConsentOverview(s.world).execute({ actor: s.teacher })).toEqual(forbidden);
   });
 });

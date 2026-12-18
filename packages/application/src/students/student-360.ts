@@ -38,10 +38,12 @@ import type {
   SubscriptionRepository,
   SchoolRepository,
   SampleSchoolRepository,
+  RecordViewLog,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
+import { noteViews } from '../privacy/record-views.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
 
@@ -124,6 +126,7 @@ export class GetStudent360 {
       readonly studentNotes: StudentNoteRepository;
       readonly studentInsights: StudentInsightRepository;
       readonly schools: SchoolRepository;
+      readonly recordViews: RecordViewLog;
       readonly clock: Clock;
     },
   ) {}
@@ -134,6 +137,7 @@ export class GetStudent360 {
     const found = await classStudent(this.deps, input);
     if (!found.ok) return found;
     const { cls, student } = found.value;
+    await noteViews(this.deps, input.actor, cls, [student.id], 'student_record');
     const { schoolId, id: viewer } = input.actor;
     const notes = await this.deps.studentNotes.listFor(schoolId, student.id, viewer);
     const insightsOn = await studentFlagsOn(this.deps.schools, schoolId);

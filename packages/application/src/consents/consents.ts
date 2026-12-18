@@ -24,6 +24,7 @@ import {
   type Student,
   type StudentId,
   type User,
+  viewsSchool,
 } from '@thp/domain';
 import type {
   ClassRepository,
@@ -229,6 +230,61 @@ export class ListConsentRequests {
       ),
       requests,
     };
+  }
+}
+
+/** One class's answers to a request, as counts only. */
+export interface ConsentOverviewClass {
+  readonly classId: ClassId;
+  readonly className: string;
+  readonly counts: ConsentCounts;
+}
+
+export interface ConsentOverviewRow {
+  readonly request: ConsentRequest;
+  readonly counts: ConsentCounts;
+  /** By class name. */
+  readonly classes: readonly ConsentOverviewClass[];
+}
+
+export interface ConsentOverview {
+  /** Whether the viewer may open each request (whoever runs the school; not a principal). */
+  readonly canOpen: boolean;
+  /** Newest first. */
+  readonly requests: readonly ConsentOverviewRow[];
+}
+
+/**
+ * Every consent request in the school with how many families approved, declined or still wait,
+ * per class: counts only, never a student's or family's name. For the school's admins, owner and
+ * principal; the privacy center shows it.
+ */
+export class GetConsentOverview {
+  constructor(private readonly deps: ConsentDeps) {}
+
+  async execute(input: { readonly actor: User }): Promise<Result<ConsentOverview, UseCaseError>> {
+    const { actor } = input;
+    const poster = await posterOf(this.deps, actor);
+    if (!poster.managesSchool && !viewsSchool(actor, actor.schoolId)) return fail('forbidden');
+    const all = await this.deps.classes.listBySchool(actor.schoolId);
+    const classes = [...all].sort((a, b) => a.name.localeCompare(b.name));
+    const requests: ConsentOverviewRow[] = [];
+    for (const request of await this.deps.consentRequests.listBySchool(actor.schoolId)) {
+      const asked = classes.filter((cls) => request.classId === null || cls.id === request.classId);
+      const answers = await this.deps.consentAnswers.listByRequest(request.schoolId, request.id);
+      const rows: ConsentOverviewClass[] = [];
+      const every: ConsentStatus[] = [];
+      for (const cls of asked) {
+        const roster = await this.deps.students.listByClass(request.schoolId, cls.id);
+        const statuses = roster.map((student) =>
+          consentStatus(latestAnswer(answers.filter((a) => a.studentId === student.id))),
+        );
+        every.push(...statuses);
+        rows.push({ classId: cls.id, className: cls.name, counts: consentCounts(statuses) });
+      }
+      requests.push({ request, counts: consentCounts(every), classes: rows });
+    }
+    return ok({ canOpen: poster.managesSchool, requests });
   }
 }
 
