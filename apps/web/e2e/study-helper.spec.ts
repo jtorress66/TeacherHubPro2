@@ -104,9 +104,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       fullPage: true,
     });
 
-    // The teacher sees Ana first, flagged, with all three questions and their kinds.
-    await page.reload();
+    // Without reloading, the teacher's open page shows Ana first, flagged, with all three
+    // questions and their kinds.
     const ana = page.getByTestId('helper-student').first();
+    await expect(ana.getByTestId('helper-turn')).toHaveCount(3, { timeout: 30_000 });
     await expect(ana).toContainText('Ana Zayas');
     await expect(ana.getByTestId('helper-flag')).toHaveText(t('skills.helperFlag_concern'));
     await expect(ana.getByTestId('helper-turn')).toHaveCount(3);

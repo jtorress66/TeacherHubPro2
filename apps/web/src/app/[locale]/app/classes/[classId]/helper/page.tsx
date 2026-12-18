@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ClassId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
+import { LiveRefresher } from '../../../../../../components/live-refresher.tsx';
 import { HelperChat } from '../../../../../../components/study-helper-chat.tsx';
 import {
   HelperSettingsForm,
@@ -58,6 +59,7 @@ export default async function ClassStudyHelperPage(props: Props) {
           {settings.enabled ? t('skills.helperStatusOn') : t('skills.helperStatusOff')}
         </p>
       </header>
+      {settings.enabled ? <LiveRefresher /> : null}
       {query.done === 'saved' ? (
         <p className="notice" role="status">
           {t('skills.helperSaved')}
