@@ -44,6 +44,7 @@ export const auditActions = [
   'ai_standards_approved',
   'ai_support_plan_approved',
   'ai_family_card_shared',
+  'ai_project_assigned',
   'support_plan_outcome_recorded',
   'student_supports_updated',
 ] as const;
@@ -63,6 +64,7 @@ export const approvalActions = [
   'ai_standards_approved',
   'ai_support_plan_approved',
   'ai_family_card_shared',
+  'ai_project_assigned',
 ] as const satisfies readonly AuditAction[];
 export type ApprovalAction = (typeof approvalActions)[number];
 

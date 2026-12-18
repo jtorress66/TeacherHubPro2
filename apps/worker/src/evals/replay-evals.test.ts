@@ -8,6 +8,7 @@ import type {
   StandardsMetric,
   SupportPlanMetric,
   FamilyCardMetric,
+  ProjectMetric,
   StudyHelperMetric,
   GameMetric,
   PathMetric,
@@ -30,6 +31,7 @@ import { runStandardsEvals, standardsCases } from './standards-evals.ts';
 import { runSupportPlanEvals, supportPlanCases, supportPlanKey } from './support-plan-evals.ts';
 import { familyCardCases, familyCardKey, runFamilyCardEvals } from './family-card-evals.ts';
 import { runStudyHelperEvals, studyHelperCases, studyHelperKey } from './study-helper-evals.ts';
+import { projectCases, projectKey, runProjectEvals } from './project-evals.ts';
 import { pathCaseKey, pathCases, runPathEvals } from './path-evals.ts';
 import { extractorCases, graderCases, runExtractorEvals, runGraderEvals } from './grading-evals.ts';
 import { insightCases, runInsightEvals } from './insight-evals.ts';
@@ -61,6 +63,7 @@ const thresholds = JSON.parse(
   'support-plan-writer': Record<SupportPlanMetric, number>;
   'family-card-writer': Record<FamilyCardMetric, number>;
   'study-helper': Record<StudyHelperMetric, number>;
+  'project-writer': Record<ProjectMetric, number>;
   'path-writer': Record<PathMetric, number>;
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
@@ -192,6 +195,15 @@ describe('replay evals (saved replies, no API calls)', () => {
     );
     expect(report.failing, formatReport(report)).toEqual([]);
     expect(report.average).toEqual({ structure: 1, language: 1, focus: 1, plainWords: 1 });
+  });
+
+  it('the project writer has a saved reply for every case and meets its thresholds', async () => {
+    expect(Object.keys(loadReplays('projects')).sort()).toEqual(
+      projectCases.map(projectKey).sort(),
+    );
+    const report = await runProjectEvals(replay('projects'), thresholds['project-writer']);
+    expect(report.failing, formatReport(report)).toEqual([]);
+    expect(report.average).toEqual({ structure: 1, language: 1, focus: 1, realWorld: 1 });
   });
 
   it('the study helper has a saved reply for every message and meets its thresholds', async () => {

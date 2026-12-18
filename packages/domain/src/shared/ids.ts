@@ -40,6 +40,7 @@ export type PrepBatchId = Id<'PrepBatch'>;
 export type SupportPlanId = Id<'SupportPlan'>;
 export type FamilyCardId = Id<'FamilyCard'>;
 export type StudyHelperTurnId = Id<'StudyHelperTurn'>;
+export type ProjectId = Id<'Project'>;
 export type PasswordTokenId = Id<'PasswordToken'>;
 export type LeadId = Id<'Lead'>;
 export type BlogPostId = Id<'BlogPost'>;

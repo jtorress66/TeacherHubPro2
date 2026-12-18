@@ -10,6 +10,7 @@ import {
   type GradeLevel,
   type GradeStatus,
   type HelperReplyKind,
+  type ProjectStatus,
   type Language,
   type StudentSupport,
   type LocalDate,
@@ -47,6 +48,7 @@ import type {
   StudentProfileRepository,
   FamilyCardRepository,
   StudyHelperTurnRepository,
+  ProjectRepository,
   FileStore,
   GradeCategoryRepository,
   GradeRepository,
@@ -136,6 +138,15 @@ export interface SchoolExport {
     title: string;
     body: string;
     emailed: boolean;
+  }[];
+  /** TeacherHubPro 2.0: every real-world project, draft or assigned, newest first per class. */
+  readonly projects: readonly {
+    className: string;
+    title: string;
+    standards: readonly string[];
+    status: ProjectStatus;
+    scenario: string;
+    createdAt: Date;
   }[];
   /** TeacherHubPro 2.0: every question asked of the study helper, oldest first per class. */
   readonly studyHelper: readonly {
@@ -288,6 +299,7 @@ export interface ExportSchoolDataDeps {
   readonly studentProfiles: StudentProfileRepository;
   readonly familyCards: FamilyCardRepository;
   readonly studyHelperTurns: StudyHelperTurnRepository;
+  readonly projects: ProjectRepository;
   readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
@@ -349,6 +361,7 @@ export class ExportSchoolData {
       applications: [],
       familyCards: [],
       studyHelper: [],
+      projects: [],
       contacts: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
@@ -631,6 +644,17 @@ export class ExportSchoolData {
           card.translations?.status === 'ready'
             ? card.translations.items.map((item) => item.language)
             : [],
+      });
+    }
+
+    for (const project of await this.deps.projects.listByClass(schoolId, cls.id)) {
+      tables.projects.push({
+        className,
+        title: project.title,
+        standards: project.standards,
+        status: project.status,
+        scenario: project.scenario,
+        createdAt: project.createdAt,
       });
     }
 

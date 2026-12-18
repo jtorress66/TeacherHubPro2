@@ -310,6 +310,13 @@ import {
   ListSupportPlans,
   RequestFamilyCard,
   AskStudyHelper,
+  RequestProject,
+  ListClassProjects,
+  GetProject,
+  UpdateProject,
+  AssignProject,
+  DeleteProject,
+  GetStudentProject,
   GetClassStudyHelper,
   OpenStudyHelper,
   SaveStudyHelperSettings,
@@ -817,6 +824,13 @@ export interface AppContainer {
   readonly getClassStudyHelper: GetClassStudyHelper;
   readonly saveStudyHelperSettings: SaveStudyHelperSettings;
   readonly setStudentStudyHelper: SetStudentStudyHelper;
+  readonly requestProject: RequestProject;
+  readonly listClassProjects: ListClassProjects;
+  readonly getProject: GetProject;
+  readonly updateProject: UpdateProject;
+  readonly assignProject: AssignProject;
+  readonly deleteProject: DeleteProject;
+  readonly getStudentProject: GetStudentProject;
   readonly getFamilyCard: GetFamilyCard;
   readonly listFamilyCards: ListFamilyCards;
   readonly updateFamilyCard: UpdateFamilyCard;
@@ -1573,6 +1587,13 @@ export function createAppContainer(
     getClassStudyHelper: new GetClassStudyHelper(deps),
     saveStudyHelperSettings: new SaveStudyHelperSettings(deps),
     setStudentStudyHelper: new SetStudentStudyHelper(deps),
+    requestProject: new RequestProject(deps),
+    listClassProjects: new ListClassProjects(deps),
+    getProject: new GetProject(deps),
+    updateProject: new UpdateProject(deps),
+    assignProject: new AssignProject(deps),
+    deleteProject: new DeleteProject(deps),
+    getStudentProject: new GetStudentProject(deps),
     getFamilyCard: new GetFamilyCard(deps),
     listFamilyCards: new ListFamilyCards(deps),
     updateFamilyCard: new UpdateFamilyCard(deps),

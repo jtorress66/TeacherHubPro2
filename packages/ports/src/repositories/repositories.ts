@@ -1,6 +1,7 @@
 import type {
   Attachment,
   FamilyCard,
+  Project,
   HelperReplyKind,
   StudyHelperSettings,
   StudyHelperTurn,
@@ -316,6 +317,14 @@ export interface FamilyCardRepository
   ): Promise<FamilyCard | null>;
   /** Most recently changed first. */
   listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly FamilyCard[]>;
+}
+
+/** TeacherHubPro 2.0: real-world projects, drafts and assigned. */
+export interface ProjectRepository extends ScopedRepository<Project>, Deletable<Project> {
+  /** Newest first. */
+  listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly Project[]>;
+  /** The project an assignment was made from, if any. */
+  findByAssignment(schoolId: SchoolId, assignmentId: AssignmentId): Promise<Project | null>;
 }
 
 /** TeacherHubPro 2.0: each class's study helper switch, daily limit and students turned off. */

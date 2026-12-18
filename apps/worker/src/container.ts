@@ -59,6 +59,7 @@ import {
   StandardsSuggester,
   SupportPlanWriter,
   FamilyCardWriter,
+  ProjectWriter,
   StudyHelper,
   GameWriter,
   PathWriter,
@@ -88,6 +89,7 @@ import {
   StandardSuggestionsHandler,
   SupportPlanHandler,
   FamilyCardHandler,
+  ProjectHandler,
   TranslateFamilyCardHandler,
   LearningPathHandler,
   GenerationHandler,
@@ -550,6 +552,7 @@ export function createJobRunner(
       clock,
       familyCardWriter: new FamilyCardWriter(model),
     }),
+    new ProjectHandler({ ...repos, ids, clock, projectWriter: new ProjectWriter(model) }),
     new TranslateFamilyCardHandler({
       familyCards: repos.familyCards,
       messageTranslator: new MessageTranslator(model),

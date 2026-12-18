@@ -355,6 +355,24 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         text(row.staffNotes),
       ]),
     ]),
+    file(t('skills.file_projects'), [
+      [
+        t('schoolExport.col_class'),
+        t('skills.projectColTitle'),
+        t('skills.projectColStandards'),
+        t('skills.projectColStatus'),
+        t('skills.projectColScenario'),
+        t('skills.projectColCreated'),
+      ],
+      ...data.projects.map((row) => [
+        row.className,
+        row.title,
+        row.standards.join('; '),
+        t(`skills.projectStatus_${row.status}`),
+        row.scenario,
+        localDateTime(row.createdAt, timeZone),
+      ]),
+    ]),
     file(t('skills.file_studyHelper'), [
       [
         t('schoolExport.col_class'),

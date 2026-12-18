@@ -63,6 +63,8 @@ import { supportPlanRepositoryContract } from '../contracts/support-plans.contra
 import { studentProfileRepositoryContract } from '../contracts/student-profiles.contract.ts';
 import { familyCardRepositoryContract } from '../contracts/family-cards.contract.ts';
 import { studyHelperContract } from '../contracts/study-helper.contract.ts';
+import { projectRepositoryContract } from '../contracts/projects.contract.ts';
+import { InMemoryProjectRepository } from './projects.ts';
 import { InMemoryStudyHelperSettings, InMemoryStudyHelperTurns } from './study-helper.ts';
 import { learningRepositoryContract } from '../contracts/learning.contract.ts';
 import { portalRepositoryContract } from '../contracts/portals.contract.ts';
@@ -380,3 +382,5 @@ marketingContract('InMemory', () => {
     followUpSwitch: new InMemoryFollowUpSwitch(),
   };
 });
+
+projectRepositoryContract('InMemory', () => new InMemoryProjectRepository());

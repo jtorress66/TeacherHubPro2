@@ -56,7 +56,7 @@ export interface LinkDeps extends ConsentGateDeps, SchoolAccessDeps {
   readonly clock: Clock;
 }
 
-interface PortalDeps extends LinkDeps {
+export interface PortalDeps extends LinkDeps {
   readonly classes: ClassRepository;
   readonly schools: SchoolRepository;
   readonly assignments: AssignmentRepository;
@@ -121,7 +121,7 @@ export async function isReady(
   return (await deps.attachments.listByAssignment(assignment.schoolId, assignment.id)).length > 0;
 }
 
-async function classAssignment(
+export async function classAssignment(
   deps: PortalDeps,
   holder: Holder,
   assignmentId: AssignmentId,

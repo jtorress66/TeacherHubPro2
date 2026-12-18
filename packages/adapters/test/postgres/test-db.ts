@@ -103,6 +103,7 @@ const tables = [
   'live_players',
   'live_sessions',
   'support_plans',
+  'projects',
   'study_helper_turns',
   'study_helper_settings',
   'family_cards',

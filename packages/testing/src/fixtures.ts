@@ -1,4 +1,8 @@
 import {
+  newProject,
+  type Project,
+  type ProjectContent,
+  type ProjectId,
   createAnnouncement,
   createSchoolEvent,
   type AnnouncementId,
@@ -759,3 +763,35 @@ export const aSupportPlan = (
       '2026-12-16' as LocalDate,
     ),
   );
+
+/** A real-world project's words, as the AI drafts them. */
+export const someProjectContent = (overrides: Partial<ProjectContent> = {}): ProjectContent => ({
+  title: 'Rebuild the corner store',
+  scenario: 'After the storm, the corner store needs new shelves. Plan them with fractions.',
+  days: [['Measure the shelves'], ['Split each shelf into equal parts'], ['Present the plan']],
+  materials: ['Ruler', 'Grid paper'],
+  deliverables: ['Draw your shelf plan and explain each fraction.', 'What would you change?'],
+  criteria: [
+    { name: 'Fractions', descriptors: ['All exact', 'Mostly exact', 'Some errors', 'Many errors'] },
+    { name: 'Explaining', descriptors: ['Clear', 'Mostly clear', 'Unclear', 'Missing'] },
+  ],
+  ...overrides,
+});
+
+/** Class-1's draft project on 3.NF.A.1, asked for by teacher-1. */
+export const aProject = (overrides: Partial<Project> = {}): Project => ({
+  ...newProject(
+    {
+      id: 'project-1' as ProjectId,
+      schoolId,
+      classId,
+      ownerId: 'teacher-1' as UserId,
+      standards: ['3.NF.A.1'],
+      angle: 'our town after the storm',
+      language: 'en',
+    },
+    someProjectContent(),
+    new Date('2026-12-18T15:00:00Z'),
+  ),
+  ...overrides,
+});
