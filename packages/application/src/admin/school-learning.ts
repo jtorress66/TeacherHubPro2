@@ -38,7 +38,7 @@ import type {
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { loadClassEvidence, type ClassEvidenceDeps } from '../students/class-evidence.ts';
-import { mayManageSchool, type SchoolAccessDeps } from './school-access.ts';
+import { mayViewSchool, type SchoolAccessDeps } from './school-access.ts';
 
 /** The most approvals read for the time-saved estimate. */
 const maxApprovalsRead = 20_000;
@@ -104,7 +104,7 @@ function compareDay(asked: string | null, today: LocalDate): LocalDate {
 }
 
 /**
- * The school learning dashboard, for the school's admins and owner: skill levels across classes
+ * The school learning dashboard, for the school's admins, owner and principal: skill levels across classes
  * now and on an earlier day, support needs by class, whether support plans worked, and the time
  * approved AI work saved. Counts only, from teacher-confirmed results; never a student's name,
  * and a class shows levels only when enough of its students have one.
@@ -119,7 +119,7 @@ export class GetSchoolLearning {
     readonly filter: SchoolLearningFilter;
   }): Promise<Result<SchoolLearning, UseCaseError>> {
     const { actor, filter } = input;
-    if (!(await mayManageSchool(this.deps, actor))) return fail('forbidden');
+    if (!(await mayViewSchool(this.deps, actor))) return fail('forbidden');
     const today = localDateIn(this.deps.clock.now(), input.timeZone);
     const since = compareDay(input.since, today);
     const [all, users] = await Promise.all([

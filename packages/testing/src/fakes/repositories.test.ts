@@ -66,6 +66,8 @@ import { studyHelperContract } from '../contracts/study-helper.contract.ts';
 import { projectRepositoryContract } from '../contracts/projects.contract.ts';
 import { InMemoryProjectRepository } from './projects.ts';
 import { growthRepositoryContract } from '../contracts/growth.contract.ts';
+import { recordViewLogContract } from '../contracts/privacy.contract.ts';
+import { InMemoryRecordViewLog } from './privacy.ts';
 import {
   InMemoryGrowthCoachUsage,
   InMemoryGrowthGoalRepository,
@@ -402,3 +404,5 @@ growthRepositoryContract('InMemory', () => {
     usage: new InMemoryGrowthCoachUsage(goals, reflections, reviews),
   };
 });
+
+recordViewLogContract('InMemory', () => new InMemoryRecordViewLog());

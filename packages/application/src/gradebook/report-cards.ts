@@ -34,6 +34,7 @@ import type {
   UserRepository,
 } from '@thp/ports';
 import { findManagedClass } from '../classes/managed-class.ts';
+import { noteViews, type RecordViewDeps } from '../privacy/record-views.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { byName } from '../students/roster-order.ts';
 import { classAssignments } from './assignments.ts';
@@ -106,74 +107,85 @@ async function chosenStudents(
  * overall and GPA, attendance over the class's semester (every submitted day without one), and
  * the teacher's comment.
  */
+export async function readReportCards(
+  deps: ReportCardDeps,
+  input: ClassInput & { studentIds?: readonly StudentId[] },
+): Promise<Result<ReportCards, UseCaseError>> {
+  const found = await findManagedClass(deps.classes, input.actor, input.classId);
+  if (!found.ok) return found;
+  const cls = found.value;
+  const students = await chosenStudents(deps.students, cls, input.studentIds);
+  if (!students.ok) return students;
+  const school = await deps.schools.findById(cls.schoolId);
+  if (!school) return fail('not_found');
+
+  const semester =
+    cls.semesterId === null ? null : await deps.semesters.findById(cls.schoolId, cls.semesterId);
+  const range = semester ? { from: semester.startDate, to: semester.endDate } : undefined;
+  const ids = students.value.map((student) => student.id);
+  const categories = await deps.gradeCategories.listByClass(cls.schoolId, cls.id);
+  const assignments = await classAssignments(deps.assignments, cls);
+  const grades = await deps.grades.listByAssignments(
+    cls.schoolId,
+    assignments.map((a) => a.id),
+  );
+  const sessions = await deps.attendanceSessions.listByClass(cls.schoolId, cls.id, range);
+  const comments = await deps.reportCardComments.listByClass(cls.schoolId, cls.id);
+
+  const gradeRows = new Map(
+    classGradeReport(categories, assignments, grades, ids).students.map((row) => [
+      row.studentId,
+      row.summary,
+    ]),
+  );
+  const attendance = new Map(
+    classAttendanceReport(sessions, ids, range).students.map((row) => [row.studentId, row]),
+  );
+  const days = sessions.filter((session) => session.status === 'submitted').length;
+  const commentOf = new Map(comments.map((c) => [c.studentId, c.text]));
+  const categoryOf = new Map(categories.map((c) => [c.id, c]));
+
+  const cards = students.value.flatMap((student) => {
+    const summary = gradeRows.get(student.id);
+    const present = attendance.get(student.id);
+    if (!summary || !present) return [];
+    return [
+      {
+        student,
+        summary,
+        categories: summary.categories.flatMap((result) => {
+          const category = categoryOf.get(result.categoryId);
+          return category ? [{ category, result }] : [];
+        }),
+        attendance: { summary: present.summary, rate: present.rate, days },
+        comment: commentOf.get(student.id) ?? null,
+      },
+    ];
+  });
+
+  return ok({
+    school,
+    logo: await schoolLogo(deps.files, school),
+    cls,
+    semester,
+    teacher: await deps.users.findById(cls.schoolId, cls.teacherId),
+    cards,
+  });
+}
+
+/** Report cards opened by a person: each student on them is noted in the access log. */
 export class GetReportCards {
-  constructor(private readonly deps: ReportCardDeps) {}
+  constructor(private readonly deps: ReportCardDeps & RecordViewDeps) {}
 
   async execute(
     input: ClassInput & { studentIds?: readonly StudentId[] },
   ): Promise<Result<ReportCards, UseCaseError>> {
-    const found = await findManagedClass(this.deps.classes, input.actor, input.classId);
-    if (!found.ok) return found;
-    const cls = found.value;
-    const students = await chosenStudents(this.deps.students, cls, input.studentIds);
-    if (!students.ok) return students;
-    const school = await this.deps.schools.findById(cls.schoolId);
-    if (!school) return fail('not_found');
-
-    const semester =
-      cls.semesterId === null
-        ? null
-        : await this.deps.semesters.findById(cls.schoolId, cls.semesterId);
-    const range = semester ? { from: semester.startDate, to: semester.endDate } : undefined;
-    const ids = students.value.map((student) => student.id);
-    const categories = await this.deps.gradeCategories.listByClass(cls.schoolId, cls.id);
-    const assignments = await classAssignments(this.deps.assignments, cls);
-    const grades = await this.deps.grades.listByAssignments(
-      cls.schoolId,
-      assignments.map((a) => a.id),
-    );
-    const sessions = await this.deps.attendanceSessions.listByClass(cls.schoolId, cls.id, range);
-    const comments = await this.deps.reportCardComments.listByClass(cls.schoolId, cls.id);
-
-    const gradeRows = new Map(
-      classGradeReport(categories, assignments, grades, ids).students.map((row) => [
-        row.studentId,
-        row.summary,
-      ]),
-    );
-    const attendance = new Map(
-      classAttendanceReport(sessions, ids, range).students.map((row) => [row.studentId, row]),
-    );
-    const days = sessions.filter((session) => session.status === 'submitted').length;
-    const commentOf = new Map(comments.map((c) => [c.studentId, c.text]));
-    const categoryOf = new Map(categories.map((c) => [c.id, c]));
-
-    const cards = students.value.flatMap((student) => {
-      const summary = gradeRows.get(student.id);
-      const present = attendance.get(student.id);
-      if (!summary || !present) return [];
-      return [
-        {
-          student,
-          summary,
-          categories: summary.categories.flatMap((result) => {
-            const category = categoryOf.get(result.categoryId);
-            return category ? [{ category, result }] : [];
-          }),
-          attendance: { summary: present.summary, rate: present.rate, days },
-          comment: commentOf.get(student.id) ?? null,
-        },
-      ];
-    });
-
-    return ok({
-      school,
-      logo: await schoolLogo(this.deps.files, school),
-      cls,
-      semester,
-      teacher: await this.deps.users.findById(cls.schoolId, cls.teacherId),
-      cards,
-    });
+    const read = await readReportCards(this.deps, input);
+    if (!read.ok) return read;
+    const { cls, cards } = read.value;
+    const shown = cards.map((card) => card.student.id);
+    await noteViews(this.deps, input.actor, cls, shown, 'report_card');
+    return read;
   }
 }
 

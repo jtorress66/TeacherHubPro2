@@ -32,7 +32,11 @@ import type {
 import { refuseInSampleSchool } from '../accounts/sample-school.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
-import { GetReportCards, type ReportCard, type ReportCardDeps } from '../gradebook/report-cards.ts';
+import {
+  readReportCards,
+  type ReportCard,
+  type ReportCardDeps,
+} from '../gradebook/report-cards.ts';
 import { openFamilyLink, type FamilyLinkDeps } from '../portals/family-link.ts';
 import { issueFamilyLink, type PortalDeps } from '../portals/portal-links.ts';
 import { byName } from '../students/roster-order.ts';
@@ -80,7 +84,7 @@ export class SendProgressReports {
     readonly title: string;
   }): Promise<Result<{ batchId: ProgressBatchId; sent: number }, UseCaseError>> {
     const { deps } = this;
-    const found = await new GetReportCards(deps).execute(input);
+    const found = await readReportCards(deps, input);
     if (!found.ok) return found;
     const { cls, cards } = found.value;
     const batchId = deps.ids.next() as ProgressBatchId;

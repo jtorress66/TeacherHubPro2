@@ -41,6 +41,8 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
         }).format(deletion.deleteAfter);
   const managesDeletion = deletion !== null && (await app.requestSchoolDeletion.isOpenTo(user));
   const sample = await app.getSampleSchool.execute({ actor: user });
+  // TeacherHubPro 2.0 (preview): the privacy center for whoever runs the school and its principal.
+  const seesPrivacy = school.preview && (await app.listRecordViews.isOpenTo(user));
   const base = `/${locale}/app`;
   const groups: NavGroup[] = [
     {
@@ -122,6 +124,19 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
   const adminLinks: NavGroup['links'] = [
     ...(isAdminOf(user, user.schoolId)
       ? [{ href: `${base}/admin`, label: t('nav.schoolUsers'), icon: 'admin' as const }]
+      : []),
+    // A principal views the school learning dashboard; admins reach it from the school overview.
+    ...(school.preview && user.role === 'principal'
+      ? [
+          {
+            href: `${base}/school/learning`,
+            label: t('skills.schoolNav'),
+            icon: 'schoolOverview' as const,
+          },
+        ]
+      : []),
+    ...(seesPrivacy
+      ? [{ href: `${base}/privacy`, label: t('skills.privacyNav'), icon: 'privacy' as const }]
       : []),
     ...(user.role === 'super_admin'
       ? [{ href: `${base}/super-admin`, label: t('nav.superAdmin'), icon: 'superAdmin' as const }]

@@ -110,6 +110,7 @@ describe('migrations', () => {
       'progress_reports',
       'projects',
       'rate_limits',
+      'record_views',
       'referral_codes',
       'referrals',
       'reflections',
@@ -157,6 +158,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0087_privacy_center',
           '0086_growth_coach',
           '0085_projects',
           '0084_study_helper',
@@ -338,10 +340,31 @@ describe('migrations', () => {
           '0084_study_helper',
           '0085_projects',
           '0086_growth_coach',
+          '0087_privacy_center',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(114);
+    expect(await tableNames()).toHaveLength(115);
+  });
+
+  it('lets a user be a principal after 0087, and turns principals back into teachers on rollback', async () => {
+    const migrator = new Migrator({ db, provider: migrationProvider });
+    await truncateAll(db);
+    expect((await migrator.migrateTo('0086_growth_coach')).error).toBeUndefined();
+    await sql`INSERT INTO schools (id, name) VALUES (${schoolA}, 'My School')`.execute(db);
+
+    expect((await migrateToLatest(db)).ok).toBe(true);
+    await sql`INSERT INTO users (id, school_id, email, name, role, language, onboarding_status)
+              VALUES ('p1', ${schoolA}, 'p1@school.edu', 'Pat', 'principal', 'en', 'not_started')`.execute(
+      db,
+    );
+    const user = await new PostgresUserRepository(db).findById(schoolA, 'p1' as UserId);
+    expect(user?.role).toBe('principal');
+
+    expect((await migrator.migrateTo('0086_growth_coach')).error).toBeUndefined();
+    const { rows } = await sql<{ role: string }>`SELECT role FROM users WHERE id = 'p1'`.execute(db);
+    expect(rows).toEqual([{ role: 'teacher' }]);
+    expect((await migrateToLatest(db)).ok).toBe(true);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

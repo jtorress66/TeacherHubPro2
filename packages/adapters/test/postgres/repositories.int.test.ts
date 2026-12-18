@@ -80,6 +80,7 @@ import {
   studyHelperContract,
   projectRepositoryContract,
   growthRepositoryContract,
+  recordViewLogContract,
   gamePlayRepositoryContract,
   liveRepositoryContract,
   lessonRepositoryContract,
@@ -513,6 +514,10 @@ withParents(parentsFor.growth, () => {
     reviews: repos.materialReviews,
     usage: repos.growthCoachUsage,
   }));
+});
+
+withParents(parentsFor.rosterTeam, () => {
+  recordViewLogContract('Postgres', () => repos.recordViews);
 });
 
 withParents(parentsFor.lessons, () => {

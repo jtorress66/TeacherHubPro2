@@ -101,6 +101,7 @@ export * from './learning/project.ts';
 export * from './growth/growth-goal.ts';
 export * from './growth/reflection.ts';
 export * from './growth/material-review.ts';
+export * from './privacy/privacy.ts';
 export * from './growth/redact-names.ts';
 export * from './growth/goal-suggestions.ts';
 export * from './portals/portal-link.ts';

@@ -313,6 +313,8 @@ import {
   RequestProject,
   ListClassProjects,
   ListGrowth,
+  ListRecordViews,
+  ListSchoolNames,
   CreateGoal,
   SetGoalStatus,
   DeleteGoal,
@@ -472,6 +474,7 @@ import {
   ListConsentRequests,
   SetConsentRules,
   GetConsentAnswers,
+  GetConsentOverview,
   RemindConsentFamilies,
   AnswerConsent,
   GetProgressBatch,
@@ -839,6 +842,8 @@ export interface AppContainer {
   readonly requestProject: RequestProject;
   readonly listClassProjects: ListClassProjects;
   readonly listGrowth: ListGrowth;
+  readonly listRecordViews: ListRecordViews;
+  readonly listSchoolNames: ListSchoolNames;
   readonly createGoal: CreateGoal;
   readonly setGoalStatus: SetGoalStatus;
   readonly deleteGoal: DeleteGoal;
@@ -968,6 +973,7 @@ export interface AppContainer {
   readonly listConsentRequests: ListConsentRequests;
   readonly setConsentRules: SetConsentRules;
   readonly getConsentAnswers: GetConsentAnswers;
+  readonly getConsentOverview: GetConsentOverview;
   readonly remindConsentFamilies: RemindConsentFamilies;
   readonly answerConsent: AnswerConsent;
   readonly sendProgressReports: SendProgressReports;
@@ -1614,6 +1620,8 @@ export function createAppContainer(
     requestProject: new RequestProject(deps),
     listClassProjects: new ListClassProjects(deps),
     listGrowth: new ListGrowth(deps),
+    listRecordViews: new ListRecordViews(deps),
+    listSchoolNames: new ListSchoolNames(deps),
     createGoal: new CreateGoal(deps),
     setGoalStatus: new SetGoalStatus(deps),
     deleteGoal: new DeleteGoal(deps),
@@ -1744,6 +1752,7 @@ export function createAppContainer(
     listConsentRequests: new ListConsentRequests(deps),
     setConsentRules: new SetConsentRules(deps),
     getConsentAnswers: new GetConsentAnswers(deps),
+    getConsentOverview: new GetConsentOverview(deps),
     remindConsentFamilies: new RemindConsentFamilies(deps),
     answerConsent: new AnswerConsent(deps),
     sendProgressReports: new SendProgressReports(deps),

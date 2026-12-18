@@ -27,17 +27,16 @@ export interface AdminRefusal {
 const refuse = (code: AdminRefusal['code']) => err<AdminRefusal>({ code });
 
 /**
- * The roles an actor may give: school admins up to school admin, other super admins too, and
+ * The roles an actor may give: school admins up to school admin (principal included), other super admins too, and
  * super admin only by the owner.
  */
 export function assignableRoles(
   actor: Pick<Person, 'role' | 'email'>,
   ownerEmail: string | null,
 ): readonly Role[] {
-  if (actor.role === 'super_admin') {
-    return isOwner(actor, ownerEmail) ? roles : ['teacher', 'school_admin'];
-  }
-  if (actor.role === 'school_admin') return ['teacher', 'school_admin'];
+  const school: readonly Role[] = ['teacher', 'principal', 'school_admin'];
+  if (actor.role === 'super_admin') return isOwner(actor, ownerEmail) ? roles : school;
+  if (actor.role === 'school_admin') return school;
   return [];
 }
 

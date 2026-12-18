@@ -4519,3 +4519,111 @@ tr[aria-current='true'] {
     display: none;
   }
 }
+
+/* TeacherHubPro 2.0: the privacy center. */
+.privacy-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.privacy-head h2 {
+  margin: 0;
+}
+
+.privacy-who th[scope='row'] {
+  white-space: nowrap;
+}
+
+.privacy-consents,
+.privacy-consent-classes {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.privacy-consent {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.privacy-consent p {
+  margin: 0;
+}
+
+.privacy-consent-classes {
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.privacy-consent-classes li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.privacy-class-name {
+  font-weight: 600;
+}
+
+.privacy-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.privacy-count {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.privacy-count::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--muted);
+  content: '';
+}
+
+.privacy-count.is-approved {
+  border-color: #14915e;
+}
+
+.privacy-count.is-approved::before {
+  background: #14915e;
+}
+
+.privacy-count.is-declined {
+  border-color: #c0392b;
+}
+
+.privacy-count.is-declined::before {
+  background: #c0392b;
+}
+
+.privacy-count.is-waiting {
+  border-color: #c49120;
+}
+
+.privacy-count.is-waiting::before {
+  background: #c49120;
+}
