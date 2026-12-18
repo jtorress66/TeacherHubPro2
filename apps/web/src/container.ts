@@ -430,6 +430,7 @@ import {
   GetInvitePage,
   ExportSchoolData,
   GetSchoolOverview,
+  GetSchoolLearning,
   ListCurriculumGuides,
   PostAnnouncement,
   DeleteAnnouncement,
@@ -913,6 +914,7 @@ export interface AppContainer {
   readonly cancelSchoolDeletion: CancelSchoolDeletion;
   readonly getSchoolDeletion: GetSchoolDeletion;
   readonly getSchoolOverview: GetSchoolOverview;
+  readonly getSchoolLearning: GetSchoolLearning;
   readonly setSchoolFeatures: SetSchoolFeatures;
   readonly listCurriculumGuides: ListCurriculumGuides;
   readonly postAnnouncement: PostAnnouncement;
@@ -1677,6 +1679,7 @@ export function createAppContainer(
     cancelSchoolDeletion: new CancelSchoolDeletion(deps),
     getSchoolDeletion: new GetSchoolDeletion(deps),
     getSchoolOverview: new GetSchoolOverview(deps),
+    getSchoolLearning: new GetSchoolLearning(deps),
     setSchoolFeatures: new SetSchoolFeatures(deps),
     listCurriculumGuides: new ListCurriculumGuides(deps),
     postAnnouncement: new PostAnnouncement(deps),

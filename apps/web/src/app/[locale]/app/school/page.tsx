@@ -32,6 +32,14 @@ export default async function SchoolOverviewPage(props: LocaleParams) {
     <section className="stack">
       <h1>{t('schoolOverview.title')}</h1>
       <p>{t('schoolOverview.intro', { school: school.name, days: usageWindowDays })}</p>
+      {school.preview ? (
+        <p className="school-learning-link">
+          <a className="button" href={`/${locale}/app/school/learning`}>
+            {t('skills.schoolNav')}
+          </a>{' '}
+          <span className="muted">{t('skills.schoolOpenHint')}</span>
+        </p>
+      ) : null}
 
       <dl className="stats" aria-label={t('schoolOverview.title')}>
         <div>

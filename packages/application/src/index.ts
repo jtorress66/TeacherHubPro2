@@ -751,6 +751,13 @@ export {
   type SchoolOverview,
 } from './admin/school-overview.ts';
 export {
+  GetSchoolLearning,
+  type SchoolLearning,
+  type SchoolLearningClass,
+  type SchoolLearningDeps,
+  type SchoolLearningFilter,
+} from './admin/school-learning.ts';
+export {
   CancelSchoolDeletion,
   DeleteDueSchools,
   GetSchoolDeletion,

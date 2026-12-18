@@ -9,7 +9,10 @@ const barOrder: readonly SkillLevel[] = skillLevels;
  * the students. Every count is also written beside it, so the colour is never read alone, and
  * each segment names its level and count when hovered.
  */
-export function SkillBar(props: { readonly locale: Locale; readonly skill: ClassSkill }) {
+export function SkillBar(props: {
+  readonly locale: Locale;
+  readonly skill: Pick<ClassSkill, 'counts'>;
+}) {
   const t = createTranslator(props.locale);
   const { counts } = props.skill;
   const shown = barOrder.filter((level) => counts[level] > 0);
