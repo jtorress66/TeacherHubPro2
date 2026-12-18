@@ -309,6 +309,11 @@ import {
   ApproveSupportPlan,
   ListSupportPlans,
   RequestFamilyCard,
+  AskStudyHelper,
+  GetClassStudyHelper,
+  OpenStudyHelper,
+  SaveStudyHelperSettings,
+  SetStudentStudyHelper,
   GetFamilyCard,
   ListFamilyCards,
   UpdateFamilyCard,
@@ -807,6 +812,11 @@ export interface AppContainer {
   readonly approveSupportPlan: ApproveSupportPlan;
   readonly listSupportPlans: ListSupportPlans;
   readonly requestFamilyCard: RequestFamilyCard;
+  readonly openStudyHelper: OpenStudyHelper;
+  readonly askStudyHelper: AskStudyHelper;
+  readonly getClassStudyHelper: GetClassStudyHelper;
+  readonly saveStudyHelperSettings: SaveStudyHelperSettings;
+  readonly setStudentStudyHelper: SetStudentStudyHelper;
   readonly getFamilyCard: GetFamilyCard;
   readonly listFamilyCards: ListFamilyCards;
   readonly updateFamilyCard: UpdateFamilyCard;
@@ -1558,6 +1568,11 @@ export function createAppContainer(
     approveSupportPlan: new ApproveSupportPlan(deps),
     listSupportPlans: new ListSupportPlans(deps),
     requestFamilyCard: new RequestFamilyCard(deps),
+    openStudyHelper: new OpenStudyHelper(deps),
+    askStudyHelper: new AskStudyHelper(deps),
+    getClassStudyHelper: new GetClassStudyHelper(deps),
+    saveStudyHelperSettings: new SaveStudyHelperSettings(deps),
+    setStudentStudyHelper: new SetStudentStudyHelper(deps),
     getFamilyCard: new GetFamilyCard(deps),
     listFamilyCards: new ListFamilyCards(deps),
     updateFamilyCard: new UpdateFamilyCard(deps),

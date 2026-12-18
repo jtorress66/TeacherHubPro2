@@ -96,6 +96,7 @@ export * from './learning/learning-progress.ts';
 export * from './learning/skill-path.ts';
 export * from './learning/family-card.ts';
 export * from './learning/family-progress.ts';
+export * from './learning/study-helper.ts';
 export * from './portals/portal-link.ts';
 export * from './portals/family-report.ts';
 export * from './billing/trial-reminders.ts';

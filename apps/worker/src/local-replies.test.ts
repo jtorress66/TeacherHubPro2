@@ -23,6 +23,7 @@ import {
   StandardsSuggester,
   SupportPlanWriter,
   FamilyCardWriter,
+  StudyHelper,
   InboxReplyAgent,
   SocialAgent,
   OutreachAgent,
@@ -136,6 +137,33 @@ describe('the local stand-in replies', () => {
       expect(card.title).toContain('4.NF.A.2');
       expect(card.steps.length).toBeGreaterThan(1);
     }
+  });
+
+  it('guides, redirects or flags a concern for the study helper, in every language', async () => {
+    const ask = (message: string, language: (typeof languages)[number]) =>
+      new StudyHelper(local()).reply({
+        subject: null,
+        grade: null,
+        language,
+        topic: { code: '3.NF.A.1', description: null },
+        standards: [],
+        avoid: [],
+        history: [],
+        message,
+      });
+    for (const language of languages) {
+      expect(unwrap(await ask('Why is 1/2 bigger?', language))).toEqual({
+        kind: 'help',
+        reply: 'Local hint: model it, practise it, check it?',
+      });
+    }
+    expect(unwrap(await ask('Who won the football game?', 'en')).kind).toBe('off_topic');
+    expect(unwrap(await ask('¿Quién ganó el partido de fútbol?', 'es')).kind).toBe('off_topic');
+    expect(unwrap(await ask('Someone hurts me at home', 'en'))).toEqual({
+      kind: 'concern',
+      reply: '',
+    });
+    expect(unwrap(await ask('Alguien me lastima', 'es')).kind).toBe('concern');
   });
 
   it('writes a usable worksheet with a table and blanks', async () => {

@@ -3393,6 +3393,210 @@ tr[aria-current='true'] {
   font-style: italic;
 }
 
+/*
+ * TeacherHubPro 2.0 study helper: a chat of soft bubbles. The student's words sit on the right
+ * in the accent tint, the helper's on the left; a wellbeing message is outlined in the danger
+ * colour. Text always wears text tokens.
+ */
+.helper-hero {
+  align-items: center;
+}
+
+.helper-left {
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.helper-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.helper-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.helper-bubble {
+  max-width: min(38rem, 92%);
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  animation: profile-rise 0.25s ease;
+}
+
+.helper-bubble p {
+  margin: 0;
+}
+
+.helper-bubble .helper-who {
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.helper-bubble.from-student {
+  align-self: flex-end;
+  border-color: var(--accent);
+  border-bottom-right-radius: 0.3rem;
+  background: var(--accent-soft);
+}
+
+.helper-bubble.from-helper {
+  align-self: flex-start;
+  border-bottom-left-radius: 0.3rem;
+}
+
+.helper-bubble.is-waiting p:last-child::after {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+  animation: helper-pulse 1s ease-in-out infinite;
+}
+
+@keyframes helper-pulse {
+  50% {
+    transform: scale(0.5);
+  }
+}
+
+.helper-bubble.is-concern {
+  border: 2px solid var(--danger);
+  background: var(--danger-soft);
+}
+
+.helper-meta {
+  font-weight: 400;
+}
+
+.helper-kind {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.helper-kind.kind-off_topic {
+  border-color: #c49120;
+}
+
+.helper-kind.kind-concern {
+  border-color: var(--danger);
+}
+
+.helper-failed {
+  align-self: flex-start;
+  font-style: italic;
+}
+
+.helper-ask {
+  position: sticky;
+  bottom: 0.75rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.helper-send {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.helper-switch {
+  font-weight: 700;
+}
+
+.helper-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .helper-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .helper-layout > .stack:first-child {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.helper-student summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+.helper-student[open] summary {
+  margin-bottom: 0.9rem;
+}
+
+.helper-student-name {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.helper-student.is-flagged {
+  border-left: 4px solid #c49120;
+}
+
+.helper-student.flag-concern {
+  border-left-color: var(--danger);
+}
+
+.helper-flag {
+  padding: 0.15rem 0.65rem;
+  border: 1px solid #c49120;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.helper-flag.flag-concern {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.helper-flag.is-off {
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+
+.helper-student-switch {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.helper-home {
+  border-left: 4px solid var(--accent);
+}
+
 /* Student 360 in the menu: search, class chips and a card per student. */
 .finder-search {
   max-width: 28rem;
@@ -3508,7 +3712,9 @@ tr[aria-current='true'] {
   }
 
   .growth-panel,
-  .family-card {
+  .family-card,
+  .helper-bubble,
+  .helper-bubble.is-waiting p:last-child::after {
     animation: none;
   }
 

@@ -784,6 +784,31 @@ export interface FamilyCardsTable {
   updated_at: Date;
 }
 
+export interface StudyHelperSettingsTable {
+  class_id: string;
+  school_id: string;
+  enabled: boolean;
+  daily_limit: number;
+  off_students: Json;
+  time_zone: string;
+  updated_at: Date;
+}
+
+export interface StudyHelperTurnsTable {
+  id: string;
+  school_id: string;
+  class_id: string;
+  student_id: string;
+  standard: string;
+  message: string;
+  language: string;
+  status: string;
+  kind: string | null;
+  reply: string | null;
+  claimed: Generated<boolean>;
+  created_at: Date;
+}
+
 export interface SupportPlansTable {
   id: string;
   school_id: string;
@@ -1296,6 +1321,8 @@ export interface Database {
   game_homework: GameHomeworkTable;
   support_plans: SupportPlansTable;
   family_cards: FamilyCardsTable;
+  study_helper_settings: StudyHelperSettingsTable;
+  study_helper_turns: StudyHelperTurnsTable;
   student_profiles: StudentProfilesTable;
   live_sessions: LiveSessionsTable;
   live_players: LivePlayersTable;

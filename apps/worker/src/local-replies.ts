@@ -10,6 +10,7 @@ import {
   standardsSystemPrompt,
   supportPlanSystemPrompt,
   familyCardSystemPrompt,
+  studyHelperSystemPrompt,
   briefSystemPrompt,
   blogPostSystemPrompt,
   blogTopicSystemPrompt,
@@ -765,6 +766,26 @@ function familyCardReply(request: LlmRequest): string {
   });
 }
 
+/**
+ * The study helper's reply (a stand-in for local runs): a concern or an off-topic redirect for a
+ * few telltale words, otherwise a hint. Its words pass for a student in any language.
+ */
+function studyHelperReply(request: LlmRequest): string {
+  const label = "The student's message: ";
+  const prompt = promptOf(request);
+  const message = (
+    JSON.parse(prompt.slice(prompt.lastIndexOf(label) + label.length)) as string
+  ).toLowerCase();
+  if (/hurt|lastim/u.test(message)) return JSON.stringify({ kind: 'concern', reply: '' });
+  if (/football|fútbol/u.test(message)) {
+    return JSON.stringify({
+      kind: 'off_topic',
+      reply: 'Local redirect: model it, practise it, check it?',
+    });
+  }
+  return JSON.stringify({ kind: 'help', reply: 'Local hint: model it, practise it, check it?' });
+}
+
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([
   [contentSystemPrompt, contentReply],
   [slidesSystemPrompt, slidesReply],
@@ -786,6 +807,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [standardsSystemPrompt, standardsReply],
   [supportPlanSystemPrompt, supportPlanReply],
   [familyCardSystemPrompt, familyCardReply],
+  [studyHelperSystemPrompt, studyHelperReply],
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],

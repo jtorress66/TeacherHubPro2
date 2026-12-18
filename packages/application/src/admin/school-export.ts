@@ -9,6 +9,7 @@ import {
   type Class,
   type GradeLevel,
   type GradeStatus,
+  type HelperReplyKind,
   type Language,
   type StudentSupport,
   type LocalDate,
@@ -45,6 +46,7 @@ import type {
   StudentContactsRepository,
   StudentProfileRepository,
   FamilyCardRepository,
+  StudyHelperTurnRepository,
   FileStore,
   GradeCategoryRepository,
   GradeRepository,
@@ -134,6 +136,19 @@ export interface SchoolExport {
     title: string;
     body: string;
     emailed: boolean;
+  }[];
+  /** TeacherHubPro 2.0: every question asked of the study helper, oldest first per class. */
+  readonly studyHelper: readonly {
+    className: string;
+    student: string;
+    askedAt: Date;
+    standard: string;
+    /** As the AI saw it: personal details already removed. */
+    message: string;
+    /** Null while waiting, or when no reply came. */
+    kind: HelperReplyKind | null;
+    /** Null for a wellbeing concern, which shows the student a fixed message instead. */
+    reply: string | null;
   }[];
   /** TeacherHubPro 2.0: each class's family cards, a standard explained for families. */
   readonly familyCards: readonly {
@@ -272,6 +287,7 @@ export interface ExportSchoolDataDeps {
   readonly studentContacts: StudentContactsRepository;
   readonly studentProfiles: StudentProfileRepository;
   readonly familyCards: FamilyCardRepository;
+  readonly studyHelperTurns: StudyHelperTurnRepository;
   readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
@@ -332,6 +348,7 @@ export class ExportSchoolData {
       messages: [],
       applications: [],
       familyCards: [],
+      studyHelper: [],
       contacts: [],
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
@@ -614,6 +631,18 @@ export class ExportSchoolData {
           card.translations?.status === 'ready'
             ? card.translations.items.map((item) => item.language)
             : [],
+      });
+    }
+
+    for (const turn of await this.deps.studyHelperTurns.listByClass(schoolId, cls.id)) {
+      tables.studyHelper.push({
+        className,
+        student: nameOf.get(turn.studentId) ?? '',
+        askedAt: turn.createdAt,
+        standard: turn.standard,
+        message: turn.message,
+        kind: turn.kind,
+        reply: turn.reply,
       });
     }
 

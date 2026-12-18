@@ -122,6 +122,26 @@ const data: SchoolExport = {
       canPickUp: null,
     },
   ],
+  studyHelper: [
+    {
+      className: 'Ciencias 5',
+      student: 'Ana Zayas',
+      askedAt: new Date('2026-09-02T14:05:00Z'),
+      standard: '3.NF.A.1',
+      message: 'Why is 1/2 bigger?',
+      kind: 'help',
+      reply: 'Which slice is bigger?',
+    },
+    {
+      className: 'Ciencias 5',
+      student: 'Ana Zayas',
+      askedAt: new Date('2026-09-02T14:06:00Z'),
+      standard: '3.NF.A.1',
+      message: 'Help me',
+      kind: 'concern',
+      reply: null,
+    },
+  ],
   familyCards: [
     {
       className: 'Ciencias 5',
@@ -262,6 +282,7 @@ describe('schoolExportFiles', () => {
       'messages.csv',
       'contacts.csv',
       'applications.csv',
+      'study-helper.csv',
       'family-cards.csv',
       'documents/Field trip (doc-1)/slip.pdf',
       'returned-forms/Ciencias 5/Ben Acosta/Field trip (ret-1) signed.jpg',
@@ -296,6 +317,12 @@ describe('schoolExportFiles', () => {
       'Class,Student,Type,Name,Relationship,Email,Phones,May pick the child up',
       'Ciencias 5,Ben Acosta,Parent or guardian,María Acosta,Mother,maria@example.com,787-555-0100,Yes',
       'Ciencias 5,Ben Acosta,Emergency contact,Rosa Díaz,Grandparent,,787-555-0199,',
+      '',
+    ]);
+    expect(lines(file('study-helper.csv'))).toEqual([
+      'Class,Student,Asked,Standard,Question,Kind,Reply',
+      'Ciencias 5,Ana Zayas,2026-09-02 10:05,3.NF.A.1,Why is 1/2 bigger?,Helped,Which slice is bigger?',
+      'Ciencias 5,Ana Zayas,2026-09-02 10:06,3.NF.A.1,Help me,Wellbeing concern,',
       '',
     ]);
     expect(lines(file('family-cards.csv'))).toEqual([

@@ -245,6 +245,37 @@ describe('AnthropicLlmClient', () => {
     expect(model).toBe('claude-opus-5-5');
   });
 
+  it('sends Haiku its effort level and no fallback, which Haiku does not have', async () => {
+    let sent: { body: Record<string, unknown>; beta: string | null } | null = null;
+    server.use(
+      http.post(endpoint, async ({ request: req }) => {
+        sent = {
+          body: (await req.json()) as Record<string, unknown>,
+          beta: req.headers.get('anthropic-beta'),
+        };
+        return reply('ok');
+      }),
+    );
+    const haiku = new AnthropicLlmClient({
+      apiKey: 'k',
+      baseURL,
+      maxRetries: 0,
+      model: 'claude-haiku-5-5',
+      effort: 'low',
+      serverFallback: false,
+    });
+
+    expect(await haiku.complete(request)).toMatchObject({ ok: true, value: { text: 'ok' } });
+    expect(sent).toMatchObject({
+      body: { model: 'claude-haiku-5-5', output_config: { effort: 'low' } },
+    });
+    const body = (sent as unknown as { body: object }).body;
+    expect(Object.keys(body)).not.toContain('fallbacks');
+    expect((sent as unknown as { beta: string | null }).beta ?? '').not.toContain(
+      'server-side-fallback',
+    );
+  });
+
   it('waits for a reply that streams longer than the timeout, without sending the request again', async () => {
     let requests = 0;
     server.use(

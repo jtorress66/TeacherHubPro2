@@ -59,6 +59,7 @@ import {
   StandardsSuggester,
   SupportPlanWriter,
   FamilyCardWriter,
+  StudyHelper,
   GameWriter,
   PathWriter,
   QuestionExtractor,
@@ -105,7 +106,9 @@ import {
   SpeechHandler,
   RunNextJob,
   RunNextChatTurn,
+  RunNextStudyHelperTurn,
   SweepOldChats,
+  SweepOldHelperTurns,
   DeleteDueSchools,
   EraseEndedSampleSchools,
   EraseExpiredApplications,
@@ -164,6 +167,7 @@ import type {
   TtsConfig,
 } from './config.ts';
 import { localReply } from './local-replies.ts';
+import { studyHelperClaude } from './study-helper-model.ts';
 import { chatFirst } from './worker-loop.ts';
 
 // Composition root: the only place in the worker where concrete adapters are created.
@@ -196,6 +200,21 @@ function llmClient(config: LlmConfig): LlmClient {
   if (config.provider === 'local') return new LocalLlmClient(localReply);
   const claude = claudeClient(config);
   return new UsageReportingLlmClient(claude, (usage) => {
+    process.stdout.write(`${formatUsage(usage)}\n`);
+  });
+}
+
+/** The study helper's model: Claude Haiku, or the local stand-in. */
+function helperClient(config: LlmConfig): LlmClient {
+  if (config.provider === 'local') return new LocalLlmClient(localReply);
+  const haiku = new AnthropicLlmClient({
+    apiKey: config.apiKey,
+    ...studyHelperClaude,
+    onKeyRefused: () => {
+      process.stderr.write(`${keyRefusedMessage}\n`);
+    },
+  });
+  return new UsageReportingLlmClient(haiku, (usage) => {
     process.stdout.write(`${formatUsage(usage)}\n`);
   });
 }
@@ -628,6 +647,12 @@ export function createJobRunner(
   });
   const runChat = new RunNextChatTurn({ ...repos, chatbot: new ChatbotAgent(model) });
   const sweepChats = new SweepOldChats({ chatSessions: repos.chatSessions, clock });
+  const runHelper = new RunNextStudyHelperTurn({
+    ...repos,
+    clock,
+    studyHelper: new StudyHelper(helperClient(llm)),
+  });
+  const sweepHelper = new SweepOldHelperTurns({ ...repos, clock });
   const deleteSchools = new DeleteDueSchools({ ...repos, clock });
   const eraseSamples = new EraseEndedSampleSchools({ ...repos, clock });
   const eraseApplications = new EraseExpiredApplications({ ...repos, clock });
@@ -636,7 +661,10 @@ export function createJobRunner(
     runNext: {
       execute: chatFirst(
         () => runChat.execute(),
-        () => runJobs.execute(),
+        chatFirst(
+          () => runHelper.execute(),
+          () => runJobs.execute(),
+        ),
       ),
     },
     /**
@@ -647,6 +675,7 @@ export function createJobRunner(
     housekeeping: async () => {
       const swept = await sweep.execute();
       await sweepChats.execute();
+      await sweepHelper.execute();
       await deleteSchools.execute();
       await eraseSamples.execute();
       await eraseApplications.execute();

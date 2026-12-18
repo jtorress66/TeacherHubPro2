@@ -62,6 +62,8 @@ import { liveRepositoryContract } from '../contracts/live.contract.ts';
 import { supportPlanRepositoryContract } from '../contracts/support-plans.contract.ts';
 import { studentProfileRepositoryContract } from '../contracts/student-profiles.contract.ts';
 import { familyCardRepositoryContract } from '../contracts/family-cards.contract.ts';
+import { studyHelperContract } from '../contracts/study-helper.contract.ts';
+import { InMemoryStudyHelperSettings, InMemoryStudyHelperTurns } from './study-helper.ts';
 import { learningRepositoryContract } from '../contracts/learning.contract.ts';
 import { portalRepositoryContract } from '../contracts/portals.contract.ts';
 import {
@@ -293,6 +295,10 @@ gameHomeworkRepositoryContract('InMemory', () => new InMemoryGameHomeworkReposit
 supportPlanRepositoryContract('InMemory', () => new InMemorySupportPlanRepository());
 studentProfileRepositoryContract('InMemory', () => new InMemoryStudentProfileRepository());
 familyCardRepositoryContract('InMemory', () => new InMemoryFamilyCardRepository());
+studyHelperContract('InMemory', () => ({
+  settings: new InMemoryStudyHelperSettings(),
+  turns: new InMemoryStudyHelperTurns(),
+}));
 
 scopedRepositoryContract('InMemorySubscriptionRepository', {
   make: () => new InMemorySubscriptionRepository(),

@@ -8,6 +8,7 @@ import type {
   StandardsMetric,
   SupportPlanMetric,
   FamilyCardMetric,
+  StudyHelperMetric,
   GameMetric,
   PathMetric,
   InsightMetric,
@@ -27,6 +28,8 @@ import { runMisconceptionEvals } from './evals/misconception-evals.ts';
 import { runStandardsEvals } from './evals/standards-evals.ts';
 import { runSupportPlanEvals } from './evals/support-plan-evals.ts';
 import { runFamilyCardEvals } from './evals/family-card-evals.ts';
+import { runStudyHelperEvals } from './evals/study-helper-evals.ts';
+import { studyHelperClaude } from './study-helper-model.ts';
 import { runGameEvals } from './evals/game-evals.ts';
 import { runInsightEvals } from './evals/insight-evals.ts';
 import { runQuizEvals } from './evals/quiz-evals.ts';
@@ -65,6 +68,7 @@ const thresholds = JSON.parse(
   'standards-suggester': Record<StandardsMetric, number>;
   'support-plan-writer': Record<SupportPlanMetric, number>;
   'family-card-writer': Record<FamilyCardMetric, number>;
+  'study-helper': Record<StudyHelperMetric, number>;
   'path-writer': Record<PathMetric, number>;
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
@@ -79,6 +83,9 @@ const llm = new AnthropicLlmClient({
   ...(model === '' ? {} : { model }),
   timeoutMs: 300_000,
 });
+
+/** The study helper runs on Haiku in the app, so its evals do too. */
+const helperLlm = new AnthropicLlmClient({ apiKey, ...studyHelperClaude, timeoutMs: 300_000 });
 
 // A refused key would fail every case as "unavailable"; say so plainly instead, before any cost.
 if ((await llm.checkKey()) === 'refused') {
@@ -101,6 +108,7 @@ const suites: readonly [string, () => Promise<EvalReport<string>>][] = [
   ['Standards suggester evals', () => runStandardsEvals(llm, thresholds['standards-suggester'])],
   ['Support plan writer evals', () => runSupportPlanEvals(llm, thresholds['support-plan-writer'])],
   ['Family card writer evals', () => runFamilyCardEvals(llm, thresholds['family-card-writer'])],
+  ['Study helper evals', () => runStudyHelperEvals(helperLlm, thresholds['study-helper'])],
   ['Path writer evals', () => runPathEvals(llm, thresholds['path-writer'])],
   ['Insight writer evals', () => runInsightEvals(llm, thresholds['insight-writer'])],
   ['Quiz writer evals', () => runQuizEvals(llm, thresholds['quiz-writer'])],

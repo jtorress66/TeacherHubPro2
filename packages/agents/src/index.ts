@@ -90,6 +90,12 @@ export {
 } from './family-card-writer/family-card-writer.ts';
 export * from './family-card-writer/family-card-scorecard.ts';
 export {
+  reviewHelperReply,
+  StudyHelper,
+  studyHelperSystemPrompt,
+} from './study-helper/study-helper.ts';
+export * from './study-helper/study-helper-scorecard.ts';
+export {
   BriefWriter,
   briefSystemPrompt,
   inventedNumbers,

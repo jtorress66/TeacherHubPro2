@@ -537,6 +537,7 @@ export {
 export * from './students/student-skills.ts';
 export * from './students/support-plans.ts';
 export * from './learning/family-cards.ts';
+export * from './learning/study-helper.ts';
 export * from './students/support-plan-follow-ups.ts';
 export * from './students/learning-profiles.ts';
 export {

@@ -355,6 +355,26 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         text(row.staffNotes),
       ]),
     ]),
+    file(t('skills.file_studyHelper'), [
+      [
+        t('schoolExport.col_class'),
+        t('schoolExport.col_student'),
+        t('skills.helperColAsked'),
+        t('skills.standard'),
+        t('skills.helperColQuestion'),
+        t('skills.helperColKind'),
+        t('skills.helperColReply'),
+      ],
+      ...data.studyHelper.map((row) => [
+        row.className,
+        row.student,
+        localDateTime(row.askedAt, timeZone),
+        row.standard,
+        row.message,
+        row.kind === null ? '' : t(`skills.helperKind_${row.kind}`),
+        row.reply ?? '',
+      ]),
+    ]),
     file(t('skills.file_familyCards'), [
       [
         t('schoolExport.col_class'),
