@@ -3598,6 +3598,237 @@ tr[aria-current='true'] {
 }
 
 /*
+ * TeacherHubPro 2.0 school learning dashboard: the hero's stat tiles, a filter bar, one row per
+ * standard with its bar and change, classes folded beneath, and figure cards. Numbers wear text
+ * tokens; colour only marks the bars, swatches and the change pill's border.
+ */
+.school-hero {
+  grid-template-columns: 1fr;
+}
+
+.school-stat-note {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.school-learning .profile-stat dd.school-stat-note {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.school-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.school-filters .field {
+  min-width: 10rem;
+  margin: 0;
+}
+
+.school-filters-hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.school-skills {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.school-skill {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  animation: profile-rise 0.25s ease;
+}
+
+.school-skill-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.school-skill-figures {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--text);
+}
+
+.school-change {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.school-change.is-up {
+  border-color: #14915e;
+}
+
+.school-change.is-down {
+  border-color: #c8321f;
+}
+
+.school-classes summary {
+  width: fit-content;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.school-classes ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.school-class-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.school-class-name {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.school-needs th[scope='row'] {
+  white-space: nowrap;
+}
+
+.school-needs .skill-swatch {
+  margin-inline-end: 0.35rem;
+}
+
+.school-sample {
+  margin-inline-start: 0.5rem;
+}
+
+.school-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.school-figures div {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.school-figures dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.school-figures dd {
+  margin: 0.1rem 0 0;
+  color: var(--heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.school-impact-result,
+.school-time-total {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.school-time-total {
+  font-size: 1.5rem;
+}
+
+.school-outcomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.school-outcome.is-worked {
+  border-color: #14915e;
+  color: var(--text);
+}
+
+.school-outcome.is-worked::before {
+  background: #14915e;
+}
+
+.school-outcome.is-partly {
+  border-color: #c49120;
+  color: var(--text);
+}
+
+.school-outcome.is-partly::before {
+  background: #c49120;
+}
+
+.school-outcome.is-not_worked {
+  border-color: #c8321f;
+  color: var(--text);
+}
+
+.school-outcome.is-not_worked::before {
+  background: #c8321f;
+}
+
+.school-time-items {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.school-learning-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+@media (max-width: 40rem) {
+  .school-class-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .school-filters {
+    display: none;
+  }
+
+  .school-classes > ul {
+    display: grid;
+  }
+}
+
+/*
  * TeacherHubPro 2.0 real-world projects: numbered steps, a card per project with a status pill,
  * a day-by-day timeline, material chips and a rubric grid. Text always wears text tokens; the
  * green and amber only mark the pills and the timeline.
@@ -3973,7 +4204,8 @@ tr[aria-current='true'] {
   .family-card,
   .helper-bubble,
   .helper-bubble.is-waiting p:last-child::after,
-  .project-item {
+  .project-item,
+  .school-skill {
     animation: none;
   }
 

@@ -58,6 +58,16 @@ Phase 2, Personalized Learning (approved 2026-12-17). Every new screen is design
 | 2.9 | Controlled student learning companion | AI study helper on the student link, tied to the class's material and current standards; guides instead of answering; topic limits, Claude Haiku 5.5, 20 questions per student per day (teacher can lower); minors' safety rules; teacher sees every conversation and can turn it off per class or student | E2E: helper stays on topic, refuses off-limits requests, teacher sees the log | [x] |
 | 2.10 | Real-World Learning Studio | AI drafts real-world projects tied to standards (steps, rubric, materials); the teacher edits and approves; students submit through their link; grading uses the teacher-confirms flow | E2E: draft, approve, student submits, teacher grades | [x] |
 
+
+Phase 3, Institutional Transformation (approved 2026-12-18). Puerto Rico curriculum mapping, listed in the strategy for this phase, is already built (all 6,377 codes). Every new screen follows the modern 2.0 style.
+
+| # | Step | Scope | Gate (must pass before next step) | Done |
+| --- | --- | --- | --- | --- |
+| 3.1 | School learning dashboard | For school admins (preview schools): skill levels across classes now and on a chosen earlier day, support needs by class, whether support plans worked, time saved (estimate); filters by grade, subject and class. No AI. Counts only, never student names; a class shows levels only with at least 5 students with one; classes in name order with the teacher's name, never ranked | E2E: two classes with confirmed grades show the expected bars and change; a small class shows "too few"; a teacher is refused | [x] |
+| 3.2 | Professional development coach | Private to each teacher: growth goals, lesson reflection, ideas from their own class results, feedback on materials. Admins never see its contents; not an evaluation tool | Planned at the step | [ ] |
+| 3.3 | Privacy and administration | View-only principal role, a log of who opened school-wide data, data-keeping settings, consent overview | Planned at the step | [ ] |
+| 3.4 | Structured pilot program | A school pilot with a start date, goals, before and after measures and an end-of-pilot report from recorded results only | Planned at the step | [ ] |
+
 Phase 2 (learning profiles, student learning companion, family learning partnership, Real-World Learning Studio), Phase 3 (school dashboard, professional development coach, pilot program) and Phase 4 (collaboration network, impact reports, more curriculum frameworks) are planned after Phase 1, each with its own plan for approval.
 
 ## Paid checks deferred to go-live
