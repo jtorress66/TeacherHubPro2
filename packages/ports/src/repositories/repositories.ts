@@ -2,6 +2,9 @@ import type {
   Attachment,
   FamilyCard,
   Project,
+  GrowthGoal,
+  Reflection,
+  MaterialReview,
   HelperReplyKind,
   StudyHelperSettings,
   StudyHelperTurn,
@@ -325,6 +328,37 @@ export interface ProjectRepository extends ScopedRepository<Project>, Deletable<
   listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly Project[]>;
   /** The project an assignment was made from, if any. */
   findByAssignment(schoolId: SchoolId, assignmentId: AssignmentId): Promise<Project | null>;
+}
+
+/** TeacherHubPro 2.0 growth coach: a teacher's own goals. Private to that teacher. */
+export interface GrowthGoalRepository extends ScopedRepository<GrowthGoal>, Deletable<GrowthGoal> {
+  listByOwner(schoolId: SchoolId, ownerId: UserId): Promise<readonly GrowthGoal[]>;
+}
+
+/** A teacher's own lesson reflections, newest first. Private to that teacher. */
+export interface ReflectionRepository extends ScopedRepository<Reflection>, Deletable<Reflection> {
+  listByOwner(schoolId: SchoolId, ownerId: UserId): Promise<readonly Reflection[]>;
+}
+
+/** A teacher's own material reviews, newest first. Private to that teacher. */
+export interface MaterialReviewRepository
+  extends ScopedRepository<MaterialReview>, Deletable<MaterialReview> {
+  listByOwner(schoolId: SchoolId, ownerId: UserId): Promise<readonly MaterialReview[]>;
+}
+
+/**
+ * How much the growth coach is used, across every school: counts only, for the super admin.
+ * Nothing a teacher wrote is ever read through it.
+ */
+export interface GrowthCoachCounts {
+  readonly teachers: number;
+  readonly goals: number;
+  readonly reflections: number;
+  readonly reviews: number;
+}
+
+export interface GrowthCoachUsage {
+  counts(): Promise<GrowthCoachCounts>;
 }
 
 /** TeacherHubPro 2.0: each class's study helper switch, daily limit and students turned off. */

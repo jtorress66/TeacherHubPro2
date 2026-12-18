@@ -74,6 +74,7 @@ describe('migrations', () => {
       'generation_sources',
       'grade_categories',
       'grades',
+      'growth_goals',
       'health_reports',
       'inbox_messages',
       'jobs',
@@ -96,6 +97,7 @@ describe('migrations', () => {
       'lti_user_links',
       'lunch_days',
       'lunch_menu_pdfs',
+      'material_reviews',
       'microsoft_connections',
       'outreach_letters',
       'password_credentials',
@@ -110,6 +112,7 @@ describe('migrations', () => {
       'rate_limits',
       'referral_codes',
       'referrals',
+      'reflections',
       'report_card_comments',
       'returned_forms',
       'rubrics',
@@ -154,6 +157,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0086_growth_coach',
           '0085_projects',
           '0084_study_helper',
           '0083_family_cards',
@@ -333,10 +337,11 @@ describe('migrations', () => {
           '0083_family_cards',
           '0084_study_helper',
           '0085_projects',
+          '0086_growth_coach',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(111);
+    expect(await tableNames()).toHaveLength(114);
   });
 
   it('adds teachers who signed up before 0058 to the leads, once, without made-up visitors', async () => {

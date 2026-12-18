@@ -84,6 +84,7 @@ import * as skillPaths from './0082_skill_paths.ts';
 import * as familyCards from './0083_family_cards.ts';
 import * as studyHelper from './0084_study_helper.ts';
 import * as projects from './0085_projects.ts';
+import * as growthCoach from './0086_growth_coach.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -172,6 +173,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0083_family_cards': familyCards,
   '0084_study_helper': studyHelper,
   '0085_projects': projects,
+  '0086_growth_coach': growthCoach,
 };
 
 export const migrationProvider: MigrationProvider = {

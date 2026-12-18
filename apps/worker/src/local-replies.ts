@@ -12,6 +12,8 @@ import {
   familyCardSystemPrompt,
   studyHelperSystemPrompt,
   projectSystemPrompt,
+  coachSystemPrompt,
+  reviewSystemPrompt,
   briefSystemPrompt,
   blogPostSystemPrompt,
   blogTopicSystemPrompt,
@@ -30,7 +32,7 @@ import {
   socialSystemPrompt,
   outreachSystemPrompt,
 } from '@thp/agents';
-import type { ContentKind, Language } from '@thp/domain';
+import { reviewCriteria, type ContentKind, type Language } from '@thp/domain';
 import type { LlmRequest } from '@thp/ports';
 import { localPlannerReply } from './local-planner-reply.ts';
 
@@ -800,6 +802,43 @@ function projectReply(request: LlmRequest): string {
 }
 
 /**
+ * Coaching on a lesson reflection (a stand-in for local runs). Its first strength repeats the
+ * start of "what went well" as the coach received it, each [student] shown as ★, so tests can see
+ * that no name reached it. Its other words pass in any language.
+ */
+function coachReply(request: LlmRequest): string {
+  const label = 'The reflection: ';
+  const line =
+    promptOf(request)
+      .split('\n')
+      .find((text) => text.startsWith(label))
+      ?.slice(label.length) ?? '{}';
+  const wentWell = (JSON.parse(line) as { readonly wentWell?: string }).wentWell ?? '';
+  const heard = wentWell.replaceAll('[student]', '★').slice(0, 120);
+  return JSON.stringify({
+    strengths: [`Local strength: ${heard}`],
+    strategies: [
+      { name: 'Local strategy 1', how: 'Local how: model it, practise it, check it.' },
+      { name: 'Local strategy 2', how: 'Local how: model it, practise it, check it.' },
+    ],
+    nextStep: 'Local next step: model it, practise it, check it',
+  });
+}
+
+/** A lesson plan review (a stand-in for local runs): every criterion, one to improve. */
+function reviewReply(): string {
+  return JSON.stringify({
+    summary: 'Local summary: model it, practise it, check it.',
+    items: reviewCriteria.map((criterion) => ({
+      criterion,
+      rating: criterion === 'checks' ? 'improve' : 'strong',
+      note: 'Local note: model it, practise it, check it.',
+      suggestion: criterion === 'checks' ? 'Local suggestion: check it.' : null,
+    })),
+  });
+}
+
+/**
  * The study helper's reply (a stand-in for local runs): a concern or an off-topic redirect for a
  * few telltale words, otherwise a hint. Its words pass for a student in any language.
  */
@@ -842,6 +881,8 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [familyCardSystemPrompt, familyCardReply],
   [studyHelperSystemPrompt, studyHelperReply],
   [projectSystemPrompt, projectReply],
+  [coachSystemPrompt, coachReply],
+  [reviewSystemPrompt, reviewReply],
   [pathWriterSystemPrompt, pathReply],
   [translatorSystemPrompt, translationReply],
   [snippetSystemPrompt, snippetReply],

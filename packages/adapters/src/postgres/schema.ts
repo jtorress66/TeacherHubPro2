@@ -804,6 +804,46 @@ export interface ProjectsTable {
   updated_at: Date;
 }
 
+export interface GrowthGoalsTable {
+  id: string;
+  school_id: string;
+  owner_id: string;
+  title: string;
+  focus: string;
+  target_date: DateText | null;
+  status: string;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface ReflectionsTable {
+  id: string;
+  school_id: string;
+  owner_id: string;
+  lesson_plan_id: string | null;
+  goal_id: string | null;
+  went_well: string;
+  didnt: string;
+  try_next: string;
+  language: string;
+  coaching_status: string;
+  coaching: Json | null;
+  ideas: Json;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface MaterialReviewsTable {
+  id: string;
+  school_id: string;
+  owner_id: string;
+  lesson_plan_id: string;
+  plan_title: string;
+  language: string;
+  content: Json;
+  created_at: Date;
+}
+
 export interface StudyHelperSettingsTable {
   class_id: string;
   school_id: string;
@@ -1344,6 +1384,9 @@ export interface Database {
   study_helper_settings: StudyHelperSettingsTable;
   study_helper_turns: StudyHelperTurnsTable;
   projects: ProjectsTable;
+  growth_goals: GrowthGoalsTable;
+  reflections: ReflectionsTable;
+  material_reviews: MaterialReviewsTable;
   student_profiles: StudentProfilesTable;
   live_sessions: LiveSessionsTable;
   live_players: LivePlayersTable;

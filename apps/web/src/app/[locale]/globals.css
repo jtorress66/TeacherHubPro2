@@ -4231,3 +4231,291 @@ tr[aria-current='true'] {
     display: none;
   }
 }
+
+/* TeacherHubPro 2.0: the growth coach (My growth). */
+.growth-hero {
+  grid-template-columns: 1fr;
+}
+
+.growth-private {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-self: start;
+  width: fit-content;
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.growth-private::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #14915e;
+  content: '';
+}
+
+.growth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .growth-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.growth-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0 1rem;
+}
+
+.growth-names-hint {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.growth-goals,
+.growth-ideas-list,
+.growth-try-next,
+.growth-checklist,
+.growth-strategies {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.growth-goal {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.8rem 0.9rem;
+}
+
+.growth-goal.is-achieved,
+.growth-goal.is-set_aside {
+  background: var(--surface);
+}
+
+.growth-goal-head,
+.growth-check-head,
+.growth-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.growth-entry-head {
+  justify-content: flex-start;
+}
+
+.growth-entry-head h3 {
+  margin: 0;
+}
+
+.growth-goal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+}
+
+.growth-focus,
+.growth-kind {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.growth-kind {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+}
+
+.growth-status,
+.growth-rating {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid #c49120;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.growth-status::before,
+.growth-rating::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #c49120;
+  content: '';
+}
+
+.growth-status.is-achieved,
+.growth-rating.is-strong {
+  border-color: #14915e;
+}
+
+.growth-status.is-achieved::before,
+.growth-rating.is-strong::before {
+  background: #14915e;
+}
+
+.growth-status.is-set_aside {
+  border-color: var(--border);
+}
+
+.growth-status.is-set_aside::before {
+  background: var(--muted);
+}
+
+.growth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.growth-button {
+  display: contents;
+}
+
+.growth-button .button {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+.growth-ideas-list li,
+.growth-idea,
+.growth-strategy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.growth-ideas-list li p,
+.growth-idea .stack,
+.growth-strategy .stack {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.growth-idea.is-done strong {
+  text-decoration: line-through;
+}
+
+.growth-answers summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.growth-answers dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.growth-answers dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.growth-answers dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.growth-coaching h4 {
+  margin: 0 0 0.35rem;
+}
+
+.growth-strengths {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.growth-next-step {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-left: 3px solid #14915e;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.growth-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+.growth-check {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid #14915e;
+  border-radius: var(--radius-lg);
+}
+
+.growth-check.is-improve {
+  border-left-color: #c49120;
+}
+
+.growth-check p {
+  margin: 0;
+}
+
+.growth-timeline {
+  gap: 0.9rem;
+}
+
+.growth-command {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media print {
+  .growth-actions,
+  .growth-form {
+    display: none;
+  }
+}

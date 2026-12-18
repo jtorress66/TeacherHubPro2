@@ -1,4 +1,17 @@
 import {
+  newGoal,
+  newMaterialReview,
+  newReflection,
+  reviewCriteria,
+  withCoaching,
+  type Coaching,
+  type GrowthGoal,
+  type GrowthGoalId,
+  type MaterialReview,
+  type MaterialReviewId,
+  type Reflection,
+  type ReflectionId,
+  type ReviewContent,
   newProject,
   type Project,
   type ProjectContent,
@@ -792,6 +805,85 @@ export const aProject = (overrides: Partial<Project> = {}): Project => ({
     },
     someProjectContent(),
     new Date('2026-12-18T15:00:00Z'),
+  ),
+  ...overrides,
+});
+
+/** The growth coach's reply, as the AI writes it. */
+export const someCoaching = (overrides: Partial<Coaching> = {}): Coaching => ({
+  strengths: ['You noticed where students got stuck.'],
+  strategies: [
+    { name: 'Think-pair-share', how: 'Give pairs a minute to talk before anyone answers.' },
+    { name: 'Exit ticket', how: 'End with one question that shows who has it.' },
+  ],
+  nextStep: 'Try one exit ticket in your next lesson.',
+  ...overrides,
+});
+
+/** A review of a lesson plan, every criterion strong except checks for understanding. */
+export const someReviewContent = (overrides: Partial<ReviewContent> = {}): ReviewContent => ({
+  summary: 'A clear, well-paced plan.',
+  items: reviewCriteria.map((criterion) => ({
+    criterion,
+    rating: criterion === 'checks' ? ('improve' as const) : ('strong' as const),
+    note: `Notes on ${criterion}.`,
+    suggestion: criterion === 'checks' ? 'Add a quick check halfway through.' : null,
+  })),
+  ...overrides,
+});
+
+const growthOwner = { schoolId, ownerId: 'teacher-1' as UserId };
+const growthDay = new Date('2026-12-18T15:00:00Z');
+
+export const aGrowthGoal = (overrides: Partial<GrowthGoal> = {}): GrowthGoal => ({
+  ...unwrap(
+    newGoal(
+      { id: 'goal-1' as GrowthGoalId, ...growthOwner },
+      { title: 'Ask more open questions', focus: 'questioning', targetDate: '2027-01-29' },
+      0,
+      growthDay,
+    ),
+  ),
+  ...overrides,
+});
+
+/** A reflection the coach answered. */
+export const aReflection = (overrides: Partial<Reflection> = {}): Reflection => ({
+  ...unwrap(
+    withCoaching(
+      unwrap(
+        newReflection(
+          {
+            id: 'reflection-1' as ReflectionId,
+            ...growthOwner,
+            lessonPlanId: null,
+            goalId: null,
+            language: 'en',
+          },
+          { wentWell: 'The hook worked.', didnt: 'Group work ran long.', tryNext: 'A timer.' },
+          growthDay,
+        ),
+      ),
+      someCoaching(),
+      growthDay,
+    ),
+  ),
+  ...overrides,
+});
+
+export const aMaterialReview = (overrides: Partial<MaterialReview> = {}): MaterialReview => ({
+  ...unwrap(
+    newMaterialReview(
+      {
+        id: 'review-1' as MaterialReviewId,
+        ...growthOwner,
+        lessonPlanId: 'plan-1' as LessonPlanId,
+        planTitle: 'Fractions week',
+        language: 'en',
+        createdAt: growthDay,
+      },
+      someReviewContent(),
+    ),
   ),
   ...overrides,
 });

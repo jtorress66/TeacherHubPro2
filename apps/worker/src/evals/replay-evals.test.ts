@@ -9,6 +9,8 @@ import type {
   SupportPlanMetric,
   FamilyCardMetric,
   ProjectMetric,
+  CoachMetric,
+  ReviewMetric,
   StudyHelperMetric,
   GameMetric,
   PathMetric,
@@ -32,6 +34,14 @@ import { runSupportPlanEvals, supportPlanCases, supportPlanKey } from './support
 import { familyCardCases, familyCardKey, runFamilyCardEvals } from './family-card-evals.ts';
 import { runStudyHelperEvals, studyHelperCases, studyHelperKey } from './study-helper-evals.ts';
 import { projectCases, projectKey, runProjectEvals } from './project-evals.ts';
+import {
+  coachCases,
+  coachKey,
+  reviewCases,
+  reviewKey,
+  runCoachEvals,
+  runReviewEvals,
+} from './growth-evals.ts';
 import { pathCaseKey, pathCases, runPathEvals } from './path-evals.ts';
 import { extractorCases, graderCases, runExtractorEvals, runGraderEvals } from './grading-evals.ts';
 import { insightCases, runInsightEvals } from './insight-evals.ts';
@@ -64,6 +74,8 @@ const thresholds = JSON.parse(
   'family-card-writer': Record<FamilyCardMetric, number>;
   'study-helper': Record<StudyHelperMetric, number>;
   'project-writer': Record<ProjectMetric, number>;
+  'reflection-coach': Record<CoachMetric, number>;
+  'material-reviewer': Record<ReviewMetric, number>;
   'path-writer': Record<PathMetric, number>;
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
@@ -204,6 +216,27 @@ describe('replay evals (saved replies, no API calls)', () => {
     const report = await runProjectEvals(replay('projects'), thresholds['project-writer']);
     expect(report.failing, formatReport(report)).toEqual([]);
     expect(report.average).toEqual({ structure: 1, language: 1, focus: 1, realWorld: 1 });
+  });
+
+  it('the reflection coach has a saved reply for every case and meets its thresholds', async () => {
+    expect(Object.keys(loadReplays('reflection-coach')).sort()).toEqual(
+      coachCases.map(coachKey).sort(),
+    );
+    const report = await runCoachEvals(replay('reflection-coach'), thresholds['reflection-coach']);
+    expect(report.failing, formatReport(report)).toEqual([]);
+    expect(report.average).toEqual({ structure: 1, language: 1, relevance: 1, privacy: 1 });
+  });
+
+  it('the material reviewer has a saved reply for every case and meets its thresholds', async () => {
+    expect(Object.keys(loadReplays('material-reviews')).sort()).toEqual(
+      reviewCases.map(reviewKey).sort(),
+    );
+    const report = await runReviewEvals(
+      replay('material-reviews'),
+      thresholds['material-reviewer'],
+    );
+    expect(report.failing, formatReport(report)).toEqual([]);
+    expect(report.average).toEqual({ structure: 1, language: 1, relevance: 1, actionable: 1 });
   });
 
   it('the study helper has a saved reply for every message and meets its thresholds', async () => {
