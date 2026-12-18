@@ -20,6 +20,7 @@ export default async function SuperAdminPage(props: LocaleParams) {
   const overview = await getAppContainer().getPlatformOverview.execute({ actor: user });
   if (!overview.ok) notFound();
   const { counts, recentUsers, schools } = overview.value;
+  const growth = await getAppContainer().getGrowthUsage.execute({ actor: user });
   const base = `/${locale}/app/super-admin`;
   const stats = [
     ['stat_schools', counts.schools],
@@ -42,6 +43,27 @@ export default async function SuperAdminPage(props: LocaleParams) {
           </div>
         ))}
       </dl>
+      {growth.ok ? (
+        <section className="card stack" aria-labelledby="growth-usage-heading">
+          <h2 id="growth-usage-heading">{t('skills.growthUsageTitle')}</h2>
+          <p className="hint">{t('skills.growthUsagePrivate')}</p>
+          <dl className="stats" aria-label={t('skills.growthUsageTitle')}>
+            {(
+              [
+                ['growthUsageTeachers', growth.value.teachers],
+                ['growthUsageGoals', growth.value.goals],
+                ['growthUsageReflections', growth.value.reflections],
+                ['growthUsageReviews', growth.value.reviews],
+              ] as const
+            ).map(([key, value]) => (
+              <div key={key}>
+                <dt>{t(`skills.${key}`)}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
       <section className="card stack" aria-labelledby="recent-heading">
         <h2 id="recent-heading">{t('superAdmin.recentUsers')}</h2>
         <ul className="list">

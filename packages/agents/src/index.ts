@@ -103,6 +103,19 @@ export {
 } from './project-writer/project-writer.ts';
 export * from './project-writer/project-scorecard.ts';
 export {
+  ReflectionCoach,
+  coachSystemPrompt,
+  coachingWords,
+  reviewCoaching,
+} from './reflection-coach/reflection-coach.ts';
+export {
+  MaterialReviewer,
+  reviewMaterial,
+  reviewSystemPrompt,
+  reviewWords,
+} from './material-reviewer/material-reviewer.ts';
+export * from './reflection-coach/growth-scorecards.ts';
+export {
   BriefWriter,
   briefSystemPrompt,
   inventedNumbers,

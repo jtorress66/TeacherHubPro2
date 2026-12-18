@@ -14,6 +14,12 @@ import {
   InMemoryStudyHelperTurns,
   InMemoryProjectRepository,
   FakeProjectWriter,
+  FakeMaterialReviewer,
+  FakeReflectionCoach,
+  InMemoryGrowthCoachUsage,
+  InMemoryGrowthGoalRepository,
+  InMemoryMaterialReviewRepository,
+  InMemoryReflectionRepository,
   FakeStudyHelperWriter,
   InMemorySupportPlanRepository,
   InMemoryStudentProfileRepository,
@@ -127,6 +133,9 @@ export const makeWorld = () => {
   const leads = new InMemoryLeadRepository();
   const consentAnswers = new InMemoryConsentAnswerRepository();
   const schools = new InMemorySchoolRepository();
+  const growthGoals = new InMemoryGrowthGoalRepository();
+  const reflections = new InMemoryReflectionRepository();
+  const materialReviews = new InMemoryMaterialReviewRepository();
   return {
     clock,
     ids: new SequentialIdGenerator(),
@@ -208,6 +217,12 @@ export const makeWorld = () => {
     studyHelper: new FakeStudyHelperWriter(),
     projects: new InMemoryProjectRepository(),
     projectWriter: new FakeProjectWriter(),
+    growthGoals,
+    reflections,
+    materialReviews,
+    growthCoachUsage: new InMemoryGrowthCoachUsage(growthGoals, reflections, materialReviews),
+    reflectionCoach: new FakeReflectionCoach(),
+    materialReviewer: new FakeMaterialReviewer(),
     seeds: new SequentialSeedSource(),
     gameModes: defaultGameModes,
     gameWriter: new FakeGameWriter(),

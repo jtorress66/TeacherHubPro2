@@ -79,6 +79,7 @@ import {
   familyCardRepositoryContract,
   studyHelperContract,
   projectRepositoryContract,
+  growthRepositoryContract,
   gamePlayRepositoryContract,
   liveRepositoryContract,
   lessonRepositoryContract,
@@ -503,6 +504,15 @@ withParents(parentsFor.grading, () => {
     turns: repos.studyHelperTurns,
   }));
   projectRepositoryContract('Postgres', () => repos.projects);
+});
+
+withParents(parentsFor.growth, () => {
+  growthRepositoryContract('Postgres', () => ({
+    goals: repos.growthGoals,
+    reflections: repos.reflections,
+    reviews: repos.materialReviews,
+    usage: repos.growthCoachUsage,
+  }));
 });
 
 withParents(parentsFor.lessons, () => {

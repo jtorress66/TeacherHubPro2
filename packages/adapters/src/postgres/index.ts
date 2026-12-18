@@ -67,6 +67,10 @@ import type {
   StudyHelperSettingsRepository,
   StudyHelperTurnRepository,
   ProjectRepository,
+  GrowthGoalRepository,
+  ReflectionRepository,
+  MaterialReviewRepository,
+  GrowthCoachUsage,
   GamePlayRepository,
   LiveAnswerRepository,
   LessonParticipantRepository,
@@ -165,6 +169,12 @@ import {
   PostgresStudyHelperTurns,
 } from './repositories/postgres-study-helper.ts';
 import { PostgresProjectRepository } from './repositories/postgres-project-repository.ts';
+import {
+  PostgresGrowthCoachUsage,
+  PostgresGrowthGoalRepository,
+  PostgresMaterialReviewRepository,
+  PostgresReflectionRepository,
+} from './repositories/postgres-growth-repositories.ts';
 import { PostgresGamePlayRepository } from './repositories/postgres-game-play-repository.ts';
 import {
   PostgresLiveAnswerRepository,
@@ -343,6 +353,10 @@ export interface PostgresRepositories {
   readonly studyHelperSettings: StudyHelperSettingsRepository;
   readonly studyHelperTurns: StudyHelperTurnRepository;
   readonly projects: ProjectRepository;
+  readonly growthGoals: GrowthGoalRepository;
+  readonly reflections: ReflectionRepository;
+  readonly materialReviews: MaterialReviewRepository;
+  readonly growthCoachUsage: GrowthCoachUsage;
   readonly liveSessions: LiveSessionRepository;
   readonly livePlayers: LivePlayerRepository;
   readonly liveAnswers: LiveAnswerRepository;
@@ -454,6 +468,10 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     studyHelperSettings: new PostgresStudyHelperSettings(db),
     studyHelperTurns: new PostgresStudyHelperTurns(db),
     projects: new PostgresProjectRepository(db),
+    growthGoals: new PostgresGrowthGoalRepository(db),
+    reflections: new PostgresReflectionRepository(db),
+    materialReviews: new PostgresMaterialReviewRepository(db),
+    growthCoachUsage: new PostgresGrowthCoachUsage(db),
     liveSessions: new PostgresLiveSessionRepository(db),
     livePlayers: new PostgresLivePlayerRepository(db),
     liveAnswers: new PostgresLiveAnswerRepository(db),

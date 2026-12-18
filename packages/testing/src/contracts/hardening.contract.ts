@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import type { AuditAction, AuditEvent, AuditEventId, ClassId, SchoolId, UserId } from '@thp/domain';
 import type { ApprovalLogReader, AuditLog, RateLimiter, UsedTicketRepository } from '@thp/ports';
 
@@ -34,7 +34,12 @@ export function rateLimiterContract(name: string, make: () => RateLimiter): void
 
 export function usedTicketRepositoryContract(name: string, make: () => UsedTicketRepository): void {
   describe(`${name} (UsedTicketRepository contract)`, () => {
-    const expiresAt = new Date(Date.now() + 5 * 60_000);
+    // Five minutes from when each test runs, not from when the file loaded: a long suite can
+    // reach these tests after a fixed time has passed.
+    let expiresAt = new Date();
+    beforeEach(() => {
+      expiresAt = new Date(Date.now() + 5 * 60_000);
+    });
 
     it('lets a ticket be used once', async () => {
       const tickets = make();

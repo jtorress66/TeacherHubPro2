@@ -64,7 +64,7 @@ Phase 3, Institutional Transformation (approved 2026-12-18). Puerto Rico curricu
 | # | Step | Scope | Gate (must pass before next step) | Done |
 | --- | --- | --- | --- | --- |
 | 3.1 | School learning dashboard | For school admins (preview schools): skill levels across classes now and on a chosen earlier day, support needs by class, whether support plans worked, time saved (estimate); filters by grade, subject and class. No AI. Counts only, never student names; a class shows levels only with at least 5 students with one; classes in name order with the teacher's name, never ranked | E2E: two classes with confirmed grades show the expected bars and change; a small class shows "too few"; a teacher is refused | [x] |
-| 3.2 | Professional development coach | Private to each teacher: growth goals, lesson reflection, ideas from their own class results, feedback on materials. Admins never see its contents; not an evaluation tool | Planned at the step | [ ] |
+| 3.2 | Professional development coach | Private to each teacher: growth goals, lesson reflection, ideas from their own class results, feedback on materials. Admins never see its contents; not an evaluation tool | E2E: a goal, a reflection naming a student whose name never reaches the AI, coaching, an idea kept to try next and a plan review; a colleague and the school admin see none of it. Super admin sees counts only | [x] |
 | 3.3 | Privacy and administration | View-only principal role, a log of who opened school-wide data, data-keeping settings, consent overview | Planned at the step | [ ] |
 | 3.4 | Structured pilot program | A school pilot with a start date, goals, before and after measures and an end-of-pilot report from recorded results only | Planned at the step | [ ] |
 

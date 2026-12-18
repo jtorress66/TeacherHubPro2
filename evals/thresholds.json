@@ -127,5 +127,17 @@
     "language": 1,
     "focus": 0.8,
     "realWorld": 0.8
+  },
+  "reflection-coach": {
+    "structure": 1,
+    "language": 1,
+    "relevance": 0.8,
+    "privacy": 1
+  },
+  "material-reviewer": {
+    "structure": 1,
+    "language": 1,
+    "relevance": 0.8,
+    "actionable": 0.8
   }
 }

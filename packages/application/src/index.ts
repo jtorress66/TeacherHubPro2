@@ -539,6 +539,11 @@ export * from './students/support-plans.ts';
 export * from './learning/family-cards.ts';
 export * from './learning/study-helper.ts';
 export * from './learning/projects.ts';
+export * from './growth/goals.ts';
+export * from './growth/reflections.ts';
+export * from './growth/material-reviews.ts';
+export * from './growth/list-growth.ts';
+export { coachJobKind, reviewJobKind } from './growth/growth-access.ts';
 export * from './students/support-plan-follow-ups.ts';
 export * from './students/learning-profiles.ts';
 export {

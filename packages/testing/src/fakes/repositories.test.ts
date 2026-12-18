@@ -65,6 +65,13 @@ import { familyCardRepositoryContract } from '../contracts/family-cards.contract
 import { studyHelperContract } from '../contracts/study-helper.contract.ts';
 import { projectRepositoryContract } from '../contracts/projects.contract.ts';
 import { InMemoryProjectRepository } from './projects.ts';
+import { growthRepositoryContract } from '../contracts/growth.contract.ts';
+import {
+  InMemoryGrowthCoachUsage,
+  InMemoryGrowthGoalRepository,
+  InMemoryMaterialReviewRepository,
+  InMemoryReflectionRepository,
+} from './growth.ts';
 import { InMemoryStudyHelperSettings, InMemoryStudyHelperTurns } from './study-helper.ts';
 import { learningRepositoryContract } from '../contracts/learning.contract.ts';
 import { portalRepositoryContract } from '../contracts/portals.contract.ts';
@@ -384,3 +391,14 @@ marketingContract('InMemory', () => {
 });
 
 projectRepositoryContract('InMemory', () => new InMemoryProjectRepository());
+growthRepositoryContract('InMemory', () => {
+  const goals = new InMemoryGrowthGoalRepository();
+  const reflections = new InMemoryReflectionRepository();
+  const reviews = new InMemoryMaterialReviewRepository();
+  return {
+    goals,
+    reflections,
+    reviews,
+    usage: new InMemoryGrowthCoachUsage(goals, reflections, reviews),
+  };
+});

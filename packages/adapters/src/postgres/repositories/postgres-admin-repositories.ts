@@ -153,6 +153,13 @@ export class PostgresUserDirectory implements UserDirectory {
           .where('teacher_id', '=', id)
           .execute();
       }
+      for (const table of ['growth_goals', 'reflections', 'material_reviews'] as const) {
+        await trx
+          .updateTable(table)
+          .set({ school_id: schoolId })
+          .where('owner_id', '=', id)
+          .execute();
+      }
       await trx.deleteFrom('jobs').where('owner_id', '=', id).execute();
     });
   }

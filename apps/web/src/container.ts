@@ -312,6 +312,17 @@ import {
   AskStudyHelper,
   RequestProject,
   ListClassProjects,
+  ListGrowth,
+  CreateGoal,
+  SetGoalStatus,
+  DeleteGoal,
+  WriteReflection,
+  RetryCoaching,
+  SetIdea,
+  DeleteReflection,
+  RequestMaterialReview,
+  DeleteMaterialReview,
+  GetGrowthUsage,
   GetProject,
   UpdateProject,
   AssignProject,
@@ -827,6 +838,17 @@ export interface AppContainer {
   readonly setStudentStudyHelper: SetStudentStudyHelper;
   readonly requestProject: RequestProject;
   readonly listClassProjects: ListClassProjects;
+  readonly listGrowth: ListGrowth;
+  readonly createGoal: CreateGoal;
+  readonly setGoalStatus: SetGoalStatus;
+  readonly deleteGoal: DeleteGoal;
+  readonly writeReflection: WriteReflection;
+  readonly retryCoaching: RetryCoaching;
+  readonly setIdea: SetIdea;
+  readonly deleteReflection: DeleteReflection;
+  readonly requestMaterialReview: RequestMaterialReview;
+  readonly deleteMaterialReview: DeleteMaterialReview;
+  readonly getGrowthUsage: GetGrowthUsage;
   readonly getProject: GetProject;
   readonly updateProject: UpdateProject;
   readonly assignProject: AssignProject;
@@ -1591,6 +1613,17 @@ export function createAppContainer(
     setStudentStudyHelper: new SetStudentStudyHelper(deps),
     requestProject: new RequestProject(deps),
     listClassProjects: new ListClassProjects(deps),
+    listGrowth: new ListGrowth(deps),
+    createGoal: new CreateGoal(deps),
+    setGoalStatus: new SetGoalStatus(deps),
+    deleteGoal: new DeleteGoal(deps),
+    writeReflection: new WriteReflection(deps),
+    retryCoaching: new RetryCoaching(deps),
+    setIdea: new SetIdea(deps),
+    deleteReflection: new DeleteReflection(deps),
+    requestMaterialReview: new RequestMaterialReview(deps),
+    deleteMaterialReview: new DeleteMaterialReview(deps),
+    getGrowthUsage: new GetGrowthUsage(deps),
     getProject: new GetProject(deps),
     updateProject: new UpdateProject(deps),
     assignProject: new AssignProject(deps),

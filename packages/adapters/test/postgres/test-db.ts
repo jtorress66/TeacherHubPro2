@@ -15,6 +15,7 @@ import {
   aClass,
   aGame,
   aGradeCategory,
+  aLessonPlan,
   anAssignment,
   aPresentation,
   aSchool,
@@ -31,6 +32,7 @@ import {
 } from '../../src/postgres/mappers/gradebook-mappers.ts';
 import {
   classMapper,
+  lessonPlanMapper,
   schoolMapper,
   semesterMapper,
   studentMapper,
@@ -103,6 +105,9 @@ const tables = [
   'live_players',
   'live_sessions',
   'support_plans',
+  'material_reviews',
+  'reflections',
+  'growth_goals',
   'projects',
   'study_helper_turns',
   'study_helper_settings',
@@ -226,6 +231,15 @@ const seeds = {
         ),
       )
       .execute(),
+  lessonPlan: (db: Kysely<Database>) =>
+    db
+      .insertInto('lesson_plans')
+      .values(
+        lessonPlanMapper.toRow(
+          aLessonPlan({ schoolId: schoolA, teacherId: 'teacher-1' as UserId }),
+        ),
+      )
+      .execute(),
   game: (db: Kysely<Database>) =>
     db
       .insertInto('games')
@@ -262,6 +276,8 @@ export const parentsFor = {
   lessons: ['schools', 'teacher', 'class', 'students', 'presentation'],
   /** Two teachers, two classes, and students in the first class. */
   ltiRosters: ['schools', 'teacher', 'secondTeacher', 'class', 'secondClass', 'students'],
+  /** Two teachers and a lesson plan to review: the growth coach's stores. */
+  growth: ['schools', 'teacher', 'secondTeacher', 'lessonPlan'],
 } as const satisfies Record<string, readonly Parent[]>;
 
 /** A clean database with the given parents, for one test. */

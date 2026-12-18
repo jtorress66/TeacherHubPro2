@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   ProjectWriter,
+  ReflectionCoach,
+  MaterialReviewer,
   BlogPostAgent,
   BlogTopicAgent,
   BlogTranslationAgent,
@@ -155,6 +157,40 @@ describe('the local stand-in replies', () => {
       expect(project.title).toContain('Local project');
       expect(project.days).toHaveLength(4);
       expect(project.criteria.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('coaches a reflection and reviews a plan, in every language', async () => {
+    for (const language of languages) {
+      const coaching = unwrap(
+        await new ReflectionCoach(local()).coach({
+          answers: { wentWell: '[student] led it', didnt: '', tryNext: '' },
+          focus: null,
+          lesson: null,
+          language,
+        }),
+      );
+      expect(coaching.strategies).toHaveLength(2);
+      expect(coaching.strengths[0]).toBe('Local strength: ★ led it');
+      const review = unwrap(
+        await new MaterialReviewer(local()).review({
+          plan: {
+            kind: 'conversational_english',
+            subject: null,
+            topic: 'Topic',
+            learningObjectives: null,
+            materials: null,
+            hook: null,
+            learningGoal: null,
+            closure: null,
+            notes: null,
+          },
+          subject: null,
+          grade: null,
+          language,
+        }),
+      );
+      expect(review.items.filter((item) => item.rating === 'improve')).toHaveLength(1);
     }
   });
 

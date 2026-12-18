@@ -107,6 +107,16 @@ export default async function DashboardPage(props: LocaleParams) {
           timeSaved={saved?.ok === true ? saved.value : null}
         />
       )}
+      {school.preview ? (
+        <p className="card prep-ready growth-command" data-testid="growth-link">
+          <span>
+            <strong>{t('skills.growthNav')}</strong> · {t('skills.growthCommandHint')}
+          </span>{' '}
+          <Link className="button" href={`${base}/app/growth`}>
+            {t('skills.growthNav')}
+          </Link>
+        </p>
+      ) : null}
       {newApplications === 0 ? null : (
         <p className="card prep-ready" data-testid="new-applications">
           {t('admissions.newCount', { count: newApplications })}{' '}
