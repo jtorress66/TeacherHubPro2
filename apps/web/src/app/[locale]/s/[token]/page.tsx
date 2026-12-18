@@ -39,6 +39,8 @@ export default async function StudentPortalPage(props: Props) {
   const { firstName, className, schoolName, assignments, games, homework } = portal.value;
   const learning = await app.listStudentPaths.execute({ token });
   const paths = learning.ok ? learning.value : [];
+  const helper = await app.openStudyHelper.execute({ token });
+  const helperOpen = helper.ok && helper.value.open && helper.value.topics.length > 0;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
 
   return (
@@ -97,6 +99,17 @@ export default async function StudentPortalPage(props: Props) {
           </ul>
         </>
       )}
+      {helperOpen ? (
+        <section className="card stack helper-home" aria-labelledby="helper-home-heading">
+          <h2 id="helper-home-heading">{t('skills.helperNav')}</h2>
+          <p className="hint">{t('skills.helperHomeHint')}</p>
+          <p>
+            <Link className="button" href={`/${locale}/s/${token}/helper`}>
+              {t('skills.helperOpen')}
+            </Link>
+          </p>
+        </section>
+      ) : null}
       {games.length === 0 ? null : (
         <>
           <h2>{t('student.games')}</h2>

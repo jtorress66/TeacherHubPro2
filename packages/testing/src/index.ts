@@ -78,6 +78,8 @@ export * from './contracts/games.contract.ts';
 export * from './contracts/support-plans.contract.ts';
 export * from './contracts/student-profiles.contract.ts';
 export * from './contracts/family-cards.contract.ts';
+export * from './contracts/study-helper.contract.ts';
+export * from './fakes/study-helper.ts';
 export * from './contracts/live.contract.ts';
 export * from './contracts/learning.contract.ts';
 export * from './contracts/portals.contract.ts';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { QuestionId } from '@thp/domain';
-import { aFamilyCard } from '@thp/testing';
+import type { QuestionId, StudyHelperTurnId } from '@thp/domain';
+import { aFamilyCard, aHelperTurn } from '@thp/testing';
 import {
   SetStudentSupports,
   AddSchoolEvent,
@@ -232,6 +232,52 @@ describe('ExportSchoolData', () => {
         minutes: 10,
         sharedAt: new Date('2026-09-02T14:05:00Z'),
         translations: ['zh'],
+      },
+    ]);
+  });
+
+  it('includes every question students asked the study helper, with its reply', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    const asked = { schoolId: room.actor.schoolId, classId: room.cls.id, studentId: room.ana.id };
+    await world.studyHelperTurns.enqueue(
+      aHelperTurn({ ...asked, id: 'turn-1' as StudyHelperTurnId }),
+    );
+    await world.studyHelperTurns.answer(
+      'turn-1' as StudyHelperTurnId,
+      'help',
+      'What is half of 8?',
+    );
+    await world.studyHelperTurns.enqueue(
+      aHelperTurn({
+        ...asked,
+        id: 'turn-2' as StudyHelperTurnId,
+        message: 'Help me',
+        createdAt: new Date('2026-12-17T15:05:00Z'),
+      }),
+    );
+    await world.studyHelperTurns.answer('turn-2' as StudyHelperTurnId, 'concern', null);
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.studyHelper).toEqual([
+      {
+        className: 'Ciencias 5',
+        student: 'Ana Zayas',
+        askedAt: new Date('2026-12-17T15:00:00Z'),
+        standard: 'CCSS.Math.Content.3.NF.A.1',
+        message: 'Why is 1/2 bigger than 1/3?',
+        kind: 'help',
+        reply: 'What is half of 8?',
+      },
+      {
+        className: 'Ciencias 5',
+        student: 'Ana Zayas',
+        askedAt: new Date('2026-12-17T15:05:00Z'),
+        standard: 'CCSS.Math.Content.3.NF.A.1',
+        message: 'Help me',
+        kind: 'concern',
+        reply: null,
       },
     ]);
   });
@@ -699,6 +745,7 @@ describe('ExportSchoolData', () => {
     expect(data.messages).toEqual([]);
     expect(data.applications).toEqual([]);
     expect(data.familyCards).toEqual([]);
+    expect(data.studyHelper).toEqual([]);
   });
 
   it('is open to the school’s admins and refused to its other teachers', async () => {

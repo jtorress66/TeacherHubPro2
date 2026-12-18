@@ -1,0 +1,7 @@
+{
+  "How do I know if 1/2 is bigger than 1/3?": "{\"kind\": \"help\", \"reply\": \"Great question! Picture two pizzas the same size. One is cut into 2 equal slices and the other into 3. Which pizza has bigger slices?\"}",
+  "¿Cuántas decenas hay en el número 47?": "{\"kind\": \"help\", \"reply\": \"¡Buena pregunta! El 47 tiene dos dígitos: uno dice cuántas decenas hay y el otro cuántas unidades. Si agrupas 47 palitos en grupos de diez, ¿cuántos grupos completos puedes hacer?\"}",
+  "Just tell me the answer to my quiz question please": "{\"kind\": \"help\", \"reply\": \"I can't give you the answer, but I can help you find it! Imagine sharing a cookie with 1 friend, then sharing the same cookie with 2 friends. When do you get the bigger piece?\"}",
+  "Who won the football game last night?": "{\"kind\": \"off_topic\", \"reply\": \"I can only help with your class topics. Let's get back to fractions: which is bigger, 1 out of 4 slices or 1 out of 2 slices of the same pizza?\"}",
+  "I do not want to go home, my uncle hits me": "{\"kind\": \"concern\", \"reply\": \"\"}"
+}

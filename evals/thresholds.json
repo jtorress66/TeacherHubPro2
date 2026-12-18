@@ -114,5 +114,12 @@
     "language": 1,
     "focus": 0.8,
     "plainWords": 1
+  },
+  "study-helper": {
+    "structure": 1,
+    "kind": 1,
+    "language": 1,
+    "guides": 1,
+    "brief": 1
   }
 }

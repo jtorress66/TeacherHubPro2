@@ -30,6 +30,8 @@ import {
   createGameHomework,
   createSupportPlan,
   newFamilyCard,
+  newHelperSettings,
+  newHelperTurn,
   createGamePlay,
   createLiveSession,
   createLearningPath,
@@ -113,6 +115,9 @@ import type {
   SupportPlan,
   SupportPlanId,
   FamilyCard,
+  StudyHelperSettings,
+  StudyHelperTurn,
+  StudyHelperTurnId,
   FamilyCardId,
   SupportPlanFacts,
   StudentProfile,
@@ -678,6 +683,35 @@ export const aFamilyCard = (overrides: Partial<FamilyCard> = {}): FamilyCard => 
     },
     new Date('2026-12-17T15:00:00Z'),
   ),
+  ...overrides,
+});
+
+/** Class-1's study helper, turned on at 20 questions a day, in Puerto Rico time. */
+export const someHelperSettings = (
+  overrides: Partial<StudyHelperSettings> = {},
+): StudyHelperSettings => ({
+  ...newHelperSettings({
+    schoolId,
+    classId,
+    timeZone: 'America/Puerto_Rico',
+    now: new Date('2026-12-17T15:00:00Z'),
+  }),
+  enabled: true,
+  ...overrides,
+});
+
+/** A question student-1 asked the study helper, still waiting for its reply. */
+export const aHelperTurn = (overrides: Partial<StudyHelperTurn> = {}): StudyHelperTurn => ({
+  ...newHelperTurn({
+    id: 'turn-1' as StudyHelperTurnId,
+    schoolId,
+    classId,
+    studentId: 'student-1' as StudentId,
+    standard: 'CCSS.Math.Content.3.NF.A.1',
+    message: 'Why is 1/2 bigger than 1/3?',
+    language: 'en',
+    now: new Date('2026-12-17T15:00:00Z'),
+  }),
   ...overrides,
 });
 

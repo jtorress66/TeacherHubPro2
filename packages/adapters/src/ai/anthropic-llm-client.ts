@@ -19,6 +19,13 @@ export const defaultClaudeModel = 'claude-sonnet-5-5';
 export interface AnthropicConfig {
   readonly apiKey: string;
   readonly model?: string;
+  /** How hard the model thinks; left to the model's default when unset. */
+  readonly effort?: 'low' | 'medium' | 'high';
+  /**
+   * Whether a refusal is offered to Claude's server-side fallback model (on by default). Haiku
+   * has none, so its client turns this off.
+   */
+  readonly serverFallback?: boolean;
   /** How long to wait for the reply to start; once it streams, it is never cut off. */
   readonly timeoutMs?: number;
   /** The SDK retries rate limits, overloads and server errors this many times. */
@@ -88,6 +95,8 @@ function errorCode(error: unknown): LlmError['code'] {
 export class AnthropicLlmClient implements LlmClient {
   private readonly client: Anthropic;
   private readonly model: string;
+  private readonly effort: AnthropicConfig['effort'];
+  private readonly serverFallback: boolean;
   private readonly onKeyRefused: () => void;
 
   constructor(config: AnthropicConfig) {
@@ -99,6 +108,8 @@ export class AnthropicLlmClient implements LlmClient {
       ...(config.baseURL === undefined ? {} : { baseURL: config.baseURL }),
     });
     this.model = config.model ?? defaultClaudeModel;
+    this.effort = config.effort;
+    this.serverFallback = config.serverFallback ?? true;
   }
 
   async complete(request: LlmRequest): Promise<Result<LlmResponse, LlmError>> {
@@ -109,8 +120,10 @@ export class AnthropicLlmClient implements LlmClient {
           max_tokens: request.maxTokens,
           system: systemBlocks(request.system),
           messages: request.messages.map(messageParam),
-          betas: ['server-side-fallback-2026-07-01'],
-          fallbacks: 'default',
+          ...(this.effort === undefined ? {} : { output_config: { effort: this.effort } }),
+          ...(this.serverFallback
+            ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }
+            : {}),
         })
         .finalMessage();
       if (response.stop_reason === 'refusal') return err({ code: 'refused' });

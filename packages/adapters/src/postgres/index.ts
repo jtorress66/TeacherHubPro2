@@ -64,6 +64,8 @@ import type {
   SupportPlanRepository,
   StudentProfileRepository,
   FamilyCardRepository,
+  StudyHelperSettingsRepository,
+  StudyHelperTurnRepository,
   GamePlayRepository,
   LiveAnswerRepository,
   LessonParticipantRepository,
@@ -157,6 +159,10 @@ import { PostgresGameHomeworkRepository } from './repositories/postgres-game-hom
 import { PostgresSupportPlanRepository } from './repositories/postgres-support-plan-repository.ts';
 import { PostgresStudentProfileRepository } from './repositories/postgres-student-profile-repository.ts';
 import { PostgresFamilyCardRepository } from './repositories/postgres-family-card-repository.ts';
+import {
+  PostgresStudyHelperSettings,
+  PostgresStudyHelperTurns,
+} from './repositories/postgres-study-helper.ts';
 import { PostgresGamePlayRepository } from './repositories/postgres-game-play-repository.ts';
 import {
   PostgresLiveAnswerRepository,
@@ -332,6 +338,8 @@ export interface PostgresRepositories {
   readonly supportPlans: SupportPlanRepository;
   readonly studentProfiles: StudentProfileRepository;
   readonly familyCards: FamilyCardRepository;
+  readonly studyHelperSettings: StudyHelperSettingsRepository;
+  readonly studyHelperTurns: StudyHelperTurnRepository;
   readonly liveSessions: LiveSessionRepository;
   readonly livePlayers: LivePlayerRepository;
   readonly liveAnswers: LiveAnswerRepository;
@@ -440,6 +448,8 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     supportPlans: new PostgresSupportPlanRepository(db),
     studentProfiles: new PostgresStudentProfileRepository(db),
     familyCards: new PostgresFamilyCardRepository(db),
+    studyHelperSettings: new PostgresStudyHelperSettings(db),
+    studyHelperTurns: new PostgresStudyHelperTurns(db),
     liveSessions: new PostgresLiveSessionRepository(db),
     livePlayers: new PostgresLivePlayerRepository(db),
     liveAnswers: new PostgresLiveAnswerRepository(db),

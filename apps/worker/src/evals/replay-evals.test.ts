@@ -8,6 +8,7 @@ import type {
   StandardsMetric,
   SupportPlanMetric,
   FamilyCardMetric,
+  StudyHelperMetric,
   GameMetric,
   PathMetric,
   InsightMetric,
@@ -28,6 +29,7 @@ import { misconceptionCases, runMisconceptionEvals } from './misconception-evals
 import { runStandardsEvals, standardsCases } from './standards-evals.ts';
 import { runSupportPlanEvals, supportPlanCases, supportPlanKey } from './support-plan-evals.ts';
 import { familyCardCases, familyCardKey, runFamilyCardEvals } from './family-card-evals.ts';
+import { runStudyHelperEvals, studyHelperCases, studyHelperKey } from './study-helper-evals.ts';
 import { pathCaseKey, pathCases, runPathEvals } from './path-evals.ts';
 import { extractorCases, graderCases, runExtractorEvals, runGraderEvals } from './grading-evals.ts';
 import { insightCases, runInsightEvals } from './insight-evals.ts';
@@ -58,6 +60,7 @@ const thresholds = JSON.parse(
   'standards-suggester': Record<StandardsMetric, number>;
   'support-plan-writer': Record<SupportPlanMetric, number>;
   'family-card-writer': Record<FamilyCardMetric, number>;
+  'study-helper': Record<StudyHelperMetric, number>;
   'path-writer': Record<PathMetric, number>;
   'insight-writer': Record<InsightMetric, number>;
   'quiz-writer': Record<QuizMetric, number>;
@@ -189,6 +192,15 @@ describe('replay evals (saved replies, no API calls)', () => {
     );
     expect(report.failing, formatReport(report)).toEqual([]);
     expect(report.average).toEqual({ structure: 1, language: 1, focus: 1, plainWords: 1 });
+  });
+
+  it('the study helper has a saved reply for every message and meets its thresholds', async () => {
+    expect(Object.keys(loadReplays('study-helper')).sort()).toEqual(
+      studyHelperCases.map(studyHelperKey).sort(),
+    );
+    const report = await runStudyHelperEvals(replay('study-helper'), thresholds['study-helper']);
+    expect(report.failing, formatReport(report)).toEqual([]);
+    expect(report.average).toEqual({ structure: 1, kind: 1, language: 1, guides: 1, brief: 1 });
   });
 
   it('the path writer meets its thresholds', async () => {

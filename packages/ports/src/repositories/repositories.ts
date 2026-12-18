@@ -1,6 +1,10 @@
 import type {
   Attachment,
   FamilyCard,
+  HelperReplyKind,
+  StudyHelperSettings,
+  StudyHelperTurn,
+  StudyHelperTurnId,
   CalendarFeed,
   CanvaConnection,
   MicrosoftConnection,
@@ -312,6 +316,31 @@ export interface FamilyCardRepository
   ): Promise<FamilyCard | null>;
   /** Most recently changed first. */
   listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly FamilyCard[]>;
+}
+
+/** TeacherHubPro 2.0: each class's study helper switch, daily limit and students turned off. */
+export interface StudyHelperSettingsRepository {
+  find(schoolId: SchoolId, classId: ClassId): Promise<StudyHelperSettings | null>;
+  save(settings: StudyHelperSettings): Promise<void>;
+}
+
+/** Students' questions to the study helper: a queue the worker answers, and the teacher's log. */
+export interface StudyHelperTurnRepository {
+  enqueue(turn: StudyHelperTurn): Promise<void>;
+  /** Atomically takes the oldest pending question, so no other worker answers it. */
+  claimNext(): Promise<StudyHelperTurn | null>;
+  answer(id: StudyHelperTurnId, kind: HelperReplyKind, reply: string | null): Promise<void>;
+  fail(id: StudyHelperTurnId): Promise<void>;
+  /** The student's questions since the given time, oldest first. */
+  listForStudent(
+    schoolId: SchoolId,
+    studentId: StudentId,
+    since: Date,
+  ): Promise<readonly StudyHelperTurn[]>;
+  /** Every question in the class, oldest first. */
+  listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly StudyHelperTurn[]>;
+  /** Deletes questions asked before the cutoff; returns how many. */
+  deleteBefore(cutoff: Date): Promise<number>;
 }
 
 export interface GamePlayRepository extends ScopedRepository<GamePlay> {
