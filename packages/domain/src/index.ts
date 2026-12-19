@@ -222,3 +222,5 @@ export * from './sharing/shared-resource.ts';
 export * from './sharing/sharing-check.ts';
 export * from './sharing/resource-report.ts';
 export * from './sharing/shared-copy.ts';
+export * from './impact/impact-report.ts';
+export * from './impact/impact-totals.ts';

@@ -3,6 +3,7 @@ import type {
   FamilyCard,
   Project,
   GrowthGoal,
+  ImpactReport,
   Pilot,
   ResourceReport,
   SharedFilter,
@@ -366,6 +367,16 @@ export interface GrowthCoachCounts {
 
 export interface GrowthCoachUsage {
   counts(): Promise<GrowthCoachCounts>;
+}
+
+/** TeacherHubPro 2.0 verified impact reports: a school's published reports, newest first. */
+export interface ImpactReportRepository
+  extends ScopedRepository<ImpactReport>, Deletable<ImpactReport> {
+  listBySchool(schoolId: SchoolId): Promise<readonly ImpactReport[]>;
+  /** The report a share link opens, by the hash of its token, in any school. */
+  findByShareHash(tokenHash: string): Promise<ImpactReport | null>;
+  /** Every school's reports, newest first, for the super admin. */
+  listAll(limit: number): Promise<readonly ImpactReport[]>;
 }
 
 /** TeacherHubPro 2.0 structured pilots: a school's pilots, newest first. */

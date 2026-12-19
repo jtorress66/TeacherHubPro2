@@ -13,24 +13,24 @@ import {
 import type { PilotsTable } from '../schema.ts';
 import { localDate, oneOf, readJson, toJson, type TimedRowMapper } from './columns.ts';
 
-const fail = (column: string): Error => new Error(`Unexpected value in ${column}`);
+export const fail = (column: string): Error => new Error(`Unexpected value in ${column}`);
 
-const record = (value: unknown, column: string): Record<string, unknown> => {
+export const record = (value: unknown, column: string): Record<string, unknown> => {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) throw fail(column);
   return value as Record<string, unknown>;
 };
 
-const list = (value: unknown, column: string): unknown[] => {
+export const list = (value: unknown, column: string): unknown[] => {
   if (!Array.isArray(value)) throw fail(column);
   return value;
 };
 
-const text = (value: unknown, column: string): string => {
+export const text = (value: unknown, column: string): string => {
   if (typeof value !== 'string') throw fail(column);
   return value;
 };
 
-const numberOrNull = (value: unknown, column: string): number | null => {
+export const numberOrNull = (value: unknown, column: string): number | null => {
   if (value === null) return null;
   if (typeof value !== 'number') throw fail(column);
   return value;
@@ -50,7 +50,7 @@ function goalOf(value: unknown): PilotGoal {
   };
 }
 
-function periodOf(value: unknown, column: string): PilotPeriod {
+export function periodOf(value: unknown, column: string): PilotPeriod {
   const period = record(value, column);
   return {
     from: localDate(text(period.from, column), column),
@@ -58,7 +58,7 @@ function periodOf(value: unknown, column: string): PilotPeriod {
   };
 }
 
-function classOf(value: unknown, column: string): PilotClass {
+export function classOf(value: unknown, column: string): PilotClass {
   const cls = record(value, column);
   return {
     id: text(cls.id, column) as ClassId,
@@ -67,7 +67,7 @@ function classOf(value: unknown, column: string): PilotClass {
   };
 }
 
-function measureOf(value: unknown, column: string): PilotMeasure {
+export function measureOf(value: unknown, column: string): PilotMeasure {
   const m = record(value, column);
   return {
     kind: oneOf(pilotGoalKinds, m.kind, column),

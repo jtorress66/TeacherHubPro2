@@ -85,6 +85,7 @@ import {
   projectRepositoryContract,
   growthRepositoryContract,
   recordViewLogContract,
+  impactReportRepositoryContract,
   pilotRepositoryContract,
   resourceReportRepositoryContract,
   sharedResourceRepositoryContract,
@@ -529,6 +530,7 @@ withParents(parentsFor.rosterTeam, () => {
 
 withParents(parentsFor.school, () => {
   pilotRepositoryContract('Postgres', () => repos.pilots);
+  impactReportRepositoryContract('Postgres', () => repos.impactReports);
 });
 
 withParents(parentsFor.sharing, () => {

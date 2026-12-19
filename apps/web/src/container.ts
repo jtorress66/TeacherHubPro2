@@ -322,6 +322,17 @@ import {
   SetPilotLesson,
   DeletePilot,
   ListAllPilots,
+  GetImpactReports,
+  PreviewImpactReport,
+  PublishImpactReport,
+  GetImpactReport,
+  SetImpactSummary,
+  SetImpactInTotals,
+  ShareImpactReport,
+  StopSharingImpactReport,
+  ViewSharedImpactReport,
+  DeleteImpactReport,
+  ListAllImpactReports,
   PrepareShare,
   ShareResource,
   StopSharing,
@@ -867,6 +878,17 @@ export interface AppContainer {
   readonly setPilotLesson: SetPilotLesson;
   readonly deletePilot: DeletePilot;
   readonly listAllPilots: ListAllPilots;
+  readonly getImpactReports: GetImpactReports;
+  readonly previewImpactReport: PreviewImpactReport;
+  readonly publishImpactReport: PublishImpactReport;
+  readonly getImpactReport: GetImpactReport;
+  readonly setImpactSummary: SetImpactSummary;
+  readonly setImpactInTotals: SetImpactInTotals;
+  readonly shareImpactReport: ShareImpactReport;
+  readonly stopSharingImpactReport: StopSharingImpactReport;
+  readonly viewSharedImpactReport: ViewSharedImpactReport;
+  readonly deleteImpactReport: DeleteImpactReport;
+  readonly listAllImpactReports: ListAllImpactReports;
   readonly prepareShare: PrepareShare;
   readonly shareResource: ShareResource;
   readonly stopSharing: StopSharing;
@@ -1661,6 +1683,17 @@ export function createAppContainer(
     setPilotLesson: new SetPilotLesson(deps),
     deletePilot: new DeletePilot(deps),
     listAllPilots: new ListAllPilots(deps),
+    getImpactReports: new GetImpactReports(deps),
+    previewImpactReport: new PreviewImpactReport(deps),
+    publishImpactReport: new PublishImpactReport(deps),
+    getImpactReport: new GetImpactReport(deps),
+    setImpactSummary: new SetImpactSummary(deps),
+    setImpactInTotals: new SetImpactInTotals(deps),
+    shareImpactReport: new ShareImpactReport(deps),
+    stopSharingImpactReport: new StopSharingImpactReport(deps),
+    viewSharedImpactReport: new ViewSharedImpactReport(deps),
+    deleteImpactReport: new DeleteImpactReport(deps),
+    listAllImpactReports: new ListAllImpactReports(deps),
     // The shared library (2.0 step 4.1): frozen copies of teachers' work, school or everyone.
     prepareShare: new PrepareShare(deps),
     shareResource: new ShareResource(deps),

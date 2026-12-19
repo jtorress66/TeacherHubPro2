@@ -72,6 +72,7 @@ import type {
   MaterialReviewRepository,
   GrowthCoachUsage,
   RecordViewLog,
+  ImpactReportRepository,
   PilotRepository,
   ResourceReportRepository,
   SharedResourceRepository,
@@ -181,6 +182,7 @@ import {
 } from './repositories/postgres-growth-repositories.ts';
 import { PostgresRecordViewLog } from './repositories/postgres-record-view-log.ts';
 import { PostgresPilotRepository } from './repositories/postgres-pilot-repository.ts';
+import { PostgresImpactReportRepository } from './repositories/postgres-impact-report-repository.ts';
 import {
   PostgresResourceReportRepository,
   PostgresSharedResourceRepository,
@@ -369,6 +371,7 @@ export interface PostgresRepositories {
   readonly growthCoachUsage: GrowthCoachUsage;
   readonly recordViews: RecordViewLog;
   readonly pilots: PilotRepository;
+  readonly impactReports: ImpactReportRepository;
   readonly sharedResources: SharedResourceRepository;
   readonly resourceReports: ResourceReportRepository;
   readonly liveSessions: LiveSessionRepository;
@@ -488,6 +491,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     growthCoachUsage: new PostgresGrowthCoachUsage(db),
     recordViews: new PostgresRecordViewLog(db),
     pilots: new PostgresPilotRepository(db),
+    impactReports: new PostgresImpactReportRepository(db),
     sharedResources: new PostgresSharedResourceRepository(db),
     resourceReports: new PostgresResourceReportRepository(db),
     liveSessions: new PostgresLiveSessionRepository(db),
