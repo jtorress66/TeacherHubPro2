@@ -4627,3 +4627,156 @@ tr[aria-current='true'] {
 .privacy-count.is-waiting::before {
   background: #c49120;
 }
+
+/* TeacherHubPro 2.0: the structured pilot. */
+.pilot-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.pilot-head h2,
+.pilot-head h3,
+.pilot-head p {
+  margin: 0;
+}
+
+.pilot-status {
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pilot-status-running {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.pilot-status-upcoming {
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+
+.pilot-status-finished {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.pilot-measures th[scope='row'] {
+  white-space: nowrap;
+}
+
+.pilot-measures td strong {
+  font-size: 1.05rem;
+}
+
+.pilot-up {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.pilot-down {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.pilot-met,
+.pilot-not-met {
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pilot-met {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.pilot-not-met {
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+
+.pilot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pilot-dates {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.pilot-goals {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pilot-goals legend {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.pilot-goal-choice {
+  display: grid;
+  gap: 0.5rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  align-items: start;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pilot-goal-choice .checkbox span {
+  display: inline-grid;
+  gap: 0.2rem;
+}
+
+.pilot-goal-choice .field {
+  margin: 0;
+}
+
+.pilot-how {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.pilot-how div {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+}
+
+.pilot-how dt {
+  font-weight: 600;
+}
+
+.pilot-how dd {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+.pilot-lesson {
+  white-space: pre-line;
+}
+
+.pilot-source {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+@media print {
+  .pilot-report .card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

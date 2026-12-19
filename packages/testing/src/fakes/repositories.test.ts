@@ -68,6 +68,8 @@ import { InMemoryProjectRepository } from './projects.ts';
 import { growthRepositoryContract } from '../contracts/growth.contract.ts';
 import { recordViewLogContract } from '../contracts/privacy.contract.ts';
 import { InMemoryRecordViewLog } from './privacy.ts';
+import { pilotRepositoryContract } from '../contracts/pilots.contract.ts';
+import { InMemoryPilotRepository } from './pilots.ts';
 import {
   InMemoryGrowthCoachUsage,
   InMemoryGrowthGoalRepository,
@@ -406,3 +408,4 @@ growthRepositoryContract('InMemory', () => {
 });
 
 recordViewLogContract('InMemory', () => new InMemoryRecordViewLog());
+pilotRepositoryContract('InMemory', () => new InMemoryPilotRepository());

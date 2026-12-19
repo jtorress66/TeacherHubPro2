@@ -21,6 +21,9 @@ export default async function SuperAdminPage(props: LocaleParams) {
   if (!overview.ok) notFound();
   const { counts, recentUsers, schools } = overview.value;
   const growth = await getAppContainer().getGrowthUsage.execute({ actor: user });
+  const pilots = await getAppContainer().listAllPilots.execute({ actor: user });
+  const pilotDay = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+  const pilotDate = (value: string) => pilotDay.format(new Date(`${value}T12:00:00Z`));
   const base = `/${locale}/app/super-admin`;
   const stats = [
     ['stat_schools', counts.schools],
@@ -62,6 +65,36 @@ export default async function SuperAdminPage(props: LocaleParams) {
               </div>
             ))}
           </dl>
+        </section>
+      ) : null}
+      {pilots.ok ? (
+        <section className="card stack" aria-labelledby="pilots-heading">
+          <h2 id="pilots-heading">{t('skills.pilotAdminTitle')}</h2>
+          {pilots.value.length === 0 ? (
+            <p className="muted">{t('skills.pilotAdminEmpty')}</p>
+          ) : (
+            <ul className="list" data-testid="super-admin-pilots">
+              {pilots.value.map(({ pilot, school }) => (
+                <li key={pilot.id}>
+                  <Link href={`/${locale}/app/pilot/${pilot.id}?school=${pilot.schoolId}`}>
+                    {pilot.name}
+                  </Link>{' '}
+                  <span className="hint">
+                    {school?.name ?? pilot.schoolId} ·{' '}
+                    {t('skills.pilotDates', {
+                      from: pilotDate(pilot.startDate),
+                      to: pilotDate(pilot.endDate),
+                    })}
+                  </span>{' '}
+                  <span className="badge">
+                    {pilot.finishedAt === null
+                      ? t('skills.pilotStatus_running')
+                      : t('skills.pilotStatus_finished')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       ) : null}
       <section className="card stack" aria-labelledby="recent-heading">

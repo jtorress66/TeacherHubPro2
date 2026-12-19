@@ -81,6 +81,7 @@ import {
   projectRepositoryContract,
   growthRepositoryContract,
   recordViewLogContract,
+  pilotRepositoryContract,
   gamePlayRepositoryContract,
   liveRepositoryContract,
   lessonRepositoryContract,
@@ -518,6 +519,10 @@ withParents(parentsFor.growth, () => {
 
 withParents(parentsFor.rosterTeam, () => {
   recordViewLogContract('Postgres', () => repos.recordViews);
+});
+
+withParents(parentsFor.school, () => {
+  pilotRepositoryContract('Postgres', () => repos.pilots);
 });
 
 withParents(parentsFor.lessons, () => {

@@ -804,6 +804,21 @@ export interface ProjectsTable {
   updated_at: Date;
 }
 
+export interface PilotsTable {
+  id: string;
+  school_id: string;
+  name: string;
+  start_date: DateText;
+  end_date: DateText;
+  class_ids: Json;
+  goals: Json;
+  lesson: string | null;
+  report: Json | null;
+  finished_at: Date | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
 export interface RecordViewsTable {
   school_id: string;
   viewer_id: string;
@@ -1396,6 +1411,7 @@ export interface Database {
   projects: ProjectsTable;
   growth_goals: GrowthGoalsTable;
   record_views: RecordViewsTable;
+  pilots: PilotsTable;
   reflections: ReflectionsTable;
   material_reviews: MaterialReviewsTable;
   student_profiles: StudentProfilesTable;

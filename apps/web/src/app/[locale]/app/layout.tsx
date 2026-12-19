@@ -43,6 +43,8 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
   const sample = await app.getSampleSchool.execute({ actor: user });
   // TeacherHubPro 2.0 (preview): the privacy center for whoever runs the school and its principal.
   const seesPrivacy = school.preview && (await app.listRecordViews.isOpenTo(user));
+  // The structured pilot: the same people; a principal only views it.
+  const seesPilot = school.preview && (await app.getPilots.isOpenTo(user));
   const base = `/${locale}/app`;
   const groups: NavGroup[] = [
     {
@@ -137,6 +139,9 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
       : []),
     ...(seesPrivacy
       ? [{ href: `${base}/privacy`, label: t('skills.privacyNav'), icon: 'privacy' as const }]
+      : []),
+    ...(seesPilot
+      ? [{ href: `${base}/pilot`, label: t('skills.pilotNav'), icon: 'pilot' as const }]
       : []),
     ...(user.role === 'super_admin'
       ? [{ href: `${base}/super-admin`, label: t('nav.superAdmin'), icon: 'superAdmin' as const }]

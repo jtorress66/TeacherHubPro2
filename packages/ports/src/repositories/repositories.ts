@@ -3,6 +3,7 @@ import type {
   FamilyCard,
   Project,
   GrowthGoal,
+  Pilot,
   Reflection,
   MaterialReview,
   HelperReplyKind,
@@ -359,6 +360,13 @@ export interface GrowthCoachCounts {
 
 export interface GrowthCoachUsage {
   counts(): Promise<GrowthCoachCounts>;
+}
+
+/** TeacherHubPro 2.0 structured pilots: a school's pilots, newest first. */
+export interface PilotRepository extends ScopedRepository<Pilot>, Deletable<Pilot> {
+  listBySchool(schoolId: SchoolId): Promise<readonly Pilot[]>;
+  /** Every school's pilots, newest first, for the super admin. */
+  listAll(limit: number): Promise<readonly Pilot[]>;
 }
 
 /** TeacherHubPro 2.0: each class's study helper switch, daily limit and students turned off. */

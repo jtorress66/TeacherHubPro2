@@ -78,6 +78,7 @@ export const schoolTables = [
   'lesson_attempts',
   'learning_paths',
   'record_views',
+  'pilots',
   'support_plans',
   'material_reviews',
   'reflections',
