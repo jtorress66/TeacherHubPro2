@@ -105,6 +105,8 @@ const tables = [
   'live_players',
   'live_sessions',
   'record_views',
+  'shared_resource_reports',
+  'shared_resources',
   'pilots',
   'support_plans',
   'material_reviews',
@@ -177,6 +179,15 @@ const seeds = {
       .values(
         userMapper.toRow(
           aUser({ id: 'teacher-2' as UserId, schoolId: schoolA, email: 'ben@school.edu' }),
+        ),
+      )
+      .execute(),
+  otherTeacher: (db: Kysely<Database>) =>
+    db
+      .insertInto('users')
+      .values(
+        userMapper.toRow(
+          aUser({ id: 'teacher-3' as UserId, schoolId: schoolB, email: 'cy@other.edu' }),
         ),
       )
       .execute(),
@@ -280,6 +291,8 @@ export const parentsFor = {
   ltiRosters: ['schools', 'teacher', 'secondTeacher', 'class', 'secondClass', 'students'],
   /** Two teachers and a lesson plan to review: the growth coach's stores. */
   growth: ['schools', 'teacher', 'secondTeacher', 'lessonPlan'],
+  /** Two teachers in school-a and one in school-b: the shared library. */
+  sharing: ['schools', 'teacher', 'secondTeacher', 'otherTeacher'],
 } as const satisfies Record<string, readonly Parent[]>;
 
 /** A clean database with the given parents, for one test. */

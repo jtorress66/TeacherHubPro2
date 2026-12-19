@@ -6,6 +6,7 @@ import { createTranslator } from '@thp/i18n';
 import { DeleteRubricForm, RubricEditor } from '../../../../../components/rubric-forms.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
+import { sharePath } from '../../../../../server/library-view.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 import { TrialAiNotice } from '../../../../../components/trial-ai-notice.tsx';
 
@@ -18,7 +19,7 @@ export default async function RubricPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { rubricId } = await props.params;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const found = await getAppContainer().getRubric.execute({
     actor: user,
     rubricId: rubricId as RubricId,
@@ -32,6 +33,11 @@ export default async function RubricPage(props: Props) {
       <p className="actions">
         <Link href={base}>← {t('rubrics.back')}</Link>
         <Link href={`${base}/${rubric.id}/print`}>{t('rubrics.print')}</Link>
+        {school.preview && rubric.teacherId === user.id ? (
+          <Link href={sharePath(locale, 'rubric', rubric.id)}>
+            {t('skills.libraryShareButton')}
+          </Link>
+        ) : null}
       </p>
       <h1>{rubric.title}</h1>
       <TrialAiNotice locale={locale} />

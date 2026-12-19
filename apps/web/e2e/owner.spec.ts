@@ -22,6 +22,7 @@ const menu = [
   'import',
   'blocked-domains',
   'leads',
+  'library',
 ];
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {

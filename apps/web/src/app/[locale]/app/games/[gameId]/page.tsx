@@ -23,6 +23,7 @@ import {
   duplicateGameAction,
 } from '../../../../_lib/game-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
+import { sharePath } from '../../../../../server/library-view.ts';
 import { teacherTimeZone } from '../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 import { TableScroll } from '../../../../../components/table-scroll.tsx';
@@ -51,7 +52,7 @@ export default async function GamePage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { gameId } = await props.params;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const search = await props.searchParams;
   const app = getAppContainer();
   const details = await app.getGame.execute({ actor: user, gameId: gameId as GameId });
@@ -96,6 +97,14 @@ export default async function GamePage(props: Props) {
         <Link className="button secondary" href={`/${locale}/app/live?game=${game.id}`}>
           {t('nav.live')}
         </Link>
+        {school.preview && game.teacherId === user.id ? (
+          <>
+            {' '}
+            <Link className="button secondary" href={sharePath(locale, 'game', game.id)}>
+              {t('skills.libraryShareButton')}
+            </Link>
+          </>
+        ) : null}
       </p>
       {practised.length === 0 ? null : (
         <section className="card stack" aria-labelledby="practises-heading">

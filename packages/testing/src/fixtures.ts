@@ -1,4 +1,11 @@
 import {
+  newReport,
+  newSharedResource,
+  planShare,
+  type ResourceReport,
+  type ResourceReportId,
+  type SharedResource,
+  type SharedResourceId,
   finishPilot,
   newPilot,
   newGoal,
@@ -930,5 +937,45 @@ export const somePilotReport: PilotReport = {
 /** A pilot that finished on 20 January 2027 with its report frozen. */
 export const aFinishedPilot = (overrides: Partial<Pilot> = {}): Pilot => ({
   ...unwrap(finishPilot(aPilot(), somePilotReport, new Date('2027-01-20T15:00:00Z'))),
+  ...overrides,
+});
+
+const shareDay = new Date('2026-12-19T15:00:00Z');
+
+/** Teacher-1's lesson plan, shared with their school. */
+export const aSharedResource = (overrides: Partial<SharedResource> = {}): SharedResource => ({
+  ...newSharedResource(
+    {
+      id: 'share-1' as SharedResourceId,
+      schoolId,
+      teacherId,
+      authorName: 'Ana Rivera',
+      sourceId: 'plan-1',
+    },
+    {
+      title: 'Fractions week',
+      summary: 'Five days on naming fractions.',
+      subject: 'math',
+      grade: '3',
+      language: 'en',
+      audience: 'school',
+    },
+    planShare(aLessonPlan()),
+    shareDay,
+  ),
+  ...overrides,
+});
+
+/** Teacher-2's report that share-1 shows student information. */
+export const aResourceReport = (overrides: Partial<ResourceReport> = {}): ResourceReport => ({
+  ...unwrap(
+    newReport({
+      id: 'report-1' as ResourceReportId,
+      reporter: { id: 'teacher-2' as UserId, schoolId },
+      resource: aSharedResource(),
+      reason: 'student_info',
+      now: shareDay,
+    }),
+  ),
   ...overrides,
 });

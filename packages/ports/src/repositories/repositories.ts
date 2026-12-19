@@ -4,6 +4,12 @@ import type {
   Project,
   GrowthGoal,
   Pilot,
+  ResourceReport,
+  SharedFilter,
+  SharedOrder,
+  SharedResource,
+  SharedResourceId,
+  SharedStatus,
   Reflection,
   MaterialReview,
   HelperReplyKind,
@@ -367,6 +373,43 @@ export interface PilotRepository extends ScopedRepository<Pilot>, Deletable<Pilo
   listBySchool(schoolId: SchoolId): Promise<readonly Pilot[]>;
   /** Every school's pilots, newest first, for the super admin. */
   listAll(limit: number): Promise<readonly Pilot[]>;
+}
+
+/**
+ * TeacherHubPro 2.0 shared library. A school reads its own shares; the only reads across schools
+ * are approved shares for every teacher (`findVisible`, `browse`) and the super admin's lists.
+ */
+export interface SharedResourceRepository
+  extends ScopedRepository<SharedResource>, Deletable<SharedResource> {
+  /** The share made from a plan, game, rubric or project, if any (one each). */
+  findBySource(schoolId: SchoolId, sourceId: string): Promise<SharedResource | null>;
+  /** A teacher's own shares, in any status, newest first. */
+  listByTeacher(schoolId: SchoolId, teacherId: UserId): Promise<readonly SharedResource[]>;
+  /** A share a teacher in this school may open: shared with the school, or approved for all. */
+  findVisible(schoolId: SchoolId, id: SharedResourceId): Promise<SharedResource | null>;
+  /** The shares a teacher in this school may open that match the filter, in order. */
+  browse(
+    schoolId: SchoolId,
+    filter: SharedFilter,
+    order: SharedOrder,
+    limit: number,
+  ): Promise<readonly SharedResource[]>;
+  /** Adds one to a share's copies. */
+  countCopy(id: SharedResourceId): Promise<void>;
+  /** Super admin: any school's share. */
+  findAny(id: SharedResourceId): Promise<SharedResource | null>;
+  /** Super admin: every school's shares in one status (or all), newest first. */
+  listAll(status: SharedStatus | null, limit: number): Promise<readonly SharedResource[]>;
+}
+
+/** Teachers' reports on shares, until the super admin acts on them. */
+export interface ResourceReportRepository {
+  save(report: ResourceReport): Promise<void>;
+  hasReported(resourceId: SharedResourceId, reporterId: UserId): Promise<boolean>;
+  /** Every open report, newest first. */
+  listAll(limit: number): Promise<readonly ResourceReport[]>;
+  /** Clears a share's reports once the super admin has hidden it or dismissed them. */
+  deleteForResource(resourceId: SharedResourceId): Promise<void>;
 }
 
 /** TeacherHubPro 2.0: each class's study helper switch, daily limit and students turned off. */

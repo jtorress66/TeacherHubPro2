@@ -71,6 +71,11 @@ import { InMemoryRecordViewLog } from './privacy.ts';
 import { pilotRepositoryContract } from '../contracts/pilots.contract.ts';
 import { InMemoryPilotRepository } from './pilots.ts';
 import {
+  resourceReportRepositoryContract,
+  sharedResourceRepositoryContract,
+} from '../contracts/sharing.contract.ts';
+import { InMemoryResourceReportRepository, InMemorySharedResourceRepository } from './sharing.ts';
+import {
   InMemoryGrowthCoachUsage,
   InMemoryGrowthGoalRepository,
   InMemoryMaterialReviewRepository,
@@ -409,3 +414,8 @@ growthRepositoryContract('InMemory', () => {
 
 recordViewLogContract('InMemory', () => new InMemoryRecordViewLog());
 pilotRepositoryContract('InMemory', () => new InMemoryPilotRepository());
+sharedResourceRepositoryContract('InMemory', () => new InMemorySharedResourceRepository());
+resourceReportRepositoryContract('InMemory', () => ({
+  shares: new InMemorySharedResourceRepository(),
+  reports: new InMemoryResourceReportRepository(),
+}));

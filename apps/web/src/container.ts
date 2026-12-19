@@ -322,6 +322,15 @@ import {
   SetPilotLesson,
   DeletePilot,
   ListAllPilots,
+  PrepareShare,
+  ShareResource,
+  StopSharing,
+  BrowseLibrary,
+  GetSharedResource,
+  CopySharedResource,
+  ReportSharedResource,
+  GetAdminLibrary,
+  ModerateShare,
   CreateGoal,
   SetGoalStatus,
   DeleteGoal,
@@ -858,6 +867,15 @@ export interface AppContainer {
   readonly setPilotLesson: SetPilotLesson;
   readonly deletePilot: DeletePilot;
   readonly listAllPilots: ListAllPilots;
+  readonly prepareShare: PrepareShare;
+  readonly shareResource: ShareResource;
+  readonly stopSharing: StopSharing;
+  readonly browseLibrary: BrowseLibrary;
+  readonly getSharedResource: GetSharedResource;
+  readonly copySharedResource: CopySharedResource;
+  readonly reportSharedResource: ReportSharedResource;
+  readonly getAdminLibrary: GetAdminLibrary;
+  readonly moderateShare: ModerateShare;
   readonly createGoal: CreateGoal;
   readonly setGoalStatus: SetGoalStatus;
   readonly deleteGoal: DeleteGoal;
@@ -1643,6 +1661,16 @@ export function createAppContainer(
     setPilotLesson: new SetPilotLesson(deps),
     deletePilot: new DeletePilot(deps),
     listAllPilots: new ListAllPilots(deps),
+    // The shared library (2.0 step 4.1): frozen copies of teachers' work, school or everyone.
+    prepareShare: new PrepareShare(deps),
+    shareResource: new ShareResource(deps),
+    stopSharing: new StopSharing(deps),
+    browseLibrary: new BrowseLibrary(deps),
+    getSharedResource: new GetSharedResource(deps),
+    copySharedResource: new CopySharedResource(deps),
+    reportSharedResource: new ReportSharedResource(deps),
+    getAdminLibrary: new GetAdminLibrary(deps),
+    moderateShare: new ModerateShare(deps),
     createGoal: new CreateGoal(deps),
     setGoalStatus: new SetGoalStatus(deps),
     deleteGoal: new DeleteGoal(deps),

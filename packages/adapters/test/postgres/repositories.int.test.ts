@@ -8,7 +8,9 @@ import type {
   GradeCategoryId,
   GradeId,
   ReportCardCommentId,
+  ResourceReportId,
   SchoolId,
+  SharedResourceId,
   SemesterId,
   StudentId,
   SubmissionId,
@@ -18,6 +20,8 @@ import type {
 import {
   aClass,
   aGame,
+  aResourceReport,
+  aSharedResource,
   aGrade,
   aGradeCategory,
   anAssignment,
@@ -82,6 +86,8 @@ import {
   growthRepositoryContract,
   recordViewLogContract,
   pilotRepositoryContract,
+  resourceReportRepositoryContract,
+  sharedResourceRepositoryContract,
   gamePlayRepositoryContract,
   liveRepositoryContract,
   lessonRepositoryContract,
@@ -108,7 +114,7 @@ import {
   PostgresToolKeyStore,
 } from '../../src/postgres/index.ts';
 import { LocalMailer } from '../../src/mail/local-mailer.ts';
-import { connect, parentsFor, resetWith, type Parent } from './test-db.ts';
+import { connect, parentsFor, resetWith, schoolA, schoolB, type Parent } from './test-db.ts';
 
 const db = connect();
 const repos = createPostgresRepositories(db);
@@ -523,6 +529,49 @@ withParents(parentsFor.rosterTeam, () => {
 
 withParents(parentsFor.school, () => {
   pilotRepositoryContract('Postgres', () => repos.pilots);
+});
+
+withParents(parentsFor.sharing, () => {
+  sharedResourceRepositoryContract('Postgres', () => repos.sharedResources);
+  resourceReportRepositoryContract('Postgres', () => ({
+    shares: repos.sharedResources,
+    reports: repos.resourceReports,
+  }));
+
+  it("removes a teacher's shares and reports when they move school or are deleted", async () => {
+    const teacher1 = 'teacher-1' as UserId;
+    const teacher2 = 'teacher-2' as UserId;
+    const own = (id: string, teacherId: UserId) =>
+      aSharedResource({
+        id: id as SharedResourceId,
+        sourceId: id,
+        schoolId: schoolA,
+        teacherId,
+      });
+    await repos.sharedResources.save(own('by-1', teacher1));
+    await repos.sharedResources.save(own('by-2', teacher2));
+    await repos.resourceReports.save(
+      aResourceReport({ resourceId: 'by-2' as SharedResourceId, schoolId: schoolA }),
+    );
+    await repos.resourceReports.save(
+      aResourceReport({
+        id: 'report-2' as ResourceReportId,
+        resourceId: 'by-1' as SharedResourceId,
+        schoolId: schoolA,
+        reporterId: teacher2,
+      }),
+    );
+
+    await repos.userDirectory.moveToSchool(teacher2, schoolB);
+    expect(await repos.sharedResources.findAny('by-2' as SharedResourceId)).toBeNull();
+    expect(await repos.resourceReports.listAll(10)).toEqual([]);
+
+    await repos.resourceReports.save(
+      aResourceReport({ resourceId: 'by-1' as SharedResourceId, schoolId: schoolA }),
+    );
+    expect(await repos.userDirectory.delete(teacher1)).toBe('deleted');
+    expect(await repos.sharedResources.findAny('by-1' as SharedResourceId)).toBeNull();
+  });
 });
 
 withParents(parentsFor.lessons, () => {

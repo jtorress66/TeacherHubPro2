@@ -11,6 +11,7 @@ import {
 import { ProjectBrief } from '../../../../../../../components/project-view.tsx';
 import { getAppContainer } from '../../../../../../../container.ts';
 import { requireUser } from '../../../../../../_lib/auth.ts';
+import { sharePath } from '../../../../../../../server/library-view.ts';
 import { localeFrom, type LocaleParams } from '../../../../../locale-param.ts';
 
 type Props = LocaleParams & {
@@ -71,6 +72,13 @@ export default async function ProjectPage(props: Props) {
             ))}
           </p>
           <p className="muted">{cls.name}</p>
+          {project.ownerId === user.id ? (
+            <p>
+              <Link className="button secondary" href={sharePath(locale, 'project', project.id)}>
+                {t('skills.libraryShareButton')}
+              </Link>
+            </p>
+          ) : null}
         </div>
         <p className={`project-status is-${project.status}`} data-testid="project-status">
           {t(`skills.projectStatus_${project.status}`)}

@@ -47,6 +47,13 @@ export const auditActions = [
   'ai_project_assigned',
   'support_plan_outcome_recorded',
   'student_supports_updated',
+  'resource_shared',
+  'resource_unshared',
+  'resource_copied',
+  'resource_approved',
+  'resource_declined',
+  'resource_hidden',
+  'resource_restored',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 
