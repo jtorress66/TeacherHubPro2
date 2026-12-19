@@ -86,6 +86,7 @@ import * as studyHelper from './0084_study_helper.ts';
 import * as projects from './0085_projects.ts';
 import * as growthCoach from './0086_growth_coach.ts';
 import * as privacyCenter from './0087_privacy_center.ts';
+import * as pilots from './0088_pilots.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -176,6 +177,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0085_projects': projects,
   '0086_growth_coach': growthCoach,
   '0087_privacy_center': privacyCenter,
+  '0088_pilots': pilots,
 };
 
 export const migrationProvider: MigrationProvider = {

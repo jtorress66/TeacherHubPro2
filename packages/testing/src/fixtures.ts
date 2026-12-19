@@ -1,4 +1,6 @@
 import {
+  finishPilot,
+  newPilot,
   newGoal,
   newMaterialReview,
   newReflection,
@@ -6,6 +8,9 @@ import {
   withCoaching,
   type Coaching,
   type GrowthGoal,
+  type Pilot,
+  type PilotId,
+  type PilotReport,
   type GrowthGoalId,
   type MaterialReview,
   type MaterialReviewId,
@@ -885,5 +890,45 @@ export const aMaterialReview = (overrides: Partial<MaterialReview> = {}): Materi
       someReviewContent(),
     ),
   ),
+  ...overrides,
+});
+
+const pilotDay = new Date('2026-12-18T15:00:00Z');
+
+/** A running pilot over the whole school, from 11 December 2026 to 19 January 2027. */
+export const aPilot = (overrides: Partial<Pilot> = {}): Pilot => ({
+  ...unwrap(
+    newPilot(
+      { id: 'pilot-1' as PilotId, schoolId },
+      {
+        name: 'Winter pilot',
+        startDate: '2026-12-11',
+        endDate: '2027-01-19',
+        classIds: [],
+        goals: [
+          { kind: 'mastery', target: '70' },
+          { kind: 'attendance', target: '' },
+        ],
+      },
+      { today: '2026-12-18' as LocalDate, running: false, schoolClasses: [] },
+      pilotDay,
+    ),
+  ),
+  ...overrides,
+});
+
+export const somePilotReport: PilotReport = {
+  before: { from: '2026-11-01' as LocalDate, to: '2026-12-10' as LocalDate },
+  after: { from: '2026-12-11' as LocalDate, to: '2027-01-19' as LocalDate },
+  classes: [{ id: 'class-1' as ClassId, name: 'Math 3A', teacher: 'Ana Ruiz' }],
+  measures: [
+    { kind: 'mastery', target: 70, before: 52, after: 71, change: 19, met: true },
+    { kind: 'attendance', target: null, before: 93, after: null, change: null, met: null },
+  ],
+};
+
+/** A pilot that finished on 20 January 2027 with its report frozen. */
+export const aFinishedPilot = (overrides: Partial<Pilot> = {}): Pilot => ({
+  ...unwrap(finishPilot(aPilot(), somePilotReport, new Date('2027-01-20T15:00:00Z'))),
   ...overrides,
 });

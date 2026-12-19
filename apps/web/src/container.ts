@@ -315,6 +315,13 @@ import {
   ListGrowth,
   ListRecordViews,
   ListSchoolNames,
+  GetPilots,
+  GetPilot,
+  CreatePilot,
+  FinishPilot,
+  SetPilotLesson,
+  DeletePilot,
+  ListAllPilots,
   CreateGoal,
   SetGoalStatus,
   DeleteGoal,
@@ -844,6 +851,13 @@ export interface AppContainer {
   readonly listGrowth: ListGrowth;
   readonly listRecordViews: ListRecordViews;
   readonly listSchoolNames: ListSchoolNames;
+  readonly getPilots: GetPilots;
+  readonly getPilot: GetPilot;
+  readonly createPilot: CreatePilot;
+  readonly finishPilot: FinishPilot;
+  readonly setPilotLesson: SetPilotLesson;
+  readonly deletePilot: DeletePilot;
+  readonly listAllPilots: ListAllPilots;
   readonly createGoal: CreateGoal;
   readonly setGoalStatus: SetGoalStatus;
   readonly deleteGoal: DeleteGoal;
@@ -1622,6 +1636,13 @@ export function createAppContainer(
     listGrowth: new ListGrowth(deps),
     listRecordViews: new ListRecordViews(deps),
     listSchoolNames: new ListSchoolNames(deps),
+    getPilots: new GetPilots(deps),
+    getPilot: new GetPilot(deps),
+    createPilot: new CreatePilot(deps),
+    finishPilot: new FinishPilot(deps),
+    setPilotLesson: new SetPilotLesson(deps),
+    deletePilot: new DeletePilot(deps),
+    listAllPilots: new ListAllPilots(deps),
     createGoal: new CreateGoal(deps),
     setGoalStatus: new SetGoalStatus(deps),
     deleteGoal: new DeleteGoal(deps),

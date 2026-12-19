@@ -52,6 +52,20 @@ export async function makeSchoolAdmin(email: string): Promise<void> {
   }
 }
 
+/** Test-only: makes the account with this email its school's principal (view only). */
+export async function makePrincipal(email: string): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    await db
+      .updateTable('users')
+      .set({ role: 'principal' })
+      .where('email', '=', email.toLowerCase())
+      .execute();
+  } finally {
+    await db.destroy();
+  }
+}
+
 /** Test-only: makes the account with this email a super admin, without the one-time setup page. */
 export async function makeSuperAdmin(email: string): Promise<void> {
   const db = createDatabase(databaseUrl);

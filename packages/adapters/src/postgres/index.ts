@@ -72,6 +72,7 @@ import type {
   MaterialReviewRepository,
   GrowthCoachUsage,
   RecordViewLog,
+  PilotRepository,
   GamePlayRepository,
   LiveAnswerRepository,
   LessonParticipantRepository,
@@ -177,6 +178,7 @@ import {
   PostgresReflectionRepository,
 } from './repositories/postgres-growth-repositories.ts';
 import { PostgresRecordViewLog } from './repositories/postgres-record-view-log.ts';
+import { PostgresPilotRepository } from './repositories/postgres-pilot-repository.ts';
 import { PostgresGamePlayRepository } from './repositories/postgres-game-play-repository.ts';
 import {
   PostgresLiveAnswerRepository,
@@ -360,6 +362,7 @@ export interface PostgresRepositories {
   readonly materialReviews: MaterialReviewRepository;
   readonly growthCoachUsage: GrowthCoachUsage;
   readonly recordViews: RecordViewLog;
+  readonly pilots: PilotRepository;
   readonly liveSessions: LiveSessionRepository;
   readonly livePlayers: LivePlayerRepository;
   readonly liveAnswers: LiveAnswerRepository;
@@ -476,6 +479,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     materialReviews: new PostgresMaterialReviewRepository(db),
     growthCoachUsage: new PostgresGrowthCoachUsage(db),
     recordViews: new PostgresRecordViewLog(db),
+    pilots: new PostgresPilotRepository(db),
     liveSessions: new PostgresLiveSessionRepository(db),
     livePlayers: new PostgresLivePlayerRepository(db),
     liveAnswers: new PostgresLiveAnswerRepository(db),

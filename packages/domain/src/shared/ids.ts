@@ -42,6 +42,7 @@ export type FamilyCardId = Id<'FamilyCard'>;
 export type StudyHelperTurnId = Id<'StudyHelperTurn'>;
 export type ProjectId = Id<'Project'>;
 export type GrowthGoalId = Id<'GrowthGoal'>;
+export type PilotId = Id<'Pilot'>;
 export type ReflectionId = Id<'Reflection'>;
 export type MaterialReviewId = Id<'MaterialReview'>;
 export type PasswordTokenId = Id<'PasswordToken'>;

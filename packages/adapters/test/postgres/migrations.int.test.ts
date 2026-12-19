@@ -102,6 +102,7 @@ describe('migrations', () => {
       'outreach_letters',
       'password_credentials',
       'password_tokens',
+      'pilots',
       'plan_folders',
       'plan_templates',
       'portal_links',
@@ -158,6 +159,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0088_pilots',
           '0087_privacy_center',
           '0086_growth_coach',
           '0085_projects',
@@ -341,10 +343,11 @@ describe('migrations', () => {
           '0085_projects',
           '0086_growth_coach',
           '0087_privacy_center',
+          '0088_pilots',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(115);
+    expect(await tableNames()).toHaveLength(116);
   });
 
   it('lets a user be a principal after 0087, and turns principals back into teachers on rollback', async () => {
@@ -362,7 +365,9 @@ describe('migrations', () => {
     expect(user?.role).toBe('principal');
 
     expect((await migrator.migrateTo('0086_growth_coach')).error).toBeUndefined();
-    const { rows } = await sql<{ role: string }>`SELECT role FROM users WHERE id = 'p1'`.execute(db);
+    const { rows } = await sql<{ role: string }>`SELECT role FROM users WHERE id = 'p1'`.execute(
+      db,
+    );
     expect(rows).toEqual([{ role: 'teacher' }]);
     expect((await migrateToLatest(db)).ok).toBe(true);
   });

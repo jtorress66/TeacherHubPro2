@@ -545,6 +545,7 @@ export * from './growth/material-reviews.ts';
 export * from './growth/list-growth.ts';
 export { coachJobKind, reviewJobKind } from './growth/growth-access.ts';
 export * from './privacy/record-views.ts';
+export * from './pilots/pilots.ts';
 export { mayViewSchool } from './admin/school-access.ts';
 export * from './students/support-plan-follow-ups.ts';
 export * from './students/learning-profiles.ts';
