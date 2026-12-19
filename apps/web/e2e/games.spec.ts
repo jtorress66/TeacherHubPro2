@@ -117,11 +117,13 @@ async function playMemory(student: Page) {
     await expect(student.locator('.memory-card[aria-pressed="true"]:not(.found)')).toHaveCount(0);
   }
   for (const pair of pairs) {
-    // A lucky shuffle can finish the board in the first pass; the result replaces the cards.
-    if ((await cards.count()) === 0) return;
+    // The board can be finished at any point (even by a lucky first pass), and then the result
+    // replaces the cards: read them all at once, which never waits for a card that has gone.
+    const found = await cards.evaluateAll((all) => all.map((e) => e.classList.contains('found')));
+    if (found.length === 0) return;
     const term = seen.indexOf(pair.term);
     const definition = seen.indexOf(pair.definition);
-    if (await cards.nth(term).evaluate((e) => e.classList.contains('found'))) continue;
+    if (found[term] === true) continue;
     await cards.nth(term).click();
     await cards.nth(definition).click();
   }
