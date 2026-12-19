@@ -135,6 +135,9 @@ export class PostgresUserDirectory implements UserDirectory {
   async moveToSchool(id: UserId, schoolId: SchoolId): Promise<void> {
     await this.db.transaction().execute(async (trx) => {
       await trx.updateTable('users').set({ school_id: schoolId }).where('id', '=', id).execute();
+      // Shares belong to the school they were made in; a teacher who moves takes none with them.
+      await trx.deleteFrom('shared_resource_reports').where('reporter_id', '=', id).execute();
+      await trx.deleteFrom('shared_resources').where('teacher_id', '=', id).execute();
       await trx
         .updateTable('lesson_plans')
         .set({ school_id: schoolId, class_id: null })

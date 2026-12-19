@@ -8,6 +8,7 @@ import { getAppContainer } from '../../../../../container.ts';
 import { standardsOptionsFor } from '../../../../../server/plan-standards-options.ts';
 import { nextStartOf, planName } from '../../../../../server/lesson-plan-display.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
+import { sharePath } from '../../../../../server/library-view.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 
 type Props = LocaleParams & {
@@ -22,7 +23,7 @@ export default async function PlanPage(props: Props) {
   const t = createTranslator(locale);
   const { planId } = await props.params;
   const { saved } = await props.searchParams;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const found = await app.getPlan.execute({ actor: user, planId: planId as LessonPlanId });
   if (!found.ok) notFound();
@@ -44,6 +45,11 @@ export default async function PlanPage(props: Props) {
         <Link href={`${base}/${plan.id}/print`} className="button secondary">
           {t('planner.print')}
         </Link>
+        {school.preview && plan.teacherId === user.id ? (
+          <Link href={sharePath(locale, 'plan', plan.id)} className="button secondary">
+            {t('skills.libraryShareButton')}
+          </Link>
+        ) : null}
       </p>
       <PlanEditor
         key={JSON.stringify(plan)}

@@ -819,6 +819,40 @@ export interface PilotsTable {
   updated_at: Date;
 }
 
+export interface SharedResourcesTable {
+  id: string;
+  school_id: string;
+  teacher_id: string;
+  author_name: string;
+  source_id: string;
+  kind: string;
+  title: string;
+  summary: string | null;
+  search_text: string;
+  subject: string | null;
+  grade: string | null;
+  language: string;
+  standards: Json;
+  audience: string;
+  status: string;
+  review_note: string | null;
+  content: Json;
+  copies: number;
+  created_at: Date;
+  updated_at: Date;
+  reviewed_at: Date | null;
+}
+
+export interface SharedResourceReportsTable {
+  id: string;
+  resource_id: string;
+  school_id: string;
+  reporter_id: string;
+  reason: string;
+  note: string | null;
+  created_at: Date;
+}
+
 export interface RecordViewsTable {
   school_id: string;
   viewer_id: string;
@@ -1412,6 +1446,8 @@ export interface Database {
   growth_goals: GrowthGoalsTable;
   record_views: RecordViewsTable;
   pilots: PilotsTable;
+  shared_resources: SharedResourcesTable;
+  shared_resource_reports: SharedResourceReportsTable;
   reflections: ReflectionsTable;
   material_reviews: MaterialReviewsTable;
   student_profiles: StudentProfilesTable;

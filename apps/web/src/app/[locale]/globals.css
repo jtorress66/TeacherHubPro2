@@ -4780,3 +4780,381 @@ tr[aria-current='true'] {
     box-shadow: none;
   }
 }
+
+/* TeacherHubPro 2.0: the shared library. */
+.library-hero {
+  grid-template-columns: 1fr;
+}
+
+.library-tabs .chip {
+  padding: 0.35rem 0.9rem;
+  font-weight: 600;
+}
+
+.library-filters {
+  display: grid;
+  gap: 0.75rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  align-items: end;
+}
+
+.library-filters .field {
+  margin: 0;
+}
+
+.library-filters .field:first-of-type {
+  grid-column: 1 / -1;
+}
+
+.library-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.library-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-card {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  border-top: 4px solid var(--accent);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.library-card:hover,
+.library-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+.library-card h3,
+.library-card p {
+  margin: 0;
+}
+
+.library-card h3 a {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+.library-card h3 a:hover,
+.library-card h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+.library-kind-game {
+  border-top-color: var(--green);
+}
+
+.library-kind-rubric {
+  border-top-color: var(--amber);
+}
+
+.library-kind-project {
+  border-top-color: var(--fg);
+}
+
+.library-kind {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.library-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.library-facts {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.library-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: var(--fg);
+  font-size: 0.9rem;
+}
+
+.library-status {
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.library-status-shared {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.library-status-pending {
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+
+.library-status-declined,
+.library-status-hidden {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.library-mine {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-mine-row,
+.library-admin-row {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.library-admin-row {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
+}
+
+.library-mine-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.library-mine-head h3,
+.library-mine-head p {
+  margin: 0;
+}
+
+.library-mine-actions,
+.library-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.library-admin-actions .library-moderate {
+  flex: 1 1 18rem;
+}
+
+.library-review-note {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--fg);
+}
+
+.library-admin-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-admin-report {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.library-report-reason {
+  margin: 0;
+}
+
+.library-detail {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 52rem) {
+  .library-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+.library-side {
+  position: sticky;
+  top: 1rem;
+}
+
+.library-standards code {
+  display: inline-block;
+  margin: 0 0.25rem 0.25rem 0;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--fg);
+}
+
+.library-preview {
+  display: grid;
+  gap: 1rem;
+}
+
+.library-preview h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.library-lines {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.library-lines div {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+}
+
+.library-lines dt {
+  font-weight: 600;
+}
+
+.library-lines dd {
+  margin: 0.15rem 0 0;
+  white-space: pre-line;
+}
+
+.library-days,
+.library-items {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.library-days ul {
+  margin: 0.25rem 0 0;
+}
+
+.library-rubric th[scope='row'] {
+  min-width: 9rem;
+}
+
+.library-share-grid {
+  display: grid;
+  gap: 0.75rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.library-share-grid .field {
+  margin: 0;
+}
+
+.library-audience {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.library-audience legend {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.library-audience-option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.library-audience-option:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.library-audience-option input {
+  margin-top: 0.2rem;
+}
+
+.library-audience-option > span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.library-confirm {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.library-findings {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--fg);
+}
+
+.library-findings h3,
+.library-findings p,
+.library-findings ul {
+  margin: 0;
+}
+
+.library-findings .button {
+  justify-self: start;
+}
+
+.library-report summary,
+.library-admin-content summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.library-report form,
+.library-admin-content .library-preview {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-card {
+    transition: none;
+  }
+
+  .library-card:hover,
+  .library-card:focus-within {
+    transform: none;
+  }
+}

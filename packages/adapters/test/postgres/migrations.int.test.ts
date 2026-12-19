@@ -128,6 +128,8 @@ describe('migrations', () => {
       'sent_mail',
       'seo_reports',
       'sessions',
+      'shared_resource_reports',
+      'shared_resources',
       'site_audits',
       'snippet_fix_runs',
       'snippet_fixes',
@@ -159,6 +161,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0089_shared_library',
           '0088_pilots',
           '0087_privacy_center',
           '0086_growth_coach',
@@ -344,10 +347,11 @@ describe('migrations', () => {
           '0086_growth_coach',
           '0087_privacy_center',
           '0088_pilots',
+          '0089_shared_library',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(116);
+    expect(await tableNames()).toHaveLength(118);
   });
 
   it('lets a user be a principal after 0087, and turns principals back into teachers on rollback', async () => {
