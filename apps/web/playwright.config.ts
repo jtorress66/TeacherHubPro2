@@ -6,12 +6,13 @@ const ticketSecret = 'e2e-realtime-ticket-secret-0123456789';
 const appUrl = `http://localhost:${String(port)}`;
 /** The specs that make their account the platform owner (OWNER_EMAIL); keep this list in step. */
 const ownerSpecs = ['owner.spec.ts', 'school-preview.spec.ts', 'school-trial.spec.ts'];
+/** Specs with their own config (Stripe test mode, the live site, the demo tour). */
+const notHere = ['stripe/**', 'smoke/**', 'tour/**'];
 const databaseUrl =
   process.env.DATABASE_URL ?? 'postgres://teacherhub:teacherhub@localhost:5433/teacherhub';
 
 export default defineConfig({
   testDir: './e2e',
-  testIgnore: ['stripe/**', 'smoke/**', 'tour/**'],
   forbidOnly: !!process.env.CI,
   // Locally, one test at a time: parallel workers compete for CPU with the app and the worker.
   ...(process.env.CI ? {} : { workers: 1 }),
@@ -22,10 +23,20 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', testIgnore: ownerSpecs, use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium',
+      testIgnore: [...notHere, ...ownerSpecs],
+      use: { ...devices['Desktop Chrome'] },
+    },
     // These specs each take the one owner address (becomeOwner), so they run one at a time:
     // in parallel, one would take it from another mid-test.
-    { name: 'owner', testMatch: ownerSpecs, workers: 1, use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'owner',
+      testMatch: ownerSpecs,
+      testIgnore: notHere,
+      workers: 1,
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {
