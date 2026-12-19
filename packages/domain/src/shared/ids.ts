@@ -44,6 +44,7 @@ export type ProjectId = Id<'Project'>;
 export type GrowthGoalId = Id<'GrowthGoal'>;
 export type PilotId = Id<'Pilot'>;
 export type SharedResourceId = Id<'SharedResource'>;
+export type ImpactReportId = Id<'ImpactReport'>;
 export type ResourceReportId = Id<'ResourceReport'>;
 export type ReflectionId = Id<'Reflection'>;
 export type MaterialReviewId = Id<'MaterialReview'>;

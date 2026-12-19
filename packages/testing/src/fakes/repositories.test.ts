@@ -70,6 +70,8 @@ import { recordViewLogContract } from '../contracts/privacy.contract.ts';
 import { InMemoryRecordViewLog } from './privacy.ts';
 import { pilotRepositoryContract } from '../contracts/pilots.contract.ts';
 import { InMemoryPilotRepository } from './pilots.ts';
+import { impactReportRepositoryContract } from '../contracts/impact.contract.ts';
+import { InMemoryImpactReportRepository } from './impact.ts';
 import {
   resourceReportRepositoryContract,
   sharedResourceRepositoryContract,
@@ -419,3 +421,4 @@ resourceReportRepositoryContract('InMemory', () => ({
   shares: new InMemorySharedResourceRepository(),
   reports: new InMemoryResourceReportRepository(),
 }));
+impactReportRepositoryContract('InMemory', () => new InMemoryImpactReportRepository());

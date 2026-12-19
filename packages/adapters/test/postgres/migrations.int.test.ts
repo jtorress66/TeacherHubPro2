@@ -76,6 +76,7 @@ describe('migrations', () => {
       'grades',
       'growth_goals',
       'health_reports',
+      'impact_reports',
       'inbox_messages',
       'jobs',
       'lead_follow_ups',
@@ -161,6 +162,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0090_impact_reports',
           '0089_shared_library',
           '0088_pilots',
           '0087_privacy_center',
@@ -348,10 +350,11 @@ describe('migrations', () => {
           '0087_privacy_center',
           '0088_pilots',
           '0089_shared_library',
+          '0090_impact_reports',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(118);
+    expect(await tableNames()).toHaveLength(119);
   });
 
   it('lets a user be a principal after 0087, and turns principals back into teachers on rollback', async () => {

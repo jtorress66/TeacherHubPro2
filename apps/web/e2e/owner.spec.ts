@@ -23,6 +23,7 @@ const menu = [
   'blocked-domains',
   'leads',
   'library',
+  'impact',
 ];
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {

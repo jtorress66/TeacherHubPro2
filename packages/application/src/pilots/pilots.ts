@@ -1,7 +1,6 @@
 import {
   compareDates,
   finishPilot,
-  instantIn,
   invalid,
   isPilotOver,
   localDateIn,
@@ -17,7 +16,6 @@ import {
   type LocalDate,
   type Pilot,
   type PilotClass,
-  type PilotClassData,
   type PilotData,
   type PilotId,
   type PilotInput,
@@ -32,35 +30,26 @@ import {
   type User,
 } from '@thp/domain';
 import type {
-  ApprovalLogReader,
-  AttendanceSessionRepository,
   ClassRepository,
   Clock,
   IdGenerator,
   PilotRepository,
   SchoolRepository,
-  SupportPlanRepository,
   UserRepository,
 } from '@thp/ports';
 import { requireSuperAdmin } from '../admin/admin-access.ts';
 import { mayManageSchool, mayViewSchool, type SchoolAccessDeps } from '../admin/school-access.ts';
 import { fail, type UseCaseError } from '../errors.ts';
-import { loadClassEvidence, type ClassEvidenceDeps } from '../students/class-evidence.ts';
-
-/** The most approvals read for the hours saved. */
-const maxApprovalsRead = 20_000;
+import { loadPeriodData, type PeriodDataDeps } from './period-data.ts';
 
 /** The most pilots the super admin's list shows. */
 export const maxListedPilots = 200;
 
 export type PilotDeps = SchoolAccessDeps &
-  ClassEvidenceDeps & {
+  PeriodDataDeps & {
     readonly pilots: PilotRepository;
     readonly classes: ClassRepository;
     readonly users: UserRepository;
-    readonly supportPlans: SupportPlanRepository;
-    readonly attendanceSessions: AttendanceSessionRepository;
-    readonly auditLog: ApprovalLogReader;
     readonly clock: Clock;
   };
 
@@ -110,60 +99,16 @@ async function pilotData(
   to: LocalDate,
   timeZone: string,
 ): Promise<PilotData> {
-  const perClass = await Promise.all(
-    classes.map(async (cls) => {
-      const [evidence, work, attendance, plans] = await Promise.all([
-        loadClassEvidence(deps, cls),
-        deps.assignments.listByClass(cls.schoolId, cls.id),
-        deps.attendanceSessions.listByClass(cls.schoolId, cls.id, { from, to }),
-        deps.supportPlans.listByClass(cls.schoolId, cls.id),
-      ]);
-      const dated = work.filter((w) => w.dueDate !== null);
-      const grades =
-        dated.length === 0
-          ? []
-          : await deps.grades.listByAssignments(
-              cls.schoolId,
-              dated.map((w) => w.id),
-            );
-      const data: PilotClassData = {
-        evidence,
-        work: dated.map((w) => ({ id: w.id, dueDate: w.dueDate })),
-        grades,
-        attendance,
-      };
-      return { data, plans };
-    }),
-  );
-  const ids = new Set<string>(classes.map((c) => c.id));
-  const events = await deps.auditLog.listApprovals(
-    pilot.schoolId,
-    {
-      actions: Object.keys(savedMinutes) as TimeSavingAction[],
-      from: instantIn(from, 0, 0, timeZone),
-    },
-    maxApprovalsRead,
-  );
-  return {
-    classes: perClass.map((c) => c.data),
-    plans: perClass.flatMap((c) =>
-      c.plans.map((plan) => ({
-        approvedOn: localDateIn(plan.approvedAt, timeZone),
-        outcome: plan.outcome,
-      })),
-    ),
-    // With chosen classes, approved work counts when it belongs to one of them.
-    approvals: events
-      .filter(
-        (event) =>
-          pilot.classIds.length === 0 || (event.classId !== null && ids.has(event.classId)),
-      )
-      .map((event) => ({
-        action: event.action,
-        count: event.count,
-        day: localDateIn(event.at, timeZone),
-      })),
-  };
+  const loaded = await loadPeriodData(deps, {
+    schoolId: pilot.schoolId,
+    classes,
+    everyClass: pilot.classIds.length === 0,
+    from,
+    to,
+    timeZone,
+    actions: Object.keys(savedMinutes) as TimeSavingAction[],
+  });
+  return loaded.data;
 }
 
 /** The report as it stands today; null before the pilot has begun. */

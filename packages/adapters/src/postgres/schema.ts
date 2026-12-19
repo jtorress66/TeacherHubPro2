@@ -804,6 +804,19 @@ export interface ProjectsTable {
   updated_at: Date;
 }
 
+export interface ImpactReportsTable {
+  id: string;
+  school_id: string;
+  content: Json;
+  published_at: Date;
+  fingerprint: string;
+  summary: string | null;
+  in_totals: boolean;
+  share_token_hash: string | null;
+  share_expires_at: Date | null;
+  updated_at: Date;
+}
+
 export interface PilotsTable {
   id: string;
   school_id: string;
@@ -1447,6 +1460,7 @@ export interface Database {
   record_views: RecordViewsTable;
   pilots: PilotsTable;
   shared_resources: SharedResourcesTable;
+  impact_reports: ImpactReportsTable;
   shared_resource_reports: SharedResourceReportsTable;
   reflections: ReflectionsTable;
   material_reviews: MaterialReviewsTable;

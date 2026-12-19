@@ -146,6 +146,10 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
     ...(seesPilot
       ? [{ href: `${base}/pilot`, label: t('skills.pilotNav'), icon: 'pilot' as const }]
       : []),
+    // Verified impact reports: the same people as the pilot; a principal only views them.
+    ...(seesPilot
+      ? [{ href: `${base}/impact`, label: t('skills.impactNav'), icon: 'impact' as const }]
+      : []),
     ...(user.role === 'super_admin'
       ? [{ href: `${base}/super-admin`, label: t('nav.superAdmin'), icon: 'superAdmin' as const }]
       : []),

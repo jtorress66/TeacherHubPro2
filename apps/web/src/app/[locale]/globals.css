@@ -5158,3 +5158,159 @@ tr[aria-current='true'] {
     transform: none;
   }
 }
+
+/* TeacherHubPro 2.0: verified impact reports. */
+.impact-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.impact-item h3 a {
+  color: inherit;
+}
+
+.impact-code-badge {
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.impact-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.impact-badges:empty {
+  display: none;
+}
+
+.impact-badge {
+  border-color: var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+}
+
+.impact-preview {
+  padding-top: 0.25rem;
+  border-top: 3px dashed var(--border-strong);
+}
+
+.impact-preview-head {
+  border-left: 4px solid var(--accent);
+}
+
+.impact-preview-head h2,
+.impact-preview-head p {
+  margin: 0;
+}
+
+.impact-seal {
+  border-left: 4px solid var(--border-strong);
+}
+
+.impact-seal.is-verified {
+  border-left-color: var(--success);
+}
+
+.impact-verified {
+  margin: 0;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.impact-verified::before {
+  content: '✓ ';
+}
+
+.impact-seal-facts {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin: 0;
+}
+
+.impact-seal-facts dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.impact-seal-facts dd {
+  margin: 0.15rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+}
+
+.impact-fingerprint {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.impact-summary {
+  border-left: 4px solid var(--accent);
+}
+
+.impact-pilot + .impact-pilot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.impact-manage section + section {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.impact-new-link {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.impact-new-link p {
+  margin: 0;
+}
+
+.impact-link {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.impact-shared-banner {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--success);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+@media print {
+  .impact-report .card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .impact-preview {
+    border-top: 0;
+  }
+}
+
+.impact-time {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.impact-time h3,
+.impact-time p {
+  margin: 0;
+}
+
+.impact-time-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}

@@ -1,4 +1,8 @@
 import {
+  publishImpactReport,
+  type ImpactContent,
+  type ImpactReport,
+  type ImpactReportId,
   newReport,
   newSharedResource,
   planShare,
@@ -937,6 +941,53 @@ export const somePilotReport: PilotReport = {
 /** A pilot that finished on 20 January 2027 with its report frozen. */
 export const aFinishedPilot = (overrides: Partial<Pilot> = {}): Pilot => ({
   ...unwrap(finishPilot(aPilot(), somePilotReport, new Date('2027-01-20T15:00:00Z'))),
+  ...overrides,
+});
+
+/** A fall impact report, its numbers as published; every kind of value appears once. */
+export const someImpactContent: ImpactContent = {
+  schoolName: 'Escuela Luna',
+  title: 'Fall semester',
+  before: { from: '2026-04-15' as LocalDate, to: '2026-08-16' as LocalDate },
+  during: { from: '2026-08-17' as LocalDate, to: '2026-12-18' as LocalDate },
+  everyClass: false,
+  classes: [{ id: 'class-1' as ClassId, name: 'Math 3A', teacher: 'Ana Ruiz' }],
+  measures: [
+    { kind: 'mastery', target: null, before: 40, after: 55, change: 15, met: null },
+    { kind: 'attendance', target: null, before: null, after: 93.5, change: null, met: null },
+  ],
+  support: {
+    approved: 4,
+    checked: 3,
+    outcomes: { worked: 2, partly: 1, not_worked: 1 },
+    compared: 3,
+    movedUp: null,
+    averageChange: null,
+  },
+  approvals: [{ action: 'ai_grade_approved', approvals: 12 }],
+  timeSaved: {
+    minutes: 36,
+    items: [{ action: 'ai_grade_approved', units: 12, minutesEach: 3, minutes: 36 }],
+  },
+  pilots: [
+    {
+      name: 'Winter pilot',
+      startDate: '2026-10-01' as LocalDate,
+      endDate: '2026-11-30' as LocalDate,
+      measures: [{ kind: 'mastery', target: 70, before: 52, after: 61, change: 9, met: false }],
+      lesson: null,
+    },
+  ],
+};
+
+/** An impact report published on 19 December 2026, not shared. */
+export const anImpactReport = (overrides: Partial<ImpactReport> = {}): ImpactReport => ({
+  ...publishImpactReport(
+    { id: 'impact-1' as ImpactReportId, schoolId },
+    someImpactContent,
+    'ab12cd34ef56aa77ab12cd34ef56aa77ab12cd34ef56aa77ab12cd34ef56aa77',
+    new Date('2026-12-19T15:00:00Z'),
+  ),
   ...overrides,
 });
 
