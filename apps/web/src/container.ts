@@ -372,6 +372,9 @@ import {
   GetTimeSaved,
   GetLearningProfile,
   SetStudentSupports,
+  GetStudentTools,
+  SetSpokenAnswers,
+  ListClassSupports,
   GetClassroomIntelligence,
   GetStudentContacts,
   SaveStudentContacts,
@@ -924,6 +927,9 @@ export interface AppContainer {
   readonly getTimeSaved: GetTimeSaved;
   readonly getLearningProfile: GetLearningProfile;
   readonly setStudentSupports: SetStudentSupports;
+  readonly getStudentTools: GetStudentTools;
+  readonly setSpokenAnswers: SetSpokenAnswers;
+  readonly listClassSupports: ListClassSupports;
   readonly getClassroomIntelligence: GetClassroomIntelligence;
   readonly getStudentContacts: GetStudentContacts;
   readonly saveStudentContacts: SaveStudentContacts;
@@ -1730,6 +1736,9 @@ export function createAppContainer(
     getTimeSaved: new GetTimeSaved(deps),
     getLearningProfile: new GetLearningProfile(deps),
     setStudentSupports: new SetStudentSupports(deps),
+    getStudentTools: new GetStudentTools(deps),
+    setSpokenAnswers: new SetSpokenAnswers(deps),
+    listClassSupports: new ListClassSupports(deps),
     getClassroomIntelligence: new GetClassroomIntelligence(deps),
     getStudent360: new GetStudent360(deps),
     getStudentContacts: new GetStudentContacts(deps),

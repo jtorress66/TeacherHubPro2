@@ -52,6 +52,22 @@ describe('SubmissionGrader', () => {
     expect(prompt).toContain('El agua de las nubes cae');
   });
 
+  it('tells the model to grade the ideas when the student’s spelling is not counted, after the shared prefix', async () => {
+    const llm = new FakeLlmClient().replyWith(reply()).replyWith(reply());
+    const grader = new SubmissionGrader(llm);
+    await grader.grade(request);
+    await grader.grade({ ...request, spellingNotCounted: true });
+    const [usual, ideas] = llm.requests.map((sent) => sent.messages[0]?.content ?? '');
+    const rule = 'do not take off points for spelling or grammar';
+    expect(usual).not.toContain(rule);
+    expect(ideas).toContain(rule);
+    expect(ideas).toContain('grade the ideas');
+    const [plain, lenient] = llm.requests.map((sent) => sent.messages[0]);
+    expect(plain?.stablePrefix).toContain('Reply with JSON in this shape');
+    expect(lenient?.stablePrefix).toBe(plain?.stablePrefix);
+    expect(lenient?.content.startsWith(plain?.stablePrefix ?? 'missing')).toBe(true);
+  });
+
   it('puts the rules and the questions with their rubrics first, as a prefix every submission shares', async () => {
     const llm = new FakeLlmClient().replyWith(reply()).replyWith(reply());
     const grader = new SubmissionGrader(llm);

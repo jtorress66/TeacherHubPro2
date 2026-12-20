@@ -37,6 +37,7 @@ import {
   PdfImportHandler,
   ReissueLink,
   RequestAiGrading,
+  SetStudentSupports,
   RequestPdfImport,
   RevokeLink,
   RunNextJob,
@@ -390,6 +391,39 @@ describe('Grading', () => {
     );
     return setup;
   }
+
+  it('tells the AI to grade the ideas for a student whose teacher chose that, and nothing else about them', async () => {
+    const world = makeWorld();
+    const setup = await submitted(world);
+    valueOf(
+      await new SetStudentSupports(world).execute({
+        actor: setup.actor,
+        classId: setup.cls.id,
+        studentId: setup.ana.id,
+        supports: ['spelling_not_counted', 'extra_time'],
+        interests: ['Baseball'],
+      }),
+    );
+    const grader = new FakeSubmissionGrader(0.5);
+    valueOf(await new RequestAiGrading(world).execute(setup.base));
+
+    await runJobs(world, new GradingHandler({ ...world, grader }));
+
+    expect(grader.requests[0]?.spellingNotCounted).toBe(true);
+    const sent = JSON.stringify(grader.requests);
+    for (const secret of ['extra_time', 'Baseball', 'Zayas', setup.ana.id]) {
+      expect(sent).not.toContain(secret);
+    }
+  });
+
+  it('counts spelling as usual when no such support is set', async () => {
+    const world = makeWorld();
+    const setup = await submitted(world);
+    const grader = new FakeSubmissionGrader(0.5);
+    valueOf(await new RequestAiGrading(world).execute(setup.base));
+    await runJobs(world, new GradingHandler({ ...world, grader }));
+    expect(grader.requests[0]?.spellingNotCounted).toBe(false);
+  });
 
   it('lists every student with their submission and its code score', async () => {
     const world = makeWorld();

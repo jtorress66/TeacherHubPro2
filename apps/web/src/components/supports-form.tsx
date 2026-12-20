@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
-import { maxInterests, studentSupports, type StudentSupport } from '@thp/domain';
+import { maxInterests, onStudentPages, supportsByArea, type StudentSupport } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import type { LiveFormState } from '../app/_lib/live-actions.ts';
 import { setSupportsAction } from '../app/_lib/profile-actions.ts';
@@ -11,7 +11,7 @@ import { Field, FormAlert, Submit } from './forms.tsx';
 
 const initial: LiveFormState = {};
 
-/** What helps the student learn, as toggle chips, and up to five interests. */
+/** What helps the student learn, grouped by area with what each does, and up to five interests. */
 export function SupportsForm(props: {
   readonly locale: Locale;
   readonly classId: string;
@@ -37,21 +37,38 @@ export function SupportsForm(props: {
         values={{ locale: props.locale, classId: props.classId, studentId: props.studentId }}
       />
       <FormAlert message={errors?.form} />
-      <fieldset className="toggle-chips">
-        <legend className="visually-hidden">{t('skills.supportsTitle')}</legend>
-        {studentSupports.map((support) => (
-          <label key={support} className="toggle-chip">
-            <input
-              type="checkbox"
-              name="supports"
-              value={support}
-              defaultChecked={chosen.includes(support)}
-            />
-            <span>{t(`skills.support_${support}`)}</span>
-          </label>
+      <p className="hint">{t('skills.supportsNeedsHint')}</p>
+      <div className="support-areas">
+        {supportsByArea().map(({ area, supports }) => (
+          <fieldset key={area} className="support-area stack">
+            <legend>{t(`skills.supportArea_${area}`)}</legend>
+            {supports.map((support) => (
+              <label key={support} className="support-option">
+                <input
+                  type="checkbox"
+                  name="supports"
+                  value={support}
+                  defaultChecked={chosen.includes(support)}
+                  aria-labelledby={`support-name-${support}`}
+                  aria-describedby={`support-hint-${support}`}
+                />
+                <span className="stack-tight">
+                  <span className="support-name">
+                    <span id={`support-name-${support}`}>{t(`skills.support_${support}`)}</span>
+                    {onStudentPages(support) ? (
+                      <span className="chip support-page-chip">{t('skills.supportOnPages')}</span>
+                    ) : null}
+                  </span>
+                  <span className="hint small" id={`support-hint-${support}`}>
+                    {t(`skills.supportHint_${support}`)}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
         ))}
-        {errors?.supports ? <p className="field-error">{errors.supports}</p> : null}
-      </fieldset>
+      </div>
+      {errors?.supports ? <p className="field-error">{errors.supports}</p> : null}
       <fieldset className="stack">
         <legend>{t('skills.interestsTitle')}</legend>
         <p className="hint">{t('skills.interestsHint')}</p>

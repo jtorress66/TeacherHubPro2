@@ -54,6 +54,7 @@ const school = (id: string, createdAt: Date) =>
       student_links_need_consent: false,
       ai_use_rule: 'off',
       preview_enabled: false,
+      spoken_answers_enabled: false,
       created_at: createdAt,
     })
     .execute();

@@ -218,6 +218,8 @@ export * from './standards/time-saved.ts';
 export * from './standards/school-skills.ts';
 export * from './standards/learning-profile.ts';
 export * from './students/student-profile.ts';
+export * from './students/student-tools.ts';
+export * from './students/calculator.ts';
 export * from './sharing/shared-resource.ts';
 export * from './sharing/sharing-check.ts';
 export * from './sharing/resource-report.ts';

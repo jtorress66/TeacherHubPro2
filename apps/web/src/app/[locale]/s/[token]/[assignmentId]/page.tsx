@@ -25,9 +25,10 @@ export default async function StudentAssignmentPage(props: Props) {
   const { token, assignmentId } = await props.params;
   const app = getAppContainer();
   const key = { token, assignmentId: assignmentId as AssignmentId };
-  const [found, project] = await Promise.all([
+  const [found, project, tools] = await Promise.all([
     app.getStudentAssignment.execute(key),
     app.getStudentProject.execute(key),
+    app.getStudentTools.execute({ key: { token } }),
   ]);
   if (!found.ok) {
     return (
@@ -48,6 +49,7 @@ export default async function StudentAssignmentPage(props: Props) {
         locale={locale}
         view={found.value}
         token={token}
+        tools={tools.ok ? tools.value : null}
         fileHref={(fileId) => `/api/s/${token}/attachments/${fileId}`}
         brief={
           project.ok ? (

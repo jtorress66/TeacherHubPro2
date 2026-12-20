@@ -5314,3 +5314,288 @@ tr[aria-current='true'] {
   font-size: 1.35rem;
   font-weight: 700;
 }
+
+/* Learning-differences support: a student's reading tools, math aids and the supports form. */
+.reading-tools,
+.reading-tools :is(input, textarea, select, button) {
+  font-family: var(--font-body);
+}
+
+.reading-panel {
+  max-width: 48rem;
+  margin: 0.75rem auto 0;
+  padding: 0 1rem;
+}
+
+.reading-panel > summary {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reading-panel-body {
+  margin-top: 0.6rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.reading-fonts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.reading-fonts legend {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.reading-font-easy {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+.reading-font-dyslexic {
+  font-family: 'OpenDyslexic', system-ui, sans-serif;
+}
+
+.rt-font-easy {
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+.rt-font-dyslexic {
+  --font-body: 'OpenDyslexic', system-ui, sans-serif;
+  --font-display: 'OpenDyslexic', system-ui, sans-serif;
+}
+
+.rt-large {
+  zoom: 1.15;
+  line-height: 1.8;
+  word-spacing: 0.16em;
+  letter-spacing: 0.02em;
+}
+
+.rt-contrast {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --fg: #000000;
+  --heading: #000000;
+  --muted: #1f1f1f;
+  --border: #000000;
+  --border-strong: #000000;
+  --field-border: #000000;
+  --accent: #0033cc;
+  --accent-hover: #001f80;
+  --accent-soft: #e6ecff;
+  --on-accent: #ffffff;
+
+  min-height: 100vh;
+  background: #ffffff;
+  color: #000000;
+}
+
+.rt-focus *,
+.rt-focus *::before,
+.rt-focus *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.rt-focus .student-page {
+  max-width: 40rem;
+}
+
+.rt-focus .card {
+  box-shadow: none;
+}
+
+.reading-ruler {
+  position: fixed;
+  top: 40vh;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: 50;
+  pointer-events: none;
+  background: rgb(250 204 21 / 22%);
+  border-block: 2px solid rgb(202 138 4 / 60%);
+}
+
+.reading-now {
+  border-radius: 4px;
+  background: #fde68a;
+  color: #111111;
+  outline: 2px solid #f59e0b;
+}
+
+.one-at-a-time-progress progress {
+  width: 100%;
+}
+
+.one-at-a-time-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.speak-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.break-reminder {
+  border-left: 4px solid var(--green);
+}
+
+.math-tools details > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calculator {
+  max-width: 16rem;
+  margin-top: 0.6rem;
+}
+
+.calculator-display {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.calculator-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.calculator-key {
+  min-height: 2.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calculator-key.operation {
+  background: var(--accent-soft);
+}
+
+.calculator-key.wide {
+  grid-column: span 2;
+}
+
+.number-line-scroll {
+  overflow-x: auto;
+  margin-top: 0.6rem;
+}
+
+.number-line-axis,
+.number-line-tick {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+
+.number-line-zero {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.number-line-label {
+  fill: var(--fg);
+  font-size: 12px;
+}
+
+.times-table {
+  margin-top: 0.6rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.times-table th,
+.times-table td {
+  min-width: 2.2rem;
+  padding: 0.25rem;
+}
+
+.support-areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.9rem;
+}
+
+.support-area {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.support-area legend {
+  padding: 0 0.3rem;
+  font-weight: 700;
+}
+
+.support-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.support-option input {
+  margin-top: 0.25rem;
+}
+
+.stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.support-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  font-weight: 600;
+}
+
+.support-page-chip,
+.support-chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+}
+
+.support-chip {
+  text-decoration: none;
+}
+
+/* A question waiting its turn (one question at a time): the card's own display must not show it. */
+.question-list > li[hidden] {
+  display: none;
+}

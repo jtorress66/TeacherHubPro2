@@ -526,7 +526,13 @@ export function createJobRunner(
       readers: { pdf: new UnpdfTextExtractor(), docx: new DocxTextExtractor() },
       clock,
     }),
-    new GradingHandler({ assignments, submissions, classes, grader: new SubmissionGrader(model) }),
+    new GradingHandler({
+      assignments,
+      submissions,
+      classes,
+      studentProfiles: repos.studentProfiles,
+      grader: new SubmissionGrader(model),
+    }),
     new GameDraftHandler({ gameWriter: new GameWriter(model) }),
     new GameExplanationsHandler({
       games: repos.games,

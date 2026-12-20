@@ -109,9 +109,10 @@ export async function studentAnswers(
   const spoken = await student.evaluate(
     () => (window as unknown as { spoken: { text: string; lang: string }[] }).spoken,
   );
-  expect(spoken).toHaveLength(1);
-  expect(spoken[0]?.text).toContain('Mercury.');
-  expect(spoken[0]?.lang).toBe(locale);
+  // Read one piece at a time (the question, then each choice), so the page can light up each one.
+  expect(spoken.length).toBeGreaterThan(2);
+  expect(spoken.map((entry) => entry.text)).toContain('Mercury');
+  expect(spoken.every((entry) => entry.lang === locale)).toBe(true);
   await stop.click();
   await expect(listen).toHaveAttribute('aria-pressed', 'false');
 

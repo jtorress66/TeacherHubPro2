@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createQuestion, type Question } from '../gradebook/question.ts';
 import type { QuestionId } from '../shared/ids.ts';
 import type { ExtractedQuestionInput } from './extracted-test.ts';
-import { questionForStudent, spokenQuestion } from './student-view.ts';
+import { questionForStudent, spokenQuestion, spokenQuestionParts } from './student-view.ts';
 
 const q = (input: ExtractedQuestionInput): Question => {
   const created = createQuestion({ id: 'q1' as QuestionId, ...input });
@@ -99,5 +99,41 @@ describe('spokenQuestion', () => {
   it('reads only the question when there is nothing to choose', () => {
     const view = questionForStudent(q({ type: 'short_answer', prompt: 'Why?' }));
     expect(spokenQuestion(view, labels)).toBe('Why?');
+  });
+});
+
+describe('spokenQuestionParts', () => {
+  const labels = { true: 'True', false: 'False' };
+
+  it('reads each part on its own, keyed to what is on the page, so it can be highlighted', () => {
+    const view = questionForStudent(
+      q({
+        type: 'multiple_choice',
+        prompt: 'Pick a fruit',
+        instructions: 'Choose one.',
+        options: ['Apple', 'Bread'],
+        correctOption: 0,
+      }),
+    );
+    expect(spokenQuestionParts(view, labels)).toEqual([
+      { key: 'instructions', text: 'Choose one.' },
+      { key: 'prompt', text: 'Pick a fruit' },
+      { key: 'choice-0', text: 'Apple' },
+      { key: 'choice-1', text: 'Bread' },
+    ]);
+  });
+
+  it('reads true or false in the page language and skips missing instructions', () => {
+    const view = questionForStudent(q({ type: 'true_false', prompt: 'Sky green?', answer: false }));
+    expect(spokenQuestionParts(view, { true: 'Cierto', false: 'Falso' })).toEqual([
+      { key: 'prompt', text: 'Sky green?' },
+      { key: 'choice-0', text: 'Cierto' },
+      { key: 'choice-1', text: 'Falso' },
+    ]);
+  });
+
+  it('reads a typed-answer question as just its prompt', () => {
+    const view = questionForStudent(q({ type: 'short_answer', prompt: 'Why?', modelAnswer: 'x' }));
+    expect(spokenQuestionParts(view, labels)).toEqual([{ key: 'prompt', text: 'Why?' }]);
   });
 });

@@ -6,6 +6,7 @@ import {
   setConsentRules,
   setSchoolLogo,
   setSchoolPreview,
+  setSpokenAnswers,
   updateSchoolDetails,
 } from './school.ts';
 
@@ -24,6 +25,7 @@ describe('createSchool', () => {
       features: { ai: true, studentFlags: true },
       consent: { studentLinks: false, aiUse: 'off' },
       preview: false,
+      spokenAnswers: false,
     });
   });
 
@@ -99,6 +101,7 @@ describe('updateSchoolDetails', () => {
       features: { ai: true, studentFlags: true },
       consent: { studentLinks: false, aiUse: 'off' },
       preview: false,
+      spokenAnswers: false,
     });
   });
 
@@ -151,5 +154,18 @@ describe('the 2.0 preview', () => {
       true,
     );
     expect(setSchoolPreview(previewing, false)).toEqual(school);
+  });
+});
+
+describe('spoken answers', () => {
+  it('are off until whoever runs the school turns them on, and are kept when details change', () => {
+    const school = valueOf(createSchool({ id, name: 'Riverside' }));
+    expect(school.spokenAnswers).toBe(false);
+    const speaking = setSpokenAnswers(school, true);
+    expect(speaking.spokenAnswers).toBe(true);
+    expect(
+      valueOf(updateSchoolDetails(speaking, { name: 'Riverside Elementary' })).spokenAnswers,
+    ).toBe(true);
+    expect(setSpokenAnswers(speaking, false)).toEqual(school);
   });
 });

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { coverageStatuses, usageWindowDays } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { SchoolFeaturesForm } from '../../../../components/school-features-form.tsx';
+import { SpokenAnswersForm } from '../../../../components/spoken-answers-form.tsx';
 import { TableScroll } from '../../../../components/table-scroll.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
@@ -22,7 +23,7 @@ export default async function SchoolOverviewPage(props: LocaleParams) {
     app.getSchoolStandardsCoverage.execute({ actor: user }),
   ]);
   if (!overview.ok || !coverage.ok) notFound();
-  const { teachers, totals, features } = overview.value;
+  const { teachers, totals, features, spokenAnswers, preview } = overview.value;
   const day = new Intl.DateTimeFormat(locale, {
     dateStyle: 'medium',
     timeZone: await teacherTimeZone(),
@@ -151,6 +152,13 @@ export default async function SchoolOverviewPage(props: LocaleParams) {
         <p className="hint">{t('schoolOverview.switchesIntro')}</p>
         <SchoolFeaturesForm locale={locale} features={features} />
       </section>
+
+      {preview ? (
+        <section className="card stack" aria-labelledby="learning-supports-heading">
+          <h2 id="learning-supports-heading">{t('skills.schoolSupportsTitle')}</h2>
+          <SpokenAnswersForm locale={locale} on={spokenAnswers} />
+        </section>
+      ) : null}
     </section>
   );
 }

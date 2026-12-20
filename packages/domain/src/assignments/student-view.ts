@@ -49,3 +49,32 @@ export function spokenQuestion(
   if (choices.length > 0) parts.push(choices.map((choice) => `${choice}.`).join('\n'));
   return parts.join('\n\n');
 }
+
+/** One piece of a question read aloud, keyed to the element on the page that shows it. */
+export interface SpokenPart {
+  readonly key: string;
+  readonly text: string;
+}
+
+/**
+ * A question read aloud piece by piece: its instructions, the question, then each choice (or each
+ * item to match), so the page can highlight the piece being read.
+ */
+export function spokenQuestionParts(
+  question: StudentQuestion,
+  labels: { readonly true: string; readonly false: string },
+): SpokenPart[] {
+  const choices =
+    question.type === 'true_false'
+      ? [labels.true, labels.false]
+      : question.type === 'matching'
+        ? question.lefts
+        : question.options;
+  return [
+    ...(question.instructions === null
+      ? []
+      : [{ key: 'instructions', text: question.instructions }]),
+    { key: 'prompt', text: question.prompt },
+    ...choices.map((text, index) => ({ key: `choice-${String(index)}`, text })),
+  ];
+}

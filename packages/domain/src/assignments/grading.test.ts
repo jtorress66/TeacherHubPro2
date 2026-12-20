@@ -126,6 +126,7 @@ describe('gradingRequest', () => {
     expect(request).toEqual({
       language: 'es',
       leniency: { leniency: 'high', focus: 'comprehension', spellingMatters: false },
+      spellingNotCounted: false,
       questions: [
         {
           id: 'q3',
@@ -153,6 +154,34 @@ describe('gradingRequest', () => {
         (question) => question.guide,
       ),
     ).toEqual(['Rain', 'Clear ideas']);
+  });
+});
+
+describe('gradingRequest for a student whose spelling is not counted', () => {
+  const assignment = assignmentWith([mc, short, essay]);
+  const submitted = submit(assignment, { q1: '1', q3: 'Becuz', q4: 'An essay' });
+  if (!submitted.ok) throw new Error('refused');
+
+  it('says so, and nothing else about the student', () => {
+    const request = gradingRequest(assignment, submitted.value, {
+      grade: '7',
+      language: 'en',
+      spellingNotCounted: true,
+    });
+    expect(request.spellingNotCounted).toBe(true);
+    expect(Object.keys(request).sort()).toEqual([
+      'language',
+      'leniency',
+      'questions',
+      'spellingNotCounted',
+    ]);
+  });
+
+  it('is off unless the teacher chose it', () => {
+    expect(
+      gradingRequest(assignment, submitted.value, { grade: '7', language: 'en' })
+        .spellingNotCounted,
+    ).toBe(false);
   });
 });
 

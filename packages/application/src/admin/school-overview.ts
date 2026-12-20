@@ -48,6 +48,10 @@ export interface SchoolOverview {
   readonly teachers: readonly TeacherUsage[];
   readonly totals: UsageTotals;
   readonly features: SchoolFeatures;
+  /** Whether students with the spoken-answers support may speak their answers. */
+  readonly spokenAnswers: boolean;
+  /** Whether the school sees the 2.0 screens, where the spoken-answers switch lives. */
+  readonly preview: boolean;
 }
 
 /** For the school's admins and owner: how the school uses the app, and its switches. */
@@ -75,7 +79,13 @@ export class GetSchoolOverview {
       since: usageSince(now),
       aiJobKinds: aiDraftJobKinds,
     });
-    return ok({ teachers, totals: summarizeUsage(teachers, now), features: school.features });
+    return ok({
+      teachers,
+      totals: summarizeUsage(teachers, now),
+      features: school.features,
+      spokenAnswers: school.spokenAnswers,
+      preview: school.preview,
+    });
   }
 }
 

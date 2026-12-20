@@ -53,7 +53,15 @@ function prompt(request: GradingRequest): { stablePrefix: string; text: string }
   ].join('\n\n');
   return {
     stablePrefix: `${stablePrefix}\n\n`,
-    text: `${stablePrefix}\n\nAnswers (JSON):\n${JSON.stringify(answers, null, 2)}`,
+    text: [
+      stablePrefix,
+      ...(request.spellingNotCounted === true
+        ? [
+            'For this student, do not take off points for spelling or grammar: grade the ideas. Feedback may still kindly show a correct spelling.',
+          ]
+        : []),
+      `Answers (JSON):\n${JSON.stringify(answers, null, 2)}`,
+    ].join('\n\n'),
   };
 }
 
