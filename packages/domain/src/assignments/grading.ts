@@ -127,6 +127,11 @@ export interface AnswerToGrade {
 export interface GradingRequest {
   readonly language: Language;
   readonly leniency: Leniency;
+  /**
+   * The student's teacher chose to grade their ideas, not their spelling or grammar. Only this
+   * yes or no is sent, never the student or the reason.
+   */
+  readonly spellingNotCounted?: boolean;
   readonly questions: readonly AnswerToGrade[];
 }
 
@@ -139,11 +144,16 @@ const guideOf = (question: Question): string | null => {
 export function gradingRequest(
   assignment: Assignment,
   submission: Submission,
-  context: { readonly grade: string | null; readonly language: Language },
+  context: {
+    readonly grade: string | null;
+    readonly language: Language;
+    readonly spellingNotCounted?: boolean;
+  },
 ): GradingRequest {
   return {
     language: context.language,
     leniency: leniencyFor(context.grade),
+    spellingNotCounted: context.spellingNotCounted ?? false,
     questions: pendingOpenQuestions(assignment, submission).map((question) => ({
       id: question.id,
       type: question.type as AnswerToGrade['type'],

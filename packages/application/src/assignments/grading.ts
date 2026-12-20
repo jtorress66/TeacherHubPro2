@@ -3,6 +3,7 @@ import {
   err,
   gradeManually,
   gradingRequest,
+  spellingNotCounted,
   ok,
   pendingOpenQuestions,
   recordAiFailure,
@@ -34,6 +35,7 @@ import type {
   AssignmentRepository,
   SchoolRepository,
   SampleSchoolRepository,
+  StudentProfileRepository,
 } from '@thp/ports';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { consentGate, type ConsentGateDeps } from '../consents/consent-rules.ts';
@@ -166,6 +168,7 @@ export class GradingHandler implements JobHandler {
       readonly assignments: AssignmentRepository;
       readonly submissions: SubmissionRepository;
       readonly classes: ClassRepository;
+      readonly studentProfiles: StudentProfileRepository;
       readonly grader: SubmissionGrader;
     },
   ) {}
@@ -178,6 +181,10 @@ export class GradingHandler implements JobHandler {
     if (assignment === null) return err({ code: 'failed' });
     const cls = await this.deps.classes.findById(job.schoolId, assignment.classId);
     const submissions = await this.deps.submissions.listByAssignment(job.schoolId, assignment.id);
+    const profiles = await this.deps.studentProfiles.findByIds(
+      job.schoolId,
+      submissions.map((submission) => submission.studentId),
+    );
     let graded = 0;
     let failed = 0;
     for (const submission of submissions) {
@@ -191,6 +198,9 @@ export class GradingHandler implements JobHandler {
       const request = gradingRequest(assignment, submission, {
         grade: cls?.grade ?? null,
         language: payload.language,
+        spellingNotCounted: spellingNotCounted(
+          profiles.find((profile) => profile.id === submission.studentId)?.supports ?? [],
+        ),
       });
       const scores = await this.deps.grader.grade(request);
       const next: Result<Submission, SubmissionError> = scores.ok

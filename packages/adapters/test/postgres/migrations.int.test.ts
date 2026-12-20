@@ -162,6 +162,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0091_spoken_answers',
           '0090_impact_reports',
           '0089_shared_library',
           '0088_pilots',
@@ -351,10 +352,22 @@ describe('migrations', () => {
           '0088_pilots',
           '0089_shared_library',
           '0090_impact_reports',
+          '0091_spoken_answers',
         ],
       },
     });
     expect(await tableNames()).toHaveLength(119);
+  });
+
+  it('keeps spoken answers off for every school after 0091', async () => {
+    await migrateDown(db);
+    await migrateToLatest(db);
+    await sql`INSERT INTO schools (id, name) VALUES (${schoolA}, 'Lincoln')`.execute(db);
+    const row = await sql<{
+      spoken_answers_enabled: boolean;
+    }>`SELECT spoken_answers_enabled FROM schools WHERE id = ${schoolA}`.execute(db);
+    expect(row.rows[0]?.spoken_answers_enabled).toBe(false);
+    await sql`DELETE FROM schools WHERE id = ${schoolA}`.execute(db);
   });
 
   it('lets a user be a principal after 0087, and turns principals back into teachers on rollback', async () => {

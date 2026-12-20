@@ -24,6 +24,7 @@ These match the app as built. If a feature changes, update this list and the web
 - optional student number;
 - optional parent or guardian email;
 - optional accommodations (free text the teacher writes);
+- optional learning supports the teacher ticks (needs such as "calculator" or "one question at a time", never a diagnosis or condition); a student's own display choices (letters, text size, contrast) stay on their device and are not sent to us;
 - optional family language (so the weekly family email can be sent in the language the family reads);
 - class membership;
 - attendance;
@@ -60,6 +61,7 @@ Students have no accounts, so there is no student email address or password.
 | Google | sign-in and Google Classroom, only when a teacher connects it | what the teacher syncs |
 | Canva | only when a teacher connects it | the presentation or worksheet the teacher opens there, never student data |
 | Microsoft | only when a teacher connects it | the files the teacher saves to OneDrive, never student data |
+| The student's own browser (Google in Chrome, Apple in Safari, Microsoft in Edge) | spoken answers: turns a student's voice into text, only for students whose teacher chose spoken answers and only once the school's admins turn them on (off by default) | the student's voice, sent by their browser to its own speech service; we never receive or keep the recording, only the text the student hands in |
 
 **Security:** passwords stored as one-way hashes; student, parent, session and password links random and stored only as hashes, revocable and expiring; Google, Canva and Microsoft tokens encrypted; every record belongs to one school and every action checks the user's school and role; secrets never logged; code scanned for leaked secrets on every change; activity log of grade, student, link and role changes.
 

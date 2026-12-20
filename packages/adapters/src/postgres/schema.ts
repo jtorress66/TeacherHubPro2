@@ -24,6 +24,7 @@ export interface SchoolsTable {
   ai_use_rule: string;
   /** Whether the school sees the 2.0 screens first (a pilot school). */
   preview_enabled: boolean;
+  spoken_answers_enabled: boolean;
   /** The name as names are compared (see `schoolNameKey`). */
   name_key: string;
   created_at: CreatedAt;

@@ -36,11 +36,14 @@ export default async function ClassPage(props: Props) {
   const found = await app.getClass.execute({ actor: user, classId: classId as ClassId });
   if (!found.ok) notFound();
   const cls = found.value;
-  const [students, semesters, classes] = await Promise.all([
+  const [students, semesters, classes, supported] = await Promise.all([
     app.listStudents.execute({ actor: user, classId: cls.id }),
     app.listSemesters.execute({ actor: user }),
     app.listClasses.execute({ actor: user, includeArchived: true }),
+    app.listClassSupports.execute({ actor: user, classId: cls.id }),
   ]);
+  const supports = supported.ok ? supported.value : {};
+  const anySupports = Object.keys(supports).length > 0;
   const otherClasses = classes
     .filter((other) => other.id !== cls.id)
     .map((other) => ({
@@ -158,6 +161,7 @@ export default async function ClassPage(props: Props) {
                   <th scope="col">{t('students.lastName')}</th>
                   <th scope="col">{t('students.firstName')}</th>
                   <th scope="col">{t('students.studentNumber')}</th>
+                  {anySupports ? <th scope="col">{t('skills.rosterSupportsColumn')}</th> : null}
                   <th scope="col">
                     <span className="visually-hidden">{t('students.edit')}</span>
                   </th>
@@ -173,6 +177,24 @@ export default async function ClassPage(props: Props) {
                     </td>
                     <td>{student.firstName}</td>
                     <td>{student.studentNumber ?? ''}</td>
+                    {anySupports ? (
+                      <td>
+                        {(supports[student.id]?.length ?? 0) === 0 ? null : (
+                          <Link
+                            className="chip support-chip"
+                            data-testid="roster-supports"
+                            href={`/${locale}/app/classes/${cls.id}/students/${student.id}#supports`}
+                            title={(supports[student.id] ?? [])
+                              .map((support) => t(`skills.support_${support}`))
+                              .join(', ')}
+                          >
+                            {t('skills.rosterSupports', {
+                              count: supports[student.id]?.length ?? 0,
+                            })}
+                          </Link>
+                        )}
+                      </td>
+                    ) : null}
                     <td className="row-actions">
                       {archived ? null : (
                         <>

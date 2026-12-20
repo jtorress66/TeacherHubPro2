@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  readingParts,
   createSpeechRequest,
   maxSpeechPartLength,
   maxSpeechTextLength,
@@ -88,5 +89,28 @@ describe('createSpeechRequest', () => {
     [{ text: 'Hi', language: 'ru' }, 'language', 'not_allowed'],
   ])('rejects %o', (input, field, code) => {
     expect(createSpeechRequest(input)).toEqual({ ok: false, error: { field, code } });
+  });
+});
+
+describe('readingParts', () => {
+  it('splits text into sentences, so the one being read can be highlighted', () => {
+    expect(readingParts('Read the story. Then answer! Ready? Go')).toEqual([
+      'Read the story.',
+      'Then answer!',
+      'Ready?',
+      'Go',
+    ]);
+  });
+
+  it('splits at line breaks and drops blank lines', () => {
+    expect(readingParts('Step one\n\n  Step two.  ')).toEqual(['Step one', 'Step two.']);
+  });
+
+  it('splits Chinese sentences too', () => {
+    expect(readingParts('读故事。回答问题！')).toEqual(['读故事。', '回答问题！']);
+  });
+
+  it('gives nothing for empty text', () => {
+    expect(readingParts('   ')).toEqual([]);
   });
 });

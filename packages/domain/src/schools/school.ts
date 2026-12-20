@@ -23,6 +23,11 @@ export interface School {
    * owner turns it on (pilot schools); it goes away when 2.0 is released to everyone.
    */
   readonly preview: boolean;
+  /**
+   * Whether students whose teacher chose spoken answers may speak instead of type. Off until whoever
+   * runs the school turns it on: the browser sends the voice to its own speech service.
+   */
+  readonly spokenAnswers: boolean;
 }
 
 /** School-wide switches, both on unless an admin turns them off. */
@@ -61,6 +66,7 @@ export interface SchoolInput {
   readonly features?: SchoolFeatures;
   readonly consent?: ConsentRules;
   readonly preview?: boolean;
+  readonly spokenAnswers?: boolean;
 }
 
 export function createSchool(input: SchoolInput): Result<School, ValidationError> {
@@ -86,12 +92,13 @@ export function createSchool(input: SchoolInput): Result<School, ValidationError
     features: input.features ?? defaultSchoolFeatures,
     consent: input.consent ?? defaultConsentRules,
     preview: input.preview ?? false,
+    spokenAnswers: input.spokenAnswers ?? false,
   });
 }
 
 export type SchoolDetails = Omit<
   SchoolInput,
-  'id' | 'logoKey' | 'features' | 'consent' | 'preview'
+  'id' | 'logoKey' | 'features' | 'consent' | 'preview' | 'spokenAnswers'
 >;
 
 /**
@@ -110,6 +117,7 @@ export function updateSchoolDetails(
     features: school.features,
     consent: school.consent,
     preview: school.preview,
+    spokenAnswers: school.spokenAnswers,
   });
 }
 
@@ -122,6 +130,12 @@ export const setSchoolLogo = (school: School, logoKey: string | null): School =>
 export const setSchoolPreview = (school: School, preview: boolean): School => ({
   ...school,
   preview,
+});
+
+/** Lets students with the spoken-answers support speak their answers, or stops it. */
+export const setSpokenAnswers = (school: School, spokenAnswers: boolean): School => ({
+  ...school,
+  spokenAnswers,
 });
 
 export const setConsentRules = (school: School, consent: ConsentRules): School => ({

@@ -81,3 +81,15 @@ export function createSpeechRequest(input: {
   if (!isLanguage(input.language)) return invalid('language', 'not_allowed');
   return ok({ language: input.language, parts });
 }
+
+/**
+ * Text split into the sentences read aloud one at a time, so the page can highlight the one being
+ * read. Splits after . ! ? (and their Chinese forms) and at line breaks.
+ */
+export function readingParts(text: string): string[] {
+  return text
+    .split('\n')
+    .flatMap((line) => line.match(/[^.!?。！？]+[.!?。！？]*/gu) ?? [])
+    .map((part) => part.trim())
+    .filter((part) => part !== '');
+}

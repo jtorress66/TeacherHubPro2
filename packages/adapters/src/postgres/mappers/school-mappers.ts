@@ -65,6 +65,7 @@ export const schoolMapper: RowMapper<School, SchoolsTable> = {
     student_links_need_consent: school.consent.studentLinks,
     ai_use_rule: school.consent.aiUse,
     preview_enabled: school.preview,
+    spoken_answers_enabled: school.spokenAnswers,
   }),
   fromRow: (row) => ({
     id: row.id as SchoolId,
@@ -80,6 +81,7 @@ export const schoolMapper: RowMapper<School, SchoolsTable> = {
       aiUse: oneOf(aiUseRules, row.ai_use_rule, 'schools.ai_use_rule'),
     },
     preview: row.preview_enabled,
+    spokenAnswers: row.spoken_answers_enabled,
   }),
 };
 

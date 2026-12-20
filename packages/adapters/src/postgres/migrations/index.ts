@@ -89,6 +89,7 @@ import * as privacyCenter from './0087_privacy_center.ts';
 import * as pilots from './0088_pilots.ts';
 import * as sharedLibrary from './0089_shared_library.ts';
 import * as impactReports from './0090_impact_reports.ts';
+import * as spokenAnswers from './0091_spoken_answers.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -182,6 +183,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0088_pilots': pilots,
   '0089_shared_library': sharedLibrary,
   '0090_impact_reports': impactReports,
+  '0091_spoken_answers': spokenAnswers,
 };
 
 export const migrationProvider: MigrationProvider = {

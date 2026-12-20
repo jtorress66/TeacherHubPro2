@@ -551,6 +551,7 @@ export * from './sharing/shared-library.ts';
 export { mayViewSchool } from './admin/school-access.ts';
 export * from './students/support-plan-follow-ups.ts';
 export * from './students/learning-profiles.ts';
+export * from './students/learning-supports.ts';
 export {
   StartPrepBatch,
   PrepStepHandler,

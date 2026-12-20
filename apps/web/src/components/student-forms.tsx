@@ -1,7 +1,7 @@
 'use client';
 
-import { useActionState } from 'react';
-import { spokenQuestion, type StudentQuestion } from '@thp/domain';
+import { useActionState, useState } from 'react';
+import { spokenQuestion, spokenQuestionParts, type StudentQuestion } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
   submitAnswersAction,
@@ -11,9 +11,24 @@ import {
 import { FormAlert, Submit } from './forms.tsx';
 import { Hidden } from './form-fields.tsx';
 import { ReadAloud } from './read-aloud.tsx';
+import { SpeakAnswer } from './speak-answer.tsx';
 import { prefill, type Prefill } from '../server/form-values.ts';
 
 const initial: StudentFormState = {};
+
+/** The id of a typed answer's field, where spoken words go. */
+const answerId = (question: StudentQuestion) => `answer-${question.id}`;
+
+const typed = (question: StudentQuestion) =>
+  question.type === 'essay' || question.type === 'short_answer' || question.type === 'fill_blank';
+
+/** The tools from the student's supports that change how they answer. */
+export interface AnswerTools {
+  readonly oneAtATime: boolean;
+  readonly spokenAnswers: boolean;
+}
+
+const noAnswerTools: AnswerTools = { oneAtATime: false, spokenAnswers: false };
 
 /** How a student answers one question, by its type. */
 function Answer({
@@ -37,8 +52,8 @@ function Answer({
         : question.options.map((option, index) => [String(index), option]);
     return (
       <div className="choices" role="radiogroup" aria-label={question.prompt}>
-        {choices.map(([value, label]) => (
-          <label key={value} className="checkbox">
+        {choices.map(([value, label], index) => (
+          <label key={value} className="checkbox" data-read-part={`choice-${String(index)}`}>
             <input
               type="radio"
               name={name}
@@ -54,9 +69,11 @@ function Answer({
   if (question.type === 'matching') {
     return (
       <div className="stack">
-        {question.lefts.map((left) => (
+        {question.lefts.map((left, index) => (
           <div key={left} className="field">
-            <label htmlFor={`${question.id}-${left}`}>{left}</label>
+            <label htmlFor={`${question.id}-${left}`} data-read-part={`choice-${String(index)}`}>
+              {left}
+            </label>
             <select
               id={`${question.id}-${left}`}
               name={`m.${question.id}.${left}`}
@@ -77,6 +94,7 @@ function Answer({
   const long = question.type === 'essay' || question.type === 'short_answer';
   return long ? (
     <textarea
+      id={answerId(question)}
       name={name}
       rows={question.type === 'essay' ? 8 : 3}
       aria-label={question.prompt}
@@ -84,6 +102,7 @@ function Answer({
     />
   ) : (
     <input
+      id={answerId(question)}
       name={name}
       aria-label={question.prompt}
       autoComplete="off"
@@ -99,8 +118,12 @@ export function StudentAnswerForm(props: {
   readonly token: string | null;
   readonly assignmentId: string;
   readonly questions: readonly StudentQuestion[];
+  readonly tools?: AnswerTools | undefined;
 }) {
   const t = createTranslator(props.locale);
+  const tools = props.tools ?? noAnswerTools;
+  const [current, setCurrent] = useState(0);
+  const total = props.questions.length;
   const [state, action] = useActionState(
     props.token === null ? submitPassAnswersAction : submitAnswersAction,
     initial,
@@ -125,14 +148,29 @@ export function StudentAnswerForm(props: {
       <FormAlert
         message={state.errors === undefined ? undefined : Object.values(state.errors).join(' ')}
       />
+      {tools.oneAtATime ? (
+        <div className="stack one-at-a-time-progress">
+          <p data-testid="question-progress">
+            <strong>{t('skills.oneQuestionOf', { number: current + 1, total })}</strong>
+          </p>
+          <progress max={total} value={current + 1} aria-hidden="true" />
+        </div>
+      ) : null}
       <ol className="question-list">
         {props.questions.map((question, index) => (
-          <li key={question.id} className="card stack">
+          <li
+            key={question.id}
+            id={`q-${question.id}`}
+            className="card stack"
+            hidden={tools.oneAtATime && index !== current}
+          >
             {question.instructions === null ? null : (
-              <p className="hint">{question.instructions}</p>
+              <p className="hint" data-read-part="instructions">
+                {question.instructions}
+              </p>
             )}
             <p>
-              <strong>{question.prompt}</strong>{' '}
+              <strong data-read-part="prompt">{question.prompt}</strong>{' '}
               <span className="muted small">
                 {t('student.questionPoints', { points: question.points })}
               </span>
@@ -145,14 +183,52 @@ export function StudentAnswerForm(props: {
                   true: t('questions.true'),
                   false: t('questions.false'),
                 })}
+                parts={spokenQuestionParts(question, {
+                  true: t('questions.true'),
+                  false: t('questions.false'),
+                })}
+                scopeId={`q-${question.id}`}
                 context={t('student.listenQuestion', { number: index + 1 })}
               />
             </p>
             <Answer locale={props.locale} question={question} sent={sent} />
+            {tools.spokenAnswers && typed(question) ? (
+              <SpeakAnswer
+                locale={props.locale}
+                fieldId={answerId(question)}
+                context={t('student.listenQuestion', { number: index + 1 })}
+              />
+            ) : null}
           </li>
         ))}
       </ol>
-      <Submit label={t('student.submit')} />
+      {tools.oneAtATime ? (
+        <div className="one-at-a-time-nav">
+          {current > 0 ? (
+            <button
+              type="button"
+              className="button secondary"
+              onClick={() => {
+                setCurrent(current - 1);
+              }}
+            >
+              ← {t('skills.previousQuestion')}
+            </button>
+          ) : null}
+          {current < total - 1 ? (
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                setCurrent(current + 1);
+              }}
+            >
+              {t('skills.nextQuestion')} →
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {tools.oneAtATime && current < total - 1 ? null : <Submit label={t('student.submit')} />}
     </form>
   );
 }

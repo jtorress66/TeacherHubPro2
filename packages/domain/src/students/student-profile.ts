@@ -2,7 +2,10 @@ import type { SchoolId, StudentId } from '../shared/ids.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, type ValidationError } from '../shared/validation.ts';
 
-/** What helps a student learn, chosen by their teacher from a fixed list. */
+/**
+ * What helps a student learn, chosen by their teacher from a fixed list: needs, never a diagnosis
+ * or a condition's name. `student-tools.ts` groups them by area and says what each one opens.
+ */
 export const studentSupports = [
   'extra_time',
   'read_aloud',
@@ -13,6 +16,18 @@ export const studentSupports = [
   'bilingual_glossary',
   'check_ins',
   'seating',
+  'easy_font',
+  'larger_text',
+  'high_contrast',
+  'reading_ruler',
+  'slower_speech',
+  'spoken_answers',
+  'spelling_not_counted',
+  'calculator',
+  'number_line',
+  'times_table',
+  'one_at_a_time',
+  'focus_mode',
 ] as const;
 export type StudentSupport = (typeof studentSupports)[number];
 
