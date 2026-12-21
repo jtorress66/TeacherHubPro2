@@ -55,44 +55,9 @@ async function tidy(page: Page): Promise<void> {
   });
 }
 
-/** Draws a glowing ring and a pointer around the area a video frame should draw the eye to. */
-async function highlight(page: Page, box: FrameFocus): Promise<void> {
-  await page.evaluate((area) => {
-    const ring = document.createElement('div');
-    ring.id = 'tour-highlight';
-    Object.assign(ring.style, {
-      position: 'fixed',
-      left: `${String(area.x - 8)}px`,
-      top: `${String(area.y - 8)}px`,
-      width: `${String(area.width + 16)}px`,
-      height: `${String(area.height + 16)}px`,
-      border: '3px solid #a3e635',
-      borderRadius: '14px',
-      boxShadow: '0 0 0 6px rgb(163 230 53 / 25%), 0 0 32px rgb(163 230 53 / 45%)',
-      pointerEvents: 'none',
-      zIndex: '2147483647',
-    });
-    const pointer = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    pointer.setAttribute('viewBox', '0 0 24 24');
-    pointer.setAttribute('width', '34');
-    pointer.setAttribute('height', '34');
-    pointer.innerHTML =
-      '<path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.6 L12 13.8 L19 13.8 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>';
-    // The pointer rests on the ring's lower-right corner, clear of what it points at.
-    Object.assign(pointer.style, {
-      position: 'absolute',
-      right: '-22px',
-      bottom: '-26px',
-      filter: 'drop-shadow(0 2px 3px rgb(0 0 0 / 45%))',
-    });
-    ring.appendChild(pointer);
-    document.body.appendChild(ring);
-  }, box);
-}
-
 /**
  * Saves the step's screenshot where the /demo page looks for it and, when frames are wanted, a
- * full-HD frame with the focus area highlighted. Returns the frame's manifest entry.
+ * full-HD frame and where its focus area is. Returns the frame's manifest entry.
  */
 export async function shot(
   page: Page,
@@ -116,12 +81,11 @@ export async function shot(
   });
   if (framesDir === null) return { id: step, device, focus: null };
 
+  // A clean frame: the video's scene pops the focus area out of it (tour-motion.ts).
   const box = focus === undefined ? null : await focus.boundingBox();
-  if (box !== null) await highlight(page, box);
   const frame = join(framesDir, 'frames', locale, `${step}.png`);
   mkdirSync(dirname(frame), { recursive: true });
   await page.screenshot({ path: frame, animations: 'disabled', caret: 'hide' });
-  await page.evaluate(() => document.getElementById('tour-highlight')?.remove());
   const pixels = device === 'desktop' ? desktopScale : 2;
   return {
     id: step,
