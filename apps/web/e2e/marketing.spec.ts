@@ -61,7 +61,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const video = section.locator('video');
     await expect(video).toHaveAttribute('poster', overview.poster);
     await expect(video.locator('source')).toHaveAttribute('src', overview.src);
-    await expect(video).toHaveAttribute('controls', '');
+    // The site's own player, not the browser's controls.
+    await expect(video).not.toHaveAttribute('controls');
+    await expect(section.getByRole('button', { name: t('demo.player.playVideo') })).toBeVisible();
     await expect(video).toHaveAttribute('preload', 'none');
     await expect(video).not.toHaveAttribute('autoplay');
     await expect(video).not.toHaveAttribute('loop');

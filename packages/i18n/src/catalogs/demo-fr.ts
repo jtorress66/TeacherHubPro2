@@ -16,6 +16,23 @@ export const demoFr: DemoMessages = {
     player: {
       label: 'Vidéo : {title}',
       fallback: 'Ce navigateur ne peut pas lire la vidéo.',
+      playVideo: 'Lire la vidéo',
+      play: 'Lire',
+      pause: 'Pause',
+      mute: 'Couper le son',
+      unmute: 'Activer le son',
+      captionsOn: 'Activer les sous-titres',
+      captionsOff: 'Désactiver les sous-titres',
+      speed: 'Vitesse : {rate}×',
+      pictureInPicture: 'Image dans l’image',
+      fullscreen: 'Plein écran',
+      exitFullscreen: 'Quitter le plein écran',
+      position: 'Position dans la vidéo',
+      keys:
+        'Touches : Espace lit ou met en pause, les flèches sautent de 5 secondes, M coupe le son, C sous-titres, F plein écran.',
+      chipLanguages: '{count} langues',
+      chipCaptions: 'Sous-titres',
+      chipRealScreens: 'Vrais écrans de l’app',
     },
     madeUp:
       'Les noms, classes et notes de ces captures d’écran sont fictifs. Les brouillons IA ont été rédigés par l’IA de l’application et sont montrés tels quels.',

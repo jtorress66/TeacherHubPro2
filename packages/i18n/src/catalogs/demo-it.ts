@@ -16,6 +16,23 @@ export const demoIt: DemoMessages = {
     player: {
       label: 'Video: {title}',
       fallback: 'Questo browser non può riprodurre il video.',
+      playVideo: 'Riproduci il video',
+      play: 'Riproduci',
+      pause: 'Pausa',
+      mute: 'Disattiva audio',
+      unmute: 'Attiva audio',
+      captionsOn: 'Attiva sottotitoli',
+      captionsOff: 'Disattiva sottotitoli',
+      speed: 'Velocità: {rate}×',
+      pictureInPicture: 'Picture-in-picture',
+      fullscreen: 'Schermo intero',
+      exitFullscreen: 'Esci da schermo intero',
+      position: 'Posizione nel video',
+      keys:
+        'Tasti: Spazio riproduce o mette in pausa, le frecce saltano 5 secondi, M disattiva audio, C sottotitoli, F schermo intero.',
+      chipLanguages: '{count} lingue',
+      chipCaptions: 'Sottotitoli',
+      chipRealScreens: 'Schermate reali dell’app',
     },
     madeUp:
       'Tutti i nomi, le classi e i voti in queste schermate sono inventati. Le bozze IA sono state scritte dall’IA dell’app e sono mostrate così come le ha scritte.',

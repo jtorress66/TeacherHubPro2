@@ -16,6 +16,23 @@ export const demoEs: DemoMessages = {
     player: {
       label: 'Video: {title}',
       fallback: 'Este navegador no puede reproducir el video.',
+      playVideo: 'Reproducir el video',
+      play: 'Reproducir',
+      pause: 'Pausar',
+      mute: 'Silenciar',
+      unmute: 'Activar el sonido',
+      captionsOn: 'Activar subtítulos',
+      captionsOff: 'Desactivar subtítulos',
+      speed: 'Velocidad: {rate}×',
+      pictureInPicture: 'Imagen en imagen',
+      fullscreen: 'Pantalla completa',
+      exitFullscreen: 'Salir de pantalla completa',
+      position: 'Posición del video',
+      keys:
+        'Teclas: Espacio reproduce o pausa, las flechas saltan 5 segundos, M silencia, C subtítulos, F pantalla completa.',
+      chipLanguages: '{count} idiomas',
+      chipCaptions: 'Subtítulos',
+      chipRealScreens: 'Pantallas reales de la app',
     },
     madeUp:
       'Todos los nombres, clases y notas de estas capturas son inventados. Los borradores de IA los escribió la IA de la aplicación y se muestran tal como los escribió.',
