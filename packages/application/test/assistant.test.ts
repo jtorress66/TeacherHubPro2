@@ -89,6 +89,7 @@ describe('AI assistant', () => {
       language: 'es',
       instructions: null,
       esl: false,
+      supports: [],
       followCurriculum: false,
     });
   });
@@ -232,6 +233,7 @@ describe('Presentations', () => {
       slideCount: 6,
       theme: 'ocean',
       interactive: true,
+      supports: [],
     });
 
     advanceDays(world, 8);

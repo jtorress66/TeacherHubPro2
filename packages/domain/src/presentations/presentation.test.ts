@@ -217,7 +217,27 @@ describe('createPresentationRequest', () => {
         theme: 'ocean',
         language: 'es',
         interactive: true,
+        supports: [],
       },
+    });
+  });
+
+  it('keeps the learning-support areas the slides are written for, and refuses unknown ones', () => {
+    const request = (supports: readonly string[]) =>
+      createPresentationRequest({
+        topic: 'Volcanoes',
+        subject: 'science',
+        grade: '5',
+        language: 'en',
+        supports,
+      });
+    expect(request(['memory', 'language'])).toMatchObject({
+      ok: true,
+      value: { supports: ['language', 'memory'] },
+    });
+    expect(request(['dyscalculia'])).toEqual({
+      ok: false,
+      error: { field: 'supports', code: 'not_allowed' },
     });
   });
 

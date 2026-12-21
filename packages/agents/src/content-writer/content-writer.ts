@@ -13,6 +13,7 @@ import type { ContentWriter as ContentWriterPort, DraftError, LlmClient } from '
 import { curriculumBlock } from '../drafting/curriculum.ts';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { eslGuidance } from '../drafting/esl.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 import { languageNames } from '../drafting/language.ts';
 import { subjectNames } from '../drafting/subject-names.ts';
 import { contentFormats } from './content-formats.ts';
@@ -48,9 +49,14 @@ function standardsLines(request: ContentRequest): string {
 }
 
 /**
- * What every request for this type, subject and grade repeats: format, language, standards, ESL
- * and the school's curriculum guide.
+ * What every request for this type, subject and grade repeats: format, language, standards, ESL,
+ * learning supports and the school's curriculum guide.
  */
+const supportLines = (request: ContentRequest): string[] => {
+  const text = supportGuidance(request.supports);
+  return text === null ? [] : [text];
+};
+
 function sharedPrefix(request: Guided<ContentRequest>): string {
   return [
     contentFormats[request.type](request),
@@ -61,6 +67,7 @@ function sharedPrefix(request: Guided<ContentRequest>): string {
     ].join('\n'),
     standardsLines(request),
     ...(request.esl ? [eslGuidance] : []),
+    ...supportLines(request),
     ...(request.curriculum ? [curriculumBlock(request.curriculum)] : []),
   ].join('\n\n');
 }

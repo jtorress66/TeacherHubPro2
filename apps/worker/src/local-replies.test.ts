@@ -228,6 +228,15 @@ describe('the local stand-in replies', () => {
     expect(content).toContain('___');
   });
 
+  it('adds a key-words section only when the teacher chose learning supports', async () => {
+    const plain = unwrap(await new ContentWriter(local()).write(aContentRequest()));
+    const supported = unwrap(
+      await new ContentWriter(local()).write(aContentRequest({ supports: ['reading'] })),
+    );
+    expect(plain).not.toContain('## Key words');
+    expect(supported).toContain('## Key words');
+  });
+
   it('writes a quiz with the number of questions asked for', async () => {
     const content = unwrap(
       await new ContentWriter(local()).write(aContentRequest({ type: 'quiz', questionCount: 4 })),

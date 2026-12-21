@@ -5599,3 +5599,23 @@ tr[aria-current='true'] {
 .question-list > li[hidden] {
   display: none;
 }
+
+/* Learning supports on AI forms: six areas beside the ESL switch, each with what it adds. */
+.support-switch {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--success);
+  border-radius: 0.75rem;
+}
+
+.support-switch legend {
+  padding: 0 0.35rem;
+  font-weight: 600;
+}
+
+.support-switch-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.6rem 1rem;
+  margin-top: 0.35rem;
+}

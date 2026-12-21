@@ -1,3 +1,4 @@
+import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import type { ClassId } from '../shared/ids.ts';
 import { isLanguage, type Language } from '../shared/language.ts';
 import { parseLocalDate, type LocalDate } from '../shared/local-date.ts';
@@ -42,6 +43,8 @@ export interface DraftRequest {
   readonly classId: ClassId | null;
   /** Follow the school's curriculum guide for this subject and grade, when it has one. */
   readonly followCurriculum: boolean;
+  /** Learning-support areas the material is also written for (needs, never conditions). */
+  readonly supports: readonly MaterialSupportArea[];
 }
 
 export interface DraftRequestInput {
@@ -56,6 +59,7 @@ export interface DraftRequestInput {
   readonly start: string;
   readonly classId?: ClassId | null;
   readonly followCurriculum?: boolean;
+  readonly supports?: readonly string[];
 }
 
 const kindNeeds: Readonly<Record<LessonPlanKind, { subject: boolean; monday: boolean }>> = {
@@ -91,6 +95,8 @@ export function createDraftRequest(
   const start = parseLocalDate('start', input.start);
   if (!start.ok) return start;
   if (needs.monday && !isMonday(start.value)) return invalid('start', 'not_allowed');
+  const supports = parseMaterialSupports('supports', input.supports);
+  if (!supports.ok) return supports;
 
   return ok({
     kind: input.kind,
@@ -104,6 +110,7 @@ export function createDraftRequest(
     start: start.value,
     classId: input.classId ?? null,
     followCurriculum: input.followCurriculum === true,
+    supports: supports.value,
   });
 }
 

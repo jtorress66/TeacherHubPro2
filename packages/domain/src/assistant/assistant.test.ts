@@ -34,6 +34,7 @@ describe('createContentRequest', () => {
         language: 'en',
         instructions: null,
         esl: false,
+        supports: [],
         followCurriculum: false,
       },
     });
@@ -49,6 +50,15 @@ describe('createContentRequest', () => {
     const request = createContentRequest(input({ esl: true }));
 
     expect(request.ok && request.value.esl).toBe(true);
+  });
+
+  it('keeps the learning-support areas the material is written for, and refuses unknown ones', () => {
+    const request = createContentRequest(input({ supports: ['math', 'reading'] }));
+    expect(request.ok && request.value.supports).toEqual(['reading', 'math']);
+    expect(createContentRequest(input({ supports: ['adhd'] }))).toEqual({
+      ok: false,
+      error: { field: 'supports', code: 'not_allowed' },
+    });
   });
 
   it('gives a quiz a question count, 10 by default', () => {

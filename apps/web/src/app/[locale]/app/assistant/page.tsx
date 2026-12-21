@@ -23,7 +23,7 @@ type Props = LocaleParams & {
 export default async function AssistantPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const history = await app.listGenerations.execute({ actor: user });
   const courses = await app.listClassroomCourses.execute({ actor: user });
@@ -44,7 +44,12 @@ export default async function AssistantPage(props: Props) {
           {t('assistant.prefilled')}
         </p>
       )}
-      <ContentForm locale={locale} curriculum={curriculumChoices(guides)} start={start} />
+      <ContentForm
+        locale={locale}
+        curriculum={curriculumChoices(guides)}
+        start={start}
+        learningSupports={school.preview}
+      />
       <section id="word-post-card" className="card stack" aria-labelledby="word-post-heading">
         <h2 id="word-post-heading">{t('wordPost.title')}</h2>
         <p>{t('wordPost.intro')}</p>

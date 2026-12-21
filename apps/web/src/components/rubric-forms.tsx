@@ -23,6 +23,7 @@ import { Field, FormAlert, Submit } from './forms.tsx';
 import { EslSwitch, Hidden, Select, TextArea, type Option } from './form-fields.tsx';
 import { prefill, type Prefill } from '../server/form-values.ts';
 import { RubricGrid } from './rubric-grid.tsx';
+import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
 const initial: RubricFormState = {};
 const option = (id: string, name: string): Option => ({ id, name });
@@ -98,7 +99,14 @@ function Counts({
 }
 
 /** What the teacher asks the AI to draft a rubric for. */
-export function RubricDraftForm({ locale }: { readonly locale: Locale }) {
+export function RubricDraftForm({
+  locale,
+  learningSupports = false,
+}: {
+  readonly locale: Locale;
+  /** TeacherHubPro 2.0 preview: the learning-support switches. */
+  readonly learningSupports?: boolean;
+}) {
   const t = createTranslator(locale);
   const [state, action] = useActionState(requestRubricDraftAction, initial);
   const errors = state.errors;
@@ -146,6 +154,9 @@ export function RubricDraftForm({ locale }: { readonly locale: Locale }) {
         help={t('esl.rubricHelp')}
         defaultChecked={sent.checked('esl')}
       />
+      {learningSupports ? (
+        <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
+      ) : null}
       <Counts locale={locale} prefix="draft" errors={errors} sent={sent} />
       <TextArea
         id="instructions"

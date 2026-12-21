@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 export default async function RubricsPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const listed = await getAppContainer().listRubrics.execute({ actor: user });
   const rubrics = listed.ok ? listed.value : [];
   const base = `/${locale}/app/rubrics`;
@@ -44,7 +44,7 @@ export default async function RubricsPage(props: LocaleParams) {
       )}
       <h2>{t('rubrics.new')}</h2>
       <div className="rubric-columns">
-        <RubricDraftForm locale={locale} />
+        <RubricDraftForm locale={locale} learningSupports={school.preview} />
         <BlankRubricForm locale={locale} />
       </div>
     </section>

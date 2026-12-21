@@ -13,6 +13,7 @@ import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { languageNames } from '../drafting/language.ts';
 import { subjectNames } from '../drafting/subject-names.ts';
 import { reviewSlides } from './slides-review.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 
 const maxTokens = 16000;
 
@@ -80,6 +81,7 @@ function prompt(request: PresentationRequest): string {
       'use "two_column" for comparisons and "quote" for one key idea to remember.',
     ].join('\n'),
     activityRules(request),
+    ...[supportGuidance(request.supports)].filter((text) => text !== null),
     `Reply with JSON in this shape:\n${shape(request)}`,
   ].join('\n\n');
 }

@@ -50,11 +50,16 @@ function contentReply(request: LlmRequest): string {
     { length: count },
     (_, i) => `${String(i + 1)}. Question ${String(i + 1)} ___?\n\na) Yes\nb) No\n`,
   );
+  // Like the real assistant, material asked for with learning supports explains its key words.
+  const keyWords = prompt.includes('Learning supports:')
+    ? ['## Key words', '', '- **fraction**: a part of a whole', '']
+    : [];
   return [
     '# Local draft',
     '',
     'Name: ___ Date: ___',
     '',
+    ...keyWords,
     '## Practice',
     '',
     '| Problem | Answer |',

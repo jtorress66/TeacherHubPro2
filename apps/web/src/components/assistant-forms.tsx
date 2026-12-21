@@ -27,6 +27,7 @@ import { CurriculumSwitch } from './curriculum-forms.tsx';
 import { ScheduleFields } from './schedule-fields.tsx';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
 import { prefill, type Prefill, type SubmittedValues } from '../server/form-values.ts';
+import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
 const initial: AssistantFormState = {};
 const option = (id: string, name: string): Option => ({ id, name });
@@ -77,9 +78,12 @@ export function ContentForm({
   locale,
   curriculum,
   start,
+  learningSupports = false,
 }: {
   readonly locale: Locale;
   readonly curriculum: readonly CurriculumChoice[];
+  /** TeacherHubPro 2.0 preview: the learning-support switches. */
+  readonly learningSupports?: boolean;
   /** Starting values from a link, such as a reteach link from standards coverage. */
   readonly start?: SubmittedValues | undefined;
 }) {
@@ -168,6 +172,9 @@ export function ContentForm({
         help={t('esl.assistantHelp')}
         defaultChecked={sent.checked('esl')}
       />
+      {learningSupports ? (
+        <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
+      ) : null}
       <CurriculumSwitch
         locale={locale}
         choices={curriculum}
@@ -198,7 +205,14 @@ export function CopyButton(props: { readonly locale: Locale; readonly text: stri
 }
 
 /** What the teacher asks the AI to make slides about. */
-export function PresentationRequestForm({ locale }: { readonly locale: Locale }) {
+export function PresentationRequestForm({
+  locale,
+  learningSupports = false,
+}: {
+  readonly locale: Locale;
+  /** TeacherHubPro 2.0 preview: the learning-support switches. */
+  readonly learningSupports?: boolean;
+}) {
   const t = createTranslator(locale);
   const [state, action] = useActionState(requestPresentationDraftAction, initial);
   const errors = state.errors;
@@ -244,6 +258,9 @@ export function PresentationRequestForm({ locale }: { readonly locale: Locale })
         />{' '}
         {t('presentations.interactive')}
       </label>
+      {learningSupports ? (
+        <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
+      ) : null}
       <Submit label={t('presentations.draftSubmit')} />
     </form>
   );

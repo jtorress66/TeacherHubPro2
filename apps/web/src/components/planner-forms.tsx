@@ -62,6 +62,7 @@ import {
   type Errors,
   type Option,
 } from './form-fields.tsx';
+import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
 const initial: PlannerFormState = {};
 
@@ -778,8 +779,11 @@ export function DraftForm(props: {
   readonly classes: readonly Option[];
   readonly nextMonday: string;
   readonly curriculum: readonly CurriculumChoice[];
+  /** TeacherHubPro 2.0 preview: the learning-support switches. */
+  readonly learningSupports?: boolean;
 }) {
   const t = createTranslator(props.locale);
+  const learningSupports = props.learningSupports === true;
   const [state, action] = useActionState(requestDraftAction, initial);
   const errors = state.errors;
   const option = (id: string, name: string): Option => ({ id, name });
@@ -875,6 +879,9 @@ export function DraftForm(props: {
         defaultValue={sent.text('instructions')}
         error={errors?.instructions}
       />
+      {learningSupports ? (
+        <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports')} />
+      ) : null}
       <CurriculumSwitch
         locale={props.locale}
         choices={props.curriculum}

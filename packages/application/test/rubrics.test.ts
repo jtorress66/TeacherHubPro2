@@ -36,7 +36,12 @@ async function draftedJob(
   drafter = new FakeRubricDrafter(ok(aRubricDraft())),
 ) {
   const job = valueOf(
-    await new RequestRubricDraft(world).execute({ actor, ...draftInput, esl: true }),
+    await new RequestRubricDraft(world).execute({
+      actor,
+      ...draftInput,
+      esl: true,
+      supports: ['writing', 'reading'],
+    }),
   );
   const run = new RunNextJob({
     jobs: world.jobs,
@@ -61,6 +66,7 @@ describe('rubric drafts', () => {
       criteriaCount: 4,
       levelCount: 4,
       esl: false,
+      supports: [],
       instructions: null,
     });
 
@@ -71,14 +77,18 @@ describe('rubric drafts', () => {
     });
   });
 
-  it('creates a rubric from the teacher’s finished draft, passing on the ESL switch', async () => {
+  it('creates a rubric from the teacher’s finished draft, passing on the ESL and support switches', async () => {
     const world = makeWorld();
     const actor = await teacher(world);
     const { jobId, drafter } = await draftedJob(world, actor);
 
     const rubric = valueOf(await new CreateRubric(world).execute({ actor, jobId }));
 
-    expect(drafter.requests[0]).toMatchObject({ topic: 'Volcano poster', esl: true });
+    expect(drafter.requests[0]).toMatchObject({
+      topic: 'Volcano poster',
+      esl: true,
+      supports: ['reading', 'writing'],
+    });
     expect(rubric).toMatchObject({
       teacherId: actor.id,
       title: 'Volcano poster',

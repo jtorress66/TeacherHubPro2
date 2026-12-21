@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 export default async function PresentationDraftPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  await requireUser(locale);
+  const { school } = await requireUser(locale);
 
   return (
     <section className="stack">
@@ -21,7 +21,7 @@ export default async function PresentationDraftPage(props: LocaleParams) {
       <h1>{t('presentations.generate')}</h1>
       <TrialAiNotice locale={locale} />
       <p>{t('presentations.generateIntro')}</p>
-      <PresentationRequestForm locale={locale} />
+      <PresentationRequestForm locale={locale} learningSupports={school.preview} />
     </section>
   );
 }

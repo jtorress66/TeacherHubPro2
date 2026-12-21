@@ -1,4 +1,5 @@
 import { isLanguage, type Language } from '../shared/language.ts';
+import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { ok, type Result } from '../shared/result.ts';
 import {
   invalid,
@@ -65,6 +66,8 @@ export interface ContentRequest {
   readonly instructions: string | null;
   /** Written for English learners (WIDA levels, vocabulary, sentence frames). */
   readonly esl: boolean;
+  /** Learning-support areas the material is also written for (needs, never conditions). */
+  readonly supports: readonly MaterialSupportArea[];
   /** Follow the school's curriculum guide for this subject and grade, when it has one. */
   readonly followCurriculum: boolean;
 }
@@ -80,6 +83,7 @@ export interface ContentRequestInput {
   readonly language: string;
   readonly instructions?: string | null;
   readonly esl?: boolean;
+  readonly supports?: readonly string[];
   readonly followCurriculum?: boolean;
 }
 
@@ -135,6 +139,8 @@ export function createContentRequest(
   if (!isLanguage(input.language)) return invalid('language', 'not_allowed');
   const instructions = optionalText('instructions', input.instructions, maxInstructionsLength);
   if (!instructions.ok) return instructions;
+  const supports = parseMaterialSupports('supports', input.supports);
+  if (!supports.ok) return supports;
   return ok({
     type: input.type,
     subject: input.subject,
@@ -146,6 +152,7 @@ export function createContentRequest(
     language: input.language,
     instructions: instructions.value,
     esl: input.esl === true,
+    supports: supports.value,
     followCurriculum: input.followCurriculum === true,
   });
 }
