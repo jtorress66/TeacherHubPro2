@@ -227,7 +227,8 @@ export function VideoPlayer(props: {
           <span>{t('demo.player.playVideo')}</span>
         </button>
       )}
-      <div className="vp-bar">
+      {/* Out of reach until the video starts: before that only the big play button is shown. */}
+      <div className="vp-bar" inert={!started}>
         <input
           type="range"
           className="vp-position"

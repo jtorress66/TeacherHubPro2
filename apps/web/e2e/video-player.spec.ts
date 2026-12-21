@@ -46,6 +46,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(video).not.toHaveAttribute('autoplay');
     await expect(section.getByText(t('demo.player.chipCaptions'), { exact: true })).toBeVisible();
     expect(await axe(page)).toEqual([]);
+    // Before it starts, the hidden control bar is out of reach: only the big button is there.
+    const position = player.getByRole('slider', { name: t('demo.player.position') });
+    await position.focus();
+    await expect(position).not.toBeFocused();
 
     // The big button plays it; the bar then shows the time going on.
     await player.getByRole('button', { name: t('demo.player.playVideo') }).click();
