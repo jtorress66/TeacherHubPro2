@@ -1520,6 +1520,8 @@ export const ptAppB = {
     no_answers: 'Esta aula ainda não tem respostas para ler.',
     no_standards: 'Primeiro adicione os padrões que esta tarefa avalia, na página da tarefa.',
     no_questions: 'Primeiro adicione perguntas, para que a IA tenha algo para ler.',
+    assignment_changed: 'A tarefa mudou depois desta versão. Crie-a de novo.',
+    adaptation_invalid: 'Mantenha cada pergunta e opção na mesma ordem e não nomeie nenhuma condição.',
     empty_group: 'Não há ninguém neste grupo agora, então não há para quem planejar.',
     over_budget:
       'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',

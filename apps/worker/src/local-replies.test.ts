@@ -24,6 +24,7 @@ import {
   SubmissionGrader,
   SnippetAgent,
   StandardsSuggester,
+  AssignmentAdapter,
   SupportPlanWriter,
   FamilyCardWriter,
   StudyHelper,
@@ -226,6 +227,31 @@ describe('the local stand-in replies', () => {
     expect(content).toMatch(/^# /);
     expect(content).toContain('|---|');
     expect(content).toContain('___');
+  });
+
+  it('adapts an assignment’s wording, keeping every question and choice in place', async () => {
+    const adapted = unwrap(
+      await new AssignmentAdapter(local()).adapt({
+        title: 'Planets',
+        areas: ['reading'],
+        language: 'en',
+        text: {
+          instructions: 'Answer every question.',
+          questions: [
+            {
+              id: 'q1' as QuestionId,
+              type: 'multiple_choice',
+              prompt: 'Which planet is closest to the Sun?',
+              instructions: null,
+              options: ['Mercury', 'Venus'],
+            },
+          ],
+        },
+      }),
+    );
+    expect(adapted.questions[0]).toMatchObject({ id: 'q1', options: ['Mercury', 'Venus'] });
+    expect(adapted.questions[0]?.prompt).toContain('Which planet is closest to the Sun?');
+    expect(adapted.instructions).toContain('[ ]');
   });
 
   it('adds a key-words section only when the teacher chose learning supports', async () => {

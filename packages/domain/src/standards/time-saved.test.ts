@@ -30,6 +30,13 @@ describe('time saved', () => {
     });
   });
 
+  it('does not count adapted versions as time saved', () => {
+    expect(timeSaved([{ action: 'ai_assignment_version_approved', count: 3 }])).toEqual({
+      minutes: 0,
+      items: [],
+    });
+  });
+
   it('is nothing when nothing was approved', () => {
     expect(timeSaved([])).toEqual({ minutes: 0, items: [] });
   });

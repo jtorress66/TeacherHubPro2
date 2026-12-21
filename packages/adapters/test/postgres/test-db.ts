@@ -122,6 +122,7 @@ const tables = [
   'game_plays',
   'student_links',
   'assignment_attachments',
+  'assignment_versions',
   'classroom_connections',
   'generation_sources',
   'source_cache',

@@ -942,6 +942,18 @@ export interface StudyHelperTurnsTable {
   created_at: Date;
 }
 
+export interface AssignmentVersionsTable {
+  id: string;
+  school_id: string;
+  assignment_id: string;
+  areas: Json;
+  content: Json;
+  student_ids: Json;
+  source_key: string;
+  approved_by: string;
+  approved_at: Date;
+}
+
 export interface SupportPlansTable {
   id: string;
   school_id: string;
@@ -1453,6 +1465,7 @@ export interface Database {
   game_plays: GamePlaysTable;
   game_homework: GameHomeworkTable;
   support_plans: SupportPlansTable;
+  assignment_versions: AssignmentVersionsTable;
   family_cards: FamilyCardsTable;
   study_helper_settings: StudyHelperSettingsTable;
   study_helper_turns: StudyHelperTurnsTable;

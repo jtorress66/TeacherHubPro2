@@ -7,6 +7,7 @@ import type {
   MisconceptionMetric,
   StandardsMetric,
   SupportPlanMetric,
+  AdaptationMetric,
   FamilyCardMetric,
   ProjectMetric,
   CoachMetric,
@@ -31,6 +32,7 @@ import { gameCases, runGameEvals } from './game-evals.ts';
 import { misconceptionCases, runMisconceptionEvals } from './misconception-evals.ts';
 import { runStandardsEvals, standardsCases } from './standards-evals.ts';
 import { runSupportPlanEvals, supportPlanCases, supportPlanKey } from './support-plan-evals.ts';
+import { adaptationCases, runAdaptationEvals } from './adaptation-evals.ts';
 import { familyCardCases, familyCardKey, runFamilyCardEvals } from './family-card-evals.ts';
 import { runStudyHelperEvals, studyHelperCases, studyHelperKey } from './study-helper-evals.ts';
 import { projectCases, projectKey, runProjectEvals } from './project-evals.ts';
@@ -71,6 +73,7 @@ const thresholds = JSON.parse(
   'misconception-writer': Record<MisconceptionMetric, number>;
   'standards-suggester': Record<StandardsMetric, number>;
   'support-plan-writer': Record<SupportPlanMetric, number>;
+  'assignment-adapter': Record<AdaptationMetric, number>;
   'family-card-writer': Record<FamilyCardMetric, number>;
   'study-helper': Record<StudyHelperMetric, number>;
   'project-writer': Record<ProjectMetric, number>;
@@ -183,6 +186,23 @@ describe('replay evals (saved replies, no API calls)', () => {
     const report = await runStandardsEvals(replay('standards'), thresholds['standards-suggester']);
     expect(report.failing, formatReport(report)).toEqual([]);
     expect(report.average).toEqual({ structure: 1, matches: 1, precision: 1 });
+  });
+
+  it('the assignment adapter has a saved reply for every assignment and meets its thresholds', async () => {
+    expect(Object.keys(loadReplays('adaptations')).sort()).toEqual(
+      adaptationCases.map((c) => c.request.title).sort(),
+    );
+    const report = await runAdaptationEvals(
+      replay('adaptations'),
+      thresholds['assignment-adapter'],
+    );
+    expect(report.failing, formatReport(report)).toEqual([]);
+    expect(report.average).toEqual({
+      structure: 1,
+      keepsChoices: 1,
+      noCondition: 1,
+      supportBuiltIn: 1,
+    });
   });
 
   it('the support plan writer has a saved reply for every group and meets its thresholds', async () => {

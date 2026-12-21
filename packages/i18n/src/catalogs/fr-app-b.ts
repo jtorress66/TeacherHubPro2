@@ -1542,6 +1542,8 @@ export const frAppB = {
     no_answers: 'Ce cours n’a pas encore de réponses à lire.',
     no_standards: 'Ajoutez d’abord les standards évalués par ce devoir, sur la page du devoir.',
     no_questions: 'Ajoutez d’abord des questions, pour que l’IA ait quelque chose à lire.',
+    assignment_changed: 'Le devoir a changé après la rédaction de cette version. Rédigez-la de nouveau.',
+    adaptation_invalid: 'Gardez chaque question et chaque choix dans le même ordre, sans nommer de trouble.',
     empty_group: 'Ce groupe est vide pour l’instant : il n’y a personne pour qui planifier.',
     over_budget:
       'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',

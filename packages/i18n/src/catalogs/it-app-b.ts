@@ -1525,6 +1525,8 @@ export const itAppB = {
     no_standards:
       'Aggiungi prima gli standard valutati da questo compito, nella pagina del compito.',
     no_questions: 'Aggiungi prima delle domande, così l’IA ha qualcosa da leggere.',
+    assignment_changed: 'Il compito è cambiato dopo questa versione. Ricreala.',
+    adaptation_invalid: 'Mantieni ogni domanda e opzione nello stesso ordine e non nominare alcuna condizione.',
     empty_group:
       'Al momento nel gruppo non c’è nessuno, quindi non c’è nessuno per cui pianificare.',
     over_budget:

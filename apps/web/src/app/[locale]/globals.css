@@ -5619,3 +5619,66 @@ tr[aria-current='true'] {
   gap: 0.6rem 1rem;
   margin-top: 0.35rem;
 }
+
+/* Adapted versions: the original beside the AI's draft, side by side when there is room. */
+.version-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  align-items: start;
+}
+
+.version-original {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--surface-2);
+}
+
+.version-original .pre-line,
+.version-list .pre-line {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.version-options {
+  margin: 0.35rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.version-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.version-adapted textarea,
+.version-adapted input[type='text'] {
+  width: 100%;
+}
+
+.version-question {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.version-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.version-list > li {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.version-list > li[data-state='paused'] {
+  border-color: var(--amber);
+}

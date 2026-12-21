@@ -78,6 +78,12 @@ export {
 } from './standards-suggester/standards-suggester.ts';
 export * from './standards-suggester/standards-scorecard.ts';
 export {
+  AssignmentAdapter,
+  adapterSystemPrompt,
+  reviewAdaptation,
+} from './assignment-adapter/assignment-adapter.ts';
+export * from './assignment-adapter/adaptation-scorecard.ts';
+export {
   reviewSupportPlan,
   SupportPlanWriter,
   supportPlanSystemPrompt,

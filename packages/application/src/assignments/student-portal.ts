@@ -7,6 +7,8 @@ import {
   type GameModeId,
   type GameModeRegistry,
   questionForStudent,
+  adaptedAssignment,
+  versionFor,
   submitAnswers,
   type Assignment,
   type AssignmentId,
@@ -22,6 +24,7 @@ import {
 } from '@thp/domain';
 import type {
   AssignmentRepository,
+  AssignmentVersionRepository,
   AttachmentRepository,
   ClassRepository,
   Clock,
@@ -243,7 +246,12 @@ export interface StudentAssignmentView {
 
 /** An assignment to answer: its questions without answers, its files, and any submission. */
 export class GetStudentAssignment {
-  constructor(private readonly deps: PortalDeps & { readonly grades: GradeRepository }) {}
+  constructor(
+    private readonly deps: PortalDeps & {
+      readonly grades: GradeRepository;
+      readonly assignmentVersions: AssignmentVersionRepository;
+    },
+  ) {}
 
   async execute(
     input: StudentKey & { readonly assignmentId: AssignmentId },
@@ -252,9 +260,16 @@ export class GetStudentAssignment {
     if (!holder.ok) return holder;
     const found = await classAssignment(this.deps, holder.value, input.assignmentId);
     if (!found.ok) return found;
-    const assignment = found.value;
-    const files = await this.deps.attachments.listByAssignment(assignment.schoolId, assignment.id);
+    const original = found.value;
     const studentId = holder.value.student.id;
+    // A student the teacher chose gets their adapted version's wording, with no label.
+    const versions = await this.deps.assignmentVersions.listByAssignment(
+      original.schoolId,
+      original.id,
+    );
+    const version = versionFor(original, versions, studentId);
+    const assignment = version === null ? original : adaptedAssignment(original, version.text);
+    const files = await this.deps.attachments.listByAssignment(assignment.schoolId, assignment.id);
     const submission = await this.deps.submissions.findFor(
       assignment.schoolId,
       studentId,

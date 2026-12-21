@@ -8,6 +8,7 @@ import {
   GradeEntryForm,
 } from '../../../../../../../components/gradebook-forms.tsx';
 import { AssignmentStandards } from '../../../../../../../components/assignment-standards.tsx';
+import { AssignmentVersions } from '../../../../../../../components/assignment-versions.tsx';
 import { SendLtiGrades } from '../../../../../../../components/lti-grades.tsx';
 import { getAppContainer } from '../../../../../../../container.ts';
 import { requireUser } from '../../../../../../_lib/auth.ts';
@@ -22,6 +23,7 @@ type Props = LocaleParams & {
     ltiGrades?: string;
     standards?: string;
     standardsError?: string;
+    versions?: string;
   }>;
 };
 
@@ -31,7 +33,7 @@ export default async function AssignmentPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { classId, assignmentId } = await props.params;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const search = await props.searchParams;
   const app = getAppContainer();
   const input = { actor: user, classId: classId as ClassId };
@@ -52,6 +54,12 @@ export default async function AssignmentPage(props: Props) {
   });
   if (!standards.ok) notFound();
   const { assignment, maxPoints, editable, rows } = entry.value;
+  const versions = school.preview
+    ? await app.listAssignmentVersions.execute({
+        ...input,
+        assignmentId: assignmentId as AssignmentId,
+      })
+    : null;
   const steps = overview.value;
   const gradebook = `/${locale}/app/classes/${classId}/gradebook`;
   const base = `/${locale}/app/classes/${classId}`;
@@ -116,6 +124,23 @@ export default async function AssignmentPage(props: Props) {
         saved={search.standards === 'saved'}
         problem={standardsProblem(search.standardsError)}
       />
+      {versions?.ok === true ? (
+        <AssignmentVersions
+          locale={locale}
+          classId={classId}
+          assignmentId={assignment.id}
+          editable={editable}
+          versions={versions.value}
+          nameOf={
+            new Map(
+              rows.map(({ student }) => [student.id, `${student.firstName} ${student.lastName}`]),
+            )
+          }
+          outcome={
+            search.versions === 'saved' || search.versions === 'deleted' ? search.versions : null
+          }
+        />
+      ) : null}
       <SendLtiGrades
         locale={locale}
         user={user}

@@ -125,6 +125,9 @@ import type {
   PortalLinkId,
   GamePlayId,
   AssignmentId,
+  AssignmentVersion,
+  AssignmentVersionId,
+  QuestionId,
   AttendanceSessionId,
   AttachmentId,
   StudentLinkId,
@@ -1028,5 +1031,31 @@ export const aResourceReport = (overrides: Partial<ResourceReport> = {}): Resour
       now: shareDay,
     }),
   ),
+  ...overrides,
+});
+
+/** An approved version of assignment-1, by teacher-1, for one student. */
+export const anAssignmentVersion = (
+  overrides: Partial<AssignmentVersion> = {},
+): AssignmentVersion => ({
+  id: 'version-1' as AssignmentVersionId,
+  schoolId,
+  assignmentId: 'assignment-1' as AssignmentId,
+  areas: ['reading', 'attention'],
+  text: {
+    instructions: '1. [ ] Read each question.\n2. [ ] Answer it.',
+    questions: [
+      {
+        id: 'q-1' as QuestionId,
+        prompt: 'Which **planet** is closest to the Sun?',
+        instructions: 'Pick one answer.',
+        options: ['Mercury', 'Venus', 'Mars'],
+      },
+    ],
+  },
+  studentIds: ['student-1' as StudentId],
+  sourceKey: 'abc123',
+  approvedBy: teacherId,
+  approvedAt: new Date('2026-12-21T15:00:00Z'),
   ...overrides,
 });

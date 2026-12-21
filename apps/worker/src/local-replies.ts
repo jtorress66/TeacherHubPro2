@@ -8,6 +8,7 @@ import {
   insightSystemPrompt,
   misconceptionSystemPrompt,
   standardsSystemPrompt,
+  adapterSystemPrompt,
   supportPlanSystemPrompt,
   familyCardSystemPrompt,
   studyHelperSystemPrompt,
@@ -706,6 +707,32 @@ function outreachReply(request: LlmRequest): string {
   );
 }
 
+/**
+ * An adapted version (a stand-in for local runs): numbered steps with checkboxes, each prompt with
+ * a short reading tip, every choice kept in place.
+ */
+function adapterReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const json = prompt.slice(prompt.indexOf('Its wording (JSON): ') + 'Its wording (JSON): '.length);
+  const text = JSON.parse(json) as {
+    readonly questions: readonly {
+      readonly id: string;
+      readonly prompt: string;
+      readonly options: readonly string[];
+    }[];
+  };
+  return JSON.stringify({
+    instructions:
+      '1. [ ] Read each question slowly.\n2. [ ] Answer it.\n3. [ ] Check your answers.',
+    questions: text.questions.map((question) => ({
+      id: question.id,
+      prompt: `${question.prompt}\n\n**Tip:** read it twice.`,
+      instructions: null,
+      options: question.options,
+    })),
+  });
+}
+
 /** Suggests the assignment's first standard for every question (a stand-in for local runs). */
 function standardsReply(request: LlmRequest): string {
   const prompt = promptOf(request);
@@ -882,6 +909,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [explanationSystemPrompt, explanationReply],
   [misconceptionSystemPrompt, misconceptionReply],
   [standardsSystemPrompt, standardsReply],
+  [adapterSystemPrompt, adapterReply],
   [supportPlanSystemPrompt, supportPlanReply],
   [familyCardSystemPrompt, familyCardReply],
   [studyHelperSystemPrompt, studyHelperReply],

@@ -33,6 +33,7 @@ import type {
   GenerationSummary,
   PresentationSummary,
   AssignmentId,
+  AssignmentVersion,
   AttendanceSession,
   Assignment,
   Class,
@@ -316,6 +317,16 @@ export interface SupportPlanRepository
   extends ScopedRepository<SupportPlan>, BatchFindable<SupportPlan> {
   /** Newest approval first. */
   listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly SupportPlan[]>;
+}
+
+/** Learning differences: approved versions of an assignment written for areas of need. */
+export interface AssignmentVersionRepository
+  extends ScopedRepository<AssignmentVersion>, Deletable<AssignmentVersion> {
+  /** Oldest approval first. */
+  listByAssignment(
+    schoolId: SchoolId,
+    assignmentId: AssignmentId,
+  ): Promise<readonly AssignmentVersion[]>;
 }
 
 /** TeacherHubPro 2.0: one family card per standard of a class. */

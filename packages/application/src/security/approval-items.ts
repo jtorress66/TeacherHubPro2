@@ -110,6 +110,11 @@ const resolvers: Readonly<Record<ApprovalAction, ItemResolver>> = {
     const assignments = await deps.assignments.findByIds(schoolId, targetIds<AssignmentId>(events));
     return new Map(assignments.map((a) => [a.id, title(a.title)]));
   },
+  // An adapted version is named by its assignment: never by the students who get it.
+  ai_assignment_version_approved: async (deps, schoolId, events) => {
+    const assignments = await deps.assignments.findByIds(schoolId, targetIds<AssignmentId>(events));
+    return new Map(assignments.map((a) => [a.id, title(a.title)]));
+  },
   // A plan is named by its standard's code: never by the students in it.
   ai_support_plan_approved: async (deps, schoolId, events) => {
     const plans = await deps.supportPlans.findByIds(schoolId, targetIds<SupportPlanId>(events));
