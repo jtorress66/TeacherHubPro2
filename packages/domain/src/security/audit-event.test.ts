@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { approvalActions, auditActions, isApprovalAction } from './audit-event.ts';
 
 describe('approval actions', () => {
-  it('names the ten places a teacher approves AI work, or grades sent to a course system', () => {
+  it('names the eleven places a teacher approves AI work, or grades sent to a course system', () => {
     expect(approvalActions).toEqual([
       'ai_grade_approved',
       'game_grades_approved',
@@ -14,6 +14,7 @@ describe('approval actions', () => {
       'ai_family_card_shared',
       'ai_project_assigned',
       'ai_assignment_version_approved',
+      'ai_game_version_approved',
     ]);
   });
 

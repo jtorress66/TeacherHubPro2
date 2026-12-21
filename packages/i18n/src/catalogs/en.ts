@@ -1080,6 +1080,24 @@ export const en = {
     versionsChanged: 'The assignment changed after this draft was written. Draft it again from the assignment page.',
     versionsBack: 'Back to the assignment',
     versionsMarker: 'Adapted version',
+    gameVersionsIntro:
+      'Make a version of this game for students who need support in some areas. AI rewrites only the wording; the items, answers and their places stay the same. You check it before any student plays it. Students play their version with no label: as homework, in practice and on their own device in live games.',
+    gameVersionsKept:
+      'Pairs and groups keep their wording, so this game has no versions. Versions work with questions, true or false, fill-in sentences and steps to put in order.',
+    gameVersionsShareFirst:
+      'Share this game with a class first, so you can choose the students who play the version.',
+    gameVersionsPaused:
+      'Paused: the game’s wording changed, so these students play the original until you draft it again.',
+    gameVersionsDraftNote:
+      'Nothing is saved until you approve. Edit any line (300 characters at most). Items and choices stay in the same order, so every answer stays in its place and stays right.',
+    gameVersionsItem: 'Item {number}',
+    gameVersionsChoice: 'Item {number}, choice {letter}',
+    gameVersionsBlankHint: 'Keep exactly one blank, written ___, in each sentence.',
+    gameVersionsWhoHint:
+      'Ticked from each student’s supports. Change the list as you need. Each student has one version of a game at most.',
+    gameVersionsChanged:
+      'The game changed after this draft was written. Draft it again from the game page.',
+    gameVersionsBack: 'Back to the game',
     support_easy_font: 'Easy-to-read letters',
     support_larger_text: 'Bigger text and spacing',
     support_high_contrast: 'High contrast',
@@ -1367,6 +1385,7 @@ export const en = {
     action_ai_family_card_shared: 'Shared an AI family card',
     action_ai_project_assigned: 'Assigned an AI project',
     action_ai_assignment_version_approved: 'Approved an adapted version',
+    action_ai_game_version_approved: 'Approved an adapted game version',
     action_support_plan_outcome_recorded: 'recorded a support plan’s outcome',
     action_student_supports_updated: 'updated a student’s supports',
     action_resource_shared: 'shared work in the library',
@@ -1418,6 +1437,7 @@ export const en = {
     type_ai_family_card_shared: 'AI family cards',
     type_ai_project_assigned: 'AI projects',
     type_ai_assignment_version_approved: 'Adapted versions',
+    type_ai_game_version_approved: 'Adapted game versions',
     fromDate: 'From',
     toDate: 'To',
     teacher: 'Teacher',
@@ -3945,6 +3965,11 @@ export const en = {
     no_questions: 'Add questions first, so the AI has something to read.',
     assignment_changed: 'The assignment changed after this version was drafted. Draft it again.',
     adaptation_invalid: 'Keep every question and choice, in the same order, and do not name a condition.',
+    game_changed: 'The game changed after this version was drafted. Draft it again.',
+    game_adaptation_invalid:
+      'Keep every item and choice in the same order, keep one blank in each sentence, keep choices different, and do not name a condition.',
+    game_not_adaptable: 'Pairs and groups keep their wording, so this game has no versions.',
+    game_not_shared: 'Share this game with a class first.',
     empty_group: 'Nobody is in this group now, so there is no one to plan for.',
     over_budget:
       'This month’s AI budget for the business assistant is used up. It starts again next month.',

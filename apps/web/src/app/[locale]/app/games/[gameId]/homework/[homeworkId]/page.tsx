@@ -73,7 +73,15 @@ export default async function HomeworkProgressPage(props: Props) {
             <tbody>
               {students.map((row) => (
                 <tr key={row.studentId}>
-                  <td>{row.name}</td>
+                  <td>
+                    {row.name}
+                    {row.adapted ? (
+                      <>
+                        {' '}
+                        <span className="chip">{t('skills.versionsMarker')}</span>
+                      </>
+                    ) : null}
+                  </td>
                   <td>{t(`homework.status_${row.status}`)}</td>
                   <td>{row.attempts}</td>
                   <td>{row.bestPercent === null ? '—' : `${String(row.bestPercent)}%`}</td>

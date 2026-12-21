@@ -111,6 +111,11 @@ const resolvers: Readonly<Record<ApprovalAction, ItemResolver>> = {
     return new Map(assignments.map((a) => [a.id, title(a.title)]));
   },
   // An adapted version is named by its assignment: never by the students who get it.
+  // An adapted game version is named by its game: never by the students who get it.
+  ai_game_version_approved: async (deps, schoolId, events) => {
+    const games = await deps.games.findByIds(schoolId, targetIds<GameId>(events));
+    return new Map(games.map((game) => [game.id, title(game.title)]));
+  },
   ai_assignment_version_approved: async (deps, schoolId, events) => {
     const assignments = await deps.assignments.findByIds(schoolId, targetIds<AssignmentId>(events));
     return new Map(assignments.map((a) => [a.id, title(a.title)]));

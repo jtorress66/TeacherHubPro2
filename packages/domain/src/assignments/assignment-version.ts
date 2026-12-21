@@ -1,5 +1,6 @@
 import type { Assignment } from '../gradebook/assignment.ts';
 import type { Question, QuestionType } from '../gradebook/question.ts';
+import { fingerprint } from '../shared/fingerprint.ts';
 import { err, ok, type Result } from '../shared/result.ts';
 import type {
   AssignmentId,
@@ -162,21 +163,14 @@ export function adaptedAssignment(assignment: Assignment, text: AdaptedText): As
   };
 }
 
-/** A short fingerprint of the original's wording (FNV-1a, twice): changes when any wording does. */
+/** A short fingerprint of the original's wording: changes when any wording does. */
 export function sourceKeyOf(assignment: Assignment): string {
-  const wording = JSON.stringify([
-    assignment.instructions,
-    assignment.questions.map((q) => [q.id, q.type, q.prompt, q.instructions, choicesOf(q)]),
-  ]);
-  const hash = (seed: number) => {
-    let h = seed;
-    for (let i = 0; i < wording.length; i += 1) {
-      h ^= wording.charCodeAt(i);
-      h = Math.imul(h, 0x01000193) >>> 0;
-    }
-    return h.toString(16).padStart(8, '0');
-  };
-  return `${hash(0x811c9dc5)}${hash(0x01234567)}`;
+  return fingerprint(
+    JSON.stringify([
+      assignment.instructions,
+      assignment.questions.map((q) => [q.id, q.type, q.prompt, q.instructions, choicesOf(q)]),
+    ]),
+  );
 }
 
 /** The version a student gets: one that lists them and still matches the original's wording. */

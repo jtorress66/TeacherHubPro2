@@ -93,6 +93,7 @@ export const schoolTables = [
   'student_profiles',
   'game_homework',
   'game_plays',
+  'game_versions',
   'games',
   'forms_exports',
   'assignment_attachments',

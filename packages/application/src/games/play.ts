@@ -19,7 +19,13 @@ import {
   type RoundScore,
   type RoundView,
 } from '@thp/domain';
-import type { GamePlayRepository, GameRepository, IdGenerator, SeedSource } from '@thp/ports';
+import type {
+  GamePlayRepository,
+  GameRepository,
+  GameVersionRepository,
+  IdGenerator,
+  SeedSource,
+} from '@thp/ports';
 import {
   mayOpen,
   openStudent,
@@ -29,6 +35,7 @@ import {
 } from '../assignments/student-portal.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { findOwnGame, type GameRef } from './game-access.ts';
+import { studentGame } from './game-versions.ts';
 
 /** A round to play: what the player sees, never the answers. */
 export interface GameRound {
@@ -183,6 +190,7 @@ export const clampDuration = (ms: number): number =>
 export interface StudentGameDeps extends LinkDeps {
   readonly games: GameRepository;
   readonly gameModes: GameModeRegistry;
+  readonly gameVersions: GameVersionRepository;
 }
 
 /** A game shared with the student's class (the pass's game, for a pass); else not found. */
@@ -197,7 +205,8 @@ export async function linkGame(
   const { student } = holder.value;
   const game = await deps.games.findById(student.schoolId, gameId);
   if (game?.classId !== student.classId) return fail('not_found');
-  return ok({ holder: holder.value, game });
+  // A student the teacher chose plays their adapted version's wording, with no label.
+  return ok({ holder: holder.value, game: await studentGame(deps, game, student.id) });
 }
 
 /** A fresh round for a student: play again is just another round, free. */

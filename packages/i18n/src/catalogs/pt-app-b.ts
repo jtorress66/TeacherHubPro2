@@ -1525,6 +1525,11 @@ export const ptAppB = {
     no_questions: 'Primeiro adicione perguntas, para que a IA tenha algo para ler.',
     assignment_changed: 'A tarefa mudou depois desta versão. Crie-a de novo.',
     adaptation_invalid: 'Mantenha cada pergunta e opção na mesma ordem e não nomeie nenhuma condição.',
+    game_changed: 'O jogo mudou depois de esta versão ser criada. Crie-a de novo.',
+    game_adaptation_invalid:
+      'Mantenha cada item e opção na mesma ordem, uma lacuna em cada frase, opções diferentes, e não nomeie nenhuma condição.',
+    game_not_adaptable: 'Os pares e os grupos mantêm a redação, então este jogo não tem versões.',
+    game_not_shared: 'Primeiro compartilhe este jogo com uma turma.',
     empty_group: 'Não há ninguém neste grupo agora, então não há para quem planejar.',
     over_budget:
       'O orçamento de IA do assistente de negócios deste mês acabou. Ele volta no próximo mês.',

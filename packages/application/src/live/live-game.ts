@@ -24,6 +24,7 @@ import type {
   Clock,
   GamePlayRepository,
   GameRepository,
+  GameVersionRepository,
   IdGenerator,
   LiveAnswerRepository,
   LivePlayerRepository,
@@ -31,6 +32,7 @@ import type {
   SeedSource,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { studentGame } from '../games/game-versions.ts';
 import {
   clampDuration,
   roundOf,
@@ -144,6 +146,7 @@ interface PlayDeps extends LiveDeps {
   readonly liveAnswers: LiveAnswerRepository;
   readonly games: GameRepository;
   readonly gameModes: GameModeRegistry;
+  readonly gameVersions: GameVersionRepository;
 }
 
 async function gameOf(deps: PlayDeps, session: LiveSession): Promise<Result<Game, UseCaseError>> {
@@ -250,7 +253,12 @@ async function selfPaced(deps: PlayDeps, actor: LiveActor) {
   if (!game.ok) return game;
   const player = await deps.livePlayers.findById(actor.schoolId, actor.playerId);
   if (player === null) return fail('unauthenticated');
-  return ok({ session: session.value, game: game.value, player });
+  // A student the teacher chose plays their adapted version's wording, with no label.
+  return ok({
+    session: session.value,
+    game: await studentGame(deps, game.value, player.studentId),
+    player,
+  });
 }
 
 /** A fresh round of the game for a self-paced player; play again is another round. */
@@ -320,7 +328,13 @@ async function endedLive(deps: PlayDeps, actor: LiveActor) {
   if (!session.ok) return session;
   if (session.value.kind !== 'live' || session.value.status !== 'ended') return outOfOrder();
   const game = await gameOf(deps, session.value);
-  return game.ok ? ok({ session: session.value, game: game.value }) : game;
+  if (!game.ok) return game;
+  const player = await deps.livePlayers.findById(actor.schoolId, actor.playerId);
+  if (player === null) return fail('unauthenticated');
+  return ok({
+    session: session.value,
+    game: await studentGame(deps, game.value, player.studentId),
+  });
 }
 
 /** After a live game: a calm round of only the items the player chose to practise. */

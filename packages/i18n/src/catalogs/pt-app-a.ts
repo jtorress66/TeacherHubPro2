@@ -1052,6 +1052,23 @@ export const ptAppA = {
     versionsChanged: 'A tarefa mudou depois deste rascunho. Crie-o de novo na página da tarefa.',
     versionsBack: 'Voltar à tarefa',
     versionsMarker: 'Versão adaptada',
+    gameVersionsIntro:
+      'Crie uma versão deste jogo para alunos que precisam de apoio em algumas áreas. A IA só reescreve a redação; os itens, as respostas e o lugar delas continuam iguais. Você revisa antes de qualquer aluno jogar. Cada aluno joga a sua versão sem nenhum rótulo: como tarefa de casa, na prática e no próprio dispositivo nos jogos ao vivo.',
+    gameVersionsKept:
+      'Os pares e os grupos mantêm a redação, então este jogo não tem versões. As versões funcionam com perguntas, verdadeiro ou falso, frases para completar e passos para ordenar.',
+    gameVersionsShareFirst:
+      'Primeiro compartilhe este jogo com uma turma, para poder escolher os alunos que vão jogar a versão.',
+    gameVersionsPaused:
+      'Em pausa: a redação do jogo mudou, então estes alunos jogam a original até você criá-la de novo.',
+    gameVersionsDraftNote:
+      'Nada é salvo até você aprovar. Edite qualquer linha (no máximo 300 caracteres). Os itens e as opções ficam na mesma ordem, então cada resposta continua no lugar e continua certa.',
+    gameVersionsItem: 'Item {number}',
+    gameVersionsChoice: 'Item {number}, opção {letter}',
+    gameVersionsBlankHint: 'Mantenha exatamente uma lacuna, escrita ___, em cada frase.',
+    gameVersionsWhoHint:
+      'Marcados a partir dos apoios de cada aluno. Mude a lista como precisar. Cada aluno tem no máximo uma versão de um jogo.',
+    gameVersionsChanged: 'O jogo mudou depois deste rascunho. Crie-o de novo na página do jogo.',
+    gameVersionsBack: 'Voltar ao jogo',
     support_easy_font: 'Letra fácil de ler',
     support_larger_text: 'Texto maior e espaçado',
     support_high_contrast: 'Alto contraste',
@@ -1341,6 +1358,7 @@ export const ptAppA = {
     action_ai_family_card_shared: 'Partilhou um cartão para as famílias da IA',
     action_ai_project_assigned: 'Atribuiu um projeto da IA',
     action_ai_assignment_version_approved: 'Aprovou uma versão adaptada',
+    action_ai_game_version_approved: 'Aprovou uma versão adaptada de um jogo',
     action_support_plan_outcome_recorded: 'registrou o resultado de um plano de apoio',
     action_student_supports_updated: 'atualizou os apoios de um aluno',
     action_resource_shared: 'compartilhou um trabalho na biblioteca',
@@ -1392,6 +1410,7 @@ export const ptAppA = {
     type_ai_family_card_shared: 'Cartões para as famílias da IA',
     type_ai_project_assigned: 'Projetos da IA',
     type_ai_assignment_version_approved: 'Versões adaptadas',
+    type_ai_game_version_approved: 'Versões adaptadas de jogos',
     fromDate: 'De',
     toDate: 'Até',
     teacher: 'Professor',

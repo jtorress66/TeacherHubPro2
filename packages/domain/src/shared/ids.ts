@@ -46,6 +46,7 @@ export type PilotId = Id<'Pilot'>;
 export type SharedResourceId = Id<'SharedResource'>;
 export type ImpactReportId = Id<'ImpactReport'>;
 export type AssignmentVersionId = Id<'AssignmentVersion'>;
+export type GameVersionId = Id<'GameVersion'>;
 export type ResourceReportId = Id<'ResourceReport'>;
 export type ReflectionId = Id<'Reflection'>;
 export type MaterialReviewId = Id<'MaterialReview'>;

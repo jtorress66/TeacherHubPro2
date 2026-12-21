@@ -31,7 +31,12 @@ describe('time saved', () => {
   });
 
   it('does not count adapted versions as time saved', () => {
-    expect(timeSaved([{ action: 'ai_assignment_version_approved', count: 3 }])).toEqual({
+    expect(
+      timeSaved([
+        { action: 'ai_assignment_version_approved', count: 3 },
+        { action: 'ai_game_version_approved', count: 2 },
+      ]),
+    ).toEqual({
       minutes: 0,
       items: [],
     });

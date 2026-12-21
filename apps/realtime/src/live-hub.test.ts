@@ -17,6 +17,7 @@ import {
   InMemoryGamePlayRepository,
   InMemoryGameRepository,
   InMemoryLiveAnswerRepository,
+  InMemoryGameVersionRepository,
   InMemoryLivePlayerRepository,
   InMemoryLiveSessionRepository,
 } from '@thp/testing';
@@ -77,6 +78,7 @@ async function setUp() {
     liveSessions: new InMemoryLiveSessionRepository(),
     livePlayers: new InMemoryLivePlayerRepository(),
     liveAnswers: new InMemoryLiveAnswerRepository(),
+    gameVersions: new InMemoryGameVersionRepository(),
     ticketSigner: new FakeTicketSigner(),
   };
   const game = aGame({ classId: 'class-1' as ClassId });

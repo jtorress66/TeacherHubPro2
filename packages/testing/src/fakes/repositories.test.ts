@@ -61,6 +61,7 @@ import {
 import { liveRepositoryContract } from '../contracts/live.contract.ts';
 import { supportPlanRepositoryContract } from '../contracts/support-plans.contract.ts';
 import { assignmentVersionRepositoryContract } from '../contracts/assignment-versions.contract.ts';
+import { gameVersionRepositoryContract } from '../contracts/game-versions.contract.ts';
 import { studentProfileRepositoryContract } from '../contracts/student-profiles.contract.ts';
 import { familyCardRepositoryContract } from '../contracts/family-cards.contract.ts';
 import { studyHelperContract } from '../contracts/study-helper.contract.ts';
@@ -108,6 +109,7 @@ import {
   InMemoryGameHomeworkRepository,
   InMemorySupportPlanRepository,
   InMemoryAssignmentVersionRepository,
+  InMemoryGameVersionRepository,
   InMemoryStudentProfileRepository,
   InMemoryFamilyCardRepository,
   InMemoryGamePlayRepository,
@@ -316,6 +318,7 @@ gamePlayRepositoryContract('InMemory', () => new InMemoryGamePlayRepository());
 gameHomeworkRepositoryContract('InMemory', () => new InMemoryGameHomeworkRepository());
 supportPlanRepositoryContract('InMemory', () => new InMemorySupportPlanRepository());
 assignmentVersionRepositoryContract('InMemory', () => new InMemoryAssignmentVersionRepository());
+gameVersionRepositoryContract('InMemory', () => new InMemoryGameVersionRepository());
 studentProfileRepositoryContract('InMemory', () => new InMemoryStudentProfileRepository());
 familyCardRepositoryContract('InMemory', () => new InMemoryFamilyCardRepository());
 studyHelperContract('InMemory', () => ({

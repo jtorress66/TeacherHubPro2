@@ -127,6 +127,8 @@ import type {
   AssignmentId,
   AssignmentVersion,
   AssignmentVersionId,
+  GameVersion,
+  GameVersionId,
   QuestionId,
   AttendanceSessionId,
   AttachmentId,
@@ -1053,6 +1055,20 @@ export const anAssignmentVersion = (
       },
     ],
   },
+  studentIds: ['student-1' as StudentId],
+  sourceKey: 'abc123',
+  approvedBy: teacherId,
+  approvedAt: new Date('2026-12-21T15:00:00Z'),
+  ...overrides,
+});
+
+/** An approved version of game-1, by teacher-1, for one student. */
+export const aGameVersion = (overrides: Partial<GameVersion> = {}): GameVersion => ({
+  id: 'game-version-1' as GameVersionId,
+  schoolId,
+  gameId: 'game-1' as GameId,
+  areas: ['reading'],
+  text: { items: [{ index: 0, text: 'Which **planet** is closest to the Sun?', options: [] }] },
   studentIds: ['student-1' as StudentId],
   sourceKey: 'abc123',
   approvedBy: teacherId,

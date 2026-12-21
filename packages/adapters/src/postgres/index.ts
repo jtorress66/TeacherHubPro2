@@ -63,6 +63,7 @@ import type {
   GameHomeworkRepository,
   SupportPlanRepository,
   AssignmentVersionRepository,
+  GameVersionRepository,
   StudentProfileRepository,
   FamilyCardRepository,
   StudyHelperSettingsRepository,
@@ -169,6 +170,7 @@ import { PostgresGameRepository } from './repositories/postgres-game-repository.
 import { PostgresGameHomeworkRepository } from './repositories/postgres-game-homework-repository.ts';
 import { PostgresSupportPlanRepository } from './repositories/postgres-support-plan-repository.ts';
 import { PostgresAssignmentVersionRepository } from './repositories/postgres-assignment-version-repository.ts';
+import { PostgresGameVersionRepository } from './repositories/postgres-game-version-repository.ts';
 import { PostgresStudentProfileRepository } from './repositories/postgres-student-profile-repository.ts';
 import { PostgresFamilyCardRepository } from './repositories/postgres-family-card-repository.ts';
 import {
@@ -363,6 +365,7 @@ export interface PostgresRepositories {
   readonly gameHomework: GameHomeworkRepository;
   readonly supportPlans: SupportPlanRepository;
   readonly assignmentVersions: AssignmentVersionRepository;
+  readonly gameVersions: GameVersionRepository;
   readonly studentProfiles: StudentProfileRepository;
   readonly familyCards: FamilyCardRepository;
   readonly studyHelperSettings: StudyHelperSettingsRepository;
@@ -484,6 +487,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     gameHomework: new PostgresGameHomeworkRepository(db),
     supportPlans: new PostgresSupportPlanRepository(db),
     assignmentVersions: new PostgresAssignmentVersionRepository(db),
+    gameVersions: new PostgresGameVersionRepository(db),
     studentProfiles: new PostgresStudentProfileRepository(db),
     familyCards: new PostgresFamilyCardRepository(db),
     studyHelperSettings: new PostgresStudyHelperSettings(db),

@@ -25,6 +25,7 @@ import {
   SnippetAgent,
   StandardsSuggester,
   AssignmentAdapter,
+  GameAdapter,
   SupportPlanWriter,
   FamilyCardWriter,
   StudyHelper,
@@ -261,6 +262,33 @@ describe('the local stand-in replies', () => {
     expect(content).toMatch(/^# /);
     expect(content).toContain('|---|');
     expect(content).toContain('___');
+  });
+
+  it('adapts a game’s wording, keeping every item, choice and blank in place', async () => {
+    const adapt = (kind: 'questions' | 'sentences', items: { text: string; options: string[] }[]) =>
+      new GameAdapter(local()).adapt({
+        title: 'Planets',
+        areas: ['reading'],
+        language: 'en',
+        text: { kind, items: items.map((item, index) => ({ index, ...item })) },
+      });
+    const quiz = unwrap(
+      await adapt('questions', [
+        { text: 'Which planet is closest to the Sun?', options: ['Mercury', 'Venus'] },
+        { text: 'x'.repeat(295), options: ['A', 'B'] },
+      ]),
+    );
+    expect(quiz.items[0]).toEqual({
+      index: 0,
+      text: 'Which planet is closest to the Sun? (read it twice)',
+      options: ['Mercury', 'Venus'],
+    });
+    // A line already near the limit is kept as it is.
+    expect(quiz.items[1]?.text).toBe('x'.repeat(295));
+    const sentences = unwrap(
+      await adapt('sentences', [{ text: 'The Sun is a ___.', options: [] }]),
+    );
+    expect(sentences.items[0]?.text).toBe('The Sun is a ___. (read it twice)');
   });
 
   it('adapts an assignment’s wording, keeping every question and choice in place', async () => {
