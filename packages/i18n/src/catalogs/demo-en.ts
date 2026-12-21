@@ -16,6 +16,23 @@ export const demoEn = {
     player: {
       label: 'Video: {title}',
       fallback: 'This browser can’t play the video.',
+      playVideo: 'Play the video',
+      play: 'Play',
+      pause: 'Pause',
+      mute: 'Mute',
+      unmute: 'Turn sound on',
+      captionsOn: 'Turn captions on',
+      captionsOff: 'Turn captions off',
+      speed: 'Speed: {rate}×',
+      pictureInPicture: 'Picture in picture',
+      fullscreen: 'Full screen',
+      exitFullscreen: 'Leave full screen',
+      position: 'Video position',
+      keys:
+        'Keys: Space plays or pauses, the arrows jump 5 seconds, M mutes, C captions, F full screen.',
+      chipLanguages: '{count} languages',
+      chipCaptions: 'Captions',
+      chipRealScreens: 'Real app screens',
     },
     madeUp:
       'All names, classes and grades in these screenshots are made up. The AI drafts were written by the app’s AI and are shown as it wrote them.',

@@ -16,6 +16,23 @@ export const demoDe: DemoMessages = {
     player: {
       label: 'Video: {title}',
       fallback: 'Dieser Browser kann das Video nicht abspielen.',
+      playVideo: 'Video abspielen',
+      play: 'Abspielen',
+      pause: 'Pause',
+      mute: 'Ton aus',
+      unmute: 'Ton an',
+      captionsOn: 'Untertitel an',
+      captionsOff: 'Untertitel aus',
+      speed: 'Tempo: {rate}×',
+      pictureInPicture: 'Bild im Bild',
+      fullscreen: 'Vollbild',
+      exitFullscreen: 'Vollbild verlassen',
+      position: 'Position im Video',
+      keys:
+        'Tasten: Leertaste spielt oder pausiert, die Pfeile springen 5 Sekunden, M Ton aus, C Untertitel, F Vollbild.',
+      chipLanguages: '{count} Sprachen',
+      chipCaptions: 'Untertitel',
+      chipRealScreens: 'Echte App-Ansichten',
     },
     madeUp:
       'Alle Namen, Klassen und Noten auf diesen Screenshots sind erfunden. Die KI-Entwürfe hat die KI der App geschrieben, und sie werden so gezeigt, wie sie entstanden sind.',

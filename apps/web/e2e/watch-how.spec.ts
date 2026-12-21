@@ -16,7 +16,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       `▶ ${t('nav.watchHow', { title: gradebook })}`,
     );
     // Closed until clicked, and nothing downloads until play is pressed.
-    const video = watch.getByLabel(t('demo.player.label', { title: gradebook }));
+    const video = watch
+      .getByRole('group', { name: t('demo.player.label', { title: gradebook }) })
+      .locator('video');
     await expect(video).toBeHidden();
     await watch.locator('summary').click();
     await expect(video).toBeVisible();

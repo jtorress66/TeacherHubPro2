@@ -1,5 +1,5 @@
 import { createTranslator, type Locale } from '@thp/i18n';
-import { demoVideo } from '../server/demo-videos.ts';
+import { demoVideo, publishedDemoVideos } from '../server/demo-videos.ts';
 import { overviewScript } from '../server/overview-script.ts';
 import { DemoVideoPlayer } from './demo-video.tsx';
 import { YouTubeChannelLink } from './social-links.tsx';
@@ -26,19 +26,30 @@ export function IntroVideo({ locale }: { readonly locale: Locale }) {
           search={{ title: t('demo.video.introTitle'), description: t('demo.metaDescription') }}
         />
       </div>
-      <p className="hint">{t('marketing.video.note')}</p>
-      <details className="m-video-script">
-        <summary>{t('marketing.video.scriptTitle')}</summary>
-        <p>{script.welcome}</p>
-        {script.chapters.map((chapter) => (
-          <p key={chapter.title}>
-            <strong>{chapter.title}</strong>
-            <br />
-            {chapter.text}
-          </p>
-        ))}
-        <p>{script.closing}</p>
-      </details>
+      <div className="vp-info">
+        <ul className="vp-chips" aria-label={t('demo.video.introTitle')}>
+          <li className="vp-chip vp-chip-brand">{t('demo.player.chipRealScreens')}</li>
+          <li className="vp-chip">
+            {t('demo.player.chipLanguages', {
+              count: Object.keys(publishedDemoVideos).length,
+            })}
+          </li>
+          <li className="vp-chip">{t('demo.player.chipCaptions')}</li>
+        </ul>
+        <p>{t('marketing.video.note')}</p>
+        <details className="m-video-script">
+          <summary>{t('marketing.video.scriptTitle')}</summary>
+          <p>{script.welcome}</p>
+          {script.chapters.map((chapter) => (
+            <p key={chapter.title}>
+              <strong>{chapter.title}</strong>
+              <br />
+              {chapter.text}
+            </p>
+          ))}
+          <p>{script.closing}</p>
+        </details>
+      </div>
       <YouTubeChannelLink t={t} />
     </section>
   );

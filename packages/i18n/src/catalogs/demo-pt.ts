@@ -16,6 +16,23 @@ export const demoPt: DemoMessages = {
     player: {
       label: 'Vídeo: {title}',
       fallback: 'Este navegador não consegue reproduzir o vídeo.',
+      playVideo: 'Reproduzir o vídeo',
+      play: 'Reproduzir',
+      pause: 'Pausar',
+      mute: 'Silenciar',
+      unmute: 'Ativar o som',
+      captionsOn: 'Ativar legendas',
+      captionsOff: 'Desativar legendas',
+      speed: 'Velocidade: {rate}×',
+      pictureInPicture: 'Picture-in-picture',
+      fullscreen: 'Tela cheia',
+      exitFullscreen: 'Sair da tela cheia',
+      position: 'Posição do vídeo',
+      keys:
+        'Teclas: Espaço reproduz ou pausa, as setas pulam 5 segundos, M silencia, C legendas, F tela cheia.',
+      chipLanguages: '{count} idiomas',
+      chipCaptions: 'Legendas',
+      chipRealScreens: 'Telas reais do app',
     },
     madeUp:
       'Todos os nomes, turmas e notas destas capturas são fictícios. Os rascunhos de IA foram escritos pela IA do aplicativo e aparecem exatamente como ela os escreveu.',

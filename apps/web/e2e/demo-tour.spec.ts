@@ -60,7 +60,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     }
     await expect(players).toHaveCount(tourChapters.length + 1);
     const label = t('demo.player.label', { title: t('demo.video.introTitle') });
-    const player = page.getByLabel(label);
+    const player = page.getByRole('group', { name: label }).locator('video');
     await expect(player).toHaveAttribute('poster', overview.poster);
     await expect(player).toHaveAttribute('preload', 'none');
     await expect(player.locator('source')).toHaveAttribute('src', overview.src);
@@ -71,7 +71,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(captions).not.toHaveAttribute('default');
     const live = page.getByRole('region', { name: t('demo.chapters.live.title') });
     await expect(
-      live.getByLabel(t('demo.player.label', { title: t('demo.chapters.live.title') })),
+      live.getByRole('group', {
+        name: t('demo.player.label', { title: t('demo.chapters.live.title') }),
+      }),
     ).toHaveCount(1);
   });
 
