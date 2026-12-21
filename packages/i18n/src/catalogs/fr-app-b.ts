@@ -1269,6 +1269,9 @@ export const frAppB = {
     topic: 'Sujet (facultatif)',
     topicHint: 'Laissez vide pour continuer là où en est chaque élève.',
     lessonCount: 'Leçons',
+    studentSupports: 'Intégrer les aides d’apprentissage de chaque élève',
+    studentSupportsHelp:
+      'Chaque parcours suit les domaines d’aide de cet élève (d’après ses aides). Seuls les domaines sont envoyés à l’IA, jamais un nom ni une étiquette.',
     language: 'Langue',
     draft: "Rédiger avec l'IA",
     drafting: 'Rédaction des parcours : {done} sur {total} prêts…',

@@ -10,6 +10,7 @@ const testCase: ProjectCase = {
     angle: 'our town after the storm',
     days: 3,
     language: 'en',
+    supports: [],
   },
   mentions: ['fraction'],
   angleWords: ['storm'],

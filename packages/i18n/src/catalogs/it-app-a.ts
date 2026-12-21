@@ -762,6 +762,8 @@ export const itAppA = {
     helperStatusOff: 'Disattivato per questa classe',
     helperEnable: 'Attiva l’aiuto allo studio per questa classe',
     helperDailyLimit: 'Domande per studente al giorno',
+    helperSupportsNote:
+      'Per uno studente con supporti all’apprendimento, l’assistente spiega come richiedono le sue aree di supporto (per esempio, un piccolo passo alla volta). Continua a non dare mai la risposta, e solo le aree arrivano all’IA.',
     helperDailyLimitHint: 'Da 1 a {max}. Un nuovo giorno inizia a mezzanotte nel suo fuso orario.',
     helperSave: 'Salva impostazioni',
     helperSaved: 'Impostazioni salvate.',

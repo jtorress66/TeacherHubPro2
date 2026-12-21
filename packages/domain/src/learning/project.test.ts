@@ -54,7 +54,7 @@ describe('a real-world project', () => {
   it('asks for one to three standards, a short angle and three to ten days', () => {
     expect(checkProjectRequest({ standards: [' 3.NF.A.1 ', ''], angle: '  ', days: 5 })).toEqual({
       ok: true,
-      value: { standards: ['3.NF.A.1'], angle: null, days: 5 },
+      value: { standards: ['3.NF.A.1'], angle: null, days: 5, supports: [] },
     });
     expect(checkProjectRequest({ standards: [], angle: '', days: 5 })).toMatchObject({
       ok: false,
@@ -70,6 +70,12 @@ describe('a real-world project', () => {
     expect(
       checkProjectRequest({ standards: ['A'], angle: 'x'.repeat(301), days: 4 }),
     ).toMatchObject({ ok: false, error: { field: 'angle', code: 'too_long' } });
+    expect(
+      checkProjectRequest({ standards: ['A'], angle: '', days: 4, supports: ['math', 'reading'] }),
+    ).toMatchObject({ ok: true, value: { supports: ['reading', 'math'] } });
+    expect(
+      checkProjectRequest({ standards: ['A'], angle: '', days: 4, supports: ['adhd'] }),
+    ).toMatchObject({ ok: false, error: { field: 'supports', code: 'not_allowed' } });
   });
 
   it('keeps filled steps, materials and parts, and refuses a rubric without four levels', () => {

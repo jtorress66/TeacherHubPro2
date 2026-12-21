@@ -16,6 +16,7 @@ import { Hidden, Select, type Option } from './form-fields.tsx';
 import { prefill } from '../server/form-values.ts';
 import { readySkillPaths, startsTicked } from '../server/skill-path-rows.ts';
 import { focusTone } from './learning/path-focus.tsx';
+import { StudentSupportsSwitch } from './support-areas-switch.tsx';
 
 const initial: LearningFormState = {};
 const option = (id: string, name: string): Option => ({ id, name });
@@ -49,6 +50,8 @@ export function SkillPathsPanel(props: {
   readonly subject: string | null;
   readonly grade: string | null;
   readonly rows: readonly SkillPathPanelRow[];
+  /** Learning differences preview: build in each student's own support areas. */
+  readonly learningSupports?: boolean;
 }) {
   const { locale, rows } = props;
   const t = createTranslator(locale);
@@ -169,6 +172,12 @@ export function SkillPathsPanel(props: {
               defaultValue={sent.text('language', locale)}
             />
           </div>
+          {props.learningSupports === true ? (
+            <StudentSupportsSwitch
+              locale={locale}
+              defaultChecked={sent.key === '' || sent.checked('studentSupports')}
+            />
+          ) : null}
           <p className="hint ai-hint">{t('skills.pathsAi')}</p>
           <div className="sticky-actions skill-paths-actions">
             <span className="muted" aria-live="polite">

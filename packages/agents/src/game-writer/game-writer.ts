@@ -13,6 +13,7 @@ import { parseJsonObject } from '../drafting/json-reply.ts';
 import { languageNames } from '../drafting/language.ts';
 import { ruleBroken } from '../drafting/rule-broken.ts';
 import { subjectNames } from '../drafting/subject-names.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 import { gameFormats, wordingFor } from './game-formats.ts';
 
 const maxTokens = 6000;
@@ -44,6 +45,7 @@ function prompt(request: GameRequest): string {
     `Use ${wordingFor(request.grade)}.`,
     `Write everything in ${languageNames[request.language]}.`,
     ...(request.avoid.length > 0 ? [`Do not repeat these items: ${request.avoid.join('; ')}`] : []),
+    ...[supportGuidance(request.supports)].filter((text) => text !== null),
     `Reply with JSON in this shape:\n${format.shape}`,
   ].join('\n\n');
 }

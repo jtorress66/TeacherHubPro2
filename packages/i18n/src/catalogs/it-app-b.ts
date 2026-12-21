@@ -1256,6 +1256,9 @@ export const itAppB = {
     topic: 'Argomento (facoltativo)',
     topicHint: 'Lo lasci vuoto per proseguire dal punto in cui si trova ogni studente.',
     lessonCount: 'Lezioni',
+    studentSupports: 'Includere i supporti all’apprendimento di ogni studente',
+    studentSupportsHelp:
+      'Ogni percorso segue le aree di supporto di quello studente (dai suoi supporti). Solo le aree arrivano all’IA, mai un nome o un’etichetta.',
     language: 'Lingua',
     draft: "Crea la bozza con l'IA",
     drafting: 'Scrittura dei percorsi: {done} di {total} pronti…',

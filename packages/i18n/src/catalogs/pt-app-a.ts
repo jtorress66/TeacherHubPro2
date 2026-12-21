@@ -760,6 +760,8 @@ export const ptAppA = {
     helperStatusOff: 'Desativado para esta turma',
     helperEnable: 'Ativar o ajudante de estudo para esta turma',
     helperDailyLimit: 'Perguntas por aluno por dia',
+    helperSupportsNote:
+      'Para um aluno com apoios de aprendizagem, o ajudante explica como pedem as áreas de apoio dele (por exemplo, um pequeno passo de cada vez). Continua sem nunca dar a resposta, e só as áreas chegam à IA.',
     helperDailyLimitHint: 'De 1 a {max}. Um novo dia começa à meia-noite no seu fuso horário.',
     helperSave: 'Salvar configurações',
     helperSaved: 'Configurações salvas.',

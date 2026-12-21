@@ -21,7 +21,7 @@ type Props = LocaleParams & {
 export default async function GamesPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const games = await app.listGames.execute({ actor: user });
   const classes = await app.listClasses.execute({ actor: user });
@@ -63,7 +63,7 @@ export default async function GamesPage(props: Props) {
           {t('games.prefilled')}
         </p>
       )}
-      <GameDraftForm locale={locale} {...start} />
+      <GameDraftForm locale={locale} {...start} learningSupports={school.preview} />
     </section>
   );
 }

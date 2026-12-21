@@ -10,6 +10,7 @@ import {
 import { Field, FormAlert, Submit } from '../forms.tsx';
 import { EslSwitch, Hidden, Select, type Option } from '../form-fields.tsx';
 import { prefill } from '../../server/form-values.ts';
+import { StudentSupportsSwitch } from '../support-areas-switch.tsx';
 
 const initial: LearningFormState = {};
 const option = (id: string, name: string): Option => ({ id, name });
@@ -20,6 +21,8 @@ export function DraftPathForm(props: {
   readonly classId: string;
   readonly students: readonly Option[];
   readonly grade: string | null;
+  /** Learning differences preview: build in each student's own support areas. */
+  readonly learningSupports?: boolean;
 }) {
   const t = createTranslator(props.locale);
   const [state, action] = useActionState(requestLearningPathsAction, initial);
@@ -93,6 +96,12 @@ export function DraftPathForm(props: {
         help={t('esl.learningHelp')}
         defaultChecked={sent.checked('esl')}
       />
+      {props.learningSupports === true ? (
+        <StudentSupportsSwitch
+          locale={props.locale}
+          defaultChecked={sent.key === '' || sent.checked('studentSupports')}
+        />
+      ) : null}
       <Submit label={t('learning.draft')} />
     </form>
   );

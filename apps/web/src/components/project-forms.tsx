@@ -14,6 +14,7 @@ import { ContentLanguage } from './content-language.tsx';
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { ErrorText, Hidden, Select, TextArea, type Option } from './form-fields.tsx';
 import { prefill } from '../server/form-values.ts';
+import { SupportAreasSwitch } from './support-areas-switch.tsx';
 import { projectLevels } from './project-view.tsx';
 
 const initial: ProjectFormState = {};
@@ -29,6 +30,8 @@ export function NewProjectForm(props: {
   readonly locale: Locale;
   readonly classId: string;
   readonly suggestions: readonly StandardInfo[];
+  /** Learning differences preview: the learning-support switches. */
+  readonly learningSupports?: boolean;
 }) {
   const { locale } = props;
   const t = createTranslator(locale);
@@ -97,6 +100,9 @@ export function NewProjectForm(props: {
         defaultValue={sent.text('days', '5')}
         error={errors.days}
       />
+      {props.learningSupports === true ? (
+        <SupportAreasSwitch locale={locale} chosen={sent.all('supports', [])} />
+      ) : null}
       <p className="hint ai-hint">{t('skills.projectPrivacy')}</p>
       <div>
         <Submit label={t('skills.projectDraft')} />

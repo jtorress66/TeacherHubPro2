@@ -23,6 +23,7 @@ import {
   type User,
 } from '@thp/domain';
 import type {
+  StudentProfileRepository,
   ClassRepository,
   Clock,
   IdGenerator,
@@ -42,6 +43,7 @@ import { fail, type UseCaseError } from '../errors.ts';
 import { recordApproval, type ApprovalLogDeps } from '../security/approvals.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
 import { byName } from '../students/roster-order.ts';
+import { supportAreasOf } from './student-support-areas.ts';
 
 export const learningPathJobKind = 'learning.generate';
 
@@ -104,6 +106,8 @@ export interface LearningPathInput {
   readonly lessonCount?: number;
   readonly topic?: string | null;
   readonly esl?: boolean;
+  /** Build in each student's own learning-support areas (only the areas reach the AI). */
+  readonly studentSupports?: boolean;
 }
 
 /**
@@ -116,6 +120,7 @@ export class RequestLearningPath {
     private readonly deps: PathDeps &
       ConsentGateDeps & {
         readonly students: StudentRepository;
+        readonly studentProfiles: StudentProfileRepository;
         readonly jobs: JobQueue;
         readonly subscriptions: SubscriptionRepository;
         readonly schools: SchoolRepository;
@@ -149,6 +154,12 @@ export class RequestLearningPath {
     const gate = await consentGate(this.deps, actor.schoolId);
     const students = asked.filter((student) => gate.aiAllowedFor(student));
     if (students.length === 0) return fail('no_ai_permission');
+    const areasOf = await supportAreasOf(
+      this.deps,
+      actor.schoolId,
+      students.map((student) => student.id),
+      input.studentSupports === true,
+    );
     const jobs: Job[] = [];
     for (const student of students) {
       const { paths, attempts } = await historyOf(this.deps, actor, student.id, input.subject);
@@ -159,6 +170,7 @@ export class RequestLearningPath {
         level: startingLevel(paths, attempts),
         review: focus.review,
         mastered: focus.mastered,
+        supports: areasOf(student.id),
       });
       if (!request.ok) return request;
       const payload: LearningPathPayload = {

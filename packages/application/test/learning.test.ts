@@ -35,7 +35,13 @@ async function setUp(world: World) {
   const tokenOf = (studentId: string) =>
     links.find((row) => row.student.id === studentId)?.token ?? '';
   const request = (
-    input: { studentId?: StudentId; subject?: string; topic?: string; esl?: boolean } = {},
+    input: {
+      studentId?: StudentId;
+      subject?: string;
+      topic?: string;
+      esl?: boolean;
+      studentSupports?: boolean;
+    } = {},
   ) =>
     new RequestLearningPath(world).execute({
       actor: setup.actor,
@@ -46,6 +52,7 @@ async function setUp(world: World) {
       ...(input.studentId === undefined ? {} : { studentId: input.studentId }),
       ...(input.topic === undefined ? {} : { topic: input.topic }),
       ...(input.esl === undefined ? {} : { esl: input.esl }),
+      ...(input.studentSupports === undefined ? {} : { studentSupports: input.studentSupports }),
     });
   /** Runs a draft job, as the worker does, and returns the saved path. */
   const run = async (job: Job): Promise<LearningPath> => {
@@ -85,6 +92,38 @@ describe('RequestLearningPath', () => {
     if (job === undefined) throw new Error('no job');
     await s.run(job);
     expect(world.pathWriter.requests[0]).toMatchObject({ esl: true });
+  });
+
+  it('builds in each student’s own support areas when the teacher keeps that on, never the supports', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    await world.studentProfiles.save({
+      id: s.ana.id,
+      schoolId: s.actor.schoolId,
+      supports: ['calculator', 'easy_font', 'seating'],
+      interests: [],
+      updatedAt: null,
+    });
+    const supportsOf = (jobs: readonly Job[]) =>
+      jobs.map((job) => {
+        const payload = job.payload as {
+          studentId: StudentId;
+          request: { supports: readonly string[] };
+        };
+        return [payload.studentId, payload.request.supports] as const;
+      });
+
+    const on = valueOf(await s.request({ studentSupports: true }));
+    expect(Object.fromEntries(supportsOf(on))).toMatchObject({
+      [s.ana.id]: ['reading', 'math'],
+      [s.ben.id]: [],
+    });
+    const off = valueOf(await s.request({ studentSupports: false }));
+    expect(supportsOf(off).every(([, supports]) => supports.length === 0)).toBe(true);
+    const [job] = valueOf(await s.request({ studentId: s.ana.id, studentSupports: true }));
+    if (job === undefined) throw new Error('no job');
+    await s.run(job);
+    expect(JSON.stringify(world.pathWriter.requests)).not.toContain('calculator');
   });
 
   it('sends the writer no student data: subject, grade, level and focus only', async () => {

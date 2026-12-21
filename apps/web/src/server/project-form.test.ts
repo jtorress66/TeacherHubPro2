@@ -23,6 +23,14 @@ describe('project forms', () => {
       angle: 'the school garden',
       days: 4,
     });
+    const supported = projectRequestForm(
+      form([
+        ['standards', '3.NF.A.1'],
+        ['days', '4'],
+        ['supports', 'writing'],
+      ]),
+    );
+    expect(supported.supports).toEqual(['writing']);
     expect(projectRequestForm(form([['days', '']]))).toEqual({
       standards: [],
       angle: '',

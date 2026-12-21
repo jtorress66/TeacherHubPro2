@@ -8,6 +8,7 @@ const request: ExplanationRequest = {
     { index: 0, question: 'Largest planet?', options: ['Mars', 'Jupiter'], answer: 'Jupiter' },
     { index: 1, question: 'The Moon is a planet', answer: 'false' },
   ],
+  supports: [],
 };
 
 describe('scoreExplanations', () => {

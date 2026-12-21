@@ -1,4 +1,5 @@
 import { projectLimits, type GradeCategoryId, type ProjectContent } from '@thp/domain';
+import { supportsField } from './support-areas.ts';
 
 const text = (data: FormData, key: string): string => {
   const value = data.get(key);
@@ -26,6 +27,7 @@ export const projectRequestForm = (data: FormData) => ({
   ],
   angle: text(data, 'angle'),
   days: numberOf(data, 'days'),
+  ...supportsField(data),
 });
 
 /**

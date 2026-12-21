@@ -16,6 +16,7 @@ import {
   parseGameForm,
   parseGradingForm,
 } from '../../server/game-forms.ts';
+import { supportsField } from '../../server/support-areas.ts';
 import {
   practiceOf,
   roundFinishInput,
@@ -149,7 +150,11 @@ export async function requestGameExplanationsAction(
   const locale = localeOf(data);
   const { user } = await requireUser(locale);
   const gameId = gameIdOf(data);
-  const job = await getAppContainer().requestGameExplanations.execute({ actor: user, gameId });
+  const job = await getAppContainer().requestGameExplanations.execute({
+    actor: user,
+    gameId,
+    ...supportsField(data),
+  });
   if (!job.ok) return rejectedForm(job.error, locale, data);
   redirect(`${gamesPath(locale)}/${gameId}/explanations/${job.value.id}`);
 }

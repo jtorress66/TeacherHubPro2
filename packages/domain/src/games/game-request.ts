@@ -10,6 +10,7 @@ import {
 } from '../shared/validation.ts';
 import { draftDifficulties, type DraftDifficulty } from '../lesson-plans/plan-draft.ts';
 import { findStandard, isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
+import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { isContentKind, maxItemTextLength, minItemsFor, type ContentKind } from './content.ts';
 import { wordSearchLimits } from './modes/word-search.ts';
 
@@ -27,6 +28,8 @@ export interface GameRequest {
   /** An official Common Core code to aim at, or none. */
   readonly standard: string | null;
   readonly difficulty: DraftDifficulty;
+  /** Learning-support areas built into the game for everyone (needs, never conditions). */
+  readonly supports: readonly MaterialSupportArea[];
 }
 
 export interface GameRequestInput {
@@ -39,6 +42,7 @@ export interface GameRequestInput {
   readonly avoid?: readonly string[];
   readonly standard?: string | null;
   readonly difficulty?: string;
+  readonly supports?: readonly string[];
 }
 
 export interface CountRange {
@@ -90,6 +94,8 @@ export function createGameRequest(input: GameRequestInput): Result<GameRequest, 
     .map((item) => item.trim().slice(0, maxItemTextLength))
     .filter((item) => item !== '')
     .slice(0, maxAvoid);
+  const supports = parseMaterialSupports('supports', input.supports);
+  if (!supports.ok) return supports;
   return ok({
     kind: input.kind,
     subject: input.subject,
@@ -100,5 +106,6 @@ export function createGameRequest(input: GameRequestInput): Result<GameRequest, 
     avoid,
     standard: standard === '' ? null : standard,
     difficulty,
+    supports: supports.value,
   });
 }

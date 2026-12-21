@@ -1255,6 +1255,9 @@ export const ptAppB = {
     topic: 'Tema (opcional)',
     topicHint: 'Deixe em branco para continuar de onde cada aluno está.',
     lessonCount: 'Lições',
+    studentSupports: 'Incluir os apoios de aprendizagem de cada aluno',
+    studentSupportsHelp:
+      'Cada trilha segue as áreas de apoio desse aluno (conforme os apoios dele). Só as áreas chegam à IA, nunca um nome ou um rótulo.',
     language: 'Idioma',
     draft: 'Criar com IA',
     drafting: 'Escrevendo trilhas: {done} de {total} prontas…',

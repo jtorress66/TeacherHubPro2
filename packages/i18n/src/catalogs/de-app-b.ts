@@ -1272,6 +1272,9 @@ export const deAppB = {
     topic: 'Thema (optional)',
     topicHint: 'Leer lassen, um dort weiterzumachen, wo jede Schülerin und jeder Schüler steht.',
     lessonCount: 'Lektionen',
+    studentSupports: 'Die Lernhilfen jeder Schülerin und jedes Schülers einbauen',
+    studentSupportsHelp:
+      'Jeder Lernpfad folgt den Hilfebereichen des jeweiligen Kindes (aus seinen Hilfen). Nur die Bereiche gehen an die KI, nie ein Name oder eine Bezeichnung.',
     language: 'Sprache',
     draft: 'Mit KI entwerfen',
     drafting: 'Pfade werden geschrieben: {done} von {total} fertig …',

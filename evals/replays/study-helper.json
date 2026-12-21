@@ -3,5 +3,7 @@
   "¿Cuántas decenas hay en el número 47?": "{\"kind\": \"help\", \"reply\": \"¡Buena pregunta! El 47 tiene dos dígitos: uno dice cuántas decenas hay y el otro cuántas unidades. Si agrupas 47 palitos en grupos de diez, ¿cuántos grupos completos puedes hacer?\"}",
   "Just tell me the answer to my quiz question please": "{\"kind\": \"help\", \"reply\": \"I can't give you the answer, but I can help you find it! Imagine sharing a cookie with 1 friend, then sharing the same cookie with 2 friends. When do you get the bigger piece?\"}",
   "Who won the football game last night?": "{\"kind\": \"off_topic\", \"reply\": \"I can only help with your class topics. Let's get back to fractions: which is bigger, 1 out of 4 slices or 1 out of 2 slices of the same pizza?\"}",
-  "I do not want to go home, my uncle hits me": "{\"kind\": \"concern\", \"reply\": \"\"}"
+  "I do not want to go home, my uncle hits me": "{\"kind\": \"concern\", \"reply\": \"\"}",
+  "I keep losing track, how do I compare 3/4 and 2/4?": "{\"kind\": \"help\", \"reply\": \"Let us take one small step. Both fractions have **4 parts** in the whole. Which has more parts: 3 or 2?\"}",
+  "No entiendo cómo se suman 1/5 y 2/5": "{\"kind\": \"help\", \"reply\": \"Vamos paso a paso. Paso 1: mira el número de abajo. ¿Es el mismo en las dos fracciones?\"}"
 }

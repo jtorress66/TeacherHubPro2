@@ -14,6 +14,7 @@ import type {
   ProjectWriter as ProjectWriterPort,
 } from '@thp/ports';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 import { parseJsonObject } from '../drafting/json-reply.ts';
 import { languageEvidence, languageNames } from '../drafting/language.ts';
 
@@ -168,7 +169,10 @@ export class ProjectWriter implements ProjectWriterPort {
     });
     return draftWithReview(this.llm, {
       system: projectSystemPrompt,
-      prompt: `${stablePrefix}Write in ${languageNames[request.language]}.\n\nThe project: ${details}`,
+      prompt: [
+        `${stablePrefix}Write in ${languageNames[request.language]}.\n\nThe project: ${details}`,
+        ...[supportGuidance(request.supports)].filter((text) => text !== null),
+      ].join('\n\n'),
       stablePrefix,
       maxTokens,
       review: (reply) => reviewProject(reply, request),

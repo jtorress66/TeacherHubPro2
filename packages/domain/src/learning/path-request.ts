@@ -9,6 +9,7 @@ import {
   type ValidationError,
 } from '../shared/validation.ts';
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
+import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { isPathFocus, maxPathStandards, type PathFocus, type PathStandard } from './skill-path.ts';
 
 /** 1 rebuilds foundations, 3 is on grade level, 5 stretches past it. */
@@ -36,6 +37,8 @@ export interface PathRequest {
   readonly mastered: readonly string[];
   /** Written for English learners (WIDA levels, vocabulary, sentence frames). */
   readonly esl: boolean;
+  /** Learning-support areas the path is also written for: needs, never conditions or names. */
+  readonly supports: readonly MaterialSupportArea[];
   /** For a path suggested from skill levels: reteach, practice or stretch; otherwise null. */
   readonly focus: PathFocus | null;
   /** The standards a skill path covers (codes and official descriptions), at most 3. */
@@ -52,6 +55,7 @@ export interface PathRequestInput {
   readonly review?: readonly string[];
   readonly mastered?: readonly string[];
   readonly esl?: boolean;
+  readonly supports?: readonly string[];
   readonly focus?: string | null;
   readonly standards?: readonly PathStandard[];
 }
@@ -93,6 +97,8 @@ export function createPathRequest(input: PathRequestInput): Result<PathRequest, 
   if (!topic.ok) return topic;
   const kind = input.focus ?? null;
   if (kind !== null && !isPathFocus(kind)) return invalid('focus', 'invalid_format');
+  const supports = parseMaterialSupports('supports', input.supports);
+  if (!supports.ok) return supports;
   return ok({
     subject: input.subject,
     grade: input.grade,
@@ -103,6 +109,7 @@ export function createPathRequest(input: PathRequestInput): Result<PathRequest, 
     review: focus(input.review),
     mastered: focus(input.mastered),
     esl: input.esl === true,
+    supports: supports.value,
     focus: kind,
     standards: pathStandards(input.standards),
   });

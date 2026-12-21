@@ -114,6 +114,7 @@ export function HelperSettingsForm(props: {
         defaultValue={sent.text('dailyLimit', String(props.dailyLimit))}
         error={errors.dailyLimit}
       />
+      <p className="hint">{t('skills.helperSupportsNote')}</p>
       <div>
         <Submit label={t('skills.helperSave')} />
       </div>

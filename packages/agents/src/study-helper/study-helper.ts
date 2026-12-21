@@ -10,6 +10,7 @@ import type {
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { parseJsonObject, text } from '../drafting/json-reply.ts';
 import { languageEvidence, languageNames } from '../drafting/language.ts';
+import { helperSupportGuidance } from '../drafting/supports.ts';
 
 /** Room for Haiku's thinking and a short reply. */
 const maxTokens = 2000;
@@ -82,7 +83,13 @@ export class StudyHelper implements StudyHelperWriter {
     const chat = JSON.stringify(request.history);
     return draftWithReview(this.llm, {
       system: studyHelperSystemPrompt,
-      prompt: `${stablePrefix}Reply in ${languageNames[request.language]}.\n\nThe class: ${lesson}\n\nThe conversation so far: ${chat}\n\nThe student's message: ${JSON.stringify(request.message)}`,
+      prompt: [
+        `${stablePrefix}Reply in ${languageNames[request.language]}.`,
+        ...[helperSupportGuidance(request.supports)].filter((text) => text !== null),
+        `The class: ${lesson}`,
+        `The conversation so far: ${chat}`,
+        `The student's message: ${JSON.stringify(request.message)}`,
+      ].join('\n\n'),
       stablePrefix,
       maxTokens,
       review: (reply) => reviewHelperReply(reply, request),

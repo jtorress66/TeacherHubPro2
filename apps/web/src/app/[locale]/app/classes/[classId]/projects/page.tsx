@@ -96,7 +96,12 @@ export default async function ClassProjectsPage(props: Props) {
             }}
           />
         ) : (
-          <NewProjectForm locale={locale} classId={cls.id} suggestions={suggestions} />
+          <NewProjectForm
+            locale={locale}
+            classId={cls.id}
+            suggestions={suggestions}
+            learningSupports
+          />
         )}
         <section className="stack" aria-labelledby="project-list-heading">
           <h2 id="project-list-heading">{t('skills.projectList')}</h2>

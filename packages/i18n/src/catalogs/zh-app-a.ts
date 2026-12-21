@@ -743,6 +743,8 @@ export const zhAppA = {
     helperStatusOff: '本班已关闭',
     helperEnable: '为本班开启学习助手',
     helperDailyLimit: '每位学生每天的提问次数',
+    helperSupportsNote:
+      '对于有学习支持的学生，助手会按照其支持领域的需要来讲解（例如一次只讲一小步）。它仍然绝不直接给出答案，只有支持领域会发送给 AI。',
     helperDailyLimitHint: '1 到 {max}。新的一天从您所在时区的午夜开始。',
     helperSave: '保存设置',
     helperSaved: '设置已保存。',

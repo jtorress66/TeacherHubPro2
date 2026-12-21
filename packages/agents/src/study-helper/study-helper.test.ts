@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { StudyHelperRequest } from '@thp/ports';
 import { FakeLlmClient, unwrap } from '@thp/testing';
+import { helperSupportGuidance } from '../drafting/supports.ts';
 import { reviewHelperReply, StudyHelper, studyHelperSystemPrompt } from './study-helper.ts';
 
 const topic = {
@@ -20,6 +21,7 @@ const request: StudyHelperRequest = {
     { from: 'helper', text: 'A fraction names equal parts of a whole. What is half of 8?' },
   ],
   message: 'How do I know 1/2 is more than 1/3?',
+  supports: [],
 };
 
 const help = {
@@ -54,6 +56,16 @@ describe('StudyHelper', () => {
     expect(prompt.endsWith(`The student's message: ${JSON.stringify(request.message)}`)).toBe(true);
     expect(prompt.startsWith(message?.stablePrefix ?? 'x')).toBe(true);
     expect(message?.stablePrefix).not.toContain(request.message);
+  });
+
+  it('explains in the way the student’s support areas call for, only when there are some', async () => {
+    const llm = new FakeLlmClient().replyWith(JSON.stringify(help)).replyWith(JSON.stringify(help));
+    await new StudyHelper(llm).reply(request);
+    await new StudyHelper(llm).reply({ ...request, supports: ['math'] });
+    const [plain, supported] = llm.requests.map((r) => r.messages[0]);
+    expect(plain?.content).not.toContain('How to explain');
+    expect(supported?.content).toContain(helperSupportGuidance(['math']));
+    expect(supported?.stablePrefix).not.toContain('How to explain');
   });
 
   it('tells the model it guides children, stays on the class’s topics and flags concerns', () => {

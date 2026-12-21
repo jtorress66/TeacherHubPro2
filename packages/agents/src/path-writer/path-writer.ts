@@ -14,6 +14,7 @@ import type { DraftError, LlmClient, LlmResponse, PathWriter as PathWriterPort }
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { objects, parseJsonObject, text, texts, type Json } from '../drafting/json-reply.ts';
 import { eslGuidance } from '../drafting/esl.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 import { languageNames } from '../drafting/language.ts';
 import { ruleBroken } from '../drafting/rule-broken.ts';
 import { subjectNames } from '../drafting/subject-names.ts';
@@ -89,6 +90,9 @@ function prompt(request: PathRequest): string {
     `Use ${wordingFor(request.grade)}.`,
     `Write everything in ${languageNames[request.language]}.`,
     ...(request.esl ? [`\n${eslGuidance}`] : []),
+    ...[supportGuidance(request.supports)]
+      .filter((text) => text !== null)
+      .map((text) => `\n${text}`),
   ].join('\n');
 }
 

@@ -74,6 +74,25 @@ export const pathCases: readonly PathRequestInput[] = [
     mastered: ['Was ist eine Zelle'],
   },
   { subject: 'math', grade: '3', language: 'zh', level: 3, lessonCount: 3, topic: '乘法的意义' },
+  // Learning differences, part 3A: each student's own support areas built into the path.
+  {
+    subject: 'math',
+    grade: '3',
+    language: 'en',
+    level: 3,
+    lessonCount: 3,
+    topic: 'Rounding to the nearest ten',
+    supports: ['reading', 'attention'],
+  },
+  {
+    subject: 'math',
+    grade: '4',
+    language: 'es',
+    level: 2,
+    lessonCount: 3,
+    topic: 'Las fracciones equivalentes',
+    supports: ['math', 'memory'],
+  },
   skillCase({ subject: 'math', grade: '4', language: 'es', level: 2, focus: 'reteach' }, [
     'CCSS.Math.Content.4.NF.A.1',
     'CCSS.Math.Content.4.NF.A.2',

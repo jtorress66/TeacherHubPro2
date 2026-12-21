@@ -39,6 +39,7 @@ describe('FakeExplanationWriter', () => {
       { index: 0, question: 'Largest planet?', answer: 'Jupiter' },
       { index: 2, question: 'The Moon is a planet', answer: 'false' },
     ],
+    supports: [],
   };
 
   it('explains each item in order and records the request', async () => {

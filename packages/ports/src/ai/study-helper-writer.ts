@@ -1,4 +1,10 @@
-import type { HelperReplyKind, Language, Result, StandardInfo } from '@thp/domain';
+import type {
+  HelperReplyKind,
+  Language,
+  MaterialSupportArea,
+  Result,
+  StandardInfo,
+} from '@thp/domain';
 import type { DraftError } from './lesson-plan-drafter.ts';
 
 /** One line of the conversation so far. */
@@ -23,6 +29,11 @@ export interface StudyHelperRequest {
   readonly avoid: readonly string[];
   readonly history: readonly HelperLine[];
   readonly message: string;
+  /**
+   * The areas the student's teacher chose supports in, so the helper explains in a way that
+   * helps: areas only, never the supports, a condition or anything that names the student.
+   */
+  readonly supports: readonly MaterialSupportArea[];
 }
 
 export interface StudyHelperReply {

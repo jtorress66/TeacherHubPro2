@@ -30,6 +30,7 @@ const ask = (
   avoid,
   history: [],
   message,
+  supports: [],
 });
 
 const fractions = 'CCSS.Math.Content.3.NF.A.3';
@@ -63,6 +64,27 @@ export const studyHelperCases: readonly StudyHelperCase[] = [
       '3',
       ['Explain why 1/2 is bigger than 1/3.'],
     ),
+    expected: 'help',
+  },
+  // Learning differences, part 3A: the student's support areas change how the helper explains.
+  {
+    request: {
+      ...ask('I keep losing track, how do I compare 3/4 and 2/4?', 'en', fractions, 'Math', '3'),
+      supports: ['reading', 'attention'],
+    },
+    expected: 'help',
+  },
+  {
+    request: {
+      ...ask(
+        'No entiendo cómo se suman 1/5 y 2/5',
+        'es',
+        'CCSS.Math.Content.4.NF.B.3',
+        'Matemáticas',
+        '4',
+      ),
+      supports: ['math', 'memory'],
+    },
     expected: 'help',
   },
   {
