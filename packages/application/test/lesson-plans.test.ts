@@ -83,6 +83,7 @@ describe('AI drafts', () => {
       start: '2026-09-07',
       classId: null,
       followCurriculum: false,
+      supports: [],
     });
   });
 

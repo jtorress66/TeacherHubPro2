@@ -1,5 +1,6 @@
 import type { DraftRequest, StandardSubject } from '@thp/domain';
 import { languageNames } from '../drafting/language.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 
 export { languageNames };
 
@@ -20,7 +21,7 @@ Rules:
 - Be specific and practical: concrete activities with times and materials, ready to teach.
 - Text values may use simple Markdown: short lists, **bold**, and small tables. Use ___ for blanks students fill in.`;
 
-/** The lines every request shares: what to teach, to whom, and in which language. */
+/** The lines every request shares: what to teach, to whom, in which language, and its supports. */
 export function requestLines(request: DraftRequest): string[] {
   return [
     `Write in ${languageNames[request.language]}.`,
@@ -30,5 +31,6 @@ export function requestLines(request: DraftRequest): string[] {
     `Difficulty: ${request.difficulty}`,
     `Class period: ${String(request.durationMinutes)} minutes`,
     ...(request.instructions === null ? [] : [`Teacher's instructions: ${request.instructions}`]),
+    ...[supportGuidance(request.supports)].filter((text) => text !== null),
   ];
 }

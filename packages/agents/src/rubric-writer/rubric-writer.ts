@@ -12,6 +12,7 @@ import {
 import type { DraftError, LlmClient, LlmResponse, RubricDrafter } from '@thp/ports';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { eslGuidance } from '../drafting/esl.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 import { objects, parseJsonObject, text, type Json } from '../drafting/json-reply.ts';
 import { languageNames } from '../drafting/language.ts';
 import { ruleBroken } from '../drafting/rule-broken.ts';
@@ -53,6 +54,7 @@ function prompt(request: RubricRequest): string {
       ...(request.instructions === null ? [] : [`Teacher's instructions: ${request.instructions}`]),
     ].join('\n'),
     ...(request.esl ? [eslGuidance] : []),
+    ...[supportGuidance(request.supports)].filter((text) => text !== null),
     `Reply with JSON in this shape:\n${shape(request)}`,
   ].join('\n\n');
 }

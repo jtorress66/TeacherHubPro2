@@ -1,6 +1,7 @@
 import { assistantSubjects, type AssistantSubject } from '../assistant/content-request.ts';
 import { maxInstructionsLength } from '../lesson-plans/plan-draft.ts';
 import { isLanguage, type Language } from '../shared/language.ts';
+import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { ok, type Result } from '../shared/result.ts';
 import {
   invalid,
@@ -30,6 +31,8 @@ export interface RubricRequest {
   readonly language: Language;
   /** Written for English learners (WIDA levels, simple wording). */
   readonly esl: boolean;
+  /** Learning-support areas the rubric is also written for (needs, never conditions). */
+  readonly supports: readonly MaterialSupportArea[];
   readonly instructions: string | null;
 }
 
@@ -42,6 +45,7 @@ export interface RubricRequestInput {
   readonly levelCount?: number;
   readonly language: string;
   readonly esl?: boolean;
+  readonly supports?: readonly string[];
   readonly instructions?: string | null;
 }
 
@@ -81,6 +85,8 @@ export function createRubricRequest(
   if (!isLanguage(input.language)) return invalid('language', 'not_allowed');
   const instructions = optionalText('instructions', input.instructions, maxInstructionsLength);
   if (!instructions.ok) return instructions;
+  const supports = parseMaterialSupports('supports', input.supports);
+  if (!supports.ok) return supports;
   return ok({
     topic: topic.value,
     subject: subject === '' ? null : (subject as AssistantSubject),
@@ -90,6 +96,7 @@ export function createRubricRequest(
     levelCount: levelCount.value,
     language: input.language,
     esl: input.esl === true,
+    supports: supports.value,
     instructions: instructions.value,
   });
 }

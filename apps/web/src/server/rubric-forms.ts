@@ -6,6 +6,7 @@ import {
   type RubricRequestInput,
 } from '@thp/domain';
 import { defaultLocale, isLocale, type Locale } from '@thp/i18n';
+import { supportsField } from './support-areas.ts';
 
 // Form shapes for rubrics. Only the shape is read here: the domain checks the values.
 
@@ -47,6 +48,7 @@ export function parseRubricDraftForm(data: FormData): {
       ...numberField(data, 'levelCount'),
       language: isLanguage(language) ? language : locale,
       esl: data.get('esl') === 'on',
+      ...supportsField(data),
       instructions: optional(data, 'instructions'),
     },
   };

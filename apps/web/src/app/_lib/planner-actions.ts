@@ -10,6 +10,7 @@ import { rejectedForm } from '../../server/error-messages.ts';
 import { parsePlanForm } from '../../server/plan-forms.ts';
 import { planErrors } from '../../server/planner-messages.ts';
 import { requireUser } from './auth.ts';
+import { supportsField } from '../../server/support-areas.ts';
 
 export interface PlannerFormState {
   /** What the teacher sent, when it was refused, so the form shows it again. */
@@ -159,6 +160,7 @@ export async function requestDraftAction(
     start: text(data, 'start'),
     classId: classId === '' ? null : (classId as ClassId),
     followCurriculum: data.get('followCurriculum') === 'on',
+    ...supportsField(data),
   });
   if (!job.ok) return { errors: planErrors(job.error, locale), values: submittedValues(data) };
   redirect(`${plansPath(locale)}/draft/${job.value.id}`);

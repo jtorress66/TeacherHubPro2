@@ -9,6 +9,7 @@ import {
   type SubPacketInput,
 } from '@thp/domain';
 import { defaultLocale, isLocale, type Locale } from '@thp/i18n';
+import { supportsField } from './support-areas.ts';
 
 // Form shapes for the AI assistant, presentations and substitute packets. Only the shape is read
 // here: the domain checks the values.
@@ -59,6 +60,7 @@ export function parseContentForm(data: FormData): {
       language: languageOf(data, locale),
       instructions: optional(data, 'instructions'),
       esl: data.get('esl') === 'on',
+      ...supportsField(data),
       followCurriculum: data.get('followCurriculum') === 'on',
     },
   };
@@ -80,6 +82,7 @@ export function parsePresentationRequestForm(data: FormData): {
       ...(theme === '' ? {} : { theme }),
       language: languageOf(data, locale),
       interactive: data.get('interactive') === 'on',
+      ...supportsField(data),
     },
   };
 }

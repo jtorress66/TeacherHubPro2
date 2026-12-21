@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'TeacherHubPro' };
 export default async function DraftPlanPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const classes = await app.listClasses.execute({ actor: user });
   const { guides } = await app.listCurriculumGuides.execute({ actor: user });
@@ -33,6 +33,7 @@ export default async function DraftPlanPage(props: LocaleParams) {
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
         nextMonday={nextMonday(app.today(await teacherTimeZone()))}
         curriculum={curriculumChoices(guides)}
+        learningSupports={school.preview}
       />
     </section>
   );

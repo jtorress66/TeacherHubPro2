@@ -139,6 +139,17 @@ describe('AI draft requests', () => {
       start: '2026-09-07',
       classId: null,
       followCurriculum: false,
+      supports: [],
+    });
+  });
+
+  it('keeps the learning-support areas the plan is written for, and refuses unknown ones', () => {
+    expect(
+      valueOf(createDraftRequest({ ...request, supports: ['attention', 'reading'] })),
+    ).toMatchObject({ supports: ['reading', 'attention'] });
+    expect(createDraftRequest({ ...request, supports: ['autism'] })).toEqual({
+      ok: false,
+      error: { field: 'supports', code: 'not_allowed' },
     });
   });
 

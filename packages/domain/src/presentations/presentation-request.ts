@@ -1,3 +1,4 @@
+import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { isLanguage, type Language } from '../shared/language.ts';
 import { ok, type Result } from '../shared/result.ts';
 import {
@@ -23,6 +24,8 @@ export interface PresentationRequest {
   readonly language: Language;
   /** Whether to add activity slides (polls, quick checks…) for presenting live. */
   readonly interactive: boolean;
+  /** Learning-support areas the material is also written for (needs, never conditions). */
+  readonly supports: readonly MaterialSupportArea[];
 }
 
 export interface PresentationRequestInput {
@@ -34,6 +37,7 @@ export interface PresentationRequestInput {
   readonly language: string;
   /** Activity slides are added unless this is false. */
   readonly interactive?: boolean;
+  readonly supports?: readonly string[];
 }
 
 /** What the AI drafts: a title and the slides. The teacher edits and saves it. */
@@ -60,6 +64,8 @@ export function createPresentationRequest(
     return invalid('theme', 'not_allowed');
   }
   if (!isLanguage(input.language)) return invalid('language', 'not_allowed');
+  const supports = parseMaterialSupports('supports', input.supports);
+  if (!supports.ok) return supports;
   return ok({
     topic: topic.value,
     subject: subject as AssistantSubject,
@@ -68,5 +74,6 @@ export function createPresentationRequest(
     theme: theme as PresentationTheme,
     language: input.language,
     interactive: input.interactive ?? true,
+    supports: supports.value,
   });
 }

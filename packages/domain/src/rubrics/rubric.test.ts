@@ -177,8 +177,20 @@ describe('createRubricRequest', () => {
         levelCount: 4,
         language: 'es',
         esl: false,
+        supports: [],
         instructions: null,
       },
+    });
+  });
+
+  it('keeps the learning-support areas the rubric is written for, and refuses unknown ones', () => {
+    expect(createRubricRequest({ ...input, supports: ['writing'] })).toMatchObject({
+      ok: true,
+      value: { supports: ['writing'] },
+    });
+    expect(createRubricRequest({ ...input, supports: ['dyslexia'] })).toEqual({
+      ok: false,
+      error: { field: 'supports', code: 'not_allowed' },
     });
   });
 
