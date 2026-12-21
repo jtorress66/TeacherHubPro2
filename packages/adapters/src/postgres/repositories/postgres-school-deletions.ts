@@ -96,6 +96,7 @@ export const schoolTables = [
   'games',
   'forms_exports',
   'assignment_attachments',
+  'assignment_versions',
   'submissions',
   'grades',
   'report_card_comments',

@@ -41,6 +41,7 @@ describe('migrations', () => {
       'announcements',
       'applications',
       'assignment_attachments',
+      'assignment_versions',
       'assignments',
       'attendance_entries',
       'attendance_sessions',
@@ -162,6 +163,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0092_assignment_versions',
           '0091_spoken_answers',
           '0090_impact_reports',
           '0089_shared_library',
@@ -353,10 +355,11 @@ describe('migrations', () => {
           '0089_shared_library',
           '0090_impact_reports',
           '0091_spoken_answers',
+          '0092_assignment_versions',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(119);
+    expect(await tableNames()).toHaveLength(120);
   });
 
   it('keeps spoken answers off for every school after 0091', async () => {

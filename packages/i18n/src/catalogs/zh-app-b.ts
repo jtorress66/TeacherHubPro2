@@ -1438,6 +1438,8 @@ export const zhAppB = {
     no_answers: '这节课还没有可读取的回答。',
     no_standards: '请先在作业页面添加这项作业考查的标准。',
     no_questions: '请先添加题目，让 AI 有内容可读。',
+    assignment_changed: '此版本起草后作业已更改，请重新起草。',
+    adaptation_invalid: '请保留每道题和选项的原有顺序，并且不要提及任何病症。',
     empty_group: '这个小组现在没有学生，所以没有可以计划的对象。',
     over_budget: '本月业务助手的 AI 预算已用完，下个月恢复。',
     sample_school: '免费试用中可用。示例学校不会发送邮件、不收取付款，也不连接其他应用。',

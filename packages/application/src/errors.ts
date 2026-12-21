@@ -48,6 +48,10 @@ export type ApplicationErrorCode =
   | 'no_answers'
   | 'no_standards'
   | 'no_questions'
+  /** An adapted version's original changed after it was drafted: draft it again. */
+  | 'assignment_changed'
+  /** An adapted version that changes the questions or choices, or names a condition. */
+  | 'adaptation_invalid'
   /** A skill group with nobody in it: there is no one to plan for. */
   | 'empty_group'
   | 'name_taken'

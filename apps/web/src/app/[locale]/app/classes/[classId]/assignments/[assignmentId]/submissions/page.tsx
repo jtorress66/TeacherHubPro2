@@ -27,7 +27,7 @@ export default async function SubmissionsPage(props: Props) {
   const t = createTranslator(locale);
   const { classId, assignmentId } = await props.params;
   const { job } = await props.searchParams;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const listed = await app.listSubmissions.execute({
     actor: user,
@@ -36,6 +36,18 @@ export default async function SubmissionsPage(props: Props) {
   });
   if (!listed.ok) notFound();
   const { assignment, rows } = listed.value;
+  const versions = school.preview
+    ? await app.listAssignmentVersions.execute({
+        actor: user,
+        classId: classId as ClassId,
+        assignmentId: assignmentId as AssignmentId,
+      })
+    : null;
+  const adapted = new Set<string>(
+    versions?.ok === true
+      ? versions.value.filter((v) => v.current).flatMap((v) => v.version.studentIds)
+      : [],
+  );
   const running =
     job === undefined ? null : await app.getJob.execute({ actor: user, jobId: job as JobId });
   const base = `/${locale}/app/classes/${classId}/assignments/${assignmentId}`;
@@ -82,6 +94,9 @@ export default async function SubmissionsPage(props: Props) {
                   <span className="chip">{t('grading.late')}</span>
                 ) : null}
                 {aiAllowed ? null : <span className="chip">{t('consent.noAiPermission')}</span>}
+                {adapted.has(student.id) ? (
+                  <span className="chip">{t('skills.versionsMarker')}</span>
+                ) : null}
               </h2>
               {submission === null ? null : (
                 <>

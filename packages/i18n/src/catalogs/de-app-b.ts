@@ -1541,6 +1541,8 @@ export const deAppB = {
     no_answers: 'Dieser Unterricht hat noch keine Antworten zum Lesen.',
     no_standards: 'Fügen Sie zuerst auf der Seite der Aufgabe die Standards hinzu, die sie prüft.',
     no_questions: 'Fügen Sie zuerst Fragen hinzu, damit die KI etwas lesen kann.',
+    assignment_changed: 'Die Aufgabe hat sich nach dieser Fassung geändert. Entwerfen Sie sie neu.',
+    adaptation_invalid: 'Behalten Sie jede Frage und Auswahl in derselben Reihenfolge und nennen Sie keine Diagnose.',
     empty_group: 'In dieser Gruppe ist gerade niemand, also gibt es niemanden zu planen.',
     over_budget:
       'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',

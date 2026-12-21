@@ -139,6 +139,7 @@ export {
 } from './gradebook/assignments.ts';
 export * from './gradebook/assignment-standards.ts';
 export * from './gradebook/standard-suggestions.ts';
+export * from './assignments/assignment-versions.ts';
 export * from './gradebook/standards-coverage.ts';
 export {
   GetGradeEntry,

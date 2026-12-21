@@ -56,6 +56,7 @@ import type {
   Submission,
   Subscription,
   SupportPlan,
+  AssignmentVersion,
   StudentProfile,
   FamilyCard,
   User,
@@ -103,6 +104,7 @@ import type {
   SubmissionRepository,
   SubscriptionRepository,
   SupportPlanRepository,
+  AssignmentVersionRepository,
   StudentProfileRepository,
   FamilyCardRepository,
   UserRepository,
@@ -528,6 +530,19 @@ export class InMemorySupportPlanRepository
   async listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly SupportPlan[]> {
     const rows = await this.listWhere(schoolId, (row) => row.classId === classId);
     return [...rows].sort((a, b) => b.approvedAt.getTime() - a.approvedAt.getTime());
+  }
+}
+
+export class InMemoryAssignmentVersionRepository
+  extends InMemoryScopedRepository<AssignmentVersion>
+  implements AssignmentVersionRepository
+{
+  async listByAssignment(
+    schoolId: SchoolId,
+    assignmentId: AssignmentId,
+  ): Promise<readonly AssignmentVersion[]> {
+    const rows = await this.listWhere(schoolId, (row) => row.assignmentId === assignmentId);
+    return [...rows].sort((a, b) => a.approvedAt.getTime() - b.approvedAt.getTime());
   }
 }
 

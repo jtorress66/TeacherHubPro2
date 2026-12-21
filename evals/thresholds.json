@@ -139,5 +139,11 @@
     "language": 1,
     "relevance": 0.8,
     "actionable": 0.8
+  },
+  "assignment-adapter": {
+    "structure": 1,
+    "keepsChoices": 1,
+    "noCondition": 1,
+    "supportBuiltIn": 0.75
   }
 }

@@ -7,6 +7,7 @@ import type {
   MisconceptionMetric,
   StandardsMetric,
   SupportPlanMetric,
+  AdaptationMetric,
   FamilyCardMetric,
   ProjectMetric,
   CoachMetric,
@@ -30,6 +31,7 @@ import { runExplanationEvals } from './evals/explanation-evals.ts';
 import { runMisconceptionEvals } from './evals/misconception-evals.ts';
 import { runStandardsEvals } from './evals/standards-evals.ts';
 import { runSupportPlanEvals } from './evals/support-plan-evals.ts';
+import { runAdaptationEvals } from './evals/adaptation-evals.ts';
 import { runFamilyCardEvals } from './evals/family-card-evals.ts';
 import { runStudyHelperEvals } from './evals/study-helper-evals.ts';
 import { runProjectEvals } from './evals/project-evals.ts';
@@ -72,6 +74,7 @@ const thresholds = JSON.parse(
   'misconception-writer': Record<MisconceptionMetric, number>;
   'standards-suggester': Record<StandardsMetric, number>;
   'support-plan-writer': Record<SupportPlanMetric, number>;
+  'assignment-adapter': Record<AdaptationMetric, number>;
   'family-card-writer': Record<FamilyCardMetric, number>;
   'study-helper': Record<StudyHelperMetric, number>;
   'project-writer': Record<ProjectMetric, number>;
@@ -115,6 +118,7 @@ const suites: readonly [string, () => Promise<EvalReport<string>>][] = [
   ],
   ['Standards suggester evals', () => runStandardsEvals(llm, thresholds['standards-suggester'])],
   ['Support plan writer evals', () => runSupportPlanEvals(llm, thresholds['support-plan-writer'])],
+  ['Assignment adapter evals', () => runAdaptationEvals(llm, thresholds['assignment-adapter'])],
   ['Family card writer evals', () => runFamilyCardEvals(llm, thresholds['family-card-writer'])],
   ['Study helper evals', () => runStudyHelperEvals(helperLlm, thresholds['study-helper'])],
   ['Project writer evals', () => runProjectEvals(llm, thresholds['project-writer'])],

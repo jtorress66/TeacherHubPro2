@@ -225,6 +225,11 @@ import {
   TagQuestionStandards,
   RequestStandardSuggestions,
   GetStandardSuggestions,
+  RequestAdaptation,
+  GetAdaptationDraft,
+  ApproveAdaptation,
+  ListAssignmentVersions,
+  DeleteAssignmentVersion,
   ApproveStandardSuggestions,
   ConfirmEmail,
   ResendEmailConfirmation,
@@ -736,6 +741,11 @@ export interface AppContainer {
   readonly requestStandardSuggestions: RequestStandardSuggestions;
   readonly getStandardSuggestions: GetStandardSuggestions;
   readonly approveStandardSuggestions: ApproveStandardSuggestions;
+  readonly requestAdaptation: RequestAdaptation;
+  readonly getAdaptationDraft: GetAdaptationDraft;
+  readonly approveAdaptation: ApproveAdaptation;
+  readonly listAssignmentVersions: ListAssignmentVersions;
+  readonly deleteAssignmentVersion: DeleteAssignmentVersion;
   readonly getStandardsCoverage: GetStandardsCoverage;
   readonly getSchoolStandardsCoverage: GetSchoolStandardsCoverage;
   readonly requestAiGrading: RequestAiGrading;
@@ -1487,6 +1497,11 @@ export function createAppContainer(
     requestStandardSuggestions: new RequestStandardSuggestions(deps),
     getStandardSuggestions: new GetStandardSuggestions(deps),
     approveStandardSuggestions: new ApproveStandardSuggestions(deps),
+    requestAdaptation: new RequestAdaptation(deps),
+    getAdaptationDraft: new GetAdaptationDraft(deps),
+    approveAdaptation: new ApproveAdaptation(deps),
+    listAssignmentVersions: new ListAssignmentVersions(deps),
+    deleteAssignmentVersion: new DeleteAssignmentVersion(deps),
     getStandardsCoverage: new GetStandardsCoverage(deps),
     getSchoolStandardsCoverage: new GetSchoolStandardsCoverage(deps),
     requestAiGrading: new RequestAiGrading(deps),
