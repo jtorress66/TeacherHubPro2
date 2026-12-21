@@ -84,6 +84,12 @@ export {
 } from './assignment-adapter/assignment-adapter.ts';
 export * from './assignment-adapter/adaptation-scorecard.ts';
 export {
+  GameAdapter,
+  gameAdapterSystemPrompt,
+  reviewGameAdaptation,
+} from './game-adapter/game-adapter.ts';
+export * from './game-adapter/game-adaptation-scorecard.ts';
+export {
   reviewSupportPlan,
   SupportPlanWriter,
   supportPlanSystemPrompt,

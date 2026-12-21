@@ -71,6 +71,7 @@ describe('migrations', () => {
       'forms_exports',
       'game_homework',
       'game_plays',
+      'game_versions',
       'games',
       'generation_sources',
       'grade_categories',
@@ -163,6 +164,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0093_game_versions',
           '0092_assignment_versions',
           '0091_spoken_answers',
           '0090_impact_reports',
@@ -356,10 +358,11 @@ describe('migrations', () => {
           '0090_impact_reports',
           '0091_spoken_answers',
           '0092_assignment_versions',
+          '0093_game_versions',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(120);
+    expect(await tableNames()).toHaveLength(121);
   });
 
   it('keeps spoken answers off for every school after 0091', async () => {

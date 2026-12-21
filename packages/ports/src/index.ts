@@ -23,6 +23,7 @@ export type * from './ai/explanation-writer.ts';
 export type * from './ai/misconception-writer.ts';
 export type * from './ai/standards-suggester.ts';
 export type * from './ai/assignment-adapter.ts';
+export type * from './ai/game-adapter.ts';
 export type * from './ai/support-plan-writer.ts';
 export type * from './ai/family-card-writer.ts';
 export type * from './ai/study-helper-writer.ts';

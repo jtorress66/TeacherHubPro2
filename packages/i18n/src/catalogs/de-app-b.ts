@@ -1546,6 +1546,13 @@ export const deAppB = {
     no_questions: 'Fügen Sie zuerst Fragen hinzu, damit die KI etwas lesen kann.',
     assignment_changed: 'Die Aufgabe hat sich nach dieser Fassung geändert. Entwerfen Sie sie neu.',
     adaptation_invalid: 'Behalten Sie jede Frage und Auswahl in derselben Reihenfolge und nennen Sie keine Diagnose.',
+    game_changed:
+      'Das Spiel hat sich nach dem Entwurf dieser Fassung geändert. Entwerfen Sie sie neu.',
+    game_adaptation_invalid:
+      'Behalten Sie jedes Element und jede Auswahl in derselben Reihenfolge, genau eine Lücke pro Satz und unterschiedliche Auswahlmöglichkeiten bei, und nennen Sie keine Beeinträchtigung.',
+    game_not_adaptable:
+      'Paare und Gruppen behalten ihren Text, daher hat dieses Spiel keine Fassungen.',
+    game_not_shared: 'Teilen Sie dieses Spiel zuerst mit einer Klasse.',
     empty_group: 'In dieser Gruppe ist gerade niemand, also gibt es niemanden zu planen.',
     over_budget:
       'Das KI-Budget des Geschäftsassistenten für diesen Monat ist aufgebraucht. Es gilt ab nächstem Monat wieder.',

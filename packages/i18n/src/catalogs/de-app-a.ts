@@ -1058,6 +1058,24 @@ export const deAppA = {
     versionsChanged: 'Die Aufgabe hat sich nach diesem Entwurf geändert. Entwerfen Sie ihn auf der Aufgabenseite neu.',
     versionsBack: 'Zurück zur Aufgabe',
     versionsMarker: 'Angepasste Fassung',
+    gameVersionsIntro:
+      'Erstellen Sie eine Fassung dieses Spiels für Lernende, die in manchen Bereichen Unterstützung brauchen. Die KI formuliert nur den Text um; Elemente, Antworten und ihre Plätze bleiben gleich. Sie prüfen sie, bevor Lernende spielen. Jede Person spielt ihre Fassung ohne Kennzeichnung: als Hausaufgabe, beim Üben und auf dem eigenen Gerät in Live-Spielen.',
+    gameVersionsKept:
+      'Paare und Gruppen behalten ihren Text, daher hat dieses Spiel keine Fassungen. Fassungen gibt es für Fragen, Richtig oder falsch, Lückensätze und Schritte zum Ordnen.',
+    gameVersionsShareFirst:
+      'Teilen Sie dieses Spiel zuerst mit einer Klasse, damit Sie die Lernenden für die Fassung auswählen können.',
+    gameVersionsPaused:
+      'Pausiert: Der Text des Spiels hat sich geändert, daher spielen diese Lernenden das Original, bis Sie die Fassung neu entwerfen.',
+    gameVersionsDraftNote:
+      'Nichts wird gespeichert, bevor Sie freigeben. Bearbeiten Sie jede Zeile (höchstens 300 Zeichen). Elemente und Auswahlmöglichkeiten bleiben in derselben Reihenfolge, damit jede Antwort an ihrem Platz und richtig bleibt.',
+    gameVersionsItem: 'Element {number}',
+    gameVersionsChoice: 'Element {number}, Auswahl {letter}',
+    gameVersionsBlankHint: 'Lassen Sie in jedem Satz genau eine Lücke, geschrieben ___.',
+    gameVersionsWhoHint:
+      'Nach der Unterstützung jeder Person angekreuzt. Ändern Sie die Liste nach Bedarf. Jede Person hat höchstens eine Fassung eines Spiels.',
+    gameVersionsChanged:
+      'Das Spiel hat sich nach diesem Entwurf geändert. Entwerfen Sie ihn auf der Spielseite neu.',
+    gameVersionsBack: 'Zurück zum Spiel',
     support_easy_font: 'Gut lesbare Schrift',
     support_larger_text: 'Größere Schrift und mehr Abstand',
     support_high_contrast: 'Hoher Kontrast',
@@ -1350,6 +1368,7 @@ export const deAppA = {
     action_ai_family_card_shared: 'Hat eine KI-Elternkarte geteilt',
     action_ai_project_assigned: 'Hat ein KI-Projekt vergeben',
     action_ai_assignment_version_approved: 'Hat eine angepasste Fassung freigegeben',
+    action_ai_game_version_approved: 'Hat eine angepasste Fassung eines Spiels freigegeben',
     action_support_plan_outcome_recorded: 'hat das Ergebnis eines Förderplans erfasst',
     action_student_supports_updated: 'hat die Hilfen für ein Kind aktualisiert',
     action_resource_shared: 'hat eine Arbeit in der Bibliothek geteilt',
@@ -1403,6 +1422,7 @@ export const deAppA = {
     type_ai_family_card_shared: 'KI-Elternkarten',
     type_ai_project_assigned: 'KI-Projekte',
     type_ai_assignment_version_approved: 'Angepasste Fassungen',
+    type_ai_game_version_approved: 'Angepasste Fassungen von Spielen',
     fromDate: 'Von',
     toDate: 'Bis',
     teacher: 'Lehrkraft',

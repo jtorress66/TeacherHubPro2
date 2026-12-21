@@ -1092,6 +1092,24 @@ export const es: Messages = {
     versionsChanged: 'La tarea cambió después de escribir este borrador. Vuelve a crearlo desde la página de la tarea.',
     versionsBack: 'Volver a la tarea',
     versionsMarker: 'Versión adaptada',
+    gameVersionsIntro:
+      'Crea una versión de este juego para estudiantes que necesitan apoyo en algunas áreas. La IA solo reescribe la redacción; los elementos, las respuestas y su lugar no cambian. Tú la revisas antes de que la juegue un estudiante. Cada estudiante juega su versión sin ninguna etiqueta: como tarea, en práctica y en su propio dispositivo en los juegos en vivo.',
+    gameVersionsKept:
+      'Los pares y los grupos mantienen su redacción, así que este juego no tiene versiones. Las versiones funcionan con preguntas, verdadero o falso, oraciones para completar y pasos para ordenar.',
+    gameVersionsShareFirst:
+      'Primero comparte este juego con una clase, para poder elegir a los estudiantes que jugarán la versión.',
+    gameVersionsPaused:
+      'En pausa: la redacción del juego cambió, así que estos estudiantes juegan la original hasta que la vuelvas a crear.',
+    gameVersionsDraftNote:
+      'No se guarda nada hasta que apruebes. Edita cualquier línea (300 caracteres como máximo). Los elementos y las opciones siguen en el mismo orden, así que cada respuesta sigue en su lugar y sigue siendo correcta.',
+    gameVersionsItem: 'Elemento {number}',
+    gameVersionsChoice: 'Elemento {number}, opción {letter}',
+    gameVersionsBlankHint: 'Deja exactamente un espacio en blanco, escrito ___, en cada oración.',
+    gameVersionsWhoHint:
+      'Marcados según los apoyos de cada estudiante. Cambia la lista como necesites. Cada estudiante tiene como máximo una versión de un juego.',
+    gameVersionsChanged:
+      'El juego cambió después de escribir este borrador. Vuelve a crearlo desde la página del juego.',
+    gameVersionsBack: 'Volver al juego',
     support_easy_font: 'Letra fácil de leer',
     support_larger_text: 'Texto más grande y espaciado',
     support_high_contrast: 'Alto contraste',
@@ -1384,6 +1402,7 @@ export const es: Messages = {
     action_ai_family_card_shared: 'Compartió una tarjeta para familias de la IA',
     action_ai_project_assigned: 'Asignó un proyecto de la IA',
     action_ai_assignment_version_approved: 'Aprobó una versión adaptada',
+    action_ai_game_version_approved: 'Aprobó una versión adaptada de un juego',
     action_support_plan_outcome_recorded: 'registró el resultado de un plan de apoyo',
     action_student_supports_updated: 'actualizó los apoyos de un estudiante',
     action_resource_shared: 'compartió un trabajo en la biblioteca',
@@ -1435,6 +1454,7 @@ export const es: Messages = {
     type_ai_family_card_shared: 'Tarjetas para familias de la IA',
     type_ai_project_assigned: 'Proyectos de la IA',
     type_ai_assignment_version_approved: 'Versiones adaptadas',
+    type_ai_game_version_approved: 'Versiones adaptadas de juegos',
     fromDate: 'Desde',
     toDate: 'Hasta',
     teacher: 'Maestro',
@@ -3993,6 +4013,12 @@ export const es: Messages = {
     no_questions: 'Primero añada preguntas, para que la IA tenga algo que leer.',
     assignment_changed: 'La tarea cambió después de crear esta versión. Vuelve a crearla.',
     adaptation_invalid: 'Mantén cada pregunta y opción en el mismo orden, y no nombres ninguna condición.',
+    game_changed: 'El juego cambió después de crear esta versión. Vuelve a crearla.',
+    game_adaptation_invalid:
+      'Mantén cada elemento y opción en el mismo orden, un espacio en blanco en cada oración, opciones distintas, y no nombres ninguna condición.',
+    game_not_adaptable:
+      'Los pares y los grupos mantienen su redacción, así que este juego no tiene versiones.',
+    game_not_shared: 'Primero comparte este juego con una clase.',
     empty_group: 'Ahora no hay nadie en este grupo, así que no hay para quién planificar.',
     over_budget:
       'Se agotó el presupuesto de IA del asistente de negocio de este mes. Vuelve el próximo mes.',

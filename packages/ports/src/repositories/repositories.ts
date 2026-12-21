@@ -34,6 +34,7 @@ import type {
   PresentationSummary,
   AssignmentId,
   AssignmentVersion,
+  GameVersion,
   AttendanceSession,
   Assignment,
   Class,
@@ -317,6 +318,13 @@ export interface SupportPlanRepository
   extends ScopedRepository<SupportPlan>, BatchFindable<SupportPlan> {
   /** Newest approval first. */
   listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly SupportPlan[]>;
+}
+
+/** Learning differences: approved versions of a game written for areas of need. */
+export interface GameVersionRepository
+  extends ScopedRepository<GameVersion>, Deletable<GameVersion> {
+  /** Oldest approval first. */
+  listByGame(schoolId: SchoolId, gameId: GameId): Promise<readonly GameVersion[]>;
 }
 
 /** Learning differences: approved versions of an assignment written for areas of need. */

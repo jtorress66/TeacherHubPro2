@@ -7,7 +7,6 @@ import {
   studentStats,
   type Game,
   type GameId,
-  type GameModeRegistry,
   type GamePlay,
   type GameSummary,
   type Grade,
@@ -25,12 +24,12 @@ import type {
   GradeRepository,
   StudentRepository,
 } from '@thp/ports';
-import type { LinkDeps, StudentKey } from '../assignments/student-portal.ts';
+import type { StudentKey } from '../assignments/student-portal.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { findEditableClass } from '../gradebook/gradebook-access.ts';
 import { recordApproval, type ApprovalLogDeps } from '../security/approvals.ts';
 import { findOwnGame, type GameRef } from './game-access.ts';
-import { linkGame } from './play.ts';
+import { linkGame, type StudentGameDeps } from './play.ts';
 
 const fullName = (student: Student): string => `${student.firstName} ${student.lastName}`;
 
@@ -58,11 +57,7 @@ export interface StudentLeaderboardRow {
 /** The class's best plays by first name only; no other student's id leaves the server. */
 export class GetGameLeaderboard {
   constructor(
-    private readonly deps: LinkDeps & {
-      readonly games: GameRepository;
-      readonly gameModes: GameModeRegistry;
-      readonly gamePlays: GamePlayRepository;
-    },
+    private readonly deps: StudentGameDeps & { readonly gamePlays: GamePlayRepository },
   ) {}
 
   async execute(

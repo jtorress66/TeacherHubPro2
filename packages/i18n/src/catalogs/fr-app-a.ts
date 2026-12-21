@@ -1057,6 +1057,24 @@ export const frAppA = {
     versionsChanged: 'Le devoir a changé après la rédaction de ce brouillon. Rédigez-le de nouveau depuis la page du devoir.',
     versionsBack: 'Retour au devoir',
     versionsMarker: 'Version adaptée',
+    gameVersionsIntro:
+      'Créez une version de ce jeu pour les élèves qui ont besoin de soutien dans certains domaines. L’IA ne réécrit que la formulation ; les éléments, les réponses et leur place restent les mêmes. Vous la vérifiez avant qu’un élève y joue. Chaque élève joue à sa version sans aucune étiquette : en devoir, en entraînement et sur son propre appareil pendant les jeux en direct.',
+    gameVersionsKept:
+      'Les paires et les groupes gardent leur formulation, ce jeu n’a donc pas de versions. Les versions fonctionnent avec les questions, le vrai ou faux, les phrases à compléter et les étapes à remettre dans l’ordre.',
+    gameVersionsShareFirst:
+      'Partagez d’abord ce jeu avec une classe, pour pouvoir choisir les élèves qui joueront à la version.',
+    gameVersionsPaused:
+      'En pause : la formulation du jeu a changé, ces élèves jouent donc à l’original jusqu’à ce que vous la rédigiez de nouveau.',
+    gameVersionsDraftNote:
+      'Rien n’est enregistré avant votre approbation. Modifiez n’importe quelle ligne (300 caractères au plus). Les éléments et les choix restent dans le même ordre, donc chaque réponse reste à sa place et reste juste.',
+    gameVersionsItem: 'Élément {number}',
+    gameVersionsChoice: 'Élément {number}, choix {letter}',
+    gameVersionsBlankHint: 'Gardez exactement un blanc, écrit ___, dans chaque phrase.',
+    gameVersionsWhoHint:
+      'Cochés selon les soutiens de chaque élève. Modifiez la liste si besoin. Chaque élève a au plus une version d’un jeu.',
+    gameVersionsChanged:
+      'Le jeu a changé après la rédaction de ce brouillon. Rédigez-le de nouveau depuis la page du jeu.',
+    gameVersionsBack: 'Retour au jeu',
     support_easy_font: 'Police facile à lire',
     support_larger_text: 'Texte plus grand et espacé',
     support_high_contrast: 'Contraste élevé',
@@ -1352,6 +1370,7 @@ export const frAppA = {
     action_ai_family_card_shared: 'A partagé une fiche pour les familles de l’IA',
     action_ai_project_assigned: 'A assigné un projet de l’IA',
     action_ai_assignment_version_approved: 'A approuvé une version adaptée',
+    action_ai_game_version_approved: 'A approuvé une version adaptée d’un jeu',
     action_support_plan_outcome_recorded: 'a enregistré le résultat d’un plan de soutien',
     action_student_supports_updated: 'a mis à jour les aides d’un élève',
     action_resource_shared: 'a partagé un travail dans la bibliothèque',
@@ -1404,6 +1423,7 @@ export const frAppA = {
     type_ai_family_card_shared: 'Fiches pour les familles de l’IA',
     type_ai_project_assigned: 'Projets de l’IA',
     type_ai_assignment_version_approved: 'Versions adaptées',
+    type_ai_game_version_approved: 'Versions adaptées de jeux',
     fromDate: 'Du',
     toDate: 'Au',
     teacher: 'Enseignant',

@@ -1547,6 +1547,12 @@ export const frAppB = {
     no_questions: 'Ajoutez d’abord des questions, pour que l’IA ait quelque chose à lire.',
     assignment_changed: 'Le devoir a changé après la rédaction de cette version. Rédigez-la de nouveau.',
     adaptation_invalid: 'Gardez chaque question et chaque choix dans le même ordre, sans nommer de trouble.',
+    game_changed: 'Le jeu a changé après la rédaction de cette version. Rédigez-la de nouveau.',
+    game_adaptation_invalid:
+      'Gardez chaque élément et chaque choix dans le même ordre, un blanc dans chaque phrase, des choix différents, et ne nommez aucune condition.',
+    game_not_adaptable:
+      'Les paires et les groupes gardent leur formulation, ce jeu n’a donc pas de versions.',
+    game_not_shared: 'Partagez d’abord ce jeu avec une classe.',
     empty_group: 'Ce groupe est vide pour l’instant : il n’y a personne pour qui planifier.',
     over_budget:
       'Le budget IA de l’assistant d’entreprise est épuisé pour ce mois-ci. Il repart le mois prochain.',

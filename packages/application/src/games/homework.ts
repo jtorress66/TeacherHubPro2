@@ -1,4 +1,5 @@
 import {
+  gameVersionFor,
   closeHomework,
   contentLabels,
   createGameHomework,
@@ -26,6 +27,7 @@ import type {
   GameHomeworkRepository,
   GamePlayRepository,
   GameRepository,
+  GameVersionRepository,
   IdGenerator,
   StudentRepository,
 } from '@thp/ports';
@@ -182,6 +184,8 @@ export interface HomeworkProgress {
     readonly attempts: number;
     readonly bestPercent: number | null;
     readonly firstPlayedAt: Date | null;
+    /** Plays an adapted version of the game (learning differences); shown to the teacher only. */
+    readonly adapted: boolean;
   }[];
   /** The questions most students missed on their first try: counts only, no names. */
   readonly mostMissed: readonly { readonly label: string; readonly students: number }[];
@@ -191,7 +195,9 @@ const mostMissedShown = 5;
 
 /** The teacher's page for one homework. */
 export class GetHomeworkProgress {
-  constructor(private readonly deps: ProgressDeps) {}
+  constructor(
+    private readonly deps: ProgressDeps & { readonly gameVersions: GameVersionRepository },
+  ) {}
 
   async execute(input: HomeworkRef): Promise<Result<HomeworkProgress, UseCaseError>> {
     const found = await ownHomework(this.deps, input);
@@ -204,6 +210,7 @@ export class GetHomeworkProgress {
       plays,
     );
     const labels = contentLabels(game.content);
+    const versions = await this.deps.gameVersions.listByGame(game.schoolId, game.id);
     return ok({
       homework,
       gameTitle: game.title,
@@ -211,7 +218,7 @@ export class GetHomeworkProgress {
       students: rows.map((row, index) => {
         const student = roster[index];
         const name = student === undefined ? '' : `${student.firstName} ${student.lastName}`;
-        return { ...row, name };
+        return { ...row, name, adapted: gameVersionFor(game, versions, row.studentId) !== null };
       }),
       mostMissed: mostMissedItems(homework, plays)
         .slice(0, mostMissedShown)

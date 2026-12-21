@@ -30,11 +30,13 @@ import type {
   Clock,
   GamePlayRepository,
   GameRepository,
+  GameVersionRepository,
   LiveAnswerRepository,
   LivePlayerRepository,
   LiveSessionRepository,
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
+import { studentGame } from '../games/game-versions.ts';
 import type { LiveActor } from './live-tickets.ts';
 
 export interface LiveBoardRow {
@@ -126,6 +128,7 @@ interface ViewDeps {
   readonly games: GameRepository;
   readonly gamePlays: GamePlayRepository;
   readonly gameModes: GameModeRegistry;
+  readonly gameVersions: GameVersionRepository;
   readonly clock: Clock;
 }
 
@@ -174,10 +177,15 @@ export class GetLiveView {
     const { actor } = input;
     const session = await this.deps.liveSessions.findById(actor.schoolId, actor.sessionId);
     if (session === null) return fail('not_found');
-    const game = await this.deps.games.findById(session.schoolId, session.gameId);
-    if (game === null) return fail('not_found');
+    const original = await this.deps.games.findById(session.schoolId, session.gameId);
+    if (original === null) return fail('not_found');
     const allPlayers = await this.deps.livePlayers.listBySessions(session.schoolId, [session.id]);
     const players = allPlayers.filter((p) => p.removedAt === null);
+    const you = actor.role === 'player' ? players.find((p) => p.id === actor.playerId) : undefined;
+    // On a player's own device, a student the teacher chose sees their adapted version's wording;
+    // the host's screen shows the original.
+    const game =
+      you === undefined ? original : await studentGame(this.deps, original, you.studentId);
     const answers = await this.deps.liveAnswers.listBySessions(session.schoolId, [session.id]);
     const questions = liveQuestions(game, session.mode, session.seed, this.deps.gameModes) ?? [];
     const showsQuestion =
@@ -186,7 +194,6 @@ export class GetLiveView {
     const revealed = session.status === 'reveal' || (session.status === 'ended' && showsQuestion);
     const board = liveLeaderboard(players, answers);
     const isHost = actor.role !== 'player';
-    const you = actor.role === 'player' ? players.find((p) => p.id === actor.playerId) : undefined;
     const yourAnswers = you === undefined ? [] : answers.filter((a) => a.playerId === you.id);
     const lastAnswer = yourAnswers.find((a) => a.question === session.current) ?? null;
     return ok({

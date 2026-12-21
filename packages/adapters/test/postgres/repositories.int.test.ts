@@ -80,6 +80,7 @@ import {
   gameHomeworkRepositoryContract,
   supportPlanRepositoryContract,
   assignmentVersionRepositoryContract,
+  gameVersionRepositoryContract,
   studentProfileRepositoryContract,
   familyCardRepositoryContract,
   studyHelperContract,
@@ -498,6 +499,7 @@ withParents(parentsFor.class, () => {
 withParents(parentsFor.games, () => {
   gamePlayRepositoryContract('Postgres', () => repos.gamePlays);
   gameHomeworkRepositoryContract('Postgres', () => repos.gameHomework);
+  gameVersionRepositoryContract('Postgres', () => repos.gameVersions);
   liveRepositoryContract('Postgres', () => ({
     sessions: repos.liveSessions,
     players: repos.livePlayers,

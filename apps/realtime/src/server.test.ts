@@ -15,6 +15,7 @@ import {
   InMemoryLessonResponseRepository,
   InMemoryLessonSessionRepository,
   InMemoryLiveAnswerRepository,
+  InMemoryGameVersionRepository,
   InMemoryLivePlayerRepository,
   InMemoryLiveSessionRepository,
 } from '@thp/testing';
@@ -42,6 +43,7 @@ async function start() {
     liveSessions: new InMemoryLiveSessionRepository(),
     livePlayers: new InMemoryLivePlayerRepository(),
     liveAnswers: new InMemoryLiveAnswerRepository(),
+    gameVersions: new InMemoryGameVersionRepository(),
     ticketSigner: signer,
   };
   const game = aGame();

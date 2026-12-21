@@ -1530,6 +1530,12 @@ export const itAppB = {
     no_questions: 'Aggiungi prima delle domande, così l’IA ha qualcosa da leggere.',
     assignment_changed: 'Il compito è cambiato dopo questa versione. Ricreala.',
     adaptation_invalid: 'Mantieni ogni domanda e opzione nello stesso ordine e non nominare alcuna condizione.',
+    game_changed: 'Il gioco è cambiato dopo la bozza di questa versione. Ricreala.',
+    game_adaptation_invalid:
+      'Mantieni ogni elemento e opzione nello stesso ordine, uno spazio vuoto in ogni frase, opzioni diverse, e non nominare alcuna condizione.',
+    game_not_adaptable:
+      'Le coppie e i gruppi mantengono la loro formulazione, quindi questo gioco non ha versioni.',
+    game_not_shared: 'Condividi prima questo gioco con una classe.',
     empty_group:
       'Al momento nel gruppo non c’è nessuno, quindi non c’è nessuno per cui pianificare.',
     over_budget:

@@ -91,6 +91,7 @@ import * as sharedLibrary from './0089_shared_library.ts';
 import * as impactReports from './0090_impact_reports.ts';
 import * as spokenAnswers from './0091_spoken_answers.ts';
 import * as assignmentVersions from './0092_assignment_versions.ts';
+import * as gameVersions from './0093_game_versions.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
 const migrations: Readonly<Record<string, Migration>> = {
@@ -186,6 +187,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0090_impact_reports': impactReports,
   '0091_spoken_answers': spokenAnswers,
   '0092_assignment_versions': assignmentVersions,
+  '0093_game_versions': gameVersions,
 };
 
 export const migrationProvider: MigrationProvider = {

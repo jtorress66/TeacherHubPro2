@@ -52,6 +52,14 @@ export type ApplicationErrorCode =
   | 'assignment_changed'
   /** An adapted version that changes the questions or choices, or names a condition. */
   | 'adaptation_invalid'
+  /** A game version's original changed after it was drafted: draft it again. */
+  | 'game_changed'
+  /** A game version that changes the items or choices, breaks a game rule, or names a condition. */
+  | 'game_adaptation_invalid'
+  /** Pairs and groups keep their wording: their games have no versions. */
+  | 'game_not_adaptable'
+  /** A game not shared with a class has no students to make a version for. */
+  | 'game_not_shared'
   /** A skill group with nobody in it: there is no one to plan for. */
   | 'empty_group'
   | 'name_taken'

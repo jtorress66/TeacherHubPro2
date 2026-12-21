@@ -9,6 +9,7 @@ import {
   misconceptionSystemPrompt,
   standardsSystemPrompt,
   adapterSystemPrompt,
+  gameAdapterSystemPrompt,
   supportPlanSystemPrompt,
   familyCardSystemPrompt,
   studyHelperSystemPrompt,
@@ -712,6 +713,29 @@ function outreachReply(request: LlmRequest): string {
   );
 }
 
+/** The stand-in's tip on each game line: short, so the line stays within the limit. */
+const gameTip = ' (read it twice)';
+
+/**
+ * An adapted game (a stand-in for local runs): each line with a short reading tip (unless it would
+ * grow too long), every choice and blank kept in place.
+ */
+function gameAdapterReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const label = 'Its wording (JSON): ';
+  const items = JSON.parse(prompt.slice(prompt.indexOf(label) + label.length)) as readonly {
+    readonly index: number;
+    readonly text: string;
+    readonly options: readonly string[];
+  }[];
+  return JSON.stringify({
+    items: items.map((item) => ({
+      ...item,
+      text: item.text.length + gameTip.length > 300 ? item.text : `${item.text}${gameTip}`,
+    })),
+  });
+}
+
 /**
  * An adapted version (a stand-in for local runs): numbered steps with checkboxes, each prompt with
  * a short reading tip, every choice kept in place.
@@ -919,6 +943,7 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [misconceptionSystemPrompt, misconceptionReply],
   [standardsSystemPrompt, standardsReply],
   [adapterSystemPrompt, adapterReply],
+  [gameAdapterSystemPrompt, gameAdapterReply],
   [supportPlanSystemPrompt, supportPlanReply],
   [familyCardSystemPrompt, familyCardReply],
   [studyHelperSystemPrompt, studyHelperReply],

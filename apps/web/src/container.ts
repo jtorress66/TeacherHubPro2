@@ -230,6 +230,11 @@ import {
   ApproveAdaptation,
   ListAssignmentVersions,
   DeleteAssignmentVersion,
+  RequestGameAdaptation,
+  GetGameAdaptationDraft,
+  ApproveGameAdaptation,
+  ListGameVersions,
+  DeleteGameVersion,
   ApproveStandardSuggestions,
   ConfirmEmail,
   ResendEmailConfirmation,
@@ -746,6 +751,11 @@ export interface AppContainer {
   readonly approveAdaptation: ApproveAdaptation;
   readonly listAssignmentVersions: ListAssignmentVersions;
   readonly deleteAssignmentVersion: DeleteAssignmentVersion;
+  readonly requestGameAdaptation: RequestGameAdaptation;
+  readonly getGameAdaptationDraft: GetGameAdaptationDraft;
+  readonly approveGameAdaptation: ApproveGameAdaptation;
+  readonly listGameVersions: ListGameVersions;
+  readonly deleteGameVersion: DeleteGameVersion;
   readonly getStandardsCoverage: GetStandardsCoverage;
   readonly getSchoolStandardsCoverage: GetSchoolStandardsCoverage;
   readonly requestAiGrading: RequestAiGrading;
@@ -1502,6 +1512,11 @@ export function createAppContainer(
     approveAdaptation: new ApproveAdaptation(deps),
     listAssignmentVersions: new ListAssignmentVersions(deps),
     deleteAssignmentVersion: new DeleteAssignmentVersion(deps),
+    requestGameAdaptation: new RequestGameAdaptation(deps),
+    getGameAdaptationDraft: new GetGameAdaptationDraft(deps),
+    approveGameAdaptation: new ApproveGameAdaptation(deps),
+    listGameVersions: new ListGameVersions(deps),
+    deleteGameVersion: new DeleteGameVersion(deps),
     getStandardsCoverage: new GetStandardsCoverage(deps),
     getSchoolStandardsCoverage: new GetSchoolStandardsCoverage(deps),
     requestAiGrading: new RequestAiGrading(deps),

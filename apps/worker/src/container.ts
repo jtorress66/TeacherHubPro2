@@ -58,6 +58,7 @@ import {
   MisconceptionWriter,
   StandardsSuggester,
   AssignmentAdapter,
+  GameAdapter,
   SupportPlanWriter,
   FamilyCardWriter,
   ProjectWriter,
@@ -91,6 +92,7 @@ import {
   LessonMisconceptionsHandler,
   StandardSuggestionsHandler,
   AdaptationHandler,
+  GameAdaptationHandler,
   SupportPlanHandler,
   FamilyCardHandler,
   ProjectHandler,
@@ -549,6 +551,7 @@ export function createJobRunner(
       standardsSuggester: new StandardsSuggester(model),
     }),
     new AdaptationHandler({ assignments, assignmentAdapter: new AssignmentAdapter(model) }),
+    new GameAdaptationHandler({ games: repos.games, gameAdapter: new GameAdapter(model) }),
     new SupportPlanHandler({
       ...repos,
       supportPlanWriter: new SupportPlanWriter(model),

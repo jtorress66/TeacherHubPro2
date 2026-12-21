@@ -120,6 +120,7 @@ const tables = [
   'student_profiles',
   'game_homework',
   'game_plays',
+  'game_versions',
   'student_links',
   'assignment_attachments',
   'assignment_versions',

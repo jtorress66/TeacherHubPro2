@@ -1055,6 +1055,23 @@ export const itAppA = {
     versionsChanged: 'Il compito è cambiato dopo questa bozza. Ricreala dalla pagina del compito.',
     versionsBack: 'Torna al compito',
     versionsMarker: 'Versione adattata',
+    gameVersionsIntro:
+      'Crea una versione di questo gioco per gli studenti che hanno bisogno di supporto in alcune aree. L’IA riscrive solo la formulazione; gli elementi, le risposte e il loro posto restano uguali. La controlli prima che uno studente ci giochi. Ogni studente gioca la propria versione senza alcuna etichetta: come compito, nell’esercizio e sul proprio dispositivo nei giochi dal vivo.',
+    gameVersionsKept:
+      'Le coppie e i gruppi mantengono la loro formulazione, quindi questo gioco non ha versioni. Le versioni funzionano con domande, vero o falso, frasi da completare e passaggi da ordinare.',
+    gameVersionsShareFirst:
+      'Condividi prima questo gioco con una classe, così puoi scegliere gli studenti che giocheranno la versione.',
+    gameVersionsPaused:
+      'In pausa: la formulazione del gioco è cambiata, quindi questi studenti giocano l’originale finché non la ricrei.',
+    gameVersionsDraftNote:
+      'Nulla viene salvato finché non approvi. Modifica qualsiasi riga (al massimo 300 caratteri). Elementi e opzioni restano nello stesso ordine, così ogni risposta resta al suo posto e resta corretta.',
+    gameVersionsItem: 'Elemento {number}',
+    gameVersionsChoice: 'Elemento {number}, opzione {letter}',
+    gameVersionsBlankHint: 'Lascia esattamente uno spazio vuoto, scritto ___, in ogni frase.',
+    gameVersionsWhoHint:
+      'Selezionati in base ai supporti di ogni studente. Modifica l’elenco come serve. Ogni studente ha al massimo una versione di un gioco.',
+    gameVersionsChanged: 'Il gioco è cambiato dopo questa bozza. Ricreala dalla pagina del gioco.',
+    gameVersionsBack: 'Torna al gioco',
     support_easy_font: 'Carattere facile da leggere',
     support_larger_text: 'Testo più grande e spaziato',
     support_high_contrast: 'Alto contrasto',
@@ -1349,6 +1366,7 @@ export const itAppA = {
     action_ai_family_card_shared: 'Ha condiviso una scheda per le famiglie dell’IA',
     action_ai_project_assigned: 'Ha assegnato un progetto dell’IA',
     action_ai_assignment_version_approved: 'Ha approvato una versione adattata',
+    action_ai_game_version_approved: 'Ha approvato una versione adattata di un gioco',
     action_support_plan_outcome_recorded: 'ha registrato l’esito di un piano di supporto',
     action_student_supports_updated: 'ha aggiornato i supporti di uno studente',
     action_resource_shared: 'ha condiviso un lavoro nella biblioteca',
@@ -1400,6 +1418,7 @@ export const itAppA = {
     type_ai_family_card_shared: 'Schede per le famiglie dell’IA',
     type_ai_project_assigned: 'Progetti dell’IA',
     type_ai_assignment_version_approved: 'Versioni adattate',
+    type_ai_game_version_approved: 'Versioni adattate di giochi',
     fromDate: 'Dal',
     toDate: 'Al',
     teacher: 'Docente',

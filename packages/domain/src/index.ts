@@ -221,6 +221,7 @@ export * from './students/student-profile.ts';
 export * from './students/student-tools.ts';
 export * from './students/material-supports.ts';
 export * from './assignments/assignment-version.ts';
+export * from './games/game-version.ts';
 export * from './students/calculator.ts';
 export * from './sharing/shared-resource.ts';
 export * from './sharing/sharing-check.ts';

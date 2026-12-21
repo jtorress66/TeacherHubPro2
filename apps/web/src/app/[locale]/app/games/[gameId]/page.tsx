@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { describeStandard, standardsOf, unexplainedItems, type GameId } from '@thp/domain';
+import {
+  describeStandard,
+  isAdaptableGame,
+  standardsOf,
+  unexplainedItems,
+  type GameId,
+} from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import {
   ExplainForm,
@@ -10,6 +16,7 @@ import {
   GradingForm,
   ResultsForm,
 } from '../../../../../components/game-forms.tsx';
+import { GameVersions } from '../../../../../components/game-versions.tsx';
 import { HomeworkSection } from '../../../../../components/homework.tsx';
 import { SendLtiGrades } from '../../../../../components/lti-grades.tsx';
 import { getAppContainer } from '../../../../../container.ts';
@@ -40,6 +47,7 @@ type Props = LocaleParams & {
     addError?: string;
     homework?: string;
     homeworkError?: string;
+    versions?: string;
   }>;
 };
 
@@ -81,6 +89,14 @@ export default async function GamePage(props: Props) {
   const homework = await app.listGameHomework.execute({ actor: user, gameId: game.id });
   const homeworkProblem =
     homeworkProblems.find((problem) => problem === search.homeworkError) ?? null;
+  // Learning differences (preview schools): adapted versions for chosen students.
+  const versions = school.preview
+    ? await app.listGameVersions.execute({ actor: user, gameId: game.id })
+    : null;
+  const roster =
+    versions?.ok === true && game.classId !== null
+      ? await app.listStudents.execute({ actor: user, classId: game.classId })
+      : null;
 
   return (
     <section className="stack">
@@ -182,6 +198,32 @@ export default async function GamePage(props: Props) {
         assigned={search.homework === 'assigned'}
         problem={homeworkProblem}
       />
+
+      {versions?.ok === true ? (
+        <GameVersions
+          locale={locale}
+          gameId={game.id}
+          state={
+            !isAdaptableGame(game)
+              ? 'not_adaptable'
+              : game.classId === null
+                ? 'not_shared'
+                : 'ready'
+          }
+          versions={versions.value}
+          nameOf={
+            new Map(
+              (roster?.ok === true ? roster.value : []).map((student) => [
+                student.id,
+                `${student.firstName} ${student.lastName}`,
+              ]),
+            )
+          }
+          outcome={
+            search.versions === 'saved' || search.versions === 'deleted' ? search.versions : null
+          }
+        />
+      ) : null}
 
       <h2>{t('games.results')}</h2>
       {!results.ok || results.value.summary.plays === 0 ? (
