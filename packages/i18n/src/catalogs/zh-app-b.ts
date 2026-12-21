@@ -1178,6 +1178,9 @@ export const zhAppB = {
     topic: '主题（可选）',
     topicHint: '留空则从每位学生当前的进度继续。',
     lessonCount: '课数',
+    studentSupports: '融入每位学生的学习支持',
+    studentSupportsHelp:
+      '每条学习路径都会遵循该学生自己的支持领域（来自其学习支持）。只有支持领域会发送给 AI，绝不发送姓名或标签。',
     language: '语言',
     draft: '用 AI 起草',
     drafting: '正在编写路径：已完成 {done} / {total}……',

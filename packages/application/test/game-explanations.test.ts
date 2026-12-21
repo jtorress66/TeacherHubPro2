@@ -71,6 +71,20 @@ describe('Games: AI explanations for an existing game', () => {
     expect(saved?.content.items[1]).not.toHaveProperty('explanation');
   });
 
+  it('passes on the learning-support areas the teacher chose, and refuses unknown ones', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const ask = (supports: readonly string[]) =>
+      new RequestGameExplanations(world).execute({ actor: s.actor, gameId: s.game.id, supports });
+    expect(await ask(['dyscalculia'])).toMatchObject({
+      ok: false,
+      error: { field: 'supports', code: 'not_allowed' },
+    });
+    valueOf(await ask(['math', 'reading']));
+    valueOf(await runJob(world));
+    expect(world.explanationWriter.requests[0]?.supports).toEqual(['reading', 'math']);
+  });
+
   it('only the game’s own teacher may ask, or open the draft', async () => {
     const world = makeWorld();
     const s = await setUp(world);
@@ -111,7 +125,10 @@ describe('Games: AI explanations for an existing game', () => {
   });
 
   it('a failed draft fails the job', async () => {
-    const world = { ...makeWorld(), explanationWriter: new FakeExplanationWriter('ai_unavailable') };
+    const world = {
+      ...makeWorld(),
+      explanationWriter: new FakeExplanationWriter('ai_unavailable'),
+    };
     const s = await setUp(world);
     valueOf(
       await new RequestGameExplanations(world).execute({ actor: s.actor, gameId: s.game.id }),

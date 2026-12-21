@@ -792,6 +792,8 @@ export const en = {
     helperStatusOff: 'Off for this class',
     helperEnable: 'Turn the study helper on for this class',
     helperDailyLimit: 'Questions per student per day',
+    helperSupportsNote:
+      'For a student with learning supports, the helper explains in the way their support areas call for (for example, one small step at a time). It still never gives the answer, and only the areas reach the AI.',
     helperDailyLimitHint: '1 to {max}. A new day starts at midnight in your time zone.',
     helperSave: 'Save settings',
     helperSaved: 'Settings saved.',
@@ -3672,6 +3674,9 @@ export const en = {
     topic: 'Topic (optional)',
     topicHint: 'Leave it blank to continue from where each student is.',
     lessonCount: 'Lessons',
+    studentSupports: 'Build in each student’s learning supports',
+    studentSupportsHelp:
+      'Each path follows that student’s own support areas (from their supports). Only the areas reach the AI, never a name or a label.',
     language: 'Language',
     draft: 'Draft with AI',
     drafting: 'Writing paths: {done} of {total} ready…',

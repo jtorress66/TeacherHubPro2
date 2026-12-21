@@ -506,12 +506,17 @@ function misconceptionReply(request: LlmRequest): string {
 
 /** The lessons asked for; every check asks which of two numbers is larger, so tests know the answer. */
 function pathReply(request: LlmRequest): string {
-  const count = Number(/Write (\d+) lessons\./.exec(promptOf(request))?.[1] ?? 3);
+  const prompt = promptOf(request);
+  const count = Number(/Write (\d+) lessons\./.exec(prompt)?.[1] ?? 3);
+  // With learning supports, each lesson starts by explaining its key word, as the guidance asks.
+  const keyWord = prompt.includes('Learning supports:')
+    ? '**number line**: a line that shows numbers in order. '
+    : '';
   const lessons = Array.from({ length: count }, (_, l) => ({
     title: `Local lesson ${nth(l)}`,
     objective: `Compare numbers, part ${nth(l)}`,
     minutes: 10,
-    content: `In lesson ${nth(l)} we compare numbers: the larger number is the one further along the number line.`,
+    content: `${keyWord}In lesson ${nth(l)} we compare numbers: the larger number is the one further along the number line.`,
     checks: [0, 1, 2].map((c) => {
       const larger = (l + 1) * 10 + c + 2;
       const smaller = larger - 1;
@@ -887,7 +892,11 @@ function studyHelperReply(request: LlmRequest): string {
       reply: 'Local redirect: model it, practise it, check it?',
     });
   }
-  return JSON.stringify({ kind: 'help', reply: 'Local hint: model it, practise it, check it?' });
+  // With learning supports, one small step at a time, as the guidance asks.
+  const reply = prompt.includes('How to explain')
+    ? 'Local hint, one small step: model it first?'
+    : 'Local hint: model it, practise it, check it?';
+  return JSON.stringify({ kind: 'help', reply });
 }
 
 const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = new Map([

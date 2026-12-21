@@ -89,6 +89,26 @@ describe('the local stand-in replies', () => {
     }
   });
 
+  it('explains a key word at the start of each lesson only when the path has learning supports', async () => {
+    const requestOf = (supports: string[]) =>
+      unwrap(
+        createPathRequest({
+          subject: 'math',
+          grade: '4',
+          language: 'en',
+          level: 3,
+          lessonCount: 3,
+          supports,
+        }),
+      );
+    const plain = unwrap(await new PathWriter(local()).write(requestOf([])));
+    const supported = unwrap(await new PathWriter(local()).write(requestOf(['reading'])));
+    expect(plain.lessons[0]?.content).not.toContain('**number line**');
+    expect(supported.lessons.every((lesson) => lesson.content.startsWith('**number line**'))).toBe(
+      true,
+    );
+  });
+
   it('suggests the assignment’s first standard for every question', async () => {
     const suggestions = unwrap(
       await new StandardsSuggester(local()).suggest({
@@ -153,6 +173,7 @@ describe('the local stand-in replies', () => {
           angle: null,
           days: 4,
           language,
+          supports: [],
         }),
       );
       expect(project.title).toContain('Local project');
@@ -206,6 +227,7 @@ describe('the local stand-in replies', () => {
         avoid: [],
         history: [],
         message,
+        supports: [],
       });
     for (const language of languages) {
       expect(unwrap(await ask('Why is 1/2 bigger?', language))).toEqual({
@@ -220,6 +242,18 @@ describe('the local stand-in replies', () => {
       reply: '',
     });
     expect(unwrap(await ask('Alguien me lastima', 'es')).kind).toBe('concern');
+    const supported = await new StudyHelper(local()).reply({
+      subject: null,
+      grade: null,
+      language: 'en',
+      topic: { code: '3.NF.A.1', description: null },
+      standards: [],
+      avoid: [],
+      history: [],
+      message: 'Why is 1/2 bigger?',
+      supports: ['attention'],
+    });
+    expect(unwrap(supported).reply).toBe('Local hint, one small step: model it first?');
   });
 
   it('writes a usable worksheet with a table and blanks', async () => {
@@ -317,7 +351,9 @@ describe('the local stand-in replies', () => {
       { index: 4, question: 'The Moon is a planet', answer: 'false' },
     ];
     for (const language of languages) {
-      const explained = unwrap(await new ExplanationWriter(local()).explain({ language, items }));
+      const explained = unwrap(
+        await new ExplanationWriter(local()).explain({ language, items, supports: [] }),
+      );
       expect(explained, language).toHaveLength(2);
     }
   });

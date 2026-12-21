@@ -285,6 +285,7 @@ export default async function ClassSkillsPage(props: Props) {
         subject={cls.subject}
         grade={cls.grade}
         rows={pathRows}
+        learningSupports
       />
     </section>
   );

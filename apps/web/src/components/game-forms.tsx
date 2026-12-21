@@ -37,6 +37,7 @@ import { parseContentText } from '../server/game-text.ts';
 import { GameBuilder } from './game-builder.tsx';
 import { PictureSourceProvider, uploadedPicture } from './game-picture.tsx';
 import { TableScroll } from './table-scroll.tsx';
+import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
 const initial: GameFormState = {};
 const option = (id: string, name: string): Option => ({ id, name });
@@ -329,6 +330,8 @@ export function GameDraftForm(props: {
   /** Starting subject and grade, as a support plan's link gives them. */
   readonly subject?: string;
   readonly grade?: string;
+  /** Learning differences preview: the learning-support switches. */
+  readonly learningSupports?: boolean;
 }) {
   const [state, action] = useActionState(requestGameDraftAction, initial);
   const sent = prefill(state.values);
@@ -398,19 +401,30 @@ function DraftForm(
           value={sent.text('language', props.locale) ?? props.locale}
         />
       </div>
+      {props.learningSupports === true ? (
+        <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports', [])} />
+      ) : null}
       <Submit label={t('games.generate')} />
     </form>
   );
 }
 
 /** One click: the AI drafts "why this is the answer" for the cards that have none. */
-export function ExplainForm(props: { readonly locale: Locale; readonly gameId: string }) {
+export function ExplainForm(props: {
+  readonly locale: Locale;
+  readonly gameId: string;
+  /** Learning differences preview: the learning-support switches. */
+  readonly learningSupports?: boolean;
+}) {
   const t = createTranslator(props.locale);
   const [state, action] = useActionState(requestGameExplanationsAction, initial);
   return (
     <form action={action} className="stack" noValidate aria-label={t('games.explainTitle')}>
       <Hidden values={{ locale: props.locale, gameId: props.gameId }} />
       <FormAlert message={state.errors?.form} />
+      {props.learningSupports === true ? (
+        <SupportAreasSwitch locale={props.locale} chosen={[]} />
+      ) : null}
       <Submit label={t('games.explainButton')} />
     </form>
   );

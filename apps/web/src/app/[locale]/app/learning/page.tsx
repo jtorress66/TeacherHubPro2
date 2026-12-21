@@ -21,7 +21,7 @@ export default async function LearningPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const query = await props.searchParams;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const classes = await app.listClasses.execute({ actor: user });
   const cls = classes.find((c) => c.id === query.class) ?? classes[0];
@@ -74,6 +74,7 @@ export default async function LearningPage(props: Props) {
         locale={locale}
         classId={cls.id}
         grade={cls.grade}
+        learningSupports={school.preview}
         students={rows.map((row) => ({
           id: row.studentId,
           name: `${row.firstName} ${row.lastName}`,

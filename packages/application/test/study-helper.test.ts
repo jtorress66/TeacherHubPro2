@@ -150,12 +150,29 @@ describe('Study helper for students', () => {
       topic: { code: nf },
       avoid: ['Fractions check: explain your answer.'],
       history: [],
+      supports: [],
     });
     expect(sent?.standards.map((topic) => topic.code)).toEqual([rl, nf, oa]);
     const leaked = JSON.stringify({ ...sent, message: '' });
     for (const secret of ['Zayas', s.ana.id, s.cls.id, s.actor.schoolId, 'Ciencias']) {
       expect(leaked).not.toContain(secret);
     }
+  });
+
+  it('explains in the way the student’s support areas call for, sending the areas only', async () => {
+    const world = makeWorld();
+    const s = await helperClass(world);
+    await world.studentProfiles.save({
+      id: s.ana.id,
+      schoolId: s.actor.schoolId,
+      supports: ['one_at_a_time', 'easy_font', 'seating'],
+      interests: [],
+      updatedAt: null,
+    });
+    valueOf(await ask(world, s.anaToken, 'Why is 1/2 bigger?'));
+    await runTurns(world);
+    expect(world.studyHelper.requests[0]?.supports).toEqual(['reading', 'attention']);
+    expect(JSON.stringify(world.studyHelper.requests)).not.toMatch(/one_at_a_time|easy_font/u);
   });
 
   it('sends the last exchanges as context for a follow-up', async () => {

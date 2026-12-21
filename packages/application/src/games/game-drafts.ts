@@ -39,6 +39,12 @@ interface GameDraftPayload {
   readonly gameId: GameId | null;
 }
 
+/** A stored payload: jobs queued before learning supports carry none. */
+interface StoredGameDraftPayload {
+  readonly request: Omit<GameRequest, 'supports'> & Partial<Pick<GameRequest, 'supports'>>;
+  readonly gameId: GameId | null;
+}
+
 export interface GameDraftInput {
   readonly actor: User;
   readonly kind: string;
@@ -47,6 +53,8 @@ export interface GameDraftInput {
   readonly topic: string;
   readonly count?: number;
   readonly language?: string;
+  /** Learning-support areas built into the game for everyone. */
+  readonly supports?: readonly string[];
   /** Fresh items for this game: its kind, avoiding the items it has. */
   readonly gameId?: GameId;
 }
@@ -85,6 +93,7 @@ export class RequestGameDraft {
       topic: input.topic,
       language: input.language ?? input.actor.language,
       avoid,
+      ...(input.supports === undefined ? {} : { supports: input.supports }),
       ...(input.count === undefined ? {} : { count: input.count }),
     });
     if (!request.ok) return request;
@@ -106,10 +115,11 @@ export class GameDraftHandler implements JobHandler {
   constructor(private readonly deps: { readonly gameWriter: GameWriter }) {}
 
   async handle(job: Job): Promise<Result<GameDraft, { readonly code: JobFailure }>> {
-    const payload = job.payload as GameDraftPayload;
-    const content = await this.deps.gameWriter.write(payload.request);
+    const payload = job.payload as StoredGameDraftPayload;
+    const request = { ...payload.request, supports: payload.request.supports ?? [] };
+    const content = await this.deps.gameWriter.write(request);
     if (!content.ok) return content;
-    return ok({ content: content.value, request: payload.request, gameId: payload.gameId });
+    return ok({ content: content.value, request, gameId: payload.gameId });
   }
 }
 

@@ -41,3 +41,30 @@ export function SupportAreasSwitch(props: {
     </fieldset>
   );
 }
+
+/**
+ * On AI work made for each student (learning paths): build in that student's own learning-support
+ * areas. On by default; the teacher can turn it off. Only the areas reach the AI.
+ */
+export function StudentSupportsSwitch(props: {
+  readonly locale: Locale;
+  readonly defaultChecked: boolean;
+}) {
+  const t = createTranslator(props.locale);
+  return (
+    <div className="support-switch stack-tight">
+      <label className="checkbox support-name">
+        <input
+          type="checkbox"
+          name="studentSupports"
+          defaultChecked={props.defaultChecked}
+          aria-describedby="student-supports-help"
+        />{' '}
+        {t('learning.studentSupports')}
+      </label>
+      <p id="student-supports-help" className="hint">
+        {t('learning.studentSupportsHelp')}
+      </p>
+    </div>
+  );
+}

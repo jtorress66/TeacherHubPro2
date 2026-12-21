@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ExplanationRequest } from '@thp/ports';
 import { FakeLlmClient, unwrap } from '@thp/testing';
+import { supportGuidance } from '../drafting/supports.ts';
 import {
   ExplanationWriter,
   explanationSystemPrompt,
@@ -18,6 +19,7 @@ const request: ExplanationRequest = {
     },
     { index: 3, question: 'La Luna es un planeta', answer: 'false' },
   ],
+  supports: [],
 };
 
 const good = JSON.stringify({
@@ -46,6 +48,15 @@ describe('ExplanationWriter', () => {
     expect(prompt).toContain('"answer":"false"');
     expect(prompt).not.toContain('"index"');
     expect(sent?.messages[0]?.stablePrefix).toBeDefined();
+  });
+
+  it('builds in the learning-support areas only when the teacher chose some', async () => {
+    const llm = new FakeLlmClient().replyWith(good).replyWith(good);
+    await new ExplanationWriter(llm).explain(request);
+    await new ExplanationWriter(llm).explain({ ...request, supports: ['language'] });
+    const [plain, supported] = llm.requests.map((r) => r.messages[0]?.content ?? '');
+    expect(plain).not.toContain('Learning supports');
+    expect(supported).toContain(supportGuidance(['language']));
   });
 
   it('asks again with the problem, then gives up', async () => {

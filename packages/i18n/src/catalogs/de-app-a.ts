@@ -763,6 +763,8 @@ export const deAppA = {
     helperStatusOff: 'Für diese Klasse aus',
     helperEnable: 'Lernhilfe für diese Klasse einschalten',
     helperDailyLimit: 'Fragen pro Schüler und Tag',
+    helperSupportsNote:
+      'Bei einem Kind mit Lernhilfen erklärt der Lernhelfer so, wie es seine Hilfebereiche verlangen (zum Beispiel ein kleiner Schritt nach dem anderen). Er verrät weiterhin nie die Antwort, und nur die Bereiche gehen an die KI.',
     helperDailyLimitHint: '1 bis {max}. Ein neuer Tag beginnt um Mitternacht in Ihrer Zeitzone.',
     helperSave: 'Einstellungen speichern',
     helperSaved: 'Einstellungen gespeichert.',

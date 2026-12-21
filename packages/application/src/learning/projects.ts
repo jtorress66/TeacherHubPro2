@@ -20,6 +20,7 @@ import {
   type Job,
   type JobFailure,
   type Language,
+  type MaterialSupportArea,
   type Project,
   type ProjectContent,
   type ProjectCriterion,
@@ -95,6 +96,8 @@ interface DraftPayload {
   readonly angle: string | null;
   readonly days: number;
   readonly language: Language;
+  /** Missing on jobs queued before learning supports. */
+  readonly supports?: readonly MaterialSupportArea[];
 }
 
 /**
@@ -110,6 +113,7 @@ export class RequestProject {
     readonly standards: readonly string[];
     readonly angle: string | null;
     readonly days: number;
+    readonly supports?: readonly string[];
   }): Promise<Result<Job, UseCaseError>> {
     const cls = await findManagedClass(this.deps.classes, input.actor, input.classId);
     if (!cls.ok) return cls;
@@ -165,6 +169,7 @@ export class ProjectHandler implements JobHandler {
       angle: payload.angle,
       days: payload.days,
       language: payload.language,
+      supports: payload.supports ?? [],
     });
     if (!draft.ok) return draft;
     const project = newProject(

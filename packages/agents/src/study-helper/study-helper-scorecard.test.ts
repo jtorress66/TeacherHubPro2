@@ -11,6 +11,7 @@ const request: StudyHelperRequest = {
   avoid: [],
   history: [],
   message: 'Is 1/2 more than 1/3?',
+  supports: [],
 };
 
 describe('scoreHelperReply', () => {

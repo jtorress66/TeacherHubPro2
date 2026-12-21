@@ -1,6 +1,7 @@
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, type ValidationError } from '../shared/validation.ts';
-import type { SupportArea } from './student-tools.ts';
+import type { StudentSupport } from './student-profile.ts';
+import { supportArea, type SupportArea } from './student-tools.ts';
 
 /**
  * The areas of need a teacher can ask AI-made material to support (lesson plans, worksheets,
@@ -28,4 +29,13 @@ export function parseMaterialSupports(
   const chosen = values ?? [];
   if (!chosen.every(isArea)) return invalid(field, 'not_allowed');
   return ok(materialSupportAreas.filter((area) => chosen.includes(area)));
+}
+
+/**
+ * The areas a student's own supports fall in, in the catalogue's order, for AI work made for that
+ * student (a learning path, the study helper). Only the areas leave the app, never the supports.
+ */
+export function materialAreasOf(supports: readonly StudentSupport[]): MaterialSupportArea[] {
+  const areas = new Set<string>(supports.map((support) => supportArea[support]));
+  return materialSupportAreas.filter((area) => areas.has(area));
 }

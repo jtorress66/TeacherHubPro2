@@ -14,6 +14,7 @@ import { problemOf, Recording, type CaseResult, type EvalReport } from './eval-r
 export const explanationCases: readonly ExplanationRequest[] = [
   {
     language: 'en',
+    supports: [],
     items: [
       {
         index: 0,
@@ -27,6 +28,7 @@ export const explanationCases: readonly ExplanationRequest[] = [
   },
   {
     language: 'es',
+    supports: [],
     items: [
       {
         index: 0,
@@ -39,6 +41,7 @@ export const explanationCases: readonly ExplanationRequest[] = [
   },
   {
     language: 'zh',
+    supports: [],
     items: [
       { index: 0, question: '太阳照射海洋，水受热变成___。', answer: '水蒸气' },
       { index: 1, question: '云是由小水滴组成的', answer: 'true' },

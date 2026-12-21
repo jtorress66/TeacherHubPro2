@@ -799,6 +799,8 @@ export const es: Messages = {
     helperStatusOff: 'Desactivado para esta clase',
     helperEnable: 'Activar el ayudante de estudio para esta clase',
     helperDailyLimit: 'Preguntas por estudiante al día',
+    helperSupportsNote:
+      'Para un estudiante con apoyos de aprendizaje, el ayudante explica como piden sus áreas de apoyo (por ejemplo, un paso pequeño cada vez). Sigue sin dar nunca la respuesta, y solo las áreas llegan a la IA.',
     helperDailyLimitHint: 'De 1 a {max}. Cada día empieza a medianoche en su zona horaria.',
     helperSave: 'Guardar ajustes',
     helperSaved: 'Ajustes guardados.',
@@ -3717,6 +3719,9 @@ export const es: Messages = {
     topic: 'Tema (opcional)',
     topicHint: 'Déjelo en blanco para continuar desde donde está cada estudiante.',
     lessonCount: 'Lecciones',
+    studentSupports: 'Incluir los apoyos de aprendizaje de cada estudiante',
+    studentSupportsHelp:
+      'Cada ruta sigue las áreas de apoyo de ese estudiante (según sus apoyos). Solo las áreas llegan a la IA, nunca un nombre ni una etiqueta.',
     language: 'Idioma',
     draft: 'Preparar con IA',
     drafting: 'Escribiendo rutas: {done} de {total} listas…',

@@ -182,6 +182,7 @@ describe('createPathRequest', () => {
         review: ['Compare fractions'],
         mastered: [],
         esl: false,
+        supports: [],
         focus: null,
         standards: [],
       },
@@ -211,6 +212,15 @@ describe('createPathRequest', () => {
     expect(createPathRequest({ ...request, focus: 'sideways' })).toMatchObject({
       ok: false,
       error: { field: 'focus', code: 'invalid_format' },
+    });
+  });
+
+  it('carries the student’s learning-support areas in a fixed order, and refuses anything else', () => {
+    const supported = createPathRequest({ ...request, supports: ['math', 'reading'] });
+    expect(supported.ok && supported.value.supports).toEqual(['reading', 'math']);
+    expect(createPathRequest({ ...request, supports: ['dyslexia'] })).toMatchObject({
+      ok: false,
+      error: { field: 'supports', code: 'not_allowed' },
     });
   });
 

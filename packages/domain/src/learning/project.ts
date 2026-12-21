@@ -10,6 +10,7 @@ import type {
   UserId,
 } from '../shared/ids.ts';
 import type { Language } from '../shared/language.ts';
+import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { ok, type Result } from '../shared/result.ts';
 import {
   invalid,
@@ -94,6 +95,8 @@ export interface ProjectRequest {
   readonly standards: readonly string[];
   readonly angle: string | null;
   readonly days: number;
+  /** Learning-support areas built in for the whole class (needs, never conditions). */
+  readonly supports: readonly MaterialSupportArea[];
 }
 
 /** What the teacher asks for: the standards, an optional angle and how many days. */
@@ -101,6 +104,7 @@ export function checkProjectRequest(input: {
   readonly standards: readonly string[];
   readonly angle: string | null;
   readonly days: number;
+  readonly supports?: readonly string[];
 }): Result<ProjectRequest, ValidationError> {
   const standards = [...new Set(input.standards.map((code) => code.trim()).filter(Boolean))];
   if (standards.length < projectLimits.standards.min) return invalid('standards', 'required');
@@ -110,7 +114,9 @@ export function checkProjectRequest(input: {
   if (!angle.ok) return angle;
   if (!isWholeNumberIn(input.days, projectLimits.days))
     return outOfRange('days', projectLimits.days);
-  return ok({ standards, angle: angle.value, days: input.days });
+  const supports = parseMaterialSupports('supports', input.supports);
+  if (!supports.ok) return supports;
+  return ok({ standards, angle: angle.value, days: input.days, supports: supports.value });
 }
 
 /** The filled entries of a list, each checked for length. */

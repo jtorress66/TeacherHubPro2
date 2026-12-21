@@ -1,11 +1,4 @@
-import {
-  err,
-  isPlaceholder,
-  maxItemTextLength,
-  ok,
-  sameAnswer,
-  type Result,
-} from '@thp/domain';
+import { err, isPlaceholder, maxItemTextLength, ok, sameAnswer, type Result } from '@thp/domain';
 import type {
   DraftError,
   ExplanationRequest,
@@ -14,6 +7,7 @@ import type {
   LlmResponse,
 } from '@thp/ports';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 import { parseJsonObject } from '../drafting/json-reply.ts';
 import { languageEvidence, languageNames } from '../drafting/language.ts';
 
@@ -55,7 +49,11 @@ export function reviewExplanations(
   const explanations = list.map(asText);
   for (const [index, explanation] of explanations.entries()) {
     const number = String(index + 1);
-    if (explanation === '' || explanation.length > maxItemTextLength || isPlaceholder(explanation)) {
+    if (
+      explanation === '' ||
+      explanation.length > maxItemTextLength ||
+      isPlaceholder(explanation)
+    ) {
       return err(`Explanation ${number} must be one complete sentence of at most 300 characters.`);
     }
     if (sameAnswer(explanation, request.items[index]?.answer ?? '')) {
@@ -84,7 +82,10 @@ export class ExplanationWriter implements ExplanationWriterPort {
     }));
     return draftWithReview(this.llm, {
       system: explanationSystemPrompt,
-      prompt: `${stablePrefix}Write in ${languageNames[request.language]}.\n\nThe items:\n${JSON.stringify(items)}`,
+      prompt: [
+        `${stablePrefix}Write in ${languageNames[request.language]}.\n\nThe items:\n${JSON.stringify(items)}`,
+        ...[supportGuidance(request.supports)].filter((text) => text !== null),
+      ].join('\n\n'),
       stablePrefix,
       maxTokens,
       review: (reply) => reviewExplanations(reply, request),

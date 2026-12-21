@@ -49,6 +49,7 @@ export async function requestLearningPathsAction(
     language: text(data, 'language'),
     topic: text(data, 'topic'),
     esl: data.get('esl') === 'on',
+    studentSupports: data.get('studentSupports') === 'on',
     ...(lessons === '' ? {} : { lessonCount: Number(lessons) }),
   });
   if (!jobs.ok) return rejectedForm(jobs.error, locale, data);
@@ -78,6 +79,7 @@ export async function requestSkillPathsAction(
     subject: text(data, 'subject'),
     grade: text(data, 'grade'),
     language: text(data, 'language'),
+    studentSupports: data.get('studentSupports') === 'on',
   });
   if (!jobs.ok) return rejectedForm(jobs.error, locale, data);
   const ids = jobs.value.map((job) => job.id).join(',');

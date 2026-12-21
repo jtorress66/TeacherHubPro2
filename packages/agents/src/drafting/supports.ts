@@ -30,3 +30,30 @@ export function supportGuidance(areas: readonly MaterialSupportArea[]): string |
     ...chosen.map((area) => `- ${supportAreaGuidance[area]}`),
   ].join('\n');
 }
+
+/** How the study helper explains for each area: chat-sized, and never doing the work. */
+export const helperAreaGuidance: Readonly<Record<MaterialSupportArea, string>> = {
+  reading:
+    'Reading: short sentences, one idea at a time; put one key word in **bold** and say what it means.',
+  writing:
+    'Writing: when they need to write, offer a sentence starter they can finish in their own words.',
+  math: 'Math: one step per line; if an example helps, use different numbers from their own problem.',
+  attention: 'Attention and planning: give one small next step only, then ask one short question.',
+  language: 'Listening and language: simple everyday words and short sentences; no idioms.',
+  memory:
+    'Memory and processing: start with the one key fact they need, said the same way each time.',
+};
+
+/**
+ * Added to a study helper question when the student's teacher chose supports in these areas.
+ * Only the areas are sent; it changes how the helper explains, and the helper says nothing about
+ * it. The areas come in the catalogue's order, so the same student always reads the same.
+ */
+export function helperSupportGuidance(areas: readonly MaterialSupportArea[]): string | null {
+  const chosen = materialSupportAreas.filter((area) => areas.includes(area));
+  if (chosen.length === 0) return null;
+  return [
+    'How to explain (follow it, but never mention it, and still never give the answer):',
+    ...chosen.map((area) => `- ${helperAreaGuidance[area]}`),
+  ].join('\n');
+}

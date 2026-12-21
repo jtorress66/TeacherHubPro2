@@ -1,4 +1,6 @@
 import {
+  parseMaterialSupports,
+  type MaterialSupportArea,
   ok,
   unexplainedItems,
   withExplanations,
@@ -28,6 +30,8 @@ export const gameExplanationsJobKind = 'game.explain';
 
 interface ExplanationsPayload {
   readonly gameId: GameId;
+  /** Missing on jobs queued before learning supports. */
+  readonly supports?: readonly MaterialSupportArea[];
 }
 
 /** The game's items with the drafted explanations on the ones that had none, for review. */
@@ -52,13 +56,19 @@ export class RequestGameExplanations {
     },
   ) {}
 
-  async execute(input: { actor: User; gameId: GameId }): Promise<Result<Job, UseCaseError>> {
+  async execute(input: {
+    actor: User;
+    gameId: GameId;
+    supports?: readonly string[];
+  }): Promise<Result<Job, UseCaseError>> {
     const game = await findOwnGame(this.deps.games, input);
     if (!game.ok) return game;
+    const supports = parseMaterialSupports('supports', input.supports);
+    if (!supports.ok) return supports;
     if (unexplainedItems(game.value.content).length === 0) return fail('nothing_to_explain');
     const access = await checkAiAccess(this.deps, input.actor);
     if (!access.ok) return access;
-    const payload: ExplanationsPayload = { gameId: game.value.id };
+    const payload: ExplanationsPayload = { gameId: game.value.id, supports: supports.value };
     return ok(
       await this.deps.jobs.enqueue({
         schoolId: input.actor.schoolId,
@@ -85,13 +95,14 @@ export class GameExplanationsHandler implements JobHandler {
   ) {}
 
   async handle(job: Job): Promise<Result<ExplanationsDraft, { readonly code: JobFailure }>> {
-    const { gameId } = job.payload as ExplanationsPayload;
+    const { gameId, supports = [] } = job.payload as ExplanationsPayload;
     const game = await this.deps.games.findById(job.schoolId, gameId);
     if (game === null) return { ok: false, error: { code: 'failed' } };
     const items = unexplainedItems(game.content);
     const explained = await this.deps.explanationWriter.explain({
       language: game.language,
       items,
+      supports,
     });
     if (!explained.ok) return explained;
     const drafted = new Map(

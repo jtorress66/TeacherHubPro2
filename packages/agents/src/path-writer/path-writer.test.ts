@@ -4,6 +4,7 @@ import { FakeLlmClient, unwrap } from '@thp/testing';
 import { PathWriter, pathWriterSystemPrompt, reviewPath } from './path-writer.ts';
 import { pathMetrics, scorePath } from './path-scorecard.ts';
 import { eslGuidance } from '../drafting/esl.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 
 const requestOf = (overrides: Partial<PathRequestInput> = {}) =>
   unwrap(
@@ -85,6 +86,17 @@ describe('PathWriter', () => {
     const [plain, esl] = llm.requests.map((sent) => sent.messages[0]?.content ?? '');
     expect(plain).not.toContain(eslGuidance);
     expect(esl).toContain(eslGuidance);
+  });
+
+  it('builds in the student’s learning-support areas only when there are some', async () => {
+    const llm = new FakeLlmClient().replyWith(pathReply()).replyWith(pathReply());
+    const writer = new PathWriter(llm);
+    await writer.write(requestOf());
+    await writer.write(requestOf({ supports: ['attention', 'reading'] }));
+
+    const [plain, supported] = llm.requests.map((sent) => sent.messages[0]?.content ?? '');
+    expect(plain).not.toContain('Learning supports');
+    expect(supported).toContain(supportGuidance(['reading', 'attention']));
   });
 
   it('lets the writer choose what comes next when there is no topic', async () => {

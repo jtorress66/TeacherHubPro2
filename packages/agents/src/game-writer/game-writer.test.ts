@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createGameRequest, type GameRequestInput } from '@thp/domain';
 import { FakeLlmClient, unwrap } from '@thp/testing';
 import { gameWriterSystemPrompt, GameWriter, reviewGame } from './game-writer.ts';
+import { supportGuidance } from '../drafting/supports.ts';
 import { wordingFor } from './game-formats.ts';
 
 const requestOf = (overrides: Partial<GameRequestInput> = {}) =>
@@ -48,6 +49,15 @@ describe('GameWriter', () => {
     expect(prompt).toContain('Write everything in Spanish (español).');
     expect(prompt).toContain('Do not repeat these items: Sol');
     expect(prompt).not.toMatch(/student name|roster/i);
+  });
+
+  it('builds in the learning-support areas only when the teacher chose some', async () => {
+    const llm = new FakeLlmClient().replyWith(pairsReply).replyWith(pairsReply);
+    await new GameWriter(llm).write(requestOf());
+    await new GameWriter(llm).write(requestOf({ supports: ['reading'] }));
+    const [plain, supported] = llm.requests.map((r) => r.messages[0]?.content ?? '');
+    expect(plain).not.toContain('Learning supports');
+    expect(supported).toContain(supportGuidance(['reading']));
   });
 
   it('asks for the difficulty, and aligns to a standard with its official wording when given', async () => {

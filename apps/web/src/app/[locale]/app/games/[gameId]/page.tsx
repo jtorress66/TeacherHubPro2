@@ -299,13 +299,19 @@ export default async function GamePage(props: Props) {
         <section className="card stack" aria-labelledby="explain-heading">
           <h2 id="explain-heading">{t('games.explainTitle')}</h2>
           <p className="hint">{t('games.explainIntro', { count: unexplained })}</p>
-          <ExplainForm locale={locale} gameId={game.id} />
+          <ExplainForm locale={locale} gameId={game.id} learningSupports={school.preview} />
         </section>
       )}
 
       <h2>{t('games.freshTitle')}</h2>
       <p>{t('games.freshIntro')}</p>
-      <GameDraftForm locale={locale} gameId={game.id} mode={game.mode} topic={game.title} />
+      <GameDraftForm
+        locale={locale}
+        gameId={game.id}
+        mode={game.mode}
+        topic={game.title}
+        learningSupports={school.preview}
+      />
 
       <section className="card stack" aria-labelledby="add-items-heading">
         <h2 id="add-items-heading">{t('games.addFromTitle')}</h2>

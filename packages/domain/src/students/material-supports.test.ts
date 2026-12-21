@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { materialSupportAreas, parseMaterialSupports } from './material-supports.ts';
+import {
+  materialAreasOf,
+  materialSupportAreas,
+  parseMaterialSupports,
+} from './material-supports.ts';
 import { supportAreas } from './student-tools.ts';
 
 describe('the learning-support areas a teacher can ask AI material for', () => {
@@ -28,5 +32,14 @@ describe('the learning-support areas a teacher can ask AI material for', () => {
       ok: false,
       error: { field: 'supports', code: 'not_allowed' },
     });
+  });
+
+  it('turns a student’s supports into the areas AI material should support, classroom left out', () => {
+    expect(materialAreasOf(['one_at_a_time', 'calculator', 'easy_font', 'small_group'])).toEqual([
+      'reading',
+      'math',
+      'attention',
+    ]);
+    expect(materialAreasOf([])).toEqual([]);
   });
 });

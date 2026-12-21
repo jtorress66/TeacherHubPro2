@@ -18,6 +18,7 @@ import {
   type User,
 } from '@thp/domain';
 import type {
+  StudentProfileRepository,
   Clock,
   JobQueue,
   SampleSchoolRepository,
@@ -31,6 +32,7 @@ import { fail, type UseCaseError } from '../errors.ts';
 import { byName } from '../students/roster-order.ts';
 import { loadClassEvidence } from '../students/class-evidence.ts';
 import type { StudentSkillsDeps } from '../students/student-skills.ts';
+import { supportAreasOf } from './student-support-areas.ts';
 import {
   historyOf,
   learningPathJobKind,
@@ -114,6 +116,8 @@ export interface SkillPathsInput {
   readonly subject: string;
   readonly grade: string;
   readonly language?: string;
+  /** Build in each student's own learning-support areas (only the areas reach the AI). */
+  readonly studentSupports?: boolean;
 }
 
 /**
@@ -126,6 +130,7 @@ export class RequestSkillPaths {
     private readonly deps: SkillPathDeps &
       ConsentGateDeps & {
         readonly jobs: JobQueue;
+        readonly studentProfiles: StudentProfileRepository;
         readonly subscriptions: SubscriptionRepository;
         readonly schools: SchoolRepository;
         readonly sampleSchools: SampleSchoolRepository;
@@ -155,6 +160,12 @@ export class RequestSkillPaths {
     const gate = await consentGate(this.deps, actor.schoolId);
     const students = asked.filter((student) => gate.aiAllowedFor(student));
     if (students.length === 0) return fail('no_ai_permission');
+    const areasOf = await supportAreasOf(
+      this.deps,
+      actor.schoolId,
+      students.map((student) => student.id),
+      input.studentSupports === true,
+    );
     const jobs: Job[] = [];
     for (const student of students) {
       const focus = focuses.get(student.id);
@@ -169,6 +180,7 @@ export class RequestSkillPaths {
         mastered: earlier.mastered,
         focus: focus.focus,
         standards: focus.standards,
+        supports: areasOf(student.id),
       });
       if (!request.ok) return request;
       const payload: LearningPathPayload = {

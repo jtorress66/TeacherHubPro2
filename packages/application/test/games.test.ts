@@ -231,6 +231,22 @@ describe('Games: AI drafts', () => {
     ).toEqual(forbidden);
   });
 
+  it('passes on the learning-support areas the teacher chose', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    valueOf(
+      await new RequestGameDraft(world).execute({
+        ...draftInput,
+        actor: s.actor,
+        supports: ['attention'],
+      }),
+    );
+    const claimed = await world.jobs.claimNext(['game.generate']);
+    if (claimed === null) throw new Error('no job');
+    valueOf(await new GameDraftHandler(world).handle(claimed));
+    expect(world.gameWriter.requests[0]?.supports).toEqual(['attention']);
+  });
+
   it('a failed draft fails the job', async () => {
     const world = { ...makeWorld(), gameWriter: new FakeGameWriter('ai_unavailable') };
     const s = await setUp(world);

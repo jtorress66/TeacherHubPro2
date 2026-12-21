@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ProjectRequest } from '@thp/ports';
 import { FakeLlmClient, unwrap } from '@thp/testing';
+import { supportGuidance } from '../drafting/supports.ts';
 import { ProjectWriter, projectSystemPrompt, reviewProject } from './project-writer.ts';
 
 const request: ProjectRequest = {
@@ -15,6 +16,7 @@ const request: ProjectRequest = {
   angle: 'our town after the storm',
   days: 3,
   language: 'en',
+  supports: [],
 };
 
 const project = {
@@ -82,6 +84,15 @@ describe('ProjectWriter', () => {
     expect(prompt).toContain('Write in English.');
     expect(prompt.startsWith(message?.stablePrefix ?? '')).toBe(true);
     expect(message?.stablePrefix).not.toContain('CCSS');
+    expect(prompt).not.toContain('Learning supports');
+  });
+
+  it('builds in the learning-support areas the teacher chose', async () => {
+    const llm = new FakeLlmClient().replyWith(JSON.stringify(project));
+    await new ProjectWriter(llm).write({ ...request, supports: ['writing', 'attention'] });
+    expect(llm.requests[0]?.messages[0]?.content).toContain(
+      supportGuidance(['writing', 'attention']),
+    );
   });
 
   it('asks again with the problem when a reply cannot be used', async () => {

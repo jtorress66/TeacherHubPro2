@@ -22,6 +22,17 @@ describe('createGameRequest', () => {
       avoid: [],
       standard: null,
       difficulty: 'medium',
+      supports: [],
+    });
+  });
+
+  it('carries learning-support areas in a fixed order, and refuses anything else', () => {
+    expect(
+      valueOf(createGameRequest({ ...input, supports: ['memory', 'reading'] })).supports,
+    ).toEqual(['reading', 'memory']);
+    expect(errorOf(createGameRequest({ ...input, supports: ['autism'] }))).toEqual({
+      field: 'supports',
+      code: 'not_allowed',
     });
   });
 

@@ -11,7 +11,7 @@ import { ContentWriter } from '../content-writer/content-writer.ts';
 import { LessonPlanner } from '../lesson-planner/lesson-planner.ts';
 import { PresentationWriter } from '../presentation-writer/presentation-writer.ts';
 import { RubricWriter } from '../rubric-writer/rubric-writer.ts';
-import { supportAreaGuidance, supportGuidance } from './supports.ts';
+import { helperSupportGuidance, supportAreaGuidance, supportGuidance } from './supports.ts';
 
 const conditionWords = /dyslex|dyscalcul|dysgraph|adhd|autis|asperger|dyspraxi/iu;
 
@@ -26,6 +26,16 @@ describe('the learning-support guidance', () => {
     expect(text).toContain('Every answer stays correct.');
     expect(text).toContain('Never name, mention or hint at a disability, diagnosis or condition');
     expect(supportGuidance([...materialSupportAreas])).not.toMatch(conditionWords);
+  });
+
+  it('tells the study helper how to explain, in a fixed order, without naming anything about the student', () => {
+    expect(helperSupportGuidance([])).toBeNull();
+    const text = helperSupportGuidance(['attention', 'reading']) ?? '';
+    expect(text.indexOf('Reading')).toBeLessThan(text.indexOf('Attention'));
+    expect(text).not.toContain('Math');
+    expect(text).toContain('never mention');
+    expect(text).toContain('never give the answer');
+    expect(helperSupportGuidance([...materialSupportAreas])).not.toMatch(conditionWords);
   });
 
   it('lists only the chosen areas, always in the same order, so the same choice reads the same', () => {

@@ -114,6 +114,7 @@ describe('game forms', () => {
           count: '10',
           language: 'xx',
           gameId: 'game-1',
+          supports: 'reading',
         }),
       ),
     ).toEqual({
@@ -127,6 +128,7 @@ describe('game forms', () => {
         count: 10,
         language: 'es',
         gameId: 'game-1',
+        supports: ['reading'],
       },
     });
     const plain = parseGameDraftForm(
@@ -134,6 +136,7 @@ describe('game forms', () => {
     );
     expect(plain.input).not.toHaveProperty('count');
     expect(plain.input).not.toHaveProperty('gameId');
+    expect(plain.input).not.toHaveProperty('supports');
   });
 
   it('reads the adjusted scores, leaving blanks to the draft', () => {

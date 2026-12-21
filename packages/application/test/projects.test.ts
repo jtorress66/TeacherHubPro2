@@ -69,6 +69,7 @@ describe('Real-world projects: the AI drafts a project for the teacher', () => {
         angle: 'our town after the storm',
         days: 3,
         language: s.actor.language,
+        supports: [],
       },
     ]);
     expect(JSON.stringify(world.projectWriter.requests)).not.toContain('Ana');
@@ -78,6 +79,21 @@ describe('Real-world projects: the AI drafts a project for the teacher', () => {
       ownerId: s.actor.id,
       days: [['Day 1 step'], ['Day 2 step'], ['Day 3 step']],
     });
+  });
+
+  it('passes on the learning-support areas the teacher chose', async () => {
+    const world = makeWorld();
+    const s = await gradedClass(world);
+    valueOf(
+      await new RequestProject(world).execute({
+        actor: s.actor,
+        classId: s.cls.id,
+        ...request,
+        supports: ['writing'],
+      }),
+    );
+    await runJobs(world);
+    expect(world.projectWriter.requests[0]).toMatchObject({ supports: ['writing'] });
   });
 
   it('checks the request and the AI access before queueing anything', async () => {

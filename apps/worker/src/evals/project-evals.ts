@@ -26,6 +26,7 @@ const project = (
   angle,
   days,
   language,
+  supports: [],
 });
 
 /**

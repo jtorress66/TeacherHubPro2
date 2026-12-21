@@ -8,11 +8,7 @@ import {
   type StandardsCase,
   type StandardsMetric,
 } from '@thp/agents';
-import {
-  describeStandard,
-  type QuestionForStandards,
-  type QuestionId,
-} from '@thp/domain';
+import { describeStandard, type QuestionForStandards, type QuestionId } from '@thp/domain';
 import type { LlmClient } from '@thp/ports';
 import { problemOf, Recording, type CaseResult, type EvalReport } from './eval-report.ts';
 

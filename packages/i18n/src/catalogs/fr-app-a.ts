@@ -762,6 +762,8 @@ export const frAppA = {
     helperStatusOff: 'Désactivée pour cette classe',
     helperEnable: 'Activer l’aide aux devoirs pour cette classe',
     helperDailyLimit: 'Questions par élève et par jour',
+    helperSupportsNote:
+      'Pour un élève qui a des aides d’apprentissage, l’assistant explique comme le demandent ses domaines d’aide (par exemple, une petite étape à la fois). Il ne donne toujours jamais la réponse, et seuls les domaines sont envoyés à l’IA.',
     helperDailyLimitHint:
       'De 1 à {max}. Une nouvelle journée commence à minuit dans votre fuseau horaire.',
     helperSave: 'Enregistrer les réglages',

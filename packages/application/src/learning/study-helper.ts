@@ -28,6 +28,7 @@ import {
   type User,
 } from '@thp/domain';
 import type {
+  StudentProfileRepository,
   AssignmentRepository,
   AttachmentRepository,
   ClassRepository,
@@ -49,6 +50,7 @@ import { isReady, openLink, type LinkDeps } from '../assignments/student-portal.
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import type { ChatRun } from '../marketing/chat.ts';
+import { supportAreasOf } from './student-support-areas.ts';
 
 // TeacherHubPro 2.0 step 2.9: an AI study helper on the student link. It is off until the
 // teacher turns it on, guides instead of answering, stays within the class's current standards,
@@ -269,7 +271,12 @@ function historyOf(turns: readonly StudyHelperTurn[], current: StudyHelperTurn):
  * class lost the helper meanwhile is not answered (and does not count).
  */
 export class RunNextStudyHelperTurn {
-  constructor(private readonly deps: HelperDeps & { readonly studyHelper: StudyHelperWriter }) {}
+  constructor(
+    private readonly deps: HelperDeps & {
+      readonly studyHelper: StudyHelperWriter;
+      readonly studentProfiles: StudentProfileRepository;
+    },
+  ) {}
 
   async execute(): Promise<ChatRun> {
     const turn = await this.deps.studyHelperTurns.claimNext();
@@ -291,6 +298,7 @@ export class RunNextStudyHelperTurn {
     }
     const { topics, avoid } = await topicsFor(this.deps, student, settings);
     const topic = describeStandard(turn.standard);
+    const areasOf = await supportAreasOf(this.deps, student.schoolId, [student.id], true);
     const reply = await this.deps.studyHelper.reply({
       subject: cls.subject,
       grade: cls.grade,
@@ -300,6 +308,7 @@ export class RunNextStudyHelperTurn {
       avoid,
       history: historyOf(await recentTurns(this.deps, student), turn),
       message: turn.message,
+      supports: areasOf(student.id),
     });
     if (!reply.ok) {
       await this.deps.studyHelperTurns.fail(turn.id);
