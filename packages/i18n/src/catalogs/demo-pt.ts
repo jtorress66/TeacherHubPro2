@@ -82,6 +82,10 @@ export const demoPt: DemoMessages = {
         title: 'Diário de notas e boletins',
         intro: 'Categorias com pesos, semestres e boletins, a partir das notas que você confirmou.',
       },
+      students: {
+        title: 'Conheça cada aluno',
+        intro: 'Veja as habilidades de cada aluno, agrupe a turma pelo que ela precisa e planeje apoios que você aprova.',
+      },
       games: {
         title: 'Jogos educativos',
         intro:
@@ -113,6 +117,10 @@ export const demoPt: DemoMessages = {
         title: 'Para escolas e redes de ensino',
         intro:
           'Uso, controles, um registro das decisões da IA e os seus dados, tudo em um só lugar.',
+      },
+      growth: {
+        title: 'Cresça como professor',
+        intro: 'Um coach privado e uma biblioteca compartilhada entre professores ajudam você a continuar melhorando.',
       },
     },
     steps: {
@@ -435,6 +443,91 @@ export const demoPt: DemoMessages = {
         title: 'Sete idiomas',
         text: 'Use o aplicativo em inglês, espanhol, francês, português, alemão, italiano ou chinês. A IA escreve no idioma que você escolher.',
         alt: 'A página de configurações com o seletor de idioma.',
+      },
+      questionStandards: {
+        title: 'Padrões em cada pergunta',
+        text: 'Marque cada pergunta com os padrões que ela avalia. A IA sugere e você aprova.',
+        alt: 'Um editor de perguntas com padrões marcados em cada pergunta.',
+      },
+      skillGroups: {
+        title: 'Veja quem precisa de quê',
+        text: 'As notas confirmadas dão a cada aluno um nível em cada padrão. A Inteligência da sala de aula agrupa a turma em reensinar, praticar e dominado, com as evidências.',
+        alt: 'A página de habilidades de uma turma com alunos agrupados por nível em cada padrão.',
+      },
+      supportPlan: {
+        title: 'Planos de apoio para cada grupo',
+        text: 'Para qualquer grupo, a IA redige um plano de apoio com atividades e minutos, sem nomes de alunos. Você edita e aprova, e depois cria a ficha ou o jogo.',
+        alt: 'Um rascunho de plano de apoio da IA com uma meta e atividades com tempo.',
+      },
+      followUp: {
+        title: 'Confira se funcionou',
+        text: 'Uma verificação de acompanhamento mostra a nota de cada aluno antes e depois do plano. Você registra o resultado e a Central de Comando conta o tempo economizado.',
+        alt: 'O acompanhamento de um plano de apoio com notas antes e depois.',
+      },
+      learningProfile: {
+        title: 'Um perfil para cada aluno',
+        text: 'O perfil de aprendizagem de cada aluno mostra pontos fortes, progresso, histórico de apoios e apoios, só a partir de notas confirmadas.',
+        alt: 'O perfil de aprendizagem de um aluno com pontos fortes e progresso.',
+      },
+      learningSupports: {
+        title: 'Apoios, não rótulos',
+        text: 'Marque o que um aluno precisa, nunca um rótulo. As páginas dele abrem com ferramentas como letras fáceis de ler, uma pergunta por vez e leitura em voz alta.',
+        alt: 'Os apoios de um aluno, marcados por área de necessidade.',
+      },
+      adaptedAssignment: {
+        title: 'Tarefas adaptadas',
+        text: 'Peça uma versão de uma tarefa para alunos escolhidos. Eles a veem com o mesmo título, sem rótulo. Mais fácil de acessar, nunca mais fácil de passar.',
+        alt: 'Uma tarefa com uma versão adaptada para alunos escolhidos.',
+      },
+      adaptedGame: {
+        title: 'Jogos adaptados',
+        text: 'Os alunos escolhidos jogam a própria versão de um jogo como lição de casa, sem rótulo, e as respostas certas continuam valendo.',
+        alt: 'Um jogo com uma versão adaptada para alunos escolhidos.',
+      },
+      studyHelper: {
+        title: 'Um ajudante de estudo',
+        text: 'Quando você ativa, os alunos perguntam a um ajudante de estudo sobre os temas da turma no próprio link. Ele não sai do tema e você pode ler cada conversa.',
+        alt: 'Um aluno pergunta ao ajudante de estudo sobre frações em um celular.',
+      },
+      projects: {
+        title: 'Projetos do mundo real',
+        text: 'A IA redige um projeto do mundo real com uma rubrica. Você edita e atribui, e quando os alunos entregam, a IA sugere uma nota que você confirma.',
+        alt: 'Um rascunho de projeto do mundo real com dias, tarefas e uma rubrica.',
+      },
+      familyCards: {
+        title: 'Cartões de aprendizagem para famílias',
+        text: 'A IA redige um cartão que explica uma habilidade no idioma da família. As famílias só o veem depois que você confere e compartilha.',
+        alt: 'O celular de uma família com um cartão sobre uma habilidade que o filho aprende.',
+      },
+      schoolLearning: {
+        title: 'A aprendizagem em toda a escola',
+        text: 'A direção vê os níveis de habilidade de todas as turmas a partir de resultados confirmados, sem nomes de alunos, e como mudaram.',
+        alt: 'O painel de aprendizagem da escola com níveis de habilidade por turma.',
+      },
+      impactReport: {
+        title: 'Relatórios de impacto verificados',
+        text: 'Os relatórios, feitos só com registros confirmados, comparam o antes e o durante e são publicados como um link selado que você pode compartilhar ou desativar.',
+        alt: 'Um relatório de impacto verificado comparando o antes e o durante.',
+      },
+      privacyCenter: {
+        title: 'A central de privacidade',
+        text: 'Veja por quanto tempo os dados são guardados e quem abriu cada registro de aluno. Um diretor vê a aprendizagem da escola, mas não abre registros fora das próprias turmas.',
+        alt: 'A central de privacidade com os dados guardados e o registro de acessos.',
+      },
+      pilot: {
+        title: 'Um piloto estruturado',
+        text: 'Monte um piloto com metas como frequência ou horas economizadas. Um painel ao vivo acompanha tudo, e Concluir congela o relatório.',
+        alt: 'Um piloto da escola com metas e o progresso até agora.',
+      },
+      growthCoach: {
+        title: 'Seu coach de crescimento privado',
+        text: 'Defina metas e reflita sobre suas aulas, e o coach sugere ideias para testar. É privado: só você vê.',
+        alt: 'O coach de crescimento de um professor com uma meta e ideias para testar.',
+      },
+      sharedLibrary: {
+        title: 'Compartilhe com outros professores',
+        text: 'Compartilhe rubricas e planos com sua escola ou com todos os professores. O que é compartilhado é revisado antes, e você pode copiar o que outros compartilham.',
+        alt: 'A biblioteca compartilhada com rubricas e planos de professores.',
       },
     },
   },

@@ -76,6 +76,12 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       t('skills.helperLeft', { left: 3, limit: 3 }),
     );
     await expect(student.getByLabel(t('skills.helperTopic'))).toContainText(fractions);
+    // On the smallest phones the page fits the screen: nothing runs off the side.
+    await student.setViewportSize({ width: 320, height: 640 });
+    expect(
+      await student.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    await student.setViewportSize({ width: 1280, height: 720 });
     await ask(student, locale, 'Why is 1/2 the same as 2/4?');
     await expect(student.getByTestId('helper-reply').last()).toContainText('Local hint');
     await expect(student.getByTestId('helper-left')).toHaveText(

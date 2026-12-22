@@ -3410,7 +3410,9 @@ tr[aria-current='true'] {
   background: var(--accent-soft);
   color: var(--text);
   font-weight: 700;
-  white-space: nowrap;
+  /* Wraps on narrow phones and in longer languages, so the page never runs off the side. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .helper-chat {

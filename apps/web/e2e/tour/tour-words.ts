@@ -28,6 +28,31 @@ export interface TourWords {
   readonly teacherReply: string;
   /** A made-up family applying online. */
   readonly applicant: Applicant;
+  /** Three tests and a follow-up check on the science standards, for the skills pages. */
+  readonly skillTests: readonly [string, string, string, string];
+  /** The support plan's goal as the teacher words it, and the outcome they record. */
+  readonly planGoal: string;
+  readonly outcomeNote: string;
+  /** One of Lucía's interests, on her learning profile. */
+  readonly interest: string;
+  /** A space quiz game for the imported class (one question a line, * marks the answer). */
+  readonly spaceGame: string;
+  readonly spaceGameContent: string;
+  /** What a student asks the study helper. */
+  readonly helperQuestion: string;
+  /** A real-world project: its angle, and the title the teacher gives it. */
+  readonly projectAngle: string;
+  readonly projectTitle: string;
+  /** The family card's title, as the teacher checks it. */
+  readonly familyCardTitle: string;
+  /** A verified impact report and a pilot. */
+  readonly impactTitle: string;
+  readonly pilotName: string;
+  /** A growth goal and a lesson reflection (no student names). */
+  readonly growthGoal: string;
+  readonly growthWentWell: string;
+  /** What the teacher says about work shared in the library. */
+  readonly shareSummary: string;
   /** Three students' accommodations, for the imported roster. */
   readonly needs: readonly [string, string, string];
 }
@@ -71,6 +96,22 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       childLast: 'Bennett',
       staffNote: 'Visit scheduled for Tuesday at 9.',
     },
+    skillTests: ['Sun and Earth test', 'Shadows check', 'Stars quiz', 'Day and night check'],
+    planGoal: 'Explain day and night with a globe and a flashlight',
+    outcomeNote: 'The globe and flashlight helped. All three moved up.',
+    interest: 'Drawing comics',
+    spaceGame: 'Space explorers',
+    spaceGameContent:
+      'Which planet is closest to the Sun? | *Mercury | Venus | Mars\nWhy do we have day and night? | The Moon moves | *Earth spins | Clouds cover the Sun\nWhat is the Sun? | A planet | *A star | A moon',
+    helperQuestion: 'Why is it day here when it is night in Australia?',
+    projectAngle: 'a shadow clock for our school garden',
+    projectTitle: 'Build a shadow clock',
+    familyCardTitle: 'Why we have day and night',
+    impactTitle: 'Fall attendance report',
+    pilotName: 'Winter pilot',
+    growthGoal: 'Use wait time after each question',
+    growthWentWell: 'The globe demo kept everyone curious, and more hands went up when I waited.',
+    shareSummary: 'Ready to use in grade 4 and 5 science.',
     needs: [
       'Extra time on tests; questions read aloud',
       'Preferential seating',
@@ -115,6 +156,28 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       childLast: 'Rivera',
       staffNote: 'Visita programada para el martes a las 9.',
     },
+    skillTests: [
+      'Prueba del Sol y la Tierra',
+      'Repaso de sombras',
+      'Prueba de estrellas',
+      'Repaso del día y la noche',
+    ],
+    planGoal: 'Explicar el día y la noche con un globo terráqueo y una linterna',
+    outcomeNote: 'El globo y la linterna ayudaron. Los tres mejoraron.',
+    interest: 'Dibujar cómics',
+    spaceGame: 'Exploradores del espacio',
+    spaceGameContent:
+      '¿Qué planeta está más cerca del Sol? | *Mercurio | Venus | Marte\n¿Por qué hay día y noche? | La Luna se mueve | *La Tierra gira | Las nubes tapan el Sol\n¿Qué es el Sol? | Un planeta | *Una estrella | Una luna',
+    helperQuestion: '¿Por qué es de día aquí cuando es de noche en Australia?',
+    projectAngle: 'un reloj de sombra para el huerto de la escuela',
+    projectTitle: 'Construye un reloj de sombra',
+    familyCardTitle: 'Por qué hay día y noche',
+    impactTitle: 'Informe de asistencia de otoño',
+    pilotName: 'Piloto de invierno',
+    growthGoal: 'Dar tiempo de espera tras cada pregunta',
+    growthWentWell:
+      'La demostración con el globo despertó la curiosidad, y se levantaron más manos cuando esperé.',
+    shareSummary: 'Listo para usar en ciencias de 4.º y 5.º grado.',
     needs: [
       'Tiempo adicional en pruebas; lectura en voz alta de las preguntas',
       'Ubicación preferencial en el salón',
@@ -159,6 +222,28 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       childLast: 'Martin',
       staffNote: 'Visite prévue mardi à 9 h.',
     },
+    skillTests: [
+      'Test Soleil et Terre',
+      'Contrôle sur les ombres',
+      'Quiz sur les étoiles',
+      'Contrôle jour et nuit',
+    ],
+    planGoal: 'Expliquer le jour et la nuit avec un globe et une lampe de poche',
+    outcomeNote: 'Le globe et la lampe ont aidé. Les trois élèves ont progressé.',
+    interest: 'Dessiner des BD',
+    spaceGame: 'Explorateurs de l’espace',
+    spaceGameContent:
+      'Quelle planète est la plus proche du Soleil ? | *Mercure | Vénus | Mars\nPourquoi y a-t-il le jour et la nuit ? | La Lune bouge | *La Terre tourne sur elle-même | Les nuages cachent le Soleil\nQu’est-ce que le Soleil ? | Une planète | *Une étoile | Une lune',
+    helperQuestion: 'Pourquoi fait-il jour ici quand il fait nuit en Australie ?',
+    projectAngle: 'un cadran solaire pour le jardin de l’école',
+    projectTitle: 'Construire un cadran solaire',
+    familyCardTitle: 'Pourquoi il y a le jour et la nuit',
+    impactTitle: 'Rapport d’assiduité de l’automne',
+    pilotName: 'Pilote d’hiver',
+    growthGoal: 'Laisser un temps d’attente après chaque question',
+    growthWentWell:
+      'La démonstration avec le globe a éveillé la curiosité, et plus de mains se sont levées quand j’ai attendu.',
+    shareSummary: 'Prêt à l’emploi en sciences, en CM1 et CM2.',
     needs: [
       'Temps supplémentaire aux évaluations ; lecture des questions à voix haute',
       'Place près du tableau',
@@ -203,6 +288,28 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       childLast: 'Souza',
       staffNote: 'Visita marcada para terça às 9h.',
     },
+    skillTests: [
+      'Teste do Sol e da Terra',
+      'Revisão das sombras',
+      'Quiz das estrelas',
+      'Revisão de dia e noite',
+    ],
+    planGoal: 'Explicar o dia e a noite com um globo e uma lanterna',
+    outcomeNote: 'O globo e a lanterna ajudaram. Os três avançaram.',
+    interest: 'Desenhar quadrinhos',
+    spaceGame: 'Exploradores do espaço',
+    spaceGameContent:
+      'Qual planeta está mais perto do Sol? | *Mercúrio | Vênus | Marte\nPor que existem o dia e a noite? | A Lua se move | *A Terra gira | As nuvens cobrem o Sol\nO que é o Sol? | Um planeta | *Uma estrela | Uma lua',
+    helperQuestion: 'Por que é dia aqui quando é noite na Austrália?',
+    projectAngle: 'um relógio de sol para a horta da escola',
+    projectTitle: 'Construa um relógio de sol',
+    familyCardTitle: 'Por que existem o dia e a noite',
+    impactTitle: 'Relatório de frequência do outono',
+    pilotName: 'Piloto de inverno',
+    growthGoal: 'Dar tempo de espera após cada pergunta',
+    growthWentWell:
+      'A demonstração com o globo despertou a curiosidade, e mais mãos se levantaram quando esperei.',
+    shareSummary: 'Pronto para usar em ciências do 4.º e 5.º ano.',
     needs: [
       'Tempo extra nas provas; leitura das perguntas em voz alta',
       'Lugar preferencial na sala',
@@ -247,6 +354,28 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       childLast: 'Schneider',
       staffNote: 'Besuch am Dienstag um 9 Uhr vereinbart.',
     },
+    skillTests: [
+      'Test Sonne und Erde',
+      'Kurztest Schatten',
+      'Quiz zu Sternen',
+      'Kurztest Tag und Nacht',
+    ],
+    planGoal: 'Tag und Nacht mit einem Globus und einer Taschenlampe erklären',
+    outcomeNote: 'Globus und Taschenlampe haben geholfen. Alle drei haben sich verbessert.',
+    interest: 'Comics zeichnen',
+    spaceGame: 'Weltraumforscher',
+    spaceGameContent:
+      'Welcher Planet ist der Sonne am nächsten? | *Merkur | Venus | Mars\nWarum gibt es Tag und Nacht? | Der Mond bewegt sich | *Die Erde dreht sich | Wolken verdecken die Sonne\nWas ist die Sonne? | Ein Planet | *Ein Stern | Ein Mond',
+    helperQuestion: 'Warum ist es hier Tag, wenn in Australien Nacht ist?',
+    projectAngle: 'eine Schattenuhr für unseren Schulgarten',
+    projectTitle: 'Baut eine Schattenuhr',
+    familyCardTitle: 'Warum es Tag und Nacht gibt',
+    impactTitle: 'Anwesenheitsbericht Herbst',
+    pilotName: 'Winterpilot',
+    growthGoal: 'Nach jeder Frage Wartezeit geben',
+    growthWentWell:
+      'Die Vorführung mit dem Globus hat alle neugierig gemacht, und als ich gewartet habe, meldeten sich mehr Kinder.',
+    shareSummary: 'Sofort einsetzbar im Sachunterricht der Klassen 4 und 5.',
     needs: [
       'Mehr Zeit bei Tests; Fragen werden vorgelesen',
       'Sitzplatz vorne',
@@ -291,6 +420,28 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       childLast: 'Rossi',
       staffNote: 'Visita fissata per martedì alle 9.',
     },
+    skillTests: [
+      'Verifica Sole e Terra',
+      'Ripasso sulle ombre',
+      'Quiz sulle stelle',
+      'Ripasso giorno e notte',
+    ],
+    planGoal: 'Spiegare il giorno e la notte con un mappamondo e una torcia',
+    outcomeNote: 'Il mappamondo e la torcia hanno aiutato. Tutti e tre sono migliorati.',
+    interest: 'Disegnare fumetti',
+    spaceGame: 'Esploratori dello spazio',
+    spaceGameContent:
+      'Quale pianeta è più vicino al Sole? | *Mercurio | Venere | Marte\nPerché ci sono il giorno e la notte? | La Luna si muove | *La Terra ruota | Le nuvole coprono il Sole\nChe cos’è il Sole? | Un pianeta | *Una stella | Una luna',
+    helperQuestion: 'Perché qui è giorno quando in Australia è notte?',
+    projectAngle: 'una meridiana per l’orto della scuola',
+    projectTitle: 'Costruiamo una meridiana',
+    familyCardTitle: 'Perché ci sono il giorno e la notte',
+    impactTitle: 'Rapporto sulle presenze d’autunno',
+    pilotName: 'Progetto pilota invernale',
+    growthGoal: 'Lasciare tempo di attesa dopo ogni domanda',
+    growthWentWell:
+      'La dimostrazione con il mappamondo ha incuriosito tutti, e quando ho aspettato si sono alzate più mani.',
+    shareSummary: 'Pronto da usare in scienze in quarta e quinta.',
     needs: [
       'Tempo aggiuntivo nelle verifiche; domande lette ad alta voce',
       'Posto in prima fila',
@@ -331,6 +482,22 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
       childLast: '王',
       staffNote: '已约好星期二上午 9 点参观。',
     },
+    skillTests: ['太阳与地球测验', '影子小测', '恒星测验', '昼夜复习小测'],
+    planGoal: '用地球仪和手电筒讲解昼夜变化',
+    outcomeNote: '地球仪和手电筒很有帮助，三位学生都进步了。',
+    interest: '画漫画',
+    spaceGame: '太空探险家',
+    spaceGameContent:
+      '哪颗行星离太阳最近？ | *水星 | 金星 | 火星\n为什么会有白天和黑夜？ | 月亮在移动 | *地球在自转 | 云遮住了太阳\n太阳是什么？ | 行星 | *恒星 | 卫星',
+    helperQuestion: '为什么我们这里是白天时，澳大利亚是黑夜？',
+    projectAngle: '为学校花园做一个影子钟',
+    projectTitle: '制作影子钟',
+    familyCardTitle: '为什么会有白天和黑夜',
+    impactTitle: '秋季出勤报告',
+    pilotName: '冬季试点',
+    growthGoal: '每次提问后留出等待时间',
+    growthWentWell: '用地球仪演示时大家都很好奇，我多等一会儿后，举手的人更多了。',
+    shareSummary: '可直接用于四、五年级科学课。',
     needs: ['考试延长时间；题目朗读', '优先座位', '每 20 分钟短暂休息'],
   },
 };

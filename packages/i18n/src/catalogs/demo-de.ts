@@ -84,6 +84,10 @@ export const demoDe: DemoMessages = {
         intro:
           'Gewichtete Kategorien, Halbjahre und Zeugnisse, aus den Noten, die Sie bestätigt haben.',
       },
+      students: {
+        title: 'Jede Schülerin und jeden Schüler kennen',
+        intro: 'Sehen Sie die Fähigkeiten jedes Kindes, gruppieren Sie die Klasse nach Bedarf und planen Sie Förderung, die Sie freigeben.',
+      },
       games: {
         title: 'Lernspiele',
         intro: 'Elf Spielmodi, mit einer Erklärung zu jeder Antwort und Auswertung nach Standards.',
@@ -114,6 +118,10 @@ export const demoDe: DemoMessages = {
         title: 'Für Schulen und Bezirke',
         intro:
           'Nutzung, Einstellungen, ein Protokoll der KI-Freigaben und Ihre Daten, alles an einem Ort.',
+      },
+      growth: {
+        title: 'Als Lehrkraft wachsen',
+        intro: 'Ein privater Coach und eine Bibliothek, die Lehrkräfte teilen, helfen Ihnen, immer besser zu werden.',
       },
     },
     steps: {
@@ -436,6 +444,91 @@ export const demoDe: DemoMessages = {
         title: 'Sieben Sprachen',
         text: 'Nutzen Sie die App auf Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch oder Chinesisch. Die KI schreibt in der Sprache, die Sie wählen.',
         alt: 'Die Einstellungsseite mit der Sprachauswahl.',
+      },
+      questionStandards: {
+        title: 'Standards an jeder Frage',
+        text: 'Ordnen Sie jeder Frage die Standards zu, die sie prüft. Die KI schlägt sie vor, Sie geben frei.',
+        alt: 'Ein Fragen-Editor mit Standards an jeder Frage.',
+      },
+      skillGroups: {
+        title: 'Sehen, wer was braucht',
+        text: 'Bestätigte Noten geben jedem Kind eine Stufe für jeden Standard. Der Klassen-Überblick gruppiert die Klasse in neu erklären, üben und beherrscht, mit den Belegen.',
+        alt: 'Die Fähigkeiten-Seite einer Klasse mit Gruppen nach Stufe für jeden Standard.',
+      },
+      supportPlan: {
+        title: 'Förderpläne für jede Gruppe',
+        text: 'Für jede Gruppe entwirft die KI einen Förderplan mit Aktivitäten und Minuten, ohne Namen. Sie bearbeiten und geben ihn frei und erstellen dann das Arbeitsblatt oder Spiel.',
+        alt: 'Ein KI-Entwurf eines Förderplans mit Ziel und zeitlich geplanten Aktivitäten.',
+      },
+      followUp: {
+        title: 'Prüfen, ob es gewirkt hat',
+        text: 'Eine Folgeprüfung zeigt das Ergebnis jedes Kindes vor und nach dem Plan. Sie tragen das Ergebnis ein, und die Kommandozentrale zählt die gesparte Zeit.',
+        alt: 'Die Folgeprüfung eines Förderplans mit Ergebnissen vorher und nachher.',
+      },
+      learningProfile: {
+        title: 'Ein Profil für jedes Kind',
+        text: 'Das Lernprofil jedes Kindes zeigt Stärken, Fortschritt, Förderverlauf und Hilfen, nur aus bestätigten Noten.',
+        alt: 'Das Lernprofil eines Kindes mit Stärken und Fortschritt.',
+      },
+      learningSupports: {
+        title: 'Hilfen statt Etiketten',
+        text: 'Kreuzen Sie an, was ein Kind braucht, nie ein Etikett. Seine Seiten öffnen sich dann mit Werkzeugen wie gut lesbarer Schrift, einer Frage nach der anderen und Vorlesen.',
+        alt: 'Die Hilfen eines Kindes, nach Bereich angekreuzt.',
+      },
+      adaptedAssignment: {
+        title: 'Angepasste Aufgaben',
+        text: 'Lassen Sie eine Fassung einer Aufgabe für ausgewählte Kinder erstellen. Sie sehen sie unter demselben Titel, ohne Etikett. Leichter zugänglich, nie leichter zu bestehen.',
+        alt: 'Eine Aufgabe mit einer angepassten Fassung für ausgewählte Kinder.',
+      },
+      adaptedGame: {
+        title: 'Angepasste Spiele',
+        text: 'Ausgewählte Kinder spielen ihre eigene Fassung eines Spiels als Hausaufgabe, ohne Etikett, und ihre richtigen Antworten zählen weiterhin.',
+        alt: 'Ein Spiel mit einer angepassten Fassung für ausgewählte Kinder.',
+      },
+      studyHelper: {
+        title: 'Eine Lernhilfe für Kinder',
+        text: 'Wenn Sie sie einschalten, fragen Kinder über ihren eigenen Link eine Lernhilfe zu den Themen ihrer Klasse. Sie bleibt beim Thema, und Sie können jedes Gespräch lesen.',
+        alt: 'Ein Kind fragt die Lernhilfe auf dem Handy zu Brüchen.',
+      },
+      projects: {
+        title: 'Projekte aus dem echten Leben',
+        text: 'Die KI entwirft ein lebensnahes Projekt mit Bewertungsraster. Sie bearbeiten und vergeben es, und bei der Abgabe schlägt die KI eine Note vor, die Sie bestätigen.',
+        alt: 'Ein Projektentwurf mit Tagen, Aufgaben und Bewertungsraster.',
+      },
+      familyCards: {
+        title: 'Lernkarten für Familien',
+        text: 'Die KI entwirft eine Karte, die eine Fähigkeit in der Sprache der Familie erklärt. Familien sehen sie erst, wenn Sie sie geprüft und geteilt haben.',
+        alt: 'Das Handy einer Familie mit einer Karte zu einer Fähigkeit, die ihr Kind lernt.',
+      },
+      schoolLearning: {
+        title: 'Lernen in der ganzen Schule',
+        text: 'Die Schulleitung sieht die Fähigkeitsstufen aller Klassen aus bestätigten Ergebnissen, ohne Namen, und wie sie sich verändert haben.',
+        alt: 'Das Lern-Dashboard der Schule mit Fähigkeitsstufen nach Klasse.',
+      },
+      impactReport: {
+        title: 'Geprüfte Wirkungsberichte',
+        text: 'Berichte nur aus bestätigten Daten vergleichen vorher und währenddessen und werden als versiegelter Link veröffentlicht, den Sie teilen oder abschalten können.',
+        alt: 'Ein geprüfter Wirkungsbericht, der vorher und währenddessen vergleicht.',
+      },
+      privacyCenter: {
+        title: 'Das Datenschutz-Center',
+        text: 'Sehen Sie, wie lange Daten aufbewahrt werden und wer welche Schülerakte geöffnet hat. Die Schulleitung sieht das Lernen der Schule, öffnet aber keine Akten außerhalb eigener Klassen.',
+        alt: 'Das Datenschutz-Center mit Aufbewahrung und Zugriffsprotokoll.',
+      },
+      pilot: {
+        title: 'Ein strukturiertes Pilotprojekt',
+        text: 'Richten Sie ein Pilotprojekt mit Zielen wie Anwesenheit oder gesparten Stunden ein. Eine Live-Ansicht verfolgt sie, und Abschließen friert den Bericht ein.',
+        alt: 'Ein Pilotprojekt der Schule mit Zielen und dem bisherigen Stand.',
+      },
+      growthCoach: {
+        title: 'Ihr privater Coach',
+        text: 'Setzen Sie Ziele und reflektieren Sie Ihren Unterricht, und der Coach schlägt Ideen zum Ausprobieren vor. Er ist privat: nur Sie sehen ihn.',
+        alt: 'Der Coach einer Lehrkraft mit einem Ziel und Ideen zum Ausprobieren.',
+      },
+      sharedLibrary: {
+        title: 'Mit anderen Lehrkräften teilen',
+        text: 'Teilen Sie Bewertungsraster und Pläne mit Ihrer Schule oder allen Lehrkräften. Geteiltes wird zuerst geprüft, und Sie können übernehmen, was andere teilen.',
+        alt: 'Die gemeinsame Bibliothek mit Bewertungsrastern und Plänen von Lehrkräften.',
       },
     },
   },

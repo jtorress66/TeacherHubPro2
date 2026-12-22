@@ -82,6 +82,10 @@ export const demoIt: DemoMessages = {
         title: 'Registro dei voti e pagelle',
         intro: 'Categorie ponderate, semestri e pagelle, a partire dai voti che ha confermato.',
       },
+      students: {
+        title: 'Conosci ogni studente',
+        intro: 'Veda le abilità di ogni studente, raggruppi la classe in base a ciò di cui ha bisogno e pianifichi un supporto che approva Lei.',
+      },
       games: {
         title: 'Giochi educativi',
         intro:
@@ -113,6 +117,10 @@ export const demoIt: DemoMessages = {
         title: 'Per scuole e distretti',
         intro:
           'Utilizzo, controlli, un registro delle decisioni dell’IA e i Suoi dati, tutto in un unico posto.',
+      },
+      growth: {
+        title: 'Crescere come insegnante',
+        intro: 'Un coach privato e una biblioteca condivisa tra insegnanti La aiutano a migliorare sempre.',
       },
     },
     steps: {
@@ -435,6 +443,91 @@ export const demoIt: DemoMessages = {
         title: 'Sette lingue',
         text: 'Usi l’app in inglese, spagnolo, francese, portoghese, tedesco, italiano o cinese. L’IA scrive nella lingua che sceglie.',
         alt: 'La pagina delle impostazioni con la scelta della lingua.',
+      },
+      questionStandards: {
+        title: 'Standard su ogni domanda',
+        text: 'Colleghi a ogni domanda gli standard che verifica. L’IA li suggerisce e Lei approva.',
+        alt: 'Un editor di domande con gli standard su ogni domanda.',
+      },
+      skillGroups: {
+        title: 'Veda chi ha bisogno di cosa',
+        text: 'I voti confermati danno a ogni studente un livello su ogni standard. Intelligenza della classe raggruppa la classe in da rispiegare, da esercitare e acquisito, con le prove.',
+        alt: 'La pagina delle abilità di una classe con gli studenti raggruppati per livello su ogni standard.',
+      },
+      supportPlan: {
+        title: 'Piani di supporto per ogni gruppo',
+        text: 'Per ogni gruppo, l’IA prepara un piano di supporto con attività e minuti, senza nomi di studenti. Lei lo modifica e approva, poi crea la sua scheda o il suo gioco.',
+        alt: 'Una bozza di piano di supporto dell’IA con un obiettivo e attività a tempo.',
+      },
+      followUp: {
+        title: 'Verifica che abbia funzionato',
+        text: 'Una verifica di controllo mostra il punteggio di ogni studente prima e dopo il piano. Lei registra l’esito e il Centro di controllo conta il tempo risparmiato.',
+        alt: 'Il controllo di un piano di supporto con i punteggi prima e dopo.',
+      },
+      learningProfile: {
+        title: 'Un profilo per ogni studente',
+        text: 'Il profilo di apprendimento di ogni studente mostra punti di forza, progressi, storia dei supporti e supporti, solo da voti confermati.',
+        alt: 'Il profilo di apprendimento di uno studente con punti di forza e progressi.',
+      },
+      learningSupports: {
+        title: 'Supporti, non etichette',
+        text: 'Spunti ciò di cui uno studente ha bisogno, mai un’etichetta. Le sue pagine si aprono con strumenti come lettere facili da leggere, una domanda alla volta e lettura ad alta voce.',
+        alt: 'I supporti di uno studente, spuntati per area di bisogno.',
+      },
+      adaptedAssignment: {
+        title: 'Compiti adattati',
+        text: 'Chieda una versione di un compito per studenti scelti. La vedono con lo stesso titolo, senza etichetta. Più facile da affrontare, mai più facile da superare.',
+        alt: 'Un compito con una versione adattata per studenti scelti.',
+      },
+      adaptedGame: {
+        title: 'Giochi adattati',
+        text: 'Gli studenti scelti giocano la propria versione di un gioco come compito, senza etichetta, e le risposte giuste contano lo stesso.',
+        alt: 'Un gioco con una versione adattata per studenti scelti.',
+      },
+      studyHelper: {
+        title: 'Un aiuto allo studio',
+        text: 'Quando lo attiva, gli studenti fanno domande a un aiuto allo studio sugli argomenti della classe, dal proprio link. Resta in tema e Lei può leggere ogni conversazione.',
+        alt: 'Uno studente chiede all’aiuto allo studio delle frazioni, su un telefono.',
+      },
+      projects: {
+        title: 'Progetti dal mondo reale',
+        text: 'L’IA prepara un progetto concreto con una rubrica. Lei lo modifica e lo assegna e, quando gli studenti lo consegnano, l’IA suggerisce un voto che conferma Lei.',
+        alt: 'Una bozza di progetto concreto con giorni, attività e una rubrica.',
+      },
+      familyCards: {
+        title: 'Schede di apprendimento per le famiglie',
+        text: 'L’IA prepara una scheda che spiega un’abilità nella lingua della famiglia. Le famiglie la vedono solo dopo che Lei l’ha controllata e condivisa.',
+        alt: 'Il telefono di una famiglia con una scheda su un’abilità che il figlio sta imparando.',
+      },
+      schoolLearning: {
+        title: 'L’apprendimento in tutta la scuola',
+        text: 'La dirigenza vede i livelli di abilità di tutte le classi dai risultati confermati, senza nomi di studenti, e come sono cambiati.',
+        alt: 'Il cruscotto di apprendimento della scuola con i livelli di abilità per classe.',
+      },
+      impactReport: {
+        title: 'Report di impatto verificati',
+        text: 'I report, costruiti solo da dati confermati, confrontano il prima e il durante e si pubblicano come link sigillato che può condividere o disattivare.',
+        alt: 'Un report di impatto verificato che confronta il prima e il durante.',
+      },
+      privacyCenter: {
+        title: 'Il centro privacy',
+        text: 'Veda per quanto tempo si conservano i dati e chi ha aperto ogni scheda studente. Un dirigente vede l’apprendimento della scuola, ma non apre schede fuori dalle proprie classi.',
+        alt: 'Il centro privacy con la conservazione dei dati e il registro degli accessi.',
+      },
+      pilot: {
+        title: 'Un progetto pilota strutturato',
+        text: 'Imposti un pilota con obiettivi come la frequenza o le ore risparmiate. Un pannello in tempo reale li segue e Termina congela il report.',
+        alt: 'Un progetto pilota della scuola con obiettivi e progressi finora.',
+      },
+      growthCoach: {
+        title: 'Il Suo coach privato',
+        text: 'Fissi obiettivi e rifletta sulle Sue lezioni, e il coach suggerisce idee da provare. È privato: lo vede solo Lei.',
+        alt: 'Il coach di un insegnante con un obiettivo e idee da provare.',
+      },
+      sharedLibrary: {
+        title: 'Condivida con altri insegnanti',
+        text: 'Condivida rubriche e piani con la Sua scuola o con tutti gli insegnanti. Il materiale condiviso viene prima controllato e può copiare ciò che condividono gli altri.',
+        alt: 'La biblioteca condivisa con rubriche e piani degli insegnanti.',
       },
     },
   },
