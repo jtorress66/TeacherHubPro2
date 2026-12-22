@@ -26,7 +26,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     await page.goto(`/${locale}/app/learning`);
     const form = page.getByRole('form', { name: t('learning.draftTitle') });
-    await form.getByLabel(t('learning.student')).selectOption({ label: 'Ana Zayas' });
+    await form
+      .getByLabel(t('learning.student'), { exact: true })
+      .selectOption({ label: 'Ana Zayas' });
     await form.getByLabel(t('learning.topic')).fill('Comparing numbers');
     await form.getByLabel(t('learning.lessonCount')).fill('3');
     await form.getByLabel(t('esl.label')).check();

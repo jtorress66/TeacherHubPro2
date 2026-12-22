@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, studentTab } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -16,6 +16,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // Ben's page has a Contacts card.
     await page.getByRole('link', { name: 'Acosta', exact: true }).click();
+    await studentTab(page, locale, 'skills.tabWork');
     const form = page.getByRole('form', { name: t('contacts.heading') });
     const field = (name: string) => form.locator(`[name="${name}"]`);
     await field('guardians.0.name').fill('María Acosta');
