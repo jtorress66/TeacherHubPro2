@@ -18,6 +18,8 @@ import {
   InMemoryGameVersionRepository,
   InMemoryLivePlayerRepository,
   InMemoryLiveSessionRepository,
+  InMemorySchoolRepository,
+  InMemoryStudentProfileRepository,
 } from '@thp/testing';
 import { createLiveCommands } from './commands.ts';
 import { createLessonCommands } from './lesson-commands.ts';
@@ -44,6 +46,8 @@ async function start() {
     livePlayers: new InMemoryLivePlayerRepository(),
     liveAnswers: new InMemoryLiveAnswerRepository(),
     gameVersions: new InMemoryGameVersionRepository(),
+    schools: new InMemorySchoolRepository(),
+    studentProfiles: new InMemoryStudentProfileRepository(),
     ticketSigner: signer,
   };
   const game = aGame();

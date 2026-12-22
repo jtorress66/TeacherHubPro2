@@ -41,6 +41,7 @@ import {
   type PracticeInput,
   type RoundResult,
 } from '../games/play.ts';
+import { playerTools, type LiveSupportDeps } from './live-supports.ts';
 import type { LiveActor } from './live-tickets.ts';
 
 // The commands the realtime server runs for a verified actor. The host (or the server's own
@@ -176,7 +177,7 @@ function responseOf(input: {
 
 /** A player's answer, timed and scored on the server; the last one in reveals the question. */
 export class SubmitLiveAnswer {
-  constructor(private readonly deps: PlayDeps) {}
+  constructor(private readonly deps: PlayDeps & LiveSupportDeps) {}
 
   async execute(input: {
     readonly actor: LiveActor;
@@ -210,6 +211,7 @@ export class SubmitLiveAnswer {
       question: input.question,
       prompt: liveQuestions(game.value, mode, seed, modes)?.[input.question]?.prompt ?? '',
       ...result,
+      extraTime: (await playerTools(this.deps, player))?.extraTime ?? false,
       now: this.deps.clock.now(),
     });
     if (!answer.ok) return answer;

@@ -1442,6 +1442,7 @@ export const deAppB = {
     notFound:
       'Kein offenes Spiel und kein offener Unterricht mit dieser PIN. Prüfe die PIN auf dem Bildschirm.',
     chooseAnswer: 'Antwort {n}: {option}',
+    takeYourTime: 'Lass dir Zeit: Schnelligkeit ändert deine Punkte nicht.',
     yourTeam: 'Du bist im {team}!',
     teamRank: 'Dein Team ist auf Platz {rank}.',
     typeAnswer: 'Gib deine Antwort ein',

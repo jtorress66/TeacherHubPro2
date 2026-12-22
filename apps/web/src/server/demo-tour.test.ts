@@ -82,6 +82,10 @@ describe('the demo tour', () => {
       'schools',
       'schools',
     ]);
+    // Supports in a live game follow the ordinary player's screen, on the student's phone.
+    const live = tourSteps.filter((s) => s.chapter === 'live').map((s) => s.id);
+    expect(live.indexOf('liveSupports')).toBe(live.indexOf('livePlayer') + 1);
+    expect(tourSteps.find((s) => s.id === 'liveSupports')?.device).toBe('phone');
     // Students and families see theirs on a phone.
     expect(tourSteps.find((s) => s.id === 'studyHelper')?.device).toBe('phone');
     expect(tourSteps.find((s) => s.id === 'familyCards')?.device).toBe('phone');

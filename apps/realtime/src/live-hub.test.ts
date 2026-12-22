@@ -20,6 +20,8 @@ import {
   InMemoryGameVersionRepository,
   InMemoryLivePlayerRepository,
   InMemoryLiveSessionRepository,
+  InMemorySchoolRepository,
+  InMemoryStudentProfileRepository,
 } from '@thp/testing';
 import { createLiveCommands } from './commands.ts';
 import { LiveHub, type Connection, type Scheduler } from './live-hub.ts';
@@ -79,6 +81,8 @@ async function setUp() {
     livePlayers: new InMemoryLivePlayerRepository(),
     liveAnswers: new InMemoryLiveAnswerRepository(),
     gameVersions: new InMemoryGameVersionRepository(),
+    schools: new InMemorySchoolRepository(),
+    studentProfiles: new InMemoryStudentProfileRepository(),
     ticketSigner: new FakeTicketSigner(),
   };
   const game = aGame({ classId: 'class-1' as ClassId });

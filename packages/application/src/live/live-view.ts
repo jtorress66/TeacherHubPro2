@@ -22,6 +22,8 @@ import {
   type LiveSession,
   type LiveSessionId,
   type LiveStatus,
+  type LiveTools,
+  type Language,
   type QuestionStats,
   type Result,
   type TeamRow,
@@ -37,6 +39,7 @@ import type {
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { studentGame } from '../games/game-versions.ts';
+import { playerTools, type LiveSupportDeps } from './live-supports.ts';
 import type { LiveActor } from './live-tickets.ts';
 
 export interface LiveBoardRow {
@@ -57,6 +60,8 @@ export interface LiveView {
   readonly kind: LiveKind;
   readonly status: LiveStatus;
   readonly title: string;
+  /** The language the game is written in, for read-aloud. */
+  readonly language: Language;
   readonly mode: GameModeId;
   /** For the host's screen only. */
   readonly pin: string | null;
@@ -107,6 +112,8 @@ export interface LiveView {
      * all were right). Null during the game, in self-paced sessions, and for modes without practice.
      */
     readonly missed: readonly number[] | null;
+    /** What the player's supports open on this device; null with 2.0 turned off. */
+    readonly tools: LiveTools | null;
   } | null;
   /** Self-paced sessions, for the host: each player's plays and best score so far. */
   readonly selfPaced:
@@ -121,7 +128,7 @@ export interface LiveView {
 
 const leaderboardSize = 10;
 
-interface ViewDeps {
+interface ViewDeps extends LiveSupportDeps {
   readonly liveSessions: LiveSessionRepository;
   readonly livePlayers: LivePlayerRepository;
   readonly liveAnswers: LiveAnswerRepository;
@@ -201,6 +208,7 @@ export class GetLiveView {
       kind: session.kind,
       status: session.status,
       title: game.title,
+      language: game.language,
       mode: session.mode,
       pin: isHost ? session.pin : null,
       current: session.current,
@@ -236,6 +244,7 @@ export class GetLiveView {
               rank: board.find((row) => row.playerId === you.id)?.rank ?? board.length,
               ...pick(standingOf(you.id, answers)),
               answeredCurrent: lastAnswer !== null,
+              tools: await playerTools(this.deps, you),
               lastAnswer:
                 lastAnswer === null || !revealed
                   ? null

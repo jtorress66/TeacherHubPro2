@@ -50,8 +50,14 @@ export function JoinFlow(props: {
 
   const lobby = found?.lobby ?? null;
   if (ticket !== null && found !== null) {
-    const Screen = found.kind === 'lesson' ? LessonStudentScreen : PlayerScreen;
-    return <Screen locale={props.locale} realtimeUrl={props.realtimeUrl} ticket={ticket} />;
+    const screen = { locale: props.locale, realtimeUrl: props.realtimeUrl, ticket };
+    return found.kind === 'lesson' ? (
+      <main className="student-page">
+        <LessonStudentScreen {...screen} />
+      </main>
+    ) : (
+      <PlayerScreen {...screen} />
+    );
   }
 
   const find = async () => {
@@ -85,7 +91,7 @@ export function JoinFlow(props: {
   };
 
   return (
-    <div className="stack live-join-flow">
+    <main className="student-page stack live-join-flow">
       <h1>{lobby?.title ?? t('play.title')}</h1>
       {message !== null ? (
         <p role="alert" className="alert">
@@ -140,6 +146,6 @@ export function JoinFlow(props: {
           </ul>
         </>
       )}
-    </div>
+    </main>
   );
 }

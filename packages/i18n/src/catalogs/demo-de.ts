@@ -325,6 +325,11 @@ export const demoDe: DemoMessages = {
         text: 'Jeder Schüler antwortet auf dem eigenen Gerät, gegen die Uhr, mit Punkten für Tempo und Serien.',
         alt: 'Ein Schüler beantwortet eine Frage im Live-Spiel auf dem Handy.',
       },
+      liveSupports: {
+        title: 'Die Hilfen spielen mit',
+        text: 'Die Hilfen eines Kindes begleiten es ins Spiel: gut lesbare Schrift, vorgelesene Fragen, ein Taschenrechner und bei mehr Zeitbedarf die vollen Tempopunkte. Zu sehen sind sie nur auf dem eigenen Gerät.',
+        alt: 'Eine Live-Spielfrage auf dem Handy eines Kindes, mit Vorlesetaste und gut lesbarer Schrift.',
+      },
       liveReveal: {
         title: 'Auflösen, erklären, weiterspielen',
         text: 'Nach jeder Frage zeigt die große Leinwand die richtige Antwort, wie die Klasse geantwortet hat und warum, danach die Bestenliste.',

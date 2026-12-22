@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
-import type { LiveQuestion, LiveStyle } from '@thp/domain';
+import { useEffect, useId, useState, type ReactNode } from 'react';
+import type { LiveQuestion, LiveStyle, LiveTools } from '@thp/domain';
 import type { GameRound, LiveView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
@@ -10,7 +10,12 @@ import {
   startLivePracticeAction,
   startSelfPacedRoundAction,
 } from '../../app/_lib/live-actions.ts';
+import { liveReadParts, questionPart } from '../../server/live-read-parts.ts';
+import { choicesFrom } from '../../server/reading-choices.ts';
 import { GamePlayer } from '../game-player.tsx';
+import { MathTools } from '../math-tools.tsx';
+import { ReadAloud } from '../read-aloud.tsx';
+import { ReadingTools } from '../reading-tools.tsx';
 import { RevealExplanation } from './reveal-explanation.tsx';
 import { AnswerOptions } from './answer-options.tsx';
 import { SliderAnswerForm, TypedAnswerForm } from '../answer-inputs.tsx';
@@ -18,10 +23,25 @@ import { useCountdown, useLiveSocket } from './use-live-socket.ts';
 import { LivePicture } from '../game-picture.tsx';
 import { colourOf, teamName } from './teams.tsx';
 
+/** The math aids the student's teacher chose, folded away until needed; nothing without them. */
+function PlayerMathTools(props: { readonly locale: Locale; readonly tools: LiveTools | null }) {
+  const { tools } = props;
+  if (tools === null || !(tools.calculator || tools.numberLine || tools.timesTable)) return null;
+  return (
+    <MathTools
+      locale={props.locale}
+      calculator={tools.calculator}
+      numberLine={tools.numberLine}
+      timesTable={tools.timesTable}
+    />
+  );
+}
+
 /** A self-paced session: the student plays the game with the regular player. */
 function SelfPaced(props: {
   readonly locale: Locale;
   readonly ticket: string;
+  readonly tools: LiveTools | null;
   /** After a round is saved, so the host's table shows it. */
   readonly onFinished: () => void;
 }) {
@@ -33,18 +53,21 @@ function SelfPaced(props: {
   }, [props.ticket]);
   if (round === null) return null;
   return (
-    <GamePlayer
-      locale={props.locale}
-      initial={round}
-      preview={false}
-      pictures={{ ticket: props.ticket }}
-      start={startSelfPacedRoundAction.bind(null, props.ticket)}
-      finish={async (input) => {
-        const reply = await finishSelfPacedRoundAction(props.ticket, input);
-        if (reply.ok) props.onFinished();
-        return reply;
-      }}
-    />
+    <>
+      <GamePlayer
+        locale={props.locale}
+        initial={round}
+        preview={false}
+        pictures={{ ticket: props.ticket }}
+        start={startSelfPacedRoundAction.bind(null, props.ticket)}
+        finish={async (input) => {
+          const reply = await finishSelfPacedRoundAction(props.ticket, input);
+          if (reply.ok) props.onFinished();
+          return reply;
+        }}
+      />
+      <PlayerMathTools locale={props.locale} tools={props.tools} />
+    </>
   );
 }
 
@@ -53,6 +76,7 @@ function LivePractice(props: {
   readonly locale: Locale;
   readonly ticket: string;
   readonly missed: readonly number[] | null;
+  readonly tools: LiveTools | null;
 }) {
   const t = createTranslator(props.locale);
   const [round, setRound] = useState<GameRound | null>(null);
@@ -61,15 +85,18 @@ function LivePractice(props: {
   if (missed === null || missed.length === 0) return null;
   if (round !== null) {
     return (
-      <GamePlayer
-        locale={props.locale}
-        initial={round}
-        preview={false}
-        fullRounds={false}
-        pictures={{ ticket: props.ticket }}
-        start={startLivePracticeAction.bind(null, props.ticket)}
-        finish={finishLivePracticeAction.bind(null, props.ticket)}
-      />
+      <>
+        <GamePlayer
+          locale={props.locale}
+          initial={round}
+          preview={false}
+          fullRounds={false}
+          pictures={{ ticket: props.ticket }}
+          start={startLivePracticeAction.bind(null, props.ticket)}
+          finish={finishLivePracticeAction.bind(null, props.ticket)}
+        />
+        <PlayerMathTools locale={props.locale} tools={props.tools} />
+      </>
     );
   }
   return (
@@ -194,6 +221,93 @@ function RevealMessage({ view, locale }: { readonly view: LiveView; readonly loc
   );
 }
 
+/** The time left as a bar that runs down; the seconds are written beside it. */
+function TimeBar(props: { readonly seconds: number; readonly total: number }) {
+  const left = props.total === 0 ? 0 : Math.min(1, props.seconds / props.total);
+  return (
+    <div className="live-time" aria-hidden="true">
+      <span style={{ transform: `scaleX(${String(left)})` }} />
+    </div>
+  );
+}
+
+/** The question on screen: the time left, the question, then how to answer it. */
+function QuestionTurn(props: {
+  readonly locale: Locale;
+  readonly ticket: string;
+  readonly view: LiveView;
+  readonly question: LiveQuestion;
+  readonly seconds: number;
+  readonly onAnswer: (answer: LiveAnswer) => void;
+}) {
+  const t = createTranslator(props.locale);
+  const turn = useId();
+  const { view, question } = props;
+  const tools = view.you?.tools ?? null;
+  const parts = liveReadParts(question, { true: t('gamePlay.true'), false: t('gamePlay.false') });
+  const answering = view.you?.answeredCurrent !== true;
+  return (
+    <>
+      <section id={turn} className="live-turn">
+        <div className="live-turn-status">
+          <span className="chip">
+            {t('live.questionOf', { n: view.current + 1, total: view.questionCount })}
+          </span>
+          <span className="live-seconds">{t('live.timeLeft', { seconds: props.seconds })}</span>
+        </div>
+        <TimeBar seconds={props.seconds} total={view.questionSeconds} />
+        {tools?.extraTime === true && answering ? (
+          <p className="live-calm">{t('play.takeYourTime')}</p>
+        ) : null}
+        <h2 className="live-question" data-read-part={questionPart}>
+          {question.prompt}
+        </h2>
+        <LivePicture picture={question.picture} ticket={props.ticket} />
+        {tools?.readAloud === true && answering ? (
+          <p>
+            <ReadAloud
+              locale={props.locale}
+              language={view.language}
+              text={question.prompt}
+              parts={parts}
+              scopeId={turn}
+            />
+          </p>
+        ) : null}
+        {answering ? (
+          <LiveAnswerInput locale={props.locale} question={question} onAnswer={props.onAnswer} />
+        ) : (
+          <p role="status" className="notice live-sent">
+            {t('play.answered')}
+          </p>
+        )}
+      </section>
+      <PlayerMathTools locale={props.locale} tools={tools} />
+    </>
+  );
+}
+
+/**
+ * The student's page. In a school with 2.0, with the reading tools their teacher's supports start
+ * them with; what the student changes lasts for this game only.
+ */
+function PlayerPage(props: {
+  readonly locale: Locale;
+  readonly you: LiveView['you'];
+  readonly children: ReactNode;
+}) {
+  const tools = props.you?.tools ?? null;
+  // Where the page starts is fixed when it opens: every answer sends a new view.
+  const [start] = useState(() => (tools === null ? null : choicesFrom(tools.display)));
+  const page = <main className="student-page">{props.children}</main>;
+  if (start === null || props.you === null) return page;
+  return (
+    <ReadingTools locale={props.locale} start={start} onlyFor={props.you.playerId}>
+      {page}
+    </ReadingTools>
+  );
+}
+
 /** A student's device during a session: answer buttons, then how it went. */
 export function PlayerScreen(props: {
   readonly locale: Locale;
@@ -204,71 +318,75 @@ export function PlayerScreen(props: {
   const { view, receivedAt, state, send } = useLiveSocket(props.realtimeUrl, props.ticket);
   const seconds = useCountdown(view, receivedAt);
   if (view === null) {
-    return <p role="status">{t(state === 'closed' ? 'live.reconnecting' : 'live.connecting')}</p>;
+    return (
+      <main className="student-page">
+        <p role="status">{t(state === 'closed' ? 'live.reconnecting' : 'live.connecting')}</p>
+      </main>
+    );
   }
   const name = view.you?.firstName ?? '';
+  const tools = view.you?.tools ?? null;
 
   return (
-    <div className="stack live-player">
-      {state === 'closed' ? <p className="alert">{t('live.reconnecting')}</p> : null}
-      <h1>{view.title}</h1>
-      <YourTeam view={view} locale={props.locale} />
+    <PlayerPage locale={props.locale} you={view.you}>
+      <div className="stack live-player">
+        {state === 'closed' ? <p className="alert">{t('live.reconnecting')}</p> : null}
+        <h1>{view.title}</h1>
+        <YourTeam view={view} locale={props.locale} />
 
-      {view.kind === 'self_paced' && view.status === 'open' ? (
-        <SelfPaced
-          locale={props.locale}
-          ticket={props.ticket}
-          onFinished={() => {
-            send({ type: 'refresh' });
-          }}
-        />
-      ) : null}
-
-      {view.status === 'lobby' ? <p role="status">{t('play.waiting', { name })}</p> : null}
-
-      {view.status === 'question' && view.question ? (
-        <>
-          <p className="muted">
-            {t('live.questionOf', { n: view.current + 1, total: view.questionCount })} ·{' '}
-            {t('live.timeLeft', { seconds })}
-          </p>
-          <h2 className="live-question">{view.question.prompt}</h2>
-          <LivePicture picture={view.question.picture} ticket={props.ticket} />
-          {view.you?.answeredCurrent ? (
-            <p role="status">{t('play.answered')}</p>
-          ) : (
-            <LiveAnswerInput
-              locale={props.locale}
-              question={view.question}
-              onAnswer={(answer) => {
-                send({ type: 'answer', question: view.current, ...answer });
-              }}
-            />
-          )}
-        </>
-      ) : null}
-
-      {view.status === 'reveal' ? (
-        <>
-          <RevealMessage view={view} locale={props.locale} />
-          <RevealExplanation locale={props.locale} explanation={view.reveal?.explanation ?? null} />
-          <Standing view={view} locale={props.locale} />
-        </>
-      ) : null}
-
-      {view.status === 'ended' ? (
-        <>
-          <p role="status" className="game-result">
-            {t('play.ended')}
-          </p>
-          {view.kind === 'live' ? <Standing view={view} locale={props.locale} /> : null}
-          <LivePractice
+        {view.kind === 'self_paced' && view.status === 'open' ? (
+          <SelfPaced
             locale={props.locale}
             ticket={props.ticket}
-            missed={view.you?.missed ?? null}
+            tools={tools}
+            onFinished={() => {
+              send({ type: 'refresh' });
+            }}
           />
-        </>
-      ) : null}
-    </div>
+        ) : null}
+
+        {view.status === 'lobby' ? <p role="status">{t('play.waiting', { name })}</p> : null}
+
+        {view.status === 'question' && view.question ? (
+          <QuestionTurn
+            key={view.current}
+            locale={props.locale}
+            ticket={props.ticket}
+            view={view}
+            question={view.question}
+            seconds={seconds}
+            onAnswer={(answer) => {
+              send({ type: 'answer', question: view.current, ...answer });
+            }}
+          />
+        ) : null}
+
+        {view.status === 'reveal' ? (
+          <>
+            <RevealMessage view={view} locale={props.locale} />
+            <RevealExplanation
+              locale={props.locale}
+              explanation={view.reveal?.explanation ?? null}
+            />
+            <Standing view={view} locale={props.locale} />
+          </>
+        ) : null}
+
+        {view.status === 'ended' ? (
+          <>
+            <p role="status" className="game-result">
+              {t('play.ended')}
+            </p>
+            {view.kind === 'live' ? <Standing view={view} locale={props.locale} /> : null}
+            <LivePractice
+              locale={props.locale}
+              ticket={props.ticket}
+              missed={view.you?.missed ?? null}
+              tools={tools}
+            />
+          </>
+        ) : null}
+      </div>
+    </PlayerPage>
   );
 }

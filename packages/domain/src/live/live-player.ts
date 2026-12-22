@@ -40,6 +40,7 @@ export interface LiveAnswer {
   readonly correct: boolean;
   /** False for a poll vote, which has no right answer and never counts. */
   readonly scored: boolean;
+  /** How long the answer took, for points and ties; 0 for a student with extra time. */
   readonly ms: number;
   readonly points: number;
 }
@@ -106,6 +107,8 @@ export interface AnswerInput {
   readonly credit?: number;
   /** False for a poll vote. */
   readonly scored?: boolean;
+  /** The student has extra time: in time, the answer counts as given at once. */
+  readonly extraTime?: boolean;
   readonly now: Date;
 }
 
@@ -116,9 +119,10 @@ export function answerQuestion(input: AnswerInput): Result<LiveAnswer, Validatio
   if (!onScreen || player.removedAt !== null) return invalid('answer', 'not_allowed');
   if (input.previous.some((a) => a.question === question)) return invalid('answer', 'duplicate');
   const started = session.questionStartedAt?.getTime() ?? input.now.getTime();
-  const ms = Math.max(0, input.now.getTime() - started);
+  const elapsed = Math.max(0, input.now.getTime() - started);
   const limitMs = questionLimitMs(session);
-  if (ms > limitMs) return invalid('answer', 'out_of_range');
+  if (elapsed > limitMs) return invalid('answer', 'out_of_range');
+  const ms = input.extraTime === true ? 0 : elapsed;
   const scored = input.scored ?? true;
   const full = livePoints({
     correct: scored && input.correct,

@@ -2942,6 +2942,93 @@ html:has(.m-chat) {
   font-size: 1.1rem;
 }
 
+/* A student's turn in a live game: a card with the time running down, then large answers. */
+.live-turn {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 60% at 100% 0%, var(--accent-soft), transparent 70%), var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.live-turn > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.live-turn-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.live-seconds {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-time {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.live-time span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 1s linear;
+}
+
+.live-calm {
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.live-turn .answer {
+  overflow-wrap: anywhere;
+  animation: live-rise 0.35s ease-out backwards;
+}
+
+.live-turn .answer:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.live-turn .answer:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.live-turn .answer:nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes live-rise {
+  from {
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-turn .answer {
+    animation: none;
+  }
+
+  .live-time span {
+    transition: none;
+  }
+}
+
 /* Typed and slider answers, on a phone in a live game and in the self-paced player. */
 .answer-input {
   display: grid;

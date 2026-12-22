@@ -41,7 +41,9 @@ export function AnswerOptions(props: {
             <span className="answer-shape" aria-hidden="true">
               {shapes[option] ?? '●'}
             </span>
-            <span className="answer-text">{label}</span>
+            <span className="answer-text" data-read-part={option}>
+              {label}
+            </span>
             {props.counts ? (
               <span className="answer-count">{props.counts[option] ?? 0}</span>
             ) : null}

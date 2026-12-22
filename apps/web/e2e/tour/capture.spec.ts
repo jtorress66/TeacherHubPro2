@@ -584,8 +584,26 @@ async function games(tour: Tour) {
   await take(tour, 'coverage');
 }
 
+/** The supports a sample student's teacher ticks, which then follow them into the live game. */
+async function supportInGames(tour: Tour, firstName: string) {
+  const { page, t } = tour;
+  await page.goto(tour.sampleClass);
+  await page.getByRole('row').filter({ hasText: firstName }).getByRole('link').first().click();
+  const supports = page.getByRole('form', { name: t('skills.supportsTitle') });
+  for (const name of ['easy_font', 'read_aloud', 'calculator', 'extra_time'] as const) {
+    await supports
+      .getByRole('checkbox', { name: t(`skills.support_${name}`), exact: true })
+      .check();
+  }
+  await supports.getByRole('button', { name: t('skills.supportsSave') }).click();
+  await expect(
+    page.getByRole('status').filter({ hasText: t('skills.supportsSaved') }),
+  ).toBeVisible();
+}
+
 async function live(tour: Tour) {
   const { page, t, browser, locale } = tour;
+  await supportInGames(tour, t('sample.student2'));
   await page.goto(`/${locale}/app/live`);
   const form = page.getByRole('form', { name: t('live.startTitle') });
   await form.getByLabel(t('live.kind_live')).check();
@@ -617,6 +635,12 @@ async function live(tour: Tour) {
   if (first === undefined) throw new Error('no players');
   await expect(first.student.locator('.answer-grid button').first()).toBeVisible();
   await take(tour, 'livePlayer', { page: first.student });
+  const supported = others[0]?.student;
+  if (supported === undefined) throw new Error('no supported player');
+  await take(tour, 'liveSupports', {
+    page: supported,
+    focus: supported.getByRole('button', { name: t('learning.listen') }),
+  });
   // Three students pick the right answer (every sample question's is 1/2, 4 or 3/8); one doesn't.
   for (const [index, { student }] of [first, ...others].entries()) {
     // The label is "Answer 1: 1/2"; Chinese writes the colon full-width ("答案 1：1/2").

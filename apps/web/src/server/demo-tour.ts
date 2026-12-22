@@ -82,7 +82,7 @@ const chapters = [
   },
   {
     id: 'live',
-    steps: ['liveLobby', phone('livePlayer'), 'liveReveal', 'liveTeams'],
+    steps: ['liveLobby', phone('livePlayer'), phone('liveSupports'), 'liveReveal', 'liveTeams'],
     hero: 'liveReveal',
   },
   {
