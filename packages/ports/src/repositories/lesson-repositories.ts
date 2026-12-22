@@ -1,4 +1,5 @@
 import type {
+  ClassId,
   LessonParticipant,
   LessonResponse,
   LessonSession,
@@ -13,6 +14,8 @@ export interface LessonSessionRepository
   extends ScopedRepository<LessonSession>, Deletable<LessonSession> {
   /** Unscoped on purpose: a student's device knows only the PIN. Open lessons only. */
   findOpenByPin(pin: string): Promise<LessonSession | null>;
+  /** A class's sessions still open, newest first. */
+  listOpenByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly LessonSession[]>;
   /** Newest first. */
   listByPresentation(
     schoolId: SchoolId,

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { GameId, LivePlayerId, LiveSessionId, SchoolId, StudentId, UserId } from '@thp/domain';
+import type {
+  ClassId,
+  GameId,
+  LivePlayerId,
+  LiveSessionId,
+  SchoolId,
+  StudentId,
+  UserId,
+} from '@thp/domain';
 import type {
   LiveAnswerRepository,
   LivePlayerRepository,
@@ -88,6 +96,30 @@ export function liveRepositoryContract(name: string, make: () => LiveRepositorie
       ]);
       expect(await repo.listByTeacher(schoolA, 'teacher-9' as UserId)).toEqual([]);
       expect(await repo.listByGame(schoolA, 'game-9' as GameId)).toEqual([]);
+    });
+
+    it('lists a class’s open sessions newest first, never ended ones or another school’s', async () => {
+      const repo = make().sessions;
+      const classId = 'class-1' as ClassId;
+      const session = (id: string, pin: string, hour: number) =>
+        aLiveSession({
+          schoolId: schoolA,
+          classId,
+          id: id as LiveSessionId,
+          pin,
+          createdAt: new Date(Date.UTC(2026, 10, 4, hour)),
+        });
+      const [older, newer, over] = [
+        session('live-1', '111111', 9),
+        session('live-2', '222222', 10),
+        session('live-3', '333333', 11),
+      ];
+      await repo.save(older);
+      await repo.save(newer);
+      await repo.save({ ...over, status: 'ended', endedAt: new Date('2026-11-04T12:00:00Z') });
+      expect(await repo.listOpenByClass(schoolA, classId)).toEqual([newer, older]);
+      expect(await repo.listOpenByClass(schoolA, 'class-9' as ClassId)).toEqual([]);
+      expect(await repo.listOpenByClass(schoolB, classId)).toEqual([]);
     });
   });
 

@@ -316,8 +316,8 @@ export const demoIt: DemoMessages = {
       },
       liveLobby: {
         title: 'Avvii un gioco dal vivo',
-        text: 'Proietti il gioco sul grande schermo. Gli studenti entrano con un PIN di 6 cifre e toccano il proprio nome nel Suo elenco.',
-        alt: 'La sala d’attesa del gioco dal vivo con il PIN e gli studenti che sono entrati.',
+        text: 'Proietti il gioco sul grande schermo. Gli studenti inquadrano il codice QR o digitano un PIN di 6 cifre, poi toccano il proprio nome nel Suo elenco. Dalla propria pagina entrano con un tocco.',
+        alt: 'La sala d’attesa del gioco dal vivo con un codice QR, il PIN e gli studenti che sono entrati.',
       },
       livePlayer: {
         title: 'Gli studenti giocano dal telefono',

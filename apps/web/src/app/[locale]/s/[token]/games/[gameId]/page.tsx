@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { GameId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { GamePlayer } from '../../../../../../components/game-player.tsx';
+import { ClassLiveBanner } from '../../../../../../components/live/class-live-banner.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { formatDuration } from '../../../../../../server/game-forms.ts';
 import {
@@ -39,6 +40,7 @@ export default async function StudentGamePage(props: Props) {
       </main>
     );
   }
+  const live = await app.findClassLive.execute({ token });
   const board = await app.getGameLeaderboard.execute({ token, gameId: gameId as GameId });
 
   return (
@@ -46,7 +48,11 @@ export default async function StudentGamePage(props: Props) {
       <p>
         <Link href={`/${locale}/s/${token}`}>{t('student.backHome')}</Link>
       </p>
+      <ClassLiveBanner locale={locale} token={token} live={live.ok ? live.value : null} />
       <h1>{round.value.title}</h1>
+      <p>
+        <span className="chip">{t('play.onYourOwn')}</span>
+      </p>
       <GamePlayer
         locale={locale}
         initial={round.value}

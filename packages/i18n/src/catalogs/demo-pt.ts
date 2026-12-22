@@ -316,8 +316,8 @@ export const demoPt: DemoMessages = {
       },
       liveLobby: {
         title: 'Inicie um jogo ao vivo',
-        text: 'Coloque o jogo no telão. Os alunos entram com um PIN de 6 dígitos e tocam no próprio nome, da sua lista.',
-        alt: 'A sala de espera do jogo ao vivo com o PIN e os alunos que entraram.',
+        text: 'Coloque o jogo no telão. Os alunos leem o código QR ou digitam um PIN de 6 dígitos e tocam no próprio nome, da sua lista. Da própria página, entram com um toque.',
+        alt: 'A sala de espera do jogo ao vivo com um código QR, o PIN e os alunos que entraram.',
       },
       livePlayer: {
         title: 'Os alunos jogam pelo celular',

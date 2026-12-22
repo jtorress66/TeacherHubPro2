@@ -1,5 +1,6 @@
 import type { Kysely } from 'kysely';
 import type {
+  ClassId,
   LessonParticipant,
   LessonParticipantId,
   LessonResponse,
@@ -54,6 +55,19 @@ export class PostgresLessonSessionRepository implements LessonSessionRepository 
       .where('status', '<>', 'ended')
       .executeTakeFirst();
     return row === undefined ? null : lessonSessionMapper.fromRow(row);
+  }
+
+  async listOpenByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly LessonSession[]> {
+    const rows = await this.db
+      .selectFrom('lesson_sessions')
+      .selectAll()
+      .where('school_id', '=', schoolId)
+      .where('class_id', '=', classId)
+      .where('status', '<>', 'ended')
+      .orderBy('created_at', 'desc')
+      .orderBy('id')
+      .execute();
+    return rows.map(lessonSessionMapper.fromRow);
   }
 
   async listByPresentation(

@@ -2,6 +2,7 @@
 
 import type { LiveView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { JoinPanel } from './join-panel.tsx';
 import { AnswerOptions } from './answer-options.tsx';
 import { markedChoice, RevealDetails } from './reveal-details.tsx';
 import { RevealExplanation } from './reveal-explanation.tsx';
@@ -30,7 +31,7 @@ export function HostScreen(props: {
   readonly locale: Locale;
   readonly realtimeUrl: string;
   readonly ticket: string;
-  readonly joinUrl: string;
+  readonly appUrl: string;
   /** The page of what students typed, opened once the game is over. */
   readonly typedUrl: string;
   /** The game page's homework section, offered once the live game has ended. */
@@ -55,12 +56,7 @@ export function HostScreen(props: {
     </button>
   );
   const joinPanel = (
-    <div className="live-join">
-      <p className="muted">{t('live.joinAt', { url: props.joinUrl })}</p>
-      <p className="live-pin" aria-label={t('live.pin')} data-testid="live-pin">
-        {view.pin}
-      </p>
-    </div>
+    <JoinPanel locale={props.locale} appUrl={props.appUrl} pin={view.pin} testId="live-pin" />
   );
 
   return (

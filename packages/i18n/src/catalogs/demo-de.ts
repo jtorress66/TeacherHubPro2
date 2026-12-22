@@ -317,8 +317,8 @@ export const demoDe: DemoMessages = {
       },
       liveLobby: {
         title: 'Ein Live-Spiel starten',
-        text: 'Zeigen Sie das Spiel auf der großen Leinwand. Die Schüler treten mit einer 6-stelligen PIN bei und tippen auf ihren Namen aus Ihrer Klassenliste.',
-        alt: 'Die Lobby des Live-Spiels mit der PIN und den beigetretenen Schülern.',
+        text: 'Zeigen Sie das Spiel auf der großen Leinwand. Die Schüler scannen den QR-Code oder geben eine 6-stellige PIN ein und tippen auf ihren Namen aus Ihrer Klassenliste. Von der eigenen Seite aus genügt ein Tippen.',
+        alt: 'Die Lobby des Live-Spiels mit QR-Code, PIN und den beigetretenen Schülern.',
       },
       livePlayer: {
         title: 'Gespielt wird auf dem Handy',

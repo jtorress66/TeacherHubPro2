@@ -39,7 +39,7 @@ export default async function LessonHostPage(props: Props) {
         locale={locale}
         realtimeUrl={app.realtimeUrl}
         ticket={host.value.ticket}
-        joinUrl={`${app.appUrl.replace(/^https?:\/\//u, '')}/${locale}/play`}
+        appUrl={app.appUrl}
         resultsHref={`/${locale}/app/lessons/${session.id}/results`}
       />
     </section>

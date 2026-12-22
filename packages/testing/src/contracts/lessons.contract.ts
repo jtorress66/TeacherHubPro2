@@ -76,6 +76,26 @@ export function lessonRepositoryContract(name: string, make: () => LessonReposit
       expect(await repo.listByPresentation(schoolA, presentationId)).toEqual([newer, older]);
       expect(await repo.listByPresentation(schoolB, presentationId)).toEqual([]);
     });
+
+    it('lists a class’s open lessons newest first, never ended ones or another school’s', async () => {
+      const repo = make().sessions;
+      const lesson = (id: string, pin: string, hour: number) =>
+        aLessonSession({
+          id: id as LessonSessionId,
+          pin,
+          createdAt: new Date(Date.UTC(2026, 11, 11, hour)),
+        });
+      const [older, newer, over] = [
+        lesson('lesson-1', '111112', 9),
+        lesson('lesson-2', '111113', 10),
+        lesson('lesson-3', '111114', 11),
+      ];
+      await repo.save(older);
+      await repo.save(newer);
+      await repo.save({ ...over, status: 'ended', endedAt: new Date('2026-12-11T15:00:00Z') });
+      expect(await repo.listOpenByClass(schoolA, older.classId)).toEqual([newer, older]);
+      expect(await repo.listOpenByClass(schoolB, older.classId)).toEqual([]);
+    });
   });
 
   describe(`${name} (LessonParticipantRepository)`, () => {

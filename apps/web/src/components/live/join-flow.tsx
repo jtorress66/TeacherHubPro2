@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { LessonLobby, LiveLobby } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { findByPinAction, joinLessonAction } from '../../app/_lib/lesson-actions.ts';
@@ -47,6 +47,15 @@ export function JoinFlow(props: {
   const [ticket, setTicket] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // A scanned QR code brings the PIN, so the names show at once.
+  const scanned = props.initialPin;
+  useEffect(() => {
+    if (scanned.length !== 6) return;
+    void findByPinAction({ pin: scanned }).then((reply) => {
+      if (reply.ok) setFound(reply);
+    });
+  }, [scanned]);
 
   const lobby = found?.lobby ?? null;
   if (ticket !== null && found !== null) {
