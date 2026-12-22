@@ -98,6 +98,14 @@ export class InMemoryLessonSessionRepository
     return this.findWhere((row) => row.pin === pin && row.status !== 'ended');
   }
 
+  async listOpenByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly LessonSession[]> {
+    const rows = await this.listWhere(
+      schoolId,
+      (row) => row.classId === classId && row.status !== 'ended',
+    );
+    return [...rows].sort(newestFirst);
+  }
+
   async listByPresentation(
     schoolId: SchoolId,
     presentationId: PresentationId,

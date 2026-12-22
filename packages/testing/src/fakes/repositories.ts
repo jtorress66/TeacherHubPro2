@@ -872,6 +872,14 @@ export class InMemoryLiveSessionRepository
     return this.findWhere((row) => row.pin === pin && row.status !== 'ended');
   }
 
+  async listOpenByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly LiveSession[]> {
+    const rows = await this.listWhere(
+      schoolId,
+      (row) => row.classId === classId && row.status !== 'ended',
+    );
+    return [...rows].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
   async listByTeacher(schoolId: SchoolId, teacherId: UserId): Promise<readonly LiveSession[]> {
     const rows = await this.listWhere(schoolId, (row) => row.teacherId === teacherId);
     return [...rows].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());

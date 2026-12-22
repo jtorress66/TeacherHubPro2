@@ -3,8 +3,8 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import type { ClassId, GameId, LiveSessionId } from '@thp/domain';
-import type { GameRound, LiveJoin, RoundResult } from '@thp/application';
-import { isLocale, type Locale } from '@thp/i18n';
+import type { ClassLiveJoin, GameRound, LiveJoin, RoundResult } from '@thp/application';
+import { createTranslator, isLocale, type Locale } from '@thp/i18n';
 import { callerAddress, throttle } from './limits.ts';
 import type { SubmittedValues } from '../../server/form-values.ts';
 import { getAppContainer } from '../../container.ts';
@@ -100,6 +100,24 @@ export async function joinLiveAction(
   });
   return join.ok
     ? { ok: true, join: join.value }
+    : { ok: false, message: messageFor(join.error, locale) };
+}
+
+export type ClassLiveReply =
+  | { readonly ok: true; readonly join: ClassLiveJoin }
+  | { readonly ok: false; readonly message: string };
+
+/** Joins what the class is doing live from the student's own link: the link says who they are. */
+export async function joinClassLiveAction(locale: Locale, token: string): Promise<ClassLiveReply> {
+  const parsed = z.string().min(1).max(200).safeParse(token);
+  const nothing = { ok: false, message: createTranslator(locale)('play.noneLive') } as const;
+  if (!parsed.success) return nothing;
+  const limited = await throttle([['liveJoin', await callerAddress()]]);
+  if (limited !== null) return { ok: false, message: messageFor(limited, locale) };
+  const join = await getAppContainer().joinClassLive.execute({ token: parsed.data });
+  if (join.ok) return { ok: true, join: join.value };
+  return join.error.code === 'not_found'
+    ? nothing
     : { ok: false, message: messageFor(join.error, locale) };
 }
 

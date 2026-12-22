@@ -5,6 +5,7 @@ import {
   ok,
   teamForNewPlayer,
   rosterNames,
+  type LivePlayer,
   type LivePlayerId,
   type LiveSession,
   type LiveSessionId,
@@ -104,16 +105,59 @@ export interface LiveJoin {
   readonly reconnectToken: string;
 }
 
+/** How a device shows a name is theirs: the student's own link, or the token it was given. */
+export type SeatProof = { readonly ownLink: true } | { readonly reconnectToken: string };
+
+export interface SeatDeps extends RosterDeps {
+  readonly tokens: RandomTokenGenerator;
+  readonly tokenHasher: TokenHasher;
+  readonly ids: IdGenerator;
+}
+
+/**
+ * The student's seat in a session: a new one, or their own again. A taken name opens only for the
+ * device holding its token, or from the student's own link.
+ */
+export async function takeSeat(
+  deps: SeatDeps,
+  session: LiveSession,
+  studentId: string,
+  proof: SeatProof,
+): Promise<Result<{ readonly player: LivePlayer; readonly reconnectToken: string }, UseCaseError>> {
+  const { names, active } = await rosterOf(deps, session);
+  const name = names.find((n) => n.studentId === studentId);
+  if (name === undefined) return fail('not_found');
+  const existing = active.find((p) => p.studentId === name.studentId);
+  if (existing !== undefined) {
+    if ('ownLink' in proof) return ok({ player: existing, reconnectToken: '' });
+    const token = proof.reconnectToken;
+    const matches = token !== '' && (await deps.tokenHasher.hash(token)) === existing.tokenHash;
+    return matches ? ok({ player: existing, reconnectToken: token }) : fail('name_taken');
+  }
+  const reconnectToken = deps.tokens.generate();
+  const player = joinPlayer({
+    id: deps.ids.next() as LivePlayerId,
+    schoolId: session.schoolId,
+    sessionId: session.id,
+    studentId: name.studentId,
+    firstName: name.name,
+    tokenHash: await deps.tokenHasher.hash(reconnectToken),
+    joinedAt: deps.clock.now(),
+    team: teamForNewPlayer(session.teamCount, active),
+  });
+  if (!player.ok) return player;
+  try {
+    await deps.livePlayers.save(player.value);
+  } catch {
+    // Another device took the name between our check and this save.
+    return fail('name_taken');
+  }
+  return ok({ player: player.value, reconnectToken });
+}
+
 /** Joins as the tapped student. A taken name opens only for the device holding its token. */
 export class JoinLiveSession {
-  constructor(
-    private readonly deps: RosterDeps & {
-      readonly ticketSigner: TicketSigner;
-      readonly tokens: RandomTokenGenerator;
-      readonly tokenHasher: TokenHasher;
-      readonly ids: IdGenerator;
-    },
-  ) {}
+  constructor(private readonly deps: SeatDeps & { readonly ticketSigner: TicketSigner }) {}
 
   async execute(input: {
     readonly pin: string;
@@ -122,46 +166,15 @@ export class JoinLiveSession {
   }): Promise<Result<LiveJoin, UseCaseError>> {
     const opened = await openByPin(this.deps, input.pin);
     if (!opened.ok) return opened;
-    const session = opened.value;
-    const { names, active } = await rosterOf(this.deps, session);
-    const name = names.find((n) => n.studentId === input.studentId);
-    if (name === undefined) return fail('not_found');
-    const now = this.deps.clock.now();
-    const existing = active.find((p) => p.studentId === name.studentId);
-    if (existing !== undefined) {
-      const token = input.reconnectToken ?? '';
-      const matches =
-        token !== '' && (await this.deps.tokenHasher.hash(token)) === existing.tokenHash;
-      if (!matches) return fail('name_taken');
-      return ok({
-        sessionId: session.id,
-        playerId: existing.id,
-        ticket: playerTicket(this.deps.ticketSigner, existing, now),
-        reconnectToken: token,
-      });
-    }
-    const reconnectToken = this.deps.tokens.generate();
-    const player = joinPlayer({
-      id: this.deps.ids.next() as LivePlayerId,
-      schoolId: session.schoolId,
-      sessionId: session.id,
-      studentId: name.studentId,
-      firstName: name.name,
-      tokenHash: await this.deps.tokenHasher.hash(reconnectToken),
-      joinedAt: now,
-      team: teamForNewPlayer(session.teamCount, active),
+    const seat = await takeSeat(this.deps, opened.value, input.studentId, {
+      reconnectToken: input.reconnectToken ?? '',
     });
-    if (!player.ok) return player;
-    try {
-      await this.deps.livePlayers.save(player.value);
-    } catch {
-      // Another device took the name between our check and this save.
-      return fail('name_taken');
-    }
+    if (!seat.ok) return seat;
+    const { player, reconnectToken } = seat.value;
     return ok({
-      sessionId: session.id,
-      playerId: player.value.id,
-      ticket: playerTicket(this.deps.ticketSigner, player.value, now),
+      sessionId: opened.value.id,
+      playerId: player.id,
+      ticket: playerTicket(this.deps.ticketSigner, player, this.deps.clock.now()),
       reconnectToken,
     });
   }

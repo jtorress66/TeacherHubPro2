@@ -1,5 +1,6 @@
 import type { Kysely } from 'kysely';
 import type {
+  ClassId,
   GameId,
   LiveAnswer,
   LivePlayer,
@@ -47,6 +48,19 @@ export class PostgresLiveSessionRepository implements LiveSessionRepository {
       .where('status', '<>', 'ended')
       .executeTakeFirst();
     return row === undefined ? null : liveSessionMapper.fromRow(row);
+  }
+
+  async listOpenByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly LiveSession[]> {
+    const rows = await this.db
+      .selectFrom('live_sessions')
+      .selectAll()
+      .where('school_id', '=', schoolId)
+      .where('class_id', '=', classId)
+      .where('status', '<>', 'ended')
+      .orderBy('created_at', 'desc')
+      .orderBy('id')
+      .execute();
+    return rows.map(liveSessionMapper.fromRow);
   }
 
   listByTeacher(schoolId: SchoolId, teacherId: UserId): Promise<readonly LiveSession[]> {

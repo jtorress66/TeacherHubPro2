@@ -504,6 +504,8 @@ export interface LiveSessionRepository
   extends ScopedRepository<LiveSession>, Deletable<LiveSession> {
   /** Unscoped on purpose: a student's device knows only the PIN. Open sessions only. */
   findOpenByPin(pin: string): Promise<LiveSession | null>;
+  /** A class's sessions still open, newest first. */
+  listOpenByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly LiveSession[]>;
   /** Newest first. */
   listByTeacher(schoolId: SchoolId, teacherId: UserId): Promise<readonly LiveSession[]>;
   listByGame(schoolId: SchoolId, gameId: GameId): Promise<readonly LiveSession[]>;

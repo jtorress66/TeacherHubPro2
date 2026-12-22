@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
 import { StudentHomeworkList } from '../../../../components/homework.tsx';
+import { ClassLiveBanner } from '../../../../components/live/class-live-banner.tsx';
 import { StudentPathFocus } from '../../../../components/learning/path-focus.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { teacherTimeZone } from '../../../_lib/time-zone.ts';
@@ -37,6 +38,7 @@ export default async function StudentPortalPage(props: Props) {
     );
   }
   const { firstName, className, schoolName, assignments, games, homework } = portal.value;
+  const live = await app.findClassLive.execute({ token });
   const learning = await app.listStudentPaths.execute({ token });
   const paths = learning.ok ? learning.value : [];
   const helper = await app.openStudyHelper.execute({ token });
@@ -49,6 +51,7 @@ export default async function StudentPortalPage(props: Props) {
         {schoolName} · {className}
       </p>
       <h1>{t('student.hello', { name: firstName })}</h1>
+      <ClassLiveBanner locale={locale} token={token} live={live.ok ? live.value : null} />
       <StudentHomeworkList
         locale={locale}
         timeZone={await teacherTimeZone()}

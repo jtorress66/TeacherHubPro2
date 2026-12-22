@@ -425,6 +425,12 @@ export {
   type LiveLobby,
 } from './live/live-join.ts';
 export {
+  FindClassLive,
+  JoinClassLive,
+  type ClassLive,
+  type ClassLiveJoin,
+} from './live/class-live.ts';
+export {
   StartLiveGame,
   NextLiveQuestion,
   EndLiveSession,

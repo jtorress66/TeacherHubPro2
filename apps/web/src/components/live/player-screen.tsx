@@ -294,13 +294,14 @@ function QuestionTurn(props: {
 function PlayerPage(props: {
   readonly locale: Locale;
   readonly you: LiveView['you'];
+  readonly readingTools: boolean;
   readonly children: ReactNode;
 }) {
   const tools = props.you?.tools ?? null;
   // Where the page starts is fixed when it opens: every answer sends a new view.
   const [start] = useState(() => (tools === null ? null : choicesFrom(tools.display)));
   const page = <main className="student-page">{props.children}</main>;
-  if (start === null || props.you === null) return page;
+  if (!props.readingTools || start === null || props.you === null) return page;
   return (
     <ReadingTools locale={props.locale} start={start} onlyFor={props.you.playerId}>
       {page}
@@ -313,6 +314,10 @@ export function PlayerScreen(props: {
   readonly locale: Locale;
   readonly realtimeUrl: string;
   readonly ticket: string;
+  /** False where the page around it already has the student's reading tools. */
+  readonly readingTools?: boolean;
+  /** Shown first on the page, e.g. the way back to the student's own page. */
+  readonly before?: ReactNode;
 }) {
   const t = createTranslator(props.locale);
   const { view, receivedAt, state, send } = useLiveSocket(props.realtimeUrl, props.ticket);
@@ -328,7 +333,8 @@ export function PlayerScreen(props: {
   const tools = view.you?.tools ?? null;
 
   return (
-    <PlayerPage locale={props.locale} you={view.you}>
+    <PlayerPage locale={props.locale} you={view.you} readingTools={props.readingTools ?? true}>
+      {props.before}
       <div className="stack live-player">
         {state === 'closed' ? <p className="alert">{t('live.reconnecting')}</p> : null}
         <h1>{view.title}</h1>

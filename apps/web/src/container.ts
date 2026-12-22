@@ -73,6 +73,8 @@ import {
   GetLiveTypedAnswers,
   FindLiveSessionByPin,
   JoinLiveSession,
+  FindClassLive,
+  JoinClassLive,
   StartSelfPacedRound,
   FinishSelfPacedRound,
   FinishLivePractice,
@@ -668,6 +670,8 @@ export interface AppContainer {
   readonly getLiveTypedAnswers: GetLiveTypedAnswers;
   readonly findLiveSessionByPin: FindLiveSessionByPin;
   readonly joinLiveSession: JoinLiveSession;
+  readonly findClassLive: FindClassLive;
+  readonly joinClassLive: JoinClassLive;
   readonly verifyLiveTicket: VerifyLiveTicket;
   readonly startLessonSession: StartLessonSession;
   readonly openLessonHost: OpenLessonHost;
@@ -1430,6 +1434,8 @@ export function createAppContainer(
     getLiveTypedAnswers: new GetLiveTypedAnswers(deps),
     findLiveSessionByPin: new FindLiveSessionByPin(deps),
     joinLiveSession: new JoinLiveSession(deps),
+    findClassLive: new FindClassLive(deps),
+    joinClassLive: new JoinClassLive(deps),
     verifyLiveTicket: new VerifyLiveTicket(deps),
     startLessonSession: new StartLessonSession(deps),
     openLessonHost: new OpenLessonHost(deps),

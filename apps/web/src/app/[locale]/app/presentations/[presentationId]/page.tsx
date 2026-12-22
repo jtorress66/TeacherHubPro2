@@ -9,6 +9,7 @@ import { SaveToOneDriveForm } from '../../../../../components/microsoft-forms.ts
 import { SlideEditor } from '../../../../../components/slide-editor.tsx';
 import { PresentLiveForm } from '../../../../../components/lessons/present-live-form.tsx';
 import { getAppContainer } from '../../../../../container.ts';
+import { joinAddress } from '../../../../../server/join-address.ts';
 import { deletePresentationAction } from '../../../../_lib/assistant-actions.ts';
 import { deleteLessonAction } from '../../../../_lib/lesson-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
@@ -44,7 +45,7 @@ export default async function PresentationPage(props: Props) {
   });
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   const lessonsBase = `/${locale}/app/lessons`;
-  const joinUrl = `${app.appUrl.replace(/^https?:\/\//u, '')}/${locale}/play`;
+  const joinUrl = joinAddress(app.appUrl);
   const questions = activitySlideCount(presentation.slides);
 
   return (

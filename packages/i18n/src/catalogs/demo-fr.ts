@@ -318,8 +318,8 @@ export const demoFr: DemoMessages = {
       },
       liveLobby: {
         title: 'Lancez un jeu en direct',
-        text: 'Affichez le jeu sur grand écran. Les élèves rejoignent la partie avec un PIN à 6 chiffres et touchent leur nom dans votre liste.',
-        alt: 'La salle d’attente du jeu en direct avec le PIN et les élèves qui ont rejoint.',
+        text: 'Affichez le jeu sur grand écran. Les élèves scannent le code QR ou saisissent un PIN à 6 chiffres, puis touchent leur nom dans votre liste. Depuis leur propre page, un seul geste suffit.',
+        alt: 'La salle d’attente du jeu en direct avec un code QR, le PIN et les élèves qui ont rejoint.',
       },
       livePlayer: {
         title: 'Les élèves jouent sur leur téléphone',

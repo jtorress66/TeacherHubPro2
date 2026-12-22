@@ -3,6 +3,8 @@
 import { useEffect } from 'react';
 import type { LessonView } from '@thp/application';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { joinAddress } from '../../server/join-address.ts';
+import { JoinPanel } from '../live/join-panel.tsx';
 import { useRealtimeSocket } from '../live/use-live-socket.ts';
 import { slideStep } from './lesson-helpers.ts';
 import { SlideView } from '../slide-view.tsx';
@@ -65,7 +67,7 @@ export function LessonHostScreen(props: {
   readonly locale: Locale;
   readonly realtimeUrl: string;
   readonly ticket: string;
-  readonly joinUrl: string;
+  readonly appUrl: string;
   readonly resultsHref: string;
 }) {
   const t = createTranslator(props.locale);
@@ -131,13 +133,13 @@ export function LessonHostScreen(props: {
       {view.status === 'lobby' ? (
         <>
           <h1>{view.title}</h1>
-          <div className="live-join">
-            <p className="muted">{t('live.joinAt', { url: props.joinUrl })}</p>
-            <p className="live-pin" aria-label={t('live.pin')} data-testid="lesson-pin">
-              {view.pin}
-            </p>
-          </div>
-          <p className="notice">{t('lessons.lobbyHow', { url: props.joinUrl })}</p>
+          <JoinPanel
+            locale={props.locale}
+            appUrl={props.appUrl}
+            pin={view.pin}
+            testId="lesson-pin"
+          />
+          <p className="notice">{t('lessons.lobbyHow', { url: joinAddress(props.appUrl) })}</p>
           <p role="status">
             {view.joined === 0 ? t('live.waiting') : t('lessons.joined', { count: view.joined })}
           </p>

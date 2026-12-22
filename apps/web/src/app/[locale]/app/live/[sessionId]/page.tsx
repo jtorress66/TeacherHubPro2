@@ -34,7 +34,7 @@ export default async function LiveHostPage(props: Props) {
         locale={locale}
         realtimeUrl={app.realtimeUrl}
         ticket={host.value.ticket}
-        joinUrl={`${app.appUrl.replace(/^https?:\/\//u, '')}/${locale}/play`}
+        appUrl={app.appUrl}
         typedUrl={`/${locale}/app/live/${sessionId}/typed`}
         homeworkUrl={`/${locale}/app/games/${host.value.session.gameId}#homework-heading`}
       />

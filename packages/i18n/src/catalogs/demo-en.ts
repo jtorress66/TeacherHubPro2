@@ -312,8 +312,8 @@ export const demoEn = {
       },
       liveLobby: {
         title: 'Start a live game',
-        text: 'Put the game on the big screen. Students join with a 6-digit PIN and tap their name from your roster.',
-        alt: 'The live game lobby with the PIN and the students who joined.',
+        text: 'Put the game on the big screen. Students scan the QR code or type a 6-digit PIN, then tap their name from your roster. From their own page, one tap joins.',
+        alt: 'The live game lobby with a QR code, the PIN and the students who joined.',
       },
       livePlayer: {
         title: 'Students play on their phones',

@@ -1469,13 +1469,81 @@ input[type='radio'] {
 }
 
 .live-join {
-  display: grid;
-  gap: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  align-items: center;
   padding: 1.25rem 1.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background:
+    radial-gradient(120% 60% at 100% 0%, var(--accent-soft), transparent 70%), var(--surface);
   box-shadow: var(--shadow-sm);
+}
+
+.live-join-at {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Black on white in both themes: phone cameras need it. */
+.live-qr {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  justify-items: center;
+  font-weight: 600;
+}
+
+.live-qr svg {
+  width: min(16rem, 60vw);
+  border-radius: var(--radius);
+  background: #ffffff;
+  fill: #000000;
+}
+
+/* On a student's own page: their class is live, and one tap joins. */
+.class-live {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow);
+}
+
+.class-live p {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.class-live-dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--red, #dc2626);
+  animation: class-live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes class-live-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .class-live-dot {
+    animation: none;
+  }
 }
 
 .live-players,
