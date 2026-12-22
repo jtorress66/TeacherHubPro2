@@ -41,6 +41,7 @@ import {
   type PracticeInput,
   type RoundResult,
 } from '../games/play.ts';
+import { withQuestionTime } from './live-question-time.ts';
 import { playerTools, type LiveSupportDeps } from './live-supports.ts';
 import type { LiveActor } from './live-tickets.ts';
 
@@ -204,8 +205,9 @@ export class SubmitLiveAnswer {
         : liveAnswerResult(game.value, mode, seed, input.question, response, modes);
     if (result === null) return err({ field: 'answer', code: 'invalid_format' });
     const all = await this.deps.liveAnswers.listBySessions(actor.schoolId, [session.value.id]);
+    const players = await this.deps.livePlayers.listBySessions(actor.schoolId, [session.value.id]);
     const answer = answerQuestion({
-      session: session.value,
+      session: await withQuestionTime(this.deps, session.value, game.value, players),
       player,
       previous: all.filter((a) => a.playerId === player.id),
       question: input.question,

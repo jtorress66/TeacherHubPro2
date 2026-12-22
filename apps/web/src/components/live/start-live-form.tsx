@@ -76,6 +76,7 @@ export function StartLiveForm(props: {
         defaultValue={sent.text('questionSeconds', questionSecondsRange.default)}
         error={errors?.questionSeconds}
       />
+      <p className="hint">{t('live.secondsHint')}</p>
       <Select
         id="live-teams"
         name="teamCount"

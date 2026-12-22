@@ -1122,7 +1122,8 @@ export const es: Messages = {
     support_times_table: 'Tabla de multiplicar',
     support_one_at_a_time: 'Una pregunta a la vez',
     support_focus_mode: 'Página tranquila',
-    supportHint_read_aloud: 'Los botones Escuchar leen en voz alta instrucciones y preguntas, resaltando cada parte mientras se lee.',
+    supportHint_read_aloud:
+      'Los botones Escuchar leen en voz alta instrucciones y preguntas, resaltando cada parte mientras se lee. En los juegos en vivo, el tiempo también alcanza para escuchar.',
     supportHint_easy_font: 'Abre las páginas del estudiante con Atkinson Hyperlegible, una letra hecha para leerse con facilidad.',
     supportHint_larger_text: 'Letras más grandes con más espacio entre líneas y palabras.',
     supportHint_high_contrast: 'Texto oscuro sobre un fondo claro y liso.',
@@ -1141,7 +1142,7 @@ export const es: Messages = {
     supportHint_visuals: 'Anotado para usted: acompañe las palabras con imágenes y diagramas.',
     supportHint_bilingual_glossary: 'Anotado para usted: dé las palabras clave en ambos idiomas.',
     supportHint_extra_time:
-      'En los juegos en vivo, una respuesta correcta gana todos los puntos de rapidez en cualquier momento antes de que acabe el tiempo. También queda anotado para usted: dé más tiempo para trabajos y exámenes.',
+      'En los juegos en vivo, toda la clase tiene la mitad más de tiempo y las respuestas correctas de este estudiante ganan todos los puntos de rapidez. También queda anotado para usted: dé más tiempo para trabajos y exámenes.',
     supportHint_small_group: 'Anotado para usted: trabaja mejor en un grupo pequeño.',
     supportHint_seating: 'Anotado para usted: un asiento que le ayude a concentrarse.',
     supportsNeedsHint: 'Marque lo que ayuda, por área. Son necesidades, no etiquetas: nunca escriba aquí un diagnóstico.',
@@ -3822,6 +3823,8 @@ export const es: Messages = {
     kind_self_paced: 'A su ritmo: cada estudiante juega por su cuenta',
     mode: 'Modo',
     seconds: 'Segundos por pregunta',
+    secondsHint:
+      'El tiempo se alarga para toda la clase cuando un jugador tiene «Lectura en voz alta» o «Más tiempo». La pregunta se cierra en cuanto todos responden.',
     start: 'Iniciar sesión de juego',
     needGame: 'Primero crea un juego y compártelo con una clase.',
     sessions: 'Tus sesiones',

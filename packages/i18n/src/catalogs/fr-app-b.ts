@@ -1353,6 +1353,8 @@ export const frAppB = {
     kind_self_paced: 'À son rythme : chaque élève joue de son côté',
     mode: 'Mode',
     seconds: 'Secondes par question',
+    secondsHint:
+      'Le chrono s’allonge pour toute la classe quand un joueur a « Lecture à voix haute » ou « Temps supplémentaire ». La question se ferme dès que tout le monde a répondu.',
     start: 'Lancer la session',
     needGame: "Créez d'abord un jeu et partagez-le avec une classe.",
     sessions: 'Vos sessions',

@@ -1337,6 +1337,8 @@ export const ptAppB = {
     kind_self_paced: 'No próprio ritmo: cada aluno joga sozinho',
     mode: 'Modo',
     seconds: 'Segundos por pergunta',
+    secondsHint:
+      'O tempo aumenta para a turma toda quando um jogador tem “Leitura em voz alta” ou “Mais tempo”. A pergunta fecha assim que todos respondem.',
     start: 'Iniciar sessão',
     needGame: 'Primeiro crie um jogo e compartilhe-o com uma turma.',
     sessions: 'Suas sessões',

@@ -1084,7 +1084,8 @@ export const itAppA = {
     support_times_table: 'Tavola pitagorica',
     support_one_at_a_time: 'Una domanda alla volta',
     support_focus_mode: 'Pagina essenziale',
-    supportHint_read_aloud: 'I pulsanti Ascolta leggono ad alta voce istruzioni e domande, evidenziando ogni parte mentre viene letta.',
+    supportHint_read_aloud:
+      'I pulsanti Ascolta leggono ad alta voce istruzioni e domande, evidenziando ogni parte mentre viene letta. Nei giochi dal vivo il tempo basta anche per ascoltare.',
     supportHint_easy_font: 'Mostra le pagine in Atkinson Hyperlegible, un carattere pensato per essere facile da leggere.',
     supportHint_larger_text: 'Lettere più grandi con più spazio tra righe e parole.',
     supportHint_high_contrast: 'Testo scuro su uno sfondo chiaro e uniforme.',
@@ -1103,7 +1104,7 @@ export const itAppA = {
     supportHint_visuals: 'Annotato per voi: accompagnare le parole con immagini e schemi.',
     supportHint_bilingual_glossary: 'Annotato per voi: fornire le parole chiave in entrambe le lingue.',
     supportHint_extra_time:
-      'Nei giochi dal vivo, una risposta giusta vale tutti i punti velocità in qualsiasi momento prima della fine del tempo. Annotato anche per voi: concedere più tempo per lavori e verifiche.',
+      'Nei giochi dal vivo tutta la classe ha la metà di tempo in più e le risposte giuste di questo studente valgono tutti i punti velocità. Annotato anche per voi: concedere più tempo per lavori e verifiche.',
     supportHint_small_group: 'Annotato per voi: lavora meglio in piccolo gruppo.',
     supportHint_seating: 'Annotato per voi: un posto che aiuti a concentrarsi.',
     supportsNeedsHint: 'Spuntate ciò che aiuta, per area. Sono bisogni, non etichette: non scrivete mai qui una diagnosi.',

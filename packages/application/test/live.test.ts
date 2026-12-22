@@ -499,7 +499,69 @@ describe('Live sessions: supports on the player’s own device', () => {
       await new SubmitLiveAnswer(world).execute({ actor: s.anaActor, question: 0, choice }),
     );
     expect(ana.answer.points).toBe(1000);
-    expect(ben.answer.points).toBe(625);
+    // The class has 30 seconds, not 20: Ben answered halfway through.
+    expect(ben.answer.points).toBe(750);
+  });
+
+  it('gives the whole class the same longer timer when a player has extra time', async () => {
+    const world = makeWorld();
+    const s = await supported(world, ['extra_time']);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    for (const actor of [s.host, s.anaActor, s.benActor]) {
+      expect(await view(world, actor)).toMatchObject({ questionSeconds: 30, timeLeftMs: 30_000 });
+    }
+    // Past the teacher's 20 seconds, both can still answer.
+    world.clock.advanceBy(25_000);
+    const choice = rightChoice(s.game, s.session, 0);
+    const answer = (actor: LiveActor) =>
+      new SubmitLiveAnswer(world).execute({ actor, question: 0, choice });
+    expect((await answer(s.benActor)).ok).toBe(true);
+    expect((await answer(s.anaActor)).ok).toBe(true);
+    // The longer time is worked out per question, never saved over what the teacher set.
+    expect(
+      (await world.liveSessions.findById(s.actor.schoolId, s.session.id))?.questionSeconds,
+    ).toBe(20);
+  });
+
+  it('still refuses an answer once the longer timer has ended', async () => {
+    const world = makeWorld();
+    const s = await supported(world, ['extra_time']);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    world.clock.advanceBy(30_001);
+    expect(
+      await new SubmitLiveAnswer(world).execute({ actor: s.anaActor, question: 0, choice: 0 }),
+    ).toEqual({ ok: false, error: { field: 'answer', code: 'out_of_range' } });
+  });
+
+  it('leaves time to hear each question when a player has read-aloud', async () => {
+    const world = makeWorld();
+    const s = await supported(world, ['read_aloud']);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    const { questionSeconds } = await view(world, s.benActor);
+    expect(questionSeconds).toBeGreaterThan(24);
+    expect(questionSeconds).toBeLessThan(60);
+  });
+
+  it('counts a student who joins late from the next question, not the one on screen', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    valueOf(
+      await new SetStudentSupports(world).execute({
+        actor: s.actor,
+        classId: s.cls.id,
+        studentId: s.ana.id,
+        supports: ['extra_time'],
+        interests: [],
+      }),
+    );
+    await s.join(s.ben.id);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    world.clock.advanceBy(3000);
+    await s.join(s.ana.id);
+    expect((await view(world, s.host)).questionSeconds).toBe(20);
+    valueOf(await new RevealLiveAnswer(world).execute({ actor: s.host }));
+    valueOf(await new NextLiveQuestion(world).execute({ actor: s.host }));
+    expect((await view(world, s.host)).questionSeconds).toBe(30);
   });
 
   it('changes nothing in a school with 2.0 turned off', async () => {

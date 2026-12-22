@@ -1260,6 +1260,8 @@ export const zhAppB = {
     kind_self_paced: '自定进度：每位学生各自玩',
     mode: '模式',
     seconds: '每题秒数',
+    secondsHint:
+      '如果有玩家需要“朗读”或“延长时间”，全班的计时都会延长。所有人答完后，题目会立即结束。',
     start: '开始场次',
     needGame: '请先创建一个游戏并分享给班级。',
     sessions: '您的场次',

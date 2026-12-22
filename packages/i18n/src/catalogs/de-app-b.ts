@@ -1355,6 +1355,8 @@ export const deAppB = {
     kind_self_paced: 'Im eigenen Tempo: Jede/r spielt für sich',
     mode: 'Modus',
     seconds: 'Sekunden pro Frage',
+    secondsHint:
+      'Die Zeit verlängert sich für die ganze Klasse, wenn jemand „Vorlesen“ oder „Mehr Zeit“ hat. Eine Frage endet, sobald alle geantwortet haben.',
     start: 'Sitzung starten',
     needGame: 'Erstellen Sie zuerst ein Spiel und teilen Sie es mit einer Klasse.',
     sessions: 'Ihre Sitzungen',
