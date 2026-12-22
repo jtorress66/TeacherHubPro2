@@ -15,6 +15,7 @@ import { familyMessagesEs } from './family-messages-es.ts';
 import { admissionsEs } from './admissions-es.ts';
 import { contactsEs } from './contacts-es.ts';
 import { businessEs } from './business-es.ts';
+import { observeEs } from './observe-es.ts';
 import { followUpsEs } from './follow-ups-es.ts';
 import { blogEs } from './blog-es.ts';
 import { marketingEs } from './marketing-es.ts';
@@ -34,6 +35,7 @@ export const es: Messages = {
   ...admissionsEs,
   ...contactsEs,
   ...businessEs,
+  ...observeEs,
   ...followUpsEs,
   ...blogEs,
   ...lunchMenuEs,
@@ -494,7 +496,7 @@ export const es: Messages = {
     privacyWhoSees_principal: 'El panel de aprendizaje de la escuela, este centro de privacidad y los cambios recientes, además de sus propias clases. Nunca el coach de crecimiento de un maestro.',
     privacyWhoChanges_principal: 'Solo sus propias clases.',
     privacyWho_admin: 'Administradores de la escuela',
-    privacyWhoSees_admin: 'Todas las clases y estudiantes de la escuela, excepto las notas privadas y el coach de crecimiento de los maestros.',
+    privacyWhoSees_admin: 'Todas las clases y estudiantes de la escuela, excepto las notas privadas, las observaciones y el coach de crecimiento de los maestros.',
     privacyWhoChanges_admin: 'La configuración de la escuela, los usuarios y sus roles, y todas las clases.',
     privacyWho_family: 'Familias',
     privacyWhoSees_family: 'El portal de su propio hijo, mediante un enlace privado: notas confirmadas por el maestro, asistencia y mensajes.',
@@ -1827,7 +1829,7 @@ export const es: Messages = {
     intro:
       'Obtenga un archivo ZIP con los maestros, clases, estudiantes, tareas, calificaciones, asistencia y respuestas de los estudiantes de su escuela, en hojas de cálculo (CSV) que se abren en Excel o Google Sheets.',
     notIncluded:
-      'No incluye: archivos subidos, planes de clase, juegos, la clase de ejemplo ni las notas privadas de los maestros.',
+      'No incluye: archivos subidos, planes de clase, juegos, la clase de ejemplo ni las notas privadas y observaciones de los maestros.',
     privacy:
       'El archivo contiene información de estudiantes. Guárdelo en un lugar seguro y compártalo solo con personas autorizadas a verlo.',
     button: 'Descargar datos de la escuela (ZIP)',
@@ -4092,6 +4094,7 @@ export const es: Messages = {
     too_large: 'El archivo es demasiado grande.',
     not_allowed: 'Este valor no está permitido.',
     duplicate: 'Aparece más de una vez.',
+    names_a_condition: 'Describa lo que vio en lugar de nombrar una condición.',
     invalid_order: 'Revisa el orden de estos valores.',
     passwordTooShort: 'Usa al menos 10 caracteres.',
     passwordTooLong: 'Usa como máximo 200 caracteres.',

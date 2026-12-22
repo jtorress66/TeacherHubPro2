@@ -942,6 +942,20 @@ export interface StudyHelperTurnsTable {
   created_at: Date;
 }
 
+export interface ObservationsTable {
+  id: string;
+  school_id: string;
+  student_id: string;
+  author_id: string;
+  seen_on: DateText;
+  sightings: Json;
+  setting: string | null;
+  detail: string | null;
+  tried: string | null;
+  helped: string | null;
+  written_at: Date;
+}
+
 export interface GameVersionsTable {
   id: string;
   school_id: string;
@@ -1456,6 +1470,7 @@ export interface Database {
   microsoft_connections: MicrosoftConnectionsTable;
   forms_exports: FormsExportsTable;
   student_notes: StudentNotesTable;
+  observations: ObservationsTable;
   student_insights: StudentInsightsTable;
   prep_batches: PrepBatchesTable;
   password_tokens: PasswordTokensTable;

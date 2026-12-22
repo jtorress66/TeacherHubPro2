@@ -979,3 +979,9 @@ export {
   type ProgressBatchDetail,
   type ProgressRow,
 } from './progress/progress-reports.ts';
+export {
+  GetObservations,
+  SaveObservation,
+  DeleteObservation,
+  type ObservationLog,
+} from './students/observations.ts';

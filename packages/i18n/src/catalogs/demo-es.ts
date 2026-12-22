@@ -482,6 +482,11 @@ export const demoEs: DemoMessages = {
         text: 'Marque lo que necesita un estudiante, nunca una etiqueta. Sus páginas se abren con herramientas como letras fáciles de leer, una pregunta a la vez y lectura en voz alta.',
         alt: 'Los apoyos de un estudiante, marcados por área de necesidad.',
       },
+      observations: {
+        title: 'Vea lo que se repite',
+        text: 'Anote lo que ve con unos toques, nunca un diagnóstico. TeacherHubPro muestra el patrón con el tiempo, sugiere apoyos para probar y mantiene cada entrada privada para usted.',
+        alt: 'El registro de observaciones de un maestro con un gráfico semanal y apoyos para probar.',
+      },
       adaptedAssignment: {
         title: 'Tareas adaptadas',
         text: 'Pida una versión de una tarea para estudiantes elegidos. La ven con el mismo título, sin etiqueta. Más fácil de acceder, nunca más fácil de aprobar.',

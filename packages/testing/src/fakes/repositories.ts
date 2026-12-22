@@ -1,4 +1,6 @@
 import type {
+  Observation,
+  ObservationId,
   Attachment,
   CalendarFeed,
   CanvaConnection,
@@ -65,6 +67,7 @@ import type {
 } from '@thp/domain';
 import { compareDates, generationSummary, inRange, presentationSummary } from '@thp/domain';
 import type {
+  ObservationRepository,
   AttachmentRepository,
   ClassroomConnectionRepository,
   FormsExportRepository,
@@ -835,6 +838,41 @@ export class InMemoryStudentNoteRepository implements StudentNoteRepository {
     if (row?.schoolId !== schoolId || row.authorId !== authorId) return Promise.resolve(false);
     this.rows.delete(id);
     return Promise.resolve(true);
+  }
+}
+
+export class InMemoryObservationRepository implements ObservationRepository {
+  private readonly rows = new Map<ObservationId, Observation>();
+
+  save(observation: Observation): Promise<void> {
+    this.rows.set(observation.id, observation);
+    return Promise.resolve();
+  }
+
+  find(schoolId: SchoolId, id: ObservationId, authorId: UserId): Promise<Observation | null> {
+    const row = this.rows.get(id);
+    return Promise.resolve(row?.schoolId === schoolId && row.authorId === authorId ? row : null);
+  }
+
+  listFor(
+    schoolId: SchoolId,
+    studentId: StudentId,
+    authorId: UserId,
+  ): Promise<readonly Observation[]> {
+    return Promise.resolve(
+      [...this.rows.values()]
+        .filter(
+          (o) => o.schoolId === schoolId && o.studentId === studentId && o.authorId === authorId,
+        )
+        .sort(
+          (a, b) =>
+            b.seenOn.localeCompare(a.seenOn) || b.writtenAt.getTime() - a.writtenAt.getTime(),
+        ),
+    );
+  }
+
+  async delete(schoolId: SchoolId, id: ObservationId, authorId: UserId): Promise<boolean> {
+    return (await this.find(schoolId, id, authorId)) !== null && this.rows.delete(id);
   }
 }
 

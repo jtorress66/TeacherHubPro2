@@ -475,6 +475,11 @@ export const demoEn = {
         text: 'Tick what a student needs, never a label. Their pages then open with tools such as easy-to-read letters, one question at a time and read-aloud.',
         alt: 'A student’s supports, ticked by area of need.',
       },
+      observations: {
+        title: 'See what keeps coming up',
+        text: 'Log what you see in a few taps, never a diagnosis. TeacherHubPro shows the pattern over time, suggests supports to try, and keeps every entry private to you.',
+        alt: 'A teacher’s observation log with a weekly chart and supports to try.',
+      },
       adaptedAssignment: {
         title: 'Adapted assignments',
         text: 'Ask for a version of an assignment for chosen students. They see it under the same title, with no label. Easier to access, never easier to pass.',

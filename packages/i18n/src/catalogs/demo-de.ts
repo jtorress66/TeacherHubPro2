@@ -480,6 +480,11 @@ export const demoDe: DemoMessages = {
         text: 'Kreuzen Sie an, was ein Kind braucht, nie ein Etikett. Seine Seiten öffnen sich dann mit Werkzeugen wie gut lesbarer Schrift, einer Frage nach der anderen und Vorlesen.',
         alt: 'Die Hilfen eines Kindes, nach Bereich angekreuzt.',
       },
+      observations: {
+        title: 'Erkennen, was sich wiederholt',
+        text: 'Halten Sie mit wenigen Klicks fest, was Sie sehen, nie eine Diagnose. TeacherHubPro zeigt das Muster über die Zeit, schlägt Hilfen vor, und jeder Eintrag bleibt nur für Sie sichtbar.',
+        alt: 'Das Beobachtungsprotokoll einer Lehrkraft mit Wochendiagramm und Hilfen zum Ausprobieren.',
+      },
       adaptedAssignment: {
         title: 'Angepasste Aufgaben',
         text: 'Lassen Sie eine Fassung einer Aufgabe für ausgewählte Kinder erstellen. Sie sehen sie unter demselben Titel, ohne Etikett. Leichter zugänglich, nie leichter zu bestehen.',

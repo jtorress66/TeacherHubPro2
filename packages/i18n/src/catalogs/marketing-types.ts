@@ -7,6 +7,7 @@ import type { familyMessagesEn } from './family-messages-en.ts';
 import type { admissionsEn } from './admissions-en.ts';
 import type { contactsEn } from './contacts-en.ts';
 import type { businessEn } from './business-en.ts';
+import type { observeEn } from './observe-en.ts';
 import type { blogEn } from './blog-en.ts';
 import type { lunchMenuEn } from './lunch-menu-en.ts';
 import type { followUpsEn } from './follow-ups-en.ts';
@@ -44,6 +45,9 @@ export type ContactsMessages = Strings<typeof contactsEn>;
 
 /** The business assistant; English defines it, every language must match. */
 export type BusinessMessages = Strings<typeof businessEn>;
+
+/** The observation log; English defines it, every language must match. */
+export type ObserveMessages = Strings<typeof observeEn>;
 
 /** The blog and its editor; English defines it, every language must match. */
 export type BlogMessages = Strings<typeof blogEn>;

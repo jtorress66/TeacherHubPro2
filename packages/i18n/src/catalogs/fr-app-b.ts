@@ -1624,6 +1624,7 @@ export const frAppB = {
     too_large: 'Ce fichier est trop volumineux.',
     not_allowed: "Cette valeur n'est pas autorisée.",
     duplicate: "Cet élément apparaît plus d'une fois.",
+    names_a_condition: 'Décrivez ce que vous avez vu au lieu de nommer un trouble.',
     invalid_order: "Veuillez vérifier l'ordre de ces valeurs.",
     passwordTooShort: 'Utilisez au moins 10 caractères.',
     passwordTooLong: 'Utilisez au plus 200 caractères.',

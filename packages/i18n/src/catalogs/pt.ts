@@ -15,6 +15,7 @@ import { familyMessagesPt } from './family-messages-pt.ts';
 import { admissionsPt } from './admissions-pt.ts';
 import { contactsPt } from './contacts-pt.ts';
 import { businessPt } from './business-pt.ts';
+import { observePt } from './observe-pt.ts';
 import { followUpsPt } from './follow-ups-pt.ts';
 import { blogPt } from './blog-pt.ts';
 import { marketingPt } from './marketing-pt.ts';
@@ -36,6 +37,7 @@ export const pt: Messages = {
   ...admissionsPt,
   ...contactsPt,
   ...businessPt,
+  ...observePt,
   ...followUpsPt,
   ...blogPt,
   ...lunchMenuPt,

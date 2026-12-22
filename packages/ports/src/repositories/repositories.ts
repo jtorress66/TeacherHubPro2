@@ -1,4 +1,6 @@
 import type {
+  Observation,
+  ObservationId,
   Attachment,
   FamilyCard,
   Project,
@@ -253,6 +255,23 @@ export interface StudentNoteRepository {
   ): Promise<readonly StudentNote[]>;
   /** False when there is no such note by this author in the school. */
   delete(schoolId: SchoolId, id: StudentNoteId, authorId: UserId): Promise<boolean>;
+}
+
+/**
+ * The observation log: each teacher reads, changes and deletes only their own entries, so every
+ * lookup asks for the author.
+ */
+export interface ObservationRepository {
+  save(observation: Observation): Promise<void>;
+  find(schoolId: SchoolId, id: ObservationId, authorId: UserId): Promise<Observation | null>;
+  /** The latest day first, then the latest written. */
+  listFor(
+    schoolId: SchoolId,
+    studentId: StudentId,
+    authorId: UserId,
+  ): Promise<readonly Observation[]>;
+  /** False when there is no such entry by this author in the school. */
+  delete(schoolId: SchoolId, id: ObservationId, authorId: UserId): Promise<boolean>;
 }
 
 /** Prep batches belong to the teacher who started them. */

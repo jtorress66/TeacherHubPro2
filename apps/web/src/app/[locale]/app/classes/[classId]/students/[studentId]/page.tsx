@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { ClassId, StudentId, TimelineEvent } from '@thp/domain';
+import { localDateIn, type ClassId, type StudentId, type TimelineEvent } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { ContactsForm } from '../../../../../../../components/contacts-form.tsx';
 import { JobProgress } from '../../../../../../../components/job-progress.tsx';
 import { AddNoteForm, InsightForm } from '../../../../../../../components/student360-forms.tsx';
 import { LearningProfile } from '../../../../../../../components/learning-profile.tsx';
+import { ObservationsTab } from '../../../../../../../components/observations/observations-tab.tsx';
 import { StudentTabs } from '../../../../../../../components/student-tabs.tsx';
 import { studentTabOf } from '../../../../../../../server/student-tabs.ts';
 import { getAppContainer } from '../../../../../../../container.ts';
@@ -21,7 +22,7 @@ import { TrialAiNotice } from '../../../../../../../components/trial-ai-notice.t
 
 type Props = LocaleParams & {
   readonly params: Promise<{ locale: string; classId: string; studentId: string }>;
-  readonly searchParams: Promise<{ job?: string; tab?: string; saved?: string }>;
+  readonly searchParams: Promise<{ job?: string; tab?: string; saved?: string; edit?: string }>;
 };
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
@@ -60,7 +61,7 @@ export default async function Student360Page(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { classId, studentId } = await props.params;
-  const { job, tab, saved } = await props.searchParams;
+  const { job, tab, saved, edit } = await props.searchParams;
   const { user, school } = await requireUser(locale);
   const view = await getAppContainer().getStudent360.execute({
     actor: user,
@@ -254,6 +255,16 @@ export default async function Student360Page(props: Props) {
 
   if (profile?.ok === true) {
     const current = job === undefined ? studentTabOf(tab) : 'notes';
+    const timeZone = await teacherTimeZone();
+    const log =
+      current === 'observations'
+        ? await getAppContainer().getObservations.execute({
+            actor: user,
+            classId: cls.id,
+            studentId: student.id,
+            timeZone,
+          })
+        : null;
     return (
       <section className="stack">
         <p className="no-print">
@@ -287,6 +298,16 @@ export default async function Student360Page(props: Props) {
             {missingPart}
             {timelinePart}
           </>
+        ) : null}
+        {log?.ok === true ? (
+          <ObservationsTab
+            locale={locale}
+            path={path}
+            log={log.value}
+            today={localDateIn(new Date(), timeZone)}
+            saved={saved === 'observation'}
+            edit={edit}
+          />
         ) : null}
         {current === 'notes' ? (
           <>

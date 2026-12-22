@@ -5684,3 +5684,309 @@ tr[aria-current='true'] {
 .version-list > li[data-state='paused'] {
   border-color: var(--amber);
 }
+
+/*
+ * Learning-differences support, part 4: the observation log. Each area has one colour, always
+ * beside its name; the charts use a single colour so taller simply means more often.
+ */
+.area-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--area, var(--accent));
+  print-color-adjust: exact;
+}
+
+.area-reading {
+  --area: #338ced;
+}
+
+.area-writing {
+  --area: #e76624;
+}
+
+.area-math {
+  --area: #00a888;
+}
+
+.area-attention {
+  --area: #d28e05;
+}
+
+.area-language {
+  --area: #e24d8b;
+}
+
+.area-memory {
+  --area: #0aac23;
+}
+
+.observe-card {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 50%
+    ),
+    var(--surface);
+}
+
+.observe-card h2,
+.observe-privacy,
+.observe-always {
+  margin: 0;
+}
+
+.sight-areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.sight-area {
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--area);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.sight-area > summary {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sight-area > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sight-area > summary::after {
+  content: '+';
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.sight-area[open] > summary::after {
+  content: '−';
+}
+
+.sight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 0.9rem 0.9rem;
+  animation: profile-rise 0.25s ease;
+}
+
+.sight-chip {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 1.4rem;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.sight-chip:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.sight-more > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sight-more > div {
+  margin-top: 0.75rem;
+}
+
+.sight-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+.sight-helped {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sight-helped legend {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.pattern-list,
+.observation-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+}
+
+.pattern,
+.observation {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.pattern-head,
+.observation-head,
+.observation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+}
+
+.pattern-head {
+  justify-content: space-between;
+}
+
+.pattern-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.week-chart {
+  margin: 0;
+}
+
+.week-bars {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 5.5rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.week-bar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.week-count {
+  color: var(--fg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.week-fill {
+  width: min(1.25rem, 100%);
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  print-color-adjust: exact;
+}
+
+.week-bar:hover .week-fill {
+  background: var(--accent-hover);
+}
+
+.pattern-note {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.pattern-specialist {
+  border: 1px solid var(--accent);
+}
+
+.pattern-note p,
+.observation p {
+  margin: 0;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tried-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tried-list li {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.area-chip {
+  gap: 0.4rem;
+}
+
+.observation-seen {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.observation-detail {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sight-chips {
+    animation: none;
+  }
+
+  .sight-chip {
+    transition: none;
+  }
+}
+
+@media print {
+  .observation-print tr {
+    break-inside: avoid;
+  }
+}

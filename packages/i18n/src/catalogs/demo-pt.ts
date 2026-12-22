@@ -479,6 +479,11 @@ export const demoPt: DemoMessages = {
         text: 'Marque o que um aluno precisa, nunca um rótulo. As páginas dele abrem com ferramentas como letras fáceis de ler, uma pergunta por vez e leitura em voz alta.',
         alt: 'Os apoios de um aluno, marcados por área de necessidade.',
       },
+      observations: {
+        title: 'Veja o que se repete',
+        text: 'Anote o que vê em poucos toques, nunca um diagnóstico. O TeacherHubPro mostra o padrão ao longo do tempo, sugere apoios para tentar e mantém cada registro visível só para você.',
+        alt: 'O registro de observações de um professor com um gráfico semanal e apoios para tentar.',
+      },
       adaptedAssignment: {
         title: 'Tarefas adaptadas',
         text: 'Peça uma versão de uma tarefa para alunos escolhidos. Eles a veem com o mesmo título, sem rótulo. Mais fácil de acessar, nunca mais fácil de passar.',

@@ -61,6 +61,7 @@ const chapters = [
       'followUp',
       'learningProfile',
       'learningSupports',
+      'observations',
       'adaptedAssignment',
       'adaptedGame',
     ],

@@ -67,6 +67,7 @@ describe('the demo tour', () => {
       'followUp',
       'learningProfile',
       'learningSupports',
+      'observations',
       'adaptedAssignment',
       'adaptedGame',
     ]);

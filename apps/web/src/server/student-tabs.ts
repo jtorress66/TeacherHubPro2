@@ -1,4 +1,4 @@
-export const studentTabs = ['profile', 'work', 'notes'] as const;
+export const studentTabs = ['profile', 'work', 'observations', 'notes'] as const;
 export type StudentTab = (typeof studentTabs)[number];
 
 /** The Student 360 section a link asks for; the learning profile by default. */

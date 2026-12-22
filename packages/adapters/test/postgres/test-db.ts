@@ -92,6 +92,7 @@ const tables = [
   'prep_batches',
   'student_insights',
   'student_notes',
+  'observations',
   'forms_exports',
   'sent_mail',
   'trial_reminders',

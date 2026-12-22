@@ -107,6 +107,7 @@ export const schoolTables = [
   'portal_links',
   'student_links',
   'student_notes',
+  'observations',
   'student_insights',
   'prep_batches',
   'sub_packets',

@@ -29,7 +29,7 @@ interface FieldProps {
   readonly hint?: string;
   readonly autoComplete?: string;
   readonly min?: number;
-  readonly max?: number;
+  readonly max?: number | string;
   readonly required?: boolean;
 }
 

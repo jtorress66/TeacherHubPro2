@@ -385,6 +385,9 @@ import {
   GetLearningProfile,
   SetStudentSupports,
   GetStudentTools,
+  GetObservations,
+  SaveObservation,
+  DeleteObservation,
   SetSpokenAnswers,
   ListClassSupports,
   GetClassroomIntelligence,
@@ -952,6 +955,9 @@ export interface AppContainer {
   readonly getLearningProfile: GetLearningProfile;
   readonly setStudentSupports: SetStudentSupports;
   readonly getStudentTools: GetStudentTools;
+  readonly getObservations: GetObservations;
+  readonly saveObservation: SaveObservation;
+  readonly deleteObservation: DeleteObservation;
   readonly setSpokenAnswers: SetSpokenAnswers;
   readonly listClassSupports: ListClassSupports;
   readonly getClassroomIntelligence: GetClassroomIntelligence;
@@ -1773,6 +1779,9 @@ export function createAppContainer(
     getLearningProfile: new GetLearningProfile(deps),
     setStudentSupports: new SetStudentSupports(deps),
     getStudentTools: new GetStudentTools(deps),
+    getObservations: new GetObservations(deps),
+    saveObservation: new SaveObservation(deps),
+    deleteObservation: new DeleteObservation(deps),
     setSpokenAnswers: new SetSpokenAnswers(deps),
     listClassSupports: new ListClassSupports(deps),
     getClassroomIntelligence: new GetClassroomIntelligence(deps),

@@ -457,7 +457,7 @@ export const itAppA = {
     privacyWhoSees_principal: 'La dashboard dell’apprendimento della scuola, questo centro privacy e le modifiche recenti, oltre alle proprie classi. Mai il coach di crescita di un insegnante.',
     privacyWhoChanges_principal: 'Solo le proprie classi.',
     privacyWho_admin: 'Amministratori della scuola',
-    privacyWhoSees_admin: 'Tutte le classi e gli studenti della scuola, tranne le note private e il coach di crescita degli insegnanti.',
+    privacyWhoSees_admin: 'Tutte le classi e gli studenti della scuola, tranne le note private, le osservazioni e il coach di crescita degli insegnanti.',
     privacyWhoChanges_admin: 'Le impostazioni della scuola, gli utenti e i ruoli, e tutte le classi.',
     privacyWho_family: 'Famiglie',
     privacyWhoSees_family: 'Il portale del proprio figlio, tramite un link privato: voti confermati dall’insegnante, presenze e messaggi.',
@@ -1799,7 +1799,7 @@ export const itAppA = {
     intro:
       'Ricevi un file ZIP con insegnanti, classi, studenti, compiti, voti, presenze e risposte degli studenti della tua scuola, in fogli di calcolo (CSV) che si aprono in Excel o Google Sheets.',
     notIncluded:
-      'Non inclusi: file caricati, piani di lezione, giochi, la classe di esempio e le note private degli insegnanti.',
+      'Non inclusi: file caricati, piani di lezione, giochi, la classe di esempio e le note private e le osservazioni degli insegnanti.',
     privacy:
       'Il file contiene informazioni sugli studenti. Conservalo in un luogo sicuro e condividilo solo con chi è autorizzato a vederlo.',
     button: 'Scarica i dati della scuola (ZIP)',
