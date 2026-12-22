@@ -56,6 +56,10 @@ async function device(browser: Browser): Promise<Page> {
   return page;
 }
 
+/** "31 s left", whatever the number and language. */
+const secondsLeft = (t: T) =>
+  new RegExp(t('live.timeLeft', { seconds: 0 }).replace('0', '\\d+'), 'u');
+
 const fitsTheScreen = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
@@ -65,7 +69,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
   // Learning-differences support, part 3C gate: a student's supports follow them into a live game
   // on their own device only (easy letters, read-aloud that lights up each answer, a calculator,
-  // full speed points for extra time); the host's screen and a classmate's show no sign of them;
+  // a longer timer for everyone and full speed points for extra time); the host's screen and a classmate's show no sign of them;
   // with 2.0 turned off nothing changes.
   test(`a student's supports work in a live game, on their own device only (${locale})`, async ({
     page,
@@ -114,6 +118,12 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     expect(await fitsTheScreen(ana)).toBe(true);
     expect(await axe(ana)).toEqual([]);
     await ana.screenshot({ path: test.info().outputPath(`ana-${locale}.png`), fullPage: true });
+
+    // Everyone has the same longer timer: time to listen, then half as long again.
+    for (const screen of [ana, ben, page]) {
+      const left = (await screen.getByText(secondsLeft(t)).first().textContent()) ?? '';
+      expect(Number(/\d+/u.exec(left)?.[0])).toBeGreaterThan(20);
+    }
 
     // Ben and the teacher's screen show no sign of Ana's supports.
     await expect(ben.locator('.live-question')).toHaveText(prompt);

@@ -1339,6 +1339,8 @@ export const itAppB = {
     kind_self_paced: 'Al proprio ritmo: ogni studente gioca da solo',
     mode: 'Modalità',
     seconds: 'Secondi per domanda',
+    secondsHint:
+      'Il tempo si allunga per tutta la classe quando un giocatore ha «Lettura ad alta voce» o «Tempo extra». La domanda si chiude appena tutti hanno risposto.',
     start: 'Avvia la sessione',
     needGame: 'Crei prima un gioco e lo condivida con una classe.',
     sessions: 'Le Sue sessioni',

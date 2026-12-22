@@ -1081,7 +1081,8 @@ export const ptAppA = {
     support_times_table: 'Tabuada',
     support_one_at_a_time: 'Uma pergunta de cada vez',
     support_focus_mode: 'Página tranquila',
-    supportHint_read_aloud: 'Os botões Ouvir leem instruções e perguntas em voz alta, destacando cada parte enquanto é lida.',
+    supportHint_read_aloud:
+      'Os botões Ouvir leem instruções e perguntas em voz alta, destacando cada parte enquanto é lida. Nos jogos ao vivo, o tempo também permite ouvir tudo.',
     supportHint_easy_font: 'Abre as páginas do aluno em Atkinson Hyperlegible, uma fonte feita para ser fácil de ler.',
     supportHint_larger_text: 'Letras maiores com mais espaço entre linhas e palavras.',
     supportHint_high_contrast: 'Texto escuro sobre fundo claro e liso.',
@@ -1100,7 +1101,7 @@ export const ptAppA = {
     supportHint_visuals: 'Anotado para você: acompanhe as palavras com imagens e diagramas.',
     supportHint_bilingual_glossary: 'Anotado para você: dê as palavras-chave nos dois idiomas.',
     supportHint_extra_time:
-      'Nos jogos ao vivo, uma resposta certa ganha todos os pontos de rapidez a qualquer momento antes do fim do tempo. Também anotado para você: dê mais tempo para trabalhos e provas.',
+      'Nos jogos ao vivo, a turma toda tem metade a mais do tempo e as respostas certas deste aluno ganham todos os pontos de rapidez. Também anotado para você: dê mais tempo para trabalhos e provas.',
     supportHint_small_group: 'Anotado para você: trabalha melhor em grupo pequeno.',
     supportHint_seating: 'Anotado para você: um lugar que ajude a se concentrar.',
     supportsNeedsHint: 'Marque o que ajuda, por área. São necessidades, não rótulos: nunca escreva um diagnóstico aqui.',

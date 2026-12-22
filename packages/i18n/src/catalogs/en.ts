@@ -1110,7 +1110,8 @@ export const en = {
     support_times_table: 'Times table',
     support_one_at_a_time: 'One question at a time',
     support_focus_mode: 'Quiet page',
-    supportHint_read_aloud: 'Listen buttons read instructions and questions aloud, lighting up each part as it is read.',
+    supportHint_read_aloud:
+      'Listen buttons read instructions and questions aloud, lighting up each part as it is read. In live games the timer also leaves time to listen.',
     supportHint_easy_font: 'Starts the student’s pages in Atkinson Hyperlegible, a font made to be easy to read.',
     supportHint_larger_text: 'Larger letters with more space between lines and words.',
     supportHint_high_contrast: 'Dark text on a plain light background.',
@@ -1129,7 +1130,7 @@ export const en = {
     supportHint_visuals: 'Noted for you: pair words with pictures and diagrams.',
     supportHint_bilingual_glossary: 'Noted for you: give key words in both languages.',
     supportHint_extra_time:
-      'In live games, a right answer earns full speed points at any moment before the timer ends. Also noted for you: allow more time for work and tests.',
+      'In live games, the whole class gets one and a half times as long, and this student’s right answers earn full speed points. Also noted for you: allow more time for work and tests.',
     supportHint_small_group: 'Noted for you: works best in a small group.',
     supportHint_seating: 'Noted for you: a seat that helps them focus.',
     supportsNeedsHint: 'Tick what helps, by area. These are needs, not labels: never write a diagnosis here.',
@@ -3778,6 +3779,8 @@ export const en = {
     kind_self_paced: 'Self-paced: each student plays on their own',
     mode: 'Mode',
     seconds: 'Seconds per question',
+    secondsHint:
+      'The timer gets longer for the whole class when a player has “Read aloud” or “Extra time”. A question closes as soon as everyone has answered.',
     start: 'Start session',
     needGame: 'Create a game and share it with a class first.',
     sessions: 'Your sessions',

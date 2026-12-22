@@ -39,6 +39,7 @@ import type {
 } from '@thp/ports';
 import { fail, type UseCaseError } from '../errors.ts';
 import { studentGame } from '../games/game-versions.ts';
+import { withQuestionTime } from './live-question-time.ts';
 import { playerTools, type LiveSupportDeps } from './live-supports.ts';
 import type { LiveActor } from './live-tickets.ts';
 
@@ -67,6 +68,7 @@ export interface LiveView {
   readonly pin: string | null;
   readonly current: number;
   readonly questionCount: number;
+  /** For the question on screen: longer for everyone when a player's supports need it. */
   readonly questionSeconds: number;
   readonly timeLeftMs: number;
   readonly question: LiveQuestion | null;
@@ -193,6 +195,7 @@ export class GetLiveView {
     // the host's screen shows the original.
     const game =
       you === undefined ? original : await studentGame(this.deps, original, you.studentId);
+    const timed = await withQuestionTime(this.deps, session, original, players);
     const answers = await this.deps.liveAnswers.listBySessions(session.schoolId, [session.id]);
     const questions = liveQuestions(game, session.mode, session.seed, this.deps.gameModes) ?? [];
     const showsQuestion =
@@ -213,8 +216,8 @@ export class GetLiveView {
       pin: isHost ? session.pin : null,
       current: session.current,
       questionCount: session.questionCount,
-      questionSeconds: session.questionSeconds,
-      timeLeftMs: timeLeftMs(session, this.deps.clock.now()),
+      questionSeconds: timed.questionSeconds,
+      timeLeftMs: timeLeftMs(timed, this.deps.clock.now()),
       question,
       answered: new Set(
         answers.filter((a) => a.question === session.current).map((a) => a.playerId),

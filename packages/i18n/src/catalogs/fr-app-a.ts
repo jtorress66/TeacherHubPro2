@@ -1087,7 +1087,8 @@ export const frAppA = {
     support_times_table: 'Table de multiplication',
     support_one_at_a_time: 'Une question à la fois',
     support_focus_mode: 'Page épurée',
-    supportHint_read_aloud: 'Les boutons Écouter lisent les consignes et les questions à voix haute en surlignant chaque partie lue.',
+    supportHint_read_aloud:
+      'Les boutons Écouter lisent les consignes et les questions à voix haute en surlignant chaque partie lue. Dans les jeux en direct, le chrono laisse aussi le temps d’écouter.',
     supportHint_easy_font: 'Affiche les pages de l’élève en Atkinson Hyperlegible, une police conçue pour être facile à lire.',
     supportHint_larger_text: 'Des lettres plus grandes avec plus d’espace entre les lignes et les mots.',
     supportHint_high_contrast: 'Texte foncé sur un fond clair et uni.',
@@ -1106,7 +1107,7 @@ export const frAppA = {
     supportHint_visuals: 'Noté pour vous : associer les mots à des images et des schémas.',
     supportHint_bilingual_glossary: 'Noté pour vous : donner les mots clés dans les deux langues.',
     supportHint_extra_time:
-      'Dans les jeux en direct, une bonne réponse rapporte tous les points de vitesse à tout moment avant la fin du chrono. Aussi noté pour vous : accorder plus de temps pour le travail et les évaluations.',
+      'Dans les jeux en direct, toute la classe a moitié plus de temps et les bonnes réponses de cet élève rapportent tous les points de vitesse. Aussi noté pour vous : accorder plus de temps pour le travail et les évaluations.',
     supportHint_small_group: 'Noté pour vous : travaille mieux en petit groupe.',
     supportHint_seating: 'Noté pour vous : une place qui l’aide à se concentrer.',
     supportsNeedsHint: 'Cochez ce qui aide, par domaine. Ce sont des besoins, pas des étiquettes : n’inscrivez jamais de diagnostic ici.',

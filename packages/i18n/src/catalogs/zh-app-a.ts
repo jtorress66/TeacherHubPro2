@@ -1042,7 +1042,8 @@ export const zhAppA = {
     support_times_table: '乘法表',
     support_one_at_a_time: '一次一道题',
     support_focus_mode: '简洁页面',
-    supportHint_read_aloud: '“朗读”按钮会朗读说明和题目，并突出显示正在朗读的部分。',
+    supportHint_read_aloud:
+      '“朗读”按钮会朗读说明和题目，并突出显示正在朗读的部分。实时游戏的计时也会留出收听时间。',
     supportHint_easy_font: '学生页面默认使用 Atkinson Hyperlegible，一种专为易读而设计的字体。',
     supportHint_larger_text: '更大的字母，行距和字距更宽。',
     supportHint_high_contrast: '浅色纯背景上的深色文字。',
@@ -1061,7 +1062,7 @@ export const zhAppA = {
     supportHint_visuals: '已为你记录：文字配合图片和图表。',
     supportHint_bilingual_glossary: '已为你记录：关键词用两种语言给出。',
     supportHint_extra_time:
-      '在实时游戏中，只要在计时结束前答对，就能获得全部速度分。同时为你记录：作业和测验给予更多时间。',
+      '在实时游戏中，全班的答题时间延长一半，这名学生答对即可获得全部速度分。同时为你记录：作业和测验给予更多时间。',
     supportHint_small_group: '已为你记录：在小组中学习效果最好。',
     supportHint_seating: '已为你记录：安排有助于专注的座位。',
     supportsNeedsHint: '按领域勾选有帮助的支持。这些是需求，不是标签：请勿在此填写诊断。',

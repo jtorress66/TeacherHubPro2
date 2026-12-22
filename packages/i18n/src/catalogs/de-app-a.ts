@@ -1088,7 +1088,8 @@ export const deAppA = {
     support_times_table: 'Einmaleins-Tabelle',
     support_one_at_a_time: 'Eine Frage nach der anderen',
     support_focus_mode: 'Ruhige Seite',
-    supportHint_read_aloud: 'Anhören-Tasten lesen Anweisungen und Fragen vor und heben den gerade gelesenen Teil hervor.',
+    supportHint_read_aloud:
+      'Anhören-Tasten lesen Anweisungen und Fragen vor und heben den gerade gelesenen Teil hervor. In Live-Spielen bleibt auch Zeit zum Anhören.',
     supportHint_easy_font: 'Zeigt die Seiten in Atkinson Hyperlegible, einer Schrift, die leicht zu lesen ist.',
     supportHint_larger_text: 'Größere Buchstaben mit mehr Abstand zwischen Zeilen und Wörtern.',
     supportHint_high_contrast: 'Dunkler Text auf schlichtem, hellem Hintergrund.',
@@ -1107,7 +1108,7 @@ export const deAppA = {
     supportHint_visuals: 'Für Sie notiert: Wörter mit Bildern und Diagrammen verbinden.',
     supportHint_bilingual_glossary: 'Für Sie notiert: Schlüsselwörter in beiden Sprachen angeben.',
     supportHint_extra_time:
-      'In Live-Spielen bringt eine richtige Antwort bis zum Ablauf der Zeit immer die vollen Punkte für Schnelligkeit. Außerdem für Sie notiert: mehr Zeit für Arbeiten und Tests geben.',
+      'In Live-Spielen hat die ganze Klasse anderthalbmal so viel Zeit, und richtige Antworten dieses Kindes bringen die vollen Punkte für Schnelligkeit. Außerdem für Sie notiert: mehr Zeit für Arbeiten und Tests geben.',
     supportHint_small_group: 'Für Sie notiert: arbeitet am besten in einer kleinen Gruppe.',
     supportHint_seating: 'Für Sie notiert: ein Sitzplatz, der beim Konzentrieren hilft.',
     supportsNeedsHint: 'Kreuzen Sie an, was hilft, nach Bereichen. Es sind Bedürfnisse, keine Etiketten: Tragen Sie hier nie eine Diagnose ein.',
