@@ -1,16 +1,12 @@
 import { createTranslator, type Locale, type MessageKey } from '@thp/i18n';
-import type { Focus, Manifest } from './manifest.ts';
+import type { Manifest } from './manifest.ts';
 
 // What each video shows and says, scene by scene. The words are the /demo page's own, so the
 // videos, the page and the captions always agree.
 
-export type SceneKind = 'card' | 'desktop' | 'phone';
-
 export interface Scene {
-  /** Relative to the frames folder. */
-  readonly image: string;
-  readonly kind: SceneKind;
-  readonly focus: Focus | null;
+  /** The scene's recorded motion, relative to the frames folder (see render.ts). */
+  readonly motion: string;
   readonly narration: string;
 }
 
@@ -33,15 +29,11 @@ const line = (locale: Locale, title: string, text: string): string => {
 export function planVideos(manifest: Manifest, locale: Locale, trialDays: number): VideoPlan[] {
   const t = createTranslator(locale);
   const card = (id: string, narration: string): Scene => ({
-    image: `cards/${locale}/${id}.png`,
-    kind: 'card',
-    focus: null,
+    motion: `motion/${locale}/card-${id}`,
     narration,
   });
   const screen = (step: Manifest['steps'][number], narration: string): Scene => ({
-    image: `frames/${locale}/${step.id}.png`,
-    kind: step.device,
-    focus: step.focus,
+    motion: `motion/${locale}/${step.id}`,
     narration,
   });
   const chapterLine = (id: string) =>

@@ -1,75 +1,54 @@
-import type { Focus } from './manifest.ts';
-import type { SceneKind } from './script.ts';
 import { leadSeconds } from './timeline.ts';
 
-// ffmpeg arguments for one scene: a still that slowly zooms (toward its highlight, if any) while
-// its narration plays, faded in and out. Built as plain strings so they can be tested.
+// ffmpeg arguments for one scene: its recorded opening motion (the capture draws each scene's
+// first second and a half frame by frame: apps/web/src/server/tour-motion.ts), then its last
+// frame held with a gentle drift while the narration plays, faded in and out. Built as plain
+// strings so they can be tested.
 
 const fps = 30;
-const width = 1920;
-const height = 1080;
-/** Laptop frames are 1920 × 1200 (16:10); a video frame shows a 1920 × 1080 window of it. */
-const desktopHeight = 1200;
+/** The recorded motion's length; tour-motion.ts records the same. */
+const motionSeconds = 1.5;
+/** A scene shorter than its motion still holds its last frame a moment. */
+const shortestHold = 0.1;
 const fadeSeconds = 0.4;
-/** The brand's dark background, behind phone screens. */
-const background = '0x0e131d';
-
-/** Where the 16:9 window starts on a laptop frame: centred on the highlight, if there is one. */
-export function cropTop(focus: Focus | null): number {
-  if (focus === null) return 0;
-  const centred = Math.round(focus.y + focus.height / 2 - height / 2);
-  return Math.min(desktopHeight - height, Math.max(0, centred));
-}
-
-const zoomAmount = (kind: SceneKind, focus: Focus | null): number => {
-  if (kind === 'card') return 0.03;
-  return focus === null ? 0.06 : 0.16;
-};
+const drift = 0.035;
 
 export interface SceneInput {
-  readonly image: string;
+  /** The folder with the motion's frames (0000.jpg, 0001.jpg…) and its last frame (hold.png). */
+  readonly motion: string;
   readonly audio: string;
-  readonly kind: SceneKind;
-  readonly focus: Focus | null;
   readonly seconds: number;
   readonly out: string;
 }
 
+const short = (value: number): string => value.toFixed(1).replace(/\.0$/u, '');
+
 export function sceneArgs(scene: SceneInput): string[] {
-  const frames = Math.round(scene.seconds * fps);
-  const top = cropTop(scene.focus);
-  const frame = {
-    desktop: `crop=${String(width)}:${String(height)}:0:${String(top)}`,
-    phone: `scale=-2:1000,pad=${String(width)}:${String(height)}:(ow-iw)/2:(oh-ih)/2:color=${background}`,
-    card: null,
-  }[scene.kind];
-  // Upscaling first keeps zoompan's steps smooth instead of jittery.
-  const upscale = `scale=${String(width * 2)}:${String(height * 2)}`;
-  const focus = scene.kind === 'desktop' ? scene.focus : null;
-  const centre =
-    focus === null
-      ? { x: 'iw/2', y: 'ih/2' }
-      : {
-          x: String(Math.round((focus.x + focus.width / 2) * 2)),
-          y: String(Math.round((focus.y - top + focus.height / 2) * 2)),
-        };
-  const zoom = [
-    `zoompan=z='1+${String(zoomAmount(scene.kind, scene.focus))}*on/${String(frames)}'`,
-    `x='max(0,min(iw-iw/zoom,${centre.x}-iw/zoom/2))'`,
-    `y='max(0,min(ih-ih/zoom,${centre.y}-ih/zoom/2))'`,
-    `d=${String(frames)}`,
-    `s=${String(width)}x${String(height)}`,
-    `fps=${String(fps)}`,
-  ].join(':');
-  const fadeOut = (scene.seconds - fadeSeconds).toFixed(1).replace(/\.0$/u, '');
-  const video = [
-    ...(frame === null ? [] : [frame]),
-    upscale,
-    zoom,
-    `fade=t=in:st=0:d=${String(fadeSeconds)}`,
-    `fade=t=out:st=${fadeOut}:d=${String(fadeSeconds)}`,
-    'format=yuv420p',
+  const hold = Math.max(shortestHold, Number((scene.seconds - motionSeconds).toFixed(2)));
+  const holdFrames = Math.max(1, Math.round(hold * fps));
+  const still = [
+    // Upscaling first keeps zoompan's steps smooth instead of jittery.
+    'scale=3840:2160',
+    [
+      `zoompan=z='1+${String(drift)}*on/${String(holdFrames)}'`,
+      "x='iw/2-iw/zoom/2'",
+      "y='ih/2-ih/zoom/2'",
+      'd=1',
+      's=1920x1080',
+      `fps=${String(fps)}`,
+    ].join(':'),
+    'setsar=1',
   ].join(',');
+  const video = [
+    `[0:v]fps=${String(fps)},scale=1920:1080,setsar=1[m]`,
+    `[1:v]${still}[h]`,
+    [
+      '[m][h]concat=n=2:v=1:a=0',
+      `fade=t=in:st=0:d=${String(fadeSeconds)}`,
+      `fade=t=out:st=${short(scene.seconds - fadeSeconds)}:d=${String(fadeSeconds)}`,
+      'format=yuv420p[v]',
+    ].join(','),
+  ].join(';');
   const audio = [
     `adelay=${String(leadSeconds * 1000)}:all=1`,
     'apad',
@@ -77,14 +56,22 @@ export function sceneArgs(scene: SceneInput): string[] {
   ].join(',');
   return [
     '-y',
+    '-framerate',
+    String(fps),
+    '-i',
+    `${scene.motion}/%04d.jpg`,
     '-loop',
     '1',
+    '-framerate',
+    String(fps),
+    '-t',
+    String(hold),
     '-i',
-    scene.image,
+    `${scene.motion}/hold.png`,
     '-i',
     scene.audio,
     '-filter_complex',
-    `[0:v]${video}[v];[1:a]${audio}[a]`,
+    `${video};[2:a]${audio}[a]`,
     '-map',
     '[v]',
     '-map',

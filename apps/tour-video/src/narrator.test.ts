@@ -22,7 +22,10 @@ describe('Narrator', () => {
     const store = new MemoryStore();
     const result = await new Narrator(tts, store, 'coral').speak('Hola clase', 'es');
 
-    expect(narratorStyle).toMatch(/authoritative/u);
+    // A commanding, expressive woman: never a flat, robotic read.
+    expect(narratorStyle).toMatch(/commanding/u);
+    expect(narratorStyle).toMatch(/woman/u);
+    expect(narratorStyle).toMatch(/never flat/u);
     expect(tts.requests).toEqual([
       { text: 'Hola clase', language: 'es', voice: 'coral', style: narratorStyle },
     ]);

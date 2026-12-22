@@ -71,10 +71,8 @@ export async function makeVideo(
     const clip = join(work, `${String(index).padStart(2, '0')}.mp4`);
     await deps.media.run(
       sceneArgs({
-        image: join(deps.framesDir, scene.image),
+        motion: join(deps.framesDir, scene.motion),
         audio: audio.value,
-        kind: scene.kind,
-        focus: scene.focus,
         seconds,
         out: clip,
       }),

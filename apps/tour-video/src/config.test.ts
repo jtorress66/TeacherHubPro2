@@ -9,7 +9,7 @@ describe('parseVideoConfig', () => {
     });
   });
 
-  it('uses a silent stand-in voice and every language by default, writing beside the frames', () => {
+  it('uses a silent stand-in voice, the female narrator and every language by default, writing beside the frames', () => {
     expect(parseVideoConfig({ TOUR_FRAMES: 'shots' })).toEqual({
       ok: true,
       value: {
@@ -18,7 +18,7 @@ describe('parseVideoConfig', () => {
         locales: ['en', 'es', 'fr', 'pt', 'de', 'it', 'zh'],
         only: [],
         voice: { provider: 'local' },
-        voiceName: 'onyx',
+        voiceName: 'marin',
       },
     });
   });

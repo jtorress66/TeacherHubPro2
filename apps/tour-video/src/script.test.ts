@@ -44,11 +44,11 @@ https://teacherhubpro.com/en/demo`,
 
   it('opens the overview with its card, shows each chapter’s hero screen, and ends on the trial', () => {
     const scenes = videos[0]?.scenes ?? [];
-    expect(scenes.map((s) => s.image)).toEqual([
-      'cards/en/intro.png',
-      'frames/en/liveReveal.png',
-      'frames/en/parentPortal.png',
-      'cards/en/outro.png',
+    expect(scenes.map((s) => s.motion)).toEqual([
+      'motion/en/card-intro',
+      'motion/en/liveReveal',
+      'motion/en/parentPortal',
+      'motion/en/card-outro',
     ]);
     expect(scenes[0]?.narration).toBe(en('demo.video.introLine'));
     expect(scenes[1]?.narration).toBe(
@@ -57,16 +57,17 @@ https://teacherhubpro.com/en/demo`,
     expect(scenes.at(-1)?.narration).toBe(en('demo.video.outroLine', { days: 7 }));
   });
 
-  it('walks a chapter step by step, keeping each screen’s device and highlight', () => {
+  it('walks a chapter step by step, each screen with its recorded motion', () => {
     const scenes = videos[1]?.scenes ?? [];
-    expect(scenes.map((s) => s.kind)).toEqual(['card', 'desktop', 'desktop', 'card']);
-    expect(scenes[0]?.image).toBe('cards/en/chapter-live.png');
-    expect(scenes[1]).toMatchObject({
-      image: 'frames/en/liveLobby.png',
-      focus: { x: 10, y: 20, width: 30, height: 40 },
-      narration: `${en('demo.steps.liveLobby.title')}. ${en('demo.steps.liveLobby.text')}`,
-    });
-    expect(videos[2]?.scenes[1]?.kind).toBe('phone');
+    expect(scenes.map((s) => s.motion)).toEqual([
+      'motion/en/card-chapter-live',
+      'motion/en/liveLobby',
+      'motion/en/liveReveal',
+      'motion/en/card-outro',
+    ]);
+    expect(scenes[1]?.narration).toBe(
+      `${en('demo.steps.liveLobby.title')}. ${en('demo.steps.liveLobby.text')}`,
+    );
   });
 
   it('joins a title and its words the way the language writes sentences', () => {

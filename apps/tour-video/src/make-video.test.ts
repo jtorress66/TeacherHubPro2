@@ -9,13 +9,8 @@ const plan: VideoPlan = {
   title: 'TeacherHubPro: Live classroom games',
   description: 'Play together.',
   scenes: [
-    { image: 'cards/en/chapter-live.png', kind: 'card', focus: null, narration: 'Live games.' },
-    {
-      image: 'frames/en/liveLobby.png',
-      kind: 'desktop',
-      focus: null,
-      narration: 'Start a live game. Students join with a PIN.',
-    },
+    { motion: 'motion/en/card-chapter-live', narration: 'Live games.' },
+    { motion: 'motion/en/liveLobby', narration: 'Start a live game. Students join with a PIN.' },
   ],
 };
 
@@ -57,7 +52,7 @@ describe('makeVideo', () => {
 
     const media = d.media;
     expect(media.runs).toHaveLength(3);
-    expect(media.runs[0]).toContain(join('shots', 'cards/en/chapter-live.png'));
+    expect(media.runs[0]).toContain(`${join('shots', 'motion/en/card-chapter-live')}/hold.png`);
     expect(media.runs[1]).toContain('voice/44.mp3');
     expect(media.runs[2]).toEqual(
       expect.arrayContaining(['concat', join('out', 'en', 'chapter-live.mp4')]),

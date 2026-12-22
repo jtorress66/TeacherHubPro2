@@ -10,9 +10,9 @@ import { replyToFamily, writeToTeacher } from '../message-helpers.ts';
 import { fillApplication, openApplications, setApplicationStatus } from '../admission-helpers.ts';
 import { fillLunchWeek, lunchWeek } from '../lunch-helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
-import { drawCards } from './tour-cards.ts';
 import { riversideCrest } from './tour-logo.ts';
 import { scrollTo, shot, windowFor, writeManifest, type FrameEntry } from './tour-kit.ts';
+import { drawMotion } from './tour-motion.ts';
 import { tourWords, type TourWords } from './tour-words.ts';
 import { answerRequest, askFamilies } from '../consent-helpers.ts';
 
@@ -69,7 +69,7 @@ interface Tour {
   readonly links: Map<string, string>;
 }
 
-/** Screenshots a step; `focus` is what the video highlights and zooms toward. */
+/** Screenshots a step; `focus` is what the video pops out of the screen. */
 const take = async (
   tour: Tour,
   step: TourStepId,
@@ -117,7 +117,7 @@ for (const locale of tourLocales) {
       chapters: tourChapters,
       steps: tourSteps.map((s) => ({ ...tour.taken.get(s.id), chapter: s.chapter })),
     });
-    await drawCards(tour.page, locale);
+    await drawMotion(tour.page, locale, tour.taken);
     await context.close();
   });
 }

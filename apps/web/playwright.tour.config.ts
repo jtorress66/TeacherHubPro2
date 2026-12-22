@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 import base from './playwright.config.ts';
 
 /**
@@ -12,6 +12,8 @@ export default defineConfig({
   ...base,
   testDir: './e2e/tour',
   testIgnore: [],
+  // Its own project: the base config's projects leave the tour folder out.
+  projects: [{ name: 'tour', use: { ...devices['Desktop Chrome'] } }],
   workers: 1,
   // With real Claude a retry costs money and an hour is all the run has: a language that fails
   // is not taken again, and two failed languages mean something is wrong, so the run stops.
