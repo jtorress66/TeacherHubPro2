@@ -457,7 +457,7 @@ export const frAppA = {
     privacyWhoSees_principal: 'Le tableau de bord des apprentissages de l’école, ce centre de confidentialité et les changements récents, ainsi que leurs propres classes. Jamais le coach de progression d’un enseignant.',
     privacyWhoChanges_principal: 'Uniquement leurs propres classes.',
     privacyWho_admin: 'Administrateurs de l’école',
-    privacyWhoSees_admin: 'Toutes les classes et tous les élèves de l’école, sauf les notes privées et le coach de progression des enseignants.',
+    privacyWhoSees_admin: 'Toutes les classes et tous les élèves de l’école, sauf les notes privées, les observations et le coach de progression des enseignants.',
     privacyWhoChanges_admin: 'Les réglages de l’école, les utilisateurs et leurs rôles, et toutes les classes.',
     privacyWho_family: 'Familles',
     privacyWhoSees_family: 'Le portail de leur propre enfant, par un lien privé : notes confirmées par l’enseignant, présences et messages.',
@@ -1803,7 +1803,7 @@ export const frAppA = {
     intro:
       'Obtenez un fichier ZIP avec les enseignants, classes, élèves, devoirs, notes, présences et réponses des élèves de votre école, sous forme de tableurs (CSV) qui s’ouvrent dans Excel ou Google Sheets.',
     notIncluded:
-      'Non inclus : fichiers envoyés, plans de cours, jeux, la classe d’exemple et les notes privées des enseignants.',
+      'Non inclus : fichiers envoyés, plans de cours, jeux, la classe d’exemple et les notes privées et observations des enseignants.',
     privacy:
       'Le fichier contient des informations sur les élèves. Conservez-le en lieu sûr et ne le partagez qu’avec les personnes autorisées à le voir.',
     button: 'Télécharger les données de l’école (ZIP)',

@@ -17,6 +17,7 @@ import { familyMessagesFr } from './family-messages-fr.ts';
 import { admissionsFr } from './admissions-fr.ts';
 import { contactsFr } from './contacts-fr.ts';
 import { businessFr } from './business-fr.ts';
+import { observeFr } from './observe-fr.ts';
 import { followUpsFr } from './follow-ups-fr.ts';
 import { blogFr } from './blog-fr.ts';
 import { marketingFr } from './marketing-fr.ts';
@@ -36,6 +37,7 @@ export const fr: Messages = {
   ...admissionsFr,
   ...contactsFr,
   ...businessFr,
+  ...observeFr,
   ...followUpsFr,
   ...blogFr,
   ...lunchMenuFr,

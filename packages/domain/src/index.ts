@@ -219,6 +219,8 @@ export * from './standards/time-saved.ts';
 export * from './standards/school-skills.ts';
 export * from './standards/learning-profile.ts';
 export * from './students/student-profile.ts';
+export * from './students/observation.ts';
+export * from './students/observation-patterns.ts';
 export * from './students/student-tools.ts';
 export * from './students/material-supports.ts';
 export * from './assignments/assignment-version.ts';

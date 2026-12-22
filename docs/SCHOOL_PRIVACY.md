@@ -27,6 +27,7 @@ These match the app as built. If a feature changes, update this list and the web
 - optional learning supports the teacher ticks (needs such as "calculator" or "one question at a time", never a diagnosis or condition); a student's own display choices (letters, text size, contrast) stay on their device and are not sent to us (in a live game they last for that game only); in live games a student's supports open on their own device and are never shown on the teacher's screen or to classmates;
 - optional adapted versions of an assignment: wording the AI drafted for areas of need and the teacher approved, with the roster IDs of the students who see it (no label is stored or shown; the AI gets only the assignment's wording and the areas, never answers or student names); deleted with the assignment, the class or the school;
 - optional adapted versions of a game: wording the AI drafted for areas of need and the teacher approved, with the roster IDs of the students who play it (no label is stored or shown; the AI gets only the game's wording and the areas, never answers, explanations or student names); deleted with the game or the school;
+- optional observations: what a teacher saw a student do, chosen from a fixed list, with an optional short detail and what they tried. They describe behaviour, never a diagnosis (condition names are refused). Only the teacher who wrote an entry can read, change, print or delete it: not the school's admins, other teachers, families, students or the AI. Fixed rules suggest supports or a talk with the school's specialist, unless the school turned student flags off. Like private notes, they are left out of the school data download; they are deleted with the student or the school;
 - optional family language (so the weekly family email can be sent in the language the family reads);
 - class membership;
 - attendance;
@@ -79,3 +80,4 @@ Students have no accounts, so there is no student email address or password.
 - Are the 72-hour breach notice and the end-of-contract steps written the way you want to commit to them?
 - Does a district's state need a state-specific addendum to the NDPA?
 - Do the terms of use and privacy policy need changes to match the agreement?
+- A teacher's observations are private to that teacher until they print a summary and share it. When does a family have the right to see them, before or after that, and does the page say so correctly? Should the school data download include them?

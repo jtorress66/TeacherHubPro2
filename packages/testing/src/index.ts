@@ -99,6 +99,7 @@ export * from './fakes/growth.ts';
 export * from './contracts/live.contract.ts';
 export * from './contracts/learning.contract.ts';
 export * from './contracts/portals.contract.ts';
+export * from './contracts/observations.contract.ts';
 export * from './contracts/student360.contract.ts';
 export * from './contracts/prep.contract.ts';
 export * from './contracts/admin.contract.ts';

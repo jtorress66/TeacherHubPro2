@@ -457,7 +457,7 @@ export const deAppA = {
     privacyWhoSees_principal: 'Das Lern-Dashboard der Schule, dieses Datenschutzzentrum und die letzten Änderungen sowie ihre eigenen Klassen. Nie den Entwicklungscoach einer Lehrkraft.',
     privacyWhoChanges_principal: 'Nur ihre eigenen Klassen.',
     privacyWho_admin: 'Schulverwaltung',
-    privacyWhoSees_admin: 'Alle Klassen und Schüler der Schule, außer den privaten Notizen und dem Entwicklungscoach der Lehrkräfte.',
+    privacyWhoSees_admin: 'Alle Klassen und Schüler der Schule, außer den privaten Notizen, den Beobachtungen und dem Entwicklungscoach der Lehrkräfte.',
     privacyWhoChanges_admin: 'Schuleinstellungen, Benutzer und Rollen sowie alle Klassen.',
     privacyWho_family: 'Familien',
     privacyWhoSees_family: 'Das Portal ihres eigenen Kindes über einen privaten Link: von der Lehrkraft bestätigte Noten, Anwesenheit und Nachrichten.',
@@ -1805,7 +1805,7 @@ export const deAppA = {
     intro:
       'Erhalten Sie eine ZIP-Datei mit den Lehrkräften, Klassen, Schülerinnen und Schülern, Aufgaben, Noten, Anwesenheiten und Antworten Ihrer Schule als Tabellen (CSV), die sich in Excel oder Google Sheets öffnen lassen.',
     notIncluded:
-      'Nicht enthalten: hochgeladene Dateien, Unterrichtspläne, Spiele, die Beispielklasse und private Notizen der Lehrkräfte.',
+      'Nicht enthalten: hochgeladene Dateien, Unterrichtspläne, Spiele, die Beispielklasse und private Notizen und Beobachtungen der Lehrkräfte.',
     privacy:
       'Die Datei enthält Schülerdaten. Bewahren Sie sie sicher auf und teilen Sie sie nur mit Personen, die sie sehen dürfen.',
     button: 'Schuldaten herunterladen (ZIP)',

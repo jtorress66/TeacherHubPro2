@@ -457,7 +457,7 @@ export const ptAppA = {
     privacyWhoSees_principal: 'O painel de aprendizagem da escola, esta central de privacidade e as mudanças recentes, além das próprias turmas. Nunca o coach de crescimento de um professor.',
     privacyWhoChanges_principal: 'Apenas as próprias turmas.',
     privacyWho_admin: 'Administradores da escola',
-    privacyWhoSees_admin: 'Todas as turmas e alunos da escola, exceto as notas privadas e o coach de crescimento dos professores.',
+    privacyWhoSees_admin: 'Todas as turmas e alunos da escola, exceto as notas privadas, as observações e o coach de crescimento dos professores.',
     privacyWhoChanges_admin: 'As configurações da escola, os usuários e suas funções, e todas as turmas.',
     privacyWho_family: 'Famílias',
     privacyWhoSees_family: 'O portal do próprio filho, por um link privado: notas confirmadas pelo professor, frequência e mensagens.',
@@ -1785,7 +1785,7 @@ export const ptAppA = {
     intro:
       'Receba um arquivo ZIP com os professores, turmas, alunos, tarefas, notas, frequência e respostas dos alunos da sua escola, em planilhas (CSV) que abrem no Excel ou no Google Sheets.',
     notIncluded:
-      'Não inclui: arquivos enviados, planos de aula, jogos, a turma de exemplo e as anotações privadas dos professores.',
+      'Não inclui: arquivos enviados, planos de aula, jogos, a turma de exemplo e as anotações privadas e observações dos professores.',
     privacy:
       'O arquivo contém informações de alunos. Guarde-o em um lugar seguro e compartilhe-o somente com pessoas autorizadas a vê-lo.',
     button: 'Baixar dados da escola (ZIP)',

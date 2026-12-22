@@ -1510,6 +1510,7 @@ export const zhAppB = {
     too_large: '文件太大。',
     not_allowed: '不允许使用此值。',
     duplicate: '此项出现了不止一次。',
+    names_a_condition: '请描述您看到的情况，不要写出病症名称。',
     invalid_order: '请检查这些值的顺序。',
     passwordTooShort: '请至少使用 10 个字符。',
     passwordTooLong: '最多使用 200 个字符。',

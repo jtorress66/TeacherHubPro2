@@ -46,6 +46,7 @@ export async function students(tour: Tour) {
   await supportPlan(tour);
   await followUp(tour);
   await learningProfile(tour);
+  await observations(tour);
   await adaptedAssignment(tour);
   await adaptedGame(tour);
 }
@@ -164,6 +165,41 @@ async function learningProfile(tour: Tour) {
   await take(tour, 'learningSupports', {
     focus: page.getByRole('form', { name: t('skills.supportsTitle') }),
   });
+}
+
+const daysAgo = (days: number) =>
+  new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+/** What the teacher saw Lucía do over three weeks: the pattern, and supports to try. */
+async function observations(tour: Tour) {
+  const { page, t } = tour;
+  await page.goto(tour.importedClass);
+  await page.getByRole('link', { name: 'Ortiz', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: t('skills.tabsLabel') })
+    .getByRole('link', { name: t('observe.tab') })
+    .click();
+  const form = page.getByRole('form', { name: t('observe.quickTitle') });
+  const reading = form.locator('.sight-area.area-reading');
+  const entries = page.getByTestId('observation');
+  const seen = [
+    [20, 'loses_place'],
+    [13, 'reads_slowly'],
+    [12, 'loses_place'],
+    [5, 'loses_place'],
+    [1, 'reads_slowly'],
+  ] as const;
+  for (const [index, [days, sighting]] of seen.entries()) {
+    await expect(entries).toHaveCount(index);
+    await reading.locator('summary').click();
+    await reading.getByText(t(`observe.sighting_${sighting}`)).click();
+    await form.getByLabel(t('observe.seenOn')).fill(daysAgo(days));
+    await form.getByRole('button', { name: t('observe.save') }).click();
+  }
+  await expect(entries).toHaveCount(seen.length);
+  const pattern = page.getByTestId('pattern-reading');
+  await reveal(pattern);
+  await take(tour, 'observations', { focus: pattern });
 }
 
 /** Asks for a reading version and keeps it for the students the app suggests (Lucía). */

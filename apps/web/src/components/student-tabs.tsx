@@ -5,6 +5,7 @@ import { studentTabs, type StudentTab } from '../server/student-tabs.ts';
 const labelKey = {
   profile: 'skills.tabProfile',
   work: 'skills.tabWork',
+  observations: 'observe.tab',
   notes: 'skills.tabNotes',
 } as const;
 

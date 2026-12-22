@@ -102,6 +102,7 @@ describe('migrations', () => {
       'lunch_menu_pdfs',
       'material_reviews',
       'microsoft_connections',
+      'observations',
       'outreach_letters',
       'password_credentials',
       'password_tokens',
@@ -164,6 +165,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0095_observations',
           '0094_preview_for_all',
           '0093_game_versions',
           '0092_assignment_versions',
@@ -361,10 +363,11 @@ describe('migrations', () => {
           '0092_assignment_versions',
           '0093_game_versions',
           '0094_preview_for_all',
+          '0095_observations',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(121);
+    expect(await tableNames()).toHaveLength(122);
   });
 
   it('keeps spoken answers off for every school after 0091', async () => {

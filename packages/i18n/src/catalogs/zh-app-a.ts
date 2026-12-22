@@ -455,7 +455,7 @@ export const zhAppA = {
     privacyWhoSees_principal: '学校学习仪表板、本隐私中心和最近的更改，以及自己的班级。绝不能看到教师的成长教练。',
     privacyWhoChanges_principal: '只能更改自己的班级。',
     privacyWho_admin: '学校管理员',
-    privacyWhoSees_admin: '学校的所有班级和学生，但不包括教师的私人笔记和成长教练。',
+    privacyWhoSees_admin: '学校的所有班级和学生，但不包括教师的私人笔记、观察记录和成长教练。',
     privacyWhoChanges_admin: '学校设置、用户和角色，以及所有班级。',
     privacyWho_family: '家庭',
     privacyWhoSees_family: '通过私人链接查看自己孩子的门户：教师确认的成绩、出勤和消息。',
@@ -1719,7 +1719,7 @@ export const zhAppA = {
     title: '下载学校的全部数据',
     intro:
       '获取一个 ZIP 文件，其中包含贵校的教师、班级、学生、作业、成绩、出勤和学生答案，均为可在 Excel 或 Google Sheets 中打开的表格（CSV）。',
-    notIncluded: '不包括：上传的文件、教案、游戏、示例班级以及教师的私人备注。',
+    notIncluded: '不包括：上传的文件、教案、游戏、示例班级以及教师的私人备注和观察记录。',
     privacy: '该文件包含学生信息。请妥善保存，只与有权查看的人分享。',
     button: '下载学校数据（ZIP）',
     zipName: 'TeacherHubPro 学校数据 {date}',

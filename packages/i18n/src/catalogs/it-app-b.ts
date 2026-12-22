@@ -1608,6 +1608,7 @@ export const itAppB = {
     too_large: 'Questo file è troppo grande.',
     not_allowed: 'Questo valore non è consentito.',
     duplicate: 'Compare più di una volta.',
+    names_a_condition: 'Descrivi ciò che hai visto invece di nominare un disturbo.',
     invalid_order: "Verifichi l'ordine di questi valori.",
     passwordTooShort: 'Usi almeno 10 caratteri.',
     passwordTooLong: 'Usi al massimo 200 caratteri.',

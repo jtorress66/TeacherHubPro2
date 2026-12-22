@@ -37,6 +37,7 @@ import {
 import { plannerRepositoryContract } from '../contracts/planner.contract.ts';
 import { assistantRepositoryContract } from '../contracts/assistant.contract.ts';
 import { assignmentRepositoryContract } from '../contracts/assignments.contract.ts';
+import { observationRepositoryContract } from '../contracts/observations.contract.ts';
 import { student360RepositoryContract } from '../contracts/student360.contract.ts';
 import { prepBatchRepositoryContract } from '../contracts/prep.contract.ts';
 import { adminContract } from '../contracts/admin.contract.ts';
@@ -110,6 +111,7 @@ import {
   InMemorySupportPlanRepository,
   InMemoryAssignmentVersionRepository,
   InMemoryGameVersionRepository,
+  InMemoryObservationRepository,
   InMemoryStudentProfileRepository,
   InMemoryFamilyCardRepository,
   InMemoryGamePlayRepository,
@@ -366,6 +368,7 @@ portalRepositoryContract('InMemory', () => ({
   subscriptions: new InMemorySubscriptionRepository(),
 }));
 
+observationRepositoryContract('InMemory', () => new InMemoryObservationRepository());
 student360RepositoryContract('InMemory', () => ({
   notes: new InMemoryStudentNoteRepository(),
   insights: new InMemoryStudentInsightRepository(),

@@ -13,7 +13,9 @@ export type ValidationCode =
   /** A school name another school already uses. */
   | 'taken'
   /** "My School": the name every new account starts with. */
-  | 'placeholder';
+  | 'placeholder'
+  /** Words that name a condition, where only what was seen belongs. */
+  | 'names_a_condition';
 
 /** The smallest and largest whole number a field accepts. */
 export interface NumberRange {

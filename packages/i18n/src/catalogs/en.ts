@@ -14,6 +14,7 @@ import { familyMessagesEn } from './family-messages-en.ts';
 import { admissionsEn } from './admissions-en.ts';
 import { contactsEn } from './contacts-en.ts';
 import { businessEn } from './business-en.ts';
+import { observeEn } from './observe-en.ts';
 import { followUpsEn } from './follow-ups-en.ts';
 import { blogEn } from './blog-en.ts';
 import { marketingEn } from './marketing-en.ts';
@@ -33,6 +34,7 @@ export const en = {
   ...admissionsEn,
   ...contactsEn,
   ...businessEn,
+  ...observeEn,
   ...followUpsEn,
   ...blogEn,
   ...lunchMenuEn,
@@ -492,7 +494,7 @@ export const en = {
     privacyWhoSees_principal: 'The school learning dashboard, this privacy center and recent changes, plus their own classes. Never a teacher’s growth coach.',
     privacyWhoChanges_principal: 'Only their own classes.',
     privacyWho_admin: 'School admins',
-    privacyWhoSees_admin: 'Every class and student in the school, except teachers’ private notes and growth coach.',
+    privacyWhoSees_admin: 'Every class and student in the school, except teachers’ private notes, observations and growth coach.',
     privacyWhoChanges_admin: 'School settings, users and roles, and every class.',
     privacyWho_family: 'Families',
     privacyWhoSees_family: 'Their own child’s portal, through a private link: teacher-confirmed grades, attendance and messages.',
@@ -1805,7 +1807,7 @@ export const en = {
     intro:
       'Get one ZIP file with your school’s teachers, classes, students, assignments, grades, attendance and student answers, as spreadsheets (CSV) that open in Excel or Google Sheets.',
     notIncluded:
-      'Not included: uploaded files, lesson plans, games, the sample class and teachers’ private notes.',
+      'Not included: uploaded files, lesson plans, games, the sample class and teachers’ private notes and observations.',
     privacy:
       'The file holds student information. Keep it somewhere safe and share it only with people allowed to see it.',
     button: 'Download school data (ZIP)',
@@ -4042,6 +4044,7 @@ export const en = {
     too_large: 'This file is too large.',
     not_allowed: 'This value is not allowed.',
     duplicate: 'This appears more than once.',
+    names_a_condition: 'Describe what you saw instead of naming a condition.',
     invalid_order: 'Please check the order of these values.',
     passwordTooShort: 'Use at least 10 characters.',
     passwordTooLong: 'Use at most 200 characters.',

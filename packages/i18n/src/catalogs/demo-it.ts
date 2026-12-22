@@ -479,6 +479,11 @@ export const demoIt: DemoMessages = {
         text: 'Spunti ciò di cui uno studente ha bisogno, mai un’etichetta. Le sue pagine si aprono con strumenti come lettere facili da leggere, una domanda alla volta e lettura ad alta voce.',
         alt: 'I supporti di uno studente, spuntati per area di bisogno.',
       },
+      observations: {
+        title: 'Veda ciò che si ripete',
+        text: 'Annoti ciò che vede con pochi tocchi, mai una diagnosi. TeacherHubPro mostra l’andamento nel tempo, suggerisce supporti da provare e mantiene ogni voce visibile solo a Lei.',
+        alt: 'Il registro delle osservazioni di un insegnante con un grafico settimanale e supporti da provare.',
+      },
       adaptedAssignment: {
         title: 'Compiti adattati',
         text: 'Chieda una versione di un compito per studenti scelti. La vedono con lo stesso titolo, senza etichetta. Più facile da affrontare, mai più facile da superare.',

@@ -1627,6 +1627,7 @@ export const deAppB = {
     too_large: 'Diese Datei ist zu groß.',
     not_allowed: 'Dieser Wert ist nicht zulässig.',
     duplicate: 'Dies kommt mehr als einmal vor.',
+    names_a_condition: 'Beschreiben Sie, was Sie gesehen haben, statt eine Diagnose zu nennen.',
     invalid_order: 'Bitte prüfen Sie die Reihenfolge dieser Werte.',
     passwordTooShort: 'Verwenden Sie mindestens 10 Zeichen.',
     passwordTooLong: 'Verwenden Sie höchstens 200 Zeichen.',

@@ -54,6 +54,7 @@ import {
   SequentialTokenGenerator,
   microsoftConnectionRepositoryContract,
   student360RepositoryContract,
+  observationRepositoryContract,
   prepBatchRepositoryContract,
   adminContract,
   accountProtectionContract,
@@ -629,6 +630,7 @@ withParents(parentsFor.none, () => {
 });
 
 withParents(parentsFor.rosterTeam, () => {
+  observationRepositoryContract('Postgres', () => repos.observations);
   student360RepositoryContract('Postgres', () => ({
     notes: repos.studentNotes,
     insights: repos.studentInsights,

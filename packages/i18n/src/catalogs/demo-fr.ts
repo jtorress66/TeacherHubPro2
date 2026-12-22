@@ -481,6 +481,11 @@ export const demoFr: DemoMessages = {
         text: 'Cochez ce dont un élève a besoin, jamais une étiquette. Ses pages s’ouvrent avec des outils comme des lettres faciles à lire, une question à la fois et la lecture à voix haute.',
         alt: 'Les aides d’un élève, cochées par domaine de besoin.',
       },
+      observations: {
+        title: 'Voyez ce qui revient',
+        text: 'Notez ce que vous voyez en quelques gestes, jamais un diagnostic. TeacherHubPro montre la tendance au fil du temps, suggère des aides à essayer et garde chaque note pour vous.',
+        alt: 'Le journal d’observations d’un enseignant avec un graphique par semaine et des aides à essayer.',
+      },
       adaptedAssignment: {
         title: 'Devoirs adaptés',
         text: 'Demandez une version d’un devoir pour des élèves choisis. Ils la voient sous le même titre, sans étiquette. Plus facile d’accès, jamais plus facile à réussir.',

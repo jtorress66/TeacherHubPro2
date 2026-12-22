@@ -1,4 +1,6 @@
 import {
+  type Observation,
+  type ObservationId,
   publishImpactReport,
   type ImpactContent,
   type ImpactReport,
@@ -760,6 +762,22 @@ export const aStudentProfile = (overrides: Partial<StudentProfile> = {}): Studen
   supports: ['extra_time', 'visuals'],
   interests: ['Baseball'],
   updatedAt: new Date('2026-12-17T15:00:00Z'),
+  ...overrides,
+});
+
+/** Something teacher-1 saw student-1 do while reading, with what they tried. */
+export const anObservation = (overrides: Partial<Observation> = {}): Observation => ({
+  id: 'observation-1' as ObservationId,
+  schoolId,
+  studentId: 'student-1' as StudentId,
+  authorId: teacherId,
+  seenOn: '2026-12-15' as LocalDate,
+  sightings: ['loses_place', 'reads_slowly'],
+  setting: 'small_group',
+  detail: 'Skipped two lines on page 4.',
+  tried: 'reading_ruler',
+  helped: 'some',
+  writtenAt: new Date('2026-12-15T15:00:00Z'),
   ...overrides,
 });
 

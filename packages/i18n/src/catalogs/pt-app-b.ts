@@ -1600,6 +1600,7 @@ export const ptAppB = {
     too_large: 'Este arquivo é grande demais.',
     not_allowed: 'Este valor não é permitido.',
     duplicate: 'Isto aparece mais de uma vez.',
+    names_a_condition: 'Descreva o que você viu em vez de citar uma condição.',
     invalid_order: 'Verifique a ordem destes valores.',
     passwordTooShort: 'Use pelo menos 10 caracteres.',
     passwordTooLong: 'Use no máximo 200 caracteres.',

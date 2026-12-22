@@ -1,5 +1,6 @@
 import type { Kysely } from 'kysely';
 import type {
+  ObservationRepository,
   AiUsageStats,
   ApprovalLogReader,
   AuditLog,
@@ -170,6 +171,7 @@ import { PostgresGameRepository } from './repositories/postgres-game-repository.
 import { PostgresGameHomeworkRepository } from './repositories/postgres-game-homework-repository.ts';
 import { PostgresSupportPlanRepository } from './repositories/postgres-support-plan-repository.ts';
 import { PostgresAssignmentVersionRepository } from './repositories/postgres-assignment-version-repository.ts';
+import { PostgresObservationRepository } from './repositories/postgres-observation-repository.ts';
 import { PostgresGameVersionRepository } from './repositories/postgres-game-version-repository.ts';
 import { PostgresStudentProfileRepository } from './repositories/postgres-student-profile-repository.ts';
 import { PostgresFamilyCardRepository } from './repositories/postgres-family-card-repository.ts';
@@ -342,6 +344,7 @@ export interface PostgresRepositories {
   readonly microsoftConnections: MicrosoftConnectionRepository;
   readonly formsExports: FormsExportRepository;
   readonly studentNotes: StudentNoteRepository;
+  readonly observations: ObservationRepository;
   readonly studentInsights: StudentInsightRepository;
   readonly prepBatches: PrepBatchRepository;
   readonly schoolDirectory: SchoolDirectory;
@@ -464,6 +467,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     microsoftConnections: new PostgresMicrosoftConnectionRepository(db),
     formsExports: new PostgresFormsExportRepository(db),
     studentNotes: new PostgresStudentNoteRepository(db),
+    observations: new PostgresObservationRepository(db),
     studentInsights: new PostgresStudentInsightRepository(db),
     prepBatches: new PostgresPrepBatchRepository(db),
     schoolDirectory: new PostgresSchoolDirectory(db),
