@@ -197,8 +197,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     for (const person of [colleague, stranger, admin]) await person.context.close();
   });
 
-  test(`a school without the preview has no shared library (${locale})`, async ({ page }) => {
-    await signUp(page, locale, uniqueEmail('nolibrary'));
+  test(`a school with 2.0 turned off has no shared library (${locale})`, async ({ page }) => {
+    await setPreviewOf(await signUp(page, locale, uniqueEmail('nolibrary')), false);
+    await page.reload();
     await expect(page.getByRole('link', { name: t('skills.libraryNav') })).toHaveCount(0);
     const response = await page.goto(library);
     expect(response?.status()).toBe(404);

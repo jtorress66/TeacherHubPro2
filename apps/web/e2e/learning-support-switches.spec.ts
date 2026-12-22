@@ -20,7 +20,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     test.setTimeout(180_000);
     const email = await signUp(page, locale, uniqueEmail('switches'));
 
-    // Not in the preview yet: no switches.
+    // With 2.0 turned off for the school: no switches.
+    await setPreviewOf(email, false);
     await page.goto(`/${locale}/app/assistant`);
     await expect(page.getByRole('form', { name: t('assistant.title') })).toBeVisible();
     await expect(switches(page)).toHaveCount(0);

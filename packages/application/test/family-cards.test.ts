@@ -293,6 +293,9 @@ describe('Family cards on the family portal', () => {
     const world = makeWorld();
     const s = await drafted(world);
     valueOf(await new ShareFamilyCard(world).execute(s.ref));
+    const school = await world.schools.findById(s.actor.schoolId);
+    if (school === null) throw new Error('no school');
+    await world.schools.save({ ...school, preview: false });
     expect((await portalFor(world, s, s.ana.id)).learning).toEqual([]);
   });
 });

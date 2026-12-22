@@ -19,8 +19,8 @@ export interface School {
   /** What families must agree to first; both off unless whoever runs the school turns them on. */
   readonly consent: ConsentRules;
   /**
-   * Whether the school sees the TeacherHubPro 2.0 screens before everyone does. Only the platform
-   * owner turns it on (pilot schools); it goes away when 2.0 is released to everyone.
+   * Whether the school sees the TeacherHubPro 2.0 screens. On for every school since 2026-12-22;
+   * only the platform owner turns it off for a school.
    */
   readonly preview: boolean;
   /**
@@ -91,7 +91,7 @@ export function createSchool(input: SchoolInput): Result<School, ValidationError
     planFormat,
     features: input.features ?? defaultSchoolFeatures,
     consent: input.consent ?? defaultConsentRules,
-    preview: input.preview ?? false,
+    preview: input.preview ?? true,
     spokenAnswers: input.spokenAnswers ?? false,
   });
 }

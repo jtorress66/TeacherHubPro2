@@ -22,7 +22,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const email = await signUp(page, locale, uniqueEmail('activity-supports'));
     const classPath = await classWithStudents(page, locale);
 
-    // Not in the preview yet: no switches on the path or game forms.
+    // With 2.0 turned off for the school: no switches on the path or game forms.
+    await setPreviewOf(email, false);
     await page.goto(`/${locale}/app/learning`);
     const pathForm = page.getByRole('form', { name: t('learning.draftTitle') });
     await expect(pathForm).toBeVisible();

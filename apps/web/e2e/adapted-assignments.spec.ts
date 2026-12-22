@@ -45,7 +45,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await importQuestions(page, locale);
     const assignmentPath = new URL(page.url()).pathname.replace(/\/questions$/u, '');
 
-    // Not in the preview yet: no versions section.
+    // With 2.0 turned off for the school: no versions section.
+    await setPreviewOf(email, false);
     await page.goto(assignmentPath);
     await expect(page.getByRole('heading', { name: t('skills.versionsTitle') })).toHaveCount(0);
     await setPreviewOf(email, true);
