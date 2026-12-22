@@ -1344,6 +1344,7 @@ export const zhAppB = {
     ended: '游戏结束！',
     notFound: '没有使用该 PIN 码的开放游戏或课堂。请核对屏幕上的 PIN 码。',
     chooseAnswer: '答案 {n}：{option}',
+    takeYourTime: '慢慢来：速度不影响你的得分。',
     yourTeam: '你在{team}！',
     teamRank: '你的队排第 {rank} 名。',
     typeAnswer: '输入你的答案',

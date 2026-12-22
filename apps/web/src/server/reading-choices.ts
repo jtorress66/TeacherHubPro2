@@ -74,3 +74,40 @@ export function readStoredChoices(raw: string | null, fallback: ReadingChoices):
     focusMode: saved.focusMode as boolean,
   };
 }
+
+export interface ChoicesStore {
+  read(fallback: ReadingChoices): ReadingChoices;
+  save(choices: ReadingChoices): void;
+  clear(): void;
+}
+
+/** A device's storage under one key. Where the browser refuses storage, nothing is kept. */
+export function choicesStore(
+  storage: () => Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>,
+  key: string,
+): ChoicesStore {
+  const attempt = <T>(run: () => T, otherwise: T): T => {
+    try {
+      return run();
+    } catch {
+      return otherwise;
+    }
+  };
+  return {
+    read: (fallback) =>
+      readStoredChoices(
+        attempt(() => storage().getItem(key), null),
+        fallback,
+      ),
+    save: (choices) => {
+      attempt(() => {
+        storage().setItem(key, storedChoices(choices));
+      }, undefined);
+    },
+    clear: () => {
+      attempt(() => {
+        storage().removeItem(key);
+      }, undefined);
+    },
+  };
+}

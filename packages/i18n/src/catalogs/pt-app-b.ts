@@ -1422,6 +1422,7 @@ export const ptAppB = {
     ended: 'Fim de jogo!',
     notFound: 'Nenhum jogo ou aula com esse PIN está aberto. Confira o PIN na tela.',
     chooseAnswer: 'Resposta {n}: {option}',
+    takeYourTime: 'Vá com calma: a rapidez não muda os seus pontos.',
     yourTeam: 'Você está na {team}!',
     teamRank: 'Sua equipe está em #{rank}.',
     typeAnswer: 'Digite sua resposta',

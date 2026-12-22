@@ -324,6 +324,11 @@ export const demoPt: DemoMessages = {
         text: 'Cada aluno responde no próprio dispositivo, contra o relógio, ganhando pontos por rapidez e por sequências de acertos.',
         alt: 'Um aluno respondendo a uma pergunta de jogo ao vivo no celular.',
       },
+      liveSupports: {
+        title: 'Os apoios vão junto',
+        text: 'Os apoios de cada aluno o acompanham no jogo: letras fáceis de ler, perguntas lidas em voz alta, calculadora e todos os pontos de rapidez para quem precisa de mais tempo. Só a tela do próprio aluno mostra isso.',
+        alt: 'Uma pergunta de jogo ao vivo no celular de um aluno, com um botão para ouvir e letras fáceis de ler.',
+      },
       liveReveal: {
         title: 'Revelar, explicar e seguir em frente',
         text: 'Depois de cada pergunta, o telão mostra a resposta certa, como a turma respondeu e por quê, e depois o placar.',

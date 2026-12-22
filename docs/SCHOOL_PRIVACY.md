@@ -24,7 +24,7 @@ These match the app as built. If a feature changes, update this list and the web
 - optional student number;
 - optional parent or guardian email;
 - optional accommodations (free text the teacher writes);
-- optional learning supports the teacher ticks (needs such as "calculator" or "one question at a time", never a diagnosis or condition); a student's own display choices (letters, text size, contrast) stay on their device and are not sent to us;
+- optional learning supports the teacher ticks (needs such as "calculator" or "one question at a time", never a diagnosis or condition); a student's own display choices (letters, text size, contrast) stay on their device and are not sent to us (in a live game they last for that game only); in live games a student's supports open on their own device and are never shown on the teacher's screen or to classmates;
 - optional adapted versions of an assignment: wording the AI drafted for areas of need and the teacher approved, with the roster IDs of the students who see it (no label is stored or shown; the AI gets only the assignment's wording and the areas, never answers or student names); deleted with the assignment, the class or the school;
 - optional adapted versions of a game: wording the AI drafted for areas of need and the teacher approved, with the roster IDs of the students who play it (no label is stored or shown; the AI gets only the game's wording and the areas, never answers, explanations or student names); deleted with the game or the school;
 - optional family language (so the weekly family email can be sent in the language the family reads);

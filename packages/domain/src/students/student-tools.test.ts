@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { studentSupports } from './student-profile.ts';
 import {
+  liveTools,
   noStudentTools,
   onStudentPages,
   spellingNotCounted,
@@ -88,6 +89,28 @@ describe('the tools a student gets from their supports', () => {
     expect(
       studentTools(['read_aloud', 'number_line', 'times_table'], { spokenAnswers: false }),
     ).toMatchObject({ readAloud: true, numberLine: true, timesTable: true });
+  });
+});
+
+describe('supports in a live game', () => {
+  it('open the display, read-aloud and math tools, and full speed points for extra time', () => {
+    expect(liveTools(['easy_font', 'read_aloud', 'calculator', 'extra_time'])).toEqual({
+      display: { ...noStudentTools.display, easyFont: true },
+      readAloud: true,
+      calculator: true,
+      numberLine: false,
+      timesTable: false,
+      extraTime: true,
+    });
+  });
+
+  it('are all off for a student without supports, and leave out what a game does not use', () => {
+    const none = liveTools([]);
+    expect(none.extraTime).toBe(false);
+    expect(none.display).toEqual(noStudentTools.display);
+    expect(liveTools(['seating', 'spelling_not_counted', 'spoken_answers', 'breaks'])).toEqual(
+      none,
+    );
   });
 });
 

@@ -320,6 +320,11 @@ export const demoEn = {
         text: 'Each student answers on their own device, against the clock, with points for speed and streaks.',
         alt: 'A student answering a live game question on a phone.',
       },
+      liveSupports: {
+        title: 'Supports come along',
+        text: 'A student’s supports follow them into the game: easy-to-read letters, questions read aloud, a calculator, and full speed points for extra time. Only their own screen shows them.',
+        alt: 'A live game question on a student’s phone, with a Listen button and easy-to-read letters.',
+      },
       liveReveal: {
         title: 'Reveal, explain, keep going',
         text: 'After each question the big screen shows the right answer, how the class answered and why, then the leaderboard.',

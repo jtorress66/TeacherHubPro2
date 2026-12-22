@@ -327,6 +327,11 @@ export const demoEs: DemoMessages = {
         text: 'Cada estudiante responde en su propio dispositivo, contra el reloj, con puntos por rapidez y por rachas.',
         alt: 'Un estudiante respondiendo una pregunta de un juego en vivo en un teléfono.',
       },
+      liveSupports: {
+        title: 'Los apoyos también juegan',
+        text: 'Los apoyos de cada estudiante lo acompañan en el juego: letras fáciles de leer, preguntas leídas en voz alta, calculadora y todos los puntos de rapidez si necesita más tiempo. Solo se ven en su propia pantalla.',
+        alt: 'Una pregunta de un juego en vivo en el teléfono de un estudiante, con un botón para escuchar y letras fáciles de leer.',
+      },
       liveReveal: {
         title: 'Revelar, explicar y seguir',
         text: 'Después de cada pregunta, la pantalla grande muestra la respuesta correcta, cómo respondió la clase y por qué, y luego la tabla de posiciones.',

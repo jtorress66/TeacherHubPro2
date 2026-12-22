@@ -324,6 +324,11 @@ export const demoIt: DemoMessages = {
         text: 'Ogni studente risponde dal proprio dispositivo, contro il tempo, con punti per la velocità e le serie di risposte giuste.',
         alt: 'Uno studente che risponde a una domanda di un gioco dal vivo dal telefono.',
       },
+      liveSupports: {
+        title: 'I supporti giocano con loro',
+        text: 'I supporti di uno studente lo seguono nel gioco: lettere facili da leggere, domande lette ad alta voce, calcolatrice e tutti i punti velocità a chi serve più tempo. Li mostra solo il suo schermo.',
+        alt: 'Una domanda di un gioco dal vivo sul telefono di uno studente, con un pulsante per ascoltare e lettere facili da leggere.',
+      },
       liveReveal: {
         title: 'Svelare, spiegare, andare avanti',
         text: 'Dopo ogni domanda il grande schermo mostra la risposta giusta, come ha risposto la classe e perché, poi la classifica.',

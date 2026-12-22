@@ -136,6 +136,42 @@ describe('answerQuestion', () => {
     });
   });
 
+  it('gives a student with extra time full speed points at any moment before the timer ends', () => {
+    const base = {
+      session: session(),
+      player: ana,
+      previous: [],
+      question: 0,
+      prompt: 'Q0',
+      choice: 1,
+      extraTime: true,
+    };
+    const late = valueOf(answerQuestion({ ...base, correct: true, now: after(19_500) }));
+    // Counted as given at once, so a tie is never lost to a faster classmate either.
+    expect(late).toMatchObject({ correct: true, points: 1000, ms: 0 });
+    expect(valueOf(answerQuestion({ ...base, correct: false, now: after(19_500) }))).toMatchObject({
+      correct: false,
+      points: 0,
+    });
+    expect(errorOf(answerQuestion({ ...base, correct: true, now: after(20_001) }))).toEqual({
+      field: 'answer',
+      code: 'out_of_range',
+    });
+    // The streak bonus and part credit work as for everyone.
+    const streak = answerQuestion({
+      ...base,
+      session: { ...session(), current: 1 },
+      previous: [answer(ana, 0, true, 0, 1000)],
+      question: 1,
+      correct: true,
+      now: after(15_000),
+    });
+    expect(valueOf(streak).points).toBe(1100);
+    expect(
+      valueOf(answerQuestion({ ...base, correct: true, credit: 0.5, now: after(15_000) })).points,
+    ).toBe(500);
+  });
+
   it('takes one answer per question, only for the question on screen, and only in time', () => {
     const base = {
       session: session(),

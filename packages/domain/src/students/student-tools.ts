@@ -127,6 +127,29 @@ export function studentTools(
   };
 }
 
+/** What a student's supports open on their own device in a live game: only what a game uses. */
+export interface LiveTools extends Pick<
+  StudentTools,
+  'display' | 'readAloud' | 'calculator' | 'numberLine' | 'timesTable'
+> {
+  /** A right answer earns full speed points at any moment before the shared timer ends. */
+  readonly extraTime: boolean;
+}
+
+export function liveTools(supports: readonly StudentSupport[]): LiveTools {
+  const { display, readAloud, calculator, numberLine, timesTable } = studentTools(supports, {
+    spokenAnswers: false,
+  });
+  return {
+    display,
+    readAloud,
+    calculator,
+    numberLine,
+    timesTable,
+    extraTime: supports.includes('extra_time'),
+  };
+}
+
 /** Whether AI grading drafts should grade the ideas and leave spelling and grammar alone. */
 export const spellingNotCounted = (supports: readonly StudentSupport[]): boolean =>
   supports.includes('spelling_not_counted');

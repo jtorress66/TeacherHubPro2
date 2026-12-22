@@ -1425,6 +1425,7 @@ export const itAppB = {
     ended: 'Partita finita!',
     notFound: 'Nessun gioco o lezione aperta con quel PIN. Controlla il PIN sullo schermo.',
     chooseAnswer: 'Risposta {n}: {option}',
+    takeYourTime: 'Prenditi il tuo tempo: la velocità non cambia i tuoi punti.',
     yourTeam: 'Sei nella {team}!',
     teamRank: 'La tua squadra è #{rank}.',
     typeAnswer: 'Scrivi la tua risposta',

@@ -326,6 +326,11 @@ export const demoFr: DemoMessages = {
         text: 'Chaque élève répond sur son propre appareil, contre la montre, avec des points pour la rapidité et les séries.',
         alt: 'Un élève qui répond à une question d’un jeu en direct sur un téléphone.',
       },
+      liveSupports: {
+        title: 'Les aides suivent l’élève',
+        text: 'Les aides d’un élève le suivent dans le jeu : lettres faciles à lire, questions lues à voix haute, calculatrice et tous les points de vitesse s’il a besoin de plus de temps. Seul son propre écran les montre.',
+        alt: 'Une question de jeu en direct sur le téléphone d’un élève, avec un bouton d’écoute et des lettres faciles à lire.',
+      },
       liveReveal: {
         title: 'Révéler, expliquer, continuer',
         text: 'Après chaque question, le grand écran montre la bonne réponse, les réponses de la classe et l’explication, puis le classement.',

@@ -1,13 +1,12 @@
 'use client';
 
-import { createContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
-  readStoredChoices,
+  choicesStore,
   readingChoicesKey,
   readingClasses,
   speechRate,
-  storedChoices,
   type FontChoice,
   type ReadingChoices,
 } from '../server/reading-choices.ts';
@@ -55,23 +54,34 @@ function ReadingRuler() {
 /**
  * A student's pages as they choose to read them: letters, size and spacing, contrast, a reading
  * ruler, read-aloud speed and a quiet page. They start from the teacher's supports; the student's
- * own changes stay on their device and are never sent anywhere.
+ * own changes stay on their device and are never sent anywhere. In a live game (`onlyFor`) they last
+ * for that player only, since the next student may use the same device.
  */
 export function ReadingTools(props: {
   readonly locale: Locale;
   readonly start: ReadingChoices;
+  /** The one player these choices are for; left out, they stay on the student's own device. */
+  readonly onlyFor?: string;
   readonly children: ReactNode;
 }) {
   const t = createTranslator(props.locale);
-  const [choices, setChoices] = useState(props.start);
+  const { start, onlyFor } = props;
+  const [choices, setChoices] = useState(start);
+  const store = useMemo(
+    () =>
+      onlyFor === undefined
+        ? choicesStore(() => window.localStorage, readingChoicesKey)
+        : choicesStore(() => window.sessionStorage, `${readingChoicesKey}.${onlyFor}`),
+    [onlyFor],
+  );
 
   useEffect(() => {
-    setChoices(readStoredChoices(window.localStorage.getItem(readingChoicesKey), props.start));
-  }, [props.start]);
+    setChoices(store.read(start));
+  }, [store, start]);
 
   const choose = (next: ReadingChoices) => {
     setChoices(next);
-    window.localStorage.setItem(readingChoicesKey, storedChoices(next));
+    store.save(next);
   };
 
   return (
@@ -113,8 +123,8 @@ export function ReadingTools(props: {
               type="button"
               className="button secondary"
               onClick={() => {
-                window.localStorage.removeItem(readingChoicesKey);
-                setChoices(props.start);
+                store.clear();
+                setChoices(start);
               }}
             >
               {t('skills.toolsReset')}

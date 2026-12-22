@@ -1440,6 +1440,7 @@ export const frAppB = {
     ended: 'Partie terminée !',
     notFound: "Aucun jeu ni cours ouvert avec ce code PIN. Vérifie le code à l'écran.",
     chooseAnswer: 'Réponse {n} : {option}',
+    takeYourTime: 'Prends ton temps : la vitesse ne change pas tes points.',
     yourTeam: 'Tu es dans l’{team} !',
     teamRank: 'Ton équipe est n° {rank}.',
     typeAnswer: 'Écris ta réponse',

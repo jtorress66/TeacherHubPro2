@@ -30,6 +30,7 @@ import {
   StartLivePractice,
   StartLiveSession,
   StartSelfPacedRound,
+  SetStudentSupports,
   SubmitLiveAnswer,
   VerifyLiveTicket,
   type LiveActor,
@@ -433,6 +434,101 @@ describe('Live sessions: playing', () => {
       ok: false,
       error: { field: 'status', code: 'not_allowed' },
     });
+  });
+});
+
+describe('Live sessions: supports on the player’s own device', () => {
+  /** A game Ana (with supports) and Ben (without) have joined. */
+  async function supported(world: World, supports: readonly string[], preview = true) {
+    const s = await setUp(world);
+    const school = await world.schools.findById(s.actor.schoolId);
+    if (school === null) throw new Error('no school');
+    await world.schools.save({ ...school, preview });
+    valueOf(
+      await new SetStudentSupports(world).execute({
+        actor: s.actor,
+        classId: s.cls.id,
+        studentId: s.ana.id,
+        supports: [...supports],
+        interests: [],
+      }),
+    );
+    const ana = await s.join(s.ana.id);
+    const ben = await s.join(s.ben.id);
+    return { ...s, anaActor: ana.actor, benActor: ben.actor };
+  }
+
+  it('opens the tools the teacher chose for that player only', async () => {
+    const world = makeWorld();
+    const s = await supported(world, ['easy_font', 'read_aloud', 'calculator', 'extra_time']);
+    const ana = await view(world, s.anaActor);
+    expect(ana.you?.tools).toMatchObject({
+      display: { easyFont: true, largerText: false },
+      readAloud: true,
+      calculator: true,
+      extraTime: true,
+    });
+    expect(ana.language).toBe(s.game.language);
+    const ben = await view(world, s.benActor);
+    expect(ben.you?.tools).toMatchObject({ readAloud: false, calculator: false, extraTime: false });
+  });
+
+  it('never tells the host or a classmate who has supports', async () => {
+    const world = makeWorld();
+    const s = await supported(world, ['easy_font', 'extra_time']);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    const host = JSON.stringify(await view(world, s.host));
+    for (const secret of ['tools', 'extraTime', 'easyFont']) expect(host).not.toContain(secret);
+    const { you, ...shared } = await view(world, s.benActor);
+    expect(you?.tools?.display.easyFont).toBe(false);
+    for (const secret of ['tools', 'extraTime', 'easyFont']) {
+      expect(JSON.stringify(shared)).not.toContain(secret);
+    }
+  });
+
+  it('extra time: a late right answer earns full points and wins the tie', async () => {
+    const world = makeWorld();
+    const s = await supported(world, ['extra_time']);
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    const choice = rightChoice(s.game, s.session, 0);
+    world.clock.advanceBy(15_000);
+    const ben = valueOf(
+      await new SubmitLiveAnswer(world).execute({ actor: s.benActor, question: 0, choice }),
+    );
+    const ana = valueOf(
+      await new SubmitLiveAnswer(world).execute({ actor: s.anaActor, question: 0, choice }),
+    );
+    expect(ana.answer.points).toBe(1000);
+    expect(ben.answer.points).toBe(625);
+  });
+
+  it('changes nothing in a school with 2.0 turned off', async () => {
+    const world = makeWorld();
+    const s = await supported(world, ['easy_font', 'extra_time'], false);
+    expect((await view(world, s.anaActor)).you?.tools).toBeNull();
+    valueOf(await new StartLiveGame(world).execute({ actor: s.host }));
+    world.clock.advanceBy(10_000);
+    const late = valueOf(
+      await new SubmitLiveAnswer(world).execute({
+        actor: s.anaActor,
+        question: 0,
+        choice: rightChoice(s.game, s.session, 0),
+      }),
+    );
+    expect(late.answer.points).toBe(750);
+  });
+
+  it('reads supports only from the player’s own school', async () => {
+    const world = makeWorld();
+    const s = await supported(world, ['easy_font', 'extra_time']);
+    const profile = await world.studentProfiles.findById(s.actor.schoolId, s.ana.id);
+    if (profile === null) throw new Error('no profile');
+    await world.studentProfiles.save({
+      ...profile,
+      schoolId: 'school-other' as never,
+    });
+    const tools = (await view(world, s.anaActor)).you?.tools;
+    expect(tools).toMatchObject({ extraTime: false, display: { easyFont: false } });
   });
 });
 
