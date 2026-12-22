@@ -83,6 +83,10 @@ export const demoFr: DemoMessages = {
         intro:
           'Catégories pondérées, semestres et bulletins, à partir des notes que vous avez confirmées.',
       },
+      students: {
+        title: 'Connaître chaque élève',
+        intro: 'Voyez les compétences de chaque élève, regroupez la classe selon ses besoins et planifiez un soutien que vous approuvez.',
+      },
       games: {
         title: 'Jeux éducatifs',
         intro: 'Onze modes de jeu, une explication pour chaque réponse et le suivi des normes.',
@@ -115,6 +119,10 @@ export const demoFr: DemoMessages = {
         title: 'Pour les écoles et les districts',
         intro:
           'Utilisation, réglages, un registre des décisions de l’IA et vos données, au même endroit.',
+      },
+      growth: {
+        title: 'Progresser comme enseignant',
+        intro: 'Un coach privé et une bibliothèque partagée entre enseignants vous aident à progresser.',
       },
     },
     steps: {
@@ -437,6 +445,91 @@ export const demoFr: DemoMessages = {
         title: 'Sept langues',
         text: 'Utilisez l’application en anglais, espagnol, français, portugais, allemand, italien ou chinois. L’IA écrit dans la langue que vous choisissez.',
         alt: 'La page des paramètres avec le choix de la langue.',
+      },
+      questionStandards: {
+        title: 'Des normes sur chaque question',
+        text: 'Associez à chaque question les normes qu’elle évalue. L’IA les suggère et vous approuvez.',
+        alt: 'Un éditeur de questions avec des normes sur chaque question.',
+      },
+      skillGroups: {
+        title: 'Voir qui a besoin de quoi',
+        text: 'Les notes confirmées donnent à chaque élève un niveau sur chaque norme. Intelligence de classe regroupe la classe en à revoir, à pratiquer et acquis, avec les preuves.',
+        alt: 'La page des compétences d’une classe avec les élèves groupés par niveau pour chaque norme.',
+      },
+      supportPlan: {
+        title: 'Un plan de soutien par groupe',
+        text: 'Pour chaque groupe, l’IA rédige un plan de soutien avec des activités et des minutes, sans nom d’élève. Vous le modifiez et l’approuvez, puis créez sa fiche ou son jeu.',
+        alt: 'Un brouillon de plan de soutien de l’IA avec un objectif et des activités minutées.',
+      },
+      followUp: {
+        title: 'Vérifier que ça a marché',
+        text: 'Un contrôle de suivi montre le score de chaque élève avant et après le plan. Vous notez le résultat, et le Centre de commande compte le temps gagné.',
+        alt: 'Le suivi d’un plan de soutien avec les scores avant et après.',
+      },
+      learningProfile: {
+        title: 'Un profil pour chaque élève',
+        text: 'Le profil d’apprentissage de chaque élève montre ses forces, ses progrès, l’historique et les aides, à partir des seules notes confirmées.',
+        alt: 'Le profil d’apprentissage d’un élève avec ses forces et ses progrès.',
+      },
+      learningSupports: {
+        title: 'Des aides, pas des étiquettes',
+        text: 'Cochez ce dont un élève a besoin, jamais une étiquette. Ses pages s’ouvrent avec des outils comme des lettres faciles à lire, une question à la fois et la lecture à voix haute.',
+        alt: 'Les aides d’un élève, cochées par domaine de besoin.',
+      },
+      adaptedAssignment: {
+        title: 'Devoirs adaptés',
+        text: 'Demandez une version d’un devoir pour des élèves choisis. Ils la voient sous le même titre, sans étiquette. Plus facile d’accès, jamais plus facile à réussir.',
+        alt: 'Un devoir avec une version adaptée pour des élèves choisis.',
+      },
+      adaptedGame: {
+        title: 'Jeux adaptés',
+        text: 'Les élèves choisis jouent leur propre version d’un jeu en devoir, sans étiquette, et leurs bonnes réponses comptent toujours.',
+        alt: 'Un jeu avec une version adaptée pour des élèves choisis.',
+      },
+      studyHelper: {
+        title: 'Un assistant d’étude',
+        text: 'Quand vous l’activez, les élèves posent des questions sur les thèmes de leur classe à un assistant d’étude, sur leur propre lien. Il reste dans le sujet et vous pouvez lire chaque conversation.',
+        alt: 'Un élève interroge l’assistant d’étude sur les fractions, sur un téléphone.',
+      },
+      projects: {
+        title: 'Projets concrets',
+        text: 'L’IA rédige un projet concret avec une grille. Vous le modifiez et l’assignez, et quand les élèves le rendent, l’IA suggère une note que vous confirmez.',
+        alt: 'Un brouillon de projet concret avec des jours, des tâches et une grille.',
+      },
+      familyCards: {
+        title: 'Fiches d’apprentissage pour les familles',
+        text: 'L’IA rédige une fiche qui explique une compétence dans la langue de la famille. Les familles la voient seulement après que vous l’avez vérifiée et partagée.',
+        alt: 'Le téléphone d’une famille avec une fiche sur une compétence que l’enfant apprend.',
+      },
+      schoolLearning: {
+        title: 'L’apprentissage dans toute l’école',
+        text: 'La direction voit les niveaux de compétence de toutes les classes à partir de résultats confirmés, sans nom d’élève, et leur évolution.',
+        alt: 'Le tableau de bord de l’école avec les niveaux de compétence par classe.',
+      },
+      impactReport: {
+        title: 'Rapports d’impact vérifiés',
+        text: 'Les rapports, construits uniquement à partir de données confirmées, comparent l’avant et le pendant, puis se publient en lien scellé que vous pouvez partager ou désactiver.',
+        alt: 'Un rapport d’impact vérifié comparant l’avant et le pendant.',
+      },
+      privacyCenter: {
+        title: 'Le centre de confidentialité',
+        text: 'Voyez combien de temps les données sont gardées et qui a ouvert chaque dossier d’élève. Un directeur voit l’apprentissage de l’école sans ouvrir de dossier hors de ses classes.',
+        alt: 'Le centre de confidentialité avec la conservation des données et le journal des accès.',
+      },
+      pilot: {
+        title: 'Un pilote structuré',
+        text: 'Lancez un pilote avec des objectifs comme l’assiduité ou les heures gagnées. Un panneau en direct les suit, et Terminer fige le rapport.',
+        alt: 'Un pilote d’école avec ses objectifs et les progrès à ce jour.',
+      },
+      growthCoach: {
+        title: 'Votre coach privé',
+        text: 'Fixez des objectifs et réfléchissez à vos cours, et le coach suggère des idées à essayer. C’est privé : vous seul le voyez.',
+        alt: 'Le coach d’un enseignant avec un objectif et des idées à essayer.',
+      },
+      sharedLibrary: {
+        title: 'Partager avec d’autres enseignants',
+        text: 'Partagez grilles et plans avec votre école ou tous les enseignants. Le travail partagé est d’abord vérifié, et vous pouvez copier ce que d’autres partagent.',
+        alt: 'La bibliothèque partagée avec des grilles et des plans d’enseignants.',
       },
     },
   },

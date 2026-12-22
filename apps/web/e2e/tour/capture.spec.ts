@@ -1,20 +1,29 @@
 import { randomUUID } from 'node:crypto';
-import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
-import { createTranslator, locales, type Locale, type Translate } from '@thp/i18n';
-import { tourChapters, tourSteps, type TourStepId } from '../../src/server/demo-tour.ts';
-import { freeSchoolName, makeSchoolAdmin, resetSampleSchoolLimit } from '../database.ts';
+import { expect, test } from '@playwright/test';
+import { createTranslator, locales } from '@thp/i18n';
+import { tourChapters, tourSteps } from '../../src/server/demo-tour.ts';
+import {
+  freeSchoolName,
+  makeSchoolAdmin,
+  resetSampleSchoolLimit,
+  setPreviewOf,
+} from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
-import { confirmEmail, nameSchool, password } from '../helpers.ts';
+import { confirmEmail, nameSchool, password, studentTab } from '../helpers.ts';
 import { postDocument, sendBack } from '../document-helpers.ts';
 import { replyToFamily, writeToTeacher } from '../message-helpers.ts';
 import { fillApplication, openApplications, setApplicationStatus } from '../admission-helpers.ts';
 import { fillLunchWeek, lunchWeek } from '../lunch-helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
 import { riversideCrest } from './tour-logo.ts';
-import { scrollTo, shot, windowFor, writeManifest, type FrameEntry } from './tour-kit.ts';
+import { scrollTo, windowFor, writeManifest } from './tour-kit.ts';
 import { drawMotion } from './tour-motion.ts';
 import { tourWords, type TourWords } from './tour-words.ts';
 import { answerRequest, askFamilies } from '../consent-helpers.ts';
+import { jobResult, take, worker, type Tour } from './tour-state.ts';
+import { students } from './tour-students.ts';
+import { familyCards, project, studyHelper } from './tour-two.ts';
+import { growth, leaders } from './tour-leaders.ts';
 
 // Retakes every screenshot of the /demo tour: `pnpm tour:capture` (all languages) or
 // `TOUR_LOCALES=en pnpm tour:capture`. One teacher per language walks through the app with the
@@ -36,48 +45,6 @@ const rosterOf = (words: TourWords) =>
     'Camila,Torres,torres.family@example.com,',
     'Ethan,Morales,morales.family@example.com,',
   ].join('\n');
-
-/** How long an AI job may take: real Claude drafting a whole week takes minutes. */
-const worker = { timeout: process.env.TOUR_AI === 'claude' ? 6 * 60_000 : 90_000 };
-
-/**
- * Waits for an AI job's page to open its result; if the job fails, stops at once with the
- * message it shows instead of waiting out the whole time (a paid run once lost an hour so).
- */
-async function jobResult(page: Page, result: RegExp): Promise<void> {
-  const failed = page.locator('p.alert[role="alert"]');
-  const state = async () => {
-    if (result.test(page.url())) return 'done';
-    return (await failed.isVisible()) ? `failed: ${(await failed.textContent()) ?? ''}` : 'waiting';
-  };
-  await expect.poll(state, { ...worker, intervals: [2000] }).not.toBe('waiting');
-  expect(await state(), 'the AI job').toBe('done');
-}
-
-interface Tour {
-  readonly locale: Locale;
-  readonly t: Translate;
-  readonly words: TourWords;
-  readonly page: Page;
-  readonly browser: Browser;
-  readonly taken: Map<TourStepId, FrameEntry>;
-  /** The sample class's page. */
-  sampleClass: string;
-  /** The imported class's page. */
-  importedClass: string;
-  /** Student links by first name; a link is shown only once, when it is made. */
-  readonly links: Map<string, string>;
-}
-
-/** Screenshots a step; `focus` is what the video pops out of the screen. */
-const take = async (
-  tour: Tour,
-  step: TourStepId,
-  { page = tour.page, focus }: { readonly page?: Page; readonly focus?: Locator } = {},
-) => {
-  const device = tourSteps.find((s) => s.id === step)?.device ?? 'desktop';
-  tour.taken.set(step, await shot(page, tour.locale, step, device, focus));
-};
 
 for (const locale of tourLocales) {
   test(`tour screenshots (${locale})`, async ({ browser }) => {
@@ -103,6 +70,7 @@ for (const locale of tourLocales) {
     await test.step('prep', () => prep(tour));
     await test.step('assignments', () => assignments(tour));
     await test.step('gradebook', () => gradebook(tour));
+    await test.step('students', () => students(tour));
     await test.step('games', () => games(tour));
     await test.step('live', () => live(tour));
     await test.step('learning', () => learning(tour));
@@ -110,6 +78,7 @@ for (const locale of tourLocales) {
     await test.step('substitutes', () => substitutes(tour));
     await test.step('connections', () => connections(tour));
     await test.step('schools', () => schools(tour));
+    await test.step('growth', () => growth(tour));
 
     expect(tourSteps.map((s) => s.id).filter((id) => !tour.taken.has(id))).toEqual([]);
     writeManifest(locale, {
@@ -152,6 +121,8 @@ async function gettingStarted(tour: Tour) {
   await nameSchool(page, locale, tour.words.schoolName);
   await confirmEmail(page, locale, email);
   await makeSchoolAdmin(email);
+  // TeacherHubPro 2.0 is switched on per school; the tour shows it.
+  await setPreviewOf(email, true);
 
   await page.goto(`/${locale}/app`);
   await expect(page.getByTestId('school-name')).toHaveText(tour.words.schoolName);
@@ -262,7 +233,7 @@ async function assistant(tour: Tour) {
   await page.goto(`/${locale}/app/assistant`);
   const form = page.getByRole('form', { name: t('assistant.title') });
   await form.getByLabel(t('assistant.type')).selectOption('worksheet');
-  await form.getByLabel(t('assistant.topic')).fill(t('sample.day3Theme'));
+  await form.getByLabel(t('assistant.topic'), { exact: true }).fill(t('sample.day3Theme'));
   await form.getByLabel(t('esl.label')).check();
   await take(tour, 'assistantForm', { focus: form.getByLabel(t('esl.label')) });
   await form.getByRole('button', { name: t('assistant.submit') }).click();
@@ -434,6 +405,11 @@ async function assignments(tour: Tour) {
   await importForm.getByRole('button', { name: t('pdfImport.submit') }).click();
   await expect(page.getByRole('note')).toHaveText(t('questions.imported'), worker);
   await take(tour, 'pdfImport');
+  await page
+    .getByRole('form', { name: t('questions.title') })
+    .getByRole('button', { name: t('questions.save') })
+    .click();
+  await expect(page).toHaveURL(/\/questions\?saved=1$/u);
 
   await page.goto(`${tour.sampleClass}/student-links`);
   await page.getByRole('button', { name: t('studentLinks.issue') }).click();
@@ -658,7 +634,7 @@ async function learning(tour: Tour) {
   await page.goto(`/${locale}/app/learning`);
   const form = page.getByRole('form', { name: t('learning.draftTitle') });
   await form
-    .getByLabel(t('learning.student'))
+    .getByLabel(t('learning.student'), { exact: true })
     .selectOption({ label: `${t('sample.student3')} K.` });
   await form.getByLabel(t('learning.topic')).fill(t('sample.skill3'));
   await form.getByLabel(t('learning.lessonCount')).fill('3');
@@ -684,6 +660,7 @@ async function learning(tour: Tour) {
     .getByRole('link')
     .first()
     .click();
+  await studentTab(page, locale, 'skills.tabNotes');
   await page.getByRole('button', { name: t('student360.generate') }).click();
   await expect(
     page
@@ -694,13 +671,16 @@ async function learning(tour: Tour) {
   await take(tour, 'insights', {
     focus: page.getByRole('list', { name: t('student360.insight') }),
   });
+  await studyHelper(tour);
+  await project(tour);
 }
 
 /** Emma Chen's family and emergency contact (made up), then the class's printable pickup list. */
 async function keepContacts(tour: Tour) {
-  const { page, t } = tour;
+  const { page, t, locale } = tour;
   await page.goto(tour.importedClass);
   await page.getByRole('link', { name: 'Chen', exact: true }).click();
+  await studentTab(page, locale, 'skills.tabWork');
   const form = page.getByRole('form', { name: t('contacts.heading') });
   const field = (name: string) => form.locator(`[name="${name}"]`);
   await field('guardians.0.name').fill('Lin Chen');
@@ -822,6 +802,7 @@ async function families(tour: Tour) {
   await replyToFamily(page, locale, tour.words.teacherReply);
   await take(tour, 'familyMessages', { focus: page.locator('.message-thread') });
   await phone.close();
+  await familyCards(tour);
 }
 
 async function substitutes(tour: Tour) {
@@ -877,4 +858,5 @@ async function schools(tour: Tour) {
   await page.getByLabel(t('settings.language')).focus();
   await scrollTo(page, `section:has(h2:text-is("${t('settings.profile')}"))`);
   await take(tour, 'languages');
+  await leaders(tour);
 }

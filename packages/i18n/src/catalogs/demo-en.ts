@@ -81,6 +81,10 @@ export const demoEn = {
         title: 'Gradebook and report cards',
         intro: 'Weighted categories, semesters and report cards, from the grades you confirmed.',
       },
+      students: {
+        title: 'Know every student',
+        intro: 'See each student’s skills, group the class by what they need, and plan support you approve.',
+      },
       games: {
         title: 'Educational games',
         intro: 'Eleven game modes, with an explanation for every answer and standards tracking.',
@@ -109,6 +113,10 @@ export const demoEn = {
       schools: {
         title: 'For schools and districts',
         intro: 'Usage, controls, a record of AI decisions and your data, all in one place.',
+      },
+      growth: {
+        title: 'Grow as a teacher',
+        intro: 'A private coach and a library shared by teachers help you keep getting better.',
       },
     },
     steps: {
@@ -431,6 +439,91 @@ export const demoEn = {
         title: 'Seven languages',
         text: 'Use the app in English, Spanish, French, Portuguese, German, Italian or Chinese. The AI writes in the language you choose.',
         alt: 'The settings page with the language picker.',
+      },
+      questionStandards: {
+        title: 'Standards on every question',
+        text: 'Tag each question with the standards it tests. The AI suggests them, and you approve.',
+        alt: 'A question builder with standards tagged on each question.',
+      },
+      skillGroups: {
+        title: 'See who needs what',
+        text: 'Confirmed grades give every student a level on each standard. Classroom Intelligence groups the class into reteach, practice and demonstrated, with the evidence.',
+        alt: 'A class’s skills page with students grouped by level for each standard.',
+      },
+      supportPlan: {
+        title: 'Support plans for each group',
+        text: 'For any group, the AI drafts a support plan with activities and minutes, and no student names. You edit and approve it, then make its worksheet or game.',
+        alt: 'An AI draft of a support plan with a goal and timed activities.',
+      },
+      followUp: {
+        title: 'Check that it worked',
+        text: 'A follow-up check shows each student’s score before and after the plan. You record the outcome, and the Command Center counts the time saved.',
+        alt: 'A support plan’s follow-up with scores before and after.',
+      },
+      learningProfile: {
+        title: 'A profile for every student',
+        text: 'Each student’s learning profile shows strengths, growth, support history and supports, built from confirmed grades only.',
+        alt: 'A student’s learning profile with strengths and growth.',
+      },
+      learningSupports: {
+        title: 'Supports, not labels',
+        text: 'Tick what a student needs, never a label. Their pages then open with tools such as easy-to-read letters, one question at a time and read-aloud.',
+        alt: 'A student’s supports, ticked by area of need.',
+      },
+      adaptedAssignment: {
+        title: 'Adapted assignments',
+        text: 'Ask for a version of an assignment for chosen students. They see it under the same title, with no label. Easier to access, never easier to pass.',
+        alt: 'An assignment with an adapted version for chosen students.',
+      },
+      adaptedGame: {
+        title: 'Adapted games',
+        text: 'Chosen students play their own version of a game as homework, with no label, and their right answers still count.',
+        alt: 'A game with an adapted version for chosen students.',
+      },
+      studyHelper: {
+        title: 'A study helper for students',
+        text: 'When you turn it on, students ask a study helper about their class’s topics on their own link. It stays on topic, and you can read every conversation.',
+        alt: 'A student asking the study helper about fractions on a phone.',
+      },
+      projects: {
+        title: 'Real-world projects',
+        text: 'The AI drafts a real-world project with a rubric. You edit and assign it, and when students hand it in, the AI suggests a grade that you confirm.',
+        alt: 'A real-world project draft with days, tasks and a rubric.',
+      },
+      familyCards: {
+        title: 'Learning cards for families',
+        text: 'The AI drafts a card that explains a skill in the family’s language. Families see it only after you check and share it.',
+        alt: 'A family’s phone showing a card about a skill their child is learning.',
+      },
+      schoolLearning: {
+        title: 'Learning across the school',
+        text: 'Leaders see skill levels across classes from confirmed results, with no student names, and how they changed.',
+        alt: 'The school learning dashboard with skill levels by class.',
+      },
+      impactReport: {
+        title: 'Verified impact reports',
+        text: 'Reports built only from confirmed records compare before and during, then publish as a sealed link you can share or turn off.',
+        alt: 'A verified impact report comparing before and during.',
+      },
+      privacyCenter: {
+        title: 'The privacy center',
+        text: 'See how long data is kept and who opened each student record. A principal sees the school’s learning but opens no records outside their own classes.',
+        alt: 'The privacy center with data kept and the access log.',
+      },
+      pilot: {
+        title: 'A structured pilot',
+        text: 'Set up a pilot with goals such as attendance or hours saved. A live panel tracks them, and Finish freezes the report.',
+        alt: 'A school pilot with goals and progress so far.',
+      },
+      growthCoach: {
+        title: 'Your private growth coach',
+        text: 'Set goals and reflect on your lessons, and the coach suggests ideas to try. It is private: only you see it.',
+        alt: 'A teacher’s growth coach with a goal and ideas to try.',
+      },
+      sharedLibrary: {
+        title: 'Share with other teachers',
+        text: 'Share rubrics and plans with your school or every teacher. Shared work is reviewed first, and you can copy what others share.',
+        alt: 'The shared library with rubrics and plans from teachers.',
       },
     },
   },

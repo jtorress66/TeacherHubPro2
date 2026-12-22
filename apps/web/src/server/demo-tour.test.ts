@@ -58,6 +58,39 @@ describe('the demo tour', () => {
     expect(missing).toEqual([]);
   });
 
+  it('shows TeacherHubPro 2.0 and learning-differences support in their chapters', () => {
+    const chapterOf = (id: string) => tourSteps.find((s) => s.id === id)?.chapter;
+    expect(tourSteps.filter((s) => s.chapter === 'students').map((s) => s.id)).toEqual([
+      'questionStandards',
+      'skillGroups',
+      'supportPlan',
+      'followUp',
+      'learningProfile',
+      'learningSupports',
+      'adaptedAssignment',
+      'adaptedGame',
+    ]);
+    expect(tourSteps.filter((s) => s.chapter === 'growth').map((s) => s.id)).toEqual([
+      'growthCoach',
+      'sharedLibrary',
+    ]);
+    expect(['studyHelper', 'projects'].map(chapterOf)).toEqual(['learning', 'learning']);
+    expect(chapterOf('familyCards')).toBe('families');
+    expect(['schoolLearning', 'impactReport', 'privacyCenter', 'pilot'].map(chapterOf)).toEqual([
+      'schools',
+      'schools',
+      'schools',
+      'schools',
+    ]);
+    // Students and families see theirs on a phone.
+    expect(tourSteps.find((s) => s.id === 'studyHelper')?.device).toBe('phone');
+    expect(tourSteps.find((s) => s.id === 'familyCards')?.device).toBe('phone');
+    // The new chapter follows the gradebook; growing as a teacher comes last.
+    const order = tourChapters.map((c) => c.id);
+    expect(order.indexOf('students')).toBe(order.indexOf('gradebook') + 1);
+    expect(order.at(-1)).toBe('growth');
+  });
+
   it('keeps each screenshot in its language folder, and shows students’ screens on a phone', () => {
     expect(tourImage('es', 'attendance')).toBe('/tour/es/attendance.jpg');
     expect(tourSteps.find((s) => s.id === 'studentAnswer')?.device).toBe('phone');

@@ -53,6 +53,20 @@ const chapters = [
   },
   { id: 'gradebook', steps: ['gradebook', 'reportCards'], hero: 'gradebook' },
   {
+    id: 'students',
+    steps: [
+      'questionStandards',
+      'skillGroups',
+      'supportPlan',
+      'followUp',
+      'learningProfile',
+      'learningSupports',
+      'adaptedAssignment',
+      'adaptedGame',
+    ],
+    hero: 'skillGroups',
+  },
+  {
     id: 'games',
     steps: [
       'gameBuilder',
@@ -71,7 +85,11 @@ const chapters = [
     steps: ['liveLobby', phone('livePlayer'), 'liveReveal', 'liveTeams'],
     hero: 'liveReveal',
   },
-  { id: 'learning', steps: ['learningPath', phone('studentLesson'), 'insights'], hero: 'insights' },
+  {
+    id: 'learning',
+    steps: ['learningPath', phone('studentLesson'), 'insights', phone('studyHelper'), 'projects'],
+    hero: 'insights',
+  },
   {
     id: 'families',
     steps: [
@@ -84,6 +102,7 @@ const chapters = [
       'familyMessages',
       'pickupList',
       phone('parentPortal'),
+      phone('familyCards'),
     ],
     hero: 'parentPortal',
   },
@@ -99,9 +118,14 @@ const chapters = [
       'approvals',
       'dataExport',
       'languages',
+      'schoolLearning',
+      'impactReport',
+      'privacyCenter',
+      'pilot',
     ],
     hero: 'schoolOverview',
   },
+  { id: 'growth', steps: ['growthCoach', 'sharedLibrary'], hero: 'growthCoach' },
 ] as const satisfies readonly ChapterDefinition[];
 
 export type TourChapterId = (typeof chapters)[number]['id'];
