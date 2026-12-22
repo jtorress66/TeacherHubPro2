@@ -14,7 +14,9 @@ import {
   groupScoreRange,
   isSupportLevel,
   missedQuestions,
+  maxSuggestedSupports,
   reviewDaysRange,
+  suggestableSupports,
   supportLevels,
   type SupportPlanEdits,
 } from './support-plan.ts';
@@ -201,5 +203,47 @@ describe('the questions a group missed most', () => {
       limit: 1,
     });
     expect(missed).toEqual([{ assignmentId: quiz.id, questionId: 'q1', lostPercent: 100 }]);
+  });
+});
+
+describe('supports in a plan', () => {
+  const supportsOf = (supports?: SupportPlanEdits['supports']) => {
+    const made = plan(supports === undefined ? {} : { supports });
+    return made.ok ? made.value.supports : made.error;
+  };
+
+  it('keeps each support with the students the teacher ticked, and drops one with nobody', () => {
+    expect(
+      supportsOf([
+        { support: 'number_line', students: [ben, ana, ben] },
+        { support: 'read_aloud', students: [] },
+      ]),
+    ).toEqual([{ support: 'number_line', students: [ana, ben] }]);
+    expect(supportsOf()).toEqual([]);
+  });
+
+  it('refuses one off the list, twice, too many, or for a student outside the group', () => {
+    const refused = { ok: false, error: { field: 'supports', code: 'not_allowed' } };
+    expect(plan({ supports: [{ support: 'magic', students: [ana] }] })).toEqual(refused);
+    expect(plan({ supports: [{ support: 'number_line', students: ['s-cara'] }] })).toEqual(refused);
+    expect(
+      plan({
+        supports: [
+          { support: 'number_line', students: [ana] },
+          { support: 'number_line', students: [ben] },
+        ],
+      }),
+    ).toEqual({ ok: false, error: { field: 'supports', code: 'duplicate' } });
+    const four = suggestableSupports.slice(0, maxSuggestedSupports + 1);
+    expect(plan({ supports: four.map((support) => ({ support, students: [ana] })) })).toEqual({
+      ok: false,
+      error: { field: 'supports', code: 'too_large' },
+    });
+  });
+
+  it('never suggests what changes grading or needs the school’s own switch', () => {
+    expect(suggestableSupports).toContain('number_line');
+    expect(suggestableSupports).not.toContain('spelling_not_counted');
+    expect(suggestableSupports).not.toContain('spoken_answers');
   });
 });

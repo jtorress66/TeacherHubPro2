@@ -142,10 +142,12 @@ describe('the local stand-in replies', () => {
           grade: null,
           language,
           missedQuestions: ['Which is greater: 3/8 or 3/5?'],
+          supportAreas: ['math'],
         }),
       );
       expect(plan.goal).toContain('4.NF.A.2');
       expect(plan.materials).toEqual(['worksheet', 'quiz', 'game']);
+      expect(plan.supports.map((row) => row.support)).toEqual(['number_line', 'visuals']);
     }
   });
 

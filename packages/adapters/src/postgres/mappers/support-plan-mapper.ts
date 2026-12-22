@@ -1,10 +1,12 @@
 import {
   activityMinutesRange,
+  suggestableSupports,
   supportLevels,
   supportMaterials,
   supportOutcomes,
   type AssignmentId,
   type ClassId,
+  type PlanSupport,
   type SchoolId,
   type StudentId,
   type SupportActivity,
@@ -34,6 +36,14 @@ const activity = (value: unknown): SupportActivity => {
     throw new Error('Unexpected value in support_plans.activities');
   }
   return { text, minutes };
+};
+
+const planSupport = (value: unknown): PlanSupport => {
+  const row = (value ?? {}) as Record<string, unknown>;
+  return {
+    support: oneOf(suggestableSupports, row.support, 'support_plans.supports'),
+    students: list(row.students, 'support_plans.supports').map((id) => String(id) as StudentId),
+  };
 };
 
 /** Each student's percent when the plan was approved: a whole number or null. */
@@ -73,6 +83,7 @@ export const supportPlanMapper: RowMapper<SupportPlan, SupportPlansTable> = {
     outcome: plan.outcome,
     outcome_note: plan.outcomeNote,
     outcome_at: plan.outcomeAt,
+    supports: toJson(plan.supports),
   }),
   fromRow: (row) => ({
     id: row.id as SupportPlanId,
@@ -97,5 +108,6 @@ export const supportPlanMapper: RowMapper<SupportPlan, SupportPlansTable> = {
       row.outcome === null ? null : oneOf(supportOutcomes, row.outcome, 'support_plans.outcome'),
     outcomeNote: row.outcome_note,
     outcomeAt: row.outcome_at,
+    supports: list(row.supports, 'support_plans.supports').map(planSupport),
   }),
 };

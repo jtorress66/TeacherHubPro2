@@ -6,6 +6,7 @@ import {
   ListApprovals,
   ListSupportPlans,
   RequestSupportPlan,
+  SetStudentSupports,
   SupportPlanHandler,
   supportPlanJobKind,
 } from '../src/index.ts';
@@ -42,6 +43,7 @@ describe('Support plans: the AI drafts a plan for a skill group', () => {
       language: s.actor.language,
       // Most points lost first; q2, which nobody missed, is left out.
       missedQuestions: [prompts.q1, prompts.q3, prompts.q4],
+      supportAreas: [],
     });
     for (const hidden of ['Ana', 'Zayas', 'Acosta', s.ana.id, s.ben.id, 'Ciencias', '3/5"']) {
       expect(JSON.stringify(sent)).not.toContain(hidden);
@@ -147,6 +149,118 @@ describe('Support plans: the teacher edits and approves', () => {
         await new ListSupportPlans(world).execute({ actor: s.actor, classId: s.cls.id, timeZone }),
       ),
     ).toEqual([]);
+  });
+});
+
+describe('Support plans: supports for the skill', () => {
+  /** The group, with Ana already using a number line and read-aloud. */
+  async function supported(world: World) {
+    const s = await groupedClass(world);
+    valueOf(
+      await new SetStudentSupports(world).execute({
+        actor: s.actor,
+        classId: s.cls.id,
+        studentId: s.ana.id,
+        supports: ['number_line', 'read_aloud', 'seating'],
+        interests: ['Baseball'],
+      }),
+    );
+    const supportsOf = async (id: typeof s.ana.id) =>
+      (await world.studentProfiles.findById(s.actor.schoolId, id))?.supports ?? [];
+    return { ...s, supportsOf };
+  }
+
+  it('tells the AI only the areas the group has supports in, never which or whose', async () => {
+    const world = makeWorld();
+    const s = await supported(world);
+    valueOf(await new RequestSupportPlan(world).execute(s.group));
+    valueOf(await runJob(world));
+    const [sent] = world.supportPlanWriter.requests;
+    // Classroom arrangements are left out: a plan's wording cannot change them.
+    expect(sent?.supportAreas).toEqual(['reading', 'math']);
+    for (const hidden of ['number_line', 'read_aloud', 'seating', 'Baseball', s.ana.id]) {
+      expect(JSON.stringify(sent)).not.toContain(hidden);
+    }
+  });
+
+  it('shows the teacher the group’s students and who already has each support', async () => {
+    const world = makeWorld();
+    const s = await supported(world);
+    const job = valueOf(await new RequestSupportPlan(world).execute(s.group));
+    valueOf(await runJob(world));
+    const view = valueOf(
+      await new GetSupportPlanDraft(world).execute({ actor: s.actor, jobId: job.id, timeZone }),
+    );
+    expect(view.draft.supports.map((row) => row.support)).toEqual(['number_line', 'visuals']);
+    expect(view.members).toEqual([
+      { id: s.ana.id, name: 'Ana Zayas', supports: ['read_aloud', 'seating', 'number_line'] },
+      { id: s.ben.id, name: 'Ben Acosta', supports: [] },
+    ]);
+  });
+
+  it('opens a draft written before plans had supports', async () => {
+    const world = makeWorld();
+    const s = await groupedClass(world);
+    const job = valueOf(await new RequestSupportPlan(world).execute(s.group));
+    const claimed = await world.jobs.claimNext([supportPlanJobKind]);
+    if (claimed === null) throw new Error('no job');
+    const result = valueOf(await new SupportPlanHandler(world).handle(claimed));
+    const draft = Object.fromEntries(
+      Object.entries(result.draft).filter(([part]) => part !== 'supports'),
+    );
+    await world.jobs.complete(claimed.id, { ...result, draft });
+    const view = valueOf(
+      await new GetSupportPlanDraft(world).execute({ actor: s.actor, jobId: job.id, timeZone }),
+    );
+    expect(view.draft.supports).toEqual([]);
+  });
+
+  it('turns a support on only for the students ticked, keeping what they had', async () => {
+    const world = makeWorld();
+    const s = await supported(world);
+    const plan = valueOf(
+      await new ApproveSupportPlan(world).execute({
+        ...s.group,
+        timeZone,
+        edits: edits({
+          supports: [
+            { support: 'visuals', students: [s.ana.id] },
+            { support: 'number_line', students: [s.ana.id, s.ben.id] },
+          ],
+        }),
+      }),
+    );
+    // Ana already had the number line, so the plan records only what it turned on.
+    expect(plan.supports).toEqual([
+      { support: 'visuals', students: [s.ana.id] },
+      { support: 'number_line', students: [s.ben.id] },
+    ]);
+    expect([...(await s.supportsOf(s.ana.id))].sort()).toEqual([
+      'number_line',
+      'read_aloud',
+      'seating',
+      'visuals',
+    ]);
+    expect(await s.supportsOf(s.ben.id)).toEqual(['number_line']);
+    expect((await world.studentProfiles.findById(s.actor.schoolId, s.ana.id))?.interests).toEqual([
+      'Baseball',
+    ]);
+  });
+
+  it('changes no student when nobody is ticked, or when the plan is refused', async () => {
+    const world = makeWorld();
+    const s = await supported(world);
+    const approve = (changes: Parameters<typeof edits>[0]) =>
+      new ApproveSupportPlan(world).execute({ ...s.group, timeZone, edits: edits(changes) });
+    expect(valueOf(await approve({})).supports).toEqual([]);
+    const ticked = [{ support: 'visuals', students: [s.ben.id] }];
+    expect((await approve({ goal: ' ', supports: ticked })).ok).toBe(false);
+    expect(await approve({ supports: [{ support: 'visuals', students: [s.cara.id] }] })).toEqual({
+      ok: false,
+      error: { field: 'supports', code: 'not_allowed' },
+    });
+    expect(await s.supportsOf(s.ben.id)).toEqual([]);
+    expect(await s.supportsOf(s.cara.id)).toEqual([]);
   });
 });
 

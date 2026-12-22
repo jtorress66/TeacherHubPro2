@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SupportPlanRequest } from '@thp/ports';
 import { FakeLlmClient, unwrap } from '@thp/testing';
+import { supportAreaGuidance } from '../drafting/supports.ts';
 import {
   reviewSupportPlan,
   SupportPlanWriter,
@@ -19,6 +20,7 @@ const request: SupportPlanRequest = {
   grade: '4',
   language: 'en',
   missedQuestions: ['Which is greater: 3/8 or 3/5?'],
+  supportAreas: [],
 };
 
 const plan = {
@@ -33,6 +35,10 @@ const plan = {
   materials: ['worksheet', 'quiz'],
   check: 'A 5-question quiz on comparing fractions with different denominators.',
   reviewInDays: 10,
+  supports: [
+    { support: 'number_line', reason: 'Shows which fraction is farther from zero.' },
+    { support: 'visuals', reason: 'Strips make the size of each piece easy to see.' },
+  ],
 };
 
 const reply = (value: unknown, stopReason: 'end' | 'max_tokens' = 'end') => ({
@@ -57,6 +63,7 @@ describe('SupportPlanWriter', () => {
       materials: ['worksheet', 'quiz'],
       check: plan.check,
       reviewInDays: 10,
+      supports: plan.supports,
     });
     const [sent] = llm.requests;
     const message = sent?.messages[0];
@@ -70,6 +77,20 @@ describe('SupportPlanWriter', () => {
     expect(message?.stablePrefix).toBeDefined();
     expect(message?.stablePrefix).not.toContain('4.NF');
     expect(prompt.startsWith(message?.stablePrefix ?? '-')).toBe(true);
+  });
+
+  it('adds the group’s support areas as fixed guidance, after the cached part, and only areas', async () => {
+    const llm = new FakeLlmClient().replyWith(JSON.stringify(plan)).replyWith(JSON.stringify(plan));
+    const writer = new SupportPlanWriter(llm);
+    unwrap(await writer.write({ ...request, supportAreas: ['math', 'reading'] }));
+    unwrap(await writer.write(request));
+    const [withAreas, without] = llm.requests.map((sent) => sent.messages[0]);
+    expect(withAreas?.content).toContain(supportAreaGuidance.reading);
+    expect(withAreas?.content).toContain(supportAreaGuidance.math);
+    expect(withAreas?.content).not.toContain(supportAreaGuidance.memory);
+    expect(withAreas?.stablePrefix).toBe(without?.stablePrefix);
+    expect(withAreas?.stablePrefix).not.toContain(supportAreaGuidance.reading);
+    expect(without?.content).not.toContain('Learning supports:');
   });
 
   it('asks again with the problem, then gives up', async () => {
@@ -114,6 +135,36 @@ describe('reviewing the AI’s plan', () => {
     expect(problemOf({ ...plan, materials: [] })).toMatch(/materials/u);
     expect(problemOf({ ...plan, materials: ['quiz', 'quiz'] })).toMatch(/once/u);
     expect(problemOf({ ...plan, reviewInDays: 60 })).toMatch(/3 to 30/u);
+  });
+
+  it('takes up to 3 supports from the list, each once, with a short reason', () => {
+    const [first] = plan.supports;
+    expect(problemOf({ ...plan, supports: [] })).toBeNull();
+    expect(problemOf({ ...plan, supports: undefined })).toMatch(/"supports"/u);
+    expect(problemOf({ ...plan, supports: [first, first] })).toMatch(/once/u);
+    expect(problemOf({ ...plan, supports: [first, first, first, first] })).toMatch(/0 to 3/u);
+    expect(problemOf({ ...plan, supports: [{ support: 'tutor', reason: 'x' }] })).toMatch(/tutor/u);
+    expect(
+      problemOf({ ...plan, supports: [{ support: 'spelling_not_counted', reason: 'x' }] }),
+    ).toMatch(/spelling_not_counted/u);
+    expect(problemOf({ ...plan, supports: [{ support: 'number_line' }] })).toMatch(/"reason"/u);
+    expect(
+      problemOf({ ...plan, supports: [{ support: 'number_line', reason: 'x'.repeat(161) }] }),
+    ).toMatch(/160/u);
+  });
+
+  it('suggests none for a group that has shown the skill', () => {
+    const enrichment = { ...request, level: 'demonstrated' as const };
+    expect(problemOf(plan, 'end', enrichment)).toMatch(/empty/u);
+    expect(problemOf({ ...plan, supports: [] }, 'end', enrichment)).toBeNull();
+  });
+
+  it('never names a condition, anywhere in the plan', () => {
+    const named = [{ support: 'read_aloud', reason: 'Helps students with dyslexia.' }];
+    expect(problemOf({ ...plan, supports: named })).toMatch(/condition/u);
+    expect(problemOf({ ...plan, strategy: 'Plan for the ADHD students first.' })).toMatch(
+      /condition/u,
+    );
   });
 
   it('needs the teacher’s language', () => {

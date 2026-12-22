@@ -21,6 +21,9 @@ describe('supportPlanEdits', () => {
         ['materials', 'game'],
         ['check', 'A short quiz'],
         ['reviewDate', '2026-12-30'],
+        ['support-number_line', 's-ana'],
+        ['support-number_line', 's-ben'],
+        ['support-magic', 's-ana'],
       ]),
     );
 
@@ -34,6 +37,7 @@ describe('supportPlanEdits', () => {
       materials: ['worksheet', 'game'],
       check: 'A short quiz',
       reviewDate: '2026-12-30',
+      supports: [{ support: 'number_line', students: ['s-ana', 's-ben'] }],
     });
   });
 
@@ -45,6 +49,7 @@ describe('supportPlanEdits', () => {
       materials: [],
       check: '',
       reviewDate: '',
+      supports: [],
     });
   });
 });

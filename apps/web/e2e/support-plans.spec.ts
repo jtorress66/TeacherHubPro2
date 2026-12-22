@@ -41,7 +41,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(standard.getByText(t('skills.planDraftHint'))).toBeVisible();
     await reteach.getByRole('button', { name: t('skills.planDraft') }).click();
 
-    // The AI's draft (the local stand-in) comes back as a form; no names on it.
+    // The AI's draft (the local stand-in) comes back as a form.
     await expect(page.getByText(t('skills.planDraftNote'))).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('skills.planTitle'));
     await expect(page.getByText(code, { exact: true })).toBeVisible();
@@ -55,7 +55,14 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(form.getByLabel(t('skills.planActivity', { number: 1 }))).toHaveValue(
       'Warm-up: 5 quick questions',
     );
-    await expect(form).not.toContainText('Zayas');
+    // Supports suggested for the skill, with the group's student to tick; nobody is ticked.
+    const numberLine = form.getByTestId('suggested-number_line');
+    const visuals = form.getByTestId('suggested-visuals');
+    await expect(numberLine).toContainText('Local draft: 1/2 = 2/4');
+    await expect(numberLine.getByRole('checkbox', { name: 'Ana Zayas' })).not.toBeChecked();
+    await expect(visuals.getByRole('checkbox', { name: 'Ana Zayas' })).not.toBeChecked();
+    // Students of the other groups are not offered.
+    await expect(form).not.toContainText('Acosta');
     expect(await axe(page)).toEqual([]);
     await page.screenshot({
       path: test.info().outputPath(`plan-draft-${locale}.png`),
@@ -67,12 +74,19 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await form.getByLabel(t('skills.planGoal')).fill(goal);
     await form.getByLabel(t('skills.planMinutes')).first().fill('90');
     await form.getByRole('checkbox', { name: t('skills.planMaterial_quiz') }).uncheck();
+    await numberLine.getByRole('checkbox', { name: 'Ana Zayas' }).check();
     await form.getByRole('button', { name: t('skills.planApprove') }).click();
     await expect(form.getByText(t('errors.outOfRangeBetween', { min: 5, max: 60 }))).toBeVisible();
     await expect(form.getByLabel(t('skills.planGoal'))).toHaveValue(goal);
     await expect(
       form.getByRole('checkbox', { name: t('skills.planMaterial_quiz') }),
     ).not.toBeChecked();
+    await expect(numberLine.getByRole('checkbox', { name: 'Ana Zayas' })).toBeChecked();
+    await page.setViewportSize({ width: 320, height: 640 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    await page.setViewportSize({ width: 1280, height: 720 });
     await form.getByLabel(t('skills.planMinutes')).first().fill('15');
     await form.getByRole('button', { name: t('skills.planApprove') }).click();
 
@@ -85,6 +99,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       t('skills.planActivityLine', { text: 'Warm-up: 5 quick questions', minutes: 15 }),
     );
     await expect(plan.getByRole('link', { name: t('skills.planMake_quiz') })).toHaveCount(0);
+    await expect(plan).toContainText(
+      t('skills.planSupportLine', { support: t('skills.support_number_line'), names: 'Ana Zayas' }),
+    );
+    await expect(plan).not.toContainText(t('skills.support_visuals'));
     expect(await axe(page)).toEqual([]);
     await plan.screenshot({ path: test.info().outputPath(`support-plan-${locale}.png`) });
 
@@ -102,6 +120,30 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page.getByText(t('games.prefilled'))).toBeVisible();
     const aiGame = page.getByRole('form', { name: t('games.aiTitle') });
     await expect(aiGame.getByLabel(t('games.topic'))).toHaveValue(new RegExp(code));
+
+    // Ana's page now has the number line on, and only that. Asked again, the plan says so.
+    await page.goto(classPath);
+    await page.getByRole('link', { name: 'Zayas', exact: true }).click();
+    const helps = page.getByRole('form', { name: t('skills.supportsTitle') });
+    await expect(
+      helps.getByRole('checkbox', { name: t('skills.support_number_line'), exact: true }),
+    ).toBeChecked();
+    await expect(helps.getByRole('checkbox', { checked: true })).toHaveCount(1);
+    await page.goto(`${classPath}/skills`);
+    await reteach.getByRole('button', { name: t('skills.planDraft') }).click();
+    await expect(numberLine).toContainText(t('skills.planSupportHas', { names: 'Ana Zayas' }), {
+      timeout: 30_000,
+    });
+    await expect(numberLine.getByRole('checkbox')).toHaveCount(0);
+
+    // Ben's group has shown the skill: enrichment, with no supports suggested.
+    await page.goto(`${classPath}/skills`);
+    await standard
+      .getByTestId('group-demonstrated')
+      .getByRole('button', { name: t('skills.planDraft') })
+      .click();
+    await expect(page.getByText(t('skills.planDraftNote'))).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: t('skills.planSupports') })).toHaveCount(0);
 
     // The approval is in the Approvals log, counted by students, never named.
     await page.goto(`/${locale}/app/approvals`);

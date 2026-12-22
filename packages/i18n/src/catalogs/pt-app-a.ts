@@ -916,6 +916,13 @@ export const ptAppA = {
     planCheck: 'Verificação de acompanhamento',
     planReviewDate: 'Data de revisão',
     planReviewHint: 'Quando verificar se o plano funcionou, nos próximos 60 dias.',
+    planSupports: 'Apoios para tentar',
+    planSupportsHint:
+      'Sugeridos para esta habilidade. Marque quem deve receber um: ninguém recebe um apoio sem que você marque. Ao aprovar o plano, ele é ativado em “O que ajuda”.',
+    planSupportWho: 'Quem recebe “{support}”?',
+    planSupportHas: 'Já tem: {names}',
+    planSupportsOn: 'Apoios ativados',
+    planSupportLine: '{support}: {names}',
     planApprove: 'Aprovar o plano',
     planSaved: 'Plano de apoio aprovado e salvo.',
     plansTitle: 'Planos de apoio',

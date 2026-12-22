@@ -5990,3 +5990,51 @@ tr[aria-current='true'] {
     break-inside: avoid;
   }
 }
+
+/* Learning-differences support, part 5: supports the AI suggests with a support plan. */
+.plan-supports h2,
+.plan-supports h3 {
+  margin: 0;
+}
+
+.plan-supports h2 {
+  font-size: 1.25rem;
+}
+
+.plan-support-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 0.9rem;
+}
+
+.plan-support {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  animation: profile-rise 0.25s ease;
+}
+
+.plan-support p {
+  margin: 0;
+}
+
+.plan-support .toggle-chips {
+  background: transparent;
+}
+
+.support-plan-parts ul.plan-supports-on {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-support {
+    animation: none;
+  }
+}

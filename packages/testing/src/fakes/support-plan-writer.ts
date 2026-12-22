@@ -21,6 +21,13 @@ export class FakeSupportPlanWriter implements SupportPlanWriter {
         materials: ['worksheet', 'game'],
         check: 'A 5-question quiz',
         reviewInDays: 10,
+        supports:
+          request.level === 'demonstrated'
+            ? []
+            : [
+                { support: 'number_line', reason: 'Shows how far each number is from zero.' },
+                { support: 'visuals', reason: 'Models make the size of each part easy to see.' },
+              ],
       }),
     );
   }

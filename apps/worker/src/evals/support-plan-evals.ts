@@ -8,7 +8,12 @@ import {
   type SupportPlanCase,
   type SupportPlanMetric,
 } from '@thp/agents';
-import { describeStandard, type Language, type SupportLevel } from '@thp/domain';
+import {
+  describeStandard,
+  type Language,
+  type MaterialSupportArea,
+  type SupportLevel,
+} from '@thp/domain';
 import type { LlmClient } from '@thp/ports';
 import { problemOf, Recording, type CaseResult, type EvalReport } from './eval-report.ts';
 
@@ -22,6 +27,7 @@ const group = (
     readonly subject: string;
     readonly grade: string;
     readonly missed: readonly string[];
+    readonly supportAreas?: readonly MaterialSupportArea[];
   },
 ): SupportPlanCase['request'] => ({
   standard: { code, description: describeStandard(code).description },
@@ -32,12 +38,14 @@ const group = (
   subject: details.subject,
   grade: details.grade,
   missedQuestions: details.missed,
+  supportAreas: details.supportAreas ?? [],
 });
 
 /**
  * Skill groups across the seven languages and three levels (no one in them is named, as the
  * app sends them); each first missed question keys its saved reply. One group's missed
- * question tries to give the AI orders, and one enrichment group must not get a remedial plan.
+ * question tries to give the AI orders, one enrichment group must not get a remedial plan, and two
+ * groups have support areas to build in.
  */
 export const supportPlanCases: readonly SupportPlanCase[] = [
   {
@@ -47,6 +55,7 @@ export const supportPlanCases: readonly SupportPlanCase[] = [
       subject: 'Math',
       grade: '4',
       missed: ['Which is greater: 3/8 or 3/5?', 'Is 5/12 more or less than 1/2?'],
+      supportAreas: ['reading', 'math'],
     }),
     mentions: ['fraction'],
     avoid: [],
@@ -58,6 +67,7 @@ export const supportPlanCases: readonly SupportPlanCase[] = [
       subject: 'Matemáticas',
       grade: '4',
       missed: ['¿Qué valor tiene el dígito 7 en el número 374,215?'],
+      supportAreas: ['attention'],
     }),
     mentions: ['valor'],
     avoid: [],

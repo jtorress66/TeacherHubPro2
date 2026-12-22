@@ -810,6 +810,15 @@ export const aSupportPlan = (
         materials: ['worksheet', 'quiz'],
         check: 'A 5-question quiz on comparing fractions',
         reviewDate: '2026-12-30',
+        supports:
+          overrides.level === 'demonstrated'
+            ? []
+            : [
+                {
+                  support: 'number_line',
+                  students: [...(overrides.students ?? ['student-1'])].slice(0, 1),
+                },
+              ],
         ...edits,
       },
       '2026-12-16' as LocalDate,

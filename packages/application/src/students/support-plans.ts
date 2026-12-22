@@ -1,6 +1,10 @@
 import {
   addDays,
   classSkills,
+  materialAreasOf,
+  materialSupportAreas,
+  setStudentProfile,
+  emptyStudentProfile,
   createSupportPlan,
   describeStandard,
   groupScoreRange,
@@ -8,6 +12,7 @@ import {
   localDateIn,
   missedQuestions,
   ok,
+  type AuditEventId,
   type Class,
   type ClassId,
   type Job,
@@ -18,6 +23,9 @@ import {
   type Result,
   type SkillGroupMember,
   type StandardInfo,
+  type StudentId,
+  type StudentProfile,
+  type StudentSupport,
   type SupportLevel,
   type SupportPlan,
   type SupportPlanDraft,
@@ -32,6 +40,7 @@ import type {
   JobQueue,
   SampleSchoolRepository,
   SchoolRepository,
+  StudentProfileRepository,
   SubscriptionRepository,
   SupportPlanRepository,
   SupportPlanWriter,
@@ -69,10 +78,23 @@ interface DraftResult {
   readonly standard: string;
   readonly level: SupportLevel;
   readonly students: number;
-  readonly draft: SupportPlanDraft;
+  readonly draft: Omit<SupportPlanDraft, 'supports'> & Partial<Pick<SupportPlanDraft, 'supports'>>;
 }
 
 type EvidenceDeps = ClassEvidenceDeps & { readonly classes: ClassRepository };
+
+/** Each group member's profile by their ID; a student without one has none. */
+async function profilesOf(
+  deps: { readonly studentProfiles: StudentProfileRepository },
+  cls: Class,
+  members: readonly SkillGroupMember[],
+): Promise<ReadonlyMap<StudentId, StudentProfile>> {
+  const profiles = await deps.studentProfiles.findByIds(
+    cls.schoolId,
+    members.map((member) => member.studentId),
+  );
+  return new Map(profiles.map((profile) => [profile.id, profile]));
+}
 
 /** The group's students as the class's skills put them now; empty when there is nobody. */
 function membersOf(evidence: ClassEvidence, standard: string, level: unknown): SkillGroupMember[] {
@@ -149,13 +171,17 @@ function missedPrompts(
 /**
  * Drafts the plan from the class as it is when the job runs. The AI is sent the standard, the
  * group's level, size and score range, the class's subject and grade, and the text of the
- * questions the group missed most: never a name, an ID, an answer or one student's score.
+ * questions the group missed most, and the areas (never the supports, or whose) its students have
+ * supports in: never a name, an ID, an answer or one student's score.
  */
 export class SupportPlanHandler implements JobHandler {
   readonly kind = supportPlanJobKind;
 
   constructor(
-    private readonly deps: EvidenceDeps & { readonly supportPlanWriter: SupportPlanWriter },
+    private readonly deps: EvidenceDeps & {
+      readonly supportPlanWriter: SupportPlanWriter;
+      readonly studentProfiles: StudentProfileRepository;
+    },
   ) {}
 
   async handle(job: Job): Promise<Result<DraftResult, { readonly code: JobFailure }>> {
@@ -166,6 +192,8 @@ export class SupportPlanHandler implements JobHandler {
     const members = membersOf(evidence, payload.standard, payload.level);
     if (members.length === 0) return { ok: false, error: { code: 'failed' } };
     const { code, description } = describeStandard(payload.standard);
+    const profiles = [...(await profilesOf(this.deps, cls, members)).values()];
+    const areas = new Set(profiles.flatMap((profile) => materialAreasOf(profile.supports)));
     const draft = await this.deps.supportPlanWriter.write({
       standard: { code, description },
       level: payload.level,
@@ -175,6 +203,7 @@ export class SupportPlanHandler implements JobHandler {
       grade: cls.grade,
       language: payload.language,
       missedQuestions: missedPrompts(evidence, payload.standard, members),
+      supportAreas: materialSupportAreas.filter((area) => areas.has(area)),
     });
     if (!draft.ok) return draft;
     return ok({
@@ -195,13 +224,19 @@ export interface SupportPlanDraftView {
   readonly students: number;
   readonly draft: SupportPlanDraft;
   readonly reviewDate: LocalDate;
+  /** The group's students now, with the supports each has, to choose who gets a suggested one. */
+  readonly members: readonly {
+    readonly id: StudentId;
+    readonly name: string;
+    readonly supports: readonly StudentSupport[];
+  }[];
 }
 
 /** Opens the AI's draft for the teacher who asked; anyone else finds nothing. */
 export class GetSupportPlanDraft {
   constructor(
-    private readonly deps: {
-      readonly classes: ClassRepository;
+    private readonly deps: EvidenceDeps & {
+      readonly studentProfiles: StudentProfileRepository;
       readonly jobs: JobQueue;
       readonly clock: Clock;
     },
@@ -222,12 +257,25 @@ export class GetSupportPlanDraft {
     const cls = await findManagedClass(this.deps.classes, input.actor, result.classId);
     if (!cls.ok) return fail('not_found');
     const today = localDateIn(this.deps.clock.now(), input.timeZone);
+    const evidence = await loadClassEvidence(this.deps, cls.value);
+    const members = membersOf(evidence, result.standard, result.level);
+    const profiles = await profilesOf(this.deps, cls.value, members);
+    const roster = await this.deps.students.listByClass(cls.value.schoolId, cls.value.id);
+    // A draft written before plans suggested supports has none.
+    const draft = { ...result.draft, supports: result.draft.supports ?? [] };
     return ok({
       cls: cls.value,
       standard: describeStandard(result.standard),
       level: result.level,
       students: result.students,
-      draft: result.draft,
+      draft,
+      members: roster
+        .filter((student) => members.some((member) => member.studentId === student.id))
+        .map((student) => ({
+          id: student.id,
+          name: `${student.firstName} ${student.lastName}`,
+          supports: profiles.get(student.id)?.supports ?? [],
+        })),
       reviewDate: addDays(today, result.draft.reviewInDays),
     });
   }
@@ -235,13 +283,15 @@ export class GetSupportPlanDraft {
 
 /**
  * Saves the plan the teacher approved, as they edited it, with the group's students at that
- * moment, then logs the approval with how many students it covers.
+ * moment, and logs the approval with how many students it covers. A suggested support is turned on
+ * only for the students the teacher ticked, beside those they already have.
  */
 export class ApproveSupportPlan {
   constructor(
     private readonly deps: EvidenceDeps &
       ApprovalLogDeps & {
         readonly supportPlans: SupportPlanRepository;
+        readonly studentProfiles: StudentProfileRepository;
         readonly ids: IdGenerator;
       },
   ) {}
@@ -255,6 +305,11 @@ export class ApproveSupportPlan {
     const members = membersOf(evidence, input.standard, input.level);
     if (members.length === 0) return fail('empty_group');
     const now = this.deps.clock.now();
+    const profiles = await profilesOf(this.deps, cls.value, members);
+    const has = (id: string, support: string) =>
+      [...profiles.values()].some(
+        (profile) => profile.id === id && profile.supports.some((one) => one === support),
+      );
     const plan = createSupportPlan(
       {
         id: this.deps.ids.next() as SupportPlanId,
@@ -267,11 +322,19 @@ export class ApproveSupportPlan {
         approvedAt: now,
         baseline: Object.fromEntries(members.map((m) => [m.studentId, m.percent])),
       },
-      input.edits,
+      {
+        ...input.edits,
+        // The plan records what it turned on, not what a student already had.
+        supports: (input.edits.supports ?? []).map(({ support, students }) => ({
+          support,
+          students: students.filter((id) => !has(id, support)),
+        })),
+      },
       localDateIn(now, input.timeZone),
     );
     if (!plan.ok) return plan;
     await this.deps.supportPlans.save(plan.value);
+    await this.turnOn(input.actor, plan.value, profiles);
     await recordApproval(this.deps, {
       actor: input.actor,
       action: 'ai_support_plan_approved',
@@ -281,5 +344,39 @@ export class ApproveSupportPlan {
       count: plan.value.students.length,
     });
     return plan;
+  }
+  /** Adds the plan's supports to each ticked student's own, and logs each change. */
+  private async turnOn(
+    actor: User,
+    plan: SupportPlan,
+    profiles: ReadonlyMap<StudentId, StudentProfile>,
+  ): Promise<void> {
+    for (const id of plan.students) {
+      const added = plan.supports.filter((row) => row.students.includes(id));
+      if (added.length === 0) continue;
+      const facts = { id, schoolId: plan.schoolId };
+      const before = profiles.get(id) ?? emptyStudentProfile(facts);
+      const after = setStudentProfile(
+        facts,
+        {
+          supports: [...before.supports, ...added.map((row) => row.support)],
+          interests: before.interests,
+        },
+        plan.approvedAt,
+      );
+      if (!after.ok) continue;
+      await this.deps.studentProfiles.save(after.value);
+      await this.deps.auditLog.record({
+        id: this.deps.ids.next() as AuditEventId,
+        schoolId: plan.schoolId,
+        actorId: actor.id,
+        action: 'student_supports_updated',
+        targetId: id,
+        at: plan.approvedAt,
+        review: null,
+        count: null,
+        classId: plan.classId,
+      });
+    }
   }
 }

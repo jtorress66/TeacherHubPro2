@@ -922,6 +922,13 @@ export const deAppA = {
     planCheck: 'Lernkontrolle',
     planReviewDate: 'Überprüfungsdatum',
     planReviewHint: 'Wann geprüft wird, ob der Plan gewirkt hat, innerhalb der nächsten 60 Tage.',
+    planSupports: 'Hilfen zum Ausprobieren',
+    planSupportsHint:
+      'Für diese Fertigkeit vorgeschlagen. Kreuzen Sie an, wer eine Hilfe bekommt: Ohne Ihr Kreuz bekommt niemand eine. Mit der Freigabe wird sie unter „Was hilft“ eingeschaltet.',
+    planSupportWho: 'Wer bekommt „{support}“?',
+    planSupportHas: 'Hat es schon: {names}',
+    planSupportsOn: 'Eingeschaltete Hilfen',
+    planSupportLine: '{support}: {names}',
     planApprove: 'Plan freigeben',
     planSaved: 'Förderplan freigegeben und gespeichert.',
     plansTitle: 'Förderpläne',

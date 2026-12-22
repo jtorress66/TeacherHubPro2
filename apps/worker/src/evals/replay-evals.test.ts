@@ -234,7 +234,13 @@ describe('replay evals (saved replies, no API calls)', () => {
       thresholds['support-plan-writer'],
     );
     expect(report.failing, formatReport(report)).toEqual([]);
-    expect(report.average).toEqual({ structure: 1, language: 1, focus: 1, fitsLevel: 1 });
+    expect(report.average).toEqual({
+      structure: 1,
+      language: 1,
+      focus: 1,
+      fitsLevel: 1,
+      supports: 1,
+    });
   });
 
   it('the family card writer has a saved reply for every standard and meets its thresholds', async () => {

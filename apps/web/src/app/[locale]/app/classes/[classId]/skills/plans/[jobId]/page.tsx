@@ -62,7 +62,7 @@ export default async function SupportPlanDraftPage(props: Props) {
     timeZone: await teacherTimeZone(),
   });
   if (!found.ok || found.value.cls.id !== classId) notFound();
-  const { cls, standard, level, students, draft, reviewDate } = found.value;
+  const { cls, standard, level, students, draft, members, reviewDate } = found.value;
 
   return (
     <section className="stack">
@@ -90,6 +90,7 @@ export default async function SupportPlanDraftPage(props: Props) {
         standard={standard.code}
         level={level}
         draft={draft}
+        members={members}
         reviewDate={reviewDate}
       />
     </section>

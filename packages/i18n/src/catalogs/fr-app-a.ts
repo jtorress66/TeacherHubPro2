@@ -922,6 +922,13 @@ export const frAppA = {
     planCheck: 'Vérification de suivi',
     planReviewDate: 'Date de bilan',
     planReviewHint: 'Quand vérifier si le plan a fonctionné, dans les 60 prochains jours.',
+    planSupports: 'Aides à essayer',
+    planSupportsHint:
+      'Suggérées pour cette compétence. Cochez qui doit en recevoir une : personne n’en reçoit sans votre choix. L’approbation du plan l’active dans « Ce qui aide ».',
+    planSupportWho: 'Qui reçoit « {support} » ?',
+    planSupportHas: 'L’a déjà : {names}',
+    planSupportsOn: 'Aides activées',
+    planSupportLine: '{support} : {names}',
     planApprove: 'Approuver le plan',
     planSaved: 'Plan de soutien approuvé et enregistré.',
     plansTitle: 'Plans de soutien',

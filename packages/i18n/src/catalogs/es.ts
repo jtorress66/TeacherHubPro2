@@ -959,6 +959,13 @@ export const es: Messages = {
     planCheck: 'Comprobación de seguimiento',
     planReviewDate: 'Fecha de revisión',
     planReviewHint: 'Cuándo comprobar si el plan funcionó, dentro de los próximos 60 días.',
+    planSupports: 'Apoyos para probar',
+    planSupportsHint:
+      'Sugeridos para esta destreza. Marque quién debe recibir uno: nadie recibe un apoyo si usted no lo marca. Al aprobar el plan se activa en «Lo que ayuda».',
+    planSupportWho: '¿Quién recibe «{support}»?',
+    planSupportHas: 'Ya lo tiene: {names}',
+    planSupportsOn: 'Apoyos activados',
+    planSupportLine: '{support}: {names}',
     planApprove: 'Aprobar el plan',
     planSaved: 'Plan de apoyo aprobado y guardado.',
     plansTitle: 'Planes de apoyo',

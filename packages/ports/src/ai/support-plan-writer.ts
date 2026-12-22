@@ -1,4 +1,11 @@
-import type { Language, Result, StandardInfo, SupportLevel, SupportPlanDraft } from '@thp/domain';
+import type {
+  Language,
+  MaterialSupportArea,
+  Result,
+  StandardInfo,
+  SupportLevel,
+  SupportPlanDraft,
+} from '@thp/domain';
 import type { DraftError } from './lesson-plan-drafter.ts';
 
 /**
@@ -17,6 +24,8 @@ export interface SupportPlanRequest {
   readonly language: Language;
   /** The prompts of the questions the group lost most points on, most first. */
   readonly missedQuestions: readonly string[];
+  /** The areas someone in the group already has supports in: never which supports, or who. */
+  readonly supportAreas: readonly MaterialSupportArea[];
 }
 
 /** Drafts a support plan for one group, which the teacher edits and approves. */

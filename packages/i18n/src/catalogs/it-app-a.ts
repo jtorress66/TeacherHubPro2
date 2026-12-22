@@ -920,6 +920,13 @@ export const itAppA = {
     planCheck: 'Verifica di controllo',
     planReviewDate: 'Data di verifica',
     planReviewHint: 'Quando controllare se il piano ha funzionato, entro i prossimi 60 giorni.',
+    planSupports: 'Supporti da provare',
+    planSupportsHint:
+      'Suggeriti per questa abilità. Spunta chi deve riceverne uno: nessuno riceve un supporto se non lo spunti. Approvando il piano si attiva in «Cosa aiuta».',
+    planSupportWho: 'Chi riceve «{support}»?',
+    planSupportHas: 'Ce l’ha già: {names}',
+    planSupportsOn: 'Supporti attivati',
+    planSupportLine: '{support}: {names}',
     planApprove: 'Approva il piano',
     planSaved: 'Piano di supporto approvato e salvato.',
     plansTitle: 'Piani di supporto',

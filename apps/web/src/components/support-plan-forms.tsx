@@ -17,7 +17,8 @@ import {
   recordOutcomeAction,
 } from '../app/_lib/support-plan-actions.ts';
 import { prefill } from '../server/form-values.ts';
-import { activityRows } from '../server/support-plan-form.ts';
+import type { SupportPlanDraftView } from '@thp/application';
+import { activityRows, supportField } from '../server/support-plan-form.ts';
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { Checks, Hidden, TextArea } from './form-fields.tsx';
 
@@ -52,11 +53,73 @@ export function DraftSupportPlanForm(props: Group) {
 }
 
 /**
+ * The supports the AI suggests for the skill, each with its reason and the group's students to
+ * tick. Nobody is ticked to start with; a student who has it already is only shown.
+ */
+function SuggestedSupports(props: {
+  readonly locale: Locale;
+  readonly supports: SupportPlanDraft['supports'];
+  readonly members: SupportPlanDraftView['members'];
+  readonly chosen: (field: string) => readonly string[];
+  readonly error: string | undefined;
+}) {
+  const t = createTranslator(props.locale);
+  if (props.supports.length === 0) return null;
+  return (
+    <section className="stack plan-supports" aria-labelledby="plan-supports-heading">
+      <h2 id="plan-supports-heading">{t('skills.planSupports')}</h2>
+      <p className="hint">{t('skills.planSupportsHint')}</p>
+      <div className="plan-support-list">
+        {props.supports.map(({ support, reason }) => {
+          const name = t(`skills.support_${support}`);
+          const field = supportField(support);
+          const has = props.members.filter((member) => member.supports.includes(support));
+          const others = props.members.filter((member) => !member.supports.includes(support));
+          return (
+            <article key={support} className="plan-support" data-testid={`suggested-${support}`}>
+              <h3>{name}</h3>
+              <p>{reason}</p>
+              <p className="hint small">{t(`skills.supportHint_${support}`)}</p>
+              {others.length === 0 ? null : (
+                <fieldset className="toggle-chips">
+                  <legend>{t('skills.planSupportWho', { support: name })}</legend>
+                  {others.map((member) => (
+                    <label key={member.id} className="toggle-chip">
+                      <input
+                        type="checkbox"
+                        name={field}
+                        value={member.id}
+                        defaultChecked={props.chosen(field).includes(member.id)}
+                      />
+                      <span>{member.name}</span>
+                    </label>
+                  ))}
+                </fieldset>
+              )}
+              {has.length === 0 ? null : (
+                <p className="hint">
+                  {t('skills.planSupportHas', { names: has.map((m) => m.name).join(', ') })}
+                </p>
+              )}
+            </article>
+          );
+        })}
+      </div>
+      {props.error === undefined ? null : <p className="field-error">{props.error}</p>}
+    </section>
+  );
+}
+
+/**
  * The AI's draft as an editable form. The teacher changes any part and approves it; a refused
  * form comes back with what they sent and the problem under its field.
  */
 export function SupportPlanForm(
-  props: Group & { readonly draft: SupportPlanDraft; readonly reviewDate: string },
+  props: Group & {
+    readonly draft: SupportPlanDraft;
+    readonly members: SupportPlanDraftView['members'];
+    readonly reviewDate: string;
+  },
 ) {
   const t = createTranslator(props.locale);
   const [state, action] = useActionState(approveSupportPlanAction, initial);
@@ -124,6 +187,13 @@ export function SupportPlanForm(
         chosen={sent.all('materials', draft.materials)}
         label={(material) => t(`skills.planMaterial_${material}`)}
         error={errors?.materials}
+      />
+      <SuggestedSupports
+        locale={props.locale}
+        supports={draft.supports}
+        members={props.members}
+        chosen={(field) => sent.all(field)}
+        error={errors?.supports}
       />
       <TextArea
         id="check"
