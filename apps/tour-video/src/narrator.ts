@@ -4,7 +4,11 @@ import type { TextToSpeech, TextToSpeechError } from '@thp/ports';
 
 /** How the narrator speaks, in every language. */
 export const narratorStyle =
-  'A confident, authoritative and warm narrator for a product demo for school leaders and teachers. Steady, unhurried pace, clear diction, natural pauses between sentences. Speak naturally in the language of the text.';
+  'Voice: a commanding, confident woman presenting a product she believes in to school leaders and teachers. ' +
+  'Tone: energetic and assured, warm but never soft; she sounds like a real person, not a reader. ' +
+  'Emotion: genuine enthusiasm that rises on the benefits, firm conviction on promises such as nothing reaching families until the teacher approves it. ' +
+  'Delivery: lively pitch and rhythm that varies from sentence to sentence, stress on key words, short purposeful pauses for emphasis, never flat or sing-song. ' +
+  'Pace: brisk but clear. Speak naturally in the language of the text, with a native accent.';
 
 /** Where spoken lines are kept between runs, by a key that changes when the line would. */
 export interface VoiceStore {
