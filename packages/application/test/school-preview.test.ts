@@ -4,7 +4,7 @@ import { SetSchoolPreview } from '../src/index.ts';
 import { valueOf } from './classroom.ts';
 import { makeWorld as baseWorld, signedUp, type World } from './world.ts';
 
-/** The super admin below is the platform owner (OWNER_EMAIL), who alone opens the 2.0 preview. */
+/** The super admin below is the platform owner (OWNER_EMAIL), who alone turns 2.0 off or on for a school. */
 const makeWorld = () => ({ ...baseWorld(), ownerEmail: 'root@platform.edu' });
 const forbidden = { ok: false, error: { code: 'forbidden' } };
 
@@ -24,13 +24,15 @@ const setPreview = (
 ) => new SetSchoolPreview(world).execute({ actor, schoolId, on });
 
 describe('SetSchoolPreview', () => {
-  it('turns the 2.0 preview on and off for one school, and logs each change', async () => {
+  it('turns 2.0 off and on again for one school, and logs each change', async () => {
     const { world, teacher, root } = await setup();
 
-    expect(valueOf(await setPreview(world, root, teacher.schoolId, true)).preview).toBe(true);
+    // Every school starts with 2.0.
     expect((await world.schools.findById(teacher.schoolId))?.preview).toBe(true);
-    expect((await world.schools.findById(root.schoolId))?.preview).toBe(false);
     expect(valueOf(await setPreview(world, root, teacher.schoolId, false)).preview).toBe(false);
+    expect((await world.schools.findById(teacher.schoolId))?.preview).toBe(false);
+    expect((await world.schools.findById(root.schoolId))?.preview).toBe(true);
+    expect(valueOf(await setPreview(world, root, teacher.schoolId, true)).preview).toBe(true);
 
     const events = await world.auditLog.listForSchool(teacher.schoolId, 10);
     expect(events.map((event) => event.action).sort()).toEqual([
@@ -43,7 +45,7 @@ describe('SetSchoolPreview', () => {
   it('logs nothing when the switch is already where it was asked to be', async () => {
     const { world, teacher, root } = await setup();
 
-    valueOf(await setPreview(world, root, teacher.schoolId, false));
+    valueOf(await setPreview(world, root, teacher.schoolId, true));
 
     expect(await world.auditLog.listForSchool(teacher.schoolId, 10)).toEqual([]);
   });
@@ -55,11 +57,11 @@ describe('SetSchoolPreview', () => {
     const preview = new SetSchoolPreview(world);
 
     for (const actor of [teacher, admin, otherSuperAdmin]) {
-      expect(await setPreview(world, actor, teacher.schoolId, true)).toEqual(forbidden);
+      expect(await setPreview(world, actor, teacher.schoolId, false)).toEqual(forbidden);
       expect(preview.isOpenTo(actor)).toBe(false);
     }
     expect(preview.isOpenTo(root)).toBe(true);
-    expect((await world.schools.findById(teacher.schoolId))?.preview).toBe(false);
+    expect((await world.schools.findById(teacher.schoolId))?.preview).toBe(true);
   });
 
   it('finds no school that does not exist', async () => {

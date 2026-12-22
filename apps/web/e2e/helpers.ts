@@ -154,6 +154,23 @@ export async function classWithStudents(page: Page, locale: Locale): Promise<str
   return new URL(page.url()).pathname;
 }
 
+/**
+ * Opens a tab of a student's page: with TeacherHubPro 2.0 it opens on the learning profile, and
+ * grades, contacts and the timeline are under "Grades and work", notes under "Notes and insight".
+ */
+export async function studentTab(
+  page: Page,
+  locale: Locale,
+  tab: 'skills.tabWork' | 'skills.tabNotes',
+): Promise<void> {
+  const t = createTranslator(locale);
+  await page
+    .getByRole('navigation', { name: t('skills.tabsLabel') })
+    .getByRole('link', { name: t(tab) })
+    .click();
+  await expect(page).toHaveURL(/[?&]tab=/u);
+}
+
 /** Issues the class's links and returns the one for the named student. */
 export async function studentLink(
   page: Page,

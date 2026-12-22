@@ -164,6 +164,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0094_preview_for_all',
           '0093_game_versions',
           '0092_assignment_versions',
           '0091_spoken_answers',
@@ -359,6 +360,7 @@ describe('migrations', () => {
           '0091_spoken_answers',
           '0092_assignment_versions',
           '0093_game_versions',
+          '0094_preview_for_all',
         ],
       },
     });

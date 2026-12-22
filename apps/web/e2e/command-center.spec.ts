@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp } from './helpers.ts';
+import { signUp, studentTab } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -98,8 +98,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     await atRisk.getByRole('link', { name: 'Ana Zayas' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ana Zayas');
+    await studentTab(page, locale, 'skills.tabWork');
     await expect(page.getByTestId('student-missing')).toHaveText('1');
     await expect(page.getByRole('list', { name: t('student360.timeline') })).toContainText('Quiz');
+
+    await studentTab(page, locale, 'skills.tabNotes');
 
     const noteForm = page.getByRole('form', { name: t('student360.addNote') });
     await noteForm.getByLabel(t('student360.note')).fill('Talked with her after class.');

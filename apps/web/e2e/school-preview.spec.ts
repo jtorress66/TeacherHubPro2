@@ -21,7 +21,7 @@ async function schoolPathOf(page: Page, locale: Locale, email: string): Promise<
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
 
-  test(`only the owner turns the 2.0 preview on and off for a school (${locale})`, async ({
+  test(`every school starts with 2.0; only the owner turns it off and on for a school (${locale})`, async ({
     page,
     browser,
   }) => {
@@ -33,19 +33,26 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const schoolPath = await schoolPathOf(page, locale, teacherEmail);
     await page.goto(schoolPath);
     const preview = page.getByRole('region', { name: t('superAdmin.previewHeading') });
-    await expect(preview).toContainText(t('superAdmin.previewOff'));
-
-    await preview.getByRole('button', { name: t('superAdmin.previewTurnOn') }).click();
+    // Every school starts with 2.0; the owner can turn it off for one school and on again.
     await expect(preview).toContainText(t('superAdmin.previewOn'));
-    await expect(
-      page.getByRole('cell', { name: t('activity.action_school_preview_turned_on') }),
-    ).toBeVisible();
-    expect(await axe(page)).toEqual([]);
 
     await preview.getByRole('button', { name: t('superAdmin.previewTurnOff') }).click();
     await expect(preview).toContainText(t('superAdmin.previewOff'));
     await expect(
-      page.getByRole('cell', { name: t('activity.action_school_preview_turned_off') }),
+      page.getByRole('cell', {
+        name: t('activity.action_school_preview_turned_off'),
+        exact: true,
+      }),
+    ).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+
+    await preview.getByRole('button', { name: t('superAdmin.previewTurnOn') }).click();
+    await expect(preview).toContainText(t('superAdmin.previewOn'));
+    await expect(
+      page.getByRole('cell', {
+        name: t('activity.action_school_preview_turned_on'),
+        exact: true,
+      }),
     ).toBeVisible();
 
     // Another super admin sees whether it is on, but cannot change it.
@@ -53,7 +60,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await makeSuperAdmin(await signUp(partner, locale, uniqueEmail('partner')));
     await partner.goto(schoolPath);
     const seen = partner.getByRole('region', { name: t('superAdmin.previewHeading') });
-    await expect(seen).toContainText(t('superAdmin.previewOff'));
+    await expect(seen).toContainText(t('superAdmin.previewOn'));
     await expect(seen.getByRole('button')).toHaveCount(0);
   });
 }
