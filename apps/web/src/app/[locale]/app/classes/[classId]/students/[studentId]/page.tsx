@@ -279,6 +279,7 @@ export default async function Student360Page(props: Props) {
             stats={stats}
             editHref={`${path}/edit`}
             saved={saved === 'supports'}
+            sharing={saved === 'shared' || saved === 'unshared' ? saved : null}
             practice={practice}
           />
         ) : (

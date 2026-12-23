@@ -18,6 +18,7 @@ import { admissionsDe } from './admissions-de.ts';
 import { contactsDe } from './contacts-de.ts';
 import { businessDe } from './business-de.ts';
 import { observeDe } from './observe-de.ts';
+import { familySupportsDe } from './family-supports-de.ts';
 import { followUpsDe } from './follow-ups-de.ts';
 import { blogDe } from './blog-de.ts';
 import { marketingDe } from './marketing-de.ts';
@@ -38,6 +39,7 @@ export const de: Messages = {
   ...contactsDe,
   ...businessDe,
   ...observeDe,
+  ...familySupportsDe,
   ...followUpsDe,
   ...blogDe,
   ...lunchMenuDe,

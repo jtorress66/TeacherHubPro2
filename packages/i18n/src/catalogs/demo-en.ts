@@ -505,6 +505,11 @@ export const demoEn = {
         text: 'The AI drafts a card that explains a skill in the family’s language. Families see it only after you check and share it.',
         alt: 'A family’s phone showing a card about a skill their child is learning.',
       },
+      familySupports: {
+        title: 'Families see what helps',
+        text: 'Choose which supports a family sees. Their portal says what each one does at school, with a simple idea to try at home. You can stop sharing at any time.',
+        alt: 'A family’s phone showing what helps their child, at school and at home.',
+      },
       schoolLearning: {
         title: 'Learning across the school',
         text: 'Leaders see skill levels across classes from confirmed results, with no student names, and how they changed.',

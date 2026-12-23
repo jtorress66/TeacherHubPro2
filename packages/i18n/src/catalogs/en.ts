@@ -15,6 +15,7 @@ import { admissionsEn } from './admissions-en.ts';
 import { contactsEn } from './contacts-en.ts';
 import { businessEn } from './business-en.ts';
 import { observeEn } from './observe-en.ts';
+import { familySupportsEn } from './family-supports-en.ts';
 import { followUpsEn } from './follow-ups-en.ts';
 import { blogEn } from './blog-en.ts';
 import { marketingEn } from './marketing-en.ts';
@@ -35,6 +36,7 @@ export const en = {
   ...contactsEn,
   ...businessEn,
   ...observeEn,
+  ...familySupportsEn,
   ...followUpsEn,
   ...blogEn,
   ...lunchMenuEn,
@@ -497,7 +499,7 @@ export const en = {
     privacyWhoSees_admin: 'Every class and student in the school, except teachers’ private notes, observations and growth coach.',
     privacyWhoChanges_admin: 'School settings, users and roles, and every class.',
     privacyWho_family: 'Families',
-    privacyWhoSees_family: 'Their own child’s portal, through a private link: teacher-confirmed grades, attendance and messages.',
+    privacyWhoSees_family: 'Their own child’s portal, through a private link: teacher-confirmed grades, attendance, messages and the supports the teacher chose to share.',
     privacyWhoChanges_family: 'Their answers to consent requests, and their messages.',
     privacyWho_student: 'Students',
     privacyWhoSees_student: 'Their own assignments and practice, through a private link.',
@@ -1404,6 +1406,8 @@ export const en = {
     action_ai_game_version_approved: 'Approved an adapted game version',
     action_support_plan_outcome_recorded: 'recorded a support plan’s outcome',
     action_student_supports_updated: 'updated a student’s supports',
+    action_student_supports_shared: 'shared a student’s supports with their family',
+    action_student_supports_unshared: 'stopped sharing a student’s supports with their family',
     action_resource_shared: 'shared work in the library',
     action_resource_unshared: 'stopped sharing work in the library',
     action_resource_copied: 'copied work from the library',

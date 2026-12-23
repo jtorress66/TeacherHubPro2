@@ -384,6 +384,7 @@ import {
   GetTimeSaved,
   GetLearningProfile,
   SetStudentSupports,
+  ShareSupports,
   GetStudentTools,
   GetObservations,
   SaveObservation,
@@ -954,6 +955,7 @@ export interface AppContainer {
   readonly getTimeSaved: GetTimeSaved;
   readonly getLearningProfile: GetLearningProfile;
   readonly setStudentSupports: SetStudentSupports;
+  readonly shareSupports: ShareSupports;
   readonly getStudentTools: GetStudentTools;
   readonly getObservations: GetObservations;
   readonly saveObservation: SaveObservation;
@@ -1778,6 +1780,7 @@ export function createAppContainer(
     getTimeSaved: new GetTimeSaved(deps),
     getLearningProfile: new GetLearningProfile(deps),
     setStudentSupports: new SetStudentSupports(deps),
+    shareSupports: new ShareSupports(deps),
     getStudentTools: new GetStudentTools(deps),
     getObservations: new GetObservations(deps),
     saveObservation: new SaveObservation(deps),

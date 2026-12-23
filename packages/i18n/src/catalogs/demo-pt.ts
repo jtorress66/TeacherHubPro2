@@ -509,6 +509,11 @@ export const demoPt: DemoMessages = {
         text: 'A IA redige um cartão que explica uma habilidade no idioma da família. As famílias só o veem depois que você confere e compartilha.',
         alt: 'O celular de uma família com um cartão sobre uma habilidade que o filho aprende.',
       },
+      familySupports: {
+        title: 'As famílias veem o que ajuda',
+        text: 'Escolha quais apoios a família vê. O portal explica o que cada um faz na escola, com uma ideia simples para casa. Você pode parar de compartilhar quando quiser.',
+        alt: 'O celular de uma família com o que ajuda o filho, na escola e em casa.',
+      },
       schoolLearning: {
         title: 'A aprendizagem em toda a escola',
         text: 'A direção vê os níveis de habilidade de todas as turmas a partir de resultados confirmados, sem nomes de alunos, e como mudaram.',

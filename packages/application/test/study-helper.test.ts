@@ -167,6 +167,7 @@ describe('Study helper for students', () => {
       schoolId: s.actor.schoolId,
       supports: ['one_at_a_time', 'easy_font', 'seating'],
       interests: [],
+      shared: [],
       updatedAt: null,
     });
     valueOf(await ask(world, s.anaToken, 'Why is 1/2 bigger?'));

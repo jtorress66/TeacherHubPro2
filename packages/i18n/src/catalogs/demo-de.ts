@@ -510,6 +510,11 @@ export const demoDe: DemoMessages = {
         text: 'Die KI entwirft eine Karte, die eine Fähigkeit in der Sprache der Familie erklärt. Familien sehen sie erst, wenn Sie sie geprüft und geteilt haben.',
         alt: 'Das Handy einer Familie mit einer Karte zu einer Fähigkeit, die ihr Kind lernt.',
       },
+      familySupports: {
+        title: 'Familien sehen, was hilft',
+        text: 'Wählen Sie, welche Hilfen eine Familie sieht. Ihr Portal erklärt, was jede in der Schule bewirkt, mit einer einfachen Idee für zu Hause. Sie können das Teilen jederzeit beenden.',
+        alt: 'Das Handy einer Familie zeigt, was ihrem Kind in der Schule und zu Hause hilft.',
+      },
       schoolLearning: {
         title: 'Lernen in der ganzen Schule',
         text: 'Die Schulleitung sieht die Fähigkeitsstufen aller Klassen aus bestätigten Ergebnissen, ohne Namen, und wie sie sich verändert haben.',

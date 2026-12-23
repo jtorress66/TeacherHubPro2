@@ -2,6 +2,8 @@ import {
   classSkills,
   contactsForFamily,
   familyLearning,
+  familySupports,
+  type StudentSupport,
   type Class,
   type FamilyLearning,
   type SchoolId,
@@ -46,6 +48,7 @@ import type {
   TokenHasher,
   FamilyCardRepository,
   SubmissionRepository,
+  StudentProfileRepository,
   LiveSessionRepository,
   LivePlayerRepository,
   LiveAnswerRepository,
@@ -86,6 +89,8 @@ export interface FamilyPortal {
   readonly homework: readonly StudentHomework[];
   /** TeacherHubPro 2.0: the skills the teacher shared with families, with the child's progress. */
   readonly learning: readonly FamilyLearning[];
+  /** TeacherHubPro 2.0: what helps the child, only as far as their teacher chose to share it. */
+  readonly supports: readonly StudentSupport[];
 }
 
 /**
@@ -135,6 +140,7 @@ export class OpenFamilyPortal {
       readonly liveSessions: LiveSessionRepository;
       readonly livePlayers: LivePlayerRepository;
       readonly liveAnswers: LiveAnswerRepository;
+      readonly studentProfiles: StudentProfileRepository;
     },
   ) {}
 
@@ -201,7 +207,17 @@ export class OpenFamilyPortal {
       progressReports: await familyProgressReports(deps, schoolId, studentId),
       homework: await studentHomework(deps, { schoolId, classId: cls.id, studentId }, games, now),
       learning: school?.preview === true ? await this.learning(cls, studentId) : [],
+      supports: school?.preview === true ? await this.supports(schoolId, studentId) : [],
     });
+  }
+
+  /** Only the supports the teacher shared leave this method: never the others, or the interests. */
+  private async supports(
+    schoolId: SchoolId,
+    studentId: StudentId,
+  ): Promise<readonly StudentSupport[]> {
+    const profile = await this.deps.studentProfiles.findById(schoolId, studentId);
+    return profile === null ? [] : familySupports(profile);
   }
 
   /** The shared family cards, with the child's progress from the class's confirmed results. */

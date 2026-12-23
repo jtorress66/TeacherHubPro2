@@ -51,6 +51,8 @@ export const auditActions = [
   'ai_game_version_approved',
   'support_plan_outcome_recorded',
   'student_supports_updated',
+  'student_supports_shared',
+  'student_supports_unshared',
   'resource_shared',
   'resource_unshared',
   'resource_copied',

@@ -102,6 +102,7 @@ describe('RequestLearningPath', () => {
       schoolId: s.actor.schoolId,
       supports: ['calculator', 'easy_font', 'seating'],
       interests: [],
+      shared: [],
       updatedAt: null,
     });
     const supportsOf = (jobs: readonly Job[]) =>

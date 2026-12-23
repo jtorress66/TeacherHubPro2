@@ -104,6 +104,7 @@ const chapters = [
       'pickupList',
       phone('parentPortal'),
       phone('familyCards'),
+      phone('familySupports'),
     ],
     hero: 'parentPortal',
   },

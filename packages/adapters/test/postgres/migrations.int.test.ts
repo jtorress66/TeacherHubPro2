@@ -165,6 +165,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0097_shared_supports',
           '0096_plan_supports',
           '0095_observations',
           '0094_preview_for_all',
@@ -366,6 +367,7 @@ describe('migrations', () => {
           '0094_preview_for_all',
           '0095_observations',
           '0096_plan_supports',
+          '0097_shared_supports',
         ],
       },
     });

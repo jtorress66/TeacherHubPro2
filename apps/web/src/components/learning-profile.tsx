@@ -8,6 +8,7 @@ import { formatPercent } from '../server/gradebook-display.ts';
 import { PrintButton } from './browser-helpers.tsx';
 import { SkillMap } from './skill-map.tsx';
 import { StudentSkills } from './student-skills.tsx';
+import { ShareSupportsForm } from './share-supports-form.tsx';
 import { SupportsForm } from './supports-form.tsx';
 
 const initials = (first: string, last: string): string =>
@@ -61,6 +62,8 @@ export function LearningProfile(props: {
   };
   readonly editHref: string;
   readonly saved: boolean;
+  /** Just saved: the family sees the supports now, or no longer does. */
+  readonly sharing: 'shared' | 'unshared' | null;
   readonly practice: readonly PracticePath[];
 }) {
   const { locale, view, stats } = props;
@@ -243,6 +246,41 @@ export function LearningProfile(props: {
           supports={view.supports.supports}
           interests={view.supports.interests}
         />
+      </section>
+
+      <section
+        id="family-supports"
+        className="card stack profile-card no-print"
+        aria-labelledby="family-supports-heading"
+      >
+        <div className="pattern-head">
+          <h2 id="family-supports-heading">{t('familySupports.shareTitle')}</h2>
+          <span className="chip" data-testid="family-supports-status">
+            {view.supports.shared.length === 0
+              ? t('familySupports.statusNot')
+              : t('familySupports.statusShared', { count: view.supports.shared.length })}
+          </span>
+        </div>
+        <p className="hint">
+          {t('familySupports.shareIntro')} {t('familySupports.shareNever')}
+        </p>
+        {props.sharing === null ? null : (
+          <p className="notice" role="status">
+            {t(props.sharing === 'shared' ? 'familySupports.saved' : 'familySupports.stopped')}
+          </p>
+        )}
+        {view.supports.supports.length === 0 ? (
+          <p className="muted">{t('familySupports.shareNone')}</p>
+        ) : (
+          <ShareSupportsForm
+            key={`${view.supports.supports.join()}|${view.supports.shared.join()}`}
+            locale={locale}
+            classId={cls.id}
+            studentId={student.id}
+            supports={view.supports.supports}
+            shared={view.supports.shared}
+          />
+        )}
       </section>
 
       <StudentSkills locale={locale} classId={cls.id} skills={view.skills} />

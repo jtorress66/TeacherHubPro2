@@ -116,6 +116,7 @@ describe('RequestSkillPaths', () => {
         schoolId: s.actor.schoolId,
         supports: ['one_at_a_time'],
         interests: [],
+        shared: [],
         updatedAt: null,
       });
     }
