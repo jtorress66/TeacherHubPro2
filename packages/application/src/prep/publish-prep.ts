@@ -92,7 +92,7 @@ export class PublishPrepBatch {
     const cls = await findEditableClass(this.deps.classes, actor, batch.classId);
     if (!cls.ok) return cls;
     const items = publishable(batch);
-    const plan = this.buildPlan(batch, ofKind(items, 'plan')[0]);
+    const plan = this.buildPlan(actor, batch, ofKind(items, 'plan')[0]);
     const standards = plan === null ? [] : planStandardCodes(plan.body);
     const quiz = await this.saveQuiz(batch, cls.value, standards, ofKind(items, 'quiz')[0]);
     if (!quiz.ok) return quiz;
@@ -119,14 +119,17 @@ export class PublishPrepBatch {
   }
 
   /** The kept weekly plan, or null when it was dropped or is not valid. */
-  private buildPlan(batch: PrepBatch, item?: Item<'plan'>): LessonPlan | null {
+  private buildPlan(actor: User, batch: PrepBatch, item?: Item<'plan'>): LessonPlan | null {
     if (item?.content == null) return null;
     const plan = createLessonPlan({
       id: this.deps.ids.next() as LessonPlanId,
       schoolId: batch.schoolId,
       teacherId: batch.teacherId,
       classId: batch.classId,
-      ...draftedPlan(item.content, batch.request.weekStart),
+      ...draftedPlan(item.content, batch.request.weekStart, {
+        grade: batch.request.grade,
+        teacherName: actor.name,
+      }),
       language: batch.request.language,
     });
     return plan.ok ? plan.value : null;

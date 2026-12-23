@@ -13,7 +13,7 @@ Rules:
 - Cite only standards codes from the list you are given, copied exactly. If none fit, or no list is given, cite none.
 - Never invent standards codes, grades, test scores, dates or facts about students.
 - Be specific and practical: concrete activities with times and materials, ready to teach.
-- Text values may use simple Markdown: short lists, **bold**, and small tables. Use ___ for blanks students fill in.`;
+- Text values are plain text, as they appear in a form and on paper: short sentences, and lists with one item per line starting with "- ". No bold, headings, tables or other Markdown. Use ___ for blanks students fill in.`;
 
 /** The lines every request shares: what to teach, to whom, in which language, and its supports. */
 export function requestLines(request: DraftRequest): string[] {

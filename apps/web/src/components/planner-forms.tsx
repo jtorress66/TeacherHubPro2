@@ -1,6 +1,6 @@
 'use client';
 
-import { startTransition, useActionState, useState } from 'react';
+import { startTransition, useActionState, useMemo, useState } from 'react';
 import {
   activityTypes,
   addDays,
@@ -8,28 +8,21 @@ import {
   ecaMarks,
   folderColors,
   gradeLevels,
-  isGradeLevel,
   materialTypes,
   maxDraftMinutes,
   maxSkills,
   minDraftMinutes,
   planWeekdays,
-  standardDomains,
-  standardSubjects,
   planSubjects,
   subjectIntegrations,
   type LocalDate,
   type PlanBodyInput,
   type PlanDayInput,
-  type GradeLevel,
   type PlanWeekInput,
   type PrChoice,
-  type PrSubject,
-  type StandardDomain,
   type StandardsListId,
-  type StandardSubject,
 } from '@thp/domain';
-import { createTranslator, type Locale } from '@thp/i18n';
+import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
 import {
   folderAction,
   planCommandAction,
@@ -41,17 +34,10 @@ import { ContentLanguage } from './content-language.tsx';
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
 import { JobProgress } from './job-progress.tsx';
-import { CcCodesPicker } from './cc-codes-picker.tsx';
-import { CategoryCodesPicker, useCategoriesWithCodes } from './category-codes-picker.tsx';
-import {
-  chooseGrade,
-  chooseList,
-  choicesOf,
-  chooseSubject,
-  noList,
-  standardsLists,
-  type StandardsSelection,
-} from './standards-selection.ts';
+import { useCategoriesWithCodes } from './category-codes-picker.tsx';
+import { draftLanguage } from './draft-language.ts';
+import { PlanStandards, type PlanStandardsProps } from './plan-standards.tsx';
+import { chosenOf, chooseList, withClassGrade } from './standards-selection.ts';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
 import type { StandardsOptions } from '../server/plan-standards-options.ts';
 import { prefill } from '../server/form-values.ts';
@@ -92,64 +78,70 @@ function DayFields(props: {
         {dayName}
         {day?.theme ? `: ${day.theme}` : ''}
       </summary>
-      <Field
-        id={`${prefix}.theme`}
-        name={`${prefix}.theme`}
-        label={`${t('planner.theme')} (${dayName})`}
-        defaultValue={day?.theme}
-        error={errors?.[`${prefix}.theme`]}
-      />
-      <Checks
-        legend={t('planner.dok')}
-        name={`${prefix}.dok`}
-        values={dokLevels}
-        chosen={day?.dok}
-        label={(level) => t(`planner.dok_${String(level) as '1'}`)}
-      />
-      <Checks
-        legend={t('planner.eca')}
-        name={`${prefix}.eca`}
-        values={ecaMarks}
-        chosen={day?.eca}
-        label={(mark) => t(`planner.eca_${mark}`)}
-      />
-      <fieldset className="checks">
-        <legend>{t('planner.activities')}</legend>
-        {activityTypes.map((type) => (
-          <div key={type} className="activity">
-            <label className="checkbox">
-              <input
-                type="checkbox"
-                name={`${prefix}.activities`}
-                value={type}
-                defaultChecked={notes.has(type)}
-              />{' '}
-              {t(`planner.activity_${type}`)}
-            </label>
-            <input
-              name={`${prefix}.activity.${type}`}
-              aria-label={t('planner.activityNotes', { activity: t(`planner.activity_${type}`) })}
-              defaultValue={notes.get(type) ?? ''}
-            />
-          </div>
-        ))}
-      </fieldset>
-      <Checks
-        legend={t('planner.materials')}
-        name={`${prefix}.materials`}
-        values={materialTypes}
-        chosen={day?.materials}
-        label={(material) => t(`planner.material_${material}`)}
-      />
-      <TextArea
-        id={`${prefix}.notes`}
-        name={`${prefix}.notes`}
-        label={`${t('planner.notes')} (${dayName})`}
-        hint={t('planner.notesHint')}
-        defaultValue={day?.notes}
-        rows={6}
-        error={errors?.[`${prefix}.notes`]}
-      />
+      <div className="stack">
+        <Field
+          id={`${prefix}.theme`}
+          name={`${prefix}.theme`}
+          label={`${t('planner.theme')} (${dayName})`}
+          defaultValue={day?.theme}
+          error={errors?.[`${prefix}.theme`]}
+        />
+        <Checks
+          legend={t('planner.dok')}
+          chips
+          name={`${prefix}.dok`}
+          values={dokLevels}
+          chosen={day?.dok}
+          label={(level) => t(`planner.dok_${String(level) as '1'}`)}
+        />
+        <Checks
+          legend={t('planner.eca')}
+          chips
+          name={`${prefix}.eca`}
+          values={ecaMarks}
+          chosen={day?.eca}
+          label={(mark) => t(`planner.eca_${mark}`)}
+        />
+        <fieldset className="checks">
+          <legend>{t('planner.activities')}</legend>
+          {activityTypes.map((type) => (
+            <div key={type} className="activity">
+              <label className="checkbox">
+                <input
+                  type="checkbox"
+                  name={`${prefix}.activities`}
+                  value={type}
+                  defaultChecked={notes.has(type)}
+                />{' '}
+                {t(`planner.activity_${type}`)}
+              </label>
+              <textarea
+                rows={1}
+                name={`${prefix}.activity.${type}`}
+                aria-label={t('planner.activityNotes', { activity: t(`planner.activity_${type}`) })}
+                defaultValue={notes.get(type) ?? ''}
+              />
+            </div>
+          ))}
+        </fieldset>
+        <Checks
+          legend={t('planner.materials')}
+          chips
+          name={`${prefix}.materials`}
+          values={materialTypes}
+          chosen={day?.materials}
+          label={(material) => t(`planner.material_${material}`)}
+        />
+        <TextArea
+          id={`${prefix}.notes`}
+          name={`${prefix}.notes`}
+          label={`${t('planner.notes')} (${dayName})`}
+          hint={t('planner.notesHint')}
+          defaultValue={day?.notes}
+          rows={6}
+          error={errors?.[`${prefix}.notes`]}
+        />
+      </div>
     </details>
   );
 }
@@ -159,12 +151,7 @@ function WeekFields(props: {
   readonly index: number;
   readonly week: PlanWeekInput;
   readonly errors: Errors;
-  readonly selection: StandardsSelection;
-  /** The categories the chosen list has codes for; null offers every category's button. */
-  readonly withCodes: ReadonlySet<StandardDomain> | null;
-  /** The class's grade, to start the US Common Core list on. */
-  readonly ccGrade: GradeLevel | null;
-  readonly ccSubject: StandardSubject | null;
+  readonly standards: Omit<PlanStandardsProps, 'prefix' | 'week' | 'errors'>;
 }) {
   const t = createTranslator(props.locale);
   const { week, errors } = props;
@@ -187,7 +174,7 @@ function WeekFields(props: {
         defaultValue={week.objective}
         error={errors?.[`${prefix}.objective`]}
       />
-      <fieldset className="field-row">
+      <fieldset className="field-row plan-skills">
         <legend>{t('planner.skills')}</legend>
         {Array.from({ length: maxSkills }, (_, i) => (
           <Field
@@ -200,48 +187,7 @@ function WeekFields(props: {
         ))}
         <ErrorText id={`${prefix}.skills`} message={errors?.[`${prefix}.skills`]} />
       </fieldset>
-      <fieldset className="stack">
-        <legend>{t('planner.domainStandards')}</legend>
-        <p className="muted small">{t('planner.domainStandardsHint')}</p>
-        {standardDomains.map((domain) => (
-          <div key={domain} className="pr-category">
-            <Field
-              id={`${prefix}.domain.${domain}`}
-              name={`${prefix}.domain.${domain}`}
-              label={t(`planner.domain_${domain}`)}
-              defaultValue={(week.domainStandards?.[domain] ?? []).join(', ')}
-              error={errors?.[`${prefix}.domain.${domain}`]}
-            />
-            <CategoryCodesPicker
-              locale={props.locale}
-              selection={props.selection}
-              withCodes={props.withCodes}
-              domain={domain}
-              categoryLabel={t(`planner.domain_${domain}`)}
-              inputId={`${prefix}.domain.${domain}`}
-            />
-          </div>
-        ))}
-      </fieldset>
-      <TextArea
-        id={`${prefix}.standards`}
-        name={`${prefix}.standards`}
-        label={t('planner.standards')}
-        hint={t('planner.standardsHint')}
-        defaultValue={(week.standards ?? []).join('\n')}
-        error={errors?.[`${prefix}.standards`]}
-      />
-      <CcCodesPicker
-        locale={props.locale}
-        inputId={`${prefix}.standards`}
-        startGrade={props.ccGrade}
-        startSubject={props.ccSubject}
-      />
-      <p>
-        <a href={`/${props.locale}/app/standards?set=cc`} target="_blank" rel="noreferrer">
-          {t('planner.browseStandards')}
-        </a>
-      </p>
+      <PlanStandards {...props.standards} prefix={prefix} week={week} errors={errors} />
       <TextArea
         id={`${prefix}.expectations`}
         name={`${prefix}.expectations`}
@@ -285,111 +231,27 @@ function SmAprendizaje({ locale }: { readonly locale: Locale }) {
   );
 }
 
-/** Which list the plan's "Choose codes" buttons show (Puerto Rico or US Common Core); never saved. */
-function StandardsListChoice(props: {
-  readonly locale: Locale;
-  readonly options: StandardsOptions;
-  readonly selection: StandardsSelection;
-  readonly startGrade: PrChoice | '';
-  readonly onChange: (selection: StandardsSelection) => void;
-}) {
-  const t = createTranslator(props.locale);
-  const { selection, options } = props;
-  const choices = choicesOf(selection, options);
-  const grades = selection.list === 'none' ? [] : (choices[selection.subject] ?? []);
-  const subjectLabel = (subject: string) =>
-    selection.list === 'pr'
-      ? t(`standards.pr_${subject as PrSubject}`)
-      : t(`planner.ccSubject_${subject as StandardSubject}`);
-  const gradeLabel = (choice: string) =>
-    choice === 'intermediate' || choice === 'high'
-      ? t(`standards.level_${choice}`)
-      : choice === 'K'
-        ? t('drafts.grade_K')
-        : choice;
-  return (
-    <div className="stack">
-      <div className="field-row">
-        <div className="field">
-          <label htmlFor="standards-list">{t('planner.standardsList')}</label>
-          <select
-            id="standards-list"
-            value={selection.list}
-            onChange={(event) => {
-              const list = standardsLists.find((l) => l === event.target.value) ?? 'none';
-              props.onChange(chooseList(list, options, props.startGrade));
-            }}
-          >
-            {standardsLists.map((list) => (
-              <option key={list} value={list}>
-                {t(`planner.list_${list}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-        {selection.list === 'none' ? null : (
-          <>
-            <div className="field">
-              <label htmlFor="standards-subject">{t('planner.listSubject')}</label>
-              <select
-                id="standards-subject"
-                value={selection.subject}
-                onChange={(event) => {
-                  props.onChange(chooseSubject(selection, event.target.value, options));
-                }}
-              >
-                {Object.keys(choices).map((subject) => (
-                  <option key={subject} value={subject}>
-                    {subjectLabel(subject)}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="standards-grade">{t('planner.listGrade')}</label>
-              <select
-                id="standards-grade"
-                value={selection.grade}
-                onChange={(event) => {
-                  props.onChange(chooseGrade(selection, event.target.value, options));
-                }}
-              >
-                {grades.map((choice) => (
-                  <option key={choice} value={choice}>
-                    {gradeLabel(choice)}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </>
-        )}
-      </div>
-      {selection.list === 'none' ? (
-        <p className="muted small">{t('planner.listPickFirst')}</p>
-      ) : null}
-    </div>
-  );
-}
-
 function WeeklyFields(props: {
   readonly locale: Locale;
   readonly body: Extract<PlanBodyInput, { kind: 'weekly' }>;
   readonly errors: Errors;
-  readonly standardsOptions: StandardsOptions | undefined;
-  readonly startGrade: PrChoice | '';
+  readonly standardsOptions: StandardsOptions;
+  /** The chosen class's grade, when it can be read. */
+  readonly classGrade: PrChoice | null;
 }) {
   const t = createTranslator(props.locale);
-  const { body, errors } = props;
-  const [selection, setSelection] = useState<StandardsSelection>(
-    props.standardsOptions === undefined
-      ? noList
-      : chooseList(props.standardsOptions.start, props.standardsOptions, props.startGrade),
-  );
-  const withCodes = useCategoriesWithCodes(selection);
-  const ccPlace = props.standardsOptions?.places.cc;
-  const ccSubject = standardSubjects.find((subject) => subject === ccPlace?.subject) ?? null;
-  const startGrade = ccPlace?.grade ?? props.startGrade;
-  const ccGrade = isGradeLevel(startGrade) ? startGrade : null;
+  const { body, errors, classGrade, standardsOptions: options } = props;
+  const [picked, setPicked] = useState(() => chooseList(options.start, options));
+  const known = options.grade ?? classGrade;
+  const selection = useMemo(() => withClassGrade(picked, known, options), [picked, known, options]);
+  const chosen = useMemo(() => chosenOf(selection), [selection]);
+  const standards = {
+    locale: props.locale,
+    options,
+    selection,
+    onSelect: setPicked,
+    withCodes: useCategoriesWithCodes(chosen),
+  };
   const [first, second] = body.weeks;
   const [hasWeek2, setHasWeek2] = useState(second !== undefined);
   const week1 = first ?? { weekStart: '' };
@@ -398,7 +260,7 @@ function WeeklyFields(props: {
   };
   return (
     <>
-      <div className="field-row">
+      <div className="field-row plan-facts">
         <Field
           id="unit"
           name="unit"
@@ -413,33 +275,29 @@ function WeeklyFields(props: {
           label={t('planner.teacherName')}
           defaultValue={body.teacherName}
         />
+        <Field
+          id="grade"
+          name="grade"
+          label={t('planner.grade')}
+          defaultValue={body.grade === 'K' ? t('drafts.grade_K') : body.grade}
+          error={errors?.grade}
+        />
       </div>
       <Checks
         legend={t('planner.subjectIntegration')}
+        chips
         name="subjectIntegration"
         values={subjectIntegrations}
         chosen={body.subjectIntegration}
         label={(subject) => t(`planner.subject_${subject}`)}
       />
       <FormAlert message={errors?.weeks} />
-      {props.standardsOptions === undefined ? null : (
-        <StandardsListChoice
-          locale={props.locale}
-          options={props.standardsOptions}
-          selection={selection}
-          startGrade={props.startGrade}
-          onChange={setSelection}
-        />
-      )}
       <WeekFields
         locale={props.locale}
         index={0}
         week={week1}
         errors={errors}
-        selection={selection}
-        withCodes={withCodes}
-        ccGrade={ccGrade}
-        ccSubject={ccSubject}
+        standards={standards}
       />
       <label className="checkbox">
         <input
@@ -458,10 +316,7 @@ function WeeklyFields(props: {
           index={1}
           week={week2}
           errors={errors}
-          selection={selection}
-          withCodes={withCodes}
-          ccGrade={ccGrade}
-          ccSubject={ccSubject}
+          standards={standards}
         />
       ) : null}
     </>
@@ -542,8 +397,8 @@ export interface PlanEditorProps {
   readonly classes: readonly Option[];
   readonly folders: readonly Option[];
   readonly savedOnLoad?: boolean;
-  /** The code lists' choices (Puerto Rico and US Common Core); without them the lists are hidden. */
-  readonly standardsOptions?: StandardsOptions;
+  /** What the standards section offers, and what the plan is about. */
+  readonly standardsOptions: StandardsOptions;
   /** The language AI wrote the plan in, when it did. */
   readonly language?: string | null;
 }
@@ -552,6 +407,7 @@ export interface PlanEditorProps {
 export function PlanEditor(props: PlanEditorProps) {
   const t = createTranslator(props.locale);
   const [state, action, pending] = useActionState(savePlanAction, initial);
+  const [classId, setClassId] = useState(props.classId ?? '');
   const errors = state.errors;
   const saved = state.saved ?? (props.savedOnLoad && !errors);
   const fieldErrors = errors !== undefined && Object.keys(errors).some((name) => name !== 'form');
@@ -593,7 +449,9 @@ export function PlanEditor(props: PlanEditorProps) {
             id="title"
             name="title"
             label={t('planner.planTitle')}
-            hint={t('planner.titleHint')}
+            {...(props.body.kind === 'conversational_english'
+              ? { hint: t('planner.titleHint') }
+              : {})}
             defaultValue={props.title}
             error={errors?.title}
           />
@@ -603,7 +461,8 @@ export function PlanEditor(props: PlanEditorProps) {
             label={t('planner.class')}
             empty={t('planner.noClass')}
             options={props.classes}
-            defaultValue={props.classId}
+            value={classId}
+            onChange={setClassId}
             error={errors?.classId}
           />
           <Select
@@ -623,11 +482,7 @@ export function PlanEditor(props: PlanEditorProps) {
             body={props.body}
             errors={errors}
             standardsOptions={props.standardsOptions}
-            startGrade={
-              props.standardsOptions?.grade ??
-              props.standardsOptions?.classGrades[props.classId ?? ''] ??
-              ''
-            }
+            classGrade={props.standardsOptions.classGrades[classId] ?? null}
           />
         ) : (
           <ConversationalFields locale={props.locale} body={props.body} errors={errors} />
@@ -802,6 +657,9 @@ export function DraftForm(props: {
   const learningSupports = props.learningSupports === true;
   const [state, action] = useActionState(requestDraftAction, initial);
   const errors = state.errors;
+  // Spanish class is planned in Spanish and English class in English, unless the teacher chooses.
+  const [chosenLanguage, setLanguage] = useState<string | null>(null);
+  const [plan, setPlan] = useState({ kind: 'weekly', subject: 'math' });
   const option = (id: string, name: string): Option => ({ id, name });
   const sent = prefill(state.values);
   return (
@@ -824,6 +682,9 @@ export function DraftForm(props: {
             option('conversational_english', t('planner.kind_conversational_english')),
           ]}
           defaultValue={sent.text('kind', 'weekly')}
+          onChange={(kind) => {
+            setPlan((before) => ({ ...before, kind }));
+          }}
         />
         <Select
           id="subject"
@@ -831,6 +692,9 @@ export function DraftForm(props: {
           label={t('drafts.subject')}
           options={planSubjects.map((s) => option(s, t(`assistant.subject_${s}`)))}
           defaultValue={sent.text('subject', 'math')}
+          onChange={(subject) => {
+            setPlan((before) => ({ ...before, subject }));
+          }}
           error={errors?.subject}
         />
         <Select
@@ -895,12 +759,24 @@ export function DraftForm(props: {
         defaultValue={sent.text('instructions')}
         error={errors?.instructions}
       />
-      <StandardsListSelect
-        locale={props.locale}
-        schoolList={props.standardsList}
-        sent={sent}
-        error={errors?.standardsList}
-      />
+      <div className="field-row">
+        <Select
+          id="language"
+          name="language"
+          label={t('assistant.language')}
+          hint={t('drafts.languageHint')}
+          options={locales.map((l) => option(l, localeInfo[l].nativeName))}
+          value={chosenLanguage ?? draftLanguage(plan, props.locale)}
+          onChange={setLanguage}
+          error={errors?.language}
+        />
+        <StandardsListSelect
+          locale={props.locale}
+          schoolList={props.standardsList}
+          sent={sent}
+          error={errors?.standardsList}
+        />
+      </div>
       {learningSupports ? (
         <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports')} />
       ) : null}

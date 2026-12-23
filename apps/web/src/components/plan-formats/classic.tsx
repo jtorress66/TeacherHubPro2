@@ -3,6 +3,7 @@ import {
   addDays,
   dokLevels,
   materialTypes,
+  plainText,
   planWeekdays,
   standardDomainOf,
   standardDomains,
@@ -21,6 +22,12 @@ import type { PlanPrintProps } from './types.ts';
 const usDate = (date: LocalDate): string => {
   const [year, month, day] = date.split('-');
   return `${month ?? ''}/${day ?? ''}/${year ?? ''}`;
+};
+
+/** An activity's name, then the teacher's notes on it: "Brainstorming: Hook (5 min)". */
+const withNotes = (name: string, notes: string | null | undefined): string => {
+  if (!notes) return name;
+  return `${name}${/[.:。：]$/u.test(name) ? ' ' : ': '}${plainText(notes)}`;
 };
 
 function Box({ checked }: { readonly checked: boolean }) {
@@ -70,13 +77,17 @@ function WeekPage(props: {
       </p>
       <div className="cp-box-text">
         <strong className="cp-label">{t('planPrint.objective')}</strong>{' '}
-        {week.objective ?? '_______________________________________________'}
+        {week.objective === null
+          ? '_______________________________________________'
+          : plainText(week.objective)}
       </div>
       <div className="cp-box-text">
         <strong className="cp-label">{t('planPrint.skills')}</strong>
         <ol className="cp-skills">
           {skills.map((skill, i) => (
-            <li key={i}>{skill === '' ? '_______________________________________' : skill}</li>
+            <li key={i}>
+              {skill === '' ? '_______________________________________' : plainText(skill)}
+            </li>
           ))}
         </ol>
       </div>
@@ -101,7 +112,7 @@ function WeekPage(props: {
             <th scope="row">{t('planPrint.dayTheme')}</th>
             {days.map((day, i) => (
               <td key={i} className="cp-theme">
-                {day?.theme}
+                {plainText(day?.theme ?? '')}
               </td>
             ))}
           </tr>
@@ -126,8 +137,8 @@ function WeekPage(props: {
                   const chosen = day?.activities.find((activity) => activity.type === type);
                   return (
                     <span key={type} className="cp-item">
-                      <Box checked={chosen !== undefined} /> {t(`planPrint.activity_${type}`)}
-                      {chosen?.notes ? ` ${chosen.notes}` : ''}
+                      <Box checked={chosen !== undefined} />{' '}
+                      {withNotes(t(`planPrint.activity_${type}`), chosen?.notes)}
                     </span>
                   );
                 })}
@@ -195,7 +206,7 @@ function StandardsColumn(props: {
       ) : null}
       <div className="cp-expectations">
         <strong className="cp-label">{t('planPrint.expectations')}</strong>
-        <p>{props.week?.expectations}</p>
+        <p>{plainText(props.week?.expectations ?? '')}</p>
       </div>
     </div>
   );
@@ -271,7 +282,9 @@ function PlanningPage(props: {
  */
 export function ClassicPlan({ locale, plan, school, cls }: PlanPrintProps) {
   if (plan.body.kind !== 'weekly') return null;
-  const grade = [cls?.grade, cls?.section].filter(Boolean).join('-');
+  const t = createTranslator(locale);
+  const own = plan.body.grade === 'K' ? t('drafts.grade_K') : plan.body.grade;
+  const grade = own ?? [cls?.grade, cls?.section].filter(Boolean).join('-');
   return (
     <article className="classic-plan" data-testid="print-plan">
       <h1 className="visually-hidden">{planName(plan, locale)}</h1>

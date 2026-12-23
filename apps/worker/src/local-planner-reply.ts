@@ -1,7 +1,7 @@
 import type { LlmRequest } from '@thp/ports';
 
 // The scripted reply the local stand-in gives the lesson planner, so local runs and E2E tests
-// draft a plan without calling Claude. It cites the first official code the prompt offers.
+// draft a plan without calling Claude. It uses Markdown, as Claude sometimes does unasked. It cites the first official code the prompt offers.
 
 /** The first official code a prompt offers, from its list of codes. */
 export const firstCode = (prompt: string): string | undefined =>
@@ -10,7 +10,7 @@ export const firstCode = (prompt: string): string | undefined =>
 const day = (theme: string, minutes: number) => ({
   theme,
   dok: [1, 2],
-  activities: [{ type: 'brainstorming', notes: `${theme} (${String(minutes)} min)` }],
+  activities: [{ type: 'brainstorming', notes: `**${theme}** (${String(minutes)} min)` }],
   materials: ['notebook'],
   notes: `**${theme}**\n\n| Step | Minutes |\n|---|---|\n| ${theme} | ${String(minutes)} |\n\nExit ticket: I learned ___`,
 });
@@ -22,7 +22,7 @@ const weekly = (prompt: string) => {
     objective: 'Students explain the topic in their own words.',
     skills: ['Vocabulary', 'Reasoning'],
     standards: code === undefined ? [] : [code],
-    expectations: 'Students show their work.',
+    expectations: '**Success criteria:**\n- I can show my work.',
     days: [
       day('Introduction', 10),
       day('Guided practice', 15),

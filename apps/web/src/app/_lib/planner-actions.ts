@@ -156,7 +156,7 @@ export async function requestDraftAction(
     topic: text(data, 'topic'),
     difficulty: text(data, 'difficulty') || 'medium',
     durationMinutes: minutes === '' ? 45 : Number(minutes),
-    language: locale,
+    language: text(data, 'language') || locale,
     instructions: text(data, 'instructions') || null,
     start: text(data, 'start'),
     classId: classId === '' ? null : (classId as ClassId),

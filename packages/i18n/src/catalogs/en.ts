@@ -2352,6 +2352,13 @@ export const en = {
     standards: 'US Common Core (CCSS)',
     standardsHint: 'One official code per line, for example CCSS.Math.Content.4.NF.A.1.',
     browseStandards: 'Browse all US Common Core codes',
+    ccAlso: 'Also add US Common Core codes (optional)',
+    grade: 'Grade',
+    pickGrade: 'Choose a grade',
+    codesHint: 'Choose codes from the list, or type them separated by commas.',
+    subjectStandards: 'Standards: {subject}',
+    categoriesAlso: 'Also add codes by category (optional)',
+    pickSubject: 'Choose a subject',
     ccSubject: 'US Common Core subject',
     ccGrade: 'US Common Core grade',
     ccChoose: 'Choose US Common Core codes',
@@ -2362,7 +2369,6 @@ export const en = {
     ccSubject_social_studies: 'Literacy in history and social studies',
     pickerSearch: 'Search codes',
     pickerNoMatch: 'No codes match your search.',
-    domainStandards: 'Standards by category',
     domainStandardsHint:
       'Your school’s, state’s or country’s codes, for example Puerto Rico, a state standard or a national curriculum, separated by commas: 7.R.6.1, 7.W.6',
     domain_listening_speaking: 'Listening/Speaking',
@@ -2380,8 +2386,7 @@ export const en = {
     list_cc: 'US Common Core (CCSS)',
     listSubject: 'Standards subject',
     listGrade: 'Standards grade',
-    listPickFirst:
-      'Choose a standards list, subject and grade above to pick codes for each category from the list.',
+    listPickFirst: 'Choose a subject and grade to see the official codes.',
     ccChooseCategory: 'US Common Core codes: {category}',
     ccNone:
       'No US Common Core codes for this category, subject and grade. Math codes are all under Other standards.',
@@ -2416,7 +2421,7 @@ export const en = {
     activityNotes: 'Notes for {activity}',
     materials: 'Materials',
     notes: 'Notes',
-    notesHint: 'You can use **bold**, lists, tables (| a | b |) and ___ for blanks.',
+    notesHint: 'Use ___ for blanks. Lines that start with - print as a list.',
     activity_brainstorming: 'Brainstorming',
     activity_building_background: 'Building background',
     activity_vocabulary: 'Vocabulary development',
@@ -2524,6 +2529,7 @@ export const en = {
     band_9_12: 'Grades 9–12',
   },
   drafts: {
+    languageHint: 'The plan and its printout use this language.',
     title: 'Draft a plan with AI',
     intro: 'The AI writes a first draft. You review and edit everything before you save it.',
     kind: 'Plan type',

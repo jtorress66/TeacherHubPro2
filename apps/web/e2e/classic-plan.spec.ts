@@ -29,6 +29,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(sm).toHaveAttribute('href', 'https://loginsma.smaprendizaje.com');
     await expect(sm).toHaveAttribute('target', '_blank');
 
+    // This school types its own codes, so no list.
+    await page.getByLabel(t('planner.standardsList')).selectOption('none');
     await page.getByLabel(t('planner.unit')).fill('Chapter four Determining Point of View');
     await page.getByLabel(t('planner.story')).fill('The Doll’s House');
     await page.getByLabel(t('planner.teacherName'), { exact: true }).fill('Mrs. Fred');
@@ -114,6 +116,8 @@ test('a refused save keeps everything the teacher typed and says what to fix', a
   await signUp(page, 'en');
   await page.goto('/en/app/plans/new?kind=weekly&start=2026-11-02');
   await page.getByLabel(t('planner.unit')).fill('Point of view');
+  await page.getByLabel(t('planner.standardsList')).selectOption('none');
+  await page.getByText(t('planner.ccAlso'), { exact: true }).click();
   await page.getByLabel(t('planner.domain_reading'), { exact: true }).fill('7.R.6.1');
   // A Puerto Rico code in the Common Core box, which takes official Common Core codes only.
   await page.getByLabel(t('planner.standards'), { exact: true }).fill('7.R.6.1');
@@ -168,27 +172,30 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await dialog.getByRole('button', { name: t('planner.prAdd') }).click();
     await expect(page.getByLabel(reading, { exact: true }).first()).toHaveValue('7.R.6.1L');
 
-    // Math has no language categories: its codes go under other standards.
+    // Math has no language categories: its one box is named after it, and the empty ones go away.
     await page.getByLabel(t('planner.listSubject')).selectOption({ label: t('standards.pr_math') });
     await page.getByLabel(t('planner.listGrade')).selectOption('5');
-    const other = t('planner.domain_other');
+    const math = t('planner.subjectStandards', { subject: t('standards.pr_math') });
+    await expect(
+      page.getByLabel(t('planner.domain_writing'), { exact: true }).first(),
+    ).toBeHidden();
     await page
-      .getByRole('button', { name: `${t('planner.prChoose')}: ${other}` })
+      .getByRole('button', { name: `${t('planner.prChoose')}: ${t('standards.pr_math')}` })
       .first()
       .click();
     const mathDialog = page.getByRole('dialog', {
-      name: t('planner.prChooseFor', { category: other }),
+      name: t('planner.prChooseFor', { category: t('standards.pr_math') }),
     });
     await mathDialog.getByRole('checkbox', { name: /^5\.N\.2\.1\b/u }).check();
     await mathDialog.getByRole('button', { name: t('planner.prAdd') }).click();
-    await expect(page.getByLabel(other, { exact: true }).first()).toHaveValue('5.N.2.1');
+    await expect(page.getByLabel(math, { exact: true }).first()).toHaveValue('5.N.2.1');
 
     await page.getByRole('button', { name: t('planner.save') }).click();
     await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/);
     await page.getByRole('link', { name: t('planner.print') }).click();
     const planning = page.getByRole('region', { name: t('planPrint.teachersPlanning') });
     await expect(planning).toContainText(`${reading} 7.R.6.1L`);
-    await expect(planning).toContainText(`${other} 5.N.2.1`);
+    await expect(planning).toContainText(`${t('planner.domain_other')} 5.N.2.1`);
   });
 
   test(`a teacher picks US Common Core codes for each category, as with Puerto Rico's (${locale})`, async ({
@@ -197,10 +204,12 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     test.setTimeout(120_000);
     await signUp(page, locale);
     await page.goto(`/${locale}/app/plans/new?kind=weekly&start=2026-11-02`);
+    // The school's list, with nothing guessed: the teacher picks the subject and grade.
+    await expect(page.getByLabel(t('planner.standardsList'))).toHaveValue('cc');
     await expect(page.getByText(t('planner.listPickFirst'))).toBeVisible();
-    await page.getByLabel(t('planner.standardsList')).selectOption('cc');
-    // English Language Arts first: it has codes in every category.
-    await expect(page.getByLabel(t('planner.listSubject'))).toHaveValue('ela');
+    await expect(page.getByLabel(t('planner.listSubject'))).toHaveValue('');
+    await expect(page.getByLabel(t('planner.listGrade'))).toHaveValue('');
+    await page.getByText(t('planner.categoriesAlso'), { exact: true }).click();
     await page
       .getByLabel(t('planner.listSubject'))
       .selectOption({ label: t('planner.ccSubject_ela') });
@@ -277,10 +286,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     // Math, grade 4: search narrows the list; ticked codes are added one per line, and a code
     // already in the box stays ticked.
     await page
-      .getByLabel(t('planner.ccSubject'))
-      .first()
+      .getByLabel(t('planner.listSubject'))
       .selectOption({ label: t('planner.ccSubject_math') });
-    await page.getByLabel(t('planner.ccGrade')).first().selectOption('4');
+    await page.getByLabel(t('planner.listGrade')).selectOption('4');
     await page
       .getByRole('button', { name: t('planner.ccChoose') })
       .first()

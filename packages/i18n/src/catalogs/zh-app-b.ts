@@ -43,6 +43,7 @@ export const zhAppB = {
     band_9_12: '9–12 年级',
   },
   drafts: {
+    languageHint: '教案及其打印版均使用此语言。',
     title: '用 AI 起草计划',
     intro: 'AI 会写出初稿。保存前，您可以审阅并修改所有内容。',
     kind: '计划类型',

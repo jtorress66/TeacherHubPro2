@@ -44,6 +44,7 @@ export const itAppB = {
     band_9_12: 'Dalla 9ª alla 12ª',
   },
   drafts: {
+    languageHint: 'Il piano e la sua stampa usano questa lingua.',
     title: "Bozza di un piano con l'IA",
     intro: "L'IA scrive una prima bozza. Lei rivede e modifica tutto prima di salvarla.",
     kind: 'Tipo di piano',

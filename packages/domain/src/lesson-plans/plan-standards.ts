@@ -77,12 +77,13 @@ const strands: readonly [RegExp, StandardDomain][] = [
 export const standardDomainOf = (code: string): StandardDomain | null =>
   strands.find(([pattern]) => pattern.test(code))?.[1] ?? null;
 
-/** A plan body as saved; plans saved before categories existed get empty ones. */
+/** A plan body as saved; plans saved before categories or the grade existed get empty ones. */
 export function planBodyFromJson(json: unknown): PlanBody {
   const body = json as PlanBody;
   if (body.kind !== 'weekly') return body;
   return {
     ...body,
+    grade: (body as Partial<typeof body>).grade ?? null,
     weeks: body.weeks.map((week) => ({
       ...week,
       domainStandards: {

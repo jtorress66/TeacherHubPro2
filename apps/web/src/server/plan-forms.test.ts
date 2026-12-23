@@ -18,6 +18,7 @@ describe('parsePlanForm', () => {
         ['classId', 'class-1'],
         ['folderId', ''],
         ['unit', 'Fracciones'],
+        ['grade', '4'],
         ['subjectIntegration', 'science'],
         ['subjectIntegration', 'art'],
         ['w0.weekStart', '2026-09-07'],
@@ -49,6 +50,7 @@ describe('parsePlanForm', () => {
     expect(parsed.body).toMatchObject({
       kind: 'weekly',
       unit: 'Fracciones',
+      grade: '4',
       story: null,
       subjectIntegration: ['science', 'art'],
     });

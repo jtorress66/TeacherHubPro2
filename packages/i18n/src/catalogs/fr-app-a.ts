@@ -2353,6 +2353,13 @@ export const frAppA = {
     standards: 'US Common Core (CCSS)',
     standardsHint: 'Un code officiel par ligne, par exemple CCSS.Math.Content.4.NF.A.1.',
     browseStandards: 'Parcourir tous les codes US Common Core',
+    ccAlso: 'Ajouter aussi des codes US Common Core (facultatif)',
+    grade: 'Niveau',
+    pickGrade: 'Choisissez un niveau',
+    codesHint: 'Choisissez des codes dans la liste ou saisissez-les, séparés par des virgules.',
+    subjectStandards: 'Standards : {subject}',
+    categoriesAlso: 'Ajouter aussi des codes par catégorie (facultatif)',
+    pickSubject: 'Choisissez une matière',
     ccSubject: 'Matière US Common Core',
     ccGrade: 'Niveau US Common Core',
     ccChoose: 'Choisir des codes US Common Core',
@@ -2363,7 +2370,6 @@ export const frAppA = {
     ccSubject_social_studies: 'Littératie en histoire et sciences sociales',
     pickerSearch: 'Rechercher des codes',
     pickerNoMatch: 'Aucun code ne correspond à votre recherche.',
-    domainStandards: 'Standards par catégorie',
     domainStandardsHint:
       'Les codes de votre école, de votre État ou de votre pays, par exemple Porto Rico, un standard d’État ou un programme national, séparés par des virgules : 7.R.6.1, 7.W.6',
     domain_listening_speaking: 'Écoute/Expression orale',
@@ -2381,8 +2387,7 @@ export const frAppA = {
     list_cc: 'US Common Core (CCSS)',
     listSubject: 'Matière des standards',
     listGrade: 'Niveau des standards',
-    listPickFirst:
-      'Choisissez ci-dessus une liste de standards, une matière et un niveau pour sélectionner les codes de chaque catégorie.',
+    listPickFirst: 'Choisissez une matière et un niveau pour voir les codes officiels.',
     ccChooseCategory: 'Codes US Common Core : {category}',
     ccNone:
       'Aucun code US Common Core pour cette catégorie, cette matière et ce niveau. Tous les codes de mathématiques sont dans Autres standards.',
@@ -2417,8 +2422,7 @@ export const frAppA = {
     activityNotes: 'Notes pour {activity}',
     materials: 'Matériel',
     notes: 'Notes',
-    notesHint:
-      'Vous pouvez utiliser du **gras**, des listes, des tableaux (| a | b |) et ___ pour les blancs.',
+    notesHint: 'Utilisez ___ pour les blancs. Les lignes qui commencent par - s’impriment en liste.',
     activity_brainstorming: 'Remue-méninges',
     activity_building_background: 'Construction des connaissances préalables',
     activity_vocabulary: 'Développement du vocabulaire',

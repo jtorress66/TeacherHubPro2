@@ -13,7 +13,8 @@ export interface PickableCode {
 /** Letters without accents, in lower case, so "fraccion" finds "fracción". */
 const folded = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-const typedCodes = (box: HTMLInputElement | HTMLTextAreaElement | null): string[] =>
+/** The codes in a box, split by commas or new lines. */
+export const typedCodes = (box: HTMLInputElement | HTMLTextAreaElement | null): string[] =>
   (box?.value ?? '')
     .split(/[\n,]+/u)
     .map((code) => code.trim())
@@ -72,6 +73,8 @@ export function CodesPicker(props: {
       const kept = typedCodes(input).filter((code) => !listed.has(code));
       const chosen = codes.map((code) => code.code).filter((code) => ticked.has(code));
       input.value = [...kept, ...chosen].join(props.separator);
+      // Tells the box's own listeners, which only hear typing.
+      input.dispatchEvent(new Event('input', { bubbles: true }));
     }
     dialog.current?.close();
   };

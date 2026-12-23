@@ -1,15 +1,24 @@
 import {
+  describeStandard,
   focusOnCodes,
+  focusOnRequest,
   gradeLevels,
+  isGradeLevel,
   prChoicesFor,
+  prDomainOf,
+  prStandardsFor,
   prSubjects,
+  standardDomainOf,
+  standardDomains,
   standardsFor,
   standardSubjects,
+  type DraftRequest,
   type GradeLevel,
   type ListPlace,
   type PlanBodyInput,
   type PrChoice,
   type PrSubject,
+  type StandardDomain,
   type StandardsFocus,
   type StandardsListId,
   type StandardSubject,
@@ -21,22 +30,29 @@ export interface StandardsOptions {
   readonly pr: Readonly<Record<PrSubject, readonly PrChoice[]>>;
   /** The grades each US Common Core subject has codes for. */
   readonly cc: Readonly<Record<StandardSubject, readonly GradeLevel[]>>;
-  /** The grade a class's plans start the code list on, when the class's grade can be read. */
+  /** The plan categories each subject has codes in. */
+  readonly domains: {
+    readonly pr: Readonly<Record<PrSubject, readonly StandardDomain[]>>;
+    readonly cc: Readonly<Record<StandardSubject, readonly StandardDomain[]>>;
+  };
+  /** Each class's grade, when it can be read. */
   readonly classGrades: Readonly<Record<string, PrChoice>>;
-  /** The list the "Choose codes" buttons start on; Common Core has its own picker, so none. */
-  readonly start: 'none' | 'pr';
+  /** The list the editor opens on: the plan's, or the school's. */
+  readonly start: 'pr' | 'cc';
   /** The subject and grade the plan is about, in each list that has codes for them. */
   readonly places: { readonly pr?: ListPlace; readonly cc?: ListPlace };
-  /** The grade the teacher asked the AI for. */
+  /** The grade the plan is for, when it says. */
   readonly grade: GradeLevel | null;
+  /** The official description of each official code the plan holds. */
+  readonly described: Readonly<Record<string, string>>;
 }
 
 /** "7", "7th", "Grado 7" or "Kínder" as a grade level. */
-function gradeOf(text: string | null): PrChoice | null {
+function gradeOf(text: string | null): GradeLevel | null {
   if (text === null) return null;
-  if (/^k/iu.test(text.trim())) return 'K';
-  const number = /\d{1,2}/u.exec(text)?.[0];
-  return (gradeLevels as readonly string[]).includes(number ?? '') ? (number as PrChoice) : null;
+  if (/^(?:k|幼)/iu.test(text.trim())) return 'K';
+  const number = /\d{1,2}/u.exec(text)?.[0] ?? '';
+  return isGradeLevel(number) ? number : null;
 }
 
 /** The grades a US Common Core subject has its own codes for (not only the Math Practices). */
@@ -46,44 +62,83 @@ function ccGradesFor(subject: StandardSubject): GradeLevel[] {
   );
 }
 
-/** What a plan is about, from the official codes it holds; the class's grade settles a tie. */
-export function focusOfPlan(
-  body: PlanBodyInput,
-  cls: { readonly grade: string | null } | undefined,
-): StandardsFocus {
+const inOrder = (domains: ReadonlySet<StandardDomain>) =>
+  standardDomains.filter((domain) => domains.has(domain));
+
+const recordOf = <K extends string, V>(keys: readonly K[], value: (key: K) => V) =>
+  Object.fromEntries(keys.map((key) => [key, value(key)])) as Record<K, V>;
+
+// The lists never change while the app runs.
+const lists: Pick<StandardsOptions, 'pr' | 'cc' | 'domains'> = {
+  pr: recordOf(prSubjects, prChoicesFor),
+  cc: recordOf(standardSubjects, ccGradesFor),
+  domains: {
+    pr: recordOf(prSubjects, (subject) =>
+      inOrder(
+        new Set(prChoicesFor(subject).flatMap((c) => prStandardsFor(subject, c).map(prDomainOf))),
+      ),
+    ),
+    cc: recordOf(standardSubjects, (subject) =>
+      inOrder(
+        new Set(
+          gradeLevels.flatMap((grade) =>
+            standardsFor(subject, grade).map((s) => standardDomainOf(s.code) ?? 'other'),
+          ),
+        ),
+      ),
+    ),
+  },
+};
+
+/** The official description of each code that has one. */
+export function describeCodes(codes: readonly string[]): Record<string, string> {
+  const described: Record<string, string> = {};
+  for (const code of codes) {
+    const { description } = describeStandard(code);
+    if (description !== null) described[code] = description;
+  }
+  return described;
+}
+
+function codesIn(body: PlanBodyInput): string[] {
   const weeks = body.kind === 'weekly' ? body.weeks : [];
-  const codes = weeks.flatMap((week) => [
+  return weeks.flatMap((week) => [
     ...(week.standards ?? []),
     ...Object.values(week.domainStandards ?? {}).flat(),
   ]);
-  return focusOnCodes(codes, gradeOf(cls?.grade ?? null));
 }
 
-export function standardsOptionsFor(
-  classes: readonly { readonly id: string; readonly grade: string | null }[],
-  schoolList: StandardsListId,
-  focus: StandardsFocus,
-): StandardsOptions {
-  const pr = Object.fromEntries(
-    prSubjects.map((subject) => [subject, prChoicesFor(subject)]),
-  ) as Record<PrSubject, readonly PrChoice[]>;
-  const cc = {} as Record<StandardSubject, readonly GradeLevel[]>;
-  for (const subject of standardSubjects) cc[subject] = ccGradesFor(subject);
+/** What a plan is about, from its grade and codes; the class's grade settles a tie. */
+function focusOfPlan(body: PlanBodyInput, classGrade: string | null): StandardsFocus {
+  const grade = body.kind === 'weekly' ? gradeOf(body.grade ?? null) : null;
+  return { ...focusOnCodes(codesIn(body), grade ?? gradeOf(classGrade)), grade };
+}
+
+/** The editor's lists, opened on what the teacher asked the AI for or on what the plan holds. */
+export function standardsOptionsFor(input: {
+  readonly classes: readonly { readonly id: string; readonly grade: string | null }[];
+  readonly schoolList: StandardsListId;
+  readonly body: PlanBodyInput;
+  readonly classId?: string | null;
+  readonly asked?: Pick<DraftRequest, 'standardsList' | 'subject' | 'grade'> | undefined;
+}): StandardsOptions {
+  const cls = input.classes.find(({ id }) => id === input.classId);
+  const focus =
+    input.asked === undefined
+      ? focusOfPlan(input.body, cls?.grade ?? null)
+      : focusOnRequest(input.asked);
+  const { puerto_rico: pr, common_core: cc } = focus.places;
   const classGrades: Record<string, PrChoice> = {};
-  for (const cls of classes) {
-    const grade = gradeOf(cls.grade);
-    if (grade !== null) classGrades[cls.id] = grade;
+  for (const { id, grade } of input.classes) {
+    const read = gradeOf(grade);
+    if (read !== null) classGrades[id] = read;
   }
-  const { puerto_rico: prPlace, common_core: ccPlace } = focus.places;
   return {
-    pr,
-    cc,
+    ...lists,
     classGrades,
-    start: (focus.list ?? schoolList) === 'puerto_rico' ? 'pr' : 'none',
-    places: {
-      ...(prPlace === undefined ? {} : { pr: prPlace }),
-      ...(ccPlace === undefined ? {} : { cc: ccPlace }),
-    },
+    start: (focus.list ?? input.schoolList) === 'puerto_rico' ? 'pr' : 'cc',
+    places: { ...(pr === undefined ? {} : { pr }), ...(cc === undefined ? {} : { cc }) },
     grade: focus.grade,
+    described: describeCodes(codesIn(input.body)),
   };
 }

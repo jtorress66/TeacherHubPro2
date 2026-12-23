@@ -242,10 +242,72 @@ describe('AI draft requests', () => {
 
     expect(drafted.title).toBeNull();
     const plan = valueOf(createLessonPlan({ id: 'plan-1' as LessonPlanId, ...owner, ...drafted }));
+    expect(plan.body).toMatchObject({ grade: null });
     expect(plan.body.kind === 'weekly' && plan.body.weeks[0]).toMatchObject({
       weekStart: '2026-09-07',
       objective: 'Compare fractions',
       standards: ['CCSS.Math.Content.4.NF.A.1'],
+    });
+  });
+
+  it('names a weekly plan after the topic asked for, and keeps its grade', () => {
+    const draft = {
+      kind: 'weekly',
+      unit: null,
+      objective: 'Tell a story',
+      skills: [],
+      standards: [],
+      expectations: null,
+      days: [{}, {}, {}, {}, {}],
+    } as const;
+    const drafted = draftedPlan(draft, '2026-09-07' as LocalDate, {
+      topic: 'Los cuentos',
+      grade: '3',
+      teacherName: 'Ana Vega',
+    });
+    expect(drafted).toMatchObject({
+      title: 'Los cuentos',
+      body: { grade: '3', teacherName: 'Ana Vega' },
+    });
+  });
+
+  it('fills the plan’s boxes with plain text, without the AI’s formatting marks', () => {
+    const { body } = draftedPlan(
+      {
+        kind: 'weekly',
+        unit: '**Los cuentos**',
+        objective: 'By Friday:\n* **Retell** a story',
+        skills: ['*Retell*'],
+        standards: [],
+        expectations: '**Success criteria:**\n- I can name the *personajes*.',
+        days: [
+          {
+            theme: '**Hook**',
+            activities: [{ type: 'vocabulary', notes: '**el cuento**' }],
+            notes: '| Step | Minutes |\n|---|---|\n| Hook | 10 |',
+          },
+          {},
+          {},
+          {},
+          {},
+        ],
+      },
+      '2026-09-07' as LocalDate,
+    );
+    expect(body).toMatchObject({
+      unit: 'Los cuentos',
+      weeks: [
+        {
+          objective: 'By Friday:\n- Retell a story',
+          skills: ['Retell'],
+          expectations: 'Success criteria:\n- I can name the personajes.',
+        },
+      ],
+    });
+    expect(body.kind === 'weekly' && body.weeks[0]?.days?.[0]).toEqual({
+      theme: 'Hook',
+      activities: [{ type: 'vocabulary', notes: 'el cuento' }],
+      notes: 'Step · Minutes\nHook · 10',
     });
   });
 

@@ -191,6 +191,8 @@ describe('AI drafts', () => {
     expect((await drafted(actor)).ok).toBe(true);
     // What the teacher asked for, so the editor opens on it.
     expect(valueOf(await drafted(actor))).toMatchObject({
+      title: 'Fractions',
+      body: { grade: '4', teacherName: actor.name },
       classId: null,
       asked: { standardsList: 'common_core', subject: 'math', grade: '4' },
     });

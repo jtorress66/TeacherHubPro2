@@ -170,6 +170,20 @@ describe('planStandardCodes', () => {
   });
 });
 
+describe('planBodyFromJson', () => {
+  it('reads a plan saved before categories and the grade existed', () => {
+    const saved = {
+      kind: 'weekly',
+      unit: null,
+      weeks: [{ weekStart: '2026-11-02', standards: [] }],
+    };
+    expect(planBodyFromJson(saved)).toMatchObject({
+      grade: null,
+      weeks: [{ domainStandards: { reading: [] } }],
+    });
+  });
+});
+
 describe('plan formats', () => {
   it('prints in the classic two-week format unless the school picks another', () => {
     expect(planFormats).toEqual(['classic', 'simple']);

@@ -44,6 +44,7 @@ export const frAppB = {
     band_9_12: '9e à 12e année',
   },
   drafts: {
+    languageHint: 'Le plan et sa version imprimée utilisent cette langue.',
     title: "Rédiger un plan avec l'IA",
     intro:
       "L'IA rédige un premier brouillon. Vous relisez et modifiez tout avant de l'enregistrer.",

@@ -44,6 +44,7 @@ export const deAppB = {
     band_9_12: 'Klassen 9–12',
   },
   drafts: {
+    languageHint: 'Der Plan und sein Ausdruck verwenden diese Sprache.',
     title: 'Plan mit KI entwerfen',
     intro:
       'Die KI schreibt einen ersten Entwurf. Sie prüfen und bearbeiten alles, bevor Sie speichern.',

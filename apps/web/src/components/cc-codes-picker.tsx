@@ -23,69 +23,88 @@ function codesFor(subject: StandardSubject, grade: GradeLevel): Promise<readonly
 }
 
 /**
- * "Choose US Common Core codes" for a week: pick a subject (Math, English Language Arts, or
- * literacy in science or in history) and a grade, then tick codes to add, one per line, to the
- * week's US Common Core box.
+ * "Choose US Common Core codes" for a week: ticked codes are added, one per line, to the week's US
+ * Common Core box. The subject (Math, English Language Arts, or literacy in science or in history)
+ * and grade come from the plan's own choice, or are asked for here; none is ever guessed.
  */
 export function CcCodesPicker(props: {
   readonly locale: Locale;
   /** The week's US Common Core box. */
   readonly inputId: string;
-  /** The class's grade, when it can be read. */
+  /** The plan's choice on its Common Core list; null when the plan uses another list. */
+  readonly chosen: {
+    readonly subject: StandardSubject | null;
+    readonly grade: GradeLevel | null;
+  } | null;
+  /** What the plan is about, when Common Core has it. */
+  readonly startSubject: string | null;
   readonly startGrade: GradeLevel | null;
-  /** The subject the plan is about, when it is known. */
-  readonly startSubject: StandardSubject | null;
 }) {
   const t = createTranslator(props.locale);
   const id = useId();
-  const [subject, setSubject] = useState<StandardSubject>(props.startSubject ?? 'math');
-  const [grade, setGrade] = useState<GradeLevel>(props.startGrade ?? 'K');
-  const subjectName = t(`planner.ccSubject_${subject}`);
-  const gradeName = grade === 'K' ? t('drafts.grade_K') : grade;
+  const [ownSubject, setSubject] = useState<StandardSubject | null>(
+    standardSubjects.find((subject) => subject === props.startSubject) ?? null,
+  );
+  const [ownGrade, setGrade] = useState<GradeLevel | null>(null);
+  const { subject, grade } = props.chosen ?? {
+    subject: ownSubject,
+    grade: ownGrade ?? props.startGrade,
+  };
   return (
     <div className="pr-category cc-picker">
-      <div className="field">
-        <label htmlFor={`${id}-subject`}>{t('planner.ccSubject')}</label>
-        <select
-          id={`${id}-subject`}
-          value={subject}
-          onChange={(event) => {
-            setSubject(event.target.value as StandardSubject);
-          }}
-        >
-          {standardSubjects.map((option) => (
-            <option key={option} value={option}>
-              {t(`planner.ccSubject_${option}`)}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="field">
-        <label htmlFor={`${id}-grade`}>{t('planner.ccGrade')}</label>
-        <select
-          id={`${id}-grade`}
-          value={grade}
-          onChange={(event) => {
-            setGrade(event.target.value as GradeLevel);
-          }}
-        >
-          {gradeLevels.map((option) => (
-            <option key={option} value={option}>
-              {option === 'K' ? t('drafts.grade_K') : option}
-            </option>
-          ))}
-        </select>
-      </div>
-      <CodesPicker
-        locale={props.locale}
-        button={t('planner.ccChoose')}
-        buttonLabel={t('planner.ccChoose')}
-        title={t('planner.ccChooseFor', { subject: subjectName, grade: gradeName })}
-        inputId={props.inputId}
-        empty={t('planner.ccNoneSubject')}
-        separator={'\n'}
-        load={() => codesFor(subject, grade)}
-      />
+      {props.chosen === null ? (
+        <>
+          <div className="field">
+            <label htmlFor={`${id}-subject`}>{t('planner.ccSubject')}</label>
+            <select
+              id={`${id}-subject`}
+              value={subject ?? ''}
+              onChange={(event) => {
+                setSubject(event.target.value as StandardSubject);
+              }}
+            >
+              {subject === null ? <option value="">{t('planner.pickSubject')}</option> : null}
+              {standardSubjects.map((option) => (
+                <option key={option} value={option}>
+                  {t(`planner.ccSubject_${option}`)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor={`${id}-grade`}>{t('planner.ccGrade')}</label>
+            <select
+              id={`${id}-grade`}
+              value={grade ?? ''}
+              onChange={(event) => {
+                setGrade(event.target.value as GradeLevel);
+              }}
+            >
+              {grade === null ? <option value="">{t('planner.pickGrade')}</option> : null}
+              {gradeLevels.map((option) => (
+                <option key={option} value={option}>
+                  {option === 'K' ? t('drafts.grade_K') : option}
+                </option>
+              ))}
+            </select>
+          </div>
+        </>
+      ) : null}
+      {subject === null || grade === null ? null : (
+        <CodesPicker
+          locale={props.locale}
+          button={t('planner.ccChoose')}
+          buttonLabel={t('planner.ccChoose')}
+          title={t('planner.ccChooseFor', {
+            subject: t(`planner.ccSubject_${subject}`),
+            grade: grade === 'K' ? t('drafts.grade_K') : grade,
+          })}
+          inputId={props.inputId}
+          empty={t('planner.ccNoneSubject')}
+          separator={'\n'}
+          load={() => codesFor(subject, grade)}
+        />
+      )}
     </div>
   );
 }
