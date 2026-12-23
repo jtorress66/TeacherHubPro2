@@ -21,6 +21,7 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     await page
       .getByLabel(t('planner.standards'), { exact: true })
       .fill('CCSS.Math.Content.4.NF.A.1');
+    await page.getByText(t('planner.categoriesAlso'), { exact: true }).click();
     await page.getByLabel(t('planner.domain_other'), { exact: true }).first().fill('4.N.1.1');
     await page.getByRole('button', { name: t('planner.save') }).click();
     await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/);

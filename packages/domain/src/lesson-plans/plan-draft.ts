@@ -2,6 +2,7 @@ import { parseMaterialSupports, type MaterialSupportArea } from '../students/mat
 import type { ClassId } from '../shared/ids.ts';
 import { isLanguage, type Language } from '../shared/language.ts';
 import { parseLocalDate, type LocalDate } from '../shared/local-date.ts';
+import { plainText } from '../shared/plain-text.ts';
 import { ok, type Result } from '../shared/result.ts';
 import {
   invalid,
@@ -157,35 +158,71 @@ export interface DraftedPlan {
   readonly body: PlanBodyInput;
 }
 
+/** What is known when AI drafts a weekly plan, so its title, grade and teacher are filled in. */
+export interface AskedPlan {
+  readonly topic?: string;
+  readonly grade?: GradeLevel;
+  readonly teacherName?: string;
+}
+
+const plain = (text: string | null | undefined): string | null =>
+  text === null || text === undefined ? null : plainText(text);
+
+/** The AI's words without formatting marks: the plan's boxes and printout show plain text. */
+const plainDay = (day: PlanDayInput): PlanDayInput => ({
+  ...day,
+  theme: plain(day.theme),
+  notes: plain(day.notes),
+  activities: (day.activities ?? []).map(({ type, notes }) => ({ type, notes: plain(notes) })),
+});
+
 const fromDraft: {
   readonly [K in LessonPlanKind]: (
     draft: Extract<LessonPlanDraft, { kind: K }>,
     start: LocalDate,
+    asked: AskedPlan,
   ) => DraftedPlan;
 } = {
-  weekly: (draft, start) => ({
-    title: null,
+  weekly: (draft, start, asked) => ({
+    title: asked.topic ?? null,
     body: {
       kind: 'weekly',
-      unit: draft.unit,
+      unit: plain(draft.unit),
+      teacherName: asked.teacherName ?? null,
+      grade: asked.grade ?? null,
       weeks: [
         {
           weekStart: start,
-          objective: draft.objective,
-          skills: draft.skills,
+          objective: plainText(draft.objective),
+          skills: draft.skills.map(plainText),
           ...placeCodes(draft.standards),
-          expectations: draft.expectations,
-          days: draft.days,
+          expectations: plain(draft.expectations),
+          days: draft.days.map(plainDay),
         },
       ],
     },
   }),
-  conversational_english: ({ title, kind, ...sections }, start) => ({
-    title,
-    body: { kind, lessonDate: start, ...sections },
+  conversational_english: (draft, start) => ({
+    title: plainText(draft.title),
+    body: {
+      kind: draft.kind,
+      lessonDate: start,
+      topic: plain(draft.topic),
+      learningObjectives: plain(draft.learningObjectives),
+      materials: plain(draft.materials),
+      hook: plain(draft.hook),
+      learningGoal: plain(draft.learningGoal),
+      closure: plain(draft.closure),
+      notes: plain(draft.notes),
+    },
   }),
 };
 
+type FromDraft = (draft: LessonPlanDraft, start: LocalDate, asked: AskedPlan) => DraftedPlan;
+
 /** A new plan's content from an AI draft; the teacher edits and saves it. */
-export const draftedPlan = (draft: LessonPlanDraft, start: LocalDate): DraftedPlan =>
-  (fromDraft[draft.kind] as (d: LessonPlanDraft, s: LocalDate) => DraftedPlan)(draft, start);
+export const draftedPlan = (
+  draft: LessonPlanDraft,
+  start: LocalDate,
+  asked: AskedPlan = {},
+): DraftedPlan => (fromDraft[draft.kind] as FromDraft)(draft, start, asked);

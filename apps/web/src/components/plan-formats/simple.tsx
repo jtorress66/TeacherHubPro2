@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import {
   addDays,
+  describeStandard,
   findStandard,
+  plainText,
   planWeekdays,
   type ConversationalBody,
   type PlanWeek,
@@ -23,6 +25,20 @@ function Facts({ items }: { readonly items: readonly [string, string | null | un
         </div>
       ))}
     </dl>
+  );
+}
+
+/** What each official code says; the teacher's own codes print as typed. */
+function CodeNotes({ codes }: { readonly codes: readonly string[] }) {
+  const official = codes.map(describeStandard).filter(({ description }) => description !== null);
+  return official.length === 0 ? null : (
+    <ul>
+      {official.map(({ code, description }) => (
+        <li key={code}>
+          {code}: {description}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -50,7 +66,7 @@ function WeekView({
           {week.days[i]?.activities.map((activity) => (
             <li key={activity.type}>
               {t(`planner.activity_${activity.type}`)}
-              {activity.notes ? `: ${activity.notes}` : ''}
+              {activity.notes ? `: ${plainText(activity.notes)}` : ''}
             </li>
           ))}
         </ul>
@@ -100,6 +116,7 @@ function WeekView({
             {typed.map(([domain, codes]) => (
               <li key={domain}>
                 <strong>{t(`planner.domain_${domain as 'reading'}`)}:</strong> {codes.join(', ')}
+                <CodeNotes codes={codes} />
               </li>
             ))}
           </ul>
@@ -146,6 +163,7 @@ function WeeklyView({ locale, body }: { readonly locale: Locale; readonly body: 
           [t('planner.unit'), body.unit],
           [t('planner.story'), body.story],
           [t('planner.teacherName'), body.teacherName],
+          [t('planner.grade'), body.grade === 'K' ? t('drafts.grade_K') : body.grade],
           [
             t('planner.subjectIntegration'),
             body.subjectIntegration.map((s) => t(`planner.subject_${s}`)).join(', '),

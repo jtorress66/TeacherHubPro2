@@ -5,15 +5,21 @@ import {
   chooseGrade,
   chooseList,
   chooseSubject,
+  chosenOf,
+  domainsOf,
+  gradesOf,
   noList,
+  subjectsOf,
+  withClassGrade,
 } from './standards-selection.ts';
 
+const language = ['listening_speaking', 'reading', 'writing'] as const;
 const options: StandardsOptions = {
   pr: {
-    english: ['K', '1', '7'],
+    english: ['K', '1', '7', '10'],
     spanish: ['K', '7'],
     math: ['K', '5'],
-    science: ['K', '7', 'intermediate'],
+    science: ['K', '6', 'intermediate', 'high'],
     social_studies: ['K', '7'],
   },
   cc: {
@@ -22,49 +28,70 @@ const options: StandardsOptions = {
     science: ['6', '7'],
     social_studies: ['6', '7'],
   },
+  domains: {
+    pr: {
+      english: language,
+      spanish: language,
+      math: ['other'],
+      science: ['other'],
+      social_studies: ['other'],
+    },
+    cc: { math: ['other'], ela: language, science: ['reading'], social_studies: ['reading'] },
+  },
   classGrades: {},
-  start: 'none',
+  start: 'cc',
   places: {},
   grade: null,
+  described: {},
 };
 
 describe('the plan editor’s standards list choice', () => {
-  it('starts with no list, so no "Choose codes" buttons show', () => {
-    expect(noList).toEqual({ list: 'none' });
+  it('never guesses a subject or grade: the teacher picks what is not known', () => {
+    for (const list of ['pr', 'cc'] as const) {
+      expect(chooseList(list, options)).toEqual({ list, subject: null, grade: null });
+      expect(chosenOf(chooseList(list, options))).toBeNull();
+    }
+    expect(chooseList('none', options)).toEqual(noList);
+    expect(chosenOf(noList)).toBeNull();
   });
 
-  it('opens the US Common Core list on the class’s grade when it has codes for it', () => {
-    // English Language Arts first: it has codes in every category, Math only in "other".
-    expect(chooseList('cc', options, '7')).toEqual({ list: 'cc', subject: 'ela', grade: '7' });
-    expect(chooseList('cc', options, 'intermediate')).toEqual({
-      list: 'cc',
-      subject: 'ela',
-      grade: 'K',
+  it('opens each list on the subject and grade the plan is about', () => {
+    const about: StandardsOptions = {
+      ...options,
+      places: { pr: { subject: 'spanish', grade: '7' }, cc: { subject: 'math', grade: '1' } },
+    };
+    expect(chooseList('pr', about)).toEqual({ list: 'pr', subject: 'spanish', grade: '7' });
+    expect(chooseList('cc', about)).toEqual({ list: 'cc', subject: 'math', grade: '1' });
+    expect(chosenOf(chooseList('pr', about))).toEqual({
+      list: 'pr',
+      subject: 'spanish',
+      grade: '7',
     });
   });
 
-  it('opens the Puerto Rico list on the class’s grade, or the subject’s first grade', () => {
-    expect(chooseList('pr', options, '7')).toEqual({ list: 'pr', subject: 'english', grade: '7' });
-    expect(chooseList('pr', options, '')).toEqual({ list: 'pr', subject: 'english', grade: 'K' });
-    expect(chooseList('none', options, '7')).toEqual(noList);
+  it('takes the class’s grade until the teacher or the plan says which', () => {
+    const empty = chooseList('pr', options);
+    expect(withClassGrade(empty, '7', options)).toMatchObject({ subject: null, grade: '7' });
+    expect(withClassGrade(empty, null, options)).toBe(empty);
+    const chosen = { list: 'pr', subject: 'english', grade: '1' } as const;
+    expect(withClassGrade(chosen, '7', options)).toBe(chosen);
+    expect(withClassGrade(noList, '7', options)).toBe(noList);
+    const math = { list: 'pr', subject: 'math', grade: null } as const;
+    expect(withClassGrade(math, '7', options)).toBe(math);
   });
 
-  it('opens each list on the subject and grade the plan is about, before the class’s grade', () => {
-    const about: StandardsOptions = {
-      ...options,
-      places: { pr: { subject: 'spanish', grade: '7' }, cc: { subject: 'math', grade: '7' } },
-    };
-    expect(chooseList('pr', about, '1')).toEqual({ list: 'pr', subject: 'spanish', grade: '7' });
-    expect(chooseList('cc', about, '1')).toEqual({ list: 'cc', subject: 'math', grade: '7' });
-  });
-
-  it('keeps the grade when the new subject has it, and otherwise moves to the subject’s first grade', () => {
+  it('keeps the grade when the new subject has it, and otherwise asks for one', () => {
     const ela7 = chooseSubject({ list: 'cc', subject: 'ela', grade: '7' }, 'science', options);
     expect(ela7).toEqual({ list: 'cc', subject: 'science', grade: '7' });
     const ela1 = chooseSubject({ list: 'cc', subject: 'ela', grade: '1' }, 'science', options);
-    expect(ela1).toEqual({ list: 'cc', subject: 'science', grade: '6' });
-    const pr = chooseSubject({ list: 'pr', subject: 'english', grade: '1' }, 'math', options);
-    expect(pr).toEqual({ list: 'pr', subject: 'math', grade: 'K' });
+    expect(ela1).toEqual({ list: 'cc', subject: 'science', grade: null });
+  });
+
+  it('moves a middle or high school grade to its school level where the list goes by level', () => {
+    const science = (grade: '7' | '10') =>
+      chooseSubject({ list: 'pr', subject: 'english', grade }, 'science', options);
+    expect(science('7')).toEqual({ list: 'pr', subject: 'science', grade: 'intermediate' });
+    expect(science('10')).toEqual({ list: 'pr', subject: 'science', grade: 'high' });
   });
 
   it('ignores a subject or grade that is not in the chosen list', () => {
@@ -73,6 +100,23 @@ describe('the plan editor’s standards list choice', () => {
     expect(chooseGrade(cc, 'intermediate', options)).toBe(cc);
     expect(chooseGrade(cc, '7', options)).toEqual({ list: 'cc', subject: 'math', grade: '7' });
     expect(chooseSubject(noList, 'math', options)).toBe(noList);
+    expect(chooseGrade(noList, '1', options)).toBe(noList);
+  });
+
+  it('offers the list’s subjects, and only the grades the subject has codes for', () => {
+    const empty = chooseList('pr', options);
+    expect(subjectsOf(empty, options)).toEqual(Object.keys(options.pr));
+    expect(subjectsOf(noList, options)).toEqual([]);
+    expect(gradesOf(empty, options)).toEqual(['K', '1', '7', '10', '5', '6']);
+    expect(gradesOf({ list: 'pr', subject: 'math', grade: null }, options)).toEqual(['K', '5']);
+    expect(gradesOf(noList, options)).toEqual([]);
+  });
+
+  it('knows which plan categories a subject uses', () => {
+    expect(domainsOf({ list: 'pr', subject: 'math', grade: '5' }, options)).toEqual(['other']);
+    expect(domainsOf({ list: 'cc', subject: 'ela', grade: '1' }, options)).toEqual(language);
+    expect(domainsOf(chooseList('pr', options), options)).toBeNull();
+    expect(domainsOf(noList, options)).toBeNull();
   });
 
   it('offers "Choose codes" only in the categories the list has codes for', () => {

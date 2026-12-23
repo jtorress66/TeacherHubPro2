@@ -87,6 +87,7 @@ const weekly = (data: FormData): WeeklyBodyInput => ({
   unit: optional(data, 'unit'),
   story: optional(data, 'story'),
   teacherName: optional(data, 'teacherName'),
+  grade: optional(data, 'grade'),
   subjectIntegration: all(data, 'subjectIntegration'),
   weeks: field(data, 'hasWeek2') === 'on' ? [week(data, 0), week(data, 1)] : [week(data, 0)],
 });

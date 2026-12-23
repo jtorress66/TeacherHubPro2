@@ -2,11 +2,20 @@ import type { GradeLevel, PrChoice, PrSubject, StandardDomain, StandardSubject }
 import type { StandardsOptions } from '../server/plan-standards-options.ts';
 
 /**
- * Which list the plan's "Choose codes" buttons show, with its subject and grade. It only filters
- * the buttons' lists; it is never saved.
+ * Which list the plan's "Choose codes" buttons show, with its subject and grade; null until they
+ * are known, never a guess. It only filters the buttons' lists; it is never saved.
  */
 export type StandardsSelection =
   | { readonly list: 'none' }
+  | { readonly list: 'pr'; readonly subject: PrSubject | null; readonly grade: PrChoice | null }
+  | {
+      readonly list: 'cc';
+      readonly subject: StandardSubject | null;
+      readonly grade: GradeLevel | null;
+    };
+
+/** A list with its subject and grade known, so its codes can load. */
+export type ChosenList =
   | { readonly list: 'pr'; readonly subject: PrSubject; readonly grade: PrChoice }
   | { readonly list: 'cc'; readonly subject: StandardSubject; readonly grade: GradeLevel };
 
@@ -16,13 +25,44 @@ export const standardsLists: readonly StandardsList[] = ['none', 'pr', 'cc'];
 
 export const noList: StandardsSelection = { list: 'none' };
 
-/** The subjects and each subject's grades of the chosen list. */
-export function choicesOf(
+/** The selection when its codes can load; null while the subject or the grade is not known. */
+export function chosenOf(selection: StandardsSelection): ChosenList | null {
+  if (selection.list === 'none' || selection.subject === null || selection.grade === null) {
+    return null;
+  }
+  return selection as ChosenList;
+}
+
+/** The chosen list's subjects. */
+export function subjectsOf(selection: StandardsSelection, options: StandardsOptions): string[] {
+  return selection.list === 'none' ? [] : Object.keys(options[selection.list]);
+}
+
+const isLevel = (choice: string) => choice === 'intermediate' || choice === 'high';
+
+/** The grades the chosen subject has codes for; every grade of the list before one is chosen. */
+export function gradesOf(
   selection: StandardsSelection,
   options: StandardsOptions,
-): Readonly<Record<string, readonly string[]>> {
-  if (selection.list === 'none') return {};
-  return selection.list === 'pr' ? options.pr : options.cc;
+): readonly string[] {
+  if (selection.list === 'none') return [];
+  const grades: Readonly<Record<string, readonly string[]>> = options[selection.list];
+  if (selection.subject !== null) return grades[selection.subject] ?? [];
+  return [...new Set(Object.values(grades).flat())].filter((grade) => !isLevel(grade));
+}
+
+/** The plan categories the chosen subject has codes in; null until a subject is chosen. */
+export function domainsOf(
+  selection: StandardsSelection,
+  options: StandardsOptions,
+): readonly StandardDomain[] | null {
+  if (selection.list === 'pr' && selection.subject !== null) {
+    return options.domains.pr[selection.subject];
+  }
+  if (selection.list === 'cc' && selection.subject !== null) {
+    return options.domains.cc[selection.subject];
+  }
+  return null;
 }
 
 /** The categories a loaded list has codes for: only they get a "Choose codes" button. */
@@ -32,44 +72,25 @@ export function categoriesWithCodes(
   return new Set(codes.map((code) => code.domain));
 }
 
-/** A list opens on what the plan is about, or its first subject at the class's grade. */
-export function chooseList(
-  list: StandardsList,
-  options: StandardsOptions,
-  startGrade: PrChoice | '',
-): StandardsSelection {
+/** A list opens on the subject and grade the plan is about; the teacher picks what is not known. */
+export function chooseList(list: StandardsList, options: StandardsOptions): StandardsSelection {
   if (list === 'none') return noList;
-  const first = firstOf(list, options, startGrade);
+  const empty: StandardsSelection = { list, subject: null, grade: null };
   const place = options.places[list];
-  if (place === undefined) return first;
-  return chooseGrade(chooseSubject(first, place.subject, options), place.grade, options);
+  if (place === undefined) return empty;
+  return chooseGrade(chooseSubject(empty, place.subject, options), place.grade, options);
 }
 
-/** The list's first subject, at the class's grade when the subject has it. */
-function firstOf(
-  list: Exclude<StandardsList, 'none'>,
-  options: StandardsOptions,
-  startGrade: PrChoice | '',
-): StandardsSelection {
-  if (list === 'pr') {
-    const subject = Object.keys(options.pr)[0] as PrSubject;
-    return { list, subject, grade: gradeIn(options.pr[subject], startGrade, 'K') };
-  }
-  // English Language Arts has codes in every category; Math's all go under "other".
-  const subject: StandardSubject = 'ela';
-  return { list, subject, grade: gradeIn(options.cc[subject], startGrade, 'K') };
-}
-
-/** A new subject keeps the grade when it has it; otherwise its first grade. */
+/** A new subject keeps the grade, or its school level, when it has codes for it. */
 export function chooseSubject(
   selection: StandardsSelection,
   subject: string,
   options: StandardsOptions,
 ): StandardsSelection {
   if (selection.list === 'pr' && isKey(options.pr, subject))
-    return { ...selection, subject, grade: gradeIn(options.pr[subject], selection.grade, 'K') };
+    return { ...selection, subject, grade: gradeIn(options.pr[subject], selection.grade) };
   if (selection.list === 'cc' && isKey(options.cc, subject))
-    return { ...selection, subject, grade: gradeIn(options.cc[subject], selection.grade, 'K') };
+    return { ...selection, subject, grade: gradeIn(options.cc[subject], selection.grade) };
   return selection;
 }
 
@@ -79,12 +100,20 @@ export function chooseGrade(
   grade: string,
   options: StandardsOptions,
 ): StandardsSelection {
-  if (selection.list === 'pr' && includes(options.pr[selection.subject], grade))
-    return { ...selection, grade };
-  if (selection.list === 'cc' && includes(options.cc[selection.subject], grade))
-    return { ...selection, grade };
-  return selection;
+  if (selection.list === 'none') return selection;
+  const found = gradeIn(gradesOf(selection, options), grade);
+  return found === null ? selection : ({ ...selection, grade: found } as StandardsSelection);
 }
+
+/** The class's grade, until the teacher or the plan says which. */
+export const withClassGrade = (
+  selection: StandardsSelection,
+  classGrade: string | null,
+  options: StandardsOptions,
+): StandardsSelection =>
+  selection.list === 'none' || selection.grade !== null || classGrade === null
+    ? selection
+    : chooseGrade(selection, classGrade, options);
 
 function isKey<K extends string>(record: Readonly<Record<K, unknown>>, key: string): key is K {
   return Object.hasOwn(record, key);
@@ -94,7 +123,17 @@ function includes<T extends string>(values: readonly T[], value: string): value 
   return (values as readonly string[]).includes(value);
 }
 
-/** The wanted grade when the subject has it; otherwise its first (kindergarten for an empty list). */
-function gradeIn<T extends string>(grades: readonly T[], wanted: string, fallback: T): T {
-  return includes(grades, wanted) ? wanted : (grades[0] ?? fallback);
+/** The school level a middle or high school grade is in, for lists that go by level. */
+function levelOf(grade: string): string | null {
+  const number = Number(grade);
+  if (!(number >= 7)) return null;
+  return number >= 9 ? 'high' : 'intermediate';
+}
+
+/** The wanted grade, or its school level, when the subject has it. */
+function gradeIn<T extends string>(grades: readonly T[], wanted: string | null): T | null {
+  if (wanted === null) return null;
+  if (includes(grades, wanted)) return wanted;
+  const level = levelOf(wanted);
+  return level !== null && includes(grades, level) ? level : null;
 }

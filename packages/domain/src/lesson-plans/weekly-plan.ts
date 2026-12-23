@@ -82,6 +82,8 @@ export interface WeeklyBody {
   readonly unit: string | null;
   readonly story: string | null;
   readonly teacherName: string | null;
+  /** The grade as it prints, for a plan without a class or for part of one; null prints the class's. */
+  readonly grade: string | null;
   readonly subjectIntegration: readonly SubjectIntegration[];
   readonly weeks: readonly PlanWeek[];
 }
@@ -111,6 +113,7 @@ export interface WeeklyBodyInput {
   readonly unit?: string | null;
   readonly story?: string | null;
   readonly teacherName?: string | null;
+  readonly grade?: string | null;
   readonly subjectIntegration?: readonly string[];
   readonly weeks: readonly PlanWeekInput[];
 }
@@ -221,6 +224,8 @@ export function weeklyBody(input: WeeklyBodyInput): Checked<WeeklyBody> {
   if (!story.ok) return story;
   const teacherName = optionalText('teacherName', input.teacherName);
   if (!teacherName.ok) return teacherName;
+  const grade = optionalText('grade', input.grade);
+  if (!grade.ok) return grade;
   const integration = subsetOf('subjectIntegration', input.subjectIntegration, subjectIntegrations);
   if (!integration.ok) return integration;
   if (input.weeks.length === 0 || input.weeks.length > maxWeeks) {
@@ -241,6 +246,7 @@ export function weeklyBody(input: WeeklyBodyInput): Checked<WeeklyBody> {
     unit: unit.value,
     story: story.value,
     teacherName: teacherName.value,
+    grade: grade.value,
     subjectIntegration: integration.value,
     weeks,
   });

@@ -196,7 +196,9 @@ async function planning(tour: Tour) {
   await page.getByLabel(t('planner.listSubject')).selectOption({ label: t('standards.pr_math') });
   await page.getByLabel(t('planner.listGrade')).selectOption('3');
   await page
-    .getByRole('button', { name: `${t('planner.prChoose')}: ${t('planner.domain_other')}` })
+    .getByRole('button', {
+      name: `${t('planner.prChoose')}: ${t('standards.pr_math')}`,
+    })
     .first()
     .click();
   await expect(page.getByRole('dialog')).toBeVisible();

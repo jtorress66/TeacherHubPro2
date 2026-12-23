@@ -3,6 +3,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { extractText, getDocumentProxy } from 'unpdf';
+import { mendWords } from './pr-standards/mend.ts';
 import {
   documents,
   parseDocument,
@@ -74,7 +75,7 @@ async function main(): Promise<void> {
       `${subject}: ${String(standards.length)} codes, ${String(skipped.length)} left out, ${String(notes.length)} notes\n`,
     );
     for (const line of [...skipped, ...notes]) process.stdout.write(`  ${line}\n`);
-    all.push(...standards);
+    all.push(...standards.map((s) => ({ ...s, description: mendWords(s.description) })));
   }
   writeFileSync(output, renderPrCatalog(all));
   process.stdout.write(`Wrote ${String(all.length)} codes to ${output}\n`);

@@ -1456,6 +1456,7 @@ tr[aria-current='true'] {
 }
 
 .cp-box-text {
+  white-space: pre-line;
   border: 1px solid #000;
   padding: 6px 8px;
   margin-bottom: 6px;
@@ -1541,6 +1542,7 @@ tr[aria-current='true'] {
 
 .cp-item {
   display: block;
+  white-space: pre-line;
   margin-bottom: 3px;
 }
 
@@ -1625,6 +1627,7 @@ tr[aria-current='true'] {
 
 .cp-expectations p {
   margin-top: 6px;
+  white-space: pre-line;
 }
 
 .cp-integration {
@@ -1711,6 +1714,112 @@ tr[aria-current='true'] {
 }
 
 /* Puerto Rico code picker */
+/* The plan editor: boxes grow with what is in them, so nothing the AI wrote is cut off. */
+.plan-editor textarea {
+  field-sizing: content;
+  min-height: 5rem;
+  max-height: 30rem;
+}
+
+.plan-editor .checks {
+  background: none;
+}
+
+.plan-editor .checks > legend,
+.plan-editor .toggle-chips > legend {
+  padding: 0;
+}
+
+.plan-day > .stack {
+  margin-top: 1rem;
+}
+
+.plan-editor .checks .activity {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+}
+
+.plan-editor .checks .activity textarea {
+  width: 100%;
+  min-height: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--field-border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.plan-skills {
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+}
+
+@media (min-width: 60rem) {
+  .plan-facts {
+    grid-template-columns: 2fr 1.25fr 1.25fr 0.75fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .plan-facts > .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .plan-editor .checks .activity {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* A week's standards: the plan's own list first, any other codes behind one optional line. */
+.plan-standards {
+  border-color: var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.codes-box {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.codes-box[hidden] {
+  display: none;
+}
+
+.code-notes {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.code-notes strong {
+  margin-inline-end: 0.35rem;
+  color: var(--accent);
+}
+
+.plan-extra {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--field-border);
+  border-radius: var(--radius);
+}
+
+.plan-extra summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.plan-extra[open] summary {
+  margin-bottom: 1rem;
+}
+
 .pr-category {
   display: flex;
   flex-wrap: wrap;

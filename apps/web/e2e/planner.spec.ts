@@ -44,6 +44,14 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     await expect(page.getByLabel(t('planner.standards'), { exact: true })).toHaveValue(
       /^CCSS\.Math\.\S+$/,
     );
+    // Clean text, as it will print: none of the AI's formatting marks.
+    await expect(page.getByLabel(t('planner.expectations'), { exact: true })).toHaveValue(
+      'Success criteria:\n- I can show my work.',
+    );
+    const notes = page.getByLabel(`${t('planner.notes')} (${t('planner.day_Mon')})`);
+    await expect(notes).toHaveValue(/^Introduction\n\nStep · Minutes\nIntroduction · 10\n/u);
+    // Tables and blanks the teacher types still print as such.
+    await notes.fill('| a | b |\n|---|---|\n| 1 | 2 |\n\nAprendí ___');
 
     await objective.fill('Comparar fracciones con modelos');
     const planPath = await savePlan(page, locale);

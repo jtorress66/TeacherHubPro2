@@ -125,9 +125,13 @@ export class GetDraftedPlan {
     if (job?.kind !== draftJobKind || job.status !== 'completed') return fail('not_found');
     const { start, draft } = job.result as DraftJobResult;
     const request = createDraftRequest(job.payload as DraftRequestInput);
-    const plan = draftedPlan(draft, start as LocalDate);
-    if (!request.ok) return ok(plan);
-    const { language, classId, standardsList, subject, grade } = request.value;
+    if (!request.ok) return ok(draftedPlan(draft, start as LocalDate));
+    const { language, classId, standardsList, subject, grade, topic } = request.value;
+    const plan = draftedPlan(draft, start as LocalDate, {
+      topic,
+      grade,
+      teacherName: input.actor.name,
+    });
     return ok({ ...plan, language, classId, asked: { standardsList, subject, grade } });
   }
 }

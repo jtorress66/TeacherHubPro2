@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { DraftToReview } from '@thp/application';
-import { focusOnRequest, type JobId, type PlanTemplateId } from '@thp/domain';
+import type { JobId, PlanBodyInput, PlanTemplateId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PlanEditor } from '../../../../../components/planner-forms.tsx';
 import { getAppContainer } from '../../../../../container.ts';
-import { focusOfPlan, standardsOptionsFor } from '../../../../../server/plan-standards-options.ts';
+import { standardsOptionsFor } from '../../../../../server/plan-standards-options.ts';
 import { nextMonday } from '../../../../../server/lesson-plan-display.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { teacherTimeZone } from '../../../../_lib/time-zone.ts';
@@ -66,10 +66,10 @@ export default async function NewPlanPage(props: Props) {
   const classes = await app.listClasses.execute({ actor: user });
   const folders = await app.listFolders.execute({ actor: user });
 
-  const focus =
-    content.asked === undefined
-      ? focusOfPlan(content.body, undefined)
-      : focusOnRequest(content.asked);
+  const body: PlanBodyInput =
+    content.body.kind === 'weekly'
+      ? { ...content.body, teacherName: content.body.teacherName ?? user.name }
+      : content.body;
 
   return (
     <section className="stack">
@@ -88,10 +88,15 @@ export default async function NewPlanPage(props: Props) {
         title={content.title}
         classId={content.classId ?? null}
         folderId={null}
-        body={content.body}
+        body={body}
         language={content.language ?? null}
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
-        standardsOptions={standardsOptionsFor(classes, school.standardsList, focus)}
+        standardsOptions={standardsOptionsFor({
+          classes,
+          schoolList: school.standardsList,
+          body,
+          asked: content.asked,
+        })}
         folders={folders.map(({ folder }) => ({ id: folder.id, name: folder.name }))}
       />
     </section>

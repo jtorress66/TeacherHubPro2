@@ -140,8 +140,12 @@ export function Select(props: {
   readonly empty?: string;
   readonly hint?: string;
   readonly defaultValue?: string | null | undefined;
+  /** With `onChange`: the value is the page's to keep. */
+  readonly value?: string;
+  readonly onChange?: (value: string) => void;
   readonly error?: string | undefined;
 }) {
+  const { value, onChange } = props;
   const hintId = props.hint === undefined ? undefined : `${props.id}-hint`;
   return (
     <div className="field">
@@ -149,7 +153,14 @@ export function Select(props: {
       <select
         id={props.id}
         name={props.name}
-        defaultValue={props.defaultValue ?? ''}
+        {...(value === undefined ? { defaultValue: props.defaultValue ?? '' } : { value })}
+        onChange={
+          onChange === undefined
+            ? undefined
+            : (event) => {
+                onChange(event.target.value);
+              }
+        }
         aria-describedby={hintId}
       >
         {props.empty === undefined ? null : <option value="">{props.empty}</option>}

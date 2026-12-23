@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import type { StandardDomain } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { CodesPicker, type PickableCode } from './codes-picker.tsx';
-import { categoriesWithCodes, type StandardsSelection } from './standards-selection.ts';
+import { categoriesWithCodes, type ChosenList } from './standards-selection.ts';
 
 interface ListedCode {
   readonly code: string;
@@ -13,8 +13,6 @@ interface ListedCode {
   readonly domain: StandardDomain;
   readonly course?: string | null;
 }
-
-type ChosenList = Exclude<StandardsSelection, { list: 'none' }>;
 
 /** Each list's codes come from its own route; the title names the list. */
 const lists = {
@@ -41,18 +39,18 @@ function codesFor(selection: ChosenList): Promise<readonly ListedCode[]> {
 
 /**
  * The categories the chosen list, subject and grade have codes for. Null while loading, with no
- * list, or when the list could not load: then every category offers its button.
+ * list, subject or grade, or when the list could not load: then every category offers its button.
  * The selection is component state, so it only changes identity when the teacher changes it.
  */
 export function useCategoriesWithCodes(
-  selection: StandardsSelection,
+  selection: ChosenList | null,
 ): ReadonlySet<StandardDomain> | null {
   const [found, setFound] = useState<{
-    readonly selection: StandardsSelection;
+    readonly selection: ChosenList;
     readonly domains: ReadonlySet<StandardDomain> | null;
   } | null>(null);
   useEffect(() => {
-    if (selection.list === 'none') return;
+    if (selection === null) return;
     let current = true;
     codesFor(selection).then(
       (codes) => {
@@ -66,7 +64,7 @@ export function useCategoriesWithCodes(
       current = false;
     };
   }, [selection]);
-  return found?.selection === selection ? found.domains : null;
+  return found !== null && found.selection === selection ? found.domains : null;
 }
 
 /**
@@ -75,7 +73,7 @@ export function useCategoriesWithCodes(
  */
 export function CategoryCodesPicker(props: {
   readonly locale: Locale;
-  readonly selection: StandardsSelection;
+  readonly selection: ChosenList;
   readonly domain: StandardDomain;
   readonly categoryLabel: string;
   /** The id of the category's text box. */
@@ -85,7 +83,6 @@ export function CategoryCodesPicker(props: {
 }) {
   const t = createTranslator(props.locale);
   const { selection } = props;
-  if (selection.list === 'none') return null;
   if (props.withCodes !== null && !props.withCodes.has(props.domain)) return null;
   return (
     <CodesPicker

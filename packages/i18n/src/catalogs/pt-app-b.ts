@@ -44,6 +44,7 @@ export const ptAppB = {
     band_9_12: '9º ao 12º ano',
   },
   drafts: {
+    languageHint: 'O plano e a versão impressa usam este idioma.',
     title: 'Criar um plano com IA',
     intro: 'A IA escreve um primeiro rascunho. Você revisa e edita tudo antes de salvar.',
     kind: 'Tipo de plano',

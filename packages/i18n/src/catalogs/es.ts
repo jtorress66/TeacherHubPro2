@@ -2381,6 +2381,13 @@ export const es: Messages = {
     standards: 'US Common Core (CCSS)',
     standardsHint: 'Un código oficial por línea, por ejemplo CCSS.Math.Content.4.NF.A.1.',
     browseStandards: 'Ver todos los códigos US Common Core',
+    ccAlso: 'Añadir también códigos de US Common Core (opcional)',
+    grade: 'Grado',
+    pickGrade: 'Elige un grado',
+    codesHint: 'Elige códigos de la lista o escríbelos separados por comas.',
+    subjectStandards: 'Estándares: {subject}',
+    categoriesAlso: 'Añadir también códigos por categoría (opcional)',
+    pickSubject: 'Elige una materia',
     ccSubject: 'Materia US Common Core',
     ccGrade: 'Grado US Common Core',
     ccChoose: 'Elegir códigos US Common Core',
@@ -2391,7 +2398,6 @@ export const es: Messages = {
     ccSubject_social_studies: 'Lectoescritura en historia y estudios sociales',
     pickerSearch: 'Buscar códigos',
     pickerNoMatch: 'Ningún código coincide con tu búsqueda.',
-    domainStandards: 'Estándares por categoría',
     domainStandardsHint:
       'Los códigos de tu escuela, estado o país, por ejemplo Puerto Rico, un estándar estatal o un currículo nacional, separados por comas: 7.R.6.1, 7.W.6',
     domain_listening_speaking: 'Comprensión auditiva/Expresión oral',
@@ -2409,8 +2415,7 @@ export const es: Messages = {
     list_cc: 'US Common Core (CCSS)',
     listSubject: 'Materia de los estándares',
     listGrade: 'Grado de los estándares',
-    listPickFirst:
-      'Escoge arriba una lista de estándares, una materia y un grado para escoger los códigos de cada categoría.',
+    listPickFirst: 'Elige una materia y un grado para ver los códigos oficiales.',
     ccChooseCategory: 'Códigos de US Common Core: {category}',
     ccNone:
       'No hay códigos de US Common Core para esta categoría, materia y grado. Todos los códigos de Matemáticas están en Otros estándares.',
@@ -2445,7 +2450,7 @@ export const es: Messages = {
     activityNotes: 'Notas de {activity}',
     materials: 'Materiales',
     notes: 'Notas',
-    notesHint: 'Puedes usar **negrita**, listas, tablas (| a | b |) y ___ para espacios en blanco.',
+    notesHint: 'Usa ___ para espacios en blanco. Las líneas que empiezan con - se imprimen como lista.',
     activity_brainstorming: 'Lluvia de ideas',
     activity_building_background: 'Conocimiento previo',
     activity_vocabulary: 'Desarrollo de vocabulario',
@@ -2553,6 +2558,7 @@ export const es: Messages = {
     band_9_12: 'Grados 9–12',
   },
   drafts: {
+    languageHint: 'El plan y su versión impresa usan este idioma.',
     title: 'Crear un plan con IA',
     intro: 'La IA escribe un primer borrador. Tú lo revisas y editas todo antes de guardarlo.',
     kind: 'Tipo de plan',
