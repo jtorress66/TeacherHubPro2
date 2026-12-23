@@ -212,6 +212,7 @@ export {
 } from './lesson-plans/templates.ts';
 export {
   GetDraftedPlan,
+  type DraftToReview,
   LessonPlanDraftHandler,
   RequestLessonPlanDraft,
   draftJobKind,

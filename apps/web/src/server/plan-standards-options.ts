@@ -1,12 +1,16 @@
 import {
+  focusOnCodes,
   gradeLevels,
   prChoicesFor,
   prSubjects,
   standardsFor,
   standardSubjects,
   type GradeLevel,
+  type ListPlace,
+  type PlanBodyInput,
   type PrChoice,
   type PrSubject,
+  type StandardsFocus,
   type StandardsListId,
   type StandardSubject,
 } from '@thp/domain';
@@ -21,6 +25,10 @@ export interface StandardsOptions {
   readonly classGrades: Readonly<Record<string, PrChoice>>;
   /** The list the "Choose codes" buttons start on; Common Core has its own picker, so none. */
   readonly start: 'none' | 'pr';
+  /** The subject and grade the plan is about, in each list that has codes for them. */
+  readonly places: { readonly pr?: ListPlace; readonly cc?: ListPlace };
+  /** The grade the teacher asked the AI for. */
+  readonly grade: GradeLevel | null;
 }
 
 /** "7", "7th", "Grado 7" or "Kínder" as a grade level. */
@@ -38,9 +46,23 @@ function ccGradesFor(subject: StandardSubject): GradeLevel[] {
   );
 }
 
+/** What a plan is about, from the official codes it holds; the class's grade settles a tie. */
+export function focusOfPlan(
+  body: PlanBodyInput,
+  cls: { readonly grade: string | null } | undefined,
+): StandardsFocus {
+  const weeks = body.kind === 'weekly' ? body.weeks : [];
+  const codes = weeks.flatMap((week) => [
+    ...(week.standards ?? []),
+    ...Object.values(week.domainStandards ?? {}).flat(),
+  ]);
+  return focusOnCodes(codes, gradeOf(cls?.grade ?? null));
+}
+
 export function standardsOptionsFor(
   classes: readonly { readonly id: string; readonly grade: string | null }[],
   schoolList: StandardsListId,
+  focus: StandardsFocus,
 ): StandardsOptions {
   const pr = Object.fromEntries(
     prSubjects.map((subject) => [subject, prChoicesFor(subject)]),
@@ -52,5 +74,16 @@ export function standardsOptionsFor(
     const grade = gradeOf(cls.grade);
     if (grade !== null) classGrades[cls.id] = grade;
   }
-  return { pr, cc, classGrades, start: schoolList === 'puerto_rico' ? 'pr' : 'none' };
+  const { puerto_rico: prPlace, common_core: ccPlace } = focus.places;
+  return {
+    pr,
+    cc,
+    classGrades,
+    start: (focus.list ?? schoolList) === 'puerto_rico' ? 'pr' : 'none',
+    places: {
+      ...(prPlace === undefined ? {} : { pr: prPlace }),
+      ...(ccPlace === undefined ? {} : { cc: ccPlace }),
+    },
+    grade: focus.grade,
+  };
 }

@@ -15,6 +15,7 @@ import {
   minDraftMinutes,
   planWeekdays,
   standardDomains,
+  standardSubjects,
   planSubjects,
   subjectIntegrations,
   type LocalDate,
@@ -163,6 +164,7 @@ function WeekFields(props: {
   readonly withCodes: ReadonlySet<StandardDomain> | null;
   /** The class's grade, to start the US Common Core list on. */
   readonly ccGrade: GradeLevel | null;
+  readonly ccSubject: StandardSubject | null;
 }) {
   const t = createTranslator(props.locale);
   const { week, errors } = props;
@@ -233,6 +235,7 @@ function WeekFields(props: {
         locale={props.locale}
         inputId={`${prefix}.standards`}
         startGrade={props.ccGrade}
+        startSubject={props.ccSubject}
       />
       <p>
         <a href={`/${props.locale}/app/standards?set=cc`} target="_blank" rel="noreferrer">
@@ -383,7 +386,10 @@ function WeeklyFields(props: {
       : chooseList(props.standardsOptions.start, props.standardsOptions, props.startGrade),
   );
   const withCodes = useCategoriesWithCodes(selection);
-  const ccGrade = isGradeLevel(props.startGrade) ? props.startGrade : null;
+  const ccPlace = props.standardsOptions?.places.cc;
+  const ccSubject = standardSubjects.find((subject) => subject === ccPlace?.subject) ?? null;
+  const startGrade = ccPlace?.grade ?? props.startGrade;
+  const ccGrade = isGradeLevel(startGrade) ? startGrade : null;
   const [first, second] = body.weeks;
   const [hasWeek2, setHasWeek2] = useState(second !== undefined);
   const week1 = first ?? { weekStart: '' };
@@ -433,6 +439,7 @@ function WeeklyFields(props: {
         selection={selection}
         withCodes={withCodes}
         ccGrade={ccGrade}
+        ccSubject={ccSubject}
       />
       <label className="checkbox">
         <input
@@ -454,6 +461,7 @@ function WeeklyFields(props: {
           selection={selection}
           withCodes={withCodes}
           ccGrade={ccGrade}
+          ccSubject={ccSubject}
         />
       ) : null}
     </>
@@ -616,9 +624,9 @@ export function PlanEditor(props: PlanEditorProps) {
             errors={errors}
             standardsOptions={props.standardsOptions}
             startGrade={
-              props.classId === null
-                ? ''
-                : (props.standardsOptions?.classGrades[props.classId] ?? '')
+              props.standardsOptions?.grade ??
+              props.standardsOptions?.classGrades[props.classId ?? ''] ??
+              ''
             }
           />
         ) : (

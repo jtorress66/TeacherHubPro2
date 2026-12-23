@@ -189,6 +189,11 @@ describe('AI drafts', () => {
       ]),
     }).execute();
     expect((await drafted(actor)).ok).toBe(true);
+    // What the teacher asked for, so the editor opens on it.
+    expect(valueOf(await drafted(actor))).toMatchObject({
+      classId: null,
+      asked: { standardsList: 'common_core', subject: 'math', grade: '4' },
+    });
     expect(await drafted(colleagueOf(actor))).toEqual(notFound);
     expect(await drafted(outsider)).toEqual(notFound);
 

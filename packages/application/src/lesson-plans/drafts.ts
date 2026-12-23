@@ -3,6 +3,8 @@ import {
   draftedPlan,
   err,
   ok,
+  type ClassId,
+  type DraftRequest,
   type DraftRequestInput,
   type DraftedPlan,
   type Job,
@@ -97,6 +99,13 @@ export class LessonPlanDraftHandler implements JobHandler {
   }
 }
 
+/** A finished draft, with what the teacher asked for so the editor opens on it. */
+export interface DraftToReview extends DraftedPlan {
+  readonly language?: Language;
+  readonly classId?: ClassId | null;
+  readonly asked?: Pick<DraftRequest, 'standardsList' | 'subject' | 'grade'>;
+}
+
 /**
  * The content of a new plan from the actor's finished draft job, for the editor to show. The
  * teacher decides: nothing is saved until they save the plan.
@@ -107,7 +116,7 @@ export class GetDraftedPlan {
   async execute(input: {
     actor: User;
     jobId: JobId;
-  }): Promise<Result<DraftedPlan & { readonly language?: Language }, UseCaseError>> {
+  }): Promise<Result<DraftToReview, UseCaseError>> {
     const job = await this.deps.jobs.findForOwner(
       input.actor.schoolId,
       input.actor.id,
@@ -116,9 +125,9 @@ export class GetDraftedPlan {
     if (job?.kind !== draftJobKind || job.status !== 'completed') return fail('not_found');
     const { start, draft } = job.result as DraftJobResult;
     const request = createDraftRequest(job.payload as DraftRequestInput);
-    return ok({
-      ...draftedPlan(draft, start as LocalDate),
-      ...(request.ok ? { language: request.value.language } : {}),
-    });
+    const plan = draftedPlan(draft, start as LocalDate);
+    if (!request.ok) return ok(plan);
+    const { language, classId, standardsList, subject, grade } = request.value;
+    return ok({ ...plan, language, classId, asked: { standardsList, subject, grade } });
   }
 }
