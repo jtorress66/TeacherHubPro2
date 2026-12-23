@@ -32,13 +32,25 @@ export function categoriesWithCodes(
   return new Set(codes.map((code) => code.domain));
 }
 
-/** A list opens on its first subject, at the class's grade when the subject has it. */
+/** A list opens on what the plan is about, or its first subject at the class's grade. */
 export function chooseList(
   list: StandardsList,
   options: StandardsOptions,
   startGrade: PrChoice | '',
 ): StandardsSelection {
   if (list === 'none') return noList;
+  const first = firstOf(list, options, startGrade);
+  const place = options.places[list];
+  if (place === undefined) return first;
+  return chooseGrade(chooseSubject(first, place.subject, options), place.grade, options);
+}
+
+/** The list's first subject, at the class's grade when the subject has it. */
+function firstOf(
+  list: Exclude<StandardsList, 'none'>,
+  options: StandardsOptions,
+  startGrade: PrChoice | '',
+): StandardsSelection {
   if (list === 'pr') {
     const subject = Object.keys(options.pr)[0] as PrSubject;
     return { list, subject, grade: gradeIn(options.pr[subject], startGrade, 'K') };

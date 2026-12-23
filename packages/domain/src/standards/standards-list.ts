@@ -12,6 +12,7 @@ import {
   findPrStandard,
   prDomainOf,
   prStandardsFor,
+  type PrChoice,
   type PrSubject,
   type PuertoRicoStandard,
 } from './puerto-rico.ts';
@@ -32,12 +33,22 @@ export interface ListedStandard {
   readonly domain: StandardDomain | null;
 }
 
+/** Where a list opens: its own name for the subject, and a grade (or school level) it has. */
+export interface ListPlace {
+  readonly subject: string;
+  readonly grade: string;
+}
+
 export interface StandardsList {
   /** The list's name in a request to the AI. */
   readonly name: string;
   /** The codes for a subject and grade, in the documents' order; none for a subject not covered. */
   readonly codesFor: (subject: AssistantSubject, grade: GradeLevel) => readonly ListedStandard[];
   readonly find: (code: string) => ListedStandard | null;
+  /** Where the list's codes for a subject and grade are; null when it has none. */
+  readonly placeFor: (subject: AssistantSubject, grade: GradeLevel) => ListPlace | null;
+  /** Everywhere a code is listed; none for a code that is not this list's. */
+  readonly placesOf: (code: string) => readonly ListPlace[];
   /** How this list's codes are written, to spot them in text, official or not. */
   readonly codePattern: RegExp;
 }
@@ -59,6 +70,14 @@ const commonCore: StandardsList = {
     const standard = findStandard(code);
     return standard === null ? null : listed(standard);
   },
+  placeFor: (subject, grade) =>
+    isStandardSubject(subject) && standardsFor(subject, grade).length > 0
+      ? { subject, grade }
+      : null,
+  placesOf: (code) => {
+    const standard = findStandard(code);
+    return (standard?.grades ?? []).map((grade) => ({ subject: standard?.subject ?? '', grade }));
+  },
   codePattern: /CCSS\.[A-Za-z0-9.-]*[A-Za-z0-9]/gu,
 };
 
@@ -79,13 +98,14 @@ const prListed = (standard: PuertoRicoStandard): ListedStandard => ({
 
 const firstHighGrade = gradeLevels.indexOf('9');
 
-/** The grade's own codes, or its school level's where the documents have no codes by grade. */
-function prCodes(subject: PrSubject, grade: GradeLevel): readonly PuertoRicoStandard[] {
-  const own = prStandardsFor(subject, grade);
-  if (own.length > 0) return own;
-  const level = gradeLevels.indexOf(grade) >= firstHighGrade ? 'high' : 'intermediate';
-  return prStandardsFor(subject, level);
+/** The grade, or its school level where the documents have no codes by grade. */
+function prChoiceFor(subject: PrSubject, grade: GradeLevel): PrChoice {
+  if (prStandardsFor(subject, grade).length > 0) return grade;
+  return gradeLevels.indexOf(grade) >= firstHighGrade ? 'high' : 'intermediate';
 }
+
+const prCodes = (subject: PrSubject, grade: GradeLevel): readonly PuertoRicoStandard[] =>
+  prStandardsFor(subject, prChoiceFor(subject, grade));
 
 const puertoRico: StandardsList = {
   name: 'Puerto Rico Department of Education',
@@ -96,6 +116,17 @@ const puertoRico: StandardsList = {
   find: (code) => {
     const standard = findPrStandard(code);
     return standard === null ? null : prListed(standard);
+  },
+  placeFor: (subject, grade) => {
+    const own = prSubjectOf[subject];
+    if (own === undefined || prCodes(own, grade).length === 0) return null;
+    return { subject: own, grade: prChoiceFor(own, grade) };
+  },
+  placesOf: (code) => {
+    const standard = findPrStandard(code);
+    if (standard === null) return [];
+    const { subject, grades, level } = standard;
+    return [...grades, ...(level === null ? [] : [level])].map((grade) => ({ subject, grade }));
   },
   // A grade, "EI" or "ES" (middle and high school), capital letters, then at least one more part: 8.L.NE.2.
   codePattern: /(?<![\w.])(?:K|E[IS]|\d{1,2})\.[A-Z]+(?:\.[A-Za-z0-9]+)+/gu,

@@ -24,6 +24,8 @@ const options: StandardsOptions = {
   },
   classGrades: {},
   start: 'none',
+  places: {},
+  grade: null,
 };
 
 describe('the plan editor’s standards list choice', () => {
@@ -45,6 +47,15 @@ describe('the plan editor’s standards list choice', () => {
     expect(chooseList('pr', options, '7')).toEqual({ list: 'pr', subject: 'english', grade: '7' });
     expect(chooseList('pr', options, '')).toEqual({ list: 'pr', subject: 'english', grade: 'K' });
     expect(chooseList('none', options, '7')).toEqual(noList);
+  });
+
+  it('opens each list on the subject and grade the plan is about, before the class’s grade', () => {
+    const about: StandardsOptions = {
+      ...options,
+      places: { pr: { subject: 'spanish', grade: '7' }, cc: { subject: 'math', grade: '7' } },
+    };
+    expect(chooseList('pr', about, '1')).toEqual({ list: 'pr', subject: 'spanish', grade: '7' });
+    expect(chooseList('cc', about, '1')).toEqual({ list: 'cc', subject: 'math', grade: '7' });
   });
 
   it('keeps the grade when the new subject has it, and otherwise moves to the subject’s first grade', () => {

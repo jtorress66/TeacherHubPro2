@@ -33,10 +33,12 @@ export function CcCodesPicker(props: {
   readonly inputId: string;
   /** The class's grade, when it can be read. */
   readonly startGrade: GradeLevel | null;
+  /** The subject the plan is about, when it is known. */
+  readonly startSubject: StandardSubject | null;
 }) {
   const t = createTranslator(props.locale);
   const id = useId();
-  const [subject, setSubject] = useState<StandardSubject>('math');
+  const [subject, setSubject] = useState<StandardSubject>(props.startSubject ?? 'math');
   const [grade, setGrade] = useState<GradeLevel>(props.startGrade ?? 'K');
   const subjectName = t(`planner.ccSubject_${subject}`);
   const gradeName = grade === 'K' ? t('drafts.grade_K') : grade;

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { DraftedPlan, JobId, Language, PlanTemplateId } from '@thp/domain';
+import type { DraftToReview } from '@thp/application';
+import { focusOnRequest, type JobId, type PlanTemplateId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PlanEditor } from '../../../../../components/planner-forms.tsx';
 import { getAppContainer } from '../../../../../container.ts';
-import { standardsOptionsFor } from '../../../../../server/plan-standards-options.ts';
+import { focusOfPlan, standardsOptionsFor } from '../../../../../server/plan-standards-options.ts';
 import { nextMonday } from '../../../../../server/lesson-plan-display.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
 import { teacherTimeZone } from '../../../../_lib/time-zone.ts';
@@ -36,7 +37,7 @@ export default async function NewPlanPage(props: Props) {
   const today = app.today(await teacherTimeZone());
   const start = search.start ?? nextMonday(today);
 
-  let content: DraftedPlan & { readonly language?: Language };
+  let content: DraftToReview;
   if (search.draft !== undefined) {
     const drafted = await app.getDraftedPlan.execute({
       actor: user,
@@ -65,6 +66,11 @@ export default async function NewPlanPage(props: Props) {
   const classes = await app.listClasses.execute({ actor: user });
   const folders = await app.listFolders.execute({ actor: user });
 
+  const focus =
+    content.asked === undefined
+      ? focusOfPlan(content.body, undefined)
+      : focusOnRequest(content.asked);
+
   return (
     <section className="stack">
       <p>
@@ -80,12 +86,12 @@ export default async function NewPlanPage(props: Props) {
         locale={locale}
         planId=""
         title={content.title}
-        classId={null}
+        classId={content.classId ?? null}
         folderId={null}
         body={content.body}
         language={content.language ?? null}
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
-        standardsOptions={standardsOptionsFor(classes, school.standardsList)}
+        standardsOptions={standardsOptionsFor(classes, school.standardsList, focus)}
         folders={folders.map(({ folder }) => ({ id: folder.id, name: folder.name }))}
       />
     </section>

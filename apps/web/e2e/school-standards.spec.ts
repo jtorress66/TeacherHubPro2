@@ -55,10 +55,17 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await expect(page.getByLabel(t('planner.standards'), { exact: true })).toHaveValue('');
       // The editor's own code list starts on Puerto Rico too.
       await expect(list(page)).toHaveValue('pr');
+      // On the subject and grade asked for, also once the plan is saved and opened again.
+      const subject = page.getByLabel(t('planner.listSubject'), { exact: true });
+      const grade = page.getByLabel(t('planner.listGrade'), { exact: true });
+      await expect(subject).toHaveValue('spanish');
+      await expect(grade).toHaveValue('3');
       const code = await box.inputValue();
       await page.getByRole('button', { name: t('planner.save') }).click();
       await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/u);
       await expect(box).toHaveValue(code);
+      await expect(subject).toHaveValue('spanish');
+      await expect(grade).toHaveValue('3');
     });
 
     await test.step('a worksheet, on the school’s list and then on another', async () => {
