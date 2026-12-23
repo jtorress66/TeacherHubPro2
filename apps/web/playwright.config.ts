@@ -17,9 +17,15 @@ export default defineConfig({
   // Locally, one test at a time: parallel workers compete for CPU with the app and the worker.
   ...(process.env.CI ? {} : { workers: 1 }),
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  // `github` puts each failure, and each test that only passed on its retry, on the run's page.
+  reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
+  // A busy machine sometimes needs more than the default 5 seconds to show a saved page.
+  expect: { timeout: 10_000 },
   use: {
     baseURL: appUrl,
+    // The tests count days in UTC. The browser tells the app its time zone, so it must be in UTC
+    // too, or "today" differs in the evening (it did in Puerto Rico, from 8 pm to midnight).
+    timezoneId: 'UTC',
     trace: 'retain-on-failure',
   },
   projects: [

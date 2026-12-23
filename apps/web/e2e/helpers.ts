@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 
 export const password = 'correct horse battery staple';
@@ -171,6 +171,16 @@ export async function studentTab(
   await expect(page).toHaveURL(/[?&]tab=/u);
 }
 
+/**
+ * The student's row in the "New links" table, by the name in its own cell. Never by the row's text:
+ * the row also shows a random link, and now and then its code happens to contain "ana".
+ */
+export const issuedLink = (issued: Locator, name: string): Locator =>
+  issued
+    .getByRole('row')
+    .filter({ has: issued.page().getByRole('cell', { name: new RegExp(`^${name}(?= |$)`, 'u') }) })
+    .getByTestId('student-link');
+
 /** Issues the class's links and returns the one for the named student. */
 export async function studentLink(
   page: Page,
@@ -182,8 +192,7 @@ export async function studentLink(
   await page.goto(`${classPath}/student-links`);
   await page.getByRole('button', { name: t('studentLinks.issue') }).click();
   const issued = page.getByRole('region', { name: t('studentLinks.issuedTitle') });
-  const link = issued.getByRole('row').filter({ hasText: name }).getByTestId('student-link');
-  return (await link.getAttribute('href')) ?? '';
+  return (await issuedLink(issued, name).getAttribute('href')) ?? '';
 }
 
 /** Sets how the signed-in teacher's school prints plans (Settings → Your school). */

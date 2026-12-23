@@ -40,7 +40,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await fillLunchWeek(page, locale, week);
 
     // Next week starts as a copy of this one.
+    // Both weeks have the same Copy button, so wait until the next week is the one on screen.
+    const thisWeek = page.url();
     await page.getByRole('link', { name: t('lunchMenu.nextWeek') }).click();
+    await expect(page).not.toHaveURL(thisWeek);
+    await expect(page.locator('#menu-0')).toHaveValue('');
     await page.getByRole('button', { name: t('lunchMenu.copyLast') }).click();
     await expect(page.getByRole('status')).toHaveText(t('lunchMenu.copied'));
     await expect(page.locator('#menu-0')).toHaveValue(t('lunchMenu.sample1'));

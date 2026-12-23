@@ -62,6 +62,11 @@ Dependency rule: `domain` ← `ports` ← `application` ← `agents` / `adapters
 | LLM evals | `pnpm test` (replays), `pnpm eval` (real Claude) | Every push scores the saved model replies in `evals/replays` (free, part of the unit tests). Runs against real Claude cost money and happen only when the user asks (`pnpm eval`, or CI → Run workflow). When a prompt changes, update the saved replies to match its new shape. Scores must not drop below `evals/thresholds.json`. |
 
 Coverage thresholds (enforced in CI): `domain` and `agents` ≥ 90%, overall ≥ 80%.
+**E2E tests must be reliable: a test that passes only on its retry is a bug, fixed in the same PR, never re-run until green.**
+- Before pushing, run every E2E spec that opens a changed screen, not only the feature's own. Run new or changed specs three times: `npx playwright test <specs> --repeat-each=3 --retries=0` in `apps/web`.
+- After CI, read the run's summary for "flaky" tests even when it is green.
+- Wait for the result (the new page, the new row), never for something that comes and goes. Find rows by a cell's exact name, not by text that may also match a random link. Never depend on another test's data or on a background job that may already be running.
+
 Test names describe behaviour: `it("counts a tardy as present in the attendance rate")`.
 
 ## Definition of Done (every step)

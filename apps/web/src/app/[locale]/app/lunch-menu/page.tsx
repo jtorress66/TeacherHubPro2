@@ -76,7 +76,9 @@ export default async function LunchMenuPage(
                 {t('lunchMenu.copyLast')}
               </button>
             </form>
+            {/* Another week, or a week just copied, starts the form again from its own lunches. */}
             <LunchWeekForm
+              key={`${monday}-${copied ?? ''}`}
               locale={locale}
               monday={monday}
               dates={dates}
