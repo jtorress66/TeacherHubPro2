@@ -1,6 +1,11 @@
 import { parseOptionalEmail, type Email } from '../shared/email.ts';
 import { defaultPlanFormat, isPlanFormat, type PlanFormat } from '../lesson-plans/plan-format.ts';
 import type { SchoolId } from '../shared/ids.ts';
+import {
+  defaultStandardsList,
+  isStandardsListId,
+  type StandardsListId,
+} from '../standards/standards-list.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 
@@ -14,6 +19,8 @@ export interface School {
   readonly logoKey: string | null;
   /** How the school's weekly plans print. */
   readonly planFormat: PlanFormat;
+  /** The official standards the AI forms start on. */
+  readonly standardsList: StandardsListId;
   /** What the school's admins have switched on for everyone in the school. */
   readonly features: SchoolFeatures;
   /** What families must agree to first; both off unless whoever runs the school turns them on. */
@@ -63,6 +70,7 @@ export interface SchoolInput {
   readonly email?: string | null;
   readonly logoKey?: string | null;
   readonly planFormat?: string;
+  readonly standardsList?: string;
   readonly features?: SchoolFeatures;
   readonly consent?: ConsentRules;
   readonly preview?: boolean;
@@ -80,6 +88,8 @@ export function createSchool(input: SchoolInput): Result<School, ValidationError
   if (!email.ok) return email;
   const planFormat = input.planFormat ?? defaultPlanFormat;
   if (!isPlanFormat(planFormat)) return invalid('planFormat', 'not_allowed');
+  const standardsList = input.standardsList ?? defaultStandardsList;
+  if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
 
   return ok({
     id: input.id,
@@ -89,6 +99,7 @@ export function createSchool(input: SchoolInput): Result<School, ValidationError
     email: email.value,
     logoKey: input.logoKey ?? null,
     planFormat,
+    standardsList,
     features: input.features ?? defaultSchoolFeatures,
     consent: input.consent ?? defaultConsentRules,
     preview: input.preview ?? true,
@@ -103,7 +114,7 @@ export type SchoolDetails = Omit<
 
 /**
  * Replaces the school's details, with the same rules as creating one. The logo and the features
- * are kept, and so is the plan format unless given.
+ * are kept, and so are the plan format and the standards list unless given.
  */
 export function updateSchoolDetails(
   school: School,
@@ -111,6 +122,7 @@ export function updateSchoolDetails(
 ): Result<School, ValidationError> {
   return createSchool({
     planFormat: school.planFormat,
+    standardsList: school.standardsList,
     ...details,
     id: school.id,
     logoKey: school.logoKey,

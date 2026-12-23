@@ -36,6 +36,8 @@ export const schoolForm = z.object({
   email: optional,
   /** Missing on forms without the choice (the school keeps its format); the domain checks it. */
   planFormat: z.string().optional(),
+  /** Missing on forms without the choice, like the format above. */
+  standardsList: z.string().optional(),
   locale,
 });
 export const upgradeForm = z.object({

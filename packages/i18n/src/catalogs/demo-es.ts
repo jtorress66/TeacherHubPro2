@@ -172,6 +172,11 @@ export const demoEs: DemoMessages = {
         text: 'Escriba su plan semanal día por día y elija estándares de las listas oficiales de Common Core y de Puerto Rico. La aplicación nunca inventa un código de estándar.',
         alt: 'El planificador semanal con el selector de estándares de Puerto Rico abierto.',
       },
+      schoolStandards: {
+        title: 'La IA sigue sus estándares',
+        text: 'Elija la lista de estándares de su escuela: Common Core o Puerto Rico. La IA prepara planes, materiales y juegos solo con códigos oficiales de esa lista.',
+        alt: 'El formulario de planes con IA y la lista de estándares de Puerto Rico elegida.',
+      },
       planPrint: {
         title: 'Imprima en el formato de su escuela',
         text: 'Imprima los planes en el formato clásico con el encabezado de su escuela, o en un formato sencillo de una página.',

@@ -1617,6 +1617,9 @@ export const zhAppA = {
     planFormatHint: '贵校每周教案打印出来的样式。',
     planFormat_classic: '经典（两周，带签名栏）',
     planFormat_simple: '简洁',
+    standardsList: '主要课程标准列表',
+    standardsListHint:
+      'AI 起草教案、材料和游戏时，会先使用此列表。教师可以在每个表单中选择其他列表。',
   },
   onboarding: {
     title: '设置 TeacherHubPro',
@@ -2267,6 +2270,8 @@ export const zhAppA = {
     domain_other: '其他标准',
     prChoose: '选择代码',
     standardsList: '课程标准列表',
+    standardsListHint:
+      'AI 只使用此列表中的官方代码。如果列表中没有该科目的代码，则不使用任何代码。',
     list_none: '不使用（自行输入代码）',
     list_pr: '波多黎各',
     list_cc: 'US Common Core (CCSS)',

@@ -217,6 +217,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await page.getByRole('button', { name: last ? t('live.finish') : t('live.next') }).click();
     }
 
+    // The team board also shows between questions, so wait for the end of the game itself.
+    await expect(page.getByRole('heading', { name: t('live.finalResults') })).toBeVisible();
     const teams = page.getByRole('list', { name: t('live.teamBoard') });
     await expect(teams.getByRole('listitem')).toHaveCount(2);
     await expect(teams.getByRole('listitem').first()).toContainText(blue);

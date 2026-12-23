@@ -165,6 +165,11 @@ export const demoEn = {
         text: 'Write your weekly plan day by day and pick standards from the official Common Core and Puerto Rico lists. The app never invents a standard code.',
         alt: 'The weekly lesson planner with the Puerto Rico standards picker open.',
       },
+      schoolStandards: {
+        title: 'The AI follows your standards',
+        text: 'Choose your school’s standards list, Common Core or Puerto Rico. The AI drafts plans, materials and games with official codes from that list only.',
+        alt: 'The AI lesson plan form with the Puerto Rico standards list chosen.',
+      },
       planPrint: {
         title: 'Print in your school’s format',
         text: 'Print plans in the classic format with your school’s header, or in a simple one-page format.',

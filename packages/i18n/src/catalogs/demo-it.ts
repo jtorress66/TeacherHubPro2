@@ -169,6 +169,11 @@ export const demoIt: DemoMessages = {
         text: 'Scriva il piano settimanale giorno per giorno e scelga gli standard dagli elenchi ufficiali del Common Core e di Porto Rico. L’app non inventa mai un codice di standard.',
         alt: 'Il pianificatore settimanale con il selettore degli standard di Porto Rico aperto.',
       },
+      schoolStandards: {
+        title: 'L’IA segue i Suoi standard',
+        text: 'Scelga l’elenco di standard della Sua scuola: Common Core o Porto Rico. L’IA prepara piani, materiali e giochi solo con i codici ufficiali di quell’elenco.',
+        alt: 'Il modulo dei piani con l’IA e l’elenco di standard di Porto Rico selezionato.',
+      },
       planPrint: {
         title: 'Stampi nel formato della Sua scuola',
         text: 'Stampi i piani nel formato classico con l’intestazione della Sua scuola, oppure in un semplice formato di una pagina.',

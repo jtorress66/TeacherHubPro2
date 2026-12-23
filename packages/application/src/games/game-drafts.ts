@@ -1,6 +1,7 @@
 import {
   contentLabels,
   createGameRequest,
+  defaultStandardsList,
   ok,
   type GameContent,
   type GameId,
@@ -39,9 +40,11 @@ interface GameDraftPayload {
   readonly gameId: GameId | null;
 }
 
-/** A stored payload: jobs queued before learning supports carry none. */
+/** What requests carry since a later version, so jobs queued before it lack them. */
+type LaterFields = 'supports' | 'standardsList';
+
 interface StoredGameDraftPayload {
-  readonly request: Omit<GameRequest, 'supports'> & Partial<Pick<GameRequest, 'supports'>>;
+  readonly request: Omit<GameRequest, LaterFields> & Partial<Pick<GameRequest, LaterFields>>;
   readonly gameId: GameId | null;
 }
 
@@ -55,6 +58,8 @@ export interface GameDraftInput {
   readonly language?: string;
   /** Learning-support areas built into the game for everyone. */
   readonly supports?: readonly string[];
+  /** The official list the items may be tagged from. */
+  readonly standardsList?: string;
   /** Fresh items for this game: its kind, avoiding the items it has. */
   readonly gameId?: GameId;
 }
@@ -94,6 +99,7 @@ export class RequestGameDraft {
       language: input.language ?? input.actor.language,
       avoid,
       ...(input.supports === undefined ? {} : { supports: input.supports }),
+      ...(input.standardsList === undefined ? {} : { standardsList: input.standardsList }),
       ...(input.count === undefined ? {} : { count: input.count }),
     });
     if (!request.ok) return request;
@@ -116,7 +122,11 @@ export class GameDraftHandler implements JobHandler {
 
   async handle(job: Job): Promise<Result<GameDraft, { readonly code: JobFailure }>> {
     const payload = job.payload as StoredGameDraftPayload;
-    const request = { ...payload.request, supports: payload.request.supports ?? [] };
+    const request = {
+      ...payload.request,
+      supports: payload.request.supports ?? [],
+      standardsList: payload.request.standardsList ?? defaultStandardsList,
+    };
     const content = await this.deps.gameWriter.write(request);
     if (!content.ok) return content;
     return ok({ content: content.value, request, gameId: payload.gameId });

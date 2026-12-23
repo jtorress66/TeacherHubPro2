@@ -15,7 +15,7 @@ import {
   minDraftMinutes,
   planWeekdays,
   standardDomains,
-  standardSubjects,
+  planSubjects,
   subjectIntegrations,
   type LocalDate,
   type PlanBodyInput,
@@ -25,6 +25,7 @@ import {
   type PrChoice,
   type PrSubject,
   type StandardDomain,
+  type StandardsListId,
   type StandardSubject,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
@@ -62,6 +63,7 @@ import {
   type Errors,
   type Option,
 } from './form-fields.tsx';
+import { StandardsListSelect } from './standards-list-select.tsx';
 import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
 const initial: PlannerFormState = {};
@@ -233,7 +235,7 @@ function WeekFields(props: {
         startGrade={props.ccGrade}
       />
       <p>
-        <a href={`/${props.locale}/app/standards`} target="_blank" rel="noreferrer">
+        <a href={`/${props.locale}/app/standards?set=cc`} target="_blank" rel="noreferrer">
           {t('planner.browseStandards')}
         </a>
       </p>
@@ -375,7 +377,11 @@ function WeeklyFields(props: {
 }) {
   const t = createTranslator(props.locale);
   const { body, errors } = props;
-  const [selection, setSelection] = useState<StandardsSelection>(noList);
+  const [selection, setSelection] = useState<StandardsSelection>(
+    props.standardsOptions === undefined
+      ? noList
+      : chooseList(props.standardsOptions.start, props.standardsOptions, props.startGrade),
+  );
   const withCodes = useCategoriesWithCodes(selection);
   const ccGrade = isGradeLevel(props.startGrade) ? props.startGrade : null;
   const [first, second] = body.weeks;
@@ -779,6 +785,8 @@ export function DraftForm(props: {
   readonly classes: readonly Option[];
   readonly nextMonday: string;
   readonly curriculum: readonly CurriculumChoice[];
+  /** The school's main standards list. */
+  readonly standardsList: StandardsListId;
   /** TeacherHubPro 2.0 preview: the learning-support switches. */
   readonly learningSupports?: boolean;
 }) {
@@ -813,7 +821,7 @@ export function DraftForm(props: {
           id="subject"
           name="subject"
           label={t('drafts.subject')}
-          options={standardSubjects.map((s) => option(s, t(`drafts.subject_${s}`)))}
+          options={planSubjects.map((s) => option(s, t(`assistant.subject_${s}`)))}
           defaultValue={sent.text('subject', 'math')}
           error={errors?.subject}
         />
@@ -878,6 +886,12 @@ export function DraftForm(props: {
         label={t('drafts.instructions')}
         defaultValue={sent.text('instructions')}
         error={errors?.instructions}
+      />
+      <StandardsListSelect
+        locale={props.locale}
+        schoolList={props.standardsList}
+        sent={sent}
+        error={errors?.standardsList}
       />
       {learningSupports ? (
         <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports')} />

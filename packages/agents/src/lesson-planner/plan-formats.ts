@@ -6,16 +6,16 @@ import {
   maxPlanTextLength,
   maxShortTextLength,
   maxSkills,
-  standardsFor,
   stripWeekdayLabel,
   type ConversationalDraft,
   type DraftRequest,
   type LessonPlanKind,
   type PlanDayInput,
-  type Standard,
+  type ListedStandard,
   type WeeklyDraft,
 } from '@thp/domain';
 import { allowed, objects, text, texts, type Json } from '../drafting/json-reply.ts';
+import { codeLines, codesFor, givenCodes, listName } from '../drafting/standards.ts';
 import { requestLines } from './prompts.ts';
 
 /** How one kind of plan is asked for and read back. A new kind adds an entry here. */
@@ -25,18 +25,16 @@ export interface PlanFormat {
   parse(reply: Json, request: DraftRequest): WeeklyDraft | ConversationalDraft | null;
 }
 
-const descriptionLength = 160;
-
 /** The official codes the model may cite for this request. */
-export const allowedStandards = (request: DraftRequest): readonly Standard[] =>
-  request.subject === null ? [] : standardsFor(request.subject, request.grade);
+export const allowedStandards = (request: DraftRequest): readonly ListedStandard[] =>
+  codesFor(request);
 
-function standardsList(standards: readonly Standard[]): string {
+function standardsList(request: DraftRequest): string {
+  const standards = allowedStandards(request);
   if (standards.length === 0) {
-    return 'There are no Common Core codes for this subject and grade: return "standards": [].';
+    return `There are no ${listName(request)} codes for this subject and grade: return "standards": [].`;
   }
-  const lines = standards.map((s) => `${s.code}: ${s.description.slice(0, descriptionLength)}`);
-  return `Common Core codes you may cite (choose 1 to 4 that fit the topic):\n${lines.join('\n')}`;
+  return `${listName(request)} codes you may cite (choose 1 to 4 that fit the topic):\n${codeLines(standards)}`;
 }
 
 const short = `string (at most ${String(maxShortTextLength)} characters)`;
@@ -101,7 +99,7 @@ const weekly: PlanFormat = {
       'Draft a five-day weekly lesson plan.',
       ...requestLines(request),
       progression,
-      standardsList(allowedStandards(request)),
+      standardsList(request),
       `Reply with JSON in this shape:\n${weeklyShape}`,
     ].join('\n\n'),
 
@@ -109,13 +107,12 @@ const weekly: PlanFormat = {
     const objective = text(reply.objective);
     const days = objects(reply.days);
     if (objective === null || days.length !== 5) return null;
-    const codes = new Set(allowedStandards(request).map((s) => s.code));
     return {
       kind: 'weekly',
       unit: text(reply.unit),
       objective,
       skills: texts(reply.skills).slice(0, maxSkills),
-      standards: [...new Set(texts(reply.standards))].filter((code) => codes.has(code)),
+      standards: givenCodes(request, texts(reply.standards)),
       expectations: text(reply.expectations),
       days: days.map(weeklyDay),
     };

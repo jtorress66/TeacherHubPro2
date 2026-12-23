@@ -64,6 +64,7 @@ export default async function SettingsPage(
                   phone: school.phone,
                   email: school.email,
                   planFormat: school.planFormat,
+                  standardsList: school.standardsList,
                 }}
               />
             </section>

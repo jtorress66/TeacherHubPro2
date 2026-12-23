@@ -1,10 +1,20 @@
-import { err, maxGenerationLength, ok, removeUnknownCodes, type Result } from '@thp/domain';
+import {
+  err,
+  maxGenerationLength,
+  ok,
+  removeUnknownCodes,
+  type Result,
+  type StandardsListId,
+} from '@thp/domain';
 import type { LlmResponse } from '@thp/ports';
 
 const fence = /^```[a-z]*\s*\n([\s\S]*?)\n```\s*$/i;
 
 /** The Markdown in a reply, cleaned of invented codes, or what is wrong with it in plain words. */
-export function reviewContent(reply: LlmResponse): Result<string, string> {
+export function reviewContent(
+  reply: LlmResponse,
+  standardsList?: StandardsListId,
+): Result<string, string> {
   if (reply.stopReason === 'max_tokens') {
     return err('The reply was cut off before the end; keep it shorter.');
   }
@@ -15,5 +25,5 @@ export function reviewContent(reply: LlmResponse): Result<string, string> {
   if (text.length > maxGenerationLength) {
     return err(`The reply is too long; keep it under ${String(maxGenerationLength)} characters.`);
   }
-  return ok(removeUnknownCodes(text));
+  return ok(removeUnknownCodes(text, standardsList));
 }

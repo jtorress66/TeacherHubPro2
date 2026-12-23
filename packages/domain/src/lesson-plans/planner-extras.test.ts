@@ -140,6 +140,7 @@ describe('AI draft requests', () => {
       classId: null,
       followCurriculum: false,
       supports: [],
+      standardsList: 'common_core',
     });
   });
 
@@ -150,6 +151,37 @@ describe('AI draft requests', () => {
     expect(createDraftRequest({ ...request, supports: ['autism'] })).toEqual({
       ok: false,
       error: { field: 'supports', code: 'not_allowed' },
+    });
+  });
+
+  it('drafts for Spanish class, with the standards list the teacher chose', () => {
+    const chosen = { ...request, subject: 'spanish', standardsList: 'puerto_rico' };
+    expect(valueOf(createDraftRequest(chosen))).toMatchObject({
+      subject: 'spanish',
+      standardsList: 'puerto_rico',
+    });
+    expect(errorOf(createDraftRequest({ ...request, standardsList: 'mars' }))).toEqual({
+      field: 'standardsList',
+      code: 'not_allowed',
+    });
+  });
+
+  it('puts Puerto Rico codes from a draft in the plan’s categories', () => {
+    const { body } = draftedPlan(
+      {
+        kind: 'weekly',
+        unit: null,
+        objective: 'Read closely',
+        skills: [],
+        standards: ['7.R.1.1', '7.W.6'],
+        expectations: null,
+        days: [{}, {}, {}, {}, {}],
+      },
+      '2026-09-07' as LocalDate,
+    );
+    expect(body.kind === 'weekly' && body.weeks[0]).toMatchObject({
+      standards: [],
+      domainStandards: { reading: ['7.R.1.1'], writing: ['7.W.6'] },
     });
   });
 

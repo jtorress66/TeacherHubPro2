@@ -1721,6 +1721,9 @@ export const es: Messages = {
     planFormatHint: 'Cómo se ven impresos los planes semanales de tu escuela.',
     planFormat_classic: 'Clásico (dos semanas, con firmas)',
     planFormat_simple: 'Sencillo',
+    standardsList: 'Lista principal de estándares',
+    standardsListHint:
+      'La IA empieza con esta lista al preparar planes, materiales y juegos. Cada docente puede elegir otra lista en cada formulario.',
   },
   onboarding: {
     title: 'Configura TeacherHubPro',
@@ -2399,6 +2402,8 @@ export const es: Messages = {
     domain_other: 'Otros estándares',
     prChoose: 'Escoger códigos',
     standardsList: 'Lista de estándares',
+    standardsListHint:
+      'La IA usa solo códigos oficiales de esta lista. Si la lista no tiene códigos para la materia, no usa ninguno.',
     list_none: 'Ninguna (escribe tus propios códigos)',
     list_pr: 'Puerto Rico',
     list_cc: 'US Common Core (CCSS)',

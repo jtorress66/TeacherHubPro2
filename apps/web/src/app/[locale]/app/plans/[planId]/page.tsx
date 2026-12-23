@@ -61,7 +61,7 @@ export default async function PlanPage(props: Props) {
         body={plan.body}
         language={plan.language}
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
-        standardsOptions={standardsOptionsFor(classes)}
+        standardsOptions={standardsOptionsFor(classes, school.standardsList)}
         folders={folders}
         savedOnLoad={saved === '1'}
       />

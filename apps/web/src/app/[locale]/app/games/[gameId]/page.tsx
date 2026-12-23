@@ -352,6 +352,7 @@ export default async function GamePage(props: Props) {
         gameId={game.id}
         mode={game.mode}
         topic={game.title}
+        standardsList={school.standardsList}
         learningSupports={school.preview}
       />
 

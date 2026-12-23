@@ -165,6 +165,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0098_school_standards',
           '0097_shared_supports',
           '0096_plan_supports',
           '0095_observations',
@@ -368,10 +369,22 @@ describe('migrations', () => {
           '0095_observations',
           '0096_plan_supports',
           '0097_shared_supports',
+          '0098_school_standards',
         ],
       },
     });
     expect(await tableNames()).toHaveLength(122);
+  });
+
+  it('starts every school on Common Core after 0098', async () => {
+    await migrateDown(db);
+    await migrateToLatest(db);
+    await sql`INSERT INTO schools (id, name) VALUES (${schoolA}, 'Lincoln')`.execute(db);
+    const row = await sql<{
+      standards_list: string;
+    }>`SELECT standards_list FROM schools WHERE id = ${schoolA}`.execute(db);
+    expect(row.rows[0]?.standards_list).toBe('common_core');
+    await sql`DELETE FROM schools WHERE id = ${schoolA}`.execute(db);
   });
 
   it('keeps spoken answers off for every school after 0091', async () => {

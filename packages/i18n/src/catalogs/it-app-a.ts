@@ -1686,6 +1686,9 @@ export const itAppA = {
     planFormatHint: 'Come appaiono i piani settimanali della Sua scuola una volta stampati.',
     planFormat_classic: 'Classico (due settimane, con firme)',
     planFormat_simple: 'Semplice',
+    standardsList: 'Elenco di standard principale',
+    standardsListHint:
+      'L’IA parte da questo elenco quando prepara piani, materiali e giochi. I docenti possono scegliere un altro elenco in ogni modulo.',
   },
   onboarding: {
     title: 'Configuri TeacherHubPro',
@@ -2364,6 +2367,8 @@ export const itAppA = {
     domain_other: 'Altri standard',
     prChoose: 'Scegli i codici',
     standardsList: 'Elenco di standard',
+    standardsListHint:
+      'L’IA usa solo i codici ufficiali di questo elenco. Se l’elenco non ne ha per la materia, non ne usa nessuno.',
     list_none: 'Nessuno (digiti i Suoi codici)',
     list_pr: 'Porto Rico',
     list_cc: 'US Common Core (CCSS)',

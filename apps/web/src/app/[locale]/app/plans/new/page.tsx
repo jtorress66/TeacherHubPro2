@@ -31,7 +31,7 @@ export default async function NewPlanPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const search = await props.searchParams;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const today = app.today(await teacherTimeZone());
   const start = search.start ?? nextMonday(today);
@@ -85,7 +85,7 @@ export default async function NewPlanPage(props: Props) {
         body={content.body}
         language={content.language ?? null}
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
-        standardsOptions={standardsOptionsFor(classes)}
+        standardsOptions={standardsOptionsFor(classes, school.standardsList)}
         folders={folders.map(({ folder }) => ({ id: folder.id, name: folder.name }))}
       />
     </section>

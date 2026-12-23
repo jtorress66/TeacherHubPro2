@@ -24,7 +24,7 @@ function nextMonday(today: LocalDate): LocalDate {
 export default async function PrepPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const container = getAppContainer();
   const { guides } = await container.listCurriculumGuides.execute({ actor: user });
   const [classes, batches] = await Promise.all([
@@ -66,6 +66,7 @@ export default async function PrepPage(props: LocaleParams) {
             classes={prepClasses}
             weekStart={nextMonday(today)}
             curriculum={curriculumChoices(guides)}
+            standardsList={school.standardsList}
           />
         )}
       </section>

@@ -10,12 +10,13 @@ import {
   type ValidationError,
 } from '../shared/validation.ts';
 import { isMonday } from '../lesson-plans/plan-fields.ts';
+import { isPlanSubject, type PlanSubject } from '../lesson-plans/plan-draft.ts';
+import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
 import {
-  isGradeLevel,
-  standardSubjects,
-  type GradeLevel,
-  type StandardSubject,
-} from '../standards/common-core.ts';
+  defaultStandardsList,
+  isStandardsListId,
+  type StandardsListId,
+} from '../standards/standards-list.ts';
 import { checkEmailTemplate, type EmailTemplate } from './parent-email.ts';
 
 export const maxPrepPromptLength = 500;
@@ -35,7 +36,7 @@ export interface PrepRequest {
   readonly prompt: string;
   /** The week's Monday. */
   readonly weekStart: LocalDate;
-  readonly subject: StandardSubject;
+  readonly subject: PlanSubject;
   readonly grade: GradeLevel;
   readonly days: number;
   readonly options: PrepOptions;
@@ -45,6 +46,8 @@ export interface PrepRequest {
   readonly emailTemplate: EmailTemplate;
   /** Follow the school's curriculum guide for this subject and grade, when it has one. */
   readonly followCurriculum: boolean;
+  /** The official list whose codes the plan and worksheets may cite; missing on older batches. */
+  readonly standardsList?: StandardsListId;
 }
 
 export interface PrepRequestInput {
@@ -59,10 +62,8 @@ export interface PrepRequestInput {
   readonly language: string;
   readonly emailTemplate: EmailTemplate;
   readonly followCurriculum?: boolean;
+  readonly standardsList?: string;
 }
-
-const isStandardSubject = (value: string): value is StandardSubject =>
-  (standardSubjects as readonly string[]).includes(value);
 
 export function createPrepRequest(input: PrepRequestInput): Result<PrepRequest, ValidationError> {
   const prompt = requiredText('prompt', input.prompt, maxPrepPromptLength);
@@ -70,7 +71,7 @@ export function createPrepRequest(input: PrepRequestInput): Result<PrepRequest, 
   const weekStart = parseLocalDate('weekStart', input.weekStart);
   if (!weekStart.ok) return weekStart;
   if (!isMonday(weekStart.value)) return invalid('weekStart', 'not_allowed');
-  if (!isStandardSubject(input.subject)) return invalid('subject', 'not_allowed');
+  if (!isPlanSubject(input.subject)) return invalid('subject', 'not_allowed');
   if (!isGradeLevel(input.grade)) return invalid('grade', 'not_allowed');
   const { days } = input;
   if (!isWholeNumberIn(days, prepDaysRange)) return outOfRange('days', prepDaysRange);
@@ -80,6 +81,8 @@ export function createPrepRequest(input: PrepRequestInput): Result<PrepRequest, 
   if (!isLanguage(input.language)) return invalid('language', 'not_allowed');
   const template = checkEmailTemplate(input.emailTemplate);
   if (!template.ok) return template;
+  const standardsList = input.standardsList ?? defaultStandardsList;
+  if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
   return ok({
     classId: input.classId,
     prompt: prompt.value,
@@ -92,6 +95,7 @@ export function createPrepRequest(input: PrepRequestInput): Result<PrepRequest, 
     language: input.language,
     emailTemplate: template.value,
     followCurriculum: input.followCurriculum === true,
+    standardsList,
   });
 }
 

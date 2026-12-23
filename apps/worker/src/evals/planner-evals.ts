@@ -17,7 +17,7 @@ import {
   type EvalReport,
 } from './eval-report.ts';
 
-/** Fixed cases: every language, each subject, and a grade with no Common Core codes. */
+/** Fixed cases: every language, each subject, a grade with no Common Core codes, and the Puerto Rico list. */
 export const plannerCases: readonly (DraftRequestInput & { readonly name: string })[] = [
   {
     name: 'math grade 4 (en)',
@@ -108,6 +108,26 @@ export const plannerCases: readonly (DraftRequestInput & { readonly name: string
     topic: 'Rapporti e proporzioni',
     language: 'it',
     start: '2026-09-07',
+  },
+  {
+    name: 'math grade 4, Puerto Rico list (es)',
+    kind: 'weekly',
+    subject: 'math',
+    grade: '4',
+    topic: 'Fracciones en la recta numérica',
+    language: 'es',
+    start: '2026-09-07',
+    standardsList: 'puerto_rico',
+  },
+  {
+    name: 'Spanish grade 3, Puerto Rico list (es)',
+    kind: 'weekly',
+    subject: 'spanish',
+    grade: '3',
+    topic: 'Los personajes de un cuento',
+    language: 'es',
+    start: '2026-09-07',
+    standardsList: 'puerto_rico',
   },
 ];
 

@@ -247,6 +247,28 @@ describe('Games: AI drafts', () => {
     expect(world.gameWriter.requests[0]?.supports).toEqual(['attention']);
   });
 
+  it('passes on the standards list, and reads a job queued before there was a choice', async () => {
+    const world = makeWorld();
+    const s = await setUp(world);
+    const run = async (standardsList?: string, old = false) => {
+      valueOf(
+        await new RequestGameDraft(world).execute({
+          ...draftInput,
+          actor: s.actor,
+          ...(standardsList === undefined ? {} : { standardsList }),
+        }),
+      );
+      const claimed = await world.jobs.claimNext(['game.generate']);
+      if (claimed === null) throw new Error('no job');
+      const payload = structuredClone(claimed.payload) as { request: { standardsList?: string } };
+      if (old) delete payload.request.standardsList;
+      valueOf(await new GameDraftHandler(world).handle({ ...claimed, payload }));
+      return world.gameWriter.requests.at(-1)?.standardsList;
+    };
+    expect(await run('puerto_rico')).toBe('puerto_rico');
+    expect(await run(undefined, true)).toBe('common_core');
+  });
+
   it('a failed draft fails the job', async () => {
     const world = { ...makeWorld(), gameWriter: new FakeGameWriter('ai_unavailable') };
     const s = await setUp(world);

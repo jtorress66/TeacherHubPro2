@@ -9,7 +9,13 @@ import {
   type ValidationError,
 } from '../shared/validation.ts';
 import { draftDifficulties, type DraftDifficulty } from '../lesson-plans/plan-draft.ts';
-import { findStandard, isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
+import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
+import {
+  defaultStandardsList,
+  findInLists,
+  isStandardsListId,
+  type StandardsListId,
+} from '../standards/standards-list.ts';
 import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { isContentKind, maxItemTextLength, minItemsFor, type ContentKind } from './content.ts';
 import { wordSearchLimits } from './modes/word-search.ts';
@@ -25,11 +31,13 @@ export interface GameRequest {
   readonly language: Language;
   /** Items already in the game, so asking again writes fresh ones. */
   readonly avoid: readonly string[];
-  /** An official Common Core code to aim at, or none. */
+  /** An official code to aim at, or none. */
   readonly standard: string | null;
   readonly difficulty: DraftDifficulty;
   /** Learning-support areas built into the game for everyone (needs, never conditions). */
   readonly supports: readonly MaterialSupportArea[];
+  /** The official list the AI may tag the items from. */
+  readonly standardsList: StandardsListId;
 }
 
 export interface GameRequestInput {
@@ -43,6 +51,7 @@ export interface GameRequestInput {
   readonly standard?: string | null;
   readonly difficulty?: string;
   readonly supports?: readonly string[];
+  readonly standardsList?: string;
 }
 
 export interface CountRange {
@@ -85,7 +94,7 @@ export function createGameRequest(input: GameRequestInput): Result<GameRequest, 
   const count = input.count ?? range.default;
   if (!isWholeNumberIn(count, range)) return outOfRange('count', range);
   const standard = input.standard?.trim() ?? '';
-  if (standard !== '' && findStandard(standard) === null) {
+  if (standard !== '' && findInLists(standard) === null) {
     return invalid('standard', 'invalid_format');
   }
   const difficulty = input.difficulty ?? 'medium';
@@ -96,6 +105,8 @@ export function createGameRequest(input: GameRequestInput): Result<GameRequest, 
     .slice(0, maxAvoid);
   const supports = parseMaterialSupports('supports', input.supports);
   if (!supports.ok) return supports;
+  const standardsList = input.standardsList ?? defaultStandardsList;
+  if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
   return ok({
     kind: input.kind,
     subject: input.subject,
@@ -107,5 +118,6 @@ export function createGameRequest(input: GameRequestInput): Result<GameRequest, 
     standard: standard === '' ? null : standard,
     difficulty,
     supports: supports.value,
+    standardsList,
   });
 }

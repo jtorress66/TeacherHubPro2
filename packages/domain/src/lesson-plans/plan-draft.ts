@@ -11,12 +11,13 @@ import {
   requiredText,
   type ValidationError,
 } from '../shared/validation.ts';
+import { isGradeLevel, standardSubjects, type GradeLevel } from '../standards/common-core.ts';
 import {
-  isGradeLevel,
-  standardSubjects,
-  type GradeLevel,
-  type StandardSubject,
-} from '../standards/common-core.ts';
+  defaultStandardsList,
+  isStandardsListId,
+  placeCodes,
+  type StandardsListId,
+} from '../standards/standards-list.ts';
 import type { LessonPlanKind, PlanBodyInput } from './lesson-plan.ts';
 import { isMonday } from './plan-fields.ts';
 import type { PlanDayInput } from './weekly-plan.ts';
@@ -27,11 +28,18 @@ export const minDraftMinutes = 15;
 export const maxDraftMinutes = 240;
 export const maxInstructionsLength = 1000;
 
+/** The subjects a weekly plan can be drafted for: the standards subjects, and Spanish. */
+export const planSubjects = [...standardSubjects, 'spanish'] as const;
+export type PlanSubject = (typeof planSubjects)[number];
+
+export const isPlanSubject = (value: string): value is PlanSubject =>
+  (planSubjects as readonly string[]).includes(value);
+
 /** What a teacher asks the AI to draft. It holds no student data. */
 export interface DraftRequest {
   readonly kind: LessonPlanKind;
   /** Needed for weekly plans (it picks the standards); Conversational English has none. */
-  readonly subject: StandardSubject | null;
+  readonly subject: PlanSubject | null;
   readonly grade: GradeLevel;
   readonly topic: string;
   readonly difficulty: DraftDifficulty;
@@ -45,6 +53,8 @@ export interface DraftRequest {
   readonly followCurriculum: boolean;
   /** Learning-support areas the material is also written for (needs, never conditions). */
   readonly supports: readonly MaterialSupportArea[];
+  /** The official list whose codes the AI may cite. */
+  readonly standardsList: StandardsListId;
 }
 
 export interface DraftRequestInput {
@@ -60,6 +70,7 @@ export interface DraftRequestInput {
   readonly classId?: ClassId | null;
   readonly followCurriculum?: boolean;
   readonly supports?: readonly string[];
+  readonly standardsList?: string;
 }
 
 const kindNeeds: Readonly<Record<LessonPlanKind, { subject: boolean; monday: boolean }>> = {
@@ -75,9 +86,7 @@ export function createDraftRequest(
   if (!isKind(input.kind)) return invalid('kind', 'not_allowed');
   const needs = kindNeeds[input.kind];
   const subject = input.subject ?? null;
-  if (subject !== null && !(standardSubjects as readonly string[]).includes(subject)) {
-    return invalid('subject', 'not_allowed');
-  }
+  if (subject !== null && !isPlanSubject(subject)) return invalid('subject', 'not_allowed');
   if (needs.subject && subject === null) return invalid('subject', 'required');
   if (!isGradeLevel(input.grade)) return invalid('grade', 'not_allowed');
   const topic = requiredText('topic', input.topic);
@@ -97,10 +106,12 @@ export function createDraftRequest(
   if (needs.monday && !isMonday(start.value)) return invalid('start', 'not_allowed');
   const supports = parseMaterialSupports('supports', input.supports);
   if (!supports.ok) return supports;
+  const standardsList = input.standardsList ?? defaultStandardsList;
+  if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
 
   return ok({
     kind: input.kind,
-    subject: needs.subject ? (subject as StandardSubject) : null,
+    subject: needs.subject ? subject : null,
     grade: input.grade,
     topic: topic.value,
     difficulty: difficulty as DraftDifficulty,
@@ -111,6 +122,7 @@ export function createDraftRequest(
     classId: input.classId ?? null,
     followCurriculum: input.followCurriculum === true,
     supports: supports.value,
+    standardsList,
   });
 }
 
@@ -161,7 +173,7 @@ const fromDraft: {
           weekStart: start,
           objective: draft.objective,
           skills: draft.skills,
-          standards: draft.standards,
+          ...placeCodes(draft.standards),
           expectations: draft.expectations,
           days: draft.days,
         },

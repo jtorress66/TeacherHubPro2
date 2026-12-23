@@ -33,6 +33,7 @@ export default async function DraftPlanPage(props: LocaleParams) {
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
         nextMonday={nextMonday(app.today(await teacherTimeZone()))}
         curriculum={curriculumChoices(guides)}
+        standardsList={school.standardsList}
         learningSupports={school.preview}
       />
     </section>

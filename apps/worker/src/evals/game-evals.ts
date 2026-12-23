@@ -61,6 +61,15 @@ export const gameCases: readonly (GameRequestInput & { readonly count: number })
     language: 'pt',
     count: 2,
   },
+  {
+    kind: 'statements',
+    subject: 'math',
+    grade: '4',
+    topic: 'Números mixtos',
+    language: 'es',
+    count: 4,
+    standardsList: 'puerto_rico',
+  },
 ];
 
 export type GameReport = EvalReport<GameMetric>;

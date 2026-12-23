@@ -48,6 +48,7 @@ export default async function AssistantPage(props: Props) {
         locale={locale}
         curriculum={curriculumChoices(guides)}
         start={start}
+        standardsList={school.standardsList}
         learningSupports={school.preview}
       />
       <section id="word-post-card" className="card stack" aria-labelledby="word-post-heading">

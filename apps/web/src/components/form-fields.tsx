@@ -138,13 +138,20 @@ export function Select(props: {
   readonly label: string;
   readonly options: readonly Option[];
   readonly empty?: string;
+  readonly hint?: string;
   readonly defaultValue?: string | null | undefined;
   readonly error?: string | undefined;
 }) {
+  const hintId = props.hint === undefined ? undefined : `${props.id}-hint`;
   return (
     <div className="field">
       <label htmlFor={props.id}>{props.label}</label>
-      <select id={props.id} name={props.name} defaultValue={props.defaultValue ?? ''}>
+      <select
+        id={props.id}
+        name={props.name}
+        defaultValue={props.defaultValue ?? ''}
+        aria-describedby={hintId}
+      >
         {props.empty === undefined ? null : <option value="">{props.empty}</option>}
         {props.options.map((option) => (
           <option key={option.id} value={option.id}>
@@ -152,6 +159,11 @@ export function Select(props: {
           </option>
         ))}
       </select>
+      {props.hint === undefined ? null : (
+        <p id={hintId} className="hint">
+          {props.hint}
+        </p>
+      )}
       <ErrorText id={props.id} message={props.error} />
     </div>
   );

@@ -49,6 +49,7 @@ const school = (id: string, createdAt: Date) =>
       name: id,
       name_key: id,
       plan_format: 'simple',
+      standards_list: 'common_core',
       ai_enabled: true,
       student_flags_enabled: true,
       student_links_need_consent: false,

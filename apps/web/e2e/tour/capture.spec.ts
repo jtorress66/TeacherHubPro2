@@ -203,6 +203,16 @@ async function planning(tour: Tour) {
   await take(tour, 'planner', { focus: page.getByRole('dialog') });
   await page.keyboard.press('Escape');
 
+  // The AI's form, with the Puerto Rico list chosen.
+  await page.goto(`/${locale}/app/plans/draft`);
+  await page.getByLabel(t('drafts.topic'), { exact: true }).fill(t('sample.planUnit'));
+  const list = page.getByLabel(t('planner.standardsList'), { exact: true });
+  await list.selectOption({ label: t('standards.set_puerto_rico') });
+  await list.evaluate((field) => {
+    field.scrollIntoView({ block: 'center' });
+  });
+  await take(tour, 'schoolStandards', { focus: list });
+
   await page.goto(`/${locale}/app/plans`);
   await page
     .getByRole('link', { name: t('sample.planUnit') })

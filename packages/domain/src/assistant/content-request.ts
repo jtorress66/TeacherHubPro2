@@ -9,12 +9,12 @@ import {
   requiredText,
   type ValidationError,
 } from '../shared/validation.ts';
+import { isGradeLevel, standardSubjects, type GradeLevel } from '../standards/common-core.ts';
 import {
-  isGradeLevel,
-  standardSubjects,
-  type GradeLevel,
-  type StandardSubject,
-} from '../standards/common-core.ts';
+  defaultStandardsList,
+  isStandardsListId,
+  type StandardsListId,
+} from '../standards/standards-list.ts';
 import {
   draftDifficulties,
   maxInstructionsLength,
@@ -70,6 +70,8 @@ export interface ContentRequest {
   readonly supports: readonly MaterialSupportArea[];
   /** Follow the school's curriculum guide for this subject and grade, when it has one. */
   readonly followCurriculum: boolean;
+  /** The official list whose codes the AI may cite. */
+  readonly standardsList: StandardsListId;
 }
 
 export interface ContentRequestInput {
@@ -85,6 +87,7 @@ export interface ContentRequestInput {
   readonly esl?: boolean;
   readonly supports?: readonly string[];
   readonly followCurriculum?: boolean;
+  readonly standardsList?: string;
 }
 
 interface Range {
@@ -141,6 +144,8 @@ export function createContentRequest(
   if (!instructions.ok) return instructions;
   const supports = parseMaterialSupports('supports', input.supports);
   if (!supports.ok) return supports;
+  const standardsList = input.standardsList ?? defaultStandardsList;
+  if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
   return ok({
     type: input.type,
     subject: input.subject,
@@ -154,14 +159,6 @@ export function createContentRequest(
     esl: input.esl === true,
     supports: supports.value,
     followCurriculum: input.followCurriculum === true,
+    standardsList,
   });
 }
-
-/** The Common Core subject whose codes the assistant may cite, or null for other subjects. */
-export const standardSubjectOf = (request: ContentRequest): StandardSubject | null =>
-  (standardSubjects as readonly string[]).includes(request.subject)
-    ? (request.subject as StandardSubject)
-    : null;
-
-export const usesStandards = (request: ContentRequest): boolean =>
-  standardSubjectOf(request) !== null;
