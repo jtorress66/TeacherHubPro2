@@ -165,6 +165,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0096_plan_supports',
           '0095_observations',
           '0094_preview_for_all',
           '0093_game_versions',
@@ -364,6 +365,7 @@ describe('migrations', () => {
           '0093_game_versions',
           '0094_preview_for_all',
           '0095_observations',
+          '0096_plan_supports',
         ],
       },
     });

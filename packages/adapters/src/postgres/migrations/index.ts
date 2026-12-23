@@ -93,6 +93,7 @@ import * as spokenAnswers from './0091_spoken_answers.ts';
 import * as assignmentVersions from './0092_assignment_versions.ts';
 import * as gameVersions from './0093_game_versions.ts';
 import * as observations from './0095_observations.ts';
+import * as planSupports from './0096_plan_supports.ts';
 import * as previewForAll from './0094_preview_for_all.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
@@ -192,6 +193,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0093_game_versions': gameVersions,
   '0094_preview_for_all': previewForAll,
   '0095_observations': observations,
+  '0096_plan_supports': planSupports,
 };
 
 export const migrationProvider: MigrationProvider = {

@@ -792,7 +792,10 @@ function supportPlanReply(request: LlmRequest): string {
       .split('\n')
       .find((text) => text.startsWith(label))
       ?.slice(label.length) ?? '{}';
-  const group = JSON.parse(line) as { readonly standard?: { readonly code?: string } };
+  const group = JSON.parse(line) as {
+    readonly standard?: { readonly code?: string };
+    readonly level?: string;
+  };
   const code = group.standard?.code ?? '';
   return JSON.stringify({
     standard: code,
@@ -805,6 +808,13 @@ function supportPlanReply(request: LlmRequest): string {
     materials: ['worksheet', 'quiz', 'game'],
     check: 'Quick quiz: 5 questions',
     reviewInDays: 10,
+    supports:
+      group.level === 'demonstrated'
+        ? []
+        : [
+            { support: 'number_line', reason: 'Local draft: 1/2 = 2/4' },
+            { support: 'visuals', reason: 'Local draft: model it' },
+          ],
   });
 }
 

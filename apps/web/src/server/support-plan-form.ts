@@ -1,4 +1,10 @@
-import { maxSupportActivities, type SupportActivity, type SupportPlanEdits } from '@thp/domain';
+import {
+  maxSupportActivities,
+  suggestableSupports,
+  type StudentSupport,
+  type SupportActivity,
+  type SupportPlanEdits,
+} from '@thp/domain';
 import type { SubmittedValues } from './form-values.ts';
 
 const text = (data: FormData, key: string): string => {
@@ -8,6 +14,9 @@ const text = (data: FormData, key: string): string => {
 
 const texts = (data: FormData, key: string): string[] =>
   data.getAll(key).filter((value): value is string => typeof value === 'string');
+
+/** The name of the checkboxes that say which students get a suggested support. */
+export const supportField = (support: StudentSupport): string => `support-${support}`;
 
 /**
  * The plan as the teacher sent it from the edit form: activity rows pair up by position, and a
@@ -25,6 +34,9 @@ export function supportPlanEdits(data: FormData): SupportPlanEdits {
     materials: texts(data, 'materials'),
     check: text(data, 'check'),
     reviewDate: text(data, 'reviewDate'),
+    supports: suggestableSupports
+      .map((support) => ({ support, students: texts(data, supportField(support)) }))
+      .filter((row) => row.students.length > 0),
   };
 }
 

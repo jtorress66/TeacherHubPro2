@@ -53,6 +53,23 @@ export function SupportPlanCard(props: {
             ))}
           </ol>
         </dd>
+        {plan.supports.length === 0 ? null : (
+          <>
+            <dt>{t('skills.planSupportsOn')}</dt>
+            <dd>
+              <ul className="plan-supports-on">
+                {plan.supports.map(({ support, students }) => (
+                  <li key={support}>
+                    {t('skills.planSupportLine', {
+                      support: t(`skills.support_${support}`),
+                      names: students.map((id) => view.names[id] ?? '—').join(', '),
+                    })}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        )}
         <dt>{t('skills.planCheck')}</dt>
         <dd>{plan.check}</dd>
       </dl>

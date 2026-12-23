@@ -949,6 +949,13 @@ export const en = {
     planCheck: 'Follow-up check',
     planReviewDate: 'Review date',
     planReviewHint: 'When to check whether the plan worked, within the next 60 days.',
+    planSupports: 'Supports to try',
+    planSupportsHint:
+      'Suggested for this skill. Tick who should get one: nobody gets a support unless you tick them. Approving the plan turns it on under “What helps”.',
+    planSupportWho: 'Who gets “{support}”?',
+    planSupportHas: 'Already has it: {names}',
+    planSupportsOn: 'Supports turned on',
+    planSupportLine: '{support}: {names}',
     planApprove: 'Approve plan',
     planSaved: 'Support plan approved and saved.',
     plansTitle: 'Support plans',

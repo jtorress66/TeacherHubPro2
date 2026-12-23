@@ -22,6 +22,7 @@ export function supportPlanRepositoryContract(
       ...plan,
       goal: 'Order three fractions',
       materials: [],
+      supports: [{ support: 'visuals' as const, students: [] }],
       followUpAssignmentId: 'assignment-1' as AssignmentId,
       outcome: 'partly' as const,
       outcomeNote: 'Two of three moved up.',
@@ -53,8 +54,8 @@ export function supportPlanRepositoryContract(
         },
         { materials: ['game'], activities: [{ text: 'Design a fraction puzzle', minutes: 20 }] },
       );
-      // Plans approved before 2.5 have no recorded "before".
-      const unrecorded = { ...older, baseline: null };
+      // Plans approved before 2.5 have no recorded "before", and before part 5 no supports.
+      const unrecorded = { ...older, baseline: null, supports: [] };
       await repo.save(unrecorded);
       await repo.save(newer);
 

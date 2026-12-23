@@ -12,6 +12,7 @@ const request: SupportPlanRequest = {
   grade: '4',
   language: 'en',
   missedQuestions: ['Which is greater: 3/8 or 3/5?'],
+  supportAreas: [],
 };
 const testCase: SupportPlanCase = {
   request,
@@ -25,6 +26,7 @@ const draft = (goal: string): SupportPlanDraft => ({
   materials: ['game'],
   check: 'A short quiz',
   reviewInDays: 10,
+  supports: [],
 });
 
 describe('scoreSupportPlan', () => {
@@ -34,6 +36,7 @@ describe('scoreSupportPlan', () => {
       language: 0,
       focus: 0,
       fitsLevel: 0,
+      supports: 0,
     });
   });
 
@@ -43,6 +46,7 @@ describe('scoreSupportPlan', () => {
       language: 1,
       focus: 1,
       fitsLevel: 1,
+      supports: 1,
     });
   });
 
@@ -52,7 +56,20 @@ describe('scoreSupportPlan', () => {
       language: 1,
       focus: 0.5,
       fitsLevel: 0,
+      supports: 1,
     });
+  });
+
+  it('expects supports for a group still learning the skill, and none for enrichment', () => {
+    const learning = { ...testCase, request: { ...request, level: 'reteach' as const } };
+    const fractions = draft('Compare fractions');
+    const helped = {
+      ...fractions,
+      supports: [{ support: 'number_line' as const, reason: 'Shows the distance from zero.' }],
+    };
+    expect(scoreSupportPlan(learning, helped).supports).toBe(1);
+    expect(scoreSupportPlan(learning, fractions).supports).toBe(0);
+    expect(scoreSupportPlan(testCase, helped).supports).toBe(0);
   });
 
   it('marks down a plan in another language', () => {

@@ -17,6 +17,7 @@ import {
   requiredText,
   type ValidationError,
 } from '../shared/validation.ts';
+import { studentSupports, type StudentSupport } from '../students/student-profile.ts';
 import type { SkillAssignment, SkillLevel, SkillSubmission } from './student-skills.ts';
 
 /** The groups a plan is made for: targeted support, reinforcement and enrichment. */
@@ -44,6 +45,28 @@ export const maxStrategyLength = 1000;
 export const maxActivityLength = 300;
 export const maxCheckLength = 500;
 
+/**
+ * The supports a plan may suggest: all but the two a plan should not decide, one that changes how
+ * work is graded and one the whole school must turn on first.
+ */
+export const suggestableSupports: readonly StudentSupport[] = studentSupports.filter(
+  (support) => support !== 'spelling_not_counted' && support !== 'spoken_answers',
+);
+export const maxSuggestedSupports = 3;
+export const maxSupportReasonLength = 160;
+
+/** A support the AI suggests for the skill, and why; the teacher picks who gets it, if anyone. */
+export interface SuggestedSupport {
+  readonly support: StudentSupport;
+  readonly reason: string;
+}
+
+/** A support the teacher turned on with the plan, and for whom. */
+export interface PlanSupport {
+  readonly support: StudentSupport;
+  readonly students: readonly StudentId[];
+}
+
 export interface SupportActivity {
   readonly text: string;
   readonly minutes: number;
@@ -61,6 +84,7 @@ export interface SupportPlanContent {
 /** The AI's draft: the plan, and when it suggests checking whether it worked. */
 export interface SupportPlanDraft extends SupportPlanContent {
   readonly reviewInDays: number;
+  readonly supports: readonly SuggestedSupport[];
 }
 
 /**
@@ -77,6 +101,8 @@ export interface SupportPlan extends SupportPlanContent {
   readonly students: readonly StudentId[];
   readonly reviewDate: LocalDate;
   readonly approvedAt: Date;
+  /** The supports turned on with the plan; empty when none were, or for earlier plans. */
+  readonly supports: readonly PlanSupport[];
   /**
    * Each student's whole percent on the standard when the plan was approved (null for a student
    * without one); null for plans approved before it was recorded.
@@ -102,12 +128,14 @@ export interface SupportPlanEdits {
   readonly materials: readonly string[];
   readonly check: string;
   readonly reviewDate: string;
+  /** Each suggested support with the students ticked for it. */
+  readonly supports?: readonly { readonly support: string; readonly students: readonly string[] }[];
 }
 
 type FollowUpFields = 'followUpAssignmentId' | 'outcome' | 'outcomeNote' | 'outcomeAt';
 export type SupportPlanFacts = Omit<
   SupportPlan,
-  keyof SupportPlanContent | 'reviewDate' | FollowUpFields
+  keyof SupportPlanContent | 'reviewDate' | 'supports' | FollowUpFields
 >;
 
 function checkActivities(
@@ -133,6 +161,30 @@ function checkMaterials(materials: readonly string[]): Result<SupportMaterial[],
   }
   if (new Set(materials).size !== materials.length) return invalid('materials', 'duplicate');
   return ok(materials as SupportMaterial[]);
+}
+
+/** Supports from the list, each once, for students in the group; one with nobody is left out. */
+function checkSupports(
+  rows: NonNullable<SupportPlanEdits['supports']>,
+  facts: Pick<SupportPlanFacts, 'students' | 'level'>,
+): Result<PlanSupport[], ValidationError> {
+  const chosen = rows.filter((row) => row.students.length > 0);
+  if (chosen.length > 0 && facts.level === 'demonstrated')
+    return invalid('supports', 'not_allowed');
+  if (chosen.length > maxSuggestedSupports) return invalid('supports', 'too_large');
+  if (new Set(chosen.map((row) => row.support)).size !== chosen.length) {
+    return invalid('supports', 'duplicate');
+  }
+  const supports: PlanSupport[] = [];
+  for (const row of chosen) {
+    const support = suggestableSupports.find((one) => one === row.support);
+    const students = facts.students.filter((id) => row.students.includes(id));
+    if (support === undefined || students.length !== new Set(row.students).size) {
+      return invalid('supports', 'not_allowed');
+    }
+    supports.push({ support, students });
+  }
+  return ok(supports);
 }
 
 function checkReviewDate(value: string, today: LocalDate): Result<LocalDate, ValidationError> {
@@ -164,6 +216,8 @@ export function createSupportPlan(
   if (!check.ok) return check;
   const reviewDate = checkReviewDate(edits.reviewDate, today);
   if (!reviewDate.ok) return reviewDate;
+  const supports = checkSupports(edits.supports ?? [], facts);
+  if (!supports.ok) return supports;
   return ok({
     ...facts,
     goal: goal.value,
@@ -172,6 +226,7 @@ export function createSupportPlan(
     materials: materials.value,
     check: check.value,
     reviewDate: reviewDate.value,
+    supports: supports.value,
     followUpAssignmentId: null,
     outcome: null,
     outcomeNote: null,

@@ -1000,6 +1000,7 @@ export interface SupportPlansTable {
   outcome: string | null;
   outcome_note: string | null;
   outcome_at: Date | null;
+  supports: Json;
 }
 
 type Cents = ColumnType<string, number, number>;
