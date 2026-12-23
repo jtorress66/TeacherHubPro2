@@ -19,6 +19,7 @@ export function studentProfileRepositoryContract(
       ...profile,
       supports: ['read_aloud' as const],
       interests: [],
+      shared: [],
       updatedAt: new Date('2026-12-18T15:00:00Z'),
     }),
   });

@@ -110,5 +110,22 @@ export async function familyCards(tour: Tour) {
   await expect(card).toHaveCount(1);
   await reveal(family.locator('#family-learning-heading'));
   await take(tour, 'familyCards', { page: family, focus: card });
+
+  // What helps Lucía: her teacher shares two of her supports, and her family sees those two.
+  await page.goto(tour.importedClass);
+  await page.getByRole('link', { name: 'Ortiz', exact: true }).click();
+  const share = page.getByRole('form', { name: t('familySupports.shareTitle') });
+  for (const name of ['read_aloud', 'one_at_a_time'] as const) {
+    await share.getByRole('checkbox', { name: t(`skills.support_${name}`), exact: true }).check();
+  }
+  await share.getByRole('button', { name: t('familySupports.shareSave') }).click();
+  await expect(page.getByTestId('family-supports-status')).toHaveText(
+    t('familySupports.statusShared', { count: 2 }),
+  );
+  await family.reload();
+  const supports = family.getByTestId('family-support');
+  await expect(supports).toHaveCount(2);
+  await reveal(family.locator('#family-supports-heading'));
+  await take(tour, 'familySupports', { page: family, focus: supports.first() });
   await phone.close();
 }

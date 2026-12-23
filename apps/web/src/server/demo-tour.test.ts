@@ -76,7 +76,7 @@ describe('the demo tour', () => {
       'sharedLibrary',
     ]);
     expect(['studyHelper', 'projects'].map(chapterOf)).toEqual(['learning', 'learning']);
-    expect(chapterOf('familyCards')).toBe('families');
+    expect(['familyCards', 'familySupports'].map(chapterOf)).toEqual(['families', 'families']);
     expect(['schoolLearning', 'impactReport', 'privacyCenter', 'pilot'].map(chapterOf)).toEqual([
       'schools',
       'schools',
@@ -90,6 +90,7 @@ describe('the demo tour', () => {
     // Students and families see theirs on a phone.
     expect(tourSteps.find((s) => s.id === 'studyHelper')?.device).toBe('phone');
     expect(tourSteps.find((s) => s.id === 'familyCards')?.device).toBe('phone');
+    expect(tourSteps.find((s) => s.id === 'familySupports')?.device).toBe('phone');
     // The new chapter follows the gradebook; growing as a teacher comes last.
     const order = tourChapters.map((c) => c.id);
     expect(order.indexOf('students')).toBe(order.indexOf('gradebook') + 1);

@@ -16,6 +16,7 @@ import { admissionsEs } from './admissions-es.ts';
 import { contactsEs } from './contacts-es.ts';
 import { businessEs } from './business-es.ts';
 import { observeEs } from './observe-es.ts';
+import { familySupportsEs } from './family-supports-es.ts';
 import { followUpsEs } from './follow-ups-es.ts';
 import { blogEs } from './blog-es.ts';
 import { marketingEs } from './marketing-es.ts';
@@ -36,6 +37,7 @@ export const es: Messages = {
   ...contactsEs,
   ...businessEs,
   ...observeEs,
+  ...familySupportsEs,
   ...followUpsEs,
   ...blogEs,
   ...lunchMenuEs,
@@ -499,7 +501,7 @@ export const es: Messages = {
     privacyWhoSees_admin: 'Todas las clases y estudiantes de la escuela, excepto las notas privadas, las observaciones y el coach de crecimiento de los maestros.',
     privacyWhoChanges_admin: 'La configuración de la escuela, los usuarios y sus roles, y todas las clases.',
     privacyWho_family: 'Familias',
-    privacyWhoSees_family: 'El portal de su propio hijo, mediante un enlace privado: notas confirmadas por el maestro, asistencia y mensajes.',
+    privacyWhoSees_family: 'El portal de su propio hijo, mediante un enlace privado: notas confirmadas por el maestro, asistencia, mensajes y los apoyos que el maestro decidió compartir.',
     privacyWhoChanges_family: 'Sus respuestas a las solicitudes de consentimiento, y sus mensajes.',
     privacyWho_student: 'Estudiantes',
     privacyWhoSees_student: 'Sus propias tareas y práctica, mediante un enlace privado.',
@@ -1421,6 +1423,8 @@ export const es: Messages = {
     action_ai_game_version_approved: 'Aprobó una versión adaptada de un juego',
     action_support_plan_outcome_recorded: 'registró el resultado de un plan de apoyo',
     action_student_supports_updated: 'actualizó los apoyos de un estudiante',
+    action_student_supports_shared: 'compartió los apoyos de un estudiante con su familia',
+    action_student_supports_unshared: 'dejó de compartir los apoyos de un estudiante con su familia',
     action_resource_shared: 'compartió un trabajo en la biblioteca',
     action_resource_unshared: 'dejó de compartir un trabajo en la biblioteca',
     action_resource_copied: 'copió un trabajo de la biblioteca',

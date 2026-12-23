@@ -361,6 +361,7 @@ export class ApproveSupportPlan {
         {
           supports: [...before.supports, ...added.map((row) => row.support)],
           interests: before.interests,
+          shared: before.shared,
         },
         plan.approvedAt,
       );

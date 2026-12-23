@@ -6038,3 +6038,34 @@ tr[aria-current='true'] {
     animation: none;
   }
 }
+
+/* Learning-differences support, part 5: what helps a child, on their family's portal. */
+.family-card h3,
+.family-card h4 {
+  margin: 0;
+  color: var(--heading);
+  font-size: 1.1rem;
+}
+
+.family-support-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.family-card .family-support-home {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.family-share-preview {
+  padding: 1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.family-share-preview h3 {
+  margin: 0;
+  font-size: 1rem;
+}

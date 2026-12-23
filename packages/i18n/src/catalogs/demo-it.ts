@@ -509,6 +509,11 @@ export const demoIt: DemoMessages = {
         text: 'L’IA prepara una scheda che spiega un’abilità nella lingua della famiglia. Le famiglie la vedono solo dopo che Lei l’ha controllata e condivisa.',
         alt: 'Il telefono di una famiglia con una scheda su un’abilità che il figlio sta imparando.',
       },
+      familySupports: {
+        title: 'Le famiglie vedono che cosa aiuta',
+        text: 'Scelga quali supporti vede la famiglia. Il portale spiega che cosa fa ciascuno a scuola, con un’idea semplice per casa. Può smettere di condividere quando vuole.',
+        alt: 'Il telefono di una famiglia con ciò che aiuta il figlio, a scuola e a casa.',
+      },
       schoolLearning: {
         title: 'L’apprendimento in tutta la scuola',
         text: 'La dirigenza vede i livelli di abilità di tutte le classi dai risultati confermati, senza nomi di studenti, e come sono cambiati.',

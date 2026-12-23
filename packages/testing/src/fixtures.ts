@@ -761,6 +761,7 @@ export const aStudentProfile = (overrides: Partial<StudentProfile> = {}): Studen
   schoolId,
   supports: ['extra_time', 'visuals'],
   interests: ['Baseball'],
+  shared: ['visuals'],
   updatedAt: new Date('2026-12-17T15:00:00Z'),
   ...overrides,
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { familyCardIn } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
+import { FamilySupportCards } from '../../../../components/family-support-cards.tsx';
 import { FamilyCardItem } from '../../../../components/family-card-view.tsx';
 import { PrintButton } from '../../../../components/browser-helpers.tsx';
 import { ConsentAnswerForm } from '../../../../components/consent-forms.tsx';
@@ -61,6 +62,7 @@ export default async function FamilyPortalPage(props: Props) {
     progressReports,
     homework,
     learning,
+    supports,
   } = found.value;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const date = (value: string) => day.format(new Date(`${value}T12:00:00Z`));
@@ -110,6 +112,19 @@ export default async function FamilyPortalPage(props: Props) {
             ))}
           </div>
           <p className="hint">{t('skills.familyProgressNote')}</p>
+        </section>
+      )}
+
+      {supports.length === 0 ? null : (
+        <section className="stack family-learning" aria-labelledby="family-supports-heading">
+          <h2 id="family-supports-heading">
+            {t('familySupports.portalTitle', { name: firstName })}
+          </h2>
+          <p className="hint">{t('familySupports.portalIntro')}</p>
+          <FamilySupportCards locale={locale} supports={supports} heading="h3" />
+          <p className="no-print">
+            <a href="#family-messages-heading">{t('familySupports.portalAsk')}</a>
+          </p>
         </section>
       )}
 

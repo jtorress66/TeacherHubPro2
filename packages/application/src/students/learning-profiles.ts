@@ -4,6 +4,7 @@ import {
   learningProfile,
   ok,
   setStudentProfile,
+  shareSupports,
   standardGrowth,
   studentSkills,
   type AuditEventId,
@@ -165,9 +166,10 @@ export class SetStudentSupports {
     if (!found.ok) return found;
     const { cls, student } = found.value;
     const now = this.deps.clock.now();
+    const before = await this.deps.studentProfiles.findById(cls.schoolId, student.id);
     const profile = setStudentProfile(
       { id: student.id, schoolId: cls.schoolId },
-      { supports: input.supports, interests: input.interests },
+      { supports: input.supports, interests: input.interests, shared: before?.shared ?? [] },
       now,
     );
     if (!profile.ok) return profile;
@@ -179,6 +181,47 @@ export class SetStudentSupports {
       action: 'student_supports_updated',
       targetId: student.id,
       at: now,
+      review: null,
+      count: null,
+      classId: cls.id,
+    });
+    return profile;
+  }
+}
+
+/**
+ * Chooses which of a student's supports their family sees on the portal, for the class's teacher or
+ * a school admin; none stops sharing. The activity log notes only that it changed.
+ */
+export class ShareSupports {
+  constructor(
+    private readonly deps: FindDeps & {
+      readonly studentProfiles: StudentProfileRepository;
+      readonly auditLog: AuditLog;
+      readonly ids: IdGenerator;
+      readonly clock: Clock;
+    },
+  ) {}
+
+  async execute(
+    input: StudentInput & { readonly supports: readonly string[] },
+  ): Promise<Result<StudentProfile, UseCaseError>> {
+    const found = await findClassStudent(this.deps, input);
+    if (!found.ok) return found;
+    const { cls, student } = found.value;
+    const facts = { id: student.id, schoolId: cls.schoolId };
+    const saved = await this.deps.studentProfiles.findById(cls.schoolId, student.id);
+    const profile = shareSupports(saved ?? emptyStudentProfile(facts), input.supports);
+    if (!profile.ok) return profile;
+    await this.deps.studentProfiles.save(profile.value);
+    await this.deps.auditLog.record({
+      id: this.deps.ids.next() as AuditEventId,
+      schoolId: cls.schoolId,
+      actorId: input.actor.id,
+      action:
+        profile.value.shared.length > 0 ? 'student_supports_shared' : 'student_supports_unshared',
+      targetId: student.id,
+      at: this.deps.clock.now(),
       review: null,
       count: null,
       classId: cls.id,

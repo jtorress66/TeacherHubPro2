@@ -94,6 +94,7 @@ describe('A student’s learning profile', () => {
       schoolId: s.actor.schoolId,
       supports: [],
       interests: [],
+      shared: [],
       updatedAt: null,
     });
   });
@@ -115,6 +116,7 @@ describe('A student’s learning profile', () => {
       schoolId: s.actor.schoolId,
       supports: ['extra_time', 'visuals'],
       interests: ['Baseball', 'drawing'],
+      shared: [],
       updatedAt: world.clock.now(),
     });
     expect(valueOf(await new GetLearningProfile(world).execute(s.ids)).supports).toEqual(saved);

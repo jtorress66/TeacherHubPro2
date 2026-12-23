@@ -43,6 +43,8 @@ export interface StudentProfile {
   readonly schoolId: SchoolId;
   readonly supports: readonly StudentSupport[];
   readonly interests: readonly string[];
+  /** The supports the teacher chose to show the student's family; none until they choose. */
+  readonly shared: readonly StudentSupport[];
   /** Null until the teacher first saves it. */
   readonly updatedAt: Date | null;
 }
@@ -53,16 +55,26 @@ export const emptyStudentProfile = (facts: Facts): StudentProfile => ({
   ...facts,
   supports: [],
   interests: [],
+  shared: [],
   updatedAt: null,
 });
 
 const isSupport = (value: string): value is StudentSupport =>
   (studentSupports as readonly string[]).includes(value);
 
-/** Checks the teacher's choices: supports from the list, up to five short, distinct interests. */
+/**
+ * Checks the teacher's choices: supports from the list, up to five short, distinct interests. The
+ * family goes on seeing what was shared before, less anything turned off; a new support stays
+ * hidden from them until the teacher shares it.
+ */
 export function setStudentProfile(
   facts: Facts,
-  input: { readonly supports: readonly string[]; readonly interests: readonly string[] },
+  input: {
+    readonly supports: readonly string[];
+    readonly interests: readonly string[];
+    /** What the family could see before this change. */
+    readonly shared: readonly string[];
+  },
   now: Date,
 ): Result<StudentProfile, ValidationError> {
   if (!input.supports.every(isSupport)) return invalid('supports', 'invalid_format');
@@ -76,10 +88,27 @@ export function setStudentProfile(
     }
   }
   if (interests.length > maxInterests) return invalid('interests', 'too_large');
+  const supports = studentSupports.filter((support) => input.supports.includes(support));
   return ok({
     ...facts,
-    supports: studentSupports.filter((support) => input.supports.includes(support)),
+    supports,
     interests,
+    shared: supports.filter((support) => input.shared.includes(support)),
     updatedAt: now,
   });
 }
+
+/** Chooses which of the student's supports the family sees; an empty choice stops sharing. */
+export function shareSupports(
+  profile: StudentProfile,
+  chosen: readonly string[],
+): Result<StudentProfile, ValidationError> {
+  if (!chosen.every((support) => profile.supports.some((one) => one === support))) {
+    return invalid('shared', 'not_allowed');
+  }
+  return ok({ ...profile, shared: profile.supports.filter((one) => chosen.includes(one)) });
+}
+
+/** What the family sees: shared by the teacher, and still on. */
+export const familySupports = (profile: StudentProfile): readonly StudentSupport[] =>
+  profile.supports.filter((support) => profile.shared.includes(support));

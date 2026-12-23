@@ -511,6 +511,11 @@ export const demoFr: DemoMessages = {
         text: 'L’IA rédige une fiche qui explique une compétence dans la langue de la famille. Les familles la voient seulement après que vous l’avez vérifiée et partagée.',
         alt: 'Le téléphone d’une famille avec une fiche sur une compétence que l’enfant apprend.',
       },
+      familySupports: {
+        title: 'Les familles voient ce qui aide',
+        text: 'Choisissez les aides que la famille voit. Son portail explique ce que chacune apporte à l’école, avec une idée simple pour la maison. Vous pouvez arrêter le partage à tout moment.',
+        alt: 'Le téléphone d’une famille avec ce qui aide son enfant, à l’école et à la maison.',
+      },
       schoolLearning: {
         title: 'L’apprentissage dans toute l’école',
         text: 'La direction voit les niveaux de compétence de toutes les classes à partir de résultats confirmés, sans nom d’élève, et leur évolution.',

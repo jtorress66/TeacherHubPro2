@@ -512,6 +512,11 @@ export const demoEs: DemoMessages = {
         text: 'La IA redacta una tarjeta que explica una destreza en el idioma de la familia. Las familias la ven solo después de que usted la revisa y la comparte.',
         alt: 'El teléfono de una familia con una tarjeta sobre una destreza que aprende su hijo.',
       },
+      familySupports: {
+        title: 'Las familias ven lo que ayuda',
+        text: 'Elija qué apoyos ve la familia. Su portal dice qué hace cada uno en la escuela, con una idea sencilla para casa. Puede dejar de compartir cuando quiera.',
+        alt: 'El teléfono de una familia con lo que ayuda a su hijo, en la escuela y en casa.',
+      },
       schoolLearning: {
         title: 'El aprendizaje en toda la escuela',
         text: 'La dirección ve los niveles de destreza de todas las clases a partir de resultados confirmados, sin nombres de estudiantes, y cómo cambiaron.',

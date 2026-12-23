@@ -767,6 +767,7 @@ export interface StudentProfilesTable {
   school_id: string;
   supports: Json;
   interests: Json;
+  shared_supports: Json;
   updated_at: Date | null;
 }
 
