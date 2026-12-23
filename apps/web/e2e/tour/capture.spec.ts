@@ -9,7 +9,7 @@ import {
   setPreviewOf,
 } from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
-import { confirmEmail, nameSchool, password, studentTab } from '../helpers.ts';
+import { confirmEmail, issuedLink, nameSchool, password, studentTab } from '../helpers.ts';
 import { postDocument, sendBack } from '../document-helpers.ts';
 import { replyToFamily, writeToTeacher } from '../message-helpers.ts';
 import { fillApplication, openApplications, setApplicationStatus } from '../admission-helpers.ts';
@@ -421,7 +421,7 @@ async function assignments(tour: Tour) {
     `${t('sample.student5')} D.`,
     `${t('sample.student3')} K.`,
   ]) {
-    const link = issued.getByRole('row').filter({ hasText: name }).getByTestId('student-link');
+    const link = issuedLink(issued, name);
     tour.links.set(name, (await link.getAttribute('href')) ?? '');
   }
   const mayaUrl = tour.links.get(`${t('sample.student2')} T.`) ?? '';

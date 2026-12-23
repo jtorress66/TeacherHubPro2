@@ -29,6 +29,16 @@ describe('GitHub jobs that install a browser', () => {
     expect(browserJobs.length).toBeGreaterThanOrEqual(5);
   });
 
+  // One machine took 35 minutes, so one bad test cost the whole wait again. Four share the specs,
+  // each with its own database, and only the one that failed has to run again.
+  it('share the E2E tests between four machines that do not stop each other', () => {
+    const e2e = browserJobs.find((job) => job.label === 'ci.yml › e2e')?.body ?? '';
+    expect(e2e).toContain('fail-fast: false');
+    expect(e2e).toContain('shard: [1, 2, 3, 4]');
+    expect(e2e).toContain('--shard=${{ matrix.shard }}/4');
+    expect(e2e).toContain('playwright-report-${{ matrix.shard }}');
+  });
+
   it('run on Ubuntu 24.04, not whatever is latest', () => {
     for (const job of browserJobs) {
       expect(job.body, job.label).toMatch(/runs-on: ubuntu-24\.04\n/u);

@@ -110,10 +110,15 @@ async function playMemory(student: Page) {
   const count = await cards.count();
   const seen: string[] = [];
   for (let i = 0; i < count; i += 2) {
+    // Read each card as soon as it is turned: when the last two happen to match, the result
+    // replaces the board, and a card that has gone can never be read.
     await cards.nth(i).click();
-    await cards.nth(i + 1).click();
+    await expect(cards.nth(i)).toHaveAttribute('aria-pressed', 'true');
     seen[i] = (await cards.nth(i).textContent()) ?? '';
-    seen[i + 1] = (await cards.nth(i + 1).textContent()) ?? '';
+    await cards.nth(i + 1).click();
+    const texts = await cards.allTextContents();
+    if (texts.length === 0) return;
+    seen[i + 1] = texts[i + 1] ?? '';
     await expect(student.locator('.memory-card[aria-pressed="true"]:not(.found)')).toHaveCount(0);
   }
   for (const pair of pairs) {

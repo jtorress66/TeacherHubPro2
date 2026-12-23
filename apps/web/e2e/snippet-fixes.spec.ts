@@ -27,13 +27,16 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const section = page.getByRole('article', { name: t('seo.suggested.title') });
     await expect(section.getByText(t('seo.suggested.intro'))).toBeVisible();
     const suggest = section.getByRole('button', { name: t('seo.suggested.suggest') });
-    if (await suggest.isVisible()) await suggest.click();
 
-    // Drafts appear for both flagged posts, each named by its address.
+    // Drafts appear for both flagged posts, each named by its address. A run that was already
+    // going may have picked its posts before these existed, so ask again whenever none is running.
     const fix = (path: string) =>
       section.getByRole('listitem').filter({ has: page.getByRole('heading', { name: path }) });
     await expect(async () => {
       await page.reload();
+      await expect(section).toBeVisible();
+      const ready = (await fix(used).count()) > 0 && (await fix(dismissed).count()) > 0;
+      if (!ready && (await suggest.isVisible())) await suggest.click();
       await expect(fix(used)).toBeVisible({ timeout: 1000 });
       await expect(fix(dismissed)).toBeVisible({ timeout: 1000 });
     }).toPass({ timeout: draftWaitMs, intervals: [5000] });
