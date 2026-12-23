@@ -28,7 +28,11 @@ const chapters = [
     steps: ['rosterImport', 'accommodations', 'attendance', 'attendanceReport'],
     hero: 'attendance',
   },
-  { id: 'planning', steps: ['planner', 'planPrint', 'curriculum', 'templates'], hero: 'planner' },
+  {
+    id: 'planning',
+    steps: ['planner', 'schoolStandards', 'planPrint', 'curriculum', 'templates'],
+    hero: 'planner',
+  },
   {
     id: 'assistant',
     steps: ['assistantForm', 'assistantResult', 'assistantSources', 'rubric'],

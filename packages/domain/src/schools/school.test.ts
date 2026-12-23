@@ -22,10 +22,21 @@ describe('createSchool', () => {
       email: null,
       logoKey: null,
       planFormat: 'classic',
+      standardsList: 'common_core',
       features: { ai: true, studentFlags: true },
       consent: { studentLinks: false, aiUse: 'off' },
       preview: true,
       spokenAnswers: false,
+    });
+  });
+
+  it('keeps the standards list the school chose through other changes, and refuses an unknown one', () => {
+    const school = valueOf(createSchool({ id, name: 'A', standardsList: 'puerto_rico' }));
+    expect(school.standardsList).toBe('puerto_rico');
+    expect(valueOf(updateSchoolDetails(school, { name: 'B' })).standardsList).toBe('puerto_rico');
+    expect(errorOf(updateSchoolDetails(school, { name: 'B', standardsList: 'mars' }))).toEqual({
+      field: 'standardsList',
+      code: 'not_allowed',
     });
   });
 
@@ -98,6 +109,7 @@ describe('updateSchoolDetails', () => {
       email: 'a@luz.edu',
       logoKey: null,
       planFormat: 'classic',
+      standardsList: 'common_core',
       features: { ai: true, studentFlags: true },
       consent: { studentLinks: false, aiUse: 'off' },
       preview: true,

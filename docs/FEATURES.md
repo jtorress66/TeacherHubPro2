@@ -140,7 +140,7 @@ Seven interface languages: English, Spanish, French, Portuguese, German, Italian
 - **Fixed from the old app:**
   - `/tts/generate` had no login check, so anyone could spend the key: speech needs a signed-in teacher with AI access, and audio is cached in file storage per school (not base64 in the browser) and served only within the school.
   - Assistant and slide calls held HTTP requests open for up to 90 seconds: they are worker jobs the page polls.
-  - The assistant could invent standards codes: it is shown only the official codes for the subject and grade, and any other `CCSS.` code is removed from what it writes.
+  - The assistant could invent standards codes: it is shown only the official codes for the subject and grade, and any other `CCSS.` code is removed from what it writes (since step 4.3a, also anything written like a code of the chosen list that is not on it).
   - A bad slide reply fell back to a fake one-slide deck: the reply is checked, retried once with the reason, and otherwise the job fails with a safe message.
   - AI errors showed raw messages: only safe codes are stored.
   - AI output followed only Spanish or English: it follows the language the teacher chooses (all seven).
@@ -375,7 +375,7 @@ Added at the teacher's request, between steps 14 and 15 (not in the old app).
 
 - A Puerto Rico school's teacher used a custom two-week plan in the old app (`frontend/src/components/PlanPrintView.js`, behaviour only).
 - **Decided (2026-11-06):**
-  - Teachers type their school's own standards (for example Puerto Rico codes) under five categories per week. Common Core codes stay validated against the official list. The AI writes only Common Core codes.
+  - Teachers type their school's own standards (for example Puerto Rico codes) under five categories per week. Common Core codes stay validated against the official list. Since step 4.3a the AI writes only official codes from the list the teacher chose (Common Core or Puerto Rico), and Puerto Rico codes go into these categories.
   - Print formats are built in, and each school picks one: Classic (the old layout, the default) or Simple. A school's own format is added as a new layout.
   - The SM Aprendizaje link (`https://loginsma.smaprendizaje.com`) stays on the plan page, as in the old app.
 

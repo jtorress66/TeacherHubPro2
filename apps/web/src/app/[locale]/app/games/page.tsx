@@ -63,7 +63,12 @@ export default async function GamesPage(props: Props) {
           {t('games.prefilled')}
         </p>
       )}
-      <GameDraftForm locale={locale} {...start} learningSupports={school.preview} />
+      <GameDraftForm
+        locale={locale}
+        {...start}
+        standardsList={school.standardsList}
+        learningSupports={school.preview}
+      />
     </section>
   );
 }

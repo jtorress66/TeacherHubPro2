@@ -23,6 +23,7 @@ describe('createGameRequest', () => {
       standard: null,
       difficulty: 'medium',
       supports: [],
+      standardsList: 'common_core',
     });
   });
 
@@ -32,6 +33,18 @@ describe('createGameRequest', () => {
     ).toEqual(['reading', 'memory']);
     expect(errorOf(createGameRequest({ ...input, supports: ['autism'] }))).toEqual({
       field: 'supports',
+      code: 'not_allowed',
+    });
+  });
+
+  it('keeps the standards list to tag items from, and can aim at a code of any official list', () => {
+    const chosen = { ...input, standardsList: 'puerto_rico', standard: '4.N.1.1' };
+    expect(valueOf(createGameRequest(chosen))).toMatchObject({
+      standardsList: 'puerto_rico',
+      standard: '4.N.1.1',
+    });
+    expect(errorOf(createGameRequest({ ...input, standardsList: 'mars' }))).toEqual({
+      field: 'standardsList',
       code: 'not_allowed',
     });
   });

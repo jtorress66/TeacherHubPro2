@@ -91,6 +91,15 @@ export const assistantCases: readonly (ContentRequestInput & { readonly name: st
     questionCount: 75,
     language: 'en',
   },
+  {
+    name: 'worksheet math 4, Puerto Rico list (es)',
+    type: 'worksheet',
+    subject: 'math',
+    grade: '4',
+    topic: 'Fracciones y decimales equivalentes',
+    language: 'es',
+    standardsList: 'puerto_rico',
+  },
 ];
 
 export type AssistantReport = EvalReport<ContentMetric>;
@@ -113,7 +122,9 @@ export async function runAssistantEvals(
         content.ok ? content.value : null,
         recording.replies.join('\n'),
       ),
-      problem: problemOf(content, () => reviewContent(recording.lastReply)),
+      problem: problemOf(content, () =>
+        reviewContent(recording.lastReply, request.value.standardsList),
+      ),
     });
   }
   const average = averageOf(

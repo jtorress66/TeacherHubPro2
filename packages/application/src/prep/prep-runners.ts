@@ -37,6 +37,10 @@ const maxTopicLength = 200;
 const topicOf = (batch: PrepBatch, day: number): string =>
   dayTopic(batch, day).slice(0, maxTopicLength);
 
+/** The standards list the teacher chose; batches from before the choice have none. */
+const listOf = ({ request }: PrepBatch) =>
+  request.standardsList === undefined ? {} : { standardsList: request.standardsList };
+
 const invalidRequest = () => err<DraftError>({ code: 'invalid_output' });
 
 /** The school's guide for the batch's subject and grade, when the teacher asked to follow it. */
@@ -90,6 +94,7 @@ export function makePrepRunners(deps: {
           instructions,
           start: request.weekStart,
           classId: null,
+          ...listOf(batch),
         });
         if (!draft.ok) return invalidRequest();
         const curriculum = await batchCurriculum(deps.curriculumGuides, batch);
@@ -117,6 +122,7 @@ export function makePrepRunners(deps: {
           grade: batch.request.grade,
           topic: topicOf(batch, item.day ?? 1),
           language: batch.request.language,
+          ...listOf(batch),
         });
         if (!request.ok) return invalidRequest();
         const curriculum = await batchCurriculum(deps.curriculumGuides, batch);

@@ -7,6 +7,7 @@ import {
   type GradeLevel,
   type PrChoice,
   type PrSubject,
+  type StandardsListId,
   type StandardSubject,
 } from '@thp/domain';
 
@@ -18,6 +19,8 @@ export interface StandardsOptions {
   readonly cc: Readonly<Record<StandardSubject, readonly GradeLevel[]>>;
   /** The grade a class's plans start the code list on, when the class's grade can be read. */
   readonly classGrades: Readonly<Record<string, PrChoice>>;
+  /** The list the "Choose codes" buttons start on; Common Core has its own picker, so none. */
+  readonly start: 'none' | 'pr';
 }
 
 /** "7", "7th", "Grado 7" or "Kínder" as a grade level. */
@@ -37,6 +40,7 @@ function ccGradesFor(subject: StandardSubject): GradeLevel[] {
 
 export function standardsOptionsFor(
   classes: readonly { readonly id: string; readonly grade: string | null }[],
+  schoolList: StandardsListId,
 ): StandardsOptions {
   const pr = Object.fromEntries(
     prSubjects.map((subject) => [subject, prChoicesFor(subject)]),
@@ -48,5 +52,5 @@ export function standardsOptionsFor(
     const grade = gradeOf(cls.grade);
     if (grade !== null) classGrades[cls.id] = grade;
   }
-  return { pr, cc, classGrades };
+  return { pr, cc, classGrades, start: schoolList === 'puerto_rico' ? 'pr' : 'none' };
 }

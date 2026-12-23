@@ -163,12 +163,16 @@ export async function updateProfileAction(_state: FormState, data: FormData): Pr
 export async function updateSchoolAction(_state: FormState, data: FormData): Promise<FormState> {
   const form = parseForm(schoolForm, data);
   if (!form.ok) return fieldMessages(form.error, localeOf(data), data);
-  const { locale, planFormat, ...details } = form.value;
+  const { locale, planFormat, standardsList, ...details } = form.value;
   const { user, school } = await requireUser(locale);
   const result = await getAppContainer().updateSchoolDetails.execute({
     actor: user,
     schoolId: school.id,
-    details: planFormat === undefined ? details : { ...details, planFormat },
+    details: {
+      ...details,
+      ...(planFormat === undefined ? {} : { planFormat }),
+      ...(standardsList === undefined ? {} : { standardsList }),
+    },
   });
   if (!result.ok) return rejectedForm(result.error, locale, data);
   await record(user, 'school_updated', school.id);

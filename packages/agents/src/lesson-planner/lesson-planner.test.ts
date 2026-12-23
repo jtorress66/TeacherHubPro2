@@ -158,6 +158,25 @@ describe('LessonPlanner (weekly)', () => {
     expect(llm.requests[0]?.messages[0]?.content).toContain('return "standards": []');
   });
 
+  it('uses the Puerto Rico list when the teacher chose it, and drops every other code', async () => {
+    const standards = ['4.N.1.1', '4.N.99.1', 'CCSS.Math.Content.4.NF.A.1'];
+    const llm = new FakeLlmClient().replyWith(weeklyReply({ standards }));
+    const draft = unwrap(
+      await new LessonPlanner(llm).draft(request({ standardsList: 'puerto_rico' })),
+    );
+    expect(draft.kind === 'weekly' && draft.standards).toEqual(['4.N.1.1']);
+    const prompt = llm.requests[0]?.messages[0]?.content ?? '';
+    expect(prompt).toContain('Puerto Rico Department of Education codes you may cite');
+    expect(prompt).not.toContain('CCSS.');
+  });
+
+  it('has Spanish class codes on the Puerto Rico list, and none on Common Core', () => {
+    const spanish = { subject: 'spanish', grade: '3' };
+    expect(allowedStandards(request(spanish))).toEqual([]);
+    const pr = allowedStandards(request({ ...spanish, standardsList: 'puerto_rico' }));
+    expect(pr.length).toBeGreaterThan(20);
+  });
+
   it('asks once more after a bad reply, then uses the corrected one', async () => {
     const llm = new FakeLlmClient().replyWith('Here is your plan!').replyWith(weeklyReply());
     const draft = await new LessonPlanner(llm).draft(request());

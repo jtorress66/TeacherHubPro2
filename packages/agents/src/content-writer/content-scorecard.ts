@@ -1,5 +1,6 @@
-import { standardSubjectOf, standardsFor, type ContentRequest } from '@thp/domain';
+import { citedCodes, type ContentRequest } from '@thp/domain';
 import { detectLanguage } from '../drafting/language.ts';
+import { codesFor } from '../drafting/standards.ts';
 import { normalisedStem, numberedSections } from './quiz-parts.ts';
 
 export const contentMetrics = [
@@ -13,7 +14,6 @@ export const contentMetrics = [
 export type ContentMetric = (typeof contentMetrics)[number];
 export type ContentScores = Readonly<Record<ContentMetric, number>>;
 
-const codePattern = /CCSS\.[A-Za-z0-9.-]*[A-Za-z0-9]/g;
 const numbered = /^\s{0,3}\d+[.)]\s+\S/;
 
 const heading = /^#{1,6}\s/;
@@ -37,11 +37,8 @@ export function scoreContent(
   content: string | null,
   rawReply: string,
 ): ContentScores {
-  const cited = rawReply.match(codePattern) ?? [];
-  const subject = standardSubjectOf(request);
-  const official = new Set(
-    subject === null ? [] : standardsFor(subject, request.grade).map((s) => s.code),
-  );
+  const cited = citedCodes(request.standardsList, rawReply);
+  const official = new Set(codesFor(request).map((s) => s.code));
   const validCodes =
     cited.length === 0 ? 1 : cited.filter((code) => official.has(code)).length / cited.length;
   if (content === null) {

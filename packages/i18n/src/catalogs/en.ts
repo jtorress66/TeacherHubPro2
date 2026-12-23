@@ -1700,6 +1700,9 @@ export const en = {
     planFormatHint: 'How your school’s weekly plans look when printed.',
     planFormat_classic: 'Classic (two-week, with signatures)',
     planFormat_simple: 'Simple',
+    standardsList: 'Main standards list',
+    standardsListHint:
+      'The AI starts on this list when it drafts plans, materials and games. Teachers can choose another list on each form.',
   },
   onboarding: {
     title: 'Set up TeacherHubPro',
@@ -2370,6 +2373,8 @@ export const en = {
     domain_other: 'Other standards',
     prChoose: 'Choose codes',
     standardsList: 'Standards list',
+    standardsListHint:
+      'The AI uses only official codes from this list. If the list has none for the subject, it uses none.',
     list_none: 'None (type your own codes)',
     list_pr: 'Puerto Rico',
     list_cc: 'US Common Core (CCSS)',

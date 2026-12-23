@@ -23,6 +23,7 @@ const options: StandardsOptions = {
     social_studies: ['6', '7'],
   },
   classGrades: {},
+  start: 'none',
 };
 
 describe('the plan editor’s standards list choice', () => {

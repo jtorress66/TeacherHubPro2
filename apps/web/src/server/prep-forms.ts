@@ -12,9 +12,10 @@ import {
   type ParentEmail,
   type PrepOptions,
   type PrepRequestInput,
-  type StandardSubject,
+  type PlanSubject,
 } from '@thp/domain';
 import { createTranslator, defaultLocale, isLocale, type Locale } from '@thp/i18n';
+import { standardsField } from './standards-field.ts';
 
 // Form shapes for the prep agent. Only the shape is read here: the domain checks the values.
 
@@ -57,6 +58,7 @@ export function parsePrepForm(data: FormData): { locale: Locale; input: PrepForm
       options,
       quizCategoryId: category === '' ? null : (category as GradeCategoryId),
       language: isLanguage(language) ? language : locale,
+      ...standardsField(data),
       followCurriculum: data.get('followCurriculum') === 'on',
     },
   };
@@ -101,8 +103,9 @@ export function parseEmailForm(data: FormData): {
   return translations.length === 0 ? { keep, email } : { keep, email, translations };
 }
 
-/** Words in a class's free-text subject that point to a Common Core subject. */
-const subjectWords: readonly [StandardSubject, RegExp][] = [
+/** Words in a class's free-text subject that point to a subject a week can be planned for. */
+const subjectWords: readonly [PlanSubject, RegExp][] = [
+  ['spanish', /spanish|español|espanol|espagnol|espanhol|spanisch|spagnol/iu],
   ['math', /math|matem|álgebra|algebra|geometr/iu],
   ['science', /scien|cienc|biolog|chem|quím|physic|físic/iu],
   ['social_studies', /social|histor|geograph|geograf|civic|cívic/iu],
@@ -111,7 +114,7 @@ const subjectWords: readonly [StandardSubject, RegExp][] = [
 
 /** The class's subject and grade as form choices, when they match one. */
 export function classDefaults(cls: Pick<Class, 'subject' | 'grade'>): {
-  subject: StandardSubject | null;
+  subject: PlanSubject | null;
   grade: GradeLevel | null;
 } {
   const subjectText = cls.subject ?? '';

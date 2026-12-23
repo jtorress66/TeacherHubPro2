@@ -157,6 +157,11 @@ export const demoZh: DemoMessages = {
         text: '逐日撰写每周计划，并从 Common Core 和波多黎各的官方标准列表中选择标准。应用绝不会编造标准代码。',
         alt: '每周教案规划器，已打开波多黎各标准选择器。',
       },
+      schoolStandards: {
+        title: 'AI 遵循您的课程标准',
+        text: '选择贵校的课程标准列表：Common Core 或波多黎各。AI 起草教案、材料和游戏时，只使用该列表中的官方代码。',
+        alt: 'AI 教案表单，已选择波多黎各课程标准列表。',
+      },
       planPrint: {
         title: '按学校格式打印',
         text: '用带有学校抬头的经典格式打印计划，或使用简洁的单页格式。',

@@ -18,6 +18,7 @@ export interface SchoolsTable {
   email: string | null;
   logo_key: string | null;
   plan_format: string;
+  standards_list: string;
   ai_enabled: boolean;
   student_flags_enabled: boolean;
   student_links_need_consent: boolean;

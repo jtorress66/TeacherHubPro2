@@ -1690,6 +1690,9 @@ export const deAppA = {
     planFormatHint: 'So sehen die Wochenpläne Ihrer Schule gedruckt aus.',
     planFormat_classic: 'Klassisch (zwei Wochen, mit Unterschriften)',
     planFormat_simple: 'Einfach',
+    standardsList: 'Haupt-Standardliste',
+    standardsListHint:
+      'Die KI beginnt mit dieser Liste, wenn sie Pläne, Materialien und Spiele entwirft. Lehrkräfte können in jedem Formular eine andere Liste wählen.',
   },
   onboarding: {
     title: 'TeacherHubPro einrichten',
@@ -2374,6 +2377,8 @@ export const deAppA = {
     domain_other: 'Weitere Standards',
     prChoose: 'Codes wählen',
     standardsList: 'Standardliste',
+    standardsListHint:
+      'Die KI verwendet nur offizielle Codes aus dieser Liste. Gibt es dort keine für das Fach, verwendet sie keine.',
     list_none: 'Keine (eigene Codes eingeben)',
     list_pr: 'Puerto Rico',
     list_cc: 'US Common Core (CCSS)',

@@ -10,6 +10,7 @@ import { rejectedForm } from '../../server/error-messages.ts';
 import { parsePlanForm } from '../../server/plan-forms.ts';
 import { planErrors } from '../../server/planner-messages.ts';
 import { requireUser } from './auth.ts';
+import { standardsField } from '../../server/standards-field.ts';
 import { supportsField } from '../../server/support-areas.ts';
 
 export interface PlannerFormState {
@@ -161,6 +162,7 @@ export async function requestDraftAction(
     classId: classId === '' ? null : (classId as ClassId),
     followCurriculum: data.get('followCurriculum') === 'on',
     ...supportsField(data),
+    ...standardsField(data),
   });
   if (!job.ok) return { errors: planErrors(job.error, locale), values: submittedValues(data) };
   redirect(`${plansPath(locale)}/draft/${job.value.id}`);

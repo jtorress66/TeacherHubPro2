@@ -38,6 +38,18 @@ describe('ContentWriter', () => {
     expect(prompt).not.toContain('CCSS.Math.Content.7.');
   });
 
+  it('offers the chosen list’s codes, and removes invented ones written like them', async () => {
+    const llm = new FakeLlmClient().replyWith('# Fracciones\n\nEstándar: 4.N.1.1 y 4.N.99.1');
+    const content = await new ContentWriter(llm).write(
+      request({ language: 'es', standardsList: 'puerto_rico' }),
+    );
+    const prompt = llm.requests[0]?.messages[0]?.content ?? '';
+    expect(prompt).toContain('Puerto Rico Department of Education codes you may cite');
+    expect(prompt).toContain('4.N.1.1: ');
+    expect(prompt).not.toContain('CCSS.');
+    expect(content).toEqual({ ok: true, value: '# Fracciones\n\nEstándar: 4.N.1.1 y ' });
+  });
+
   it('asks for the worksheet’s name and date line in the worksheet’s own language', async () => {
     const llm = new FakeLlmClient().replyWith(worksheet);
     await new ContentWriter(llm).write(request({ language: 'es' }));

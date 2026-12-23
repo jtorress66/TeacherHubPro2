@@ -68,11 +68,39 @@ describe('GameWriter', () => {
     );
     const [plain, aimed] = llm.requests.map((r) => r.messages[0]?.content ?? '');
     expect(plain).toContain('Difficulty: hard.');
-    expect(plain).not.toContain('Common Core');
+    expect(plain).not.toContain('Align every item');
     expect(aimed).toContain('Difficulty: medium.');
     expect(aimed).toMatch(
       /Align every item with the Common Core standard CCSS\.Math\.Content\.4\.NF\.A\.1: \S/,
     );
+  });
+
+  it('tags the items with codes from the chosen list only, two at most', async () => {
+    const tagged = JSON.stringify({
+      items: pairItems,
+      standards: ['4.N.1.1', '4.N.99.1', 'CCSS.Math.Content.4.NF.A.1', '4.N.1', '4.N.1.2'],
+    });
+    const llm = new FakeLlmClient().replyWith(tagged);
+    const content = unwrap(
+      await new GameWriter(llm).write(requestOf({ subject: 'math', standardsList: 'puerto_rico' })),
+    );
+    expect(content.items.every((item) => typeof item === 'object')).toBe(true);
+    for (const item of content.items) {
+      expect(item).toMatchObject({ standards: ['4.N.1.1', '4.N.1'] });
+    }
+    const sent = llm.requests[0]?.messages[0];
+    expect(sent?.stablePrefix).toContain('4.N.1.1: ');
+    expect(sent?.stablePrefix).not.toContain('CCSS.');
+    expect(sent?.stablePrefix).not.toContain('Topic:');
+    expect(sent?.content).toContain('Beside "items", add "standards"');
+  });
+
+  it('asks for no codes when the list has none for the subject, and tags nothing', async () => {
+    const reply = JSON.stringify({ items: pairItems, standards: ['4.N.1.1'] });
+    const llm = new FakeLlmClient().replyWith(reply);
+    const content = unwrap(await new GameWriter(llm).write(requestOf({ subject: 'art' })));
+    expect(content.items[0]).not.toHaveProperty('standards');
+    expect(llm.requests[0]?.messages[0]?.content).not.toContain('"standards"');
   });
 
   it('returns the checked content, trimmed to the count asked for', async () => {

@@ -2,8 +2,6 @@ import {
   err,
   ok,
   questionPartSize,
-  standardSubjectOf,
-  standardsFor,
   type ContentRequest,
   type Guided,
   type JobProgress,
@@ -13,6 +11,7 @@ import type { ContentWriter as ContentWriterPort, DraftError, LlmClient } from '
 import { curriculumBlock } from '../drafting/curriculum.ts';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { eslGuidance } from '../drafting/esl.ts';
+import { codeLines, codesFor, listName } from '../drafting/standards.ts';
 import { supportGuidance } from '../drafting/supports.ts';
 import { languageNames } from '../drafting/language.ts';
 import { subjectNames } from '../drafting/subject-names.ts';
@@ -29,7 +28,6 @@ import {
 
 // Room for the model's thinking as well as the content itself.
 const maxTokens = 16000;
-const descriptionLength = 160;
 
 export const contentSystemPrompt = `You are an expert teacher and curriculum designer writing classroom material for a teacher.
 The teacher reviews and edits everything you write before using it.
@@ -41,11 +39,9 @@ Rules:
 - Be specific and practical: ready to use in class. Use ___ for blanks students fill in.`;
 
 function standardsLines(request: ContentRequest): string {
-  const subject = standardSubjectOf(request);
-  const standards = subject === null ? [] : standardsFor(subject, request.grade);
+  const standards = codesFor(request);
   if (standards.length === 0) return 'Do not cite any standards codes.';
-  const lines = standards.map((s) => `${s.code}: ${s.description.slice(0, descriptionLength)}`);
-  return `Common Core codes you may cite (at most 3 that fit the topic):\n${lines.join('\n')}`;
+  return `${listName(request)} codes you may cite (at most 3 that fit the topic):\n${codeLines(standards)}`;
 }
 
 /**
@@ -144,7 +140,7 @@ export class ContentWriter implements ContentWriterPort {
       prompt: text,
       stablePrefix,
       maxTokens,
-      review: reviewContent,
+      review: (reply) => reviewContent(reply, request.standardsList),
       retry,
     });
   }
@@ -169,7 +165,7 @@ export class ContentWriter implements ContentWriterPort {
         stablePrefix,
         maxTokens,
         review: (reply) => {
-          const content = reviewContent(reply);
+          const content = reviewContent(reply, request.standardsList);
           return content.ok ? readQuizPart(content.value, range, stems) : content;
         },
         retry,

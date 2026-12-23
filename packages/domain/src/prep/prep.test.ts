@@ -130,6 +130,19 @@ describe('createPrepRequest', () => {
     expect(created.ok && created.value.followCurriculum).toBe(true);
   });
 
+  it('starts on Common Core, and keeps another list and Spanish class', () => {
+    expect(request().standardsList).toBe('common_core');
+    const created = createPrepRequest({
+      ...input,
+      subject: 'spanish',
+      standardsList: 'puerto_rico',
+    });
+    expect(created.ok && created.value).toMatchObject({
+      subject: 'spanish',
+      standardsList: 'puerto_rico',
+    });
+  });
+
   it('needs a Monday, 1 to 5 days, a prompt up to 500 characters and known values', () => {
     const code = (overrides: Partial<PrepRequestInput>) => {
       const result = createPrepRequest({ ...input, ...overrides });
@@ -143,6 +156,10 @@ describe('createPrepRequest', () => {
     expect(code({ prompt: 'x'.repeat(501) })).toEqual({ field: 'prompt', code: 'too_long' });
     expect(code({ subject: 'art' })).toEqual({ field: 'subject', code: 'not_allowed' });
     expect(code({ grade: '13' })).toEqual({ field: 'grade', code: 'not_allowed' });
+    expect(code({ standardsList: 'mars' })).toEqual({
+      field: 'standardsList',
+      code: 'not_allowed',
+    });
     expect(code({ language: 'xx' })).toEqual({ field: 'language', code: 'not_allowed' });
   });
 

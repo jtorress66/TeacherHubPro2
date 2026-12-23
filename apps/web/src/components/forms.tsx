@@ -16,6 +16,7 @@ import {
   type FormState,
 } from '../app/_lib/actions.ts';
 import { ErrorText, Select } from './form-fields.tsx';
+import { standardsListOptions } from './standards-list-select.tsx';
 import { prefill } from '../server/form-values.ts';
 
 interface FieldProps {
@@ -244,6 +245,7 @@ export interface SchoolFields {
   readonly phone: string | null;
   readonly email: string | null;
   readonly planFormat: string;
+  readonly standardsList: string;
 }
 
 export function SchoolForm({
@@ -303,6 +305,15 @@ export function SchoolForm({
         error={state.errors?.planFormat}
       />
       <p className="muted small">{t('settings.planFormatHint')}</p>
+      <Select
+        id="school-standards-list"
+        name="standardsList"
+        label={t('settings.standardsList')}
+        hint={t('settings.standardsListHint')}
+        options={standardsListOptions(locale)}
+        defaultValue={sent.text('standardsList', school.standardsList)}
+        error={state.errors?.standardsList}
+      />
       <Saved state={state} label={t('settings.saved')} />
       <Submit label={t('settings.save')} />
     </form>

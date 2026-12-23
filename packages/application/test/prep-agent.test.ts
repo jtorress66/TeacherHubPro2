@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { err, type PrepBatchId, type SchoolId, type UserId } from '@thp/domain';
-import { aUser, FakeLessonPlanDrafter, FakeMailer, FakePresentationDrafter } from '@thp/testing';
+import { err, ok, type PrepBatchId, type SchoolId, type UserId } from '@thp/domain';
+import {
+  aUser,
+  aWeeklyDraft,
+  FakeContentWriter,
+  FakeLessonPlanDrafter,
+  FakeMailer,
+  FakePresentationDrafter,
+} from '@thp/testing';
 import {
   CountReadyPrepBatches,
   CreatePlan,
@@ -325,6 +332,41 @@ describe('PublishPrepBatch', () => {
       published.published?.assignmentId ?? ('' as never),
     );
     expect(quiz?.standards).toEqual([]);
+  });
+
+  it('plans and writes worksheets from the chosen standards list, and tags the quiz with its codes', async () => {
+    const world = makeWorld();
+    const drafter = new FakeLessonPlanDrafter(ok(aWeeklyDraft({ standards: ['7.R.1.1'] })));
+    const contentWriter = new FakeContentWriter(ok('# Worksheet'));
+    const setup = await teacherWithClass(world);
+    const batch = valueOf(
+      await new StartPrepBatch(world).execute({
+        actor: setup.actor,
+        request: { ...setup.input, subject: 'ela', standardsList: 'puerto_rico' },
+      }),
+    );
+    await runSteps(world, aiFakes({ drafter, contentWriter }));
+    expect(drafter.requests.map((r) => r.standardsList)).toEqual(['puerto_rico']);
+    expect(contentWriter.requests.map((r) => r.standardsList)).toEqual([
+      'puerto_rico',
+      'puerto_rico',
+    ]);
+
+    const ref = { actor: setup.actor, batchId: batch.id };
+    const { published } = valueOf(await new PublishPrepBatch(world).execute(ref));
+    const quiz = await world.assignments.findById(
+      setup.actor.schoolId,
+      published?.assignmentId ?? ('' as never),
+    );
+    expect(quiz?.standards).toEqual(['7.R.1.1']);
+    const plan = await world.lessonPlans.findById(
+      setup.actor.schoolId,
+      published?.planId ?? ('' as never),
+    );
+    expect(plan?.body.kind === 'weekly' && plan.body.weeks[0]).toMatchObject({
+      standards: [],
+      domainStandards: { reading: ['7.R.1.1'] },
+    });
   });
 
   it('sends nothing without the email option, and counts refused emails', async () => {

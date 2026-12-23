@@ -170,6 +170,11 @@ export const demoDe: DemoMessages = {
         text: 'Schreiben Sie Ihren Wochenplan Tag für Tag und wählen Sie Standards aus den offiziellen Listen von Common Core und Puerto Rico. Die App erfindet nie einen Standardcode.',
         alt: 'Der Wochenplaner mit geöffneter Auswahl der Standards von Puerto Rico.',
       },
+      schoolStandards: {
+        title: 'Die KI folgt Ihren Standards',
+        text: 'Wählen Sie die Standardliste Ihrer Schule: Common Core oder Puerto Rico. Die KI entwirft Pläne, Materialien und Spiele nur mit offiziellen Codes aus dieser Liste.',
+        alt: 'Das KI-Formular für Unterrichtspläne mit der Standardliste von Puerto Rico.',
+      },
       planPrint: {
         title: 'Im Format Ihrer Schule drucken',
         text: 'Drucken Sie Pläne im klassischen Format mit dem Briefkopf Ihrer Schule oder in einem schlichten einseitigen Format.',

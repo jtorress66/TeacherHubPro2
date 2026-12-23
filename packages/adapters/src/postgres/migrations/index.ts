@@ -95,6 +95,7 @@ import * as gameVersions from './0093_game_versions.ts';
 import * as observations from './0095_observations.ts';
 import * as planSupports from './0096_plan_supports.ts';
 import * as sharedSupports from './0097_shared_supports.ts';
+import * as schoolStandards from './0098_school_standards.ts';
 import * as previewForAll from './0094_preview_for_all.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
@@ -196,6 +197,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0095_observations': observations,
   '0096_plan_supports': planSupports,
   '0097_shared_supports': sharedSupports,
+  '0098_school_standards': schoolStandards,
 };
 
 export const migrationProvider: MigrationProvider = {

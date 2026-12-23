@@ -15,6 +15,7 @@ import { createTranslator, defaultLocale, isLocale, type Locale } from '@thp/i18
 import { formErrors, messageFor } from './error-messages.ts';
 import { parseContentJson } from './game-content-schema.ts';
 import { parseContentText } from './game-text.ts';
+import { standardsField } from './standards-field.ts';
 import { supportsField } from './support-areas.ts';
 
 // Form shapes for games. Only the shape is read here: the domain checks the values.
@@ -133,6 +134,7 @@ export function parseGameDraftForm(data: FormData): {
       language: languageOf(data, locale),
       ...(gameId === '' ? {} : { gameId: gameId as GameId }),
       ...supportsField(data),
+      ...standardsField(data),
     },
   };
 }

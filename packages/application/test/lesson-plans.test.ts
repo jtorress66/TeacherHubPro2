@@ -84,6 +84,7 @@ describe('AI drafts', () => {
       classId: null,
       followCurriculum: false,
       supports: [],
+      standardsList: 'common_core',
     });
   });
 

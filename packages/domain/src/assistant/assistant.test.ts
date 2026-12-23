@@ -3,10 +3,10 @@ import type { GenerationId, SchoolId, UserId } from '../shared/ids.ts';
 import {
   createContentRequest,
   questionCountRange,
-  usesStandards,
   type ContentRequestInput,
 } from './content-request.ts';
-import { createGeneration, maxGenerationLength, removeUnknownCodes } from './generation.ts';
+import { removeUnknownCodes } from '../standards/standards-list.ts';
+import { createGeneration, maxGenerationLength } from './generation.ts';
 
 const input = (overrides: Partial<ContentRequestInput> = {}): ContentRequestInput => ({
   type: 'worksheet',
@@ -36,6 +36,7 @@ describe('createContentRequest', () => {
         esl: false,
         supports: [],
         followCurriculum: false,
+        standardsList: 'common_core',
       },
     });
   });
@@ -105,11 +106,13 @@ describe('createContentRequest', () => {
     expect(questionCountRange).toEqual({ min: 1, max: 100, default: 10 });
   });
 
-  it('lists standards only for subjects that have Common Core codes', () => {
-    const math = createContentRequest(input());
-    const art = createContentRequest(input({ subject: 'art' }));
-    expect(math.ok && usesStandards(math.value)).toBe(true);
-    expect(art.ok && usesStandards(art.value)).toBe(false);
+  it('keeps the standards list the teacher chose, and refuses one the app does not hold', () => {
+    const pr = createContentRequest(input({ standardsList: 'puerto_rico' }));
+    expect(pr.ok && pr.value.standardsList).toBe('puerto_rico');
+    expect(createContentRequest(input({ standardsList: 'mars' }))).toEqual({
+      ok: false,
+      error: { field: 'standardsList', code: 'not_allowed' },
+    });
   });
 });
 

@@ -90,6 +90,7 @@ describe('AI assistant', () => {
       instructions: null,
       esl: false,
       supports: [],
+      standardsList: 'common_core',
       followCurriculum: false,
     });
   });

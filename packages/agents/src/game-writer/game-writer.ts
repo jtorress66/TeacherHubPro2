@@ -1,7 +1,8 @@
 import {
   err,
-  findStandard,
+  findInLists,
   ok,
+  standardsLists,
   validateContent,
   type GameContent,
   type GameRequest,
@@ -9,10 +10,11 @@ import {
 } from '@thp/domain';
 import type { DraftError, GameWriter as GameWriterPort, LlmClient, LlmResponse } from '@thp/ports';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
-import { parseJsonObject } from '../drafting/json-reply.ts';
+import { parseJsonObject, texts } from '../drafting/json-reply.ts';
 import { languageNames } from '../drafting/language.ts';
 import { ruleBroken } from '../drafting/rule-broken.ts';
 import { subjectNames } from '../drafting/subject-names.ts';
+import { codeLines, codesFor, givenCodes, listName } from '../drafting/standards.ts';
 import { supportGuidance } from '../drafting/supports.ts';
 import { gameFormats, wordingFor } from './game-formats.ts';
 
@@ -27,17 +29,33 @@ Rules:
 - Items are all different from each other.
 - Never mention real people's private details or any student.`;
 
-/** The standard to align with, in its official words (only real Common Core codes reach here). */
+/** The standard to align with, in its official words (only real codes reach here). */
 function standardLine(request: GameRequest): string[] {
-  const standard = request.standard === null ? null : findStandard(request.standard);
+  const standard = request.standard === null ? null : findInLists(request.standard);
   return standard === null
     ? []
-    : [`Align every item with the Common Core standard ${standard.code}: ${standard.description}`];
+    : [
+        `Align every item with the ${standardsLists[standard.list].name} standard ${standard.code}: ${standard.description}`,
+      ];
 }
 
-function prompt(request: GameRequest): string {
+/** The most standards the AI tags a game's items with. */
+const maxTags = 2;
+
+/** The codes the items may be tagged from; the same for every request for the subject and grade. */
+function standardsPrefix(request: GameRequest): string {
+  const standards = codesFor(request);
+  return standards.length === 0 || request.kind === 'steps'
+    ? ''
+    : `${listName(request)} codes for this subject and grade:\n${codeLines(standards)}\n\n`;
+}
+
+const tagLine = `Beside "items", add "standards": [the 1 or ${String(maxTags)} codes from the list above that most items practise, copied exactly; [] when none fits].`;
+
+function prompt(request: GameRequest): { prompt: string; stablePrefix?: string } {
   const format = gameFormats[request.kind];
-  return [
+  const stablePrefix = standardsPrefix(request);
+  const lines = [
     `Write ${String(request.count)} ${format.ask}.`,
     `Subject: ${subjectNames[request.subject]}. Grade: ${request.grade}. Topic: ${request.topic}.`,
     `Difficulty: ${request.difficulty}.`,
@@ -47,7 +65,18 @@ function prompt(request: GameRequest): string {
     ...(request.avoid.length > 0 ? [`Do not repeat these items: ${request.avoid.join('; ')}`] : []),
     ...[supportGuidance(request.supports)].filter((text) => text !== null),
     `Reply with JSON in this shape:\n${format.shape}`,
+    ...(stablePrefix === '' ? [] : [tagLine]),
   ].join('\n\n');
+  return stablePrefix === ''
+    ? { prompt: lines }
+    : { prompt: `${stablePrefix}${lines}`, stablePrefix };
+}
+
+/** Each item with the codes the reply chose, when it chose any of those it was given. */
+function tagged(content: GameContent, codes: readonly string[]): GameContent {
+  if (content.kind === 'steps' || codes.length === 0) return content;
+  const items = content.items.map((item) => ({ ...item, standards: codes }));
+  return { ...content, items } as unknown as GameContent;
 }
 
 /** The game content, or what is wrong with it in plain words. */
@@ -63,7 +92,9 @@ export function reviewGame(request: GameRequest, reply: LlmResponse): Result<Gam
     ...read,
     items: read.items.slice(0, request.count),
   } as GameContent);
-  return content.ok ? ok(content.value) : err(ruleBroken(content.error));
+  if (!content.ok) return err(ruleBroken(content.error));
+  const codes = givenCodes(request, texts(json.standards)).slice(0, maxTags);
+  return ok(tagged(content.value, codes));
 }
 
 /**
@@ -76,7 +107,7 @@ export class GameWriter implements GameWriterPort {
   write(request: GameRequest): Promise<Result<GameContent, DraftError>> {
     return draftWithReview(this.llm, {
       system: gameWriterSystemPrompt,
-      prompt: prompt(request),
+      ...prompt(request),
       maxTokens,
       review: (reply) => reviewGame(request, reply),
       retry: (problem) =>

@@ -75,6 +75,34 @@ describe('UpdateSchoolDetails', () => {
     expect((await world.schools.findById(school.id))?.planFormat).toBe('simple');
   });
 
+  it('changes the school’s main standards list, and keeps it when the form leaves it out', async () => {
+    const world = makeWorld();
+    const { user, school } = await signedUp(world);
+    const listNow = async () => (await world.schools.findById(school.id))?.standardsList;
+    const update = (extra: { standardsList?: string }, actor = user) =>
+      new UpdateSchoolDetails(world).execute({
+        actor,
+        schoolId: school.id,
+        details: { ...details, ...extra },
+      });
+    expect(await listNow()).toBe('common_core');
+
+    await update({ standardsList: 'puerto_rico' });
+    expect(await listNow()).toBe('puerto_rico');
+    await update({});
+    expect(await listNow()).toBe('puerto_rico');
+
+    const colleague = aUser({ id: 'colleague' as UserId, schoolId: school.id, email: 'c@luz.edu' });
+    const outsider = aUser({ id: 'x' as UserId, schoolId: 'other' as SchoolId, email: 'x@y.edu' });
+    expect((await update({ standardsList: 'common_core' }, colleague)).ok).toBe(false);
+    expect((await update({ standardsList: 'common_core' }, outsider)).ok).toBe(false);
+    expect(await update({ standardsList: 'mars' })).toEqual({
+      ok: false,
+      error: { field: 'standardsList', code: 'not_allowed' },
+    });
+    expect(await listNow()).toBe('puerto_rico');
+  });
+
   it('refuses an unknown plan format, and a teacher who may not manage the school', async () => {
     const world = makeWorld();
     const { user, school } = await signedUp(world);

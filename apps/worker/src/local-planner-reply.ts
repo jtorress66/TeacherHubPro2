@@ -3,7 +3,9 @@ import type { LlmRequest } from '@thp/ports';
 // The scripted reply the local stand-in gives the lesson planner, so local runs and E2E tests
 // draft a plan without calling Claude. It cites the first official code the prompt offers.
 
-const codeLine = /^(CCSS\.[^:\s]+):/m;
+/** The first official code a prompt offers, from its list of codes. */
+export const firstCode = (prompt: string): string | undefined =>
+  /codes (?:you may cite|for this subject and grade)[^\n]*\n([^:\s]+):/.exec(prompt)?.[1];
 
 const day = (theme: string, minutes: number) => ({
   theme,
@@ -14,7 +16,7 @@ const day = (theme: string, minutes: number) => ({
 });
 
 const weekly = (prompt: string) => {
-  const code = codeLine.exec(prompt)?.[1];
+  const code = firstCode(prompt);
   return {
     unit: 'Local draft unit',
     objective: 'Students explain the topic in their own words.',

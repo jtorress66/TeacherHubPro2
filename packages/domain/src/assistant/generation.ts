@@ -2,7 +2,7 @@ import type { GenerationId, SchoolId, UserId } from '../shared/ids.ts';
 import type { Language } from '../shared/language.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { requiredText, type ValidationError } from '../shared/validation.ts';
-import { findStandard, type GradeLevel } from '../standards/common-core.ts';
+import type { GradeLevel } from '../standards/common-core.ts';
 import type { AssistantSubject, ContentRequest, ContentType } from './content-request.ts';
 
 /** Room for a 100-question quiz with its answer key. */
@@ -64,11 +64,3 @@ export const generationSummary = (generation: AiGeneration): GenerationSummary =
   language: generation.language,
   createdAt: generation.createdAt,
 });
-
-const codePattern = /CCSS\.[A-Za-z0-9.-]*[A-Za-z0-9]/g;
-
-/** Removes any Common Core code that is not in the official list, so none is ever invented. */
-export const removeUnknownCodes = (text: string): string =>
-  text
-    .replace(codePattern, (code) => (findStandard(code) === null ? '' : code))
-    .replace(/ {2,}/g, ' ');

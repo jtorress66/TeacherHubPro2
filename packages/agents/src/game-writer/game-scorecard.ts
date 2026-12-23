@@ -18,8 +18,14 @@ function explainedShare(content: GameContent): number {
   return explainable.filter((item) => item.explanation !== undefined).length / explainable.length;
 }
 
+/** An item's own words; its standards' codes are in no language. */
 const itemText = (item: GameContent['items'][number]): string =>
-  typeof item === 'string' ? item : Object.values(item).flat().join(' ');
+  typeof item === 'string'
+    ? item
+    : Object.entries(item)
+        .filter(([name]) => name !== 'standards')
+        .flatMap(([, value]) => value as unknown)
+        .join(' ');
 
 /**
  * Scores one eval case: usable content with the count asked for, in the requested language,

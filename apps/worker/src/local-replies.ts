@@ -36,7 +36,7 @@ import {
 } from '@thp/agents';
 import { reviewCriteria, type ContentKind, type Language } from '@thp/domain';
 import type { LlmRequest } from '@thp/ports';
-import { localPlannerReply } from './local-planner-reply.ts';
+import { firstCode, localPlannerReply } from './local-planner-reply.ts';
 
 // Scripted replies for the local stand-in model, one per agent (told apart by its system prompt),
 // so local runs and E2E tests work without calling Claude.
@@ -52,6 +52,7 @@ function contentReply(request: LlmRequest): string {
     { length: count },
     (_, i) => `${String(i + 1)}. Question ${String(i + 1)} ___?\n\na) Yes\nb) No\n`,
   );
+  const code = firstCode(prompt);
   // Like the real assistant, material asked for with learning supports explains its key words.
   const keyWords = prompt.includes('Learning supports:')
     ? ['## Key words', '', '- **fraction**: a part of a whole', '']
@@ -61,6 +62,7 @@ function contentReply(request: LlmRequest): string {
     '',
     'Name: ___ Date: ___',
     '',
+    ...(code === undefined ? [] : [`Standard: ${code}`, '']),
     ...keyWords,
     '## Practice',
     '',
@@ -374,11 +376,15 @@ const localGameItems: Readonly<Record<ContentKind, (count: number) => unknown[]>
 /** As many items as asked for, of the kind the prompt asks for. */
 function gameReply(request: LlmRequest): string {
   const prompt = promptOf(request);
-  const count = Number(/^Write (\d+) /.exec(prompt)?.[1] ?? 4);
+  const count = Number(/^Write (\d+) /m.exec(prompt)?.[1] ?? 4);
   const kind =
     (Object.keys(gameFormats) as ContentKind[]).find((k) => prompt.includes(gameFormats[k].ask)) ??
     'pairs';
-  return JSON.stringify({ items: localGameItems[kind](count) });
+  const code = firstCode(prompt);
+  return JSON.stringify({
+    items: localGameItems[kind](count),
+    ...(code === undefined ? {} : { standards: [code] }),
+  });
 }
 
 /** One sentence per language, so the reply passes the language check in every language. */

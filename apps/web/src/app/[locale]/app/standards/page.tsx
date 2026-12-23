@@ -41,6 +41,7 @@ function CommonCore({
       <h1>{t('standards.title')}</h1>
       <p className="muted">{t('standards.intro')}</p>
       <form method="get" className="field-row">
+        <input type="hidden" name="set" value="cc" />
         <div className="field">
           <label htmlFor="subject">{t('standards.subject')}</label>
           <select id="subject" name="subject" defaultValue={subject}>
@@ -156,20 +157,21 @@ function PuertoRico({
   );
 }
 
-/** Official standards codes to look up: Common Core, or the Puerto Rico Department of Education's. */
+/** Official standards codes to look up: Common Core, or the Puerto Rico Department of Education's; the school's main list first. */
 export default async function StandardsPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
-  await requireUser(locale);
+  const { school } = await requireUser(locale);
   const search = await props.searchParams;
-  const puertoRico = search.set === 'pr';
+  const puertoRico =
+    search.set === undefined ? school.standardsList === 'puerto_rico' : search.set === 'pr';
   const base = `/${locale}/app/standards`;
 
   return (
     <section className="stack">
       <nav className="actions" aria-label={t('standards.sets')}>
         <Link
-          href={base}
+          href={`${base}?set=cc`}
           className={puertoRico ? 'button secondary' : 'button'}
           aria-current={puertoRico ? undefined : 'page'}
         >

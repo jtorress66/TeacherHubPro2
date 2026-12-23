@@ -3,6 +3,7 @@ import {
   folderColors,
   planBodyFromJson,
   planFormats,
+  standardsListIds,
   aiUseRules,
   onboardingStatuses,
   planIds,
@@ -60,6 +61,7 @@ export const schoolMapper: RowMapper<School, SchoolsTable> = {
     email: school.email,
     logo_key: school.logoKey,
     plan_format: school.planFormat,
+    standards_list: school.standardsList,
     ai_enabled: school.features.ai,
     student_flags_enabled: school.features.studentFlags,
     student_links_need_consent: school.consent.studentLinks,
@@ -75,6 +77,7 @@ export const schoolMapper: RowMapper<School, SchoolsTable> = {
     email: row.email as Email | null,
     logoKey: row.logo_key,
     planFormat: oneOf(planFormats, row.plan_format, 'schools.plan_format'),
+    standardsList: oneOf(standardsListIds, row.standards_list, 'schools.standards_list'),
     features: { ai: row.ai_enabled, studentFlags: row.student_flags_enabled },
     consent: {
       studentLinks: row.student_links_need_consent,

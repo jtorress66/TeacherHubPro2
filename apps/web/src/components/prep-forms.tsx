@@ -6,11 +6,12 @@ import {
   gradeLevels,
   planWeekdays,
   prepDaysRange,
-  standardSubjects,
+  planSubjects,
   type EmailTranslations,
   type Language,
   type ParentEmail,
   type PrepItem,
+  type StandardsListId,
 } from '@thp/domain';
 import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
 import {
@@ -22,6 +23,7 @@ import {
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { Hidden, Select, TextArea, type Option } from './form-fields.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
+import { StandardsListSelect } from './standards-list-select.tsx';
 import { ContentLanguage } from './content-language.tsx';
 import { Markdown } from './markdown.tsx';
 import { PrepTranslations } from './prep-translations.tsx';
@@ -48,6 +50,8 @@ export function NewPrepForm(props: {
   readonly classes: readonly PrepClass[];
   readonly weekStart: string;
   readonly curriculum: readonly CurriculumChoice[];
+  /** The school's main standards list. */
+  readonly standardsList: StandardsListId;
 }) {
   const [state, action] = useActionState(startPrepAction, initial);
   const sent = prefill(state.values);
@@ -123,7 +127,7 @@ function NewPrepFields(
           id="prep-subject"
           name="subject"
           label={t('prep.subject')}
-          options={standardSubjects.map((s) => option(s, t(`assistant.subject_${s}`)))}
+          options={planSubjects.map((s) => option(s, t(`assistant.subject_${s}`)))}
           defaultValue={keep('subject', cls?.subject ?? 'math')}
           error={errors?.subject}
         />
@@ -168,6 +172,12 @@ function NewPrepFields(
           error={errors?.quizCategoryId}
         />
       </div>
+      <StandardsListSelect
+        locale={locale}
+        schoolList={props.standardsList}
+        sent={sent}
+        error={errors?.standardsList}
+      />
       <CurriculumSwitch
         locale={locale}
         choices={props.curriculum}

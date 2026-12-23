@@ -1,15 +1,9 @@
-import type { DraftRequest, StandardSubject } from '@thp/domain';
+import type { DraftRequest } from '@thp/domain';
 import { languageNames } from '../drafting/language.ts';
+import { subjectNames } from '../drafting/subject-names.ts';
 import { supportGuidance } from '../drafting/supports.ts';
 
 export { languageNames };
-
-export const subjectNames: Readonly<Record<StandardSubject, string>> = {
-  math: 'Mathematics',
-  ela: 'English Language Arts',
-  science: 'Science',
-  social_studies: 'Social Studies',
-};
 
 export const systemPrompt = `You are an expert curriculum designer helping a teacher draft a lesson plan.
 The teacher reviews and edits everything you write before using it.
