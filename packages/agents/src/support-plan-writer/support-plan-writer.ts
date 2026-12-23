@@ -158,7 +158,7 @@ function reviewMaterials(value: unknown): Review<SupportMaterial[]> {
   return ok(value as SupportMaterial[]);
 }
 
-/** Up to three supports from the list, each once with a reason; none for enrichment. */
+/** One to three supports from the list, each once with a reason; none for enrichment. */
 function reviewSupports(value: unknown, request: SupportPlanRequest): Review<SuggestedSupport[]> {
   const rows = objects(value);
   if (!Array.isArray(value) || rows.length !== value.length) {
@@ -167,8 +167,9 @@ function reviewSupports(value: unknown, request: SupportPlanRequest): Review<Sug
   if (request.level === 'demonstrated' && rows.length > 0) {
     return err('Leave "supports" empty: this group has shown the skill.');
   }
-  if (rows.length > maxSuggestedSupports) {
-    return err(`Give 0 to ${String(maxSuggestedSupports)} "supports".`);
+  const wanted = request.level === 'demonstrated' ? 0 : 1;
+  if (rows.length < wanted || rows.length > maxSuggestedSupports) {
+    return err(`Give 1 to ${String(maxSuggestedSupports)} "supports".`);
   }
   const supports: SuggestedSupport[] = [];
   for (const row of rows) {

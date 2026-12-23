@@ -899,7 +899,7 @@ export const itAppA = {
     level_not_enough: 'Prove non ancora sufficienti',
     planDraft: 'Prepara un piano di supporto con l’IA',
     planDraftHint:
-      'L’IA vede lo standard, quanti studenti ci sono nel gruppo, la loro fascia di punteggi e le domande più sbagliate. Mai i nomi.',
+      'L’IA vede lo standard, quanti studenti ci sono nel gruppo, la loro fascia di punteggi, le domande più sbagliate e le aree in cui qualcuno del gruppo ha supporti. Mai i nomi, né chi ha quale.',
     planTitle: 'Piano di supporto',
     planWorking: 'Sto scrivendo il piano di supporto…',
     planBack: 'Torna alle competenze',
@@ -923,6 +923,11 @@ export const itAppA = {
     planSupports: 'Supporti da provare',
     planSupportsHint:
       'Suggeriti per questa abilità. Spunta chi deve riceverne uno: nessuno riceve un supporto se non lo spunti. Approvando il piano si attiva in «Cosa aiuta».',
+    planSupportsEnrichment:
+      'Questo gruppo ha già dimostrato l’abilità, quindi non si suggeriscono supporti. Prepara un piano per un gruppo che deve riprendere o esercitarsi per vederli.',
+    planSupportsNone:
+      'Non sono stati suggeriti supporti per questo piano. Puoi attivarne uno in «Cosa aiuta», nella pagina di uno studente.',
+    planSupportsOnNone: 'Nessuno. Per avere suggerimenti, prepara un nuovo piano per questo gruppo.',
     planSupportWho: 'Chi riceve «{support}»?',
     planSupportHas: 'Ce l’ha già: {names}',
     planSupportsOn: 'Supporti attivati',

@@ -143,7 +143,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       .getByRole('button', { name: t('skills.planDraft') })
       .click();
     await expect(page.getByText(t('skills.planDraftNote'))).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByRole('heading', { name: t('skills.planSupports') })).toHaveCount(0);
+    await expect(page.getByText(t('skills.planSupportsEnrichment'))).toBeVisible();
+    await expect(page.getByTestId(/^suggested-/u)).toHaveCount(0);
 
     // The approval is in the Approvals log, counted by students, never named.
     await page.goto(`/${locale}/app/approvals`);

@@ -901,7 +901,7 @@ export const frAppA = {
     level_not_enough: 'Pas encore assez de preuves',
     planDraft: 'Rédiger un plan de soutien avec l’IA',
     planDraftHint:
-      'L’IA voit le standard, le nombre d’élèves du groupe, leur fourchette de résultats et les questions les plus manquées. Jamais les noms.',
+      'L’IA voit le standard, le nombre d’élèves du groupe, leur fourchette de résultats, les questions les plus manquées et les domaines où un élève du groupe a des aides. Jamais les noms, ni qui a quelle aide.',
     planTitle: 'Plan de soutien',
     planWorking: 'Rédaction du plan de soutien…',
     planBack: 'Retour aux compétences',
@@ -925,6 +925,11 @@ export const frAppA = {
     planSupports: 'Aides à essayer',
     planSupportsHint:
       'Suggérées pour cette compétence. Cochez qui doit en recevoir une : personne n’en reçoit sans votre choix. L’approbation du plan l’active dans « Ce qui aide ».',
+    planSupportsEnrichment:
+      'Ce groupe maîtrise déjà la compétence : aucune aide n’est suggérée. Rédigez un plan pour un groupe à reprendre ou à entraîner pour en voir.',
+    planSupportsNone:
+      'Aucune aide n’a été suggérée pour ce plan. Vous pouvez en activer une dans « Ce qui aide », sur la page d’un élève.',
+    planSupportsOnNone: 'Aucune. Pour obtenir des suggestions, rédigez un nouveau plan pour ce groupe.',
     planSupportWho: 'Qui reçoit « {support} » ?',
     planSupportHas: 'L’a déjà : {names}',
     planSupportsOn: 'Aides activées',

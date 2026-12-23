@@ -938,7 +938,7 @@ export const es: Messages = {
     level_not_enough: 'Aún no hay suficiente evidencia',
     planDraft: 'Redactar un plan de apoyo con IA',
     planDraftHint:
-      'La IA ve el estándar, cuántos estudiantes hay en el grupo, su rango de notas y las preguntas que más fallaron. Nunca los nombres.',
+      'La IA ve el estándar, cuántos estudiantes hay en el grupo, su rango de notas, las preguntas que más fallaron y las áreas en las que alguien del grupo tiene apoyos. Nunca los nombres ni quién tiene cuál.',
     planTitle: 'Plan de apoyo',
     planWorking: 'Escribiendo el plan de apoyo…',
     planBack: 'Volver a las destrezas',
@@ -962,6 +962,11 @@ export const es: Messages = {
     planSupports: 'Apoyos para probar',
     planSupportsHint:
       'Sugeridos para esta destreza. Marque quién debe recibir uno: nadie recibe un apoyo si usted no lo marca. Al aprobar el plan se activa en «Lo que ayuda».',
+    planSupportsEnrichment:
+      'Este grupo ya demostró la destreza, así que no se sugieren apoyos. Prepare un plan para un grupo que necesite volver a aprender o practicar para verlos.',
+    planSupportsNone:
+      'No se sugirieron apoyos para este plan. Puede activar uno en «Lo que ayuda», en la página de un estudiante.',
+    planSupportsOnNone: 'Ninguno. Para recibir sugerencias, prepare un plan nuevo para este grupo.',
     planSupportWho: '¿Quién recibe «{support}»?',
     planSupportHas: 'Ya lo tiene: {names}',
     planSupportsOn: 'Apoyos activados',

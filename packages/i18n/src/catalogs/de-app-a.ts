@@ -901,7 +901,7 @@ export const deAppA = {
     level_not_enough: 'Noch nicht genug Nachweise',
     planDraft: 'Förderplan mit KI entwerfen',
     planDraftHint:
-      'Die KI sieht den Standard, wie viele Schüler in der Gruppe sind, ihre Ergebnisspanne und die am häufigsten verfehlten Fragen. Nie Namen.',
+      'Die KI sieht den Standard, wie viele Schüler in der Gruppe sind, ihre Ergebnisspanne, die am häufigsten verfehlten Fragen und die Bereiche, in denen jemand in der Gruppe Hilfen hat. Nie Namen oder wer welche hat.',
     planTitle: 'Förderplan',
     planWorking: 'Der Förderplan wird geschrieben…',
     planBack: 'Zurück zu den Kompetenzen',
@@ -925,6 +925,11 @@ export const deAppA = {
     planSupports: 'Hilfen zum Ausprobieren',
     planSupportsHint:
       'Für diese Fertigkeit vorgeschlagen. Kreuzen Sie an, wer eine Hilfe bekommt: Ohne Ihr Kreuz bekommt niemand eine. Mit der Freigabe wird sie unter „Was hilft“ eingeschaltet.',
+    planSupportsEnrichment:
+      'Diese Gruppe beherrscht die Fertigkeit schon, deshalb werden keine Hilfen vorgeschlagen. Erstellen Sie einen Plan für eine Gruppe, die Wiederholung oder Übung braucht, um welche zu sehen.',
+    planSupportsNone:
+      'Für diesen Plan wurden keine Hilfen vorgeschlagen. Sie können eine unter „Was hilft“ auf der Seite eines Kindes einschalten.',
+    planSupportsOnNone: 'Keine. Erstellen Sie für Vorschläge einen neuen Plan für diese Gruppe.',
     planSupportWho: 'Wer bekommt „{support}“?',
     planSupportHas: 'Hat es schon: {names}',
     planSupportsOn: 'Eingeschaltete Hilfen',
