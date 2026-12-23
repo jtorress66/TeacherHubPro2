@@ -45,14 +45,16 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     await expect(article.getByRole('heading', { name: 'Local draft' })).toBeVisible();
     await expect(article.locator('table.md-table')).toBeVisible();
 
+    // The stand-in voice is a quarter of a second long, so the player can come and go between two
+    // looks: check the audio the page is given, then that it is ready to listen again.
+    const audio = page.waitForResponse((r) => /\/api\/speech\/[0-9a-f]{64}$/u.test(r.url()), {
+      timeout: 30_000,
+    });
     await page.getByRole('button', { name: t('speech.listen') }).click();
-    await expect(page.getByTestId('speech-audio')).toHaveAttribute(
-      'src',
-      /^\/api\/speech\/[0-9a-f]{64}$/,
-      {
-        timeout: 30_000,
-      },
-    );
+    const played = await audio;
+    expect(played.ok()).toBe(true);
+    expect(played.headers()['content-type']).toContain('audio/');
+    await expect(page.getByRole('button', { name: t('speech.listen') })).toBeEnabled();
 
     await page.getByRole('link', { name: t('nav.assistant'), exact: true }).click();
     await expect(
