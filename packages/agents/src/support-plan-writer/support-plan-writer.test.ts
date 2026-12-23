@@ -137,12 +137,12 @@ describe('reviewing the AI’s plan', () => {
     expect(problemOf({ ...plan, reviewInDays: 60 })).toMatch(/3 to 30/u);
   });
 
-  it('takes up to 3 supports from the list, each once, with a short reason', () => {
+  it('takes 1 to 3 supports from the list, each once, with a short reason', () => {
     const [first] = plan.supports;
-    expect(problemOf({ ...plan, supports: [] })).toBeNull();
+    expect(problemOf({ ...plan, supports: [] })).toMatch(/1 to 3/u);
     expect(problemOf({ ...plan, supports: undefined })).toMatch(/"supports"/u);
     expect(problemOf({ ...plan, supports: [first, first] })).toMatch(/once/u);
-    expect(problemOf({ ...plan, supports: [first, first, first, first] })).toMatch(/0 to 3/u);
+    expect(problemOf({ ...plan, supports: [first, first, first, first] })).toMatch(/1 to 3/u);
     expect(problemOf({ ...plan, supports: [{ support: 'tutor', reason: 'x' }] })).toMatch(/tutor/u);
     expect(
       problemOf({ ...plan, supports: [{ support: 'spelling_not_counted', reason: 'x' }] }),

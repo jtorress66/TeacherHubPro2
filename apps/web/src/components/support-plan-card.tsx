@@ -53,7 +53,14 @@ export function SupportPlanCard(props: {
             ))}
           </ol>
         </dd>
-        {plan.supports.length === 0 ? null : (
+        {plan.supports.length === 0 ? (
+          plan.level === 'demonstrated' ? null : (
+            <>
+              <dt>{t('skills.planSupportsOn')}</dt>
+              <dd className="muted">{t('skills.planSupportsOnNone')}</dd>
+            </>
+          )
+        ) : (
           <>
             <dt>{t('skills.planSupportsOn')}</dt>
             <dd>

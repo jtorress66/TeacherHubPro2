@@ -51,6 +51,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await page.goto(`${classPath}/skills`);
     const plan = page.getByRole('region', { name: code }).getByTestId('support-plan');
     await expect(plan.getByText(t('skills.followUpHint'))).toBeVisible();
+    // Nobody was ticked for a support, and the plan says so.
+    await expect(plan.getByText(t('skills.planSupportsOnNone'))).toBeVisible();
     await plan.getByLabel(t('skills.followUpCheck')).selectOption({ label: 'Check' });
     await plan.getByRole('button', { name: t('skills.followUpLink') }).click();
     const row = plan.getByTestId('follow-up-row');

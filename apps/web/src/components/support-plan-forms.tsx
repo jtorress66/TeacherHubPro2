@@ -58,13 +58,28 @@ export function DraftSupportPlanForm(props: Group) {
  */
 function SuggestedSupports(props: {
   readonly locale: Locale;
+  readonly level: SupportLevel;
   readonly supports: SupportPlanDraft['supports'];
   readonly members: SupportPlanDraftView['members'];
   readonly chosen: (field: string) => readonly string[];
   readonly error: string | undefined;
 }) {
   const t = createTranslator(props.locale);
-  if (props.supports.length === 0) return null;
+  if (props.supports.length === 0) {
+    // Say why there is nothing to tick, instead of leaving the teacher to look for it.
+    return (
+      <section className="stack plan-supports" aria-labelledby="plan-supports-heading">
+        <h2 id="plan-supports-heading">{t('skills.planSupports')}</h2>
+        <p className="hint">
+          {t(
+            props.level === 'demonstrated'
+              ? 'skills.planSupportsEnrichment'
+              : 'skills.planSupportsNone',
+          )}
+        </p>
+      </section>
+    );
+  }
   return (
     <section className="stack plan-supports" aria-labelledby="plan-supports-heading">
       <h2 id="plan-supports-heading">{t('skills.planSupports')}</h2>
@@ -190,6 +205,7 @@ export function SupportPlanForm(
       />
       <SuggestedSupports
         locale={props.locale}
+        level={props.level}
         supports={draft.supports}
         members={props.members}
         chosen={(field) => sent.all(field)}

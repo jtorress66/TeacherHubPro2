@@ -869,7 +869,8 @@ export const zhAppA = {
     level_reteach: '需要重新教学',
     level_not_enough: '依据还不够',
     planDraft: '用 AI 起草支持计划',
-    planDraftHint: 'AI 只看到标准、小组人数、分数范围和他们错得最多的题目，从不看到姓名。',
+    planDraftHint:
+      'AI 只看到标准、小组人数、分数范围、他们错得最多的题目，以及小组中有人获得支持的领域。从不看到姓名，也不知道谁有哪种支持。',
     planTitle: '支持计划',
     planWorking: '正在写支持计划…',
     planBack: '返回技能',
@@ -890,6 +891,11 @@ export const zhAppA = {
     planReviewHint: '什么时候检查计划是否有效，在未来 60 天内。',
     planSupports: '可尝试的支持措施',
     planSupportsHint: '针对这项技能的建议。请勾选需要的学生：未勾选的学生不会获得支持。批准计划后，会在“有帮助的方式”中启用。',
+    planSupportsEnrichment:
+      '这个小组已经掌握了这项技能，因此不建议支持措施。为需要重新教学或练习的小组起草计划，即可看到建议。',
+    planSupportsNone:
+      '此计划没有建议的支持措施。您仍可在学生页面的“有帮助的方式”中启用。',
+    planSupportsOnNone: '没有。如需建议，请为这个小组起草新的计划。',
     planSupportWho: '谁需要“{support}”？',
     planSupportHas: '已有：{names}',
     planSupportsOn: '已启用的支持',

@@ -929,7 +929,7 @@ export const en = {
     level_not_enough: 'Not enough evidence yet',
     planDraft: 'Draft a support plan with AI',
     planDraftHint:
-      'The AI sees the standard, how many students are in the group, their score range and the questions they missed most. Never names.',
+      'The AI sees the standard, how many students are in the group, their score range, the questions they missed most and the areas where someone in the group has supports. Never names, or who has which.',
     planTitle: 'Support plan',
     planWorking: 'Writing the support plan…',
     planBack: 'Back to the skills',
@@ -952,6 +952,11 @@ export const en = {
     planSupports: 'Supports to try',
     planSupportsHint:
       'Suggested for this skill. Tick who should get one: nobody gets a support unless you tick them. Approving the plan turns it on under “What helps”.',
+    planSupportsEnrichment:
+      'This group has already shown the skill, so no supports are suggested. Draft a plan for a group that needs reteaching or practice to see some.',
+    planSupportsNone:
+      'No supports were suggested for this plan. You can still turn one on under “What helps” on a student’s page.',
+    planSupportsOnNone: 'None. To get suggestions, draft a new plan for this group.',
     planSupportWho: 'Who gets “{support}”?',
     planSupportHas: 'Already has it: {names}',
     planSupportsOn: 'Supports turned on',

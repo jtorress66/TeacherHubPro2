@@ -896,7 +896,7 @@ export const ptAppA = {
     level_not_enough: 'Ainda não há evidências suficientes',
     planDraft: 'Redigir um plano de apoio com IA',
     planDraftHint:
-      'A IA vê o padrão, quantos alunos há no grupo, a faixa de notas e as perguntas que mais erraram. Nunca os nomes.',
+      'A IA vê o padrão, quantos alunos há no grupo, a faixa de notas, as perguntas que mais erraram e as áreas em que alguém do grupo tem apoios. Nunca os nomes, nem quem tem qual.',
     planTitle: 'Plano de apoio',
     planWorking: 'Escrevendo o plano de apoio…',
     planBack: 'Voltar às habilidades',
@@ -919,6 +919,11 @@ export const ptAppA = {
     planSupports: 'Apoios para tentar',
     planSupportsHint:
       'Sugeridos para esta habilidade. Marque quem deve receber um: ninguém recebe um apoio sem que você marque. Ao aprovar o plano, ele é ativado em “O que ajuda”.',
+    planSupportsEnrichment:
+      'Este grupo já demonstrou a habilidade, por isso nenhum apoio é sugerido. Crie um plano para um grupo que precise reaprender ou praticar para vê-los.',
+    planSupportsNone:
+      'Nenhum apoio foi sugerido para este plano. Você ainda pode ativar um em “O que ajuda”, na página de um aluno.',
+    planSupportsOnNone: 'Nenhum. Para receber sugestões, crie um novo plano para este grupo.',
     planSupportWho: 'Quem recebe “{support}”?',
     planSupportHas: 'Já tem: {names}',
     planSupportsOn: 'Apoios ativados',
