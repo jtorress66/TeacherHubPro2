@@ -12,6 +12,10 @@
 # - The install keeps dev dependencies (Next's TypeScript build, `tsx` for the worker), so do not
 #   set NODE_ENV=production as an environment variable.
 #
+# Web build: `build` also checks that Next.js listed every client component each page needs (it has
+# left one out, which breaks that page). An incomplete build is deleted and built once more; if that
+# one is incomplete too, the deploy fails and the running version stays up (scripts/web-build).
+#
 # Postgres: the services read DATABASE_URL from the existing Render Postgres instance
 # (database `teacherhubpro_db`, user `teacherhubpro_db_user`). `fromDatabase.name` is the
 # instance's name on Render; it must match exactly, and the services must be in its region.
