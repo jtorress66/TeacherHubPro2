@@ -33,10 +33,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await expect(finder.getByRole('status')).toContainText(t('stateFinder.isMain'));
       await expect(finder.getByRole('button')).toHaveCount(0);
       await state.selectOption('NY');
-      await expect(finder.getByRole('status')).toHaveText(
-        t('stateFinder.own', { state: stateName(locale, 'NY') }),
-      );
-      await expect(finder.getByRole('link', { name: t('ownStandards.add') })).toHaveAttribute(
+      const answer = finder.getByRole('status');
+      await expect(answer).toContainText(t('stateFinder.own', { state: stateName(locale, 'NY') }));
+      await expect(answer).toContainText(t('stateFinder.usesCommonCore'));
+      await expect(finder.getByRole('button')).toHaveCount(0);
+      await expect(finder.getByRole('link', { name: t('stateFinder.upload') })).toHaveAttribute(
         'href',
         `/${locale}/app/standards/own`,
       );
@@ -143,6 +144,77 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         );
         expect(wider, path).toBeLessThanOrEqual(0);
       }
+    });
+  });
+
+  // Washington, New Jersey and Montana work as Texas does, with the subjects each state has; a
+  // state without a list says so and offers US Common Core or the school's own codes.
+  test(`more states bring their own standards (${locale})`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await signUp(page, locale, uniqueEmail('more-states'));
+    const school = page.getByRole('region', { name: t('settings.school') });
+    const finder = school.getByRole('region', { name: t('stateFinder.title') });
+    const main = school.getByLabel(t('settings.standardsList'), { exact: true });
+    const choose = async (code: 'WA' | 'NJ' | 'MT' | 'FL', list: string, button: string) => {
+      await page.goto(`/${locale}/app/settings`);
+      await finder.getByLabel(t('stateFinder.label'), { exact: true }).selectOption(code);
+      await expect(finder.getByRole('link', { name: t('stateFinder.upload') })).toBeVisible();
+      await finder.getByRole('button', { name: button }).click();
+      await expect(main).toHaveValue(list);
+      await expect(school.getByText(t('settings.saved'))).toBeVisible();
+    };
+    const lookUp = async (list: string, title: string, query: string, code: string) => {
+      await page.goto(`/${locale}/app/standards?set=${list}&${query}`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+      await expect(
+        page.getByTestId('standards-list').getByText(code, { exact: true }),
+      ).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+    };
+
+    await test.step('Washington: high school math asks for the course', async () => {
+      await choose('WA', 'washington', t('stateFinder.use'));
+      await page.goto(`/${locale}/app/plans/draft`);
+      const form = page.getByRole('form', { name: t('drafts.title') });
+      await form.getByLabel(t('drafts.grade'), { exact: true }).selectOption('9');
+      await course(page).selectOption({ label: 'Algebra 1' });
+      await form.getByLabel(t('drafts.topic'), { exact: true }).fill('Linear equations');
+      await form.getByRole('button', { name: t('drafts.submit') }).click();
+      await expect(page).toHaveURL(/\/plans\/new\?draft=/u, { timeout: 30_000 });
+      const place = page.getByLabel(t('planner.listGradeOrCourse'), { exact: true });
+      await expect(place).toHaveValue('Algebra1');
+      // Several courses share these codes: the saved plan asks for the course, never a wrong one.
+      await page.getByRole('button', { name: t('planner.save') }).click();
+      await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/u);
+      const subject = page.getByLabel(t('planner.listSubject'), { exact: true });
+      await expect(subject).toHaveValue('math');
+      await expect(place).toHaveValue('');
+      const title = t('standards.washingtonTitle');
+      await lookUp('washington', title, 'subject=social_studies&grade=7', 'C1.6-8.2');
+    });
+
+    await test.step('New Jersey: a worksheet cites its codes', async () => {
+      await choose('NJ', 'new_jersey', t('stateFinder.use'));
+      await page.goto(`/${locale}/app/assistant`);
+      const form = page.getByRole('form', { name: t('assistant.title') });
+      await form.getByLabel(t('assistant.topic')).fill('Fractions');
+      await form.getByRole('button', { name: t('assistant.submit') }).click();
+      await expect(page.locator('article.generated')).toContainText('Standard: 4.OA.A.1', {
+        timeout: 30_000,
+      });
+      const title = t('standards.new_jerseyTitle');
+      await lookUp('new_jersey', title, 'subject=ela&grade=K', 'L.RF.K.2.A');
+    });
+
+    await test.step('Montana: computer science is under technology', async () => {
+      await choose('MT', 'montana', t('stateFinder.use'));
+      const title = t('standards.montanaTitle');
+      await lookUp('montana', title, 'subject=technology&grade=K', 'CS.AP.K.1');
+    });
+
+    await test.step('a state without a list: US Common Core in one press', async () => {
+      await choose('FL', 'common_core', t('stateFinder.useCommonCore'));
+      await expect(finder.getByRole('status')).toContainText(t('stateFinder.usesCommonCore'));
     });
   });
 }

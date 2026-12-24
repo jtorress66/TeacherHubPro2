@@ -27,12 +27,13 @@ import {
   type StandardsListId,
   type StandardSubject,
   type StateListId,
+  type StateSubject,
 } from '@thp/domain';
 
 type OwnSubjects<T> = Readonly<Partial<Record<AssistantSubject, readonly T[]>>>;
 
 type StateSubjects<T> = Readonly<
-  Record<StateListId, Readonly<Partial<Record<StandardSubject, readonly T[]>>>>
+  Record<StateListId, Readonly<Partial<Record<StateSubject, readonly T[]>>>>
 >;
 
 /**

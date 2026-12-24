@@ -2,10 +2,10 @@ import { z } from 'zod';
 import {
   stateListIds,
   stateLists,
-  standardSubjects,
+  stateSubjects,
   type StandardDomain,
   type StateListId,
-  type StandardSubject,
+  type StateSubject,
 } from '@thp/domain';
 
 export interface StateCode {
@@ -17,8 +17,8 @@ export interface StateCode {
 
 const isList = (value: string): value is StateListId =>
   (stateListIds as readonly string[]).includes(value);
-const isSubject = (value: string): value is StandardSubject =>
-  (standardSubjects as readonly string[]).includes(value);
+const isSubject = (value: string): value is StateSubject =>
+  (stateSubjects as readonly string[]).includes(value);
 
 const query = z.object({
   list: z.string().refine(isList),

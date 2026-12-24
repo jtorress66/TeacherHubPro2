@@ -1,11 +1,26 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import { isUsState, listForState, usStates, type StandardsListId } from '@thp/domain';
+import {
+  isUsState,
+  listForState,
+  stateListIds,
+  usStates,
+  type StandardsListId,
+  type StateListId,
+  type StateStandards,
+} from '@thp/domain';
 import { createTranslator, stateCodes, stateName, type Locale } from '@thp/i18n';
+
+const isBuiltIn = (standards: StateStandards): standards is StateListId | 'puerto_rico' =>
+  standards === 'puerto_rico' || (stateListIds as readonly string[]).includes(standards);
+
+/** The lists with every main subject; the others leave some for the school to upload. */
+const complete: readonly StateStandards[] = ['texas', 'puerto_rico'];
 
 /**
  * "Find your state": which standards the state's schools work with, and the next step. A built-in
- * list can be made the school's main one; any other is added from the state's official page.
+ * list can be made the school's main one. A state without one says so, and its schools use US
+ * Common Core or upload their own codes.
  */
 export function StateFinder(props: {
   readonly locale: Locale;
@@ -21,9 +36,9 @@ export function StateFinder(props: {
     .map((id) => ({ id, name: stateName(locale, id) }))
     .sort((a, b) => a.name.localeCompare(b.name, locale));
   const state = isUsState(chosen) ? { code: chosen, ...usStates[chosen] } : null;
-  const list = state === null ? null : listForState[state.standards];
-  // Every state but the fully built-in ones has subjects its schools add themselves.
-  const addsOwn = state !== null && (list === null || list === 'common_core');
+  const own = state === null ? null : listForState[state.standards];
+  const list = own ?? 'common_core';
+  const uploads = state !== null && !complete.includes(state.standards);
   return (
     <section className="state-finder stack" aria-labelledby="state-finder-heading">
       <h3 id="state-finder-heading">{t('stateFinder.title')}</h3>
@@ -50,20 +65,22 @@ export function StateFinder(props: {
         {state === null ? null : (
           <p>
             {t(
-              state.standards === 'texas' || state.standards === 'puerto_rico'
+              isBuiltIn(state.standards)
                 ? `stateFinder.builtIn_${state.standards}`
                 : `stateFinder.${state.standards}`,
               { state: stateName(locale, state.code) },
             )}
           </p>
         )}
-        {list !== null && list === main ? (
-          <p className="notice">✓ {t('stateFinder.isMain')}</p>
+        {state !== null && list === main ? (
+          <p className="notice">
+            ✓ {t(own === null ? 'stateFinder.usesCommonCore' : 'stateFinder.isMain')}
+          </p>
         ) : null}
       </div>
       {state === null ? null : (
         <div className="actions">
-          {list === null || list === main ? null : (
+          {list === main ? null : (
             <button
               type="button"
               className="button"
@@ -71,15 +88,15 @@ export function StateFinder(props: {
                 props.onUse(list);
               }}
             >
-              {t('stateFinder.use')}
+              {t(own === null ? 'stateFinder.useCommonCore' : 'stateFinder.use')}
             </button>
           )}
-          {addsOwn ? (
+          {uploads ? (
             <Link
-              className={list === null ? 'button' : 'button secondary'}
+              className={list === main ? 'button' : 'button secondary'}
               href={`/${locale}/app/standards/own`}
             >
-              {t(props.hasOwn ? 'stateFinder.seeOwn' : 'ownStandards.add')}
+              {t(props.hasOwn ? 'stateFinder.seeOwn' : 'stateFinder.upload')}
             </Link>
           ) : null}
           {state.page === null ? null : (

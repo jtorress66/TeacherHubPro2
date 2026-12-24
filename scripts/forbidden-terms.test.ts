@@ -31,6 +31,18 @@ describe('findForbiddenTerms', () => {
     expect(violations.map((v) => v.path)).toEqual(['a.env', 'b.ts']);
   });
 
+  it('knows a child who is starting to read from the platform, even on the same line', () => {
+    const word = term.toLowerCase();
+    const violations = findForbiddenTerms([
+      { path: 'standards.ts', content: `Read ${word}-reader texts\nBooks for ${word} readers` },
+      { path: 'a.ts', content: `${word}-reader texts, made with ${term}` },
+      { path: 'b.env', content: `${term.toUpperCase()}_READER_KEY=x` },
+      { path: 'c.ts', content: `https://${word}.sh` },
+    ]);
+
+    expect(violations.map((v) => v.path)).toEqual(['a.ts', 'b.env', 'c.ts']);
+  });
+
   it('does not allow docs folders nested elsewhere', () => {
     const violations = findForbiddenTerms([{ path: 'apps/web/docs/x.md', content: term }]);
 

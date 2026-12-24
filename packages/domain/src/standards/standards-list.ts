@@ -17,6 +17,8 @@ import {
   type PuertoRicoStandard,
 } from './puerto-rico.ts';
 import type { ListCourse } from './list-course.ts';
+import { montana } from './montana.ts';
+import { newJersey } from './new-jersey.ts';
 import type { StateList } from './state-list.ts';
 import {
   defaultStandardsList,
@@ -26,6 +28,7 @@ import {
   type StateListId,
 } from './standards-list-ids.ts';
 import { texas } from './texas.ts';
+import { washington } from './washington.ts';
 
 export interface ListedStandard {
   readonly code: string;
@@ -37,6 +40,7 @@ export interface ListedStandard {
 /** Where a list opens: its own name for the subject, and a grade, school level or course it has. */
 export interface ListPlace {
   readonly subject: string;
+  /** Empty when codes that several courses share cannot tell which one. */
   readonly grade: string;
 }
 
@@ -148,13 +152,21 @@ const puertoRico: StandardsList = {
   codePattern: /(?<![\w.])(?:K|E[IS]|\d{1,2})\.[A-Z]+(?:\.[A-Za-z0-9]+)+/gu,
 };
 
-export const stateLists: Readonly<Record<StateListId, StateList>> = { texas };
+export const stateLists: Readonly<Record<StateListId, StateList>> = {
+  texas,
+  washington,
+  new_jersey: newJersey,
+  montana,
+};
 
 export const standardsLists: Readonly<Record<OfficialListId, StandardsList>> = {
   common_core: commonCore,
   puerto_rico: puertoRico,
   // Named one by one: a spread here would send every list to the browser.
   texas,
+  washington,
+  new_jersey: newJersey,
+  montana,
 };
 
 export interface FoundStandard extends ListedStandard {

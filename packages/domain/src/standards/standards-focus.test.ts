@@ -26,6 +26,8 @@ describe('where a plan’s code lists open', () => {
       common_core: { subject: 'ela', grade: '5' },
       puerto_rico: { subject: 'english', grade: '5' },
       texas: { subject: 'ela', grade: '5' },
+      washington: { subject: 'ela', grade: '5' },
+      new_jersey: { subject: 'ela', grade: '5' },
     });
   });
 

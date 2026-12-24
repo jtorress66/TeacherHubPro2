@@ -1,12 +1,16 @@
 import type { AssistantSubject } from '../assistant/content-request.ts';
-import type { GradeLevel, StandardSubject } from './common-core.ts';
+import { standardSubjects, type GradeLevel } from './common-core.ts';
+
+/** What a state's list can have codes for: the main subjects, and technology (computer science). */
+export const stateSubjects = [...standardSubjects, 'technology'] as const;
+export type StateSubject = (typeof stateSubjects)[number];
 
 /** A high school course of a list that writes its standards by course instead of by grade. */
 export interface ListCourse {
   /** How the list's codes name it: "Algebra1" in TEKS.Math.Algebra1.2.A. */
   readonly id: string;
   readonly name: string;
-  readonly subject: StandardSubject;
+  readonly subject: StateSubject;
   /** The grades a class of it can be in. */
   readonly grades: readonly GradeLevel[];
 }

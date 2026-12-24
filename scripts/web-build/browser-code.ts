@@ -8,6 +8,9 @@ import { join } from 'node:path';
 const listCodes: Readonly<Record<string, string>> = {
   'Puerto Rico': '"7.R.1.1"',
   Texas: '"TEKS.Math.3.4.A"',
+  Washington: '"M.3.Q.OA.9"',
+  'New Jersey': '"3.NF.A.1"',
+  Montana: '"SS.CG.6-8.1"',
 };
 
 /** The standards lists a build would send to every browser, and the file that has each. */

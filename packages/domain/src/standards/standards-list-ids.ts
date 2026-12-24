@@ -1,7 +1,7 @@
 // Only names, so a form in the browser never brings the lists' thousands of codes with it.
 
 /** The states' own lists. A new one adds an id here and an entry in the registry (`stateLists`). */
-export const stateListIds = ['texas'] as const;
+export const stateListIds = ['texas', 'washington', 'new_jersey', 'montana'] as const;
 export type StateListId = (typeof stateListIds)[number];
 
 /** The official lists the app holds. */

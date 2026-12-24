@@ -164,7 +164,7 @@ export const demoZh: DemoMessages = {
       },
       findState: {
         title: '查找您所在州的课程标准',
-        text: '选择您所在的州，查看下一步。得克萨斯州和波多黎各已内置，采用 Common Core 的州也可直接使用，其他州会打开官方页面，方便您添加其列表。',
+        text: '选择您所在的州，查看下一步。得克萨斯州、华盛顿州、新泽西州、蒙大拿州和波多黎各已有内置标准。其他州可使用 US Common Core，或上传自己的代码。',
         alt: '设置页面，已选择得克萨斯州及其内置课程标准列表。',
       },
       ownStandards: {
