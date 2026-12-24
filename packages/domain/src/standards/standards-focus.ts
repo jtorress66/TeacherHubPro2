@@ -1,5 +1,5 @@
 import type { AssistantSubject } from '../assistant/content-request.ts';
-import type { GradeLevel } from './common-core.ts';
+import { isGradeLevel, type GradeLevel } from './common-core.ts';
 import { officialStandards, type ListPlace, type StandardsBook } from './standards-list.ts';
 import { standardsListIds, type StandardsListId } from './standards-list-ids.ts';
 
@@ -36,16 +36,21 @@ export function focusOnRequest(
   return { list, grade, places };
 }
 
-/** The place most of the codes share; on a tie the class's grade, then the documents' order. */
+/**
+ * The place most of the codes share; on a tie the class's grade, then the documents' order. A
+ * course is never guessed: when several courses tie, only the subject is known.
+ */
 function sharedPlace(all: readonly ListPlace[], classGrade: string | null): ListPlace | null {
   let best: ListPlace | null = null;
   let bestScore = 0;
+  let tied = false;
   for (const place of all) {
     const same = all.filter((p) => p.subject === place.subject && p.grade === place.grade);
     const score = same.length + (place.grade === classGrade ? 0.5 : 0);
-    if (score > bestScore) [best, bestScore] = [place, score];
+    if (score > bestScore) [best, bestScore, tied] = [place, score, false];
+    else if (score === bestScore && place.grade !== best?.grade) tied = true;
   }
-  return best;
+  return best !== null && tied && !isGradeLevel(best.grade) ? { ...best, grade: '' } : best;
 }
 
 /** The subject and grade of the official codes a plan already holds; its list has the most. */

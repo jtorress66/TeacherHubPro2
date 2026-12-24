@@ -40,6 +40,7 @@ export interface ListedStandard {
 /** Where a list opens: its own name for the subject, and a grade, school level or course it has. */
 export interface ListPlace {
   readonly subject: string;
+  /** Empty when codes that several courses share cannot tell which one. */
   readonly grade: string;
 }
 

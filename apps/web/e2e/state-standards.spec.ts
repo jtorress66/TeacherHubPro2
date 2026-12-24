@@ -181,9 +181,14 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await form.getByLabel(t('drafts.topic'), { exact: true }).fill('Linear equations');
       await form.getByRole('button', { name: t('drafts.submit') }).click();
       await expect(page).toHaveURL(/\/plans\/new\?draft=/u, { timeout: 30_000 });
-      await expect(page.getByLabel(t('planner.listGradeOrCourse'), { exact: true })).toHaveValue(
-        'Algebra1',
-      );
+      const place = page.getByLabel(t('planner.listGradeOrCourse'), { exact: true });
+      await expect(place).toHaveValue('Algebra1');
+      // Several courses share these codes: the saved plan asks for the course, never a wrong one.
+      await page.getByRole('button', { name: t('planner.save') }).click();
+      await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/u);
+      const subject = page.getByLabel(t('planner.listSubject'), { exact: true });
+      await expect(subject).toHaveValue('math');
+      await expect(place).toHaveValue('');
       const title = t('standards.washingtonTitle');
       await lookUp('washington', title, 'subject=social_studies&grade=7', 'C1.6-8.2');
     });

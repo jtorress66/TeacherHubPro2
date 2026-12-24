@@ -75,6 +75,12 @@ describe('Washington', () => {
     expect(courseOfCode(washington, 'M.HS.Q.NVM.1')?.id).toBe('ThirdCredit');
   });
 
+  it('never guesses the course of codes that several courses share', () => {
+    const open = (codes: string[]) => focusOnCodes(codes, '9').places.washington;
+    expect(open(['M.HS.DA.SID.6', 'M.HS.Q.ASSE.1'])).toEqual({ subject: 'math', grade: '' });
+    expect(open(['M.HS.Q.NVM.1'])).toEqual({ subject: 'math', grade: 'ThirdCredit' });
+  });
+
   it('puts each middle school history standard in its own year', () => {
     const grade = (code: string) => washington.placesOf(code).map((place) => place.grade);
     expect(grade('C1.6-8.1')).toEqual(['6']);
