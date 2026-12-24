@@ -16,6 +16,13 @@ export interface Violation {
 const forbidden = /emerg[e]nt/i;
 
 /**
+ * In reading lessons the same word means "just starting": a child who is beginning to read is
+ * called this kind of reader, as in New Jersey's kindergarten standard L.RF.K.4. Only that phrase
+ * is ordinary (owner's decision, 2026-12-24); the platform's name stays forbidden everywhere.
+ */
+const beginningReader = /emerg[e]nt[- ]readers?\b/gi;
+
+/**
  * CLAUDE.md and docs/ may name the old platform. The Puerto Rico standards list is the official
  * documents' wording, where a Spanish word for "emerging" is ordinary text (owner's decision, 2026-11-07).
  */
@@ -31,7 +38,9 @@ export function findForbiddenTerms(files: readonly TrackedFile[]): Violation[] {
       file.content
         .split('\n')
         .flatMap((text, index) =>
-          forbidden.test(text) ? [{ path: file.path, line: index + 1 }] : [],
+          forbidden.test(text.replace(beginningReader, ''))
+            ? [{ path: file.path, line: index + 1 }]
+            : [],
         ),
     );
 }
