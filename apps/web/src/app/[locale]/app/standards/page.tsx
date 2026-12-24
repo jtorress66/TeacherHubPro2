@@ -8,8 +8,12 @@ import {
   prChoicesFor,
   prStandardsFor,
   prSubjects,
+  stateListIds,
+  stateLists,
   standardsFor,
   standardSubjects,
+  type StateListId,
+  type StandardsListId,
   type StandardSubject,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
@@ -159,6 +163,81 @@ function PuertoRico({
   );
 }
 
+const isStateList = (value: string | undefined): value is StateListId =>
+  (stateListIds as readonly (string | undefined)[]).includes(value);
+
+/** A state's own list: by grade up to grade 8, then by high school course. */
+function StateStandards({
+  locale,
+  id,
+  search,
+}: {
+  readonly locale: Locale;
+  readonly id: StateListId;
+  readonly search: { subject?: string; grade?: string };
+}) {
+  const t = createTranslator(locale);
+  const { subjects, choicesFor, codesAt, courses } = stateLists[id];
+  const subject = subjects.find((s) => s === search.subject) ?? subjects[0] ?? 'math';
+  const choices = choicesFor(subject);
+  const grade = choices.find((choice) => choice === search.grade) ?? choices[0] ?? 'K';
+  const label = (choice: string) =>
+    courses.find((course) => course.id === choice)?.name ??
+    (choice === 'K' ? t('drafts.grade_K') : choice);
+  return (
+    <>
+      <h1>{t(`standards.${id}Title`)}</h1>
+      <p className="muted">{t(`standards.${id}Intro`)}</p>
+      <form method="get" className="field-row">
+        <input type="hidden" name="set" value={id} />
+        <div className="field">
+          <label htmlFor="subject">{t('standards.subject')}</label>
+          {/* Its first choice follows the subject shown, so the browser never keeps an old one. */}
+          <select id="subject" name="subject" defaultValue={subject} key={subject}>
+            {subjects.map((s) => (
+              <option key={s} value={s}>
+                {t(`assistant.subject_${s}`)}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="grade">{t('planner.listGradeOrCourse')}</label>
+          <select id="grade" name="grade" defaultValue={grade} key={`${subject}-${grade}`}>
+            {choices.map((choice) => (
+              <option key={choice} value={choice}>
+                {label(choice)}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button type="submit" className="button">
+          {t('standards.show')}
+        </button>
+      </form>
+      <dl className="standards-list" data-testid="standards-list">
+        {codesAt(subject, grade).map((standard) => (
+          <div key={standard.code}>
+            <dt>
+              <code>{standard.code}</code>
+            </dt>
+            <dd>{standard.description}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="muted small">{t(`standards.${id}Source`)}</p>
+    </>
+  );
+}
+
+/** What each list's tab is called in the page's address. */
+const tabOf = (set: string | undefined, main: StandardsListId) => {
+  if (isStateList(set)) return set;
+  if (set === 'pr') return 'puerto_rico';
+  if (set === undefined && main !== 'own') return main;
+  return 'common_core';
+};
+
 /** Standards codes to look up: the official lists, and a way to the school's own. */
 export default async function StandardsPage(props: Props) {
   const locale = await localeFrom(props);
@@ -169,21 +248,22 @@ export default async function StandardsPage(props: Props) {
     redirect(`/${locale}/app/standards/own`);
   }
   const { list, canManage } = await getAppContainer().getSchoolStandards.execute({ actor: user });
-  const puertoRico =
-    search.set === undefined ? school.standardsList === 'puerto_rico' : search.set === 'pr';
+  const current = tabOf(search.set, school.standardsList);
 
   return (
     <section className="stack">
       <StandardsTabs
         locale={locale}
-        current={puertoRico ? 'puerto_rico' : 'common_core'}
+        current={current}
         ownName={list?.name ?? null}
         canManage={canManage}
       />
-      {puertoRico ? (
+      {current === 'puerto_rico' ? (
         <PuertoRico locale={locale} search={search} />
-      ) : (
+      ) : current === 'common_core' ? (
         <CommonCore locale={locale} search={search} />
+      ) : (
+        <StateStandards locale={locale} id={current} search={search} />
       )}
     </section>
   );

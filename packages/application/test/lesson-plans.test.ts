@@ -199,6 +199,21 @@ describe('AI drafts', () => {
     expect(await drafted(colleagueOf(actor))).toEqual(notFound);
     expect(await drafted(outsider)).toEqual(notFound);
 
+    // And its high school course, where the list goes by course.
+    const course = { standardsList: 'texas', standardsCourse: 'Geometry' };
+    const texas = { ...draftInput, grade: '10', ...course };
+    const geometry = valueOf(await new RequestLessonPlanDraft(world).execute({ actor, ...texas }));
+    await new RunNextJob({
+      jobs: world.jobs,
+      handlers: new JobHandlerRegistry([
+        new LessonPlanDraftHandler({
+          ...world,
+          drafter: new FakeLessonPlanDrafter(ok(aWeeklyDraft())),
+        }),
+      ]),
+    }).execute();
+    expect(valueOf(await drafted(actor, geometry.id)).asked).toMatchObject(course);
+
     const other = await world.jobs.enqueue({
       schoolId: actor.schoolId,
       ownerId: actor.id,

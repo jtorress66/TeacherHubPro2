@@ -174,8 +174,13 @@ export const demoEs: DemoMessages = {
       },
       schoolStandards: {
         title: 'La IA sigue sus estándares',
-        text: 'Elija la lista de estándares de su escuela: Common Core o Puerto Rico. La IA prepara planes, materiales y juegos solo con códigos oficiales de esa lista.',
+        text: 'Elija la lista de estándares de su escuela: Common Core, Texas o Puerto Rico. La IA prepara planes, materiales y juegos solo con códigos oficiales de esa lista.',
         alt: 'El formulario de planes con IA y la lista de estándares de Puerto Rico elegida.',
+      },
+      findState: {
+        title: 'Encuentre los estándares de su estado',
+        text: 'Elija su estado y vea el siguiente paso. Texas y Puerto Rico están incluidos, los estados que usan Common Core también están listos, y cualquier otro abre su página oficial para que añada su lista.',
+        alt: 'Configuración, con Texas elegido y su lista de estándares incluida.',
       },
       ownStandards: {
         title: 'Use los estándares propios de su escuela',

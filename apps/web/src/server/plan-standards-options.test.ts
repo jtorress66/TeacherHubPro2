@@ -11,7 +11,7 @@ import { describeCodes, standardsOptionsFor } from './plan-standards-options.ts'
 
 const blank: PlanBodyInput = { kind: 'weekly', weeks: [{ weekStart: '2026-12-28' }] };
 const school = (
-  schoolList: 'common_core' | 'puerto_rico' | 'own',
+  schoolList: 'common_core' | 'puerto_rico' | 'texas' | 'own',
   body: PlanBodyInput = blank,
 ) => ({
   book: officialStandards,
@@ -89,6 +89,20 @@ describe('standardsOptionsFor', () => {
     expect(open(null).places.pr?.grade).toBe('12');
     expect(open('9').places.pr?.grade).toBe('9');
     expect(open('9').grade).toBe('9');
+  });
+
+  it('opens on a state’s course when the teacher chose it, and never guesses one', () => {
+    const asked = { standardsList: 'texas', subject: 'math', grade: '9' } as const;
+    const open = (more: { standardsCourse?: string } = {}) =>
+      standardsOptionsFor({ ...school('texas'), asked: { ...asked, ...more } });
+    expect(open({ standardsCourse: 'Algebra1' })).toMatchObject({
+      start: 'texas',
+      places: { texas: { subject: 'math', grade: 'Algebra1' } },
+    });
+    expect(open().places.texas).toBeUndefined();
+    expect(open().courses.texas.Algebra1).toBe('Algebra I');
+    expect(open().texas.ela).toContain('English1');
+    expect(open().domains.texas.math).toEqual(['other']);
   });
 
   it('has nothing to open for a Conversational English plan', () => {

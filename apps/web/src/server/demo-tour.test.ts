@@ -76,7 +76,11 @@ describe('the demo tour', () => {
       'sharedLibrary',
     ]);
     expect(['studyHelper', 'projects'].map(chapterOf)).toEqual(['learning', 'learning']);
-    expect(['schoolStandards', 'ownStandards'].map(chapterOf)).toEqual(['planning', 'planning']);
+    expect(['schoolStandards', 'findState', 'ownStandards'].map(chapterOf)).toEqual([
+      'planning',
+      'planning',
+      'planning',
+    ]);
     expect(['familyCards', 'familySupports'].map(chapterOf)).toEqual(['families', 'families']);
     expect(['schoolLearning', 'impactReport', 'privacyCenter', 'pilot'].map(chapterOf)).toEqual([
       'schools',

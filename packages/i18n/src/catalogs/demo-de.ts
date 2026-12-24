@@ -172,8 +172,13 @@ export const demoDe: DemoMessages = {
       },
       schoolStandards: {
         title: 'Die KI folgt Ihren Standards',
-        text: 'Wählen Sie die Standardliste Ihrer Schule: Common Core oder Puerto Rico. Die KI entwirft Pläne, Materialien und Spiele nur mit offiziellen Codes aus dieser Liste.',
+        text: 'Wählen Sie die Standardliste Ihrer Schule: Common Core, Texas oder Puerto Rico. Die KI entwirft Pläne, Materialien und Spiele nur mit offiziellen Codes aus dieser Liste.',
         alt: 'Das KI-Formular für Unterrichtspläne mit der Standardliste von Puerto Rico.',
+      },
+      findState: {
+        title: 'Die Standards Ihres Bundesstaats finden',
+        text: 'Wählen Sie Ihren Bundesstaat und sehen Sie den nächsten Schritt. Texas und Puerto Rico sind enthalten, Bundesstaaten mit Common Core sind ebenfalls bereit, und jeder andere öffnet seine offizielle Seite, damit Sie seine Liste hinzufügen können.',
+        alt: 'Die Einstellungen mit Texas und der enthaltenen Standardliste.',
       },
       ownStandards: {
         title: 'Eigene Standards Ihrer Schule verwenden',

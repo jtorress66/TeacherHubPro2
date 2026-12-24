@@ -333,6 +333,7 @@ export function GameDraftForm(props: {
   /** Starting subject and grade, as a support plan's link gives them. */
   readonly subject?: string;
   readonly grade?: string;
+  readonly standardsCourse?: string;
   /** Learning differences preview: the learning-support switches. */
   readonly learningSupports?: boolean;
 }) {
@@ -408,7 +409,8 @@ function DraftForm(
         locale={props.locale}
         lists={props.standardsList}
         sent={sent}
-        error={errors?.standardsList}
+        course={props.standardsCourse}
+        errors={errors}
       />
       {props.learningSupports === true ? (
         <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports', [])} />

@@ -167,8 +167,13 @@ export const demoEn = {
       },
       schoolStandards: {
         title: 'The AI follows your standards',
-        text: 'Choose your school’s standards list, Common Core or Puerto Rico. The AI drafts plans, materials and games with official codes from that list only.',
+        text: 'Choose your school’s standards list: Common Core, Texas or Puerto Rico. The AI drafts plans, materials and games with official codes from that list only.',
         alt: 'The AI lesson plan form with the Puerto Rico standards list chosen.',
+      },
+      findState: {
+        title: 'Find your state’s standards',
+        text: 'Pick your state and see what to do next. Texas and Puerto Rico are built in, states that use Common Core are ready too, and any other state opens on its official page so you can add its list.',
+        alt: 'Settings, with Texas chosen and its standards list built in.',
       },
       ownStandards: {
         title: 'Use your school’s own standards',

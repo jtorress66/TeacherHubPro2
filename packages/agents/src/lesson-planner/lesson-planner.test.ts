@@ -170,6 +170,23 @@ describe('LessonPlanner (weekly)', () => {
     expect(prompt).not.toContain('CCSS.');
   });
 
+  it('gives the model only the chosen course’s codes from a list that goes by course', async () => {
+    const standards = [
+      'TEKS.Math.Algebra1.2.A',
+      'TEKS.Math.Geometry.2.A',
+      'TEKS.Math.Algebra1.99.Z',
+    ];
+    const llm = new FakeLlmClient().replyWith(weeklyReply({ standards }));
+    const texas = { standardsList: 'texas', grade: '9', standardsCourse: 'Algebra1' };
+    const draft = unwrap(await new LessonPlanner(llm).draft(request(texas)));
+    expect(draft.kind === 'weekly' && draft.standards).toEqual(['TEKS.Math.Algebra1.2.A']);
+    const prompt = llm.requests[0]?.messages[0]?.content ?? '';
+    expect(prompt).toContain(
+      'Texas Essential Knowledge and Skills (TEKS) Algebra I codes you may cite',
+    );
+    expect(prompt).not.toContain('TEKS.Math.Geometry');
+  });
+
   it('has Spanish class codes on the Puerto Rico list, and none on Common Core', () => {
     const spanish = { subject: 'spanish', grade: '3' };
     expect(allowedStandards(request(spanish))).toEqual([]);

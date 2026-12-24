@@ -1,4 +1,5 @@
 import { rmSync } from 'node:fs';
+import { listsInBrowserCode } from './browser-code.ts';
 import { missingClientModules } from './client-modules.ts';
 
 // Runs after `next build`, from apps/web. An incomplete build is deleted and the command fails, so
@@ -27,4 +28,13 @@ if (unread > 0) {
   process.stderr.write(
     `Build check: ${String(unread)} client components could not be read, so they were not checked.\n`,
   );
+}
+
+// Building again would not help: a form imports a list's codes. Say which list, and stop.
+const lists = listsInBrowserCode(folder);
+if (lists.length > 0) {
+  process.stderr.write(
+    `Build check: these standards lists would go to every browser: ${lists.join(', ')}.\n`,
+  );
+  process.exitCode = 1;
 }

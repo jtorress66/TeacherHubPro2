@@ -214,6 +214,7 @@ async function planning(tour: Tour) {
     field.scrollIntoView({ block: 'center' });
   });
   await take(tour, 'schoolStandards', { focus: list });
+  await findState(tour);
   await ownStandards(tour);
 
   await page.goto(`/${locale}/app/plans`);
@@ -242,6 +243,18 @@ async function planning(tour: Tour) {
 }
 
 /** The school's own list, checked and ready. It is not saved, so later screens stay the same. */
+/** Settings, where a school finds its state. Nothing is saved. */
+async function findState(tour: Tour) {
+  const { page, t, locale } = tour;
+  await page.goto(`/${locale}/app/settings`);
+  const finder = page.getByRole('region', { name: t('stateFinder.title') });
+  await finder.getByLabel(t('stateFinder.label'), { exact: true }).selectOption('TX');
+  await finder.evaluate((section) => {
+    section.scrollIntoView({ block: 'center' });
+  });
+  await take(tour, 'findState', { focus: finder });
+}
+
 async function ownStandards(tour: Tour) {
   const { page, t, locale, words } = tour;
   const [sacraments, stories, helping, hands] = words.ownStandards;

@@ -1,5 +1,5 @@
 import { assistantSubjects, type AssistantSubject } from '../assistant/content-request.ts';
-import { maxInstructionsLength } from '../lesson-plans/plan-draft.ts';
+import { maxInstructionsLength } from '../lesson-plans/draft-options.ts';
 import { isLanguage, type Language } from '../shared/language.ts';
 import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { ok, type Result } from '../shared/result.ts';

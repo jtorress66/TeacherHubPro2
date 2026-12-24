@@ -2,11 +2,15 @@ import {
   assistantSubjects,
   contentMinutesRange,
   contentTypes,
+  courseOfCode,
   gradeLevels,
   isLanguage,
   maxInstructionsLength,
   maxShortTextLength,
   questionCountRange,
+  stateListIds,
+  stateLists,
+  texasCourses,
   watchPercent,
   type AssistantSubject,
   type GradeLevel,
@@ -55,6 +59,17 @@ export function gradeOf(grade: string | null): GradeLevel | undefined {
   return gradeLevels.find((g) => g === level);
 }
 
+/** The high school course of a state's code, so a form that goes by course opens on it. */
+export function courseValue(code: string): { standardsCourse?: string } {
+  for (const id of stateListIds) {
+    const course = courseOfCode(stateLists[id], code);
+    if (course !== null) return { standardsCourse: course.id };
+  }
+  return {};
+}
+
+export const isCourse = (value: string): boolean => texasCourses.some(({ id }) => id === value);
+
 function topicOf(row: StandardCoverage): string {
   const { code, description } = row.standard;
   const topic = description === null ? code : `${code}: ${description}`;
@@ -98,7 +113,7 @@ export function reteachValues(
   const grade = gradeOf(cls.grade);
   if (subject !== undefined) values.subject = subject;
   if (grade !== undefined) values.grade = grade;
-  return values;
+  return { ...values, ...courseValue(code) };
 }
 
 export function reteachHref(
@@ -118,6 +133,7 @@ const accepted: Readonly<Record<string, (value: string) => boolean>> = {
   type: (v) => (contentTypes as readonly string[]).includes(v),
   subject: (v) => (assistantSubjects as readonly string[]).includes(v),
   grade: (v) => (gradeLevels as readonly string[]).includes(v),
+  standardsCourse: isCourse,
   language: isLanguage,
   topic: (v) => v.trim() !== '' && v.length <= maxShortTextLength,
   instructions: (v) => v.length <= maxInstructionsLength,

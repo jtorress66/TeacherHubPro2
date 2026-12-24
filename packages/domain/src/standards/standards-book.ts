@@ -57,6 +57,7 @@ export function ownList({ name, standards }: SchoolStandards): StandardsList {
   return {
     name,
     codesFor,
+    coursesFor: () => [],
     find: (code) => {
       const standard = byCode.get(code);
       return standard === undefined ? null : listed(standard);

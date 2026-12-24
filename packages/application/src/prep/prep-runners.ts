@@ -39,8 +39,10 @@ const topicOf = (batch: PrepBatch, day: number): string =>
   dayTopic(batch, day).slice(0, maxTopicLength);
 
 /** The standards list the teacher chose; batches from before the choice have none. */
-const listOf = ({ request }: PrepBatch) =>
-  request.standardsList === undefined ? {} : { standardsList: request.standardsList };
+const listOf = ({ request }: PrepBatch) => ({
+  ...(request.standardsList === undefined ? {} : { standardsList: request.standardsList }),
+  ...(request.standardsCourse === undefined ? {} : { standardsCourse: request.standardsCourse }),
+});
 
 const invalidRequest = () => err<DraftError>({ code: 'invalid_output' });
 

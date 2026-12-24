@@ -5,7 +5,7 @@ import {
   defaultStandardsList,
   isStandardsListId,
   type StandardsListId,
-} from '../standards/standards-list.ts';
+} from '../standards/standards-list-ids.ts';
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, requiredText, type ValidationError } from '../shared/validation.ts';
 

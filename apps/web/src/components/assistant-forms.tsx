@@ -171,12 +171,7 @@ export function ContentForm({
         defaultValue={sent.text('instructions')}
         error={errors?.instructions}
       />
-      <StandardsListSelect
-        locale={locale}
-        lists={standardsList}
-        sent={sent}
-        error={errors?.standardsList}
-      />
+      <StandardsListSelect locale={locale} lists={standardsList} sent={sent} errors={errors} />
       <EslSwitch
         label={t('esl.label')}
         help={t('esl.assistantHelp')}

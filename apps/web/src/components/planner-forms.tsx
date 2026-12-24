@@ -773,7 +773,7 @@ export function DraftForm(props: {
           locale={props.locale}
           lists={props.standardsList}
           sent={sent}
-          error={errors?.standardsList}
+          errors={errors}
         />
       </div>
       {learningSupports ? (

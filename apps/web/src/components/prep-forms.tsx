@@ -175,7 +175,7 @@ function NewPrepFields(
         locale={locale}
         lists={props.standardsList}
         sent={sent}
-        error={errors?.standardsList}
+        errors={errors}
       />
       <CurriculumSwitch
         locale={locale}

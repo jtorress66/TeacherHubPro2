@@ -60,6 +60,16 @@ describe('materialHref', () => {
 });
 
 describe('gameStart', () => {
+  it('opens on the high school course of a state’s code', () => {
+    const algebra = { ...plan, standard: 'TEKS.Math.Algebra1.2.A' };
+    for (const material of ['game', 'quiz'] as const) {
+      const href = materialHref('en', algebra, cls, material);
+      expect(href).toContain('standardsCourse=Algebra1');
+    }
+    expect(gameStart({ standardsCourse: 'Algebra1' })).toEqual({ standardsCourse: 'Algebra1' });
+    expect(gameStart({ standardsCourse: 'Cooking' })).toEqual({});
+  });
+
   it('keeps only valid values, and nothing at all when none came', () => {
     expect(gameStart({ topic: 'Fractions', subject: 'cooking', grade: '99' })).toEqual({
       topic: 'Fractions',

@@ -10,16 +10,17 @@ import {
   type ValidationError,
 } from '../shared/validation.ts';
 import { isGradeLevel, standardSubjects, type GradeLevel } from '../standards/common-core.ts';
+import { chosenCourse } from '../standards/chosen-course.ts';
 import {
   defaultStandardsList,
   isStandardsListId,
   type StandardsListId,
-} from '../standards/standards-list.ts';
+} from '../standards/standards-list-ids.ts';
 import {
   draftDifficulties,
   maxInstructionsLength,
   type DraftDifficulty,
-} from '../lesson-plans/plan-draft.ts';
+} from '../lesson-plans/draft-options.ts';
 
 /** What the AI assistant can write. A new type adds an entry here and a format in the agent. */
 export const contentTypes = ['lesson_plan', 'quiz', 'summary', 'activities', 'worksheet'] as const;
@@ -74,6 +75,8 @@ export interface ContentRequest {
   readonly followCurriculum: boolean;
   /** The official list whose codes the AI may cite. */
   readonly standardsList: StandardsListId;
+  /** The high school course, where the list goes by course. */
+  readonly standardsCourse?: string;
 }
 
 export interface ContentRequestInput {
@@ -90,6 +93,7 @@ export interface ContentRequestInput {
   readonly supports?: readonly string[];
   readonly followCurriculum?: boolean;
   readonly standardsList?: string;
+  readonly standardsCourse?: string;
 }
 
 interface Range {
@@ -148,6 +152,13 @@ export function createContentRequest(
   if (!supports.ok) return supports;
   const standardsList = input.standardsList ?? defaultStandardsList;
   if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
+  const course = chosenCourse({
+    standardsList,
+    subject: input.subject,
+    grade: input.grade,
+    course: input.standardsCourse,
+  });
+  if (!course.ok) return course;
   return ok({
     type: input.type,
     subject: input.subject,
@@ -162,5 +173,6 @@ export function createContentRequest(
     supports: supports.value,
     followCurriculum: input.followCurriculum === true,
     standardsList,
+    ...(course.value === null ? {} : { standardsCourse: course.value }),
   });
 }

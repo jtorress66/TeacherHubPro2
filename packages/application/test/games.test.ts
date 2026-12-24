@@ -269,6 +269,18 @@ describe('Games: AI drafts', () => {
     expect(await run(undefined, true)).toBe('common_core');
   });
 
+  it('passes on the high school course', async () => {
+    const world = makeWorld();
+    const { actor } = await setUp(world);
+    const course = { standardsList: 'texas', standardsCourse: 'Biology' };
+    const texas = { ...draftInput, subject: 'science', grade: '9', ...course };
+    valueOf(await new RequestGameDraft(world).execute({ ...texas, actor }));
+    const claimed = await world.jobs.claimNext(['game.generate']);
+    if (claimed === null) throw new Error('no job');
+    valueOf(await new GameDraftHandler(world).handle(claimed));
+    expect(world.gameWriter.requests).toEqual([expect.objectContaining(course)]);
+  });
+
   it('a failed draft fails the job', async () => {
     const world = { ...makeWorld(), gameWriter: new FakeGameWriter('ai_unavailable') };
     const s = await setUp(world);

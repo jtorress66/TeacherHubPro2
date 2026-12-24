@@ -114,6 +114,21 @@ describe('createContentRequest', () => {
       error: { field: 'standardsList', code: 'not_allowed' },
     });
   });
+
+  it('asks which high school course where the list goes by course', () => {
+    const texas = { standardsList: 'texas', grade: '9' };
+    expect(createContentRequest(input(texas))).toEqual({
+      ok: false,
+      error: { field: 'standardsCourse', code: 'required' },
+    });
+    const chosen = createContentRequest(input({ ...texas, standardsCourse: 'Algebra1' }));
+    expect(chosen.ok && chosen.value.standardsCourse).toBe('Algebra1');
+    // A course left over from another choice on the form is dropped.
+    const grade4 = createContentRequest(
+      input({ ...texas, grade: '4', standardsCourse: 'Algebra1' }),
+    );
+    expect(grade4.ok && 'standardsCourse' in grade4.value).toBe(false);
+  });
 });
 
 describe('removeUnknownCodes', () => {

@@ -334,6 +334,22 @@ describe('PublishPrepBatch', () => {
     expect(quiz?.standards).toEqual([]);
   });
 
+  it('plans and writes worksheets for the chosen high school course', async () => {
+    const world = makeWorld();
+    const drafter = new FakeLessonPlanDrafter(ok(aWeeklyDraft()));
+    const contentWriter = new FakeContentWriter(ok('# Worksheet'));
+    const setup = await teacherWithClass(world);
+    const course = { standardsList: 'texas', standardsCourse: 'Algebra1' };
+    const request = { ...setup.input, subject: 'math', grade: '9', ...course };
+    valueOf(await new StartPrepBatch(world).execute({ actor: setup.actor, request }));
+    await runSteps(world, aiFakes({ drafter, contentWriter }));
+    expect(drafter.requests).toEqual([expect.objectContaining(course)]);
+    expect(contentWriter.requests).toEqual([
+      expect.objectContaining(course),
+      expect.objectContaining(course),
+    ]);
+  });
+
   it('plans and writes worksheets from the chosen standards list, and tags the quiz with its codes', async () => {
     const world = makeWorld();
     const drafter = new FakeLessonPlanDrafter(ok(aWeeklyDraft({ standards: ['7.R.1.1'] })));

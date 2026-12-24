@@ -266,10 +266,46 @@ h2 {
   margin: 0;
 }
 
+/* "Find your state" inside the school's settings */
+.state-finder {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface-2);
+  padding: 1rem;
+}
+
+.state-finder h3,
+.state-finder p {
+  margin: 0;
+}
+
+.state-finder [role='status']:empty {
+  display: none;
+}
+
 .settings-grid {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+/* The school's details are the longest: beside the profile and the logo, in two columns. */
+@media (min-width: 1100px) {
+  .settings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+
+  .settings-school {
+    grid-area: 1 / 2 / span 2 / span 2;
+  }
+}
+
+.school-details {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  align-items: start;
 }
 
 /* Connected tools: the name with its group tag on one line, wrapping on narrow screens */

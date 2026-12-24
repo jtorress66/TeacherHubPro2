@@ -8,15 +8,15 @@ import {
   requiredText,
   type ValidationError,
 } from '../shared/validation.ts';
-import { draftDifficulties, type DraftDifficulty } from '../lesson-plans/plan-draft.ts';
+import { draftDifficulties, type DraftDifficulty } from '../lesson-plans/draft-options.ts';
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
+import { chosenCourse } from '../standards/chosen-course.ts';
+import { officialStandards, type StandardsBook } from '../standards/standards-list.ts';
 import {
   defaultStandardsList,
-  officialStandards,
   isStandardsListId,
-  type StandardsBook,
   type StandardsListId,
-} from '../standards/standards-list.ts';
+} from '../standards/standards-list-ids.ts';
 import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
 import { isContentKind, maxItemTextLength, minItemsFor, type ContentKind } from './content.ts';
 import { wordSearchLimits } from './modes/word-search.ts';
@@ -39,6 +39,8 @@ export interface GameRequest {
   readonly supports: readonly MaterialSupportArea[];
   /** The official list the AI may tag the items from. */
   readonly standardsList: StandardsListId;
+  /** The high school course, where the list goes by course. */
+  readonly standardsCourse?: string;
 }
 
 export interface GameRequestInput {
@@ -53,6 +55,7 @@ export interface GameRequestInput {
   readonly difficulty?: string;
   readonly supports?: readonly string[];
   readonly standardsList?: string;
+  readonly standardsCourse?: string;
 }
 
 export interface CountRange {
@@ -112,6 +115,13 @@ export function createGameRequest(
   if (!supports.ok) return supports;
   const standardsList = input.standardsList ?? defaultStandardsList;
   if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
+  const course = chosenCourse({
+    standardsList,
+    subject: input.subject,
+    grade: input.grade,
+    course: input.standardsCourse,
+  });
+  if (!course.ok) return course;
   return ok({
     kind: input.kind,
     subject: input.subject,
@@ -124,5 +134,6 @@ export function createGameRequest(
     difficulty,
     supports: supports.value,
     standardsList,
+    ...(course.value === null ? {} : { standardsCourse: course.value }),
   });
 }

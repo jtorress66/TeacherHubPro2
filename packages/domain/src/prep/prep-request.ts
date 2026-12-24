@@ -10,13 +10,14 @@ import {
   type ValidationError,
 } from '../shared/validation.ts';
 import { isMonday } from '../lesson-plans/plan-fields.ts';
-import { isPlanSubject, type PlanSubject } from '../lesson-plans/plan-draft.ts';
+import { isPlanSubject, type PlanSubject } from '../lesson-plans/draft-options.ts';
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
+import { chosenCourse } from '../standards/chosen-course.ts';
 import {
   defaultStandardsList,
   isStandardsListId,
   type StandardsListId,
-} from '../standards/standards-list.ts';
+} from '../standards/standards-list-ids.ts';
 import { checkEmailTemplate, type EmailTemplate } from './parent-email.ts';
 
 export const maxPrepPromptLength = 500;
@@ -48,6 +49,8 @@ export interface PrepRequest {
   readonly followCurriculum: boolean;
   /** The official list whose codes the plan and worksheets may cite; missing on older batches. */
   readonly standardsList?: StandardsListId;
+  /** The high school course, where the list goes by course. */
+  readonly standardsCourse?: string;
 }
 
 export interface PrepRequestInput {
@@ -63,6 +66,7 @@ export interface PrepRequestInput {
   readonly emailTemplate: EmailTemplate;
   readonly followCurriculum?: boolean;
   readonly standardsList?: string;
+  readonly standardsCourse?: string;
 }
 
 export function createPrepRequest(input: PrepRequestInput): Result<PrepRequest, ValidationError> {
@@ -83,6 +87,13 @@ export function createPrepRequest(input: PrepRequestInput): Result<PrepRequest, 
   if (!template.ok) return template;
   const standardsList = input.standardsList ?? defaultStandardsList;
   if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
+  const course = chosenCourse({
+    standardsList,
+    subject: input.subject,
+    grade: input.grade,
+    course: input.standardsCourse,
+  });
+  if (!course.ok) return course;
   return ok({
     classId: input.classId,
     prompt: prompt.value,
@@ -96,6 +107,7 @@ export function createPrepRequest(input: PrepRequestInput): Result<PrepRequest, 
     emailTemplate: template.value,
     followCurriculum: input.followCurriculum === true,
     standardsList,
+    ...(course.value === null ? {} : { standardsCourse: course.value }),
   });
 }
 

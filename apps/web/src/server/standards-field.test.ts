@@ -25,6 +25,17 @@ describe('the standards list on AI forms', () => {
     expect(parsePrepForm(sent).input.standardsList).toBe('puerto_rico');
   });
 
+  it('comes with its high school course, when there is one', () => {
+    const sent = form('texas');
+    sent.set('standardsCourse', 'Algebra1');
+    expect(standardsField(sent)).toEqual({ standardsList: 'texas', standardsCourse: 'Algebra1' });
+    for (const parse of [parseContentForm, parseGameDraftForm, parsePrepForm]) {
+      expect(parse(sent).input.standardsCourse).toBe('Algebra1');
+    }
+    sent.set('standardsCourse', '');
+    expect(standardsField(sent)).toEqual({ standardsList: 'texas' });
+  });
+
   it('starts the prep agent on Spanish for a Spanish class', () => {
     expect(classDefaults({ subject: 'Español', grade: '3' }).subject).toBe('spanish');
     expect(classDefaults({ subject: 'Spanish 1', grade: null }).subject).toBe('spanish');
