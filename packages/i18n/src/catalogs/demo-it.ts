@@ -171,8 +171,13 @@ export const demoIt: DemoMessages = {
       },
       schoolStandards: {
         title: 'L’IA segue i Suoi standard',
-        text: 'Scelga l’elenco di standard della Sua scuola: Common Core o Porto Rico. L’IA prepara piani, materiali e giochi solo con i codici ufficiali di quell’elenco.',
+        text: 'Scelga l’elenco di standard della Sua scuola: Common Core, Texas o Porto Rico. L’IA prepara piani, materiali e giochi solo con i codici ufficiali di quell’elenco.',
         alt: 'Il modulo dei piani con l’IA e l’elenco di standard di Porto Rico selezionato.',
+      },
+      findState: {
+        title: 'Trovi gli standard del Suo Stato',
+        text: 'Scelga il Suo Stato e veda il passo successivo. Texas e Porto Rico sono inclusi, gli Stati che usano Common Core sono già pronti, e ogni altro Stato apre la sua pagina ufficiale per aggiungere l’elenco.',
+        alt: 'Le impostazioni, con il Texas scelto e il suo elenco di standard incluso.',
       },
       ownStandards: {
         title: 'Usi gli standard della Sua scuola',

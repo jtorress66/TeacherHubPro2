@@ -12,6 +12,8 @@ import {
   standardDomains,
   standardsFor,
   standardSubjects,
+  stateListIds,
+  stateLists,
   type DraftRequest,
   type GradeLevel,
   type AssistantSubject,
@@ -24,21 +26,31 @@ import {
   type StandardsFocus,
   type StandardsListId,
   type StandardSubject,
+  type StateListId,
 } from '@thp/domain';
 
 type OwnSubjects<T> = Readonly<Partial<Record<AssistantSubject, readonly T[]>>>;
 
-/** What the plan editor's code lists offer; the codes themselves load on demand. */
-export interface StandardsOptions {
+type StateSubjects<T> = Readonly<
+  Record<StateListId, Readonly<Partial<Record<StandardSubject, readonly T[]>>>>
+>;
+
+/**
+ * What the plan editor's code lists offer; the codes themselves load on demand. Under each
+ * state's id: the grades, then the high school courses, each of its subjects has codes for.
+ */
+export interface StandardsOptions extends StateSubjects<string> {
   /** The grades and school levels each Puerto Rico subject has codes for. */
   readonly pr: Readonly<Record<PrSubject, readonly PrChoice[]>>;
   /** The grades each US Common Core subject has codes for. */
   readonly cc: Readonly<Record<StandardSubject, readonly GradeLevel[]>>;
+  /** Each state's courses by name. */
+  readonly courses: Readonly<Record<StateListId, Readonly<Record<string, string>>>>;
   /** The school's own list: its name, and the grades each of its subjects has codes for. */
   readonly ownName: string | null;
   readonly own: OwnSubjects<GradeLevel>;
   /** The plan categories each subject has codes in. */
-  readonly domains: {
+  readonly domains: StateSubjects<StandardDomain> & {
     readonly own: OwnSubjects<StandardDomain>;
     readonly pr: Readonly<Record<PrSubject, readonly StandardDomain[]>>;
     readonly cc: Readonly<Record<StandardSubject, readonly StandardDomain[]>>;
@@ -46,9 +58,9 @@ export interface StandardsOptions {
   /** Each class's grade, when it can be read. */
   readonly classGrades: Readonly<Record<string, PrChoice>>;
   /** The list the editor opens on: the plan's, or the school's. */
-  readonly start: 'own' | 'pr' | 'cc';
+  readonly start: 'own' | 'pr' | 'cc' | StateListId;
   /** The subject and grade the plan is about, in each list that has codes for them. */
-  readonly places: {
+  readonly places: Readonly<Partial<Record<StateListId, ListPlace>>> & {
     readonly pr?: ListPlace;
     readonly cc?: ListPlace;
     readonly own?: ListPlace;
@@ -80,11 +92,24 @@ const inOrder = (domains: ReadonlySet<StandardDomain>) =>
 const recordOf = <K extends string, V>(keys: readonly K[], value: (key: K) => V) =>
   Object.fromEntries(keys.map((key) => [key, value(key)])) as Record<K, V>;
 
+const inStates = <T>(value: (id: StateListId) => T) => recordOf(stateListIds, value);
+
 // The lists never change while the app runs.
 const lists = {
+  ...inStates((id) => recordOf(stateLists[id].subjects, stateLists[id].choicesFor)),
+  courses: inStates((id) =>
+    Object.fromEntries(stateLists[id].courses.map((course) => [course.id, course.name])),
+  ),
   pr: recordOf(prSubjects, prChoicesFor),
   cc: recordOf(standardSubjects, ccGradesFor),
   domains: {
+    ...inStates((id) => {
+      const { subjects, choicesFor, codesAt } = stateLists[id];
+      return recordOf(subjects, (subject) => {
+        const codes = choicesFor(subject).flatMap((choice) => codesAt(subject, choice));
+        return inOrder(new Set(codes.map(({ domain }) => domain ?? 'other')));
+      });
+    }),
     pr: recordOf(prSubjects, (subject) =>
       inOrder(
         new Set(prChoicesFor(subject).flatMap((c) => prStandardsFor(subject, c).map(prDomainOf))),
@@ -149,7 +174,12 @@ function focusOfPlan(
   return { ...focusOnCodes(codesIn(body), grade ?? gradeOf(classGrade), book), grade };
 }
 
-const startOn = { own: 'own', puerto_rico: 'pr', common_core: 'cc' } as const;
+const startOn = {
+  own: 'own',
+  puerto_rico: 'pr',
+  common_core: 'cc',
+  ...recordOf(stateListIds, (id) => id),
+} as const;
 
 /** The editor's lists, opened on what the teacher asked the AI for or on what the plan holds. */
 export function standardsOptionsFor(input: {
@@ -159,14 +189,15 @@ export function standardsOptionsFor(input: {
   readonly book: StandardsBook;
   readonly body: PlanBodyInput;
   readonly classId?: string | null;
-  readonly asked?: Pick<DraftRequest, 'standardsList' | 'subject' | 'grade'> | undefined;
+  readonly asked?:
+    Pick<DraftRequest, 'standardsList' | 'standardsCourse' | 'subject' | 'grade'> | undefined;
 }): StandardsOptions {
   const cls = input.classes.find(({ id }) => id === input.classId);
   const focus =
     input.asked === undefined
       ? focusOfPlan(input.body, cls?.grade ?? null, input.book)
       : focusOnRequest(input.asked, input.book);
-  const { puerto_rico: pr, common_core: cc, own: ownPlace } = focus.places;
+  const { puerto_rico: pr, common_core: cc, own: ownPlace, ...states } = focus.places;
   const { ownName, own, domains } = ownLists(input.book);
   const classGrades: Record<string, PrChoice> = {};
   for (const { id, grade } of input.classes) {
@@ -182,6 +213,7 @@ export function standardsOptionsFor(input: {
     classGrades,
     start: startOn[ownName === null && list === 'own' ? 'common_core' : list],
     places: {
+      ...states,
       ...(pr === undefined ? {} : { pr }),
       ...(cc === undefined ? {} : { cc }),
       ...(ownPlace === undefined ? {} : { own: ownPlace }),

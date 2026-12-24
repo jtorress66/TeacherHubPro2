@@ -4,3 +4,4 @@ export { createTranslator, type MessageParams, type Translate } from './translat
 export { catalogs, type Catalogs } from './catalogs/index.ts';
 export type { MessageKey, Messages, PartialMessages } from './messages.ts';
 export * from './emails.ts';
+export { stateCodes, stateName, type StateCode } from './state-names.ts';

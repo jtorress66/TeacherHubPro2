@@ -5,14 +5,12 @@ import { commonCoreRows } from './common-core-codes.ts';
 import { puertoRicoRows } from './puerto-rico-codes.ts';
 import {
   citedCodes,
-  defaultStandardsList,
-  isStandardsListId,
   placeCodes,
   removeUnknownCodes,
-  officialListIds,
   officialStandards,
   standardsLists,
 } from './standards-list.ts';
+import { defaultStandardsList, isStandardsListId, officialListIds } from './standards-list-ids.ts';
 
 const everyChoice = assistantSubjects.flatMap((subject) =>
   gradeLevels.map((grade) => [subject, grade] as const),

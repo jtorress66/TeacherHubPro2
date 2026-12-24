@@ -166,6 +166,19 @@ describe('AI draft requests', () => {
     });
   });
 
+  it('keeps the high school course, and needs none for Conversational English', () => {
+    const texas = { ...request, standardsList: 'texas', grade: '10' };
+    expect(errorOf(createDraftRequest(texas))).toEqual({
+      field: 'standardsCourse',
+      code: 'required',
+    });
+    expect(
+      valueOf(createDraftRequest({ ...texas, standardsCourse: 'Geometry' })).standardsCourse,
+    ).toBe('Geometry');
+    const talk = { ...texas, kind: 'conversational_english' };
+    expect(valueOf(createDraftRequest(talk)).standardsCourse).toBeUndefined();
+  });
+
   it('puts Puerto Rico codes from a draft in the plan’s categories', () => {
     const { body } = draftedPlan(
       {

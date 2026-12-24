@@ -128,7 +128,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await page.goto(`/${locale}/app/settings`);
     const school = page.getByRole('region', { name: t('settings.school') });
     const main = school.getByLabel(t('settings.standardsList'), { exact: true });
-    await expect(main.locator('option')).toHaveCount(2);
+    await expect(main).toHaveValue('common_core');
+    await expect(main.locator('option[value="own"]')).toHaveCount(0);
     await addList(page, name);
     await page.getByRole('link', { name: t('ownStandards.makeMain') }).click();
     await main.selectOption({ label: name });

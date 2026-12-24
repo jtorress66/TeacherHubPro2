@@ -159,8 +159,13 @@ export const demoZh: DemoMessages = {
       },
       schoolStandards: {
         title: 'AI 遵循您的课程标准',
-        text: '选择贵校的课程标准列表：Common Core 或波多黎各。AI 起草教案、材料和游戏时，只使用该列表中的官方代码。',
+        text: '选择贵校的课程标准列表：Common Core、得克萨斯州或波多黎各。AI 起草教案、材料和游戏时，只使用该列表中的官方代码。',
         alt: 'AI 教案表单，已选择波多黎各课程标准列表。',
+      },
+      findState: {
+        title: '查找您所在州的课程标准',
+        text: '选择您所在的州，查看下一步。得克萨斯州和波多黎各已内置，采用 Common Core 的州也可直接使用，其他州会打开官方页面，方便您添加其列表。',
+        alt: '设置页面，已选择得克萨斯州及其内置课程标准列表。',
       },
       ownStandards: {
         title: '使用贵校自己的课程标准',

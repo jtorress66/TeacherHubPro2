@@ -1,12 +1,7 @@
 import type { AssistantSubject } from '../assistant/content-request.ts';
 import type { GradeLevel } from './common-core.ts';
-import {
-  standardsListIds,
-  officialStandards,
-  type ListPlace,
-  type StandardsBook,
-  type StandardsListId,
-} from './standards-list.ts';
+import { officialStandards, type ListPlace, type StandardsBook } from './standards-list.ts';
+import { standardsListIds, type StandardsListId } from './standards-list-ids.ts';
 
 /** What a plan is about: where the editor's code lists open. */
 export interface StandardsFocus {
@@ -26,14 +21,15 @@ export function focusOnRequest(
     readonly standardsList: StandardsListId;
     readonly subject: AssistantSubject | null;
     readonly grade: GradeLevel;
+    readonly standardsCourse?: string;
   },
   book: StandardsBook = officialStandards,
 ): StandardsFocus {
-  const { standardsList: list, subject, grade } = request;
+  const { standardsList: list, subject, grade, standardsCourse } = request;
   const places: Places = {};
   if (subject !== null) {
     for (const id of standardsListIds) {
-      const place = book.lists[id]?.placeFor(subject, grade) ?? null;
+      const place = book.lists[id]?.placeFor(subject, grade, standardsCourse) ?? null;
       if (place !== null) places[id] = place;
     }
   }

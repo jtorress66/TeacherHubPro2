@@ -143,6 +143,16 @@ describe('createPrepRequest', () => {
     });
   });
 
+  it('keeps the high school course of a list that goes by course', () => {
+    const texas = { ...input, subject: 'math', grade: '9', standardsList: 'texas' };
+    expect(createPrepRequest(texas)).toMatchObject({
+      ok: false,
+      error: { field: 'standardsCourse', code: 'required' },
+    });
+    const chosen = createPrepRequest({ ...texas, standardsCourse: 'Algebra1' });
+    expect(chosen.ok && chosen.value.standardsCourse).toBe('Algebra1');
+  });
+
   it('needs a Monday, 1 to 5 days, a prompt up to 500 characters and known values', () => {
     const code = (overrides: Partial<PrepRequestInput>) => {
       const result = createPrepRequest({ ...input, ...overrides });

@@ -19,6 +19,11 @@ const lists = {
   own: { route: '/api/standards/own', title: 'planner.ownChooseFor', empty: 'planner.ownNone' },
   pr: { route: '/api/standards/pr', title: 'planner.prChooseFor', empty: 'planner.prNone' },
   cc: { route: '/api/standards/cc', title: 'planner.ccChooseCategory', empty: 'planner.ccNone' },
+  texas: {
+    route: '/api/standards/state',
+    title: 'planner.texasChooseFor',
+    empty: 'planner.texasNone',
+  },
 } as const satisfies Record<ChosenList['list'], { route: string; title: string; empty: string }>;
 
 const loaded = new Map<string, Promise<readonly ListedCode[]>>();
@@ -27,7 +32,8 @@ function codesFor(selection: ChosenList): Promise<readonly ListedCode[]> {
   const key = `${selection.list}|${selection.subject}|${selection.grade}`;
   let codes = loaded.get(key);
   if (codes === undefined) {
-    const query = new URLSearchParams({ subject: selection.subject, grade: selection.grade });
+    const { list, subject, grade } = selection;
+    const query = new URLSearchParams({ list, subject, grade });
     codes = fetch(`${lists[selection.list].route}?${query.toString()}`).then(async (response) => {
       if (!response.ok) throw new Error(String(response.status));
       return (await response.json()) as ListedCode[];

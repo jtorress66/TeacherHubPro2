@@ -25,6 +25,7 @@ describe('where a plan’s code lists open', () => {
     expect(places).toEqual({
       common_core: { subject: 'ela', grade: '5' },
       puerto_rico: { subject: 'english', grade: '5' },
+      texas: { subject: 'ela', grade: '5' },
     });
   });
 

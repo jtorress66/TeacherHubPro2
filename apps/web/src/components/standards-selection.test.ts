@@ -29,10 +29,13 @@ const options: StandardsOptions = {
     science: ['6', '7'],
     social_studies: ['6', '7'],
   },
+  texas: { math: ['K', '7', 'Algebra1', 'Geometry'], ela: ['K', '7', 'English1'] },
+  courses: { texas: { Algebra1: 'Algebra I', Geometry: 'Geometry', English1: 'English I' } },
   ownName: 'Religion K-8',
   own: { religion: ['3', '4'], health: ['K'] },
   domains: {
     own: { religion: ['other'], health: ['other'] },
+    texas: { math: ['other'], ela: language },
     pr: {
       english: language,
       spanish: language,
@@ -70,6 +73,27 @@ describe('the plan editor’s standards list choice', () => {
       list: 'pr',
       subject: 'spanish',
       grade: '7',
+    });
+  });
+
+  it('lists a state’s grades, then a subject’s courses once it is chosen', () => {
+    const empty = chooseList('texas', options);
+    expect(empty).toEqual({ list: 'texas', subject: null, grade: null });
+    expect(subjectsOf(empty, options)).toEqual(['math', 'ela']);
+    expect(gradesOf(empty, options)).toEqual(['K', '7']);
+    const math = chooseSubject(empty, 'math', options);
+    expect(gradesOf(math, options)).toEqual(['K', '7', 'Algebra1', 'Geometry']);
+    expect(domainsOf(math, options)).toEqual(['other']);
+    expect(chosenOf(chooseGrade(math, 'Algebra1', options))).toEqual({
+      list: 'texas',
+      subject: 'math',
+      grade: 'Algebra1',
+    });
+    // A class in grade 9 could be in any course, so the teacher picks it.
+    expect(withClassGrade(math, '9', options)).toMatchObject({ grade: null });
+    expect(chooseSubject(chooseGrade(math, 'Algebra1', options), 'ela', options)).toMatchObject({
+      subject: 'ela',
+      grade: null,
     });
   });
 
@@ -117,8 +141,8 @@ describe('the plan editor’s standards list choice', () => {
   });
 
   it('offers the school’s own list first, only when it has one', () => {
-    expect(listsOf(options)).toEqual(['own', 'pr', 'cc', 'none']);
-    expect(listsOf({ ...options, ownName: null })).toEqual(['pr', 'cc', 'none']);
+    expect(listsOf(options)).toEqual(['own', 'pr', 'cc', 'texas', 'none']);
+    expect(listsOf({ ...options, ownName: null })).toEqual(['pr', 'cc', 'texas', 'none']);
   });
 
   it('works with the school’s own list as with the others', () => {

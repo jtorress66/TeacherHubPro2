@@ -10,7 +10,7 @@ import {
   type SupportPlan,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { gradeOf, recheckQuestions, subjectOf } from './reteach-prefill.ts';
+import { courseValue, gradeOf, isCourse, recheckQuestions, subjectOf } from './reteach-prefill.ts';
 
 interface ClassInfo {
   readonly subject: string | null;
@@ -50,7 +50,11 @@ export function materialHref(
   const t = createTranslator(locale);
   const topic = topicOf(standard);
   if (material === 'game') {
-    const search = new URLSearchParams({ topic, ...classValues(cls) });
+    const search = new URLSearchParams({
+      topic,
+      ...classValues(cls),
+      ...courseValue(standard.code),
+    });
     return `/${locale}/app/games?${search.toString()}#ai-game`;
   }
   const group = t(`skills.group_${plan.level}`);
@@ -66,6 +70,7 @@ export function materialHref(
     instructions: cut(instructions, maxInstructionsLength),
     ...(material === 'quiz' ? { questionCount: String(recheckQuestions) } : {}),
     ...classValues(cls),
+    ...courseValue(standard.code),
   });
   return `/${locale}/app/assistant?${search.toString()}`;
 }
@@ -74,6 +79,7 @@ export interface GameStart {
   readonly topic?: string;
   readonly subject?: AssistantSubject;
   readonly grade?: GradeLevel;
+  readonly standardsCourse?: string;
 }
 
 /** The AI game form's starting topic, subject and grade from a link, keeping only valid ones. */
@@ -87,7 +93,9 @@ export function gameStart(
   const topic = one('topic');
   const subject = one('subject');
   const grade = one('grade');
+  const course = one('standardsCourse');
   return {
+    ...(course !== undefined && isCourse(course) ? { standardsCourse: course } : {}),
     ...(topic !== undefined && topic.trim() !== '' && topic.length <= maxShortTextLength
       ? { topic }
       : {}),

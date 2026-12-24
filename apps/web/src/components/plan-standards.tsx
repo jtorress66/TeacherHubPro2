@@ -43,7 +43,14 @@ export interface PlanStandardsProps {
   readonly withCodes: ReadonlySet<StandardDomain> | null;
 }
 
-const gradeName = (t: ReturnType<typeof createTranslator>, choice: string) => {
+/** A grade, school level or course by name. Courses keep the name the state gives them. */
+const gradeName = (
+  t: ReturnType<typeof createTranslator>,
+  choice: string,
+  courses: Readonly<Record<string, string>> | undefined,
+) => {
+  const course = courses?.[choice];
+  if (course !== undefined) return course;
   if (choice === 'intermediate' || choice === 'high') return t(`standards.level_${choice}`);
   return choice === 'K' ? t('drafts.grade_K') : choice;
 };
@@ -63,6 +70,9 @@ function nameOfSubject(
 function ListChoice(props: PlanStandardsProps) {
   const t = createTranslator(props.locale);
   const { selection, options, prefix, onSelect } = props;
+  const allCourses: Readonly<Record<string, Readonly<Record<string, string>> | undefined>> =
+    options.courses;
+  const courses = allCourses[selection.list];
   const subjectName = (subject: string) => nameOfSubject(t, selection.list, subject);
   return (
     <div className="field-row">
@@ -105,7 +115,9 @@ function ListChoice(props: PlanStandardsProps) {
             </select>
           </div>
           <div className="field">
-            <label htmlFor={`${prefix}-grade`}>{t('planner.listGrade')}</label>
+            <label htmlFor={`${prefix}-grade`}>
+              {t(courses === undefined ? 'planner.listGrade' : 'planner.listGradeOrCourse')}
+            </label>
             <select
               id={`${prefix}-grade`}
               value={selection.grade ?? ''}
@@ -113,10 +125,14 @@ function ListChoice(props: PlanStandardsProps) {
                 onSelect(chooseGrade(selection, event.target.value, options));
               }}
             >
-              {selection.grade === null ? <option value="">{t('planner.pickGrade')}</option> : null}
+              {selection.grade === null ? (
+                <option value="">
+                  {t(courses === undefined ? 'planner.pickGrade' : 'planner.pickGradeOrCourse')}
+                </option>
+              ) : null}
               {gradesOf(selection, options).map((choice) => (
                 <option key={choice} value={choice}>
-                  {gradeName(t, choice)}
+                  {gradeName(t, choice, courses)}
                 </option>
               ))}
             </select>
@@ -155,7 +171,8 @@ function CategoryBoxes(props: PlanStandardsProps & { readonly onUsed: () => void
   // Math, Science and Social Studies have no categories, and a school's own list need not name
   // them: their box is named after the subject, and comes first.
   const general =
-    (selection.list === 'pr' && domains?.length === 1) || selection.list === 'own'
+    selection.list === 'own' ||
+    (selection.list !== 'none' && selection.list !== 'cc' && domains?.length === 1)
       ? selection.subject
       : null;
   const chosen = chosenOf(selection);

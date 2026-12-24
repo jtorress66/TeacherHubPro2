@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useContentLanguage } from './content-language.tsx';
-import { useActionState } from 'react';
+import { useActionState, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { planFormats } from '@thp/domain';
 import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
@@ -17,6 +17,7 @@ import {
 } from '../app/_lib/actions.ts';
 import { ErrorText, Select } from './form-fields.tsx';
 import { standardsListOptions } from './standards-list-select.tsx';
+import { StateFinder } from './state-finder.tsx';
 import { prefill } from '../server/form-values.ts';
 
 interface FieldProps {
@@ -260,67 +261,85 @@ export function SchoolForm({
   const t = createTranslator(locale);
   const [state, action] = useActionState(updateSchoolAction, initial);
   const sent = prefill(state.values);
+  const form = useRef<HTMLFormElement>(null);
   return (
-    <form action={action} className="stack" noValidate key={sent.key}>
+    <form ref={form} action={action} className="stack" noValidate key={sent.key}>
       <input type="hidden" name="locale" value={locale} />
       <FormAlert message={state.errors?.form} />
-      <Field
-        label={t('settings.schoolName')}
-        name="name"
-        id="school-name"
-        defaultValue={sent.text('name', school.name)}
-        error={state.errors?.name}
-        required
+      <div className="school-details">
+        <Field
+          label={t('settings.schoolName')}
+          name="name"
+          id="school-name"
+          defaultValue={sent.text('name', school.name)}
+          error={state.errors?.name}
+          required
+        />
+        <Field
+          label={t('settings.address')}
+          name="address"
+          id="school-address"
+          defaultValue={sent.text('address', school.address)}
+          error={state.errors?.address}
+        />
+        <Field
+          label={t('settings.phone')}
+          name="phone"
+          id="school-phone"
+          type="tel"
+          defaultValue={sent.text('phone', school.phone)}
+          error={state.errors?.phone}
+        />
+        <Field
+          label={t('settings.schoolEmail')}
+          name="email"
+          id="school-email"
+          type="email"
+          defaultValue={sent.text('email', school.email)}
+          error={state.errors?.email}
+        />
+        <div className="stack">
+          <Select
+            id="school-plan-format"
+            name="planFormat"
+            label={t('settings.planFormat')}
+            options={planFormats.map((format) => ({
+              id: format,
+              name: t(`settings.planFormat_${format}`),
+            }))}
+            defaultValue={sent.text('planFormat', school.planFormat)}
+            error={state.errors?.planFormat}
+          />
+          <p className="muted small">{t('settings.planFormatHint')}</p>
+        </div>
+        <div className="stack">
+          <Select
+            id="school-standards-list"
+            name="standardsList"
+            label={t('settings.standardsList')}
+            hint={t('settings.standardsListHint')}
+            options={standardsListOptions(locale, school.ownListName)}
+            defaultValue={sent.text('standardsList', school.standardsList)}
+            error={state.errors?.standardsList}
+          />
+          <p className="small">
+            <a href={`/${locale}/app/standards/own`}>
+              {t(school.ownListName === null ? 'ownStandards.add' : 'ownStandards.allLists')}
+            </a>
+          </p>
+        </div>
+      </div>
+      <StateFinder
+        locale={locale}
+        main={school.standardsList}
+        hasOwn={school.ownListName !== null}
+        // One press chooses the list above and saves it, with the rest of the form.
+        onUse={(chosen) => {
+          const select = form.current?.elements.namedItem('standardsList');
+          if (select instanceof HTMLSelectElement) select.value = chosen;
+          form.current?.requestSubmit();
+        }}
       />
-      <Field
-        label={t('settings.address')}
-        name="address"
-        id="school-address"
-        defaultValue={sent.text('address', school.address)}
-        error={state.errors?.address}
-      />
-      <Field
-        label={t('settings.phone')}
-        name="phone"
-        id="school-phone"
-        type="tel"
-        defaultValue={sent.text('phone', school.phone)}
-        error={state.errors?.phone}
-      />
-      <Field
-        label={t('settings.schoolEmail')}
-        name="email"
-        id="school-email"
-        type="email"
-        defaultValue={sent.text('email', school.email)}
-        error={state.errors?.email}
-      />
-      <Select
-        id="school-plan-format"
-        name="planFormat"
-        label={t('settings.planFormat')}
-        options={planFormats.map((format) => ({
-          id: format,
-          name: t(`settings.planFormat_${format}`),
-        }))}
-        defaultValue={sent.text('planFormat', school.planFormat)}
-        error={state.errors?.planFormat}
-      />
-      <p className="muted small">{t('settings.planFormatHint')}</p>
-      <Select
-        id="school-standards-list"
-        name="standardsList"
-        label={t('settings.standardsList')}
-        hint={t('settings.standardsListHint')}
-        options={standardsListOptions(locale, school.ownListName)}
-        defaultValue={sent.text('standardsList', school.standardsList)}
-        error={state.errors?.standardsList}
-      />
-      <p className="small">
-        <a href={`/${locale}/app/standards/own`}>
-          {t(school.ownListName === null ? 'ownStandards.add' : 'ownStandards.allLists')}
-        </a>
-      </p>
       <Saved state={state} label={t('settings.saved')} />
       <Submit label={t('settings.save')} />
     </form>

@@ -55,7 +55,7 @@ export default async function SettingsPage(
               <h2 id="profile-heading">{t('settings.profile')}</h2>
               <ProfileForm locale={locale} name={user.name} language={user.language} />
             </section>
-            <section className="card stack" aria-labelledby="school-heading">
+            <section className="card stack settings-school" aria-labelledby="school-heading">
               <h2 id="school-heading">{t('settings.school')}</h2>
               <SchoolForm
                 locale={locale}

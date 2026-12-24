@@ -105,7 +105,7 @@ export class LessonPlanDraftHandler implements JobHandler {
 export interface DraftToReview extends DraftedPlan {
   readonly language?: Language;
   readonly classId?: ClassId | null;
-  readonly asked?: Pick<DraftRequest, 'standardsList' | 'subject' | 'grade'>;
+  readonly asked?: Pick<DraftRequest, 'standardsList' | 'standardsCourse' | 'subject' | 'grade'>;
 }
 
 /**
@@ -129,13 +129,24 @@ export class GetDraftedPlan {
     const request = createDraftRequest(job.payload as DraftRequestInput);
     const book = await schoolBook(this.deps, input.actor.schoolId);
     if (!request.ok) return ok(draftedPlan(draft, start as LocalDate, { book }));
-    const { language, classId, standardsList, subject, grade, topic } = request.value;
+    const { language, classId, standardsList, standardsCourse, subject, grade, topic } =
+      request.value;
     const plan = draftedPlan(draft, start as LocalDate, {
       topic,
       grade,
       teacherName: input.actor.name,
       book,
     });
-    return ok({ ...plan, language, classId, asked: { standardsList, subject, grade } });
+    return ok({
+      ...plan,
+      language,
+      classId,
+      asked: {
+        standardsList,
+        subject,
+        grade,
+        ...(standardsCourse === undefined ? {} : { standardsCourse }),
+      },
+    });
   }
 }

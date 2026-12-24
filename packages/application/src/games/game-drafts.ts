@@ -61,6 +61,7 @@ export interface GameDraftInput {
   readonly supports?: readonly string[];
   /** The official list the items may be tagged from. */
   readonly standardsList?: string;
+  readonly standardsCourse?: string;
   /** Fresh items for this game: its kind, avoiding the items it has. */
   readonly gameId?: GameId;
 }
@@ -101,6 +102,7 @@ export class RequestGameDraft {
       avoid,
       ...(input.supports === undefined ? {} : { supports: input.supports }),
       ...(input.standardsList === undefined ? {} : { standardsList: input.standardsList }),
+      ...(input.standardsCourse === undefined ? {} : { standardsCourse: input.standardsCourse }),
       ...(input.count === undefined ? {} : { count: input.count }),
     });
     if (!request.ok) return request;

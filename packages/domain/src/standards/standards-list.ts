@@ -16,19 +16,16 @@ import {
   type PrSubject,
   type PuertoRicoStandard,
 } from './puerto-rico.ts';
-
-/** The official lists the app holds. A new list adds an id here and an entry in the registry. */
-export const officialListIds = ['common_core', 'puerto_rico'] as const;
-export type OfficialListId = (typeof officialListIds)[number];
-
-/** Every list a school can work with; `own` is the school's own list, when it added one. */
-export const standardsListIds = [...officialListIds, 'own'] as const;
-export type StandardsListId = (typeof standardsListIds)[number];
-
-export const defaultStandardsList: StandardsListId = 'common_core';
-
-export const isStandardsListId = (value: string): value is StandardsListId =>
-  (standardsListIds as readonly string[]).includes(value);
+import type { ListCourse } from './list-course.ts';
+import type { StateList } from './state-list.ts';
+import {
+  defaultStandardsList,
+  officialListIds,
+  type OfficialListId,
+  type StandardsListId,
+  type StateListId,
+} from './standards-list-ids.ts';
+import { texas } from './texas.ts';
 
 export interface ListedStandard {
   readonly code: string;
@@ -37,7 +34,7 @@ export interface ListedStandard {
   readonly domain: StandardDomain | null;
 }
 
-/** Where a list opens: its own name for the subject, and a grade (or school level) it has. */
+/** Where a list opens: its own name for the subject, and a grade, school level or course it has. */
 export interface ListPlace {
   readonly subject: string;
   readonly grade: string;
@@ -46,11 +43,24 @@ export interface ListPlace {
 export interface StandardsList {
   /** The list's name in a request to the AI. */
   readonly name: string;
-  /** The codes for a subject and grade, in the documents' order; none for a subject not covered. */
-  readonly codesFor: (subject: AssistantSubject, grade: GradeLevel) => readonly ListedStandard[];
+  /**
+   * The codes for a subject and grade, in the documents' order; none for a subject not covered.
+   * Where the list goes by course, only the course's when it is known.
+   */
+  readonly codesFor: (
+    subject: AssistantSubject,
+    grade: GradeLevel,
+    course?: string | null,
+  ) => readonly ListedStandard[];
+  /** The courses the list splits a subject and grade into; none for a list that goes by grade. */
+  readonly coursesFor: (subject: AssistantSubject, grade: GradeLevel) => readonly ListCourse[];
   readonly find: (code: string) => ListedStandard | null;
-  /** Where the list's codes for a subject and grade are; null when it has none. */
-  readonly placeFor: (subject: AssistantSubject, grade: GradeLevel) => ListPlace | null;
+  /** Where the list's codes for a subject and grade are; null when it has none, or not one place. */
+  readonly placeFor: (
+    subject: AssistantSubject,
+    grade: GradeLevel,
+    course?: string | null,
+  ) => ListPlace | null;
   /** Everywhere a code is listed; none for a code that is not this list's. */
   readonly placesOf: (code: string) => readonly ListPlace[];
   /** How this list's codes are written, to spot them in text, official or not. */
@@ -68,6 +78,7 @@ const listed = (standard: { code: string; description: string }): ListedStandard
 
 const commonCore: StandardsList = {
   name: 'Common Core',
+  coursesFor: () => [],
   codesFor: (subject, grade) =>
     isStandardSubject(subject) ? standardsFor(subject, grade).map(listed) : [],
   find: (code) => {
@@ -113,6 +124,7 @@ const prCodes = (subject: PrSubject, grade: GradeLevel): readonly PuertoRicoStan
 
 const puertoRico: StandardsList = {
   name: 'Puerto Rico Department of Education',
+  coursesFor: () => [],
   codesFor: (subject, grade) => {
     const own = prSubjectOf[subject];
     return own === undefined ? [] : prCodes(own, grade).map(prListed);
@@ -136,9 +148,13 @@ const puertoRico: StandardsList = {
   codePattern: /(?<![\w.])(?:K|E[IS]|\d{1,2})\.[A-Z]+(?:\.[A-Za-z0-9]+)+/gu,
 };
 
+export const stateLists: Readonly<Record<StateListId, StateList>> = { texas };
+
 export const standardsLists: Readonly<Record<OfficialListId, StandardsList>> = {
   common_core: commonCore,
   puerto_rico: puertoRico,
+  // Named one by one: a spread here would send every list to the browser.
+  texas,
 };
 
 export interface FoundStandard extends ListedStandard {

@@ -12,39 +12,26 @@ import {
   requiredText,
   type ValidationError,
 } from '../shared/validation.ts';
-import { isGradeLevel, standardSubjects, type GradeLevel } from '../standards/common-core.ts';
+import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
+import { chosenCourse } from '../standards/chosen-course.ts';
+import { placeCodes, type StandardsBook } from '../standards/standards-list.ts';
 import {
   defaultStandardsList,
   isStandardsListId,
-  placeCodes,
-  type StandardsBook,
   type StandardsListId,
-} from '../standards/standards-list.ts';
+} from '../standards/standards-list-ids.ts';
+import {
+  draftDifficulties,
+  isPlanSubject,
+  maxDraftMinutes,
+  maxInstructionsLength,
+  minDraftMinutes,
+  type DraftDifficulty,
+  type PlanSubject,
+} from './draft-options.ts';
 import type { LessonPlanKind, PlanBodyInput } from './lesson-plan.ts';
 import { isMonday } from './plan-fields.ts';
 import type { PlanDayInput } from './weekly-plan.ts';
-
-export const draftDifficulties = ['easy', 'medium', 'hard'] as const;
-export type DraftDifficulty = (typeof draftDifficulties)[number];
-export const minDraftMinutes = 15;
-export const maxDraftMinutes = 240;
-export const maxInstructionsLength = 1000;
-
-/** The subjects a weekly plan can be drafted for. */
-export const planSubjects = [
-  ...standardSubjects,
-  'spanish',
-  'religion',
-  'health',
-  'art',
-  'music',
-  'physical_education',
-  'technology',
-] as const;
-export type PlanSubject = (typeof planSubjects)[number];
-
-export const isPlanSubject = (value: string): value is PlanSubject =>
-  (planSubjects as readonly string[]).includes(value);
 
 /** What a teacher asks the AI to draft. It holds no student data. */
 export interface DraftRequest {
@@ -66,6 +53,8 @@ export interface DraftRequest {
   readonly supports: readonly MaterialSupportArea[];
   /** The official list whose codes the AI may cite. */
   readonly standardsList: StandardsListId;
+  /** The high school course, where the list goes by course. */
+  readonly standardsCourse?: string;
 }
 
 export interface DraftRequestInput {
@@ -82,6 +71,7 @@ export interface DraftRequestInput {
   readonly followCurriculum?: boolean;
   readonly supports?: readonly string[];
   readonly standardsList?: string;
+  readonly standardsCourse?: string;
 }
 
 const kindNeeds: Readonly<Record<LessonPlanKind, { subject: boolean; monday: boolean }>> = {
@@ -119,6 +109,13 @@ export function createDraftRequest(
   if (!supports.ok) return supports;
   const standardsList = input.standardsList ?? defaultStandardsList;
   if (!isStandardsListId(standardsList)) return invalid('standardsList', 'not_allowed');
+  const course = chosenCourse({
+    standardsList,
+    subject: needs.subject ? subject : null,
+    grade: input.grade,
+    course: input.standardsCourse,
+  });
+  if (!course.ok) return course;
 
   return ok({
     kind: input.kind,
@@ -134,6 +131,7 @@ export function createDraftRequest(
     followCurriculum: input.followCurriculum === true,
     supports: supports.value,
     standardsList,
+    ...(course.value === null ? {} : { standardsCourse: course.value }),
   });
 }
 

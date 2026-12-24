@@ -49,6 +49,17 @@ describe('createGameRequest', () => {
     });
   });
 
+  it('asks which high school course where the list goes by course', () => {
+    const texas = { ...input, standardsList: 'texas', subject: 'science', grade: '9' };
+    expect(errorOf(createGameRequest(texas))).toEqual({
+      field: 'standardsCourse',
+      code: 'required',
+    });
+    expect(
+      valueOf(createGameRequest({ ...texas, standardsCourse: 'Biology' })).standardsCourse,
+    ).toBe('Biology');
+  });
+
   it('can aim at an official Common Core standard and a difficulty', () => {
     const aimed = valueOf(
       createGameRequest({

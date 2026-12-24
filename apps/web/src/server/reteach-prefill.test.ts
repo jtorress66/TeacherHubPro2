@@ -43,6 +43,17 @@ describe('reteachValues', () => {
     expect(values.instructions).not.toMatch(/Zayas|Ana/u);
   });
 
+  it('opens on the high school course of a state’s code', () => {
+    const algebra = row({ standard: describeStandard('TEKS.Math.Algebra1.2.A') });
+    const values = reteachValues('en', algebra, { subject: 'Math', grade: '9' }, 'lesson');
+    expect(values.standardsCourse).toBe('Algebra1');
+    expect(assistantStart(values)).toMatchObject({ grade: '9', standardsCourse: 'Algebra1' });
+    expect(assistantStart({ ...values, standardsCourse: 'Cooking' })).not.toHaveProperty(
+      'standardsCourse',
+    );
+    expect(reteachValues('en', row(), cls, 'lesson').standardsCourse).toBeUndefined();
+  });
+
   it('fills a five-question re-check quiz on the same standard', () => {
     const values = reteachValues('en', row({ status: 'watch', average: 74 }), cls, 'quiz');
 
