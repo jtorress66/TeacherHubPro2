@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && (node ../../scripts/web-build/check.ts || (next build && node ../../scripts/web-build/check.ts))",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
