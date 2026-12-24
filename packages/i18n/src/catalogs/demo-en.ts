@@ -170,6 +170,11 @@ export const demoEn = {
         text: 'Choose your school’s standards list, Common Core or Puerto Rico. The AI drafts plans, materials and games with official codes from that list only.',
         alt: 'The AI lesson plan form with the Puerto Rico standards list chosen.',
       },
+      ownStandards: {
+        title: 'Use your school’s own standards',
+        text: 'Paste your school’s list from Excel, like a religion program or your district’s standards. Every row is checked before anything is saved, and the list stays private to your school.',
+        alt: 'A school’s own standards list, with every row checked and ready to save.',
+      },
       planPrint: {
         title: 'Print in your school’s format',
         text: 'Print plans in the classic format with your school’s header, or in a simple one-page format.',

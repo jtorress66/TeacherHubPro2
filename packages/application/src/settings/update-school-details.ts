@@ -1,4 +1,5 @@
 import {
+  invalid,
   markOnboardingStarted,
   ok,
   updateSchoolDetails,
@@ -9,11 +10,12 @@ import {
   type User,
 } from '@thp/domain';
 import type { SchoolRepository, SubscriptionRepository, UserRepository } from '@thp/ports';
+import type { SchoolBookDeps } from '../standards/school-book.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { SchoolManagementPolicy } from '../policies/school-management.ts';
 import { checkSchoolName, type SchoolNameRules } from './school-naming.ts';
 
-export interface UpdateSchoolDetailsDeps extends SchoolNameRules {
+export interface UpdateSchoolDetailsDeps extends SchoolNameRules, SchoolBookDeps {
   readonly schools: SchoolRepository;
   readonly subscriptions: SubscriptionRepository;
   readonly users: UserRepository;
@@ -40,6 +42,13 @@ export class UpdateSchoolDetails {
 
     const updated = updateSchoolDetails(school, input.details);
     if (!updated.ok) return updated;
+    // Its own list can be the main one only once the school has added it.
+    if (
+      updated.value.standardsList === 'own' &&
+      (await this.deps.schoolStandards.find(schoolId)) === null
+    ) {
+      return invalid('standardsList', 'not_allowed');
+    }
     const allowedName = await checkSchoolName(this.deps, school, updated.value.name);
     if (!allowedName.ok) return allowedName;
     await this.deps.schools.save(updated.value);

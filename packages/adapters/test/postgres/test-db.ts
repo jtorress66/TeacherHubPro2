@@ -70,6 +70,7 @@ const tables = [
   'canva_connections',
   'rubrics',
   'curriculum_guides',
+  'school_standards',
   'announcements',
   'school_events',
   'lunch_days',

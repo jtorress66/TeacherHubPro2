@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { SupportPlanView } from '@thp/application';
+import type { StandardInfo } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { materialHref } from '../server/support-plan-links.ts';
 import { SupportPlanFollowUp } from './support-plan-follow-up.tsx';
@@ -13,6 +14,8 @@ export function SupportPlanCard(props: {
   readonly view: SupportPlanView;
   readonly cls: { readonly subject: string | null; readonly grade: string | null };
   readonly timeZone: string;
+  /** What the plan's standard says. */
+  readonly standard: StandardInfo;
 }) {
   const { locale, view } = props;
   const { plan } = view;
@@ -88,7 +91,7 @@ export function SupportPlanCard(props: {
               <Link
                 key={material}
                 className="button secondary"
-                href={materialHref(locale, plan, props.cls, material)}
+                href={materialHref(locale, plan, props.cls, material, props.standard)}
               >
                 {t(`skills.planMake_${material}`)}
               </Link>

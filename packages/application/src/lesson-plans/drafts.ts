@@ -26,6 +26,7 @@ import type {
   SchoolRepository,
   SampleSchoolRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { curriculumFor } from '../curriculum/curriculum-for.ts';
@@ -80,7 +81,7 @@ export class LessonPlanDraftHandler implements JobHandler {
   readonly kind = draftJobKind;
 
   constructor(
-    private readonly deps: {
+    private readonly deps: SchoolBookDeps & {
       readonly drafter: LessonPlanDrafter;
       readonly curriculumGuides: CurriculumGuideRepository;
     },
@@ -93,7 +94,8 @@ export class LessonPlanDraftHandler implements JobHandler {
       ...request.value,
       schoolId: job.schoolId,
     });
-    const draft = await this.deps.drafter.draft({ ...request.value, curriculum });
+    const book = await schoolBook(this.deps, job.schoolId);
+    const draft = await this.deps.drafter.draft({ ...request.value, curriculum, book });
     if (!draft.ok) return draft;
     return ok({ start: request.value.start, draft: draft.value });
   }
@@ -111,7 +113,7 @@ export interface DraftToReview extends DraftedPlan {
  * teacher decides: nothing is saved until they save the plan.
  */
 export class GetDraftedPlan {
-  constructor(private readonly deps: { readonly jobs: JobQueue }) {}
+  constructor(private readonly deps: SchoolBookDeps & { readonly jobs: JobQueue }) {}
 
   async execute(input: {
     actor: User;
@@ -125,12 +127,14 @@ export class GetDraftedPlan {
     if (job?.kind !== draftJobKind || job.status !== 'completed') return fail('not_found');
     const { start, draft } = job.result as DraftJobResult;
     const request = createDraftRequest(job.payload as DraftRequestInput);
-    if (!request.ok) return ok(draftedPlan(draft, start as LocalDate));
+    const book = await schoolBook(this.deps, input.actor.schoolId);
+    if (!request.ok) return ok(draftedPlan(draft, start as LocalDate, { book }));
     const { language, classId, standardsList, subject, grade, topic } = request.value;
     const plan = draftedPlan(draft, start as LocalDate, {
       topic,
       grade,
       teacherName: input.actor.name,
+      book,
     });
     return ok({ ...plan, language, classId, asked: { standardsList, subject, grade } });
   }

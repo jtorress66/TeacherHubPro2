@@ -1,5 +1,4 @@
 import {
-  describeStandard,
   ok,
   planStandardCodes,
   setAssignmentStandards,
@@ -10,12 +9,13 @@ import {
   type User,
 } from '@thp/domain';
 import type { AssignmentRepository, ClassRepository, LessonPlanRepository } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
 import type { UseCaseError } from '../errors.ts';
 import { findClassAssignment, type AssignmentInput } from './assignments.ts';
 import { findEditableClass } from './gradebook-access.ts';
 
-export interface AssignmentStandardsDeps {
+export interface AssignmentStandardsDeps extends SchoolBookDeps {
   readonly classes: ClassRepository;
   readonly assignments: AssignmentRepository;
   readonly lessonPlans: LessonPlanRepository;
@@ -38,16 +38,19 @@ export class GetAssignmentStandards {
     const plans = await this.deps.lessonPlans.listByClass(cls.value.schoolId, cls.value.id);
     const tagged = new Set(found.value.standards);
     const planned = [...new Set(plans.flatMap((plan) => planStandardCodes(plan.body)))];
+    const { describe } = await schoolBook(this.deps, cls.value.schoolId);
     return ok({
-      standards: found.value.standards.map(describeStandard),
-      suggestions: planned.filter((code) => !tagged.has(code)).map(describeStandard),
+      standards: found.value.standards.map(describe),
+      suggestions: planned.filter((code) => !tagged.has(code)).map(describe),
     });
   }
 }
 
 /** Replaces the standards an assignment tests; its teacher (or a school admin) chooses them. */
 export class SetAssignmentStandards {
-  constructor(private readonly deps: Omit<AssignmentStandardsDeps, 'lessonPlans'>) {}
+  constructor(
+    private readonly deps: Omit<AssignmentStandardsDeps, 'lessonPlans' | 'schoolStandards'>,
+  ) {}
 
   async execute(
     input: AssignmentInput & { readonly standards: readonly string[] },
@@ -69,7 +72,9 @@ export class SetAssignmentStandards {
  * have handed in their work.
  */
 export class TagQuestionStandards {
-  constructor(private readonly deps: Omit<AssignmentStandardsDeps, 'lessonPlans'>) {}
+  constructor(
+    private readonly deps: Omit<AssignmentStandardsDeps, 'lessonPlans' | 'schoolStandards'>,
+  ) {}
 
   async execute(
     input: AssignmentInput & { readonly tags: Readonly<Record<string, readonly string[]>> },
@@ -93,7 +98,12 @@ export const maxPlannedSuggestions = 40;
  * to suggest. Only the actor's school and classes are read.
  */
 export class ListPlannedStandards {
-  constructor(private readonly deps: Pick<AssignmentStandardsDeps, 'classes' | 'lessonPlans'>) {}
+  constructor(
+    private readonly deps: Pick<
+      AssignmentStandardsDeps,
+      'classes' | 'lessonPlans' | 'schoolStandards'
+    >,
+  ) {}
 
   async execute(input: { readonly actor: User }): Promise<readonly StandardInfo[]> {
     const { actor } = input;
@@ -102,6 +112,7 @@ export class ListPlannedStandards {
       classes.map((cls) => this.deps.lessonPlans.listByClass(actor.schoolId, cls.id)),
     );
     const codes = new Set(plans.flat().flatMap((plan) => planStandardCodes(plan.body)));
-    return [...codes].slice(0, maxPlannedSuggestions).map(describeStandard);
+    const { describe } = await schoolBook(this.deps, actor.schoolId);
+    return [...codes].slice(0, maxPlannedSuggestions).map(describe);
   }
 }

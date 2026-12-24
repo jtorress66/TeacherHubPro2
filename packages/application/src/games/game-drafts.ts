@@ -21,6 +21,7 @@ import type {
   SchoolRepository,
   SampleSchoolRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
@@ -118,7 +119,7 @@ export class RequestGameDraft {
 export class GameDraftHandler implements JobHandler {
   readonly kind = gameDraftJobKind;
 
-  constructor(private readonly deps: { readonly gameWriter: GameWriter }) {}
+  constructor(private readonly deps: SchoolBookDeps & { readonly gameWriter: GameWriter }) {}
 
   async handle(job: Job): Promise<Result<GameDraft, { readonly code: JobFailure }>> {
     const payload = job.payload as StoredGameDraftPayload;
@@ -127,7 +128,10 @@ export class GameDraftHandler implements JobHandler {
       supports: payload.request.supports ?? [],
       standardsList: payload.request.standardsList ?? defaultStandardsList,
     };
-    const content = await this.deps.gameWriter.write(request);
+    const content = await this.deps.gameWriter.write({
+      ...request,
+      book: await schoolBook(this.deps, job.schoolId),
+    });
     if (!content.ok) return content;
     return ok({ content: content.value, request, gameId: payload.gameId });
   }

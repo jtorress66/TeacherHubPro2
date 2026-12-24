@@ -105,6 +105,8 @@ export function parseEmailForm(data: FormData): {
 
 /** Words in a class's free-text subject that point to a subject a week can be planned for. */
 const subjectWords: readonly [PlanSubject, RegExp][] = [
+  ['religion', /relig|theolog|teolog|catech|catec|bibl|宗教/iu],
+  ['health', /\bhealth|salud|santé|saúde|gesundheit|salute|健康/iu],
   ['spanish', /spanish|español|espanol|espagnol|espanhol|spanisch|spagnol/iu],
   ['math', /math|matem|álgebra|algebra|geometr/iu],
   ['science', /scien|cienc|biolog|chem|quím|physic|físic/iu],

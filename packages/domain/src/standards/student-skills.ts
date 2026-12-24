@@ -4,7 +4,8 @@ import type { Question } from '../gradebook/question.ts';
 import type { AssignmentId, QuestionId } from '../shared/ids.ts';
 import { compareDates, type LocalDate } from '../shared/local-date.ts';
 import type { QuestionScore } from '../submissions/submission.ts';
-import { describeStandard, type StandardInfo } from './standard-info.ts';
+import { describeStandard } from './standard-info.ts';
+import type { StandardInfo } from './standards-list.ts';
 import { onTrackPercent, watchPercent } from './standards-coverage.ts';
 
 /** Most urgent first. */
@@ -49,6 +50,8 @@ export interface StudentSkillsInput {
   readonly grades: readonly SkillGrade[];
   readonly submissions: readonly SkillSubmission[];
   readonly practice: readonly SkillPractice[];
+  /** What a code says for the school; the official lists alone without it. */
+  readonly describe?: (code: string) => StandardInfo;
 }
 
 /** One standard for one student: the level and the evidence behind it. */
@@ -223,7 +226,7 @@ export function studentSkills(input: StudentSkillsInput): StudentSkill[] {
       return e === null ? [] : [e];
     });
     return {
-      standard: describeStandard(code),
+      standard: (input.describe ?? describeStandard)(code),
       ...levelOf(evidence),
       questions: evidence.reduce((sum, e) => sum + e.questions, 0),
       assignments: evidence.map((e) => ({ id: e.assignment.id, title: e.assignment.title })),

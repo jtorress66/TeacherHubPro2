@@ -34,6 +34,8 @@ export const assistantSubjects = [
   'music',
   'physical_education',
   'technology',
+  'religion',
+  'health',
   'other',
 ] as const;
 export type AssistantSubject = (typeof assistantSubjects)[number];

@@ -127,6 +127,7 @@ describe('migrations', () => {
       'school_deletions',
       'school_documents',
       'school_events',
+      'school_standards',
       'schools',
       'semesters',
       'sent_mail',
@@ -165,6 +166,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0099_own_standards',
           '0098_school_standards',
           '0097_shared_supports',
           '0096_plan_supports',
@@ -370,10 +372,36 @@ describe('migrations', () => {
           '0096_plan_supports',
           '0097_shared_supports',
           '0098_school_standards',
+          '0099_own_standards',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(122);
+    expect(await tableNames()).toHaveLength(123);
+  });
+
+  it('allows Religion and Health material and a school’s own list after 0099, and undoes both', async () => {
+    const migrator = new Migrator({ db, provider: migrationProvider });
+    await truncateAll(db);
+    await sql`INSERT INTO schools (id, name, standards_list) VALUES (${schoolA}, 'Lincoln', 'own')`.execute(
+      db,
+    );
+    await sql`INSERT INTO school_standards (school_id, name, standards, confirmed_by, confirmed_at)
+      VALUES (${schoolA}, 'Religion', '[]', 'u-1', now())`.execute(db);
+
+    expect((await migrator.migrateTo('0098_school_standards')).error).toBeUndefined();
+    const row = await sql<{
+      standards_list: string;
+    }>`SELECT standards_list FROM schools WHERE id = ${schoolA}`.execute(db);
+    expect(row.rows[0]?.standards_list).toBe('common_core');
+    expect(await tableNames()).not.toContain('school_standards');
+
+    expect((await migrator.migrateToLatest()).error).toBeUndefined();
+    const rule = await sql<{
+      rule: string;
+    }>`SELECT pg_get_constraintdef(oid) AS rule FROM pg_constraint
+      WHERE conname = 'ai_generations_subject_check'`.execute(db);
+    expect(rule.rows[0]?.rule).toContain('religion');
+    await sql`DELETE FROM schools WHERE id = ${schoolA}`.execute(db);
   });
 
   it('starts every school on Common Core after 0098', async () => {

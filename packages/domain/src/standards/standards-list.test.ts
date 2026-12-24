@@ -6,11 +6,11 @@ import { puertoRicoRows } from './puerto-rico-codes.ts';
 import {
   citedCodes,
   defaultStandardsList,
-  findInLists,
   isStandardsListId,
   placeCodes,
   removeUnknownCodes,
-  standardsListIds,
+  officialListIds,
+  officialStandards,
   standardsLists,
 } from './standards-list.ts';
 
@@ -19,7 +19,7 @@ const everyChoice = assistantSubjects.flatMap((subject) =>
 );
 
 /** What every standards list must do; a new list is tested by being registered. */
-describe.each(standardsListIds)('the %s list', (id) => {
+describe.each(officialListIds)('the %s list', (id) => {
   const list = standardsLists[id];
 
   it('has codes for some subject, each with a description', () => {
@@ -118,11 +118,11 @@ describe('removeUnknownCodes', () => {
   });
 });
 
-describe('findInLists', () => {
+describe('officialStandards.find', () => {
   it('says which list a code comes from', () => {
-    expect(findInLists('CCSS.Math.Content.4.NF.A.1')?.list).toBe('common_core');
-    expect(findInLists('7.R.1.1')?.list).toBe('puerto_rico');
-    expect(findInLists('MY.CODE')).toBeNull();
+    expect(officialStandards.find('CCSS.Math.Content.4.NF.A.1')?.list).toBe('common_core');
+    expect(officialStandards.find('7.R.1.1')?.list).toBe('puerto_rico');
+    expect(officialStandards.find('MY.CODE')).toBeNull();
   });
 });
 

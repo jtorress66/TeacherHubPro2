@@ -64,6 +64,7 @@ export default async function PlanPage(props: Props) {
         standardsOptions={standardsOptionsFor({
           classes,
           schoolList: school.standardsList,
+          book: await app.getStandardsBook.execute({ actor: user }),
           body: plan.body,
           classId: plan.classId,
         })}

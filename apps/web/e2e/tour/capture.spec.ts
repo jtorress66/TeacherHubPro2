@@ -214,6 +214,7 @@ async function planning(tour: Tour) {
     field.scrollIntoView({ block: 'center' });
   });
   await take(tour, 'schoolStandards', { focus: list });
+  await ownStandards(tour);
 
   await page.goto(`/${locale}/app/plans`);
   await page
@@ -238,6 +239,37 @@ async function planning(tour: Tour) {
 
   await page.goto(`/${locale}/app/templates`);
   await take(tour, 'templates');
+}
+
+/** The school's own list, checked and ready. It is not saved, so later screens stay the same. */
+async function ownStandards(tour: Tour) {
+  const { page, t, locale, words } = tour;
+  const [sacraments, stories, helping, hands] = words.ownStandards;
+  const religion = t('assistant.subject_religion');
+  const columns = ['code', 'description', 'subject', 'grade'] as const;
+  await page.goto(`/${locale}/app/standards/own`);
+  await page.getByLabel(t('ownStandards.name'), { exact: true }).fill(words.ownListName);
+  await page
+    .getByLabel(t('ownStandards.text'), { exact: true })
+    .fill(
+      [
+        columns.map((column) => t(`ownStandards.col_${column}`)),
+        ['REL.3.1', sacraments, religion, '3'],
+        ['REL.3.2', stories, religion, '3'],
+        ['REL.4.1', helping, religion, '4'],
+        ['HEALTH.3.1', hands, t('assistant.subject_health'), '3'],
+      ]
+        .map((cells) => cells.join('\t'))
+        .join('\n'),
+    );
+  await page.getByRole('button', { name: t('ownStandards.check') }).click();
+  const allowed = page.getByLabel(t('ownStandards.allowed'), { exact: true });
+  await allowed.check();
+  const rows = page.getByRole('table', { name: t('ownStandards.rowsHeading') });
+  await rows.evaluate((table) => {
+    table.scrollIntoView({ block: 'center' });
+  });
+  await take(tour, 'ownStandards', { focus: rows });
 }
 
 async function assistant(tour: Tour) {

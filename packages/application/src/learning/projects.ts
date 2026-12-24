@@ -2,7 +2,6 @@ import {
   assignProject,
   checkProjectRequest,
   createRubric,
-  describeStandard,
   editProject,
   err,
   invalid,
@@ -47,6 +46,7 @@ import type {
   SchoolRepository,
   SubscriptionRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import {
   classAssignment,
@@ -61,7 +61,7 @@ import { recordApproval, type ApprovalLogDeps } from '../security/approvals.ts';
 
 export const projectJobKind = 'project.draft';
 
-interface ProjectDeps {
+interface ProjectDeps extends SchoolBookDeps {
   readonly classes: ClassRepository;
   readonly projects: ProjectRepository;
 }
@@ -159,11 +159,12 @@ export class ProjectHandler implements JobHandler {
     const payload = job.payload as DraftPayload;
     const cls = await this.deps.classes.findById(job.schoolId, payload.classId);
     if (cls === null) return err({ code: 'failed' });
+    const { describe } = await schoolBook(this.deps, job.schoolId);
     const draft = await this.deps.projectWriter.write({
       subject: cls.subject,
       grade: cls.grade,
       standards: payload.standards.map((code) => {
-        const { description } = describeStandard(code);
+        const { description } = describe(code);
         return { code, description };
       }),
       angle: payload.angle,
@@ -223,7 +224,8 @@ export class ListClassProjects {
       ...assignments.flatMap((assignment) => assignment.standards),
       ...plans.flatMap((plan) => planStandardCodes(plan.body)),
     ]);
-    return ok({ cls: cls.value, projects, suggestions: [...codes].map(describeStandard) });
+    const { describe } = await schoolBook(this.deps, cls.value.schoolId);
+    return ok({ cls: cls.value, projects, suggestions: [...codes].map(describe) });
   }
 }
 
@@ -246,7 +248,8 @@ export class GetProject {
     if (!found.ok) return found;
     const { project, cls } = found.value;
     const categories = await this.deps.gradeCategories.listByClass(cls.schoolId, cls.id);
-    return ok({ cls, project, standards: project.standards.map(describeStandard), categories });
+    const { describe } = await schoolBook(this.deps, cls.schoolId);
+    return ok({ cls, project, standards: project.standards.map(describe), categories });
   }
 }
 

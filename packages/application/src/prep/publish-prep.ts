@@ -43,6 +43,7 @@ import type {
   StudentRepository,
   SampleSchoolReader,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import { findEditableClass } from '../gradebook/gradebook-access.ts';
 import { recordApproval, type ApprovalLogDeps } from '../security/approvals.ts';
@@ -55,7 +56,7 @@ const ofKind = <K extends PrepItem['kind']>(items: readonly PrepItem[], kind: K)
 
 const maxTitleLength = 200;
 
-interface PublishDeps extends ApprovalLogDeps {
+interface PublishDeps extends ApprovalLogDeps, SchoolBookDeps {
   readonly prepBatches: PrepBatchRepository;
   readonly classes: ClassRepository;
   readonly lessonPlans: LessonPlanRepository;
@@ -92,7 +93,7 @@ export class PublishPrepBatch {
     const cls = await findEditableClass(this.deps.classes, actor, batch.classId);
     if (!cls.ok) return cls;
     const items = publishable(batch);
-    const plan = this.buildPlan(actor, batch, ofKind(items, 'plan')[0]);
+    const plan = await this.buildPlan(actor, batch, ofKind(items, 'plan')[0]);
     const standards = plan === null ? [] : planStandardCodes(plan.body);
     const quiz = await this.saveQuiz(batch, cls.value, standards, ofKind(items, 'quiz')[0]);
     if (!quiz.ok) return quiz;
@@ -119,7 +120,11 @@ export class PublishPrepBatch {
   }
 
   /** The kept weekly plan, or null when it was dropped or is not valid. */
-  private buildPlan(actor: User, batch: PrepBatch, item?: Item<'plan'>): LessonPlan | null {
+  private async buildPlan(
+    actor: User,
+    batch: PrepBatch,
+    item?: Item<'plan'>,
+  ): Promise<LessonPlan | null> {
     if (item?.content == null) return null;
     const plan = createLessonPlan({
       id: this.deps.ids.next() as LessonPlanId,
@@ -129,6 +134,7 @@ export class PublishPrepBatch {
       ...draftedPlan(item.content, batch.request.weekStart, {
         grade: batch.request.grade,
         teacherName: actor.name,
+        book: await schoolBook(this.deps, batch.schoolId),
       }),
       language: batch.request.language,
     });

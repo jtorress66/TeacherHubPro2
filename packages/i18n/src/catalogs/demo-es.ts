@@ -177,6 +177,11 @@ export const demoEs: DemoMessages = {
         text: 'Elija la lista de estándares de su escuela: Common Core o Puerto Rico. La IA prepara planes, materiales y juegos solo con códigos oficiales de esa lista.',
         alt: 'El formulario de planes con IA y la lista de estándares de Puerto Rico elegida.',
       },
+      ownStandards: {
+        title: 'Use los estándares propios de su escuela',
+        text: 'Pegue la lista de su escuela desde Excel, como un programa de religión o los estándares de su distrito. Cada fila se revisa antes de guardar nada, y la lista es privada de su escuela.',
+        alt: 'La lista de estándares propia de una escuela, con cada fila revisada y lista para guardar.',
+      },
       planPrint: {
         title: 'Imprima en el formato de su escuela',
         text: 'Imprima los planes en el formato clásico con el encabezado de su escuela, o en un formato sencillo de una página.',

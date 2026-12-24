@@ -1411,6 +1411,8 @@ export const deAppA = {
     action_school_erased: 'Hat eine Schule und alle ihre Daten gelöscht',
     action_curriculum_uploaded: 'Hat einen Lehrplan hinzugefügt',
     action_curriculum_removed: 'Hat einen Lehrplan entfernt',
+    action_standards_added: 'Hat die Standardliste der Schule hinzugefügt',
+    action_standards_removed: 'Hat die Standardliste der Schule entfernt',
     action_school_student_flags_turned_on:
       'Hat Hinweise und Einschätzungen zu Schülern eingeschaltet',
     action_school_spoken_answers_turned_on: 'Hat gesprochene Antworten eingeschaltet',
@@ -2382,6 +2384,8 @@ export const deAppA = {
     domain_language: 'Sprache',
     domain_other: 'Weitere Standards',
     prChoose: 'Codes wählen',
+    ownChooseFor: 'Unsere Codes: {category}',
+    ownNone: 'Ihre Liste hat keine Codes für dieses Fach und diese Klassenstufe.',
     standardsList: 'Standardliste',
     standardsListHint:
       'Die KI verwendet nur offizielle Codes aus dieser Liste. Gibt es dort keine für das Fach, verwendet sie keine.',

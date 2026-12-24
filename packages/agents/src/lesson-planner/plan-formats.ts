@@ -9,6 +9,7 @@ import {
   stripWeekdayLabel,
   type ConversationalDraft,
   type DraftRequest,
+  type Guided,
   type LessonPlanKind,
   type PlanDayInput,
   type ListedStandard,
@@ -20,16 +21,16 @@ import { requestLines } from './prompts.ts';
 
 /** How one kind of plan is asked for and read back. A new kind adds an entry here. */
 export interface PlanFormat {
-  prompt(request: DraftRequest): string;
+  prompt(request: Guided<DraftRequest>): string;
   /** The draft, or null when the reply does not have the required shape. */
-  parse(reply: Json, request: DraftRequest): WeeklyDraft | ConversationalDraft | null;
+  parse(reply: Json, request: Guided<DraftRequest>): WeeklyDraft | ConversationalDraft | null;
 }
 
 /** The official codes the model may cite for this request. */
-export const allowedStandards = (request: DraftRequest): readonly ListedStandard[] =>
+export const allowedStandards = (request: Guided<DraftRequest>): readonly ListedStandard[] =>
   codesFor(request);
 
-function standardsList(request: DraftRequest): string {
+function standardsList(request: Guided<DraftRequest>): string {
   const standards = allowedStandards(request);
   if (standards.length === 0) {
     return `There are no ${listName(request)} codes for this subject and grade: return "standards": [].`;

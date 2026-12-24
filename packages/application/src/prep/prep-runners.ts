@@ -23,6 +23,7 @@ import type {
   PresentationDrafter,
   QuizWriter,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { curriculumFor } from '../curriculum/curriculum-for.ts';
 
 /** Drafts one kind of prep item. A new kind of item is a new runner, registered once. */
@@ -66,14 +67,16 @@ function lastWeekLine(plans: readonly LessonPlan[], batch: PrepBatch): string | 
  * The runners for every kind of prep item. They send the AI no student or class data. The plan and
  * worksheets follow the school's guide when asked; the slides and quiz follow the plan's topics.
  */
-export function makePrepRunners(deps: {
-  readonly drafter: LessonPlanDrafter;
-  readonly presentationDrafter: PresentationDrafter;
-  readonly contentWriter: ContentWriter;
-  readonly quizWriter: QuizWriter;
-  readonly lessonPlans: LessonPlanRepository;
-  readonly curriculumGuides: CurriculumGuideRepository;
-}): PrepRunners {
+export function makePrepRunners(
+  deps: SchoolBookDeps & {
+    readonly drafter: LessonPlanDrafter;
+    readonly presentationDrafter: PresentationDrafter;
+    readonly contentWriter: ContentWriter;
+    readonly quizWriter: QuizWriter;
+    readonly lessonPlans: LessonPlanRepository;
+    readonly curriculumGuides: CurriculumGuideRepository;
+  },
+): PrepRunners {
   return {
     plan: {
       async run(batch) {
@@ -98,7 +101,11 @@ export function makePrepRunners(deps: {
         });
         if (!draft.ok) return invalidRequest();
         const curriculum = await batchCurriculum(deps.curriculumGuides, batch);
-        const plan = await deps.drafter.draft({ ...draft.value, curriculum });
+        const plan = await deps.drafter.draft({
+          ...draft.value,
+          curriculum,
+          book: await schoolBook(deps, batch.schoolId),
+        });
         if (!plan.ok) return plan;
         return plan.value.kind === 'weekly' ? ok(plan.value) : invalidRequest();
       },
@@ -126,7 +133,11 @@ export function makePrepRunners(deps: {
         });
         if (!request.ok) return invalidRequest();
         const curriculum = await batchCurriculum(deps.curriculumGuides, batch);
-        return deps.contentWriter.write({ ...request.value, curriculum });
+        return deps.contentWriter.write({
+          ...request.value,
+          curriculum,
+          book: await schoolBook(deps, batch.schoolId),
+        });
       },
     },
     quiz: {

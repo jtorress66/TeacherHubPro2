@@ -25,6 +25,7 @@ export default async function AssistantPage(props: Props) {
   const t = createTranslator(locale);
   const { user, school } = await requireUser(locale);
   const app = getAppContainer();
+  const book = await app.getStandardsBook.execute({ actor: user });
   const history = await app.listGenerations.execute({ actor: user });
   const courses = await app.listClassroomCourses.execute({ actor: user });
   const teamsClasses = (await app.teams?.listClasses.execute({ actor: user })) ?? null;
@@ -48,7 +49,10 @@ export default async function AssistantPage(props: Props) {
         locale={locale}
         curriculum={curriculumChoices(guides)}
         start={start}
-        standardsList={school.standardsList}
+        standardsList={{
+          main: school.standardsList,
+          ownName: book.lists.own?.name ?? null,
+        }}
         learningSupports={school.preview}
       />
       <section id="word-post-card" className="card stack" aria-labelledby="word-post-heading">

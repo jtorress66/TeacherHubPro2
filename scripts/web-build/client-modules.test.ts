@@ -40,7 +40,20 @@ describe('missingClientModules', () => {
       'chunks/12.js': rendered(menu, 'Menu'),
       'chunks/34.js': 'no client components',
     });
-    expect(missingClientModules(folder)).toEqual({ pages: 1, references: 2, missing: [] });
+    expect(missingClientModules(folder)).toEqual({
+      pages: 1,
+      references: 2,
+      unread: 0,
+      missing: [],
+    });
+  });
+
+  it('says when a component is written in a way it cannot read', () => {
+    const folder = build({
+      [`${page}/page.js`]: `${rendered(menu)};(0,d.registerClientReference)(fn,file,name);`,
+      [`${page}/page_client-reference-manifest.js`]: manifest('/x/page', [menu]),
+    });
+    expect(missingClientModules(folder)).toMatchObject({ references: 1, unread: 1, missing: [] });
   });
 
   it('names the page and the component the build left out', () => {

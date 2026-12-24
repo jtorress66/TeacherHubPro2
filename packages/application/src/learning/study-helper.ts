@@ -1,7 +1,6 @@
 import {
   addDays,
   checkHelperMessage,
-  describeStandard,
   helperFlag,
   helperIsOpenFor,
   isLanguage,
@@ -46,6 +45,7 @@ import type {
   StudyHelperWriter,
   SubmissionRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { isReady, openLink, type LinkDeps } from '../assignments/student-portal.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
@@ -63,7 +63,7 @@ const shownDays = 14;
 const maxAvoid = 20;
 const maxAvoidLength = 300;
 
-interface HelperDeps {
+interface HelperDeps extends SchoolBookDeps {
   readonly classes: ClassRepository;
   readonly schools: SchoolRepository;
   readonly sampleSchools: SampleSchoolRepository;
@@ -131,7 +131,8 @@ async function topicsFor(
     .flatMap((assignment) => assignment.questions.map((question) => question.prompt))
     .slice(0, maxAvoid)
     .map((prompt) => prompt.slice(0, maxAvoidLength));
-  return { topics: codes.map(describeStandard), avoid };
+  const { describe } = await schoolBook(deps, student.schoolId);
+  return { topics: codes.map(describe), avoid };
 }
 
 /** The class's settings as saved, or as they start: off, at 20 a day. */
@@ -297,7 +298,7 @@ export class RunNextStudyHelperTurn {
       return 'failed';
     }
     const { topics, avoid } = await topicsFor(this.deps, student, settings);
-    const topic = describeStandard(turn.standard);
+    const topic = (await schoolBook(this.deps, turn.schoolId)).describe(turn.standard);
     const areasOf = await supportAreasOf(this.deps, student.schoolId, [student.id], true);
     const reply = await this.deps.studyHelper.reply({
       subject: cls.subject,

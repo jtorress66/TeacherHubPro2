@@ -9,7 +9,6 @@ import {
   type ContentKind,
   type GameContent,
   type StandardInfo,
-  type StandardsListId,
 } from '@thp/domain';
 import { createTranslator, localeInfo, locales, type Locale, type MessageKey } from '@thp/i18n';
 import {
@@ -38,7 +37,7 @@ import { parseContentText } from '../server/game-text.ts';
 import { GameBuilder } from './game-builder.tsx';
 import { PictureSourceProvider, uploadedPicture } from './game-picture.tsx';
 import { TableScroll } from './table-scroll.tsx';
-import { StandardsListSelect } from './standards-list-select.tsx';
+import { StandardsListSelect, type SchoolLists } from './standards-list-select.tsx';
 import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
 const initial: GameFormState = {};
@@ -330,7 +329,7 @@ export function GameDraftForm(props: {
   readonly mode?: string;
   readonly topic?: string;
   /** The school's main standards list. */
-  readonly standardsList: StandardsListId;
+  readonly standardsList: SchoolLists;
   /** Starting subject and grade, as a support plan's link gives them. */
   readonly subject?: string;
   readonly grade?: string;
@@ -407,7 +406,7 @@ function DraftForm(
       </div>
       <StandardsListSelect
         locale={props.locale}
-        schoolList={props.standardsList}
+        lists={props.standardsList}
         sent={sent}
         error={errors?.standardsList}
       />

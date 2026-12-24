@@ -20,7 +20,9 @@ export interface NavGroup {
 
 /** The longest link that the current page sits under is the current one. */
 function currentHref(pathname: string, hrefs: readonly string[]): string | null {
-  const matches = hrefs.filter((href) => pathname === href || pathname.startsWith(`${href}/`));
+  // The standards lists open from the school's curriculum.
+  const path = pathname.replace(/\/app\/standards(?=\/|$)/u, '/app/curriculum');
+  const matches = hrefs.filter((href) => path === href || path.startsWith(`${href}/`));
   return matches.sort((a, b) => b.length - a.length)[0] ?? null;
 }
 

@@ -491,6 +491,11 @@ import {
   GetSchoolOverview,
   GetSchoolLearning,
   ListCurriculumGuides,
+  GetSchoolStandards,
+  CheckSchoolStandards,
+  SaveSchoolStandards,
+  RemoveSchoolStandards,
+  GetStandardsBook,
   PostAnnouncement,
   DeleteAnnouncement,
   ListAnnouncements,
@@ -1036,6 +1041,11 @@ export interface AppContainer {
   readonly getSchoolLearning: GetSchoolLearning;
   readonly setSchoolFeatures: SetSchoolFeatures;
   readonly listCurriculumGuides: ListCurriculumGuides;
+  readonly getSchoolStandards: GetSchoolStandards;
+  readonly checkSchoolStandards: CheckSchoolStandards;
+  readonly saveSchoolStandards: SaveSchoolStandards;
+  readonly removeSchoolStandards: RemoveSchoolStandards;
+  readonly getStandardsBook: GetStandardsBook;
   readonly postAnnouncement: PostAnnouncement;
   readonly deleteAnnouncement: DeleteAnnouncement;
   readonly listAnnouncements: ListAnnouncements;
@@ -1862,6 +1872,11 @@ export function createAppContainer(
     getSchoolLearning: new GetSchoolLearning(deps),
     setSchoolFeatures: new SetSchoolFeatures(deps),
     listCurriculumGuides: new ListCurriculumGuides(deps),
+    getSchoolStandards: new GetSchoolStandards(deps),
+    checkSchoolStandards: new CheckSchoolStandards(deps),
+    saveSchoolStandards: new SaveSchoolStandards(deps),
+    removeSchoolStandards: new RemoveSchoolStandards(deps),
+    getStandardsBook: new GetStandardsBook(deps),
     postAnnouncement: new PostAnnouncement(deps),
     deleteAnnouncement: new DeleteAnnouncement(deps),
     listAnnouncements: new ListAnnouncements(deps),

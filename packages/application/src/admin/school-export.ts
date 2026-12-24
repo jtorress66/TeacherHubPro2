@@ -3,6 +3,7 @@ import {
   canExportSchoolData,
   ok,
   type AssistantSubject,
+  type StandardDomain,
   type Assignment,
   type AttendanceStatus,
   type AuditEventId,
@@ -35,6 +36,7 @@ import type {
   Clock,
   AnnouncementRepository,
   CurriculumGuideRepository,
+  SchoolStandardsRepository,
   SchoolEventRepository,
   LunchMenuRepository,
   SchoolDocumentRepository,
@@ -270,6 +272,15 @@ export interface SchoolExport {
     sourceName: string | null;
     text: string;
   }[];
+  /** The school's own list of standards. */
+  readonly standards: readonly {
+    list: string;
+    code: string;
+    description: string;
+    subject: AssistantSubject;
+    grades: readonly GradeLevel[];
+    category: StandardDomain | null;
+  }[];
 }
 
 type Tables = { -readonly [K in keyof SchoolExport]: SchoolExport[K][number][] };
@@ -285,6 +296,7 @@ export interface ExportSchoolDataDeps {
   readonly attendanceSessions: AttendanceSessionRepository;
   readonly submissions: SubmissionRepository;
   readonly curriculumGuides: CurriculumGuideRepository;
+  readonly schoolStandards: SchoolStandardsRepository;
   readonly announcements: AnnouncementRepository;
   readonly schoolEvents: SchoolEventRepository;
   readonly lunchMenus: LunchMenuRepository;
@@ -341,6 +353,7 @@ export class ExportSchoolData {
     )
       .filter((cls) => !cls.sample)
       .sort((a, b) => a.name.localeCompare(b.name));
+    const own = await this.deps.schoolStandards.find(actor.schoolId);
     const tables: Tables = {
       teachers: users.map((user) => ({ name: user.name, email: user.email, role: user.role })),
       classes: [],
@@ -363,6 +376,10 @@ export class ExportSchoolData {
       studyHelper: [],
       projects: [],
       contacts: [],
+      standards: (own?.standards ?? []).map((standard) => ({
+        list: own?.name ?? '',
+        ...standard,
+      })),
       curriculum: [...(await this.deps.curriculumGuides.listBySchool(actor.schoolId))]
         .sort(byCurriculumOrder)
         .map(({ subject, grade, title, sourceName, text }) => ({

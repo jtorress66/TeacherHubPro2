@@ -122,6 +122,7 @@ export const schoolTables = [
   'presentations',
   'rubrics',
   'curriculum_guides',
+  'school_standards',
   'announcements',
   'school_events',
   'lunch_days',

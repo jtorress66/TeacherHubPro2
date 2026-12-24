@@ -64,12 +64,15 @@ function records(text: string, delimiter: string): Record_[] {
   return result.filter((record) => record.fields.some((value) => value.trim() !== ''));
 }
 
-const detectDelimiter = (headerLine: string): string =>
-  (headerLine.match(/;/g) ?? []).length > (headerLine.match(/,/g) ?? []).length ? ';' : ',';
+/** Whichever the header has most: commas, semicolons, or the tabs of cells pasted from Excel. */
+const detectDelimiter = (headerLine: string): string => {
+  const count = (delimiter: string) => headerLine.split(delimiter).length;
+  return ['\t', ';'].reduce((best, next) => (count(next) > count(best) ? next : best), ',');
+};
 
 /**
- * Reads CSV text with a header row: comma or semicolon separated (Spanish Excel uses
- * semicolons), each column known by any of its header names. Only parsing happens here.
+ * Reads CSV text with a header row: comma, semicolon (Spanish Excel) or tab separated
+ * (cells pasted from a spreadsheet), each column known by any of its header names. Only parsing happens here.
  */
 export function readCsvTable<C extends string>(
   input: string,

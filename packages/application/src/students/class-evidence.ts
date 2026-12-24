@@ -18,8 +18,9 @@ import type {
   StudentRepository,
   SubmissionRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 
-export interface ClassEvidenceDeps {
+export interface ClassEvidenceDeps extends SchoolBookDeps {
   readonly students: StudentRepository;
   readonly assignments: AssignmentRepository;
   readonly grades: GradeRepository;
@@ -33,6 +34,7 @@ export interface ClassEvidenceDeps {
 
 /** A class's evidence, with the tested assignments whole (their questions' text included). */
 export interface ClassEvidence extends ClassSkillsInput {
+  readonly describe: NonNullable<ClassSkillsInput['describe']>;
   readonly assignments: readonly Assignment[];
 }
 
@@ -80,10 +82,11 @@ export async function loadClassEvidence(
   deps: ClassEvidenceDeps,
   cls: Class,
 ): Promise<ClassEvidence> {
-  const [roster, assignments, games] = await Promise.all([
+  const [roster, assignments, games, book] = await Promise.all([
     deps.students.listByClass(cls.schoolId, cls.id),
     deps.assignments.listByClass(cls.schoolId, cls.id),
     deps.games.listByClass(cls.schoolId, cls.id),
+    schoolBook(deps, cls.schoolId),
   ]);
   const tested = assignments.filter((a) => a.standards.length > 0);
   const [grades, submissions, practice] = await Promise.all([
@@ -110,5 +113,6 @@ export async function loadClassEvidence(
     grades,
     submissions: submissions.flat(),
     practice: practice.flat(),
+    describe: book.describe,
   };
 }

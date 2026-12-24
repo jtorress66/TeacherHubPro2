@@ -1,7 +1,6 @@
 import {
   checkFamilyCardText,
   classSkills,
-  describeStandard,
   editCardTranslations,
   editFamilyCard,
   err,
@@ -43,6 +42,7 @@ import type {
   StudentRepository,
   SubscriptionRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
@@ -149,11 +149,12 @@ export class FamilyCardHandler implements JobHandler {
   readonly kind = familyCardJobKind;
 
   constructor(
-    private readonly deps: CardDeps & {
-      readonly familyCardWriter: FamilyCardWriter;
-      readonly ids: IdGenerator;
-      readonly clock: Clock;
-    },
+    private readonly deps: CardDeps &
+      SchoolBookDeps & {
+        readonly familyCardWriter: FamilyCardWriter;
+        readonly ids: IdGenerator;
+        readonly clock: Clock;
+      },
   ) {}
 
   async handle(
@@ -162,7 +163,9 @@ export class FamilyCardHandler implements JobHandler {
     const payload = job.payload as DraftPayload;
     const cls = await this.deps.classes.findById(job.schoolId, payload.classId);
     if (cls === null) return err({ code: 'failed' });
-    const { code, description } = describeStandard(payload.standard);
+    const { code, description } = (await schoolBook(this.deps, job.schoolId)).describe(
+      payload.standard,
+    );
     const draft = await this.deps.familyCardWriter.write({
       standard: { code, description },
       subject: cls.subject,
@@ -215,7 +218,7 @@ export class GetFamilyCard {
     );
     return ok({
       cls: cls.value,
-      standard: describeStandard(input.standard),
+      standard: (await schoolBook(this.deps, input.actor.schoolId)).describe(input.standard),
       card,
       languages: await familyLanguagesOf(
         this.deps.students,

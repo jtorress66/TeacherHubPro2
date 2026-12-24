@@ -1,13 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import {
-  describeStandard,
-  isAdaptableGame,
-  standardsOf,
-  unexplainedItems,
-  type GameId,
-} from '@thp/domain';
+import { isAdaptableGame, standardsOf, unexplainedItems, type GameId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import {
   ExplainForm,
@@ -63,6 +57,7 @@ export default async function GamePage(props: Props) {
   const { user, school } = await requireUser(locale);
   const search = await props.searchParams;
   const app = getAppContainer();
+  const book = await app.getStandardsBook.execute({ actor: user });
   const details = await app.getGame.execute({ actor: user, gameId: gameId as GameId });
   if (!details.ok) notFound();
   const { game, modes } = details.value;
@@ -83,7 +78,7 @@ export default async function GamePage(props: Props) {
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   const otherGames = (await app.listGames.execute({ actor: user })).filter((g) => g.id !== game.id);
   const suggestions = await app.listPlannedStandards.execute({ actor: user });
-  const practised = standardsOf(game.content).map(describeStandard);
+  const practised = standardsOf(game.content).map(book.describe);
   const addProblem = addProblems.find((problem) => problem === search.addError) ?? null;
   const timeZone = await teacherTimeZone();
   const homework = await app.listGameHomework.execute({ actor: user, gameId: game.id });
@@ -352,7 +347,10 @@ export default async function GamePage(props: Props) {
         gameId={game.id}
         mode={game.mode}
         topic={game.title}
-        standardsList={school.standardsList}
+        standardsList={{
+          main: school.standardsList,
+          ownName: book.lists.own?.name ?? null,
+        }}
         learningSupports={school.preview}
       />
 

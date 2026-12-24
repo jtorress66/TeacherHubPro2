@@ -38,7 +38,7 @@ Rules:
 - Never invent standards codes, grades, test scores, statistics or facts about students.
 - Be specific and practical: ready to use in class. Use ___ for blanks students fill in.`;
 
-function standardsLines(request: ContentRequest): string {
+function standardsLines(request: Guided<ContentRequest>): string {
   const standards = codesFor(request);
   if (standards.length === 0) return 'Do not cite any standards codes.';
   return `${listName(request)} codes you may cite (at most 3 that fit the topic):\n${codeLines(standards)}`;
@@ -140,7 +140,7 @@ export class ContentWriter implements ContentWriterPort {
       prompt: text,
       stablePrefix,
       maxTokens,
-      review: (reply) => reviewContent(reply, request.standardsList),
+      review: (reply) => reviewContent(reply, request.standardsList, request.book),
       retry,
     });
   }
@@ -165,7 +165,7 @@ export class ContentWriter implements ContentWriterPort {
         stablePrefix,
         maxTokens,
         review: (reply) => {
-          const content = reviewContent(reply, request.standardsList);
+          const content = reviewContent(reply, request.standardsList, request.book);
           return content.ok ? readQuizPart(content.value, range, stems) : content;
         },
         retry,

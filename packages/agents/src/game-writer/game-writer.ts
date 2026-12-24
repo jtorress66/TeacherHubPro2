@@ -1,11 +1,11 @@
 import {
   err,
-  findInLists,
+  officialStandards,
   ok,
-  standardsLists,
   validateContent,
   type GameContent,
   type GameRequest,
+  type Guided,
   type Result,
 } from '@thp/domain';
 import type { DraftError, GameWriter as GameWriterPort, LlmClient, LlmResponse } from '@thp/ports';
@@ -30,12 +30,13 @@ Rules:
 - Never mention real people's private details or any student.`;
 
 /** The standard to align with, in its official words (only real codes reach here). */
-function standardLine(request: GameRequest): string[] {
-  const standard = request.standard === null ? null : findInLists(request.standard);
+function standardLine(request: Guided<GameRequest>): string[] {
+  const { standard: code, book = officialStandards } = request;
+  const standard = code === null ? null : book.find(code);
   return standard === null
     ? []
     : [
-        `Align every item with the ${standardsLists[standard.list].name} standard ${standard.code}: ${standard.description}`,
+        `Align every item with the ${book.lists[standard.list]?.name ?? ''} standard ${standard.code}: ${standard.description}`,
       ];
 }
 
@@ -43,7 +44,7 @@ function standardLine(request: GameRequest): string[] {
 const maxTags = 2;
 
 /** The codes the items may be tagged from; the same for every request for the subject and grade. */
-function standardsPrefix(request: GameRequest): string {
+function standardsPrefix(request: Guided<GameRequest>): string {
   const standards = codesFor(request);
   return standards.length === 0 || request.kind === 'steps'
     ? ''
@@ -52,7 +53,7 @@ function standardsPrefix(request: GameRequest): string {
 
 const tagLine = `Beside "items", add "standards": [the 1 or ${String(maxTags)} codes from the list above that most items practise, copied exactly; [] when none fits].`;
 
-function prompt(request: GameRequest): { prompt: string; stablePrefix?: string } {
+function prompt(request: Guided<GameRequest>): { prompt: string; stablePrefix?: string } {
   const format = gameFormats[request.kind];
   const stablePrefix = standardsPrefix(request);
   const lines = [
@@ -80,7 +81,10 @@ function tagged(content: GameContent, codes: readonly string[]): GameContent {
 }
 
 /** The game content, or what is wrong with it in plain words. */
-export function reviewGame(request: GameRequest, reply: LlmResponse): Result<GameContent, string> {
+export function reviewGame(
+  request: Guided<GameRequest>,
+  reply: LlmResponse,
+): Result<GameContent, string> {
   if (reply.stopReason === 'max_tokens') return err('The reply was cut off; keep items shorter.');
   const json = parseJsonObject(reply.text);
   if (json === null) return err('The reply was not one JSON object.');
@@ -104,7 +108,7 @@ export function reviewGame(request: GameRequest, reply: LlmResponse): Result<Gam
 export class GameWriter implements GameWriterPort {
   constructor(private readonly llm: LlmClient) {}
 
-  write(request: GameRequest): Promise<Result<GameContent, DraftError>> {
+  write(request: Guided<GameRequest>): Promise<Result<GameContent, DraftError>> {
     return draftWithReview(this.llm, {
       system: gameWriterSystemPrompt,
       ...prompt(request),

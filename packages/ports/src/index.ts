@@ -43,6 +43,7 @@ export type * from './files/pdf-text-extractor.ts';
 export type * from './files/document-text-extractor.ts';
 export type * from './files/picture-cleaner.ts';
 export type * from './curriculum/curriculum-guides.ts';
+export type * from './schools/school-standards.ts';
 export type * from './school-news/school-news.ts';
 export type * from './lunch/lunch-menu.ts';
 export type * from './school-documents/school-documents.ts';

@@ -1,5 +1,5 @@
 import type { ClassSkill } from '../standards/class-skills.ts';
-import type { StandardInfo } from '../standards/standard-info.ts';
+import type { StandardInfo } from '../standards/standards-list.ts';
 import type { ClassId } from '../shared/ids.ts';
 import type { GrowthFocus } from './growth-goal.ts';
 

@@ -1357,6 +1357,8 @@ export const zhAppA = {
     action_school_erased: '删除了一所学校及其所有数据',
     action_curriculum_uploaded: '添加了课程指南',
     action_curriculum_removed: '删除了课程指南',
+    action_standards_added: '添加了学校的标准列表',
+    action_standards_removed: '删除了学校的标准列表',
     action_school_student_flags_turned_on: '开启了学生提醒和分析',
     action_school_spoken_answers_turned_on: '开启了口头作答',
     action_school_spoken_answers_turned_off: '关闭了口头作答',
@@ -2275,6 +2277,8 @@ export const zhAppA = {
     domain_language: '语言',
     domain_other: '其他标准',
     prChoose: '选择代码',
+    ownChooseFor: '本校代码：{category}',
+    ownNone: '您的列表中没有该学科和年级的代码。',
     standardsList: '课程标准列表',
     standardsListHint:
       'AI 只使用此列表中的官方代码。如果列表中没有该科目的代码，则不使用任何代码。',

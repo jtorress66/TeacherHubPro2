@@ -5,6 +5,7 @@ import {
   isGradeLevel,
   standardDomains,
   type PlanWeekInput,
+  type AssistantSubject,
   type PrSubject,
   type StandardDomain,
   type StandardSubject,
@@ -23,7 +24,7 @@ import {
   chooseSubject,
   domainsOf,
   gradesOf,
-  standardsLists,
+  listsOf,
   subjectsOf,
   type StandardsSelection,
 } from './standards-selection.ts';
@@ -47,14 +48,22 @@ const gradeName = (t: ReturnType<typeof createTranslator>, choice: string) => {
   return choice === 'K' ? t('drafts.grade_K') : choice;
 };
 
+/** A subject as its list calls it. */
+function nameOfSubject(
+  t: ReturnType<typeof createTranslator>,
+  list: StandardsSelection['list'],
+  subject: string,
+): string {
+  if (list === 'pr') return t(`standards.pr_${subject as PrSubject}`);
+  if (list === 'cc') return t(`planner.ccSubject_${subject as StandardSubject}`);
+  return t(`assistant.subject_${subject as AssistantSubject}`);
+}
+
 /** The list, subject and grade the "Choose codes" buttons below show. */
 function ListChoice(props: PlanStandardsProps) {
   const t = createTranslator(props.locale);
   const { selection, options, prefix, onSelect } = props;
-  const subjectName = (subject: string) =>
-    selection.list === 'pr'
-      ? t(`standards.pr_${subject as PrSubject}`)
-      : t(`planner.ccSubject_${subject as StandardSubject}`);
+  const subjectName = (subject: string) => nameOfSubject(t, selection.list, subject);
   return (
     <div className="field-row">
       <div className="field">
@@ -63,13 +72,13 @@ function ListChoice(props: PlanStandardsProps) {
           id={`${prefix}-list`}
           value={selection.list}
           onChange={(event) => {
-            const list = standardsLists.find((l) => l === event.target.value) ?? 'none';
+            const list = listsOf(options).find((l) => l === event.target.value) ?? 'none';
             onSelect(chooseList(list, options));
           }}
         >
-          {standardsLists.map((list) => (
+          {listsOf(options).map((list) => (
             <option key={list} value={list}>
-              {t(`planner.list_${list}`)}
+              {list === 'own' ? options.ownName : t(`planner.list_${list}`)}
             </option>
           ))}
         </select>
@@ -143,14 +152,22 @@ function CategoryBoxes(props: PlanStandardsProps & { readonly onUsed: () => void
     new Set(standardDomains.filter((d) => (week.domainStandards?.[d] ?? []).length > 0)),
   );
   const domains = domainsOf(selection, props.options);
-  // Math, Science and Social Studies have no categories: their one box is named after them.
-  const only = domains?.length === 1 && selection.list === 'pr' ? selection.subject : null;
+  // Math, Science and Social Studies have no categories, and a school's own list need not name
+  // them: their box is named after the subject, and comes first.
+  const general =
+    (selection.list === 'pr' && domains?.length === 1) || selection.list === 'own'
+      ? selection.subject
+      : null;
   const chosen = chosenOf(selection);
-  return standardDomains.map((domain) => {
+  const ordered =
+    general === null
+      ? standardDomains
+      : (['other', ...standardDomains.filter((domain) => domain !== 'other')] as const);
+  return ordered.map((domain) => {
     const id = `${prefix}.domain.${domain}`;
     const label =
-      domain === 'other' && only !== null
-        ? t('planner.subjectStandards', { subject: t(`standards.pr_${only}`) })
+      domain === 'other' && general !== null
+        ? t('planner.subjectStandards', { subject: nameOfSubject(t, selection.list, general) })
         : t(`planner.domain_${domain}`);
     const error = errors?.[id];
     const initial = week.domainStandards?.[domain] ?? [];
@@ -176,7 +193,11 @@ function CategoryBoxes(props: PlanStandardsProps & { readonly onUsed: () => void
             selection={chosen}
             withCodes={props.withCodes}
             domain={domain}
-            categoryLabel={domain === 'other' && only !== null ? t(`standards.pr_${only}`) : label}
+            categoryLabel={
+              domain === 'other' && general !== null
+                ? nameOfSubject(t, selection.list, general)
+                : label
+            }
             inputId={id}
           />
         )}

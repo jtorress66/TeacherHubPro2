@@ -200,6 +200,8 @@ export * from './standards/puerto-rico.ts';
 export * from './shared/plain-text.ts';
 export * from './standards/standards-list.ts';
 export * from './standards/standards-focus.ts';
+export * from './standards/school-standards.ts';
+export * from './standards/standards-book.ts';
 export * from './standards/standard-info.ts';
 export * from './security/audit-event.ts';
 export * from './security/rate-rules.ts';

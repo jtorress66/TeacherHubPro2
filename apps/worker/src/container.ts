@@ -507,10 +507,12 @@ export function createJobRunner(
     new LessonPlanDraftHandler({
       drafter: new LessonPlanner(model),
       curriculumGuides: repos.curriculumGuides,
+      schoolStandards: repos.schoolStandards,
     }),
     new GenerationHandler({
       writer: new ContentWriter(model),
       curriculumGuides: repos.curriculumGuides,
+      schoolStandards: repos.schoolStandards,
       generations,
       ids,
       clock,
@@ -537,7 +539,10 @@ export function createJobRunner(
       studentProfiles: repos.studentProfiles,
       grader: new SubmissionGrader(model),
     }),
-    new GameDraftHandler({ gameWriter: new GameWriter(model) }),
+    new GameDraftHandler({
+      schoolStandards: repos.schoolStandards,
+      gameWriter: new GameWriter(model),
+    }),
     new GameExplanationsHandler({
       games: repos.games,
       explanationWriter: new ExplanationWriter(model),
@@ -547,6 +552,7 @@ export function createJobRunner(
       misconceptionWriter: new MisconceptionWriter(model),
     }),
     new StandardSuggestionsHandler({
+      schoolStandards: repos.schoolStandards,
       assignments,
       standardsSuggester: new StandardsSuggester(model),
     }),
@@ -595,6 +601,7 @@ export function createJobRunner(
         quizWriter: new QuizWriter(model),
         lessonPlans: repos.lessonPlans,
         curriculumGuides: repos.curriculumGuides,
+        schoolStandards: repos.schoolStandards,
       }),
     }),
     new AnnouncementEmailHandler({

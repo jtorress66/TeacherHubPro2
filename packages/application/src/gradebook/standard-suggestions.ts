@@ -1,6 +1,5 @@
 import {
   currentSuggestions,
-  describeStandard,
   ok,
   questionForStandards,
   tagQuestions,
@@ -24,6 +23,7 @@ import type {
   StandardsSuggester,
   SubscriptionRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
@@ -94,7 +94,7 @@ export class StandardSuggestionsHandler implements JobHandler {
   readonly kind = standardSuggestionsJobKind;
 
   constructor(
-    private readonly deps: {
+    private readonly deps: SchoolBookDeps & {
       readonly assignments: AssignmentRepository;
       readonly standardsSuggester: StandardsSuggester;
     },
@@ -106,11 +106,12 @@ export class StandardSuggestionsHandler implements JobHandler {
     if (assignment === null || assignment.standards.length === 0) {
       return { ok: false, error: { code: 'failed' } };
     }
+    const { describe } = await schoolBook(this.deps, job.schoolId);
     const suggestions = await this.deps.standardsSuggester.suggest({
       title: assignment.title,
       standards: assignment.standards.map((code) => ({
         code,
-        description: describeStandard(code).description,
+        description: describe(code).description,
       })),
       questions: assignment.questions.map(questionForStandards),
     });

@@ -4,7 +4,8 @@ import type { Question } from '../gradebook/question.ts';
 import type { PlannedWeek } from '../lesson-plans/plan-standards.ts';
 import type { AssignmentId, StudentId } from '../shared/ids.ts';
 import { compareDates, type LocalDate } from '../shared/local-date.ts';
-import { describeStandard, type StandardInfo } from './standard-info.ts';
+import { describeStandard } from './standard-info.ts';
+import type { StandardInfo } from './standards-list.ts';
 
 /** A class average at or above this is on track. */
 export const onTrackPercent = 80;
@@ -33,6 +34,8 @@ export interface CoverageAssignment {
 export type CoverageGrade = Pick<Grade, 'studentId' | 'assignmentId' | 'status' | 'score'>;
 
 export interface CoverageInput {
+  /** What a code says for the school; the official lists alone without it. */
+  readonly describe?: (code: string) => StandardInfo;
   readonly plannedWeeks: readonly PlannedWeek[];
   readonly assignments: readonly CoverageAssignment[];
   /** Teacher-confirmed grades only: AI drafts are never Grades. */
@@ -115,7 +118,7 @@ export function standardsCoverage(input: CoverageInput): StandardCoverage[] {
       .filter((week) => week.codes.includes(code))
       .map((week) => week.weekStart);
     return {
-      standard: describeStandard(code),
+      standard: (input.describe ?? describeStandard)(code),
       plannedWeeks: [...new Set(weeks)].sort(compareDates),
       assignments: testing.length,
       games,

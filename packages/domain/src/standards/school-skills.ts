@@ -2,7 +2,7 @@ import type { ClassId } from '../shared/ids.ts';
 import { compareDates, type LocalDate } from '../shared/local-date.ts';
 import type { ClassSkill, ClassSkillsInput } from './class-skills.ts';
 import type { FollowUpResults } from './follow-up.ts';
-import type { StandardInfo } from './standard-info.ts';
+import type { StandardInfo } from './standards-list.ts';
 import { studentSkills, type SkillLevel } from './student-skills.ts';
 import { supportOutcomes, type SupportOutcome, type SupportPlan } from './support-plan.ts';
 

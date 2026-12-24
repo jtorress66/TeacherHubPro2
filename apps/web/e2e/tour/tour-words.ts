@@ -9,6 +9,9 @@ export interface TourWords {
   readonly prepSentence: string;
   readonly guideTitle: string;
   readonly guideText: string;
+  /** The school's own standards list: its name, and what four standards say. */
+  readonly ownListName: string;
+  readonly ownStandards: readonly [string, string, string, string];
   readonly routines: string;
   /** A school announcement, and two days on the school calendar. */
   readonly newsTitle: string;
@@ -67,6 +70,13 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     guideTitle: 'Math 3 pacing guide',
     guideText:
       'Unit 1 (weeks 1–4): place value and rounding.\nUnit 2 (weeks 5–9): addition and subtraction within 1,000.\nUnit 3 (weeks 10–14): introduction to fractions.',
+    ownListName: 'Religion and Health, K to 8',
+    ownStandards: [
+      'Names the seven sacraments and explains what each one is for',
+      'Reads Bible stories and retells them in order, with their message',
+      'Gives examples of helping others at school',
+      'Shows how to wash hands and says why it matters',
+    ],
     routines: '8:00 morning meeting · 10:15 recess · 12:00 lunch',
     newsTitle: 'Field trip to the science museum',
     newsBody:
@@ -127,6 +137,13 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     guideTitle: 'Guía de secuencia de Matemáticas 3',
     guideText:
       'Unidad 1 (semanas 1–4): valor posicional y redondeo.\nUnidad 2 (semanas 5–9): suma y resta hasta 1,000.\nUnidad 3 (semanas 10–14): introducción a las fracciones.',
+    ownListName: 'Religión y Salud, K a 8',
+    ownStandards: [
+      'Nombra los siete sacramentos y explica para qué es cada uno',
+      'Lee relatos bíblicos y los cuenta en orden, con su mensaje',
+      'Da ejemplos de cómo ayudar al prójimo en la escuela',
+      'Muestra cómo lavarse las manos y dice por qué es importante',
+    ],
     routines: '8:00 reunión de la mañana · 10:15 recreo · 12:00 almuerzo',
     newsTitle: 'Excursión al museo de ciencias',
     newsBody:
@@ -193,6 +210,13 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     guideTitle: 'Progression de maths CE2',
     guideText:
       'Unité 1 (semaines 1–4) : valeur de position et arrondis.\nUnité 2 (semaines 5–9) : addition et soustraction jusqu’à 1 000.\nUnité 3 (semaines 10–14) : introduction aux fractions.',
+    ownListName: 'Religion et santé, K à 8',
+    ownStandards: [
+      'Nomme les sept sacrements et explique à quoi sert chacun',
+      'Lit des récits bibliques et les raconte dans l’ordre, avec leur message',
+      'Donne des exemples d’entraide à l’école',
+      'Montre comment se laver les mains et dit pourquoi c’est important',
+    ],
     routines: '8 h 00 accueil · 10 h 15 récréation · 12 h 00 déjeuner',
     newsTitle: 'Sortie au musée des sciences',
     newsBody:
@@ -259,6 +283,13 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     guideTitle: 'Guia de sequência de Matemática 3',
     guideText:
       'Unidade 1 (semanas 1–4): valor posicional e arredondamento.\nUnidade 2 (semanas 5–9): adição e subtração até 1.000.\nUnidade 3 (semanas 10–14): introdução às frações.',
+    ownListName: 'Religião e Saúde, K a 8',
+    ownStandards: [
+      'Nomeia os sete sacramentos e explica para que serve cada um',
+      'Lê histórias bíblicas e as reconta em ordem, com sua mensagem',
+      'Dá exemplos de como ajudar o próximo na escola',
+      'Mostra como lavar as mãos e diz por que é importante',
+    ],
     routines: '8h00 roda da manhã · 10h15 recreio · 12h00 almoço',
     newsTitle: 'Passeio ao museu de ciências',
     newsBody:
@@ -325,6 +356,13 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     guideTitle: 'Stoffverteilungsplan Mathe 3',
     guideText:
       'Einheit 1 (Wochen 1–4): Stellenwerte und Runden.\nEinheit 2 (Wochen 5–9): Addition und Subtraktion bis 1000.\nEinheit 3 (Wochen 10–14): Einführung in Brüche.',
+    ownListName: 'Religion und Gesundheit, K bis 8',
+    ownStandards: [
+      'Nennt die sieben Sakramente und erklärt, wozu jedes dient',
+      'Liest biblische Geschichten und erzählt sie der Reihe nach mit ihrer Botschaft',
+      'Nennt Beispiele, wie man anderen in der Schule hilft',
+      'Zeigt, wie man sich die Hände wäscht, und sagt, warum es wichtig ist',
+    ],
     routines: '8:00 Morgenkreis · 10:15 Pause · 12:00 Mittagessen',
     newsTitle: 'Ausflug ins Wissenschaftsmuseum',
     newsBody:
@@ -391,6 +429,13 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     guideTitle: 'Programmazione di matematica 3',
     guideText:
       'Unità 1 (settimane 1–4): valore posizionale e arrotondamento.\nUnità 2 (settimane 5–9): addizione e sottrazione entro 1000.\nUnità 3 (settimane 10–14): introduzione alle frazioni.',
+    ownListName: 'Religione e Salute, K a 8',
+    ownStandards: [
+      'Nomina i sette sacramenti e spiega a che cosa serve ciascuno',
+      'Legge racconti biblici e li racconta in ordine, con il loro messaggio',
+      'Fa esempi di come aiutare gli altri a scuola',
+      'Mostra come lavarsi le mani e dice perché è importante',
+    ],
     routines: '8:00 accoglienza · 10:15 ricreazione · 12:00 pranzo',
     newsTitle: 'Gita al museo della scienza',
     newsBody:
@@ -456,6 +501,13 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     guideTitle: '三年级数学进度表',
     guideText:
       '第 1 单元（第 1–4 周）：位值与四舍五入。\n第 2 单元（第 5–9 周）：1000 以内的加减法。\n第 3 单元（第 10–14 周）：分数初步。',
+    ownListName: '宗教与健康，K 至 8 年级',
+    ownStandards: [
+      '说出七件圣事，并解释每一件的意义',
+      '阅读圣经故事，按顺序复述并说明其寓意',
+      '举例说明在学校如何帮助他人',
+      '演示如何洗手，并说明为什么重要',
+    ],
     routines: '8:00 晨会 · 10:15 课间休息 · 12:00 午餐',
     newsTitle: '参观科学博物馆',
     newsBody: '四年级的班级将在下周五参观科学博物馆。请为孩子准备午餐，并交回签好字的家长同意书。',

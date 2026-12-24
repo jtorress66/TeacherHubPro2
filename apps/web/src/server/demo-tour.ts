@@ -30,7 +30,7 @@ const chapters = [
   },
   {
     id: 'planning',
-    steps: ['planner', 'schoolStandards', 'planPrint', 'curriculum', 'templates'],
+    steps: ['planner', 'schoolStandards', 'ownStandards', 'planPrint', 'curriculum', 'templates'],
     hero: 'planner',
   },
   {

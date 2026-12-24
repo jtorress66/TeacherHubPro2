@@ -1,4 +1,11 @@
-import type { GradeLevel, PrChoice, PrSubject, StandardDomain, StandardSubject } from '@thp/domain';
+import type {
+  AssistantSubject,
+  GradeLevel,
+  PrChoice,
+  PrSubject,
+  StandardDomain,
+  StandardSubject,
+} from '@thp/domain';
 import type { StandardsOptions } from '../server/plan-standards-options.ts';
 
 /**
@@ -7,6 +14,11 @@ import type { StandardsOptions } from '../server/plan-standards-options.ts';
  */
 export type StandardsSelection =
   | { readonly list: 'none' }
+  | {
+      readonly list: 'own';
+      readonly subject: AssistantSubject | null;
+      readonly grade: GradeLevel | null;
+    }
   | { readonly list: 'pr'; readonly subject: PrSubject | null; readonly grade: PrChoice | null }
   | {
       readonly list: 'cc';
@@ -16,12 +28,15 @@ export type StandardsSelection =
 
 /** A list with its subject and grade known, so its codes can load. */
 export type ChosenList =
+  | { readonly list: 'own'; readonly subject: AssistantSubject; readonly grade: GradeLevel }
   | { readonly list: 'pr'; readonly subject: PrSubject; readonly grade: PrChoice }
   | { readonly list: 'cc'; readonly subject: StandardSubject; readonly grade: GradeLevel };
 
 export type StandardsList = StandardsSelection['list'];
 
-export const standardsLists: readonly StandardsList[] = ['none', 'pr', 'cc'];
+/** The lists to choose from; the school's own comes first, once it has one. */
+export const listsOf = (options: StandardsOptions): readonly StandardsList[] =>
+  options.ownName === null ? ['pr', 'cc', 'none'] : ['own', 'pr', 'cc', 'none'];
 
 export const noList: StandardsSelection = { list: 'none' };
 
@@ -46,9 +61,11 @@ export function gradesOf(
   options: StandardsOptions,
 ): readonly string[] {
   if (selection.list === 'none') return [];
-  const grades: Readonly<Record<string, readonly string[]>> = options[selection.list];
+  const grades: Readonly<Record<string, readonly string[] | undefined>> = options[selection.list];
   if (selection.subject !== null) return grades[selection.subject] ?? [];
-  return [...new Set(Object.values(grades).flat())].filter((grade) => !isLevel(grade));
+  return [...new Set(Object.values(grades).flatMap((own) => own ?? []))].filter(
+    (grade) => !isLevel(grade),
+  );
 }
 
 /** The plan categories the chosen subject has codes in; null until a subject is chosen. */
@@ -56,6 +73,9 @@ export function domainsOf(
   selection: StandardsSelection,
   options: StandardsOptions,
 ): readonly StandardDomain[] | null {
+  if (selection.list === 'own' && selection.subject !== null) {
+    return options.domains.own[selection.subject] ?? null;
+  }
   if (selection.list === 'pr' && selection.subject !== null) {
     return options.domains.pr[selection.subject];
   }
@@ -87,6 +107,8 @@ export function chooseSubject(
   subject: string,
   options: StandardsOptions,
 ): StandardsSelection {
+  if (selection.list === 'own' && isKey(options.own, subject))
+    return { ...selection, subject, grade: gradeIn(options.own[subject] ?? [], selection.grade) };
   if (selection.list === 'pr' && isKey(options.pr, subject))
     return { ...selection, subject, grade: gradeIn(options.pr[subject], selection.grade) };
   if (selection.list === 'cc' && isKey(options.cc, subject))
@@ -115,7 +137,10 @@ export const withClassGrade = (
     ? selection
     : chooseGrade(selection, classGrade, options);
 
-function isKey<K extends string>(record: Readonly<Record<K, unknown>>, key: string): key is K {
+function isKey<K extends string>(
+  record: Readonly<Partial<Record<K, unknown>>>,
+  key: string,
+): key is K {
   return Object.hasOwn(record, key);
 }
 

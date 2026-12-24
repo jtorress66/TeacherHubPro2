@@ -167,6 +167,24 @@ export function schoolExportFiles(data: SchoolExport, t: Translate, timeZone: st
         row.text,
       ]),
     ]),
+    file(t('ownStandards.exportFile'), [
+      [
+        t('ownStandards.name'),
+        t('ownStandards.col_code'),
+        t('ownStandards.col_description'),
+        t('ownStandards.col_subject'),
+        t('ownStandards.col_grade'),
+        t('ownStandards.col_category'),
+      ],
+      ...data.standards.map((row) => [
+        row.list,
+        row.code,
+        row.description,
+        t(`assistant.subject_${row.subject}`),
+        row.grades.join(', '),
+        row.category === null ? '' : t(`planner.domain_${row.category}`),
+      ]),
+    ]),
     file(t('schoolNews.file_announcements'), [
       [
         t('schoolNews.col_posted'),

@@ -17,6 +17,7 @@ export default async function DraftPlanPage(props: LocaleParams) {
   const t = createTranslator(locale);
   const { user, school } = await requireUser(locale);
   const app = getAppContainer();
+  const book = await app.getStandardsBook.execute({ actor: user });
   const classes = await app.listClasses.execute({ actor: user });
   const { guides } = await app.listCurriculumGuides.execute({ actor: user });
 
@@ -33,7 +34,10 @@ export default async function DraftPlanPage(props: LocaleParams) {
         classes={classes.map((c) => ({ id: c.id, name: c.name }))}
         nextMonday={nextMonday(app.today(await teacherTimeZone()))}
         curriculum={curriculumChoices(guides)}
-        standardsList={school.standardsList}
+        standardsList={{
+          main: school.standardsList,
+          ownName: book.lists.own?.name ?? null,
+        }}
         learningSupports={school.preview}
       />
     </section>

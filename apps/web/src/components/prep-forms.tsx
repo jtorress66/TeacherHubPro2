@@ -11,7 +11,6 @@ import {
   type Language,
   type ParentEmail,
   type PrepItem,
-  type StandardsListId,
 } from '@thp/domain';
 import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
 import {
@@ -23,7 +22,7 @@ import {
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { Hidden, Select, TextArea, type Option } from './form-fields.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
-import { StandardsListSelect } from './standards-list-select.tsx';
+import { StandardsListSelect, type SchoolLists } from './standards-list-select.tsx';
 import { ContentLanguage } from './content-language.tsx';
 import { Markdown } from './markdown.tsx';
 import { PrepTranslations } from './prep-translations.tsx';
@@ -51,7 +50,7 @@ export function NewPrepForm(props: {
   readonly weekStart: string;
   readonly curriculum: readonly CurriculumChoice[];
   /** The school's main standards list. */
-  readonly standardsList: StandardsListId;
+  readonly standardsList: SchoolLists;
 }) {
   const [state, action] = useActionState(startPrepAction, initial);
   const sent = prefill(state.values);
@@ -174,7 +173,7 @@ function NewPrepFields(
       </div>
       <StandardsListSelect
         locale={locale}
-        schoolList={props.standardsList}
+        lists={props.standardsList}
         sent={sent}
         error={errors?.standardsList}
       />

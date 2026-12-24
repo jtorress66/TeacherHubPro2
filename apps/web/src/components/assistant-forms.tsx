@@ -10,7 +10,6 @@ import {
   questionCountRange,
   questionPartSize,
   slideCountRange,
-  type StandardsListId,
   type SubPacket,
 } from '@thp/domain';
 import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
@@ -28,7 +27,7 @@ import { CurriculumSwitch } from './curriculum-forms.tsx';
 import { ScheduleFields } from './schedule-fields.tsx';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
 import { prefill, type Prefill, type SubmittedValues } from '../server/form-values.ts';
-import { StandardsListSelect } from './standards-list-select.tsx';
+import { StandardsListSelect, type SchoolLists } from './standards-list-select.tsx';
 import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
 const initial: AssistantFormState = {};
@@ -86,7 +85,7 @@ export function ContentForm({
   readonly locale: Locale;
   readonly curriculum: readonly CurriculumChoice[];
   /** The school's main standards list. */
-  readonly standardsList: StandardsListId;
+  readonly standardsList: SchoolLists;
   /** TeacherHubPro 2.0 preview: the learning-support switches. */
   readonly learningSupports?: boolean;
   /** Starting values from a link, such as a reteach link from standards coverage. */
@@ -174,7 +173,7 @@ export function ContentForm({
       />
       <StandardsListSelect
         locale={locale}
-        schoolList={standardsList}
+        lists={standardsList}
         sent={sent}
         error={errors?.standardsList}
       />

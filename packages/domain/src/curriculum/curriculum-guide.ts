@@ -1,3 +1,4 @@
+import type { StandardsBook } from '../standards/standards-list.ts';
 import { assistantSubjects, type AssistantSubject } from '../assistant/content-request.ts';
 import type { Id, JobId, SchoolId, UserId } from '../shared/ids.ts';
 import { ok, type Result } from '../shared/result.ts';
@@ -194,7 +195,11 @@ export interface CurriculumExcerpt {
 }
 
 /** A request for the AI, with the school's guide to follow when the teacher asked for it. */
-export type Guided<T> = T & { readonly curriculum?: CurriculumExcerpt | null };
+export type Guided<T> = T & {
+  readonly curriculum?: CurriculumExcerpt | null;
+  /** The standards the school works with, its own list included; the official ones without it. */
+  readonly book?: StandardsBook;
+};
 
 /** The guide as the AI reads it; null when there is no guide or it is not ready. */
 export function curriculumExcerptOf(guide: CurriculumGuide | null): CurriculumExcerpt | null {

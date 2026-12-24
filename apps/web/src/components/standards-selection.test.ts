@@ -8,6 +8,7 @@ import {
   chosenOf,
   domainsOf,
   gradesOf,
+  listsOf,
   noList,
   subjectsOf,
   withClassGrade,
@@ -28,7 +29,10 @@ const options: StandardsOptions = {
     science: ['6', '7'],
     social_studies: ['6', '7'],
   },
+  ownName: 'Religion K-8',
+  own: { religion: ['3', '4'], health: ['K'] },
   domains: {
+    own: { religion: ['other'], health: ['other'] },
     pr: {
       english: language,
       spanish: language,
@@ -110,6 +114,29 @@ describe('the plan editor’s standards list choice', () => {
     expect(gradesOf(empty, options)).toEqual(['K', '1', '7', '10', '5', '6']);
     expect(gradesOf({ list: 'pr', subject: 'math', grade: null }, options)).toEqual(['K', '5']);
     expect(gradesOf(noList, options)).toEqual([]);
+  });
+
+  it('offers the school’s own list first, only when it has one', () => {
+    expect(listsOf(options)).toEqual(['own', 'pr', 'cc', 'none']);
+    expect(listsOf({ ...options, ownName: null })).toEqual(['pr', 'cc', 'none']);
+  });
+
+  it('works with the school’s own list as with the others', () => {
+    const empty = chooseList('own', options);
+    expect(empty).toEqual({ list: 'own', subject: null, grade: null });
+    expect(subjectsOf(empty, options)).toEqual(['religion', 'health']);
+    expect(gradesOf(empty, options)).toEqual(['3', '4', 'K']);
+    const religion = chooseSubject(chooseGrade(empty, '4', options), 'religion', options);
+    expect(religion).toEqual({ list: 'own', subject: 'religion', grade: '4' });
+    expect(domainsOf(religion, options)).toEqual(['other']);
+    expect(chooseSubject(religion, 'health', options)).toEqual({
+      list: 'own',
+      subject: 'health',
+      grade: null,
+    });
+    expect(chooseSubject(religion, 'math', options)).toBe(religion);
+    const about = { ...options, places: { own: { subject: 'religion', grade: '3' } } };
+    expect(chosenOf(chooseList('own', about))).toMatchObject({ subject: 'religion', grade: '3' });
   });
 
   it('knows which plan categories a subject uses', () => {

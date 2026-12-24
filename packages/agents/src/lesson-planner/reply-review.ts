@@ -4,6 +4,7 @@ import {
   err,
   ok,
   type DraftRequest,
+  type Guided,
   type LessonPlanDraft,
   type LessonPlanId,
   type Result,
@@ -21,7 +22,7 @@ import type { PlanFormat } from './plan-formats.ts';
  */
 export function reviewReply(
   format: PlanFormat,
-  request: DraftRequest,
+  request: Guided<DraftRequest>,
   reply: LlmResponse,
 ): Result<LessonPlanDraft, string> {
   if (reply.stopReason === 'max_tokens') {
@@ -35,7 +36,7 @@ export function reviewReply(
     id: 'draft' as LessonPlanId,
     schoolId: 'draft' as SchoolId,
     teacherId: 'draft' as UserId,
-    ...draftedPlan(draft, request.start),
+    ...draftedPlan(draft, request.start, request.book === undefined ? {} : { book: request.book }),
   });
   return plan.ok ? ok(draft) : err(ruleBroken(plan.error));
 }

@@ -6,7 +6,7 @@ import { missingClientModules } from './client-modules.ts';
 // second incomplete build stops the deploy, which leaves the running version up.
 
 const folder = '.next';
-const { pages, references, missing } = missingClientModules(folder);
+const { pages, references, unread, missing } = missingClientModules(folder);
 
 // Next.js changing how it writes a build must not turn this check off without a word.
 if (pages === 0 || references === 0) {
@@ -20,5 +20,11 @@ if (pages === 0 || references === 0) {
 } else {
   process.stdout.write(
     `Build check: all ${String(references)} client components of ${String(pages)} pages are there.\n`,
+  );
+}
+
+if (unread > 0) {
+  process.stderr.write(
+    `Build check: ${String(unread)} client components could not be read, so they were not checked.\n`,
   );
 }
