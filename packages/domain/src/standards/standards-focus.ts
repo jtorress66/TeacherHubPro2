@@ -2,8 +2,9 @@ import type { AssistantSubject } from '../assistant/content-request.ts';
 import type { GradeLevel } from './common-core.ts';
 import {
   standardsListIds,
-  standardsLists,
+  officialStandards,
   type ListPlace,
+  type StandardsBook,
   type StandardsListId,
 } from './standards-list.ts';
 
@@ -20,16 +21,19 @@ export interface StandardsFocus {
 type Places = Partial<Record<StandardsListId, ListPlace>>;
 
 /** The subject and grade a teacher asked the AI for, in every list that has codes for them. */
-export function focusOnRequest(request: {
-  readonly standardsList: StandardsListId;
-  readonly subject: AssistantSubject | null;
-  readonly grade: GradeLevel;
-}): StandardsFocus {
+export function focusOnRequest(
+  request: {
+    readonly standardsList: StandardsListId;
+    readonly subject: AssistantSubject | null;
+    readonly grade: GradeLevel;
+  },
+  book: StandardsBook = officialStandards,
+): StandardsFocus {
   const { standardsList: list, subject, grade } = request;
   const places: Places = {};
   if (subject !== null) {
     for (const id of standardsListIds) {
-      const place = standardsLists[id].placeFor(subject, grade);
+      const place = book.lists[id]?.placeFor(subject, grade) ?? null;
       if (place !== null) places[id] = place;
     }
   }
@@ -49,12 +53,18 @@ function sharedPlace(all: readonly ListPlace[], classGrade: string | null): List
 }
 
 /** The subject and grade of the official codes a plan already holds; its list has the most. */
-export function focusOnCodes(codes: readonly string[], classGrade: string | null): StandardsFocus {
+export function focusOnCodes(
+  codes: readonly string[],
+  classGrade: string | null,
+  book: StandardsBook = officialStandards,
+): StandardsFocus {
   const places: Places = {};
   let list: StandardsListId | null = null;
   let most = 0;
   for (const id of standardsListIds) {
-    const own = codes.map((code) => standardsLists[id].placesOf(code)).filter((p) => p.length > 0);
+    const own = codes
+      .map((code) => book.lists[id]?.placesOf(code) ?? [])
+      .filter((p) => p.length > 0);
     const place = sharedPlace(own.flat(), classGrade);
     if (place === null) continue;
     places[id] = place;

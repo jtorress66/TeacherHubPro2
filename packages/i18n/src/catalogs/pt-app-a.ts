@@ -1400,6 +1400,8 @@ export const ptAppA = {
     action_school_erased: 'Excluiu uma escola e todos os seus dados',
     action_curriculum_uploaded: 'Adicionou um guia curricular',
     action_curriculum_removed: 'Removeu um guia curricular',
+    action_standards_added: 'Adicionou a lista de padrões da escola',
+    action_standards_removed: 'Removeu a lista de padrões da escola',
     action_school_student_flags_turned_on: 'Ligou os alertas e análises dos alunos',
     action_school_spoken_answers_turned_on: 'Ligou as respostas faladas',
     action_school_spoken_answers_turned_off: 'Desligou as respostas faladas',
@@ -2357,6 +2359,8 @@ export const ptAppA = {
     domain_language: 'Língua',
     domain_other: 'Outros padrões',
     prChoose: 'Escolher códigos',
+    ownChooseFor: 'Nossos códigos: {category}',
+    ownNone: 'Sua lista não tem códigos para esta disciplina e ano.',
     standardsList: 'Lista de padrões',
     standardsListHint:
       'A IA usa apenas códigos oficiais desta lista. Se a lista não tiver códigos para a disciplina, não usa nenhum.',

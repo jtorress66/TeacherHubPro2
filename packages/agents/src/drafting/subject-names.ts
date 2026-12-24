@@ -12,5 +12,7 @@ export const subjectNames: Readonly<Record<AssistantSubject, string>> = {
   music: 'Music',
   physical_education: 'Physical Education',
   technology: 'Technology',
+  religion: 'Religion',
+  health: 'Health',
   other: 'General',
 };

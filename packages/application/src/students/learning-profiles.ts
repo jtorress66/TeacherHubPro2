@@ -112,6 +112,7 @@ export class GetLearningProfile {
       grades: mine(evidence.grades),
       submissions: mine(evidence.submissions),
       practice: mine(evidence.practice),
+      describe: evidence.describe,
     };
     const skills = studentSkills(work);
     return ok({

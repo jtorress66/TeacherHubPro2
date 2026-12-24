@@ -782,6 +782,10 @@ details[open] > summary {
   margin: 0;
 }
 
+.field-row > .button {
+  align-self: end;
+}
+
 .standards-list dt {
   margin-top: 0.75rem;
 }
@@ -1714,6 +1718,48 @@ tr[aria-current='true'] {
 }
 
 /* Puerto Rico code picker */
+/* A school's own standards: the list as text, and its rows with what to fix first. */
+.own-standards .field textarea {
+  width: 100%;
+  tab-size: 14;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.own-standards h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.own-preview td,
+.own-preview th {
+  vertical-align: top;
+}
+
+.own-preview td:nth-child(2),
+.own-preview td:nth-child(4) {
+  min-width: 13rem;
+}
+
+.own-preview tr[data-problem] > * {
+  background: var(--danger-soft);
+}
+
+.row-good {
+  color: var(--success);
+  white-space: nowrap;
+}
+
+.row-fix {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.plan-extra > form {
+  margin-top: 1rem;
+}
+
 /* The plan editor: boxes grow with what is in them, so nothing the AI wrote is cut off. */
 .plan-editor textarea {
   field-sizing: content;

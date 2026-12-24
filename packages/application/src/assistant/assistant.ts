@@ -24,6 +24,7 @@ import type {
   SchoolRepository,
   SampleSchoolRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import type { UseCaseError } from '../errors.ts';
 import { curriculumFor } from '../curriculum/curriculum-for.ts';
@@ -77,7 +78,7 @@ export class GenerationHandler implements JobHandler {
   readonly kind = generationJobKind;
 
   constructor(
-    private readonly deps: {
+    private readonly deps: SchoolBookDeps & {
       readonly writer: ContentWriter;
       readonly curriculumGuides: CurriculumGuideRepository;
       readonly generations: AiGenerationRepository;
@@ -94,8 +95,10 @@ export class GenerationHandler implements JobHandler {
       ...request.value,
       schoolId: job.schoolId,
     });
-    const content = await this.deps.writer.write({ ...request.value, curriculum }, (progress) =>
-      this.deps.jobs.reportProgress(job.id, progress),
+    const book = await schoolBook(this.deps, job.schoolId);
+    const content = await this.deps.writer.write(
+      { ...request.value, curriculum, book },
+      (progress) => this.deps.jobs.reportProgress(job.id, progress),
     );
     if (!content.ok) return content;
     const generation = createGeneration({

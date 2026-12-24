@@ -175,6 +175,11 @@ export const demoDe: DemoMessages = {
         text: 'Wählen Sie die Standardliste Ihrer Schule: Common Core oder Puerto Rico. Die KI entwirft Pläne, Materialien und Spiele nur mit offiziellen Codes aus dieser Liste.',
         alt: 'Das KI-Formular für Unterrichtspläne mit der Standardliste von Puerto Rico.',
       },
+      ownStandards: {
+        title: 'Eigene Standards Ihrer Schule verwenden',
+        text: 'Fügen Sie die Liste Ihrer Schule aus Excel ein, etwa ein Religionsprogramm oder die Standards Ihres Bezirks. Jede Zeile wird vor dem Speichern geprüft, und die Liste bleibt nur für Ihre Schule sichtbar.',
+        alt: 'Die eigene Standardliste einer Schule, jede Zeile geprüft und bereit zum Speichern.',
+      },
       planPrint: {
         title: 'Im Format Ihrer Schule drucken',
         text: 'Drucken Sie Pläne im klassischen Format mit dem Briefkopf Ihrer Schule oder in einem schlichten einseitigen Format.',

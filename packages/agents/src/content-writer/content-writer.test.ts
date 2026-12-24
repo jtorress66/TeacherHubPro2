@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { maxGenerationLength, type ContentRequestInput } from '@thp/domain';
+import {
+  createSchoolStandards,
+  maxGenerationLength,
+  standardsBook,
+  type ContentRequestInput,
+  type SchoolId,
+  type UserId,
+} from '@thp/domain';
 import { FakeLlmClient, aContentRequest } from '@thp/testing';
 import { ContentWriter } from './content-writer.ts';
 import { reviewContent } from './content-review.ts';
@@ -48,6 +55,36 @@ describe('ContentWriter', () => {
     expect(prompt).toContain('4.N.1.1: ');
     expect(prompt).not.toContain('CCSS.');
     expect(content).toEqual({ ok: true, value: '# Fracciones\n\nEstándar: 4.N.1.1 y ' });
+  });
+
+  it('offers a school’s own codes by its list’s name, and removes invented ones like them', async () => {
+    const list = createSchoolStandards({
+      schoolId: 'school-1' as SchoolId,
+      name: 'Religión Riverside',
+      rows: [
+        {
+          line: 2,
+          code: 'REL.4.1',
+          description: 'Reconoce los sacramentos',
+          subject: 'religion',
+          grade: '4',
+          category: '',
+        },
+      ],
+      allowed: true,
+      by: 'u-1' as UserId,
+      now: new Date('2026-12-26T12:00:00Z'),
+    });
+    if (!list.ok) throw new Error('invalid list');
+    const llm = new FakeLlmClient().replyWith('# Hoja\n\nEstándar: REL.4.1 y REL.4.99');
+    const content = await new ContentWriter(llm).write({
+      ...request({ subject: 'religion', language: 'es', standardsList: 'own' }),
+      book: standardsBook(list.value),
+    });
+    const prompt = llm.requests[0]?.messages[0]?.content ?? '';
+    expect(prompt).toContain('Religión Riverside codes you may cite');
+    expect(prompt).toContain('REL.4.1: Reconoce los sacramentos');
+    expect(content).toEqual({ ok: true, value: '# Hoja\n\nEstándar: REL.4.1 y ' });
   });
 
   it('asks for the worksheet’s name and date line in the worksheet’s own language', async () => {

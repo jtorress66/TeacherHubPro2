@@ -1,4 +1,4 @@
-import { err, ok, type GameContent, type GameRequest, type Result } from '@thp/domain';
+import { err, ok, type GameContent, type GameRequest, type Guided, type Result } from '@thp/domain';
 import type {
   DraftError,
   ExplanationRequest,
@@ -10,11 +10,11 @@ import { sampleGameContent } from '../game-content.ts';
 
 /** Writes the sample content for the asked kind (or fails), and records each request. */
 export class FakeGameWriter implements GameWriter {
-  readonly requests: GameRequest[] = [];
+  readonly requests: Guided<GameRequest>[] = [];
 
   constructor(private readonly failure: DraftError['code'] | null = null) {}
 
-  write(request: GameRequest): Promise<Result<GameContent, DraftError>> {
+  write(request: Guided<GameRequest>): Promise<Result<GameContent, DraftError>> {
     this.requests.push(request);
     if (this.failure !== null) return Promise.resolve(err({ code: this.failure }));
     return Promise.resolve(ok(sampleGameContent[request.kind]));

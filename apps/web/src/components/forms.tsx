@@ -246,6 +246,8 @@ export interface SchoolFields {
   readonly email: string | null;
   readonly planFormat: string;
   readonly standardsList: string;
+  /** The school's own list, once added. */
+  readonly ownListName: string | null;
 }
 
 export function SchoolForm({
@@ -310,10 +312,15 @@ export function SchoolForm({
         name="standardsList"
         label={t('settings.standardsList')}
         hint={t('settings.standardsListHint')}
-        options={standardsListOptions(locale)}
+        options={standardsListOptions(locale, school.ownListName)}
         defaultValue={sent.text('standardsList', school.standardsList)}
         error={state.errors?.standardsList}
       />
+      <p className="small">
+        <a href={`/${locale}/app/standards/own`}>
+          {t(school.ownListName === null ? 'ownStandards.add' : 'ownStandards.allLists')}
+        </a>
+      </p>
       <Saved state={state} label={t('settings.saved')} />
       <Submit label={t('settings.save')} />
     </form>

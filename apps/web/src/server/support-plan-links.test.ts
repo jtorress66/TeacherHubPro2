@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { maxInstructionsLength } from '@thp/domain';
+import { describeStandard, maxInstructionsLength } from '@thp/domain';
 import { aSupportPlan } from '@thp/testing';
 import { assistantStart } from './reteach-prefill.ts';
-import { gameStart, materialHref } from './support-plan-links.ts';
+import { gameStart, materialHref as hrefFor } from './support-plan-links.ts';
 
 const plan = aSupportPlan();
 const cls = { subject: 'Matemáticas', grade: '4' };
+const materialHref = (
+  locale: Parameters<typeof hrefFor>[0],
+  of: Parameters<typeof hrefFor>[1],
+  forClass: Parameters<typeof hrefFor>[2],
+  material: Parameters<typeof hrefFor>[3],
+) => hrefFor(locale, of, forClass, material, describeStandard(of.standard));
 const query = (href: string) => Object.fromEntries(new URL(href, 'https://x.test').searchParams);
 
 describe('materialHref', () => {

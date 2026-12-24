@@ -63,6 +63,7 @@ import {
   usedTicketRepositoryContract,
   referralRepositoryContract,
   curriculumGuideRepositoryContract,
+  schoolStandardsRepositoryContract,
   announcementRepositoryContract,
   schoolEventRepositoryContract,
   lunchMenuRepositoryContract,
@@ -174,6 +175,10 @@ withParents(parentsFor.teacher, () => {
   curriculumGuideRepositoryContract(
     'PostgresCurriculumGuideRepository',
     () => repos.curriculumGuides,
+  );
+  schoolStandardsRepositoryContract(
+    'PostgresSchoolStandardsRepository',
+    () => repos.schoolStandards,
   );
 });
 

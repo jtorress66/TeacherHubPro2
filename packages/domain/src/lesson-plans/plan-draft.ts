@@ -17,6 +17,7 @@ import {
   defaultStandardsList,
   isStandardsListId,
   placeCodes,
+  type StandardsBook,
   type StandardsListId,
 } from '../standards/standards-list.ts';
 import type { LessonPlanKind, PlanBodyInput } from './lesson-plan.ts';
@@ -29,8 +30,17 @@ export const minDraftMinutes = 15;
 export const maxDraftMinutes = 240;
 export const maxInstructionsLength = 1000;
 
-/** The subjects a weekly plan can be drafted for: the standards subjects, and Spanish. */
-export const planSubjects = [...standardSubjects, 'spanish'] as const;
+/** The subjects a weekly plan can be drafted for. */
+export const planSubjects = [
+  ...standardSubjects,
+  'spanish',
+  'religion',
+  'health',
+  'art',
+  'music',
+  'physical_education',
+  'technology',
+] as const;
 export type PlanSubject = (typeof planSubjects)[number];
 
 export const isPlanSubject = (value: string): value is PlanSubject =>
@@ -163,6 +173,8 @@ export interface AskedPlan {
   readonly topic?: string;
   readonly grade?: GradeLevel;
   readonly teacherName?: string;
+  /** The school's standards, to put its own codes in their categories. */
+  readonly book?: StandardsBook;
 }
 
 const plain = (text: string | null | undefined): string | null =>
@@ -195,7 +207,7 @@ const fromDraft: {
           weekStart: start,
           objective: plainText(draft.objective),
           skills: draft.skills.map(plainText),
-          ...placeCodes(draft.standards),
+          ...placeCodes(draft.standards, asked.book),
           expectations: plain(draft.expectations),
           days: draft.days.map(plainDay),
         },

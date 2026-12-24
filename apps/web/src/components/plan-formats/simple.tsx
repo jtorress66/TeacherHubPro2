@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import {
   addDays,
-  describeStandard,
   findStandard,
   plainText,
   planWeekdays,
@@ -28,9 +27,17 @@ function Facts({ items }: { readonly items: readonly [string, string | null | un
   );
 }
 
+type Describe = PlanPrintProps['describe'];
+
 /** What each official code says; the teacher's own codes print as typed. */
-function CodeNotes({ codes }: { readonly codes: readonly string[] }) {
-  const official = codes.map(describeStandard).filter(({ description }) => description !== null);
+function CodeNotes({
+  codes,
+  describe,
+}: {
+  readonly codes: readonly string[];
+  readonly describe: Describe;
+}) {
+  const official = codes.map(describe).filter(({ description }) => description !== null);
   return official.length === 0 ? null : (
     <ul>
       {official.map(({ code, description }) => (
@@ -46,8 +53,10 @@ function WeekView({
   locale,
   week,
   number,
+  describe,
 }: {
   readonly locale: Locale;
+  readonly describe: Describe;
   readonly week: PlanWeek;
   readonly number: number;
 }) {
@@ -116,7 +125,7 @@ function WeekView({
             {typed.map(([domain, codes]) => (
               <li key={domain}>
                 <strong>{t(`planner.domain_${domain as 'reading'}`)}:</strong> {codes.join(', ')}
-                <CodeNotes codes={codes} />
+                <CodeNotes codes={codes} describe={describe} />
               </li>
             ))}
           </ul>
@@ -154,7 +163,15 @@ function WeekView({
   );
 }
 
-function WeeklyView({ locale, body }: { readonly locale: Locale; readonly body: WeeklyBody }) {
+function WeeklyView({
+  locale,
+  body,
+  describe,
+}: {
+  readonly locale: Locale;
+  readonly body: WeeklyBody;
+  readonly describe: Describe;
+}) {
   const t = createTranslator(locale);
   return (
     <>
@@ -171,7 +188,13 @@ function WeeklyView({ locale, body }: { readonly locale: Locale; readonly body: 
         ]}
       />
       {body.weeks.map((week, index) => (
-        <WeekView key={week.weekStart} locale={locale} week={week} number={index + 1} />
+        <WeekView
+          key={week.weekStart}
+          locale={locale}
+          week={week}
+          number={index + 1}
+          describe={describe}
+        />
       ))}
     </>
   );
@@ -215,7 +238,7 @@ function ConversationalView({
 }
 
 /** A plain printout of any plan: headings, lists and one table per week. */
-export function SimplePlan({ locale, plan, school, cls }: PlanPrintProps) {
+export function SimplePlan({ locale, plan, school, cls, describe }: PlanPrintProps) {
   const t = createTranslator(locale);
   return (
     <article className="stack print-plan" data-testid="print-plan">
@@ -228,7 +251,7 @@ export function SimplePlan({ locale, plan, school, cls }: PlanPrintProps) {
         </p>
       </header>
       {plan.body.kind === 'weekly' ? (
-        <WeeklyView locale={locale} body={plan.body} />
+        <WeeklyView locale={locale} body={plan.body} describe={describe} />
       ) : (
         <ConversationalView locale={locale} body={plan.body} />
       )}

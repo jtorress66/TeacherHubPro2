@@ -1,7 +1,8 @@
+import { officialStandards } from '@thp/domain';
 import { describe, expect, it } from 'vitest';
 import { describedCodes } from './describe-standards-api.ts';
 
-const ask = (codes: string) => describedCodes(new URLSearchParams({ codes }));
+const ask = (codes: string) => describedCodes(new URLSearchParams({ codes }), officialStandards);
 
 describe('describedCodes', () => {
   it('describes the official codes and leaves out the teacher’s own', () => {
@@ -11,7 +12,7 @@ describe('describedCodes', () => {
   });
 
   it('refuses no codes, an over-long code and too many codes', () => {
-    expect(describedCodes(new URLSearchParams())).toEqual({ status: 400 });
+    expect(describedCodes(new URLSearchParams(), officialStandards)).toEqual({ status: 400 });
     expect(ask('')).toEqual({ status: 400 });
     expect(ask('x'.repeat(41))).toEqual({ status: 400 });
     expect(ask(Array.from({ length: 201 }, () => 'A.1').join(','))).toEqual({ status: 400 });

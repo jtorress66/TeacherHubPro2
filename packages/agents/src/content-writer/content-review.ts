@@ -4,6 +4,7 @@ import {
   ok,
   removeUnknownCodes,
   type Result,
+  type StandardsBook,
   type StandardsListId,
 } from '@thp/domain';
 import type { LlmResponse } from '@thp/ports';
@@ -14,6 +15,7 @@ const fence = /^```[a-z]*\s*\n([\s\S]*?)\n```\s*$/i;
 export function reviewContent(
   reply: LlmResponse,
   standardsList?: StandardsListId,
+  book?: StandardsBook,
 ): Result<string, string> {
   if (reply.stopReason === 'max_tokens') {
     return err('The reply was cut off before the end; keep it shorter.');
@@ -25,5 +27,5 @@ export function reviewContent(
   if (text.length > maxGenerationLength) {
     return err(`The reply is too long; keep it under ${String(maxGenerationLength)} characters.`);
   }
-  return ok(removeUnknownCodes(text, standardsList));
+  return ok(removeUnknownCodes(text, standardsList, book));
 }

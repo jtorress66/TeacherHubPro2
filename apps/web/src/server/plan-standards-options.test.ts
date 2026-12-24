@@ -1,9 +1,20 @@
-import type { PlanBodyInput } from '@thp/domain';
+import {
+  createSchoolStandards,
+  officialStandards,
+  standardsBook,
+  type PlanBodyInput,
+  type SchoolId,
+  type UserId,
+} from '@thp/domain';
 import { describe, expect, it } from 'vitest';
 import { describeCodes, standardsOptionsFor } from './plan-standards-options.ts';
 
 const blank: PlanBodyInput = { kind: 'weekly', weeks: [{ weekStart: '2026-12-28' }] };
-const school = (schoolList: 'common_core' | 'puerto_rico', body: PlanBodyInput = blank) => ({
+const school = (
+  schoolList: 'common_core' | 'puerto_rico' | 'own',
+  body: PlanBodyInput = blank,
+) => ({
+  book: officialStandards,
   classes: [],
   schoolList,
   body,
@@ -112,9 +123,64 @@ describe('standardsOptionsFor', () => {
   });
 });
 
+describe('standardsOptionsFor, for a school with its own list', () => {
+  const row = {
+    line: 2,
+    code: 'REL.3.1',
+    description: 'Sacraments',
+    subject: 'religion',
+    grade: '3-5',
+    category: '',
+  };
+  const list = createSchoolStandards({
+    schoolId: 'school-1' as SchoolId,
+    name: 'Religion K-8',
+    rows: [
+      row,
+      { ...row, line: 3, code: 'REL.6.1', grade: '6', category: 'reading' },
+      { ...row, line: 4, code: 'ENG.3.1', subject: 'english_language', grade: '3' },
+    ],
+    allowed: true,
+    by: 'u-1' as UserId,
+    now: new Date('2026-12-26T12:00:00Z'),
+  });
+  if (!list.ok) throw new Error('invalid list');
+  const book = standardsBook(list.value);
+
+  it('offers its subjects, grades and categories, and opens on it', () => {
+    const options = standardsOptionsFor({ ...school('own'), book });
+    expect(options).toMatchObject({ start: 'own', ownName: 'Religion K-8' });
+    // English is one subject, whichever name the list used.
+    expect(options.own).toEqual({ ela: ['3'], religion: ['3', '4', '5', '6'] });
+    expect(options.domains.own.religion).toEqual(['reading', 'other']);
+  });
+
+  it('opens a plan on what its own codes are about, with what they say', () => {
+    const options = standardsOptionsFor({
+      ...school('common_core', {
+        kind: 'weekly',
+        grade: '4',
+        weeks: [{ weekStart: '2026-12-28', domainStandards: { other: ['REL.3.1'] } }],
+      }),
+      book,
+    });
+    expect(options.start).toBe('own');
+    expect(options.places.own).toEqual({ subject: 'religion', grade: '4' });
+    expect(options.described).toEqual({ 'REL.3.1': 'Sacraments' });
+  });
+
+  it('starts on Common Core when the school no longer has its list', () => {
+    const options = standardsOptionsFor(school('own'));
+    expect(options).toMatchObject({ start: 'cc', ownName: null, own: {} });
+  });
+});
+
 describe('describeCodes', () => {
   it('describes official codes from any list, and leaves the teacher’s own out', () => {
-    const described = describeCodes(['CCSS.Math.Content.4.NF.A.1', '3.AO.PC.6', 'ESCUELA.7']);
+    const described = describeCodes(
+      ['CCSS.Math.Content.4.NF.A.1', '3.AO.PC.6', 'ESCUELA.7'],
+      officialStandards,
+    );
     expect(Object.keys(described)).toEqual(['CCSS.Math.Content.4.NF.A.1', '3.AO.PC.6']);
   });
 });

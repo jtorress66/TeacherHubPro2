@@ -23,6 +23,7 @@ export default async function GamesPage(props: Props) {
   const t = createTranslator(locale);
   const { user, school } = await requireUser(locale);
   const app = getAppContainer();
+  const book = await app.getStandardsBook.execute({ actor: user });
   const games = await app.listGames.execute({ actor: user });
   const classes = await app.listClasses.execute({ actor: user });
   const suggestions = await app.listPlannedStandards.execute({ actor: user });
@@ -66,7 +67,10 @@ export default async function GamesPage(props: Props) {
       <GameDraftForm
         locale={locale}
         {...start}
-        standardsList={school.standardsList}
+        standardsList={{
+          main: school.standardsList,
+          ownName: book.lists.own?.name ?? null,
+        }}
         learningSupports={school.preview}
       />
     </section>

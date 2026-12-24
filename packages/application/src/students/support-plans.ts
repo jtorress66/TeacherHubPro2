@@ -6,7 +6,6 @@ import {
   setStudentProfile,
   emptyStudentProfile,
   createSupportPlan,
-  describeStandard,
   groupScoreRange,
   isSupportLevel,
   localDateIn,
@@ -191,7 +190,7 @@ export class SupportPlanHandler implements JobHandler {
     const evidence = await loadClassEvidence(this.deps, cls);
     const members = membersOf(evidence, payload.standard, payload.level);
     if (members.length === 0) return { ok: false, error: { code: 'failed' } };
-    const { code, description } = describeStandard(payload.standard);
+    const { code, description } = evidence.describe(payload.standard);
     const profiles = [...(await profilesOf(this.deps, cls, members)).values()];
     const areas = new Set(profiles.flatMap((profile) => materialAreasOf(profile.supports)));
     const draft = await this.deps.supportPlanWriter.write({
@@ -265,7 +264,7 @@ export class GetSupportPlanDraft {
     const draft = { ...result.draft, supports: result.draft.supports ?? [] };
     return ok({
       cls: cls.value,
-      standard: describeStandard(result.standard),
+      standard: evidence.describe(result.standard),
       level: result.level,
       students: result.students,
       draft,

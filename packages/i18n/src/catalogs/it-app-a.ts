@@ -1408,6 +1408,8 @@ export const itAppA = {
     action_school_erased: 'Ha eliminato una scuola e tutti i suoi dati',
     action_curriculum_uploaded: 'Ha aggiunto una guida al curricolo',
     action_curriculum_removed: 'Ha rimosso una guida al curricolo',
+    action_standards_added: 'Ha aggiunto l’elenco di standard della scuola',
+    action_standards_removed: 'Ha rimosso l’elenco di standard della scuola',
     action_school_student_flags_turned_on: 'Ha acceso avvisi e analisi sugli studenti',
     action_school_spoken_answers_turned_on: 'Ha acceso le risposte a voce',
     action_school_spoken_answers_turned_off: 'Ha spento le risposte a voce',
@@ -2372,6 +2374,8 @@ export const itAppA = {
     domain_language: 'Lingua',
     domain_other: 'Altri standard',
     prChoose: 'Scegli i codici',
+    ownChooseFor: 'I nostri codici: {category}',
+    ownNone: 'Il Suo elenco non ha codici per questa materia e classe.',
     standardsList: 'Elenco di standard',
     standardsListHint:
       'L’IA usa solo i codici ufficiali di questo elenco. Se l’elenco non ne ha per la materia, non ne usa nessuno.',

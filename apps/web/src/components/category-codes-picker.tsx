@@ -16,6 +16,7 @@ interface ListedCode {
 
 /** Each list's codes come from its own route; the title names the list. */
 const lists = {
+  own: { route: '/api/standards/own', title: 'planner.ownChooseFor', empty: 'planner.ownNone' },
   pr: { route: '/api/standards/pr', title: 'planner.prChooseFor', empty: 'planner.prNone' },
   cc: { route: '/api/standards/cc', title: 'planner.ccChooseCategory', empty: 'planner.ccNone' },
 } as const satisfies Record<ChosenList['list'], { route: string; title: string; empty: string }>;

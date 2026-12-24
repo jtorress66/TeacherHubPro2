@@ -151,6 +151,8 @@ export function Select(props: {
     <div className="field">
       <label htmlFor={props.id}>{props.label}</label>
       <select
+        // A sent form goes back to its first values; a new saved value has to become the first.
+        key={value === undefined ? (props.defaultValue ?? '') : undefined}
         id={props.id}
         name={props.name}
         {...(value === undefined ? { defaultValue: props.defaultValue ?? '' } : { value })}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { describeStandard, type JobId } from '@thp/domain';
+import type { JobId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { JobProgress } from '../../../../../../../../../components/job-progress.tsx';
 import { getAppContainer } from '../../../../../../../../../container.ts';
@@ -67,7 +67,8 @@ export default async function StandardSuggestionsPage(props: Props) {
   if (!found.ok || found.value.assignment.id !== assignmentId) notFound();
   const { assignment, suggestions } = found.value;
   const suggested = new Map(suggestions.map((s) => [s.questionId, new Set(s.codes)]));
-  const standards = assignment.standards.map(describeStandard);
+  const book = await app.getStandardsBook.execute({ actor: user });
+  const standards = assignment.standards.map(book.describe);
 
   return (
     <section className="stack">

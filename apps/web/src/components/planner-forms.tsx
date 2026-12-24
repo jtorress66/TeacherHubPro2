@@ -20,7 +20,6 @@ import {
   type PlanDayInput,
   type PlanWeekInput,
   type PrChoice,
-  type StandardsListId,
 } from '@thp/domain';
 import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
 import {
@@ -50,7 +49,7 @@ import {
   type Errors,
   type Option,
 } from './form-fields.tsx';
-import { StandardsListSelect } from './standards-list-select.tsx';
+import { StandardsListSelect, type SchoolLists } from './standards-list-select.tsx';
 import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
 const initial: PlannerFormState = {};
@@ -649,7 +648,7 @@ export function DraftForm(props: {
   readonly nextMonday: string;
   readonly curriculum: readonly CurriculumChoice[];
   /** The school's main standards list. */
-  readonly standardsList: StandardsListId;
+  readonly standardsList: SchoolLists;
   /** TeacherHubPro 2.0 preview: the learning-support switches. */
   readonly learningSupports?: boolean;
 }) {
@@ -772,7 +771,7 @@ export function DraftForm(props: {
         />
         <StandardsListSelect
           locale={props.locale}
-          schoolList={props.standardsList}
+          lists={props.standardsList}
           sent={sent}
           error={errors?.standardsList}
         />

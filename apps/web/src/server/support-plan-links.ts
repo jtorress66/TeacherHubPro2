@@ -1,11 +1,11 @@
 import {
   assistantSubjects,
-  describeStandard,
   gradeLevels,
   maxInstructionsLength,
   maxShortTextLength,
   type AssistantSubject,
   type GradeLevel,
+  type StandardInfo,
   type SupportMaterial,
   type SupportPlan,
 } from '@thp/domain';
@@ -21,8 +21,7 @@ const cut = (text: string, length: number): string =>
   text.length <= length ? text : `${text.slice(0, length - 1).trimEnd()}…`;
 
 /** The standard as a topic: its code and description, within a short text's length. */
-function topicOf(code: string): string {
-  const { description } = describeStandard(code);
+function topicOf({ code, description }: StandardInfo): string {
   return cut(description === null ? code : `${code}: ${description}`, maxShortTextLength);
 }
 
@@ -46,9 +45,10 @@ export function materialHref(
   plan: SupportPlan,
   cls: ClassInfo,
   material: SupportMaterial,
+  standard: StandardInfo,
 ): string {
   const t = createTranslator(locale);
-  const topic = topicOf(plan.standard);
+  const topic = topicOf(standard);
   if (material === 'game') {
     const search = new URLSearchParams({ topic, ...classValues(cls) });
     return `/${locale}/app/games?${search.toString()}#ai-game`;

@@ -1,5 +1,6 @@
 import type { AssignmentId, StudentId } from '../shared/ids.ts';
-import { describeStandard, type StandardInfo } from './standard-info.ts';
+import { describeStandard } from './standard-info.ts';
+import type { StandardInfo } from './standards-list.ts';
 import {
   skillLevels,
   studentSkills,
@@ -12,6 +13,8 @@ import {
 
 /** A class's work, each piece tied to a roster student by ID. */
 export interface ClassSkillsInput {
+  /** What a code says for the school; the official lists alone without it. */
+  readonly describe?: (code: string) => StandardInfo;
   readonly assignments: readonly SkillAssignment[];
   /** The current roster, with the names the teacher sees; nobody else's work counts. */
   readonly students: readonly { readonly id: StudentId; readonly name: string }[];
@@ -68,6 +71,7 @@ export function classSkills(input: ClassSkillsInput): ClassSkill[] {
       grades: mine(input.grades),
       submissions: mine(input.submissions),
       practice: mine(input.practice),
+      ...(input.describe === undefined ? {} : { describe: input.describe }),
     });
     for (const skill of skills) {
       const code = skill.standard.code;
@@ -99,7 +103,7 @@ export function classSkills(input: ClassSkillsInput): ClassSkill[] {
     return {
       index,
       skill: {
-        standard: describeStandard(code),
+        standard: (input.describe ?? describeStandard)(code),
         counts,
         groups: byLevel,
         questions: total?.questions ?? 0,

@@ -40,6 +40,8 @@ export const auditActions = [
   'school_erased',
   'curriculum_uploaded',
   'curriculum_removed',
+  'standards_added',
+  'standards_removed',
   'consent_rules_changed',
   'school_preview_turned_on',
   'school_preview_turned_off',

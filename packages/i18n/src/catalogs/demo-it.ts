@@ -174,6 +174,11 @@ export const demoIt: DemoMessages = {
         text: 'Scelga l’elenco di standard della Sua scuola: Common Core o Porto Rico. L’IA prepara piani, materiali e giochi solo con i codici ufficiali di quell’elenco.',
         alt: 'Il modulo dei piani con l’IA e l’elenco di standard di Porto Rico selezionato.',
       },
+      ownStandards: {
+        title: 'Usi gli standard della Sua scuola',
+        text: 'Incolli l’elenco della Sua scuola da Excel, come un programma di religione o gli standard del Suo distretto. Ogni riga viene controllata prima di salvare, e l’elenco resta privato della Sua scuola.',
+        alt: 'L’elenco di standard di una scuola, con ogni riga controllata e pronta da salvare.',
+      },
       planPrint: {
         title: 'Stampi nel formato della Sua scuola',
         text: 'Stampi i piani nel formato classico con l’intestazione della Sua scuola, oppure in un semplice formato di una pagina.',

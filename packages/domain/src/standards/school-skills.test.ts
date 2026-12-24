@@ -40,7 +40,10 @@ function classOf(
   tests: readonly SkillAssignment[],
   scores: readonly (readonly number[])[],
 ): ClassSkillsInput {
-  const students = scores.map((_, i) => ({ id: `s${String(i)}` as StudentId, name: `S ${String(i)}` }));
+  const students = scores.map((_, i) => ({
+    id: `s${String(i)}` as StudentId,
+    name: `S ${String(i)}`,
+  }));
   return {
     assignments: tests,
     students,

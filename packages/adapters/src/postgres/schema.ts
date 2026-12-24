@@ -456,6 +456,14 @@ export interface ReferralsTable {
   decided_at: Date | null;
 }
 
+export interface SchoolStandardsTable {
+  school_id: string;
+  name: string;
+  standards: Json;
+  confirmed_by: string;
+  confirmed_at: Date;
+}
+
 export interface CurriculumGuidesTable {
   id: string;
   school_id: string;
@@ -1485,6 +1493,7 @@ export interface Database {
   referral_codes: ReferralCodesTable;
   referrals: ReferralsTable;
   curriculum_guides: CurriculumGuidesTable;
+  school_standards: SchoolStandardsTable;
   audit_events: AuditEventsTable;
   rubrics: RubricsTable;
   chat_sessions: ChatSessionsTable;

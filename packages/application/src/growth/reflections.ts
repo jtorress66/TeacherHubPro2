@@ -1,6 +1,5 @@
 import {
   coachingFailed,
-  describeStandard,
   err,
   jobTimeoutMs,
   newReflection,
@@ -33,6 +32,7 @@ import type {
   ReflectionRepository,
   StudentRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { checkAiAccess } from '../accounts/ai-access.ts';
 import type { UseCaseError } from '../errors.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
@@ -145,13 +145,14 @@ export class ReflectionCoachHandler implements JobHandler {
   readonly kind = coachJobKind;
 
   constructor(
-    private readonly deps: ReflectionDeps & {
-      readonly reflectionCoach: ReflectionCoach;
-      readonly growthGoals: GrowthGoalRepository;
-      readonly lessonPlans: LessonPlanRepository;
-      readonly classes: ClassRepository;
-      readonly students: StudentRepository;
-    },
+    private readonly deps: ReflectionDeps &
+      SchoolBookDeps & {
+        readonly reflectionCoach: ReflectionCoach;
+        readonly growthGoals: GrowthGoalRepository;
+        readonly lessonPlans: LessonPlanRepository;
+        readonly classes: ClassRepository;
+        readonly students: StudentRepository;
+      },
   ) {}
 
   private async lesson(reflection: Reflection): Promise<CoachRequest['lesson']> {
@@ -162,11 +163,12 @@ export class ReflectionCoachHandler implements JobHandler {
       plan.classId === null
         ? null
         : await this.deps.classes.findById(reflection.schoolId, plan.classId);
+    const { describe } = await schoolBook(this.deps, reflection.schoolId);
     return {
       subject: cls?.subject ?? null,
       grade: cls?.grade ?? null,
       standards: planStandardCodes(plan.body).map((code) => {
-        const { description } = describeStandard(code);
+        const { description } = describe(code);
         return { code, description };
       }),
     };

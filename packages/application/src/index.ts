@@ -986,3 +986,13 @@ export {
   DeleteObservation,
   type ObservationLog,
 } from './students/observations.ts';
+export {
+  CheckSchoolStandards,
+  GetSchoolStandards,
+  RemoveSchoolStandards,
+  SaveSchoolStandards,
+  type SchoolStandardsView,
+  type StandardsPreview,
+} from './standards/school-standards.ts';
+export type { StandardsCsvError, StandardWords } from './standards/standards-csv.ts';
+export { GetStandardsBook, schoolBook, type SchoolBookDeps } from './standards/school-book.ts';

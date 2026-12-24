@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import {
   gradeLevels,
   isGradeLevel,
@@ -13,6 +13,8 @@ import {
   type StandardSubject,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { StandardsTabs } from '../../../../components/standards-tabs.tsx';
+import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 
@@ -157,34 +159,27 @@ function PuertoRico({
   );
 }
 
-/** Official standards codes to look up: Common Core, or the Puerto Rico Department of Education's; the school's main list first. */
+/** Standards codes to look up: the official lists, and a way to the school's own. */
 export default async function StandardsPage(props: Props) {
   const locale = await localeFrom(props);
-  const t = createTranslator(locale);
-  const { school } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const search = await props.searchParams;
+  // A school that works with its own list starts there.
+  if (search.set === undefined && school.standardsList === 'own') {
+    redirect(`/${locale}/app/standards/own`);
+  }
+  const { list, canManage } = await getAppContainer().getSchoolStandards.execute({ actor: user });
   const puertoRico =
     search.set === undefined ? school.standardsList === 'puerto_rico' : search.set === 'pr';
-  const base = `/${locale}/app/standards`;
 
   return (
     <section className="stack">
-      <nav className="actions" aria-label={t('standards.sets')}>
-        <Link
-          href={`${base}?set=cc`}
-          className={puertoRico ? 'button secondary' : 'button'}
-          aria-current={puertoRico ? undefined : 'page'}
-        >
-          {t('standards.set_common_core')}
-        </Link>
-        <Link
-          href={`${base}?set=pr`}
-          className={puertoRico ? 'button' : 'button secondary'}
-          aria-current={puertoRico ? 'page' : undefined}
-        >
-          {t('standards.set_puerto_rico')}
-        </Link>
-      </nav>
+      <StandardsTabs
+        locale={locale}
+        current={puertoRico ? 'puerto_rico' : 'common_core'}
+        ownName={list?.name ?? null}
+        canManage={canManage}
+      />
       {puertoRico ? (
         <PuertoRico locale={locale} search={search} />
       ) : (

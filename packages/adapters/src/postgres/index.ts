@@ -10,6 +10,7 @@ import type {
   UsedTicketRepository,
   ReferralRepository,
   CurriculumGuideRepository,
+  SchoolStandardsRepository,
   AnnouncementRepository,
   SchoolEventRepository,
   LunchMenuRepository,
@@ -129,6 +130,7 @@ import {
 } from './repositories/postgres-hardening.ts';
 import { PostgresReferralRepository } from './repositories/postgres-referrals.ts';
 import { PostgresCurriculumGuideRepository } from './repositories/postgres-curriculum-guides.ts';
+import { PostgresSchoolStandardsRepository } from './repositories/postgres-school-standards.ts';
 import {
   PostgresAnnouncementRepository,
   PostgresSchoolEventRepository,
@@ -300,6 +302,7 @@ export interface PostgresRepositories {
   readonly usedTickets: UsedTicketRepository;
   readonly referrals: ReferralRepository;
   readonly curriculumGuides: CurriculumGuideRepository;
+  readonly schoolStandards: SchoolStandardsRepository;
   readonly announcements: AnnouncementRepository;
   readonly schoolEvents: SchoolEventRepository;
   readonly lunchMenus: LunchMenuRepository;
@@ -423,6 +426,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     usedTickets: new PostgresUsedTicketRepository(db),
     referrals: new PostgresReferralRepository(db),
     curriculumGuides: new PostgresCurriculumGuideRepository(db),
+    schoolStandards: new PostgresSchoolStandardsRepository(db),
     announcements: new PostgresAnnouncementRepository(db),
     schoolEvents: new PostgresSchoolEventRepository(db),
     lunchMenus: new PostgresLunchMenuRepository(db),

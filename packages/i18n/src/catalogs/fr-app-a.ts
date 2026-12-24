@@ -1412,6 +1412,8 @@ export const frAppA = {
     action_school_erased: 'A supprimé une école et toutes ses données',
     action_curriculum_uploaded: 'A ajouté un guide de programme',
     action_curriculum_removed: 'A retiré un guide de programme',
+    action_standards_added: 'A ajouté la liste de standards de l’école',
+    action_standards_removed: 'A retiré la liste de standards de l’école',
     action_school_student_flags_turned_on: 'A activé les alertes et analyses sur les élèves',
     action_school_spoken_answers_turned_on: 'A activé les réponses orales',
     action_school_spoken_answers_turned_off: 'A désactivé les réponses orales',
@@ -2379,6 +2381,8 @@ export const frAppA = {
     domain_language: 'Langue',
     domain_other: 'Autres standards',
     prChoose: 'Choisir des codes',
+    ownChooseFor: 'Nos codes : {category}',
+    ownNone: 'Votre liste n’a pas de codes pour cette matière et ce niveau.',
     standardsList: 'Liste de standards',
     standardsListHint:
       'L’IA utilise uniquement les codes officiels de cette liste. Si la liste n’en contient pas pour la matière, elle n’en utilise aucun.',

@@ -26,6 +26,7 @@ export default async function SettingsPage(
   const { user, school, access } = await requireUser(locale, { needsAccess: false });
   const open = access.hasAccess;
   const app = getAppContainer();
+  const book = await app.getStandardsBook.execute({ actor: user });
   const canExport = await app.exportSchoolData.isOpenTo(user);
   const canDelete = await app.requestSchoolDeletion.isOpenTo(user);
   const deletion = canDelete ? await app.getSchoolDeletion.execute({ actor: user }) : null;
@@ -65,6 +66,7 @@ export default async function SettingsPage(
                   email: school.email,
                   planFormat: school.planFormat,
                   standardsList: school.standardsList,
+                  ownListName: book.lists.own?.name ?? null,
                 }}
               />
             </section>

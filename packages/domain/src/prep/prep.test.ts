@@ -154,7 +154,7 @@ describe('createPrepRequest', () => {
     expect(code({ days: 6 })).toEqual(days);
     expect(code({ prompt: ' ' })).toEqual({ field: 'prompt', code: 'required' });
     expect(code({ prompt: 'x'.repeat(501) })).toEqual({ field: 'prompt', code: 'too_long' });
-    expect(code({ subject: 'art' })).toEqual({ field: 'subject', code: 'not_allowed' });
+    expect(code({ subject: 'cooking' })).toEqual({ field: 'subject', code: 'not_allowed' });
     expect(code({ grade: '13' })).toEqual({ field: 'grade', code: 'not_allowed' });
     expect(code({ standardsList: 'mars' })).toEqual({
       field: 'standardsList',

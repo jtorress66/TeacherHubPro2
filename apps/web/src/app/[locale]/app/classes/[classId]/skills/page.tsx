@@ -272,6 +272,7 @@ export default async function ClassSkillsPage(props: Props) {
                       view={view}
                       cls={cls}
                       timeZone={timeZone}
+                      standard={skill.standard}
                     />
                   ))}
               </section>

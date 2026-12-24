@@ -43,6 +43,7 @@ export class GetStudentSkills {
         grades: mine(evidence.grades),
         submissions: mine(evidence.submissions),
         practice: mine(evidence.practice),
+        describe: evidence.describe,
       }),
     );
   }

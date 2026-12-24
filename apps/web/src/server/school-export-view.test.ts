@@ -72,6 +72,16 @@ const data: SchoolExport = {
       late: false,
     },
   ],
+  standards: [
+    {
+      list: 'Religion K-8',
+      code: 'REL.3.1',
+      description: 'Names the sacraments',
+      subject: 'religion',
+      grades: ['3', '4'],
+      category: 'reading',
+    },
+  ],
   curriculum: [
     {
       subject: 'science',
@@ -282,6 +292,7 @@ describe('schoolExportFiles', () => {
       'attendance.csv',
       'student-answers.csv',
       'curriculum.csv',
+      'standards.csv',
       'announcements.csv',
       'school-calendar.csv',
       'lunch-menu.csv',
@@ -367,6 +378,7 @@ describe('schoolExportFiles', () => {
     expect(lines(file('assignments.csv'))[1]).toBe('Ciencias 5,Quiz 1,Quizzes,10,2026-09-10');
     expect(lines(file('grades.csv'))[1]).toBe("Ciencias 5,Ben Acosta,Quiz 1,Graded,9.5,'=nice");
     expect(lines(file('attendance.csv'))[1]).toBe('Ciencias 5,Ben Acosta,2026-09-01,Tardy,5,');
+    expect(lines(file('standards.csv'))[1]).toContain('REL.3.1');
     expect(lines(file('curriculum.csv'))).toEqual([
       'Subject,Grade level,Title,File,Text',
       'Science,Kindergarten,Science K,Guide.docx,Unit 1: Weather',

@@ -174,6 +174,11 @@ export const demoPt: DemoMessages = {
         text: 'Escolha a lista de padrões da sua escola: Common Core ou Porto Rico. A IA prepara planos, materiais e jogos apenas com códigos oficiais dessa lista.',
         alt: 'O formulário de planos com IA e a lista de padrões de Porto Rico escolhida.',
       },
+      ownStandards: {
+        title: 'Use os padrões da sua própria escola',
+        text: 'Cole a lista da sua escola a partir do Excel, como um programa de religião ou os padrões do seu distrito. Cada linha é conferida antes de salvar, e a lista é privada da sua escola.',
+        alt: 'A lista de padrões de uma escola, com cada linha conferida e pronta para salvar.',
+      },
       planPrint: {
         title: 'Imprima no formato da sua escola',
         text: 'Imprima os planos no formato clássico, com o cabeçalho da sua escola, ou em um formato simples de uma página.',

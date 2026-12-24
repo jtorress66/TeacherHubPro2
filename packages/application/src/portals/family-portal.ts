@@ -53,6 +53,7 @@ import type {
   LivePlayerRepository,
   LiveAnswerRepository,
 } from '@thp/ports';
+import type { SchoolBookDeps } from '../standards/school-book.ts';
 import { loadClassEvidence } from '../students/class-evidence.ts';
 import { familyConsents, type FamilyConsent } from '../consents/consents.ts';
 import { familyProgressReports } from '../progress/progress-reports.ts';
@@ -109,39 +110,40 @@ async function familyContacts(
 
 export class OpenFamilyPortal {
   constructor(
-    private readonly deps: FamilyLinkDeps & {
-      readonly portalLinks: PortalLinkRepository;
-      readonly tokenHasher: TokenHasher;
-      readonly clock: Clock;
-      readonly schools: SchoolRepository;
-      readonly classes: ClassRepository;
-      readonly students: StudentRepository;
-      readonly semesters: SemesterRepository;
-      readonly gradeCategories: GradeCategoryRepository;
-      readonly assignments: AssignmentRepository;
-      readonly grades: GradeRepository;
-      readonly attendanceSessions: AttendanceSessionRepository;
-      readonly learningPaths: LearningPathRepository;
-      readonly lessonAttempts: LessonAttemptRepository;
-      readonly games: GameRepository;
-      readonly gamePlays: GamePlayRepository;
-      readonly gameHomework: GameHomeworkRepository;
-      readonly announcements: AnnouncementRepository;
-      readonly schoolEvents: SchoolEventRepository;
-      readonly lunchMenus: LunchMenuRepository;
-      readonly schoolDocuments: SchoolDocumentRepository;
-      readonly returnedForms: ReturnedFormRepository;
-      readonly studentContacts: StudentContactsRepository;
-      readonly consentRequests: ConsentRequestRepository;
-      readonly consentAnswers: ConsentAnswerRepository;
-      readonly progressReports: ProgressReportRepository;
-      readonly familyCards: FamilyCardRepository;
-      readonly submissions: SubmissionRepository;
-      readonly liveSessions: LiveSessionRepository;
-      readonly livePlayers: LivePlayerRepository;
-      readonly liveAnswers: LiveAnswerRepository;
-      readonly studentProfiles: StudentProfileRepository;
-    },
+    private readonly deps: FamilyLinkDeps &
+      SchoolBookDeps & {
+        readonly portalLinks: PortalLinkRepository;
+        readonly tokenHasher: TokenHasher;
+        readonly clock: Clock;
+        readonly schools: SchoolRepository;
+        readonly classes: ClassRepository;
+        readonly students: StudentRepository;
+        readonly semesters: SemesterRepository;
+        readonly gradeCategories: GradeCategoryRepository;
+        readonly assignments: AssignmentRepository;
+        readonly grades: GradeRepository;
+        readonly attendanceSessions: AttendanceSessionRepository;
+        readonly learningPaths: LearningPathRepository;
+        readonly lessonAttempts: LessonAttemptRepository;
+        readonly games: GameRepository;
+        readonly gamePlays: GamePlayRepository;
+        readonly gameHomework: GameHomeworkRepository;
+        readonly announcements: AnnouncementRepository;
+        readonly schoolEvents: SchoolEventRepository;
+        readonly lunchMenus: LunchMenuRepository;
+        readonly schoolDocuments: SchoolDocumentRepository;
+        readonly returnedForms: ReturnedFormRepository;
+        readonly studentContacts: StudentContactsRepository;
+        readonly consentRequests: ConsentRequestRepository;
+        readonly consentAnswers: ConsentAnswerRepository;
+        readonly progressReports: ProgressReportRepository;
+        readonly familyCards: FamilyCardRepository;
+        readonly submissions: SubmissionRepository;
+        readonly liveSessions: LiveSessionRepository;
+        readonly livePlayers: LivePlayerRepository;
+        readonly liveAnswers: LiveAnswerRepository;
+        readonly studentProfiles: StudentProfileRepository;
+      },
   ) {}
 
   async execute(input: {

@@ -12,8 +12,9 @@ import { draftDifficulties, type DraftDifficulty } from '../lesson-plans/plan-dr
 import { isGradeLevel, type GradeLevel } from '../standards/common-core.ts';
 import {
   defaultStandardsList,
-  findInLists,
+  officialStandards,
   isStandardsListId,
+  type StandardsBook,
   type StandardsListId,
 } from '../standards/standards-list.ts';
 import { parseMaterialSupports, type MaterialSupportArea } from '../students/material-supports.ts';
@@ -83,7 +84,11 @@ const isDifficulty = (value: string): value is DraftDifficulty =>
 const isSubject = (value: string): value is AssistantSubject =>
   (assistantSubjects as readonly string[]).includes(value);
 
-export function createGameRequest(input: GameRequestInput): Result<GameRequest, ValidationError> {
+/** `book` holds the standards the school works with; `standard` must be one of them. */
+export function createGameRequest(
+  input: GameRequestInput,
+  book: StandardsBook = officialStandards,
+): Result<GameRequest, ValidationError> {
   if (!isContentKind(input.kind)) return invalid('kind', 'invalid_format');
   if (!isSubject(input.subject)) return invalid('subject', 'invalid_format');
   if (!isGradeLevel(input.grade)) return invalid('grade', 'invalid_format');
@@ -94,7 +99,7 @@ export function createGameRequest(input: GameRequestInput): Result<GameRequest, 
   const count = input.count ?? range.default;
   if (!isWholeNumberIn(count, range)) return outOfRange('count', range);
   const standard = input.standard?.trim() ?? '';
-  if (standard !== '' && findInLists(standard) === null) {
+  if (standard !== '' && book.find(standard) === null) {
     return invalid('standard', 'invalid_format');
   }
   const difficulty = input.difficulty ?? 'medium';

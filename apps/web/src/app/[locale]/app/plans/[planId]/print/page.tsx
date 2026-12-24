@@ -26,6 +26,7 @@ export default async function PrintPlanPage(props: Props) {
   const found = await app.getPlan.execute({ actor: user, planId: planId as LessonPlanId });
   if (!found.ok) notFound();
   const plan = found.value;
+  const book = await app.getStandardsBook.execute({ actor: user });
   const cls =
     plan.classId === null
       ? null
@@ -61,7 +62,13 @@ export default async function PrintPlanPage(props: Props) {
       {/* A plan AI wrote in another language prints wholly in that language, marked for screen
           readers (WCAG 3.1.2). */}
       <div lang={plan.language ?? undefined}>
-        <Layout locale={plan.language ?? locale} plan={plan} school={school} cls={cls} />
+        <Layout
+          locale={plan.language ?? locale}
+          plan={plan}
+          school={school}
+          cls={cls}
+          describe={book.describe}
+        />
       </div>
     </div>
   );

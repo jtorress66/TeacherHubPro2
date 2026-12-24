@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { CurriculumGuideEntry } from '@thp/application';
 import { createTranslator, type Locale, type Translate } from '@thp/i18n';
 import {
@@ -50,6 +51,9 @@ export default async function CurriculumPage(
     <section className="stack">
       <h1>{t('curriculum.title')}</h1>
       <p>{t('curriculum.intro')}</p>
+      <p>
+        <Link href={`/${locale}/app/standards`}>{t('ownStandards.allLists')}</Link>
+      </p>
       {canManage ? null : <p className="muted">{t('curriculum.readOnly')}</p>}
       {removed === '1' ? (
         <p role="status" className="notice">

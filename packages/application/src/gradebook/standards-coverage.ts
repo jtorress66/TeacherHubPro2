@@ -19,12 +19,13 @@ import type {
   LessonPlanRepository,
   StudentRepository,
 } from '@thp/ports';
+import { schoolBook, type SchoolBookDeps } from '../standards/school-book.ts';
 import { mayManageSchool, type SchoolAccessDeps } from '../admin/school-access.ts';
 import { findManagedClass } from '../classes/managed-class.ts';
 import { fail, type UseCaseError } from '../errors.ts';
 import type { ClassInput } from './gradebook-access.ts';
 
-export interface StandardsCoverageDeps {
+export interface StandardsCoverageDeps extends SchoolBookDeps {
   readonly classes: ClassRepository;
   readonly lessonPlans: LessonPlanRepository;
   readonly assignments: AssignmentRepository;
@@ -62,7 +63,9 @@ async function coverageOf(
           cls.schoolId,
           tagged.map((assignment) => assignment.id),
         );
+  const { describe } = await schoolBook(deps, cls.schoolId);
   const rows = standardsCoverage({
+    describe,
     plannedWeeks: plans.flatMap((plan) => planStandardWeeks(plan.body)),
     assignments: tagged,
     grades,

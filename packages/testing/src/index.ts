@@ -17,6 +17,8 @@ export * from './fakes/referrals.ts';
 export * from './contracts/referrals.contract.ts';
 export * from './fakes/curriculum.ts';
 export * from './contracts/curriculum.contract.ts';
+export * from './fakes/school-standards.ts';
+export * from './contracts/school-standards.contract.ts';
 export * from './fakes/school-news.ts';
 export * from './contracts/school-news.contract.ts';
 export * from './fakes/lunch-menu.ts';
