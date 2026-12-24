@@ -1,3 +1,20 @@
+import type { NavIconName } from '../components/nav-icons.tsx';
+
+/** What TeacherHubPro is for: the first thing the page says after the founder's name. */
+export const aboutPurpose = ['mission', 'vision'] as const;
+
+/** The core values, each with its icon. */
+export const aboutValues = [
+  { id: 'humanCentered', icon: 'classes' },
+  { id: 'teacherEmpowerment', icon: 'approvals' },
+  { id: 'responsibleAi', icon: 'privacy' },
+  { id: 'accessibility', icon: 'students' },
+  { id: 'studentGrowth', icon: 'growth' },
+  { id: 'continuousImprovement', icon: 'schoolOverview' },
+  { id: 'measurableImpact', icon: 'impact' },
+  { id: 'globalInclusion', icon: 'globe' },
+] as const satisfies readonly { readonly id: string; readonly icon: NavIconName }[];
+
 /** The founder's biography, section by section: the page shows every paragraph, in order. */
 export const aboutSections = [
   {
