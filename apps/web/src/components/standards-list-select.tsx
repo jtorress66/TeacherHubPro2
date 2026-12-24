@@ -4,6 +4,7 @@ import {
   isGradeLevel,
   standardsListIds,
   texasCourses,
+  washingtonCourses,
   type AssistantSubject,
   type ListCourse,
   type StandardsListId,
@@ -27,7 +28,10 @@ export const standardsListOptions = (locale: Locale, ownName: string | null) => 
 };
 
 /** The lists that go by course in high school. Only names: the codes stay on the server. */
-const courseLists: Readonly<Record<string, readonly ListCourse[]>> = { texas: texasCourses };
+const courseLists: Readonly<Record<string, readonly ListCourse[]>> = {
+  texas: texasCourses,
+  washington: washingtonCourses,
+};
 
 /** The courses to choose from for what the form asks: none where the grade tells which codes. */
 function coursesAsked(form: HTMLFormElement): readonly ListCourse[] {

@@ -24,6 +24,21 @@ const lists = {
     title: 'planner.texasChooseFor',
     empty: 'planner.texasNone',
   },
+  washington: {
+    route: '/api/standards/state',
+    title: 'planner.washingtonChooseFor',
+    empty: 'planner.washingtonNone',
+  },
+  new_jersey: {
+    route: '/api/standards/state',
+    title: 'planner.new_jerseyChooseFor',
+    empty: 'planner.new_jerseyNone',
+  },
+  montana: {
+    route: '/api/standards/state',
+    title: 'planner.montanaChooseFor',
+    empty: 'planner.montanaNone',
+  },
 } as const satisfies Record<ChosenList['list'], { route: string; title: string; empty: string }>;
 
 const loaded = new Map<string, Promise<readonly ListedCode[]>>();

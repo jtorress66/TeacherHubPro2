@@ -1,7 +1,8 @@
-import type { StandardsListId } from './standards-list-ids.ts';
+import type { StandardsListId, StateListId } from './standards-list-ids.ts';
 
 /** Which standards a state's schools work with, as the app can offer them. */
-export type StateStandards = 'texas' | 'puerto_rico' | 'commonCore' | 'commonCoreEnglish' | 'own';
+export type StateStandards =
+  StateListId | 'puerto_rico' | 'commonCore' | 'commonCoreEnglish' | 'own';
 
 export interface UsState {
   readonly standards: StateStandards;
@@ -12,6 +13,9 @@ export interface UsState {
 /** The built-in list for a state; null when its schools add the state's own. */
 export const listForState: Readonly<Record<StateStandards, StandardsListId | null>> = {
   texas: 'texas',
+  washington: 'washington',
+  new_jersey: 'new_jersey',
+  montana: 'montana',
   puerto_rico: 'puerto_rico',
   commonCore: 'common_core',
   commonCoreEnglish: 'common_core',
@@ -78,7 +82,7 @@ export const usStates = {
     page: 'https://dese.mo.gov/college-career-readiness/curriculum/missouri-learning-standards',
   },
   MT: {
-    standards: 'own',
+    standards: 'montana',
     page: 'https://opi.mt.gov/Educators/Teaching-Learning/K-12-Content-Standards/',
   },
   NE: { standards: 'own', page: 'https://www.education.ne.gov/contentareastandards/' },
@@ -90,7 +94,7 @@ export const usStates = {
     standards: 'own',
     page: 'https://www.education.nh.gov/who-we-are/division-of-learner-support/bureau-of-instructional-support/career-and-college-ready-standards',
   },
-  NJ: { standards: 'own', page: 'https://www.nj.gov/education/standards/' },
+  NJ: { standards: 'new_jersey', page: 'https://www.nj.gov/education/standards/' },
   NM: {
     standards: 'commonCore',
     page: 'https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/',
@@ -139,7 +143,7 @@ export const usStates = {
     page: 'https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/standards-of-learning',
   },
   WA: {
-    standards: 'own',
+    standards: 'washington',
     page: 'https://ospi.k12.wa.us/student-success/learning-standards-instructional-materials',
   },
   WV: { standards: 'own', page: 'https://wvde.us/academics/content-standards-policies' },

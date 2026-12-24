@@ -176,7 +176,7 @@ export const demoIt: DemoMessages = {
       },
       findState: {
         title: 'Trovi gli standard del Suo Stato',
-        text: 'Scelga il Suo Stato e veda il passo successivo. Texas e Porto Rico sono inclusi, gli Stati che usano Common Core sono già pronti, e ogni altro Stato apre la sua pagina ufficiale per aggiungere l’elenco.',
+        text: 'Scelga il Suo Stato e veda cosa fare. Texas, Washington, New Jersey, Montana e Porto Rico hanno standard inclusi. In ogni altro Stato, usi US Common Core o carichi i Suoi codici.',
         alt: 'Le impostazioni, con il Texas scelto e il suo elenco di standard incluso.',
       },
       ownStandards: {

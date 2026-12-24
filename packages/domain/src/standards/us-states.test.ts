@@ -17,6 +17,9 @@ describe('the states', () => {
   it('opens each built-in state on its own list, and leaves the others to the school', () => {
     for (const id of stateListIds) expect(listForState[id]).toBe(id);
     expect(listForState[usStates.TX.standards]).toBe('texas');
+    expect(listForState[usStates.WA.standards]).toBe('washington');
+    expect(listForState[usStates.NJ.standards]).toBe('new_jersey');
+    expect(listForState[usStates.MT.standards]).toBe('montana');
     expect(listForState[usStates.VT.standards]).toBe('common_core');
     expect(listForState[usStates.FL.standards]).toBeNull();
   });

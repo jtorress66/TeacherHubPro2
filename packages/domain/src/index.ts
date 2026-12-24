@@ -202,6 +202,7 @@ export * from './shared/plain-text.ts';
 export * from './standards/list-course.ts';
 export * from './standards/state-list.ts';
 export * from './standards/texas-courses.ts';
+export * from './standards/washington-courses.ts';
 export * from './standards/standards-list-ids.ts';
 export * from './standards/standards-list.ts';
 export * from './standards/chosen-course.ts';

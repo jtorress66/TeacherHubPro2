@@ -172,7 +172,7 @@ export const demoEn = {
       },
       findState: {
         title: 'Find your state’s standards',
-        text: 'Pick your state and see what to do next. Texas and Puerto Rico are built in, states that use Common Core are ready too, and any other state opens on its official page so you can add its list.',
+        text: 'Pick your state and see what to do next. Texas, Washington, New Jersey, Montana and Puerto Rico have built-in standards. In any other state, use US Common Core or upload your own codes.',
         alt: 'Settings, with Texas chosen and its standards list built in.',
       },
       ownStandards: {

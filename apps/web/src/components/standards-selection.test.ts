@@ -30,12 +30,23 @@ const options: StandardsOptions = {
     social_studies: ['6', '7'],
   },
   texas: { math: ['K', '7', 'Algebra1', 'Geometry'], ela: ['K', '7', 'English1'] },
-  courses: { texas: { Algebra1: 'Algebra I', Geometry: 'Geometry', English1: 'English I' } },
+  washington: {},
+  new_jersey: {},
+  montana: { technology: ['K', '7'] },
+  courses: {
+    texas: { Algebra1: 'Algebra I', Geometry: 'Geometry', English1: 'English I' },
+    washington: {},
+    new_jersey: {},
+    montana: {},
+  },
   ownName: 'Religion K-8',
   own: { religion: ['3', '4'], health: ['K'] },
   domains: {
     own: { religion: ['other'], health: ['other'] },
     texas: { math: ['other'], ela: language },
+    washington: {},
+    new_jersey: {},
+    montana: { technology: ['other'] },
     pr: {
       english: language,
       spanish: language,
@@ -51,6 +62,8 @@ const options: StandardsOptions = {
   grade: null,
   described: {},
 };
+
+const newStates = ['washington', 'new_jersey', 'montana'] as const;
 
 describe('the plan editor’s standards list choice', () => {
   it('never guesses a subject or grade: the teacher picks what is not known', () => {
@@ -141,8 +154,14 @@ describe('the plan editor’s standards list choice', () => {
   });
 
   it('offers the school’s own list first, only when it has one', () => {
-    expect(listsOf(options)).toEqual(['own', 'pr', 'cc', 'texas', 'none']);
-    expect(listsOf({ ...options, ownName: null })).toEqual(['pr', 'cc', 'texas', 'none']);
+    expect(listsOf(options)).toEqual(['own', 'pr', 'cc', 'texas', ...newStates, 'none']);
+    expect(listsOf({ ...options, ownName: null })).toEqual([
+      'pr',
+      'cc',
+      'texas',
+      ...newStates,
+      'none',
+    ]);
   });
 
   it('works with the school’s own list as with the others', () => {

@@ -10,7 +10,6 @@ import {
   questionCountRange,
   stateListIds,
   stateLists,
-  texasCourses,
   watchPercent,
   type AssistantSubject,
   type GradeLevel,
@@ -68,7 +67,8 @@ export function courseValue(code: string): { standardsCourse?: string } {
   return {};
 }
 
-export const isCourse = (value: string): boolean => texasCourses.some(({ id }) => id === value);
+export const isCourse = (value: string): boolean =>
+  stateListIds.some((list) => stateLists[list].courses.some(({ id }) => id === value));
 
 function topicOf(row: StandardCoverage): string {
   const { code, description } = row.standard;

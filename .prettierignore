@@ -8,3 +8,6 @@ CLAUDE.md
 packages/domain/src/standards/common-core-codes.ts
 packages/domain/src/standards/puerto-rico-codes.ts
 packages/domain/src/standards/texas-codes.ts
+packages/domain/src/standards/washington-codes.ts
+packages/domain/src/standards/new-jersey-codes.ts
+packages/domain/src/standards/montana-codes.ts

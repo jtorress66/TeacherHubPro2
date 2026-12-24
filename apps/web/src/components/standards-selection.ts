@@ -6,6 +6,7 @@ import type {
   StandardDomain,
   StateListId,
   StandardSubject,
+  StateSubject,
 } from '@thp/domain';
 import type { StandardsOptions } from '../server/plan-standards-options.ts';
 
@@ -28,7 +29,7 @@ export type StandardsSelection =
     }
   | {
       readonly list: StateListId;
-      readonly subject: StandardSubject | null;
+      readonly subject: StateSubject | null;
       /** A grade, or the id of a high school course. */
       readonly grade: string | null;
     };
@@ -38,7 +39,7 @@ export type ChosenList =
   | { readonly list: 'own'; readonly subject: AssistantSubject; readonly grade: GradeLevel }
   | { readonly list: 'pr'; readonly subject: PrSubject; readonly grade: PrChoice }
   | { readonly list: 'cc'; readonly subject: StandardSubject; readonly grade: GradeLevel }
-  | { readonly list: StateListId; readonly subject: StandardSubject; readonly grade: string };
+  | { readonly list: StateListId; readonly subject: StateSubject; readonly grade: string };
 
 export type StandardsList = StandardsSelection['list'];
 
@@ -99,7 +100,7 @@ export function domainsOf(
   }
   if (selection.list !== 'none' && isStateList(options, selection.list)) {
     const { list, subject } = selection;
-    return subject === null ? null : (options.domains[list][subject as StandardSubject] ?? null);
+    return subject === null ? null : (options.domains[list][subject as StateSubject] ?? null);
   }
   return null;
 }
