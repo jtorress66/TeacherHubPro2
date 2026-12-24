@@ -325,6 +325,11 @@ export const demoEn = {
         text: 'The coverage report shows how the class did on each standard you tagged, with one click to reteach what needs more work.',
         alt: 'The standards coverage report for a class.',
       },
+      curriculumMap: {
+        title: 'See the whole year on one map',
+        text: 'Every standard for the class’s grade: planned, taught, tested and learned. You mark what you taught with one tap, and school leaders see how many classes are at each step.',
+        alt: 'A class’s curriculum map, with each standard planned, taught, tested or learned.',
+      },
       liveLobby: {
         title: 'Start a live game',
         text: 'Put the game on the big screen. Students scan the QR code or type a 6-digit PIN, then tap their name from your roster. From their own page, one tap joins.',

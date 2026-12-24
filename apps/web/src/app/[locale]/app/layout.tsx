@@ -138,6 +138,11 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
             label: t('skills.schoolNav'),
             icon: 'schoolOverview' as const,
           },
+          {
+            href: `${base}/school/curriculum-map`,
+            label: t('standards.mapTitle'),
+            icon: 'curriculum' as const,
+          },
         ]
       : []),
     ...(seesPrivacy

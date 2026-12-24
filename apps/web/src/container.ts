@@ -386,6 +386,10 @@ import {
   SetStudentSupports,
   ShareSupports,
   GetStudentTools,
+  ChooseClassMap,
+  GetClassMap,
+  GetSchoolMaps,
+  MarkStandardTaught,
   GetObservations,
   SaveObservation,
   DeleteObservation,
@@ -962,6 +966,10 @@ export interface AppContainer {
   readonly setStudentSupports: SetStudentSupports;
   readonly shareSupports: ShareSupports;
   readonly getStudentTools: GetStudentTools;
+  readonly getClassMap: GetClassMap;
+  readonly chooseClassMap: ChooseClassMap;
+  readonly markStandardTaught: MarkStandardTaught;
+  readonly getSchoolMaps: GetSchoolMaps;
   readonly getObservations: GetObservations;
   readonly saveObservation: SaveObservation;
   readonly deleteObservation: DeleteObservation;
@@ -1792,6 +1800,10 @@ export function createAppContainer(
     setStudentSupports: new SetStudentSupports(deps),
     shareSupports: new ShareSupports(deps),
     getStudentTools: new GetStudentTools(deps),
+    getClassMap: new GetClassMap(deps),
+    chooseClassMap: new ChooseClassMap(deps),
+    markStandardTaught: new MarkStandardTaught(deps),
+    getSchoolMaps: new GetSchoolMaps(deps),
     getObservations: new GetObservations(deps),
     saveObservation: new SaveObservation(deps),
     deleteObservation: new DeleteObservation(deps),

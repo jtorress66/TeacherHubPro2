@@ -58,6 +58,8 @@ export function StandardsListSelect(props: {
   readonly errors: Readonly<Record<string, string>> | undefined;
   /** A starting course, as a link gives it. */
   readonly course?: string | undefined;
+  /** Other help than how the AI uses the list. */
+  readonly hints?: { readonly list: string; readonly course: string };
 }) {
   const t = createTranslator(props.locale);
   const box = useRef<HTMLDivElement>(null);
@@ -84,7 +86,7 @@ export function StandardsListSelect(props: {
         id="ai-standards-list"
         name="standardsList"
         label={t('planner.standardsList')}
-        hint={t('planner.standardsListHint')}
+        hint={props.hints?.list ?? t('planner.standardsListHint')}
         options={standardsListOptions(props.locale, props.lists.ownName)}
         defaultValue={props.sent.text('standardsList', props.lists.main)}
         error={props.errors?.standardsList}
@@ -94,7 +96,7 @@ export function StandardsListSelect(props: {
           id="ai-standards-course"
           name="standardsCourse"
           label={t('planner.course')}
-          hint={t('planner.courseHint')}
+          hint={props.hints?.course ?? t('planner.courseHint')}
           empty={t('planner.pickCourse')}
           options={courses}
           defaultValue={props.sent.text('standardsCourse', props.course)}

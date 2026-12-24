@@ -331,6 +331,11 @@ export const demoFr: DemoMessages = {
         text: 'Le rapport de couverture montre les résultats de la classe pour chaque norme indiquée, avec un clic pour retravailler ce qui en a besoin.',
         alt: 'Le rapport de couverture des normes d’une classe.',
       },
+      curriculumMap: {
+        title: 'Voyez toute l’année sur une carte',
+        text: 'Toutes les normes du niveau de la classe : planifiées, enseignées, évaluées et acquises. Vous marquez d’un geste ce que vous avez enseigné, et la direction voit combien de classes en sont à chaque étape.',
+        alt: 'La carte du programme d’une classe, avec chaque norme planifiée, enseignée, évaluée ou acquise.',
+      },
       liveLobby: {
         title: 'Lancez un jeu en direct',
         text: 'Affichez le jeu sur grand écran. Les élèves scannent le code QR ou saisissent un PIN à 6 chiffres, puis touchent leur nom dans votre liste. Depuis leur propre page, un seul geste suffit.',

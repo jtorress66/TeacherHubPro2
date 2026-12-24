@@ -330,6 +330,11 @@ export const demoDe: DemoMessages = {
         text: 'Der Bericht zur Abdeckung der Standards zeigt, wie die Klasse bei jedem markierten Standard abgeschnitten hat, und mit einem Klick wiederholen Sie, was mehr Übung braucht.',
         alt: 'Der Bericht zur Abdeckung der Standards für eine Klasse.',
       },
+      curriculumMap: {
+        title: 'Das ganze Jahr auf einer Karte',
+        text: 'Alle Standards der Klassenstufe: geplant, unterrichtet, geprüft und gelernt. Sie markieren mit einem Tipp, was Sie unterrichtet haben, und die Schulleitung sieht, wie viele Klassen bei jedem Schritt sind.',
+        alt: 'Die Lehrplankarte einer Klasse mit geplanten, unterrichteten, geprüften und gelernten Standards.',
+      },
       liveLobby: {
         title: 'Ein Live-Spiel starten',
         text: 'Zeigen Sie das Spiel auf der großen Leinwand. Die Schüler scannen den QR-Code oder geben eine 6-stellige PIN ein und tippen auf ihren Namen aus Ihrer Klassenliste. Von der eigenen Seite aus genügt ein Tippen.',

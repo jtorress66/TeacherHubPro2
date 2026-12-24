@@ -122,6 +122,8 @@ export const schoolTables = [
   'presentations',
   'rubrics',
   'curriculum_guides',
+  'class_taught_standards',
+  'class_maps',
   'school_standards',
   'announcements',
   'school_events',
