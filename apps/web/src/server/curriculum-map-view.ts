@@ -45,13 +45,21 @@ interface ScheduleChoice {
   readonly course: string | null;
 }
 
-/** The page of one schedule, for a list, subject, grade and course. */
-export function scheduleHref(locale: Locale, choice: ScheduleChoice): string {
+/**
+ * The page of one schedule, for a list, subject, grade and course. `from` is the class whose map
+ * it was opened from, to go back to.
+ */
+export function scheduleHref(
+  locale: Locale,
+  choice: ScheduleChoice,
+  from: string | null = null,
+): string {
   const search = new URLSearchParams({
     list: choice.standardsList,
     subject: choice.subject,
     grade: choice.grade,
     ...(choice.course === null || choice.course === '' ? {} : { course: choice.course }),
+    ...(from === null ? {} : { from }),
   });
   return `/${locale}/app/school/curriculum-map/schedule?${search.toString()}`;
 }
@@ -67,6 +75,14 @@ export function scheduleChoice(
   const [subject, grade] = [text('subject'), text('grade')];
   if (subject === '' || grade === '') return null;
   return { standardsList: text('list'), subject, grade, course: text('course') };
+}
+
+/** The class such a link was opened from; anything that is not a plain id is ignored. */
+export function scheduleFrom(
+  search: Readonly<Record<string, string | string[] | undefined>>,
+): string | null {
+  const { from } = search;
+  return typeof from === 'string' && /^[\w-]+$/u.test(from) ? from : null;
 }
 
 /**

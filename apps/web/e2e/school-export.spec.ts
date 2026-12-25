@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp, uniqueEmail } from './helpers.ts';
+import { classWithStudents, signUp, uniqueEmail, openFromMenu } from './helpers.ts';
 import { zipTexts } from './zip.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
@@ -12,7 +12,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await signUp(page, locale, uniqueEmail('export'));
     await classWithStudents(page, locale);
 
-    await page.getByRole('link', { name: t('nav.settings') }).click();
+    await openFromMenu(page, locale, t('nav.settings'));
     const card = page.getByRole('region', { name: t('schoolExport.title') });
     await expect(card).toContainText(t('schoolExport.privacy'));
     const download = page.waitForEvent('download');

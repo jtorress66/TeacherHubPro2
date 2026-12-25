@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { appPath, logIn, password, signUp, uniqueSchoolName } from './helpers.ts';
+import { appPath, logIn, password, signUp, uniqueSchoolName, openFromMenu } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -72,7 +72,7 @@ test('settings save the school name and a new language switches the app to it', 
   const en = createTranslator('en');
   const es = createTranslator('es');
   await signUp(page, 'en');
-  await page.getByRole('link', { name: en('nav.settings') }).click();
+  await openFromMenu(page, 'en', en('nav.settings'));
 
   const renamed = uniqueSchoolName('Escuela Luz');
   await page.getByLabel(en('settings.schoolName')).fill(renamed);

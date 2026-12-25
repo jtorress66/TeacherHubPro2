@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { withoutSuperAdmins } from './database.ts';
-import { continueHere, logIn, signUp, skipTour, uniqueEmail } from './helpers.ts';
+import { continueHere, logIn, signUp, skipTour, uniqueEmail, openFromMenu } from './helpers.ts';
 
 const setupKey = 'e2e-super-admin-setup-key';
 const newPassword = 'a brand new long password';
@@ -99,7 +99,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     // The school admin chooses a password from the emailed link and sees only their school.
     const admin = await choosePassword(browser, locale, await emailedLink(page, locale, principal));
     await logIn(admin, locale, principal, newPassword);
-    await admin.getByRole('link', { name: t('nav.schoolUsers'), exact: true }).click();
+    await openFromMenu(admin, locale, t('nav.schoolUsers'));
     const users = admin.getByRole('table', { name: t('admin.title') });
     await expect(users.getByRole('row')).toHaveCount(4);
     await expect(users).not.toContainText(rootEmail);
@@ -114,9 +114,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       users.getByRole('form', { name: t('admin.roleFor', { name: 'Tina Teacher' }) }),
     ).toContainText(t('admin.roleSaved'));
     expect(await axe(admin)).toEqual([]);
-    await expect(admin.getByRole('link', { name: t('nav.superAdmin'), exact: true })).toHaveCount(
-      0,
-    );
+    await expect(
+      admin.getByRole('link', { name: t('nav.superAdmin'), exact: true, includeHidden: true }),
+    ).toHaveCount(0);
     for (const path of [`/${locale}/app/super-admin`, schoolPath]) {
       const response = await admin.goto(path);
       expect(response?.status()).toBe(404);

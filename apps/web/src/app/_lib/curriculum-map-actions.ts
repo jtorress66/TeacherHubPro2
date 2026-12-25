@@ -6,7 +6,7 @@ import type { UseCaseError } from '@thp/application';
 import type { ClassId } from '@thp/domain';
 import { createTranslator, isLocale, type Locale } from '@thp/i18n';
 import { getAppContainer } from '../../container.ts';
-import { scheduleHref } from '../../server/curriculum-map-view.ts';
+import { scheduleFrom, scheduleHref } from '../../server/curriculum-map-view.ts';
 import { rejectedForm } from '../../server/error-messages.ts';
 import { requireUser } from './auth.ts';
 import type { LiveFormState } from './live-actions.ts';
@@ -125,5 +125,5 @@ export async function saveScheduleAction(
   });
   if (!saved.ok) return rejectedForm(saved.error, locale, data);
   revalidatePath(`/${locale}/app/school/curriculum-map`);
-  redirect(`${scheduleHref(locale, choice)}&saved=1`);
+  redirect(`${scheduleHref(locale, choice, scheduleFrom({ from: text(data, 'from') }))}&saved=1`);
 }

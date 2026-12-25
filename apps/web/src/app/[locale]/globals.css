@@ -4011,6 +4011,152 @@ tr[aria-current='true'] {
   font-weight: 700;
 }
 
+.map-steps {
+  grid-column: 1 / -1;
+}
+
+.map-no-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+
+.map-no-schedule p {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+/* A class's page: its students, and beside them what to do with the class, in named groups. */
+.class-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.class-jump {
+  margin: 0;
+}
+
+.class-tools {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card.class-tool-group {
+  padding: 0.9rem 0.75rem;
+}
+
+.class-tool-group h2 {
+  margin: 0 0 0.35rem;
+  padding-inline: 0.6rem;
+  font-size: 1.15rem;
+}
+
+.class-tool-group ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.class-tool-group li {
+  position: relative;
+  padding: 0.5rem 1.5rem 0.5rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.class-tool-group li:hover,
+.class-tool-group li:focus-within {
+  background: var(--surface-2);
+}
+
+.class-tool-group a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* What a teacher does first with a class stands out. */
+.class-tool-group .is-main {
+  padding: 0.65rem 1.5rem 0.65rem 0.6rem;
+  margin-bottom: 0.25rem;
+  background: var(--accent);
+}
+
+.class-tool-group .is-main:hover,
+.class-tool-group .is-main:focus-within {
+  background: var(--accent-hover);
+}
+
+.class-tool-group .is-main a,
+.class-tool-group .is-main::after {
+  color: var(--on-accent);
+}
+
+/* The whole row opens the page. */
+.class-tool-group a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.class-tool-group li::after {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  color: var(--muted);
+  content: '›';
+}
+
+.class-tool-group p {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 70rem) {
+  .class-columns {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+
+  .class-tools {
+    grid-area: 1 / 2;
+  }
+
+  .class-roster {
+    grid-area: 1 / 1;
+  }
+
+  .class-jump {
+    display: none;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 69.99rem) {
+  .class-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fold > summary {
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fold-body {
+  margin-top: 1rem;
+}
+
+.fold .settings-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  grid-template-rows: none;
+}
+
 /* Earlier skills under a standard the class is still working on. */
 .earlier-skills {
   display: grid;
@@ -4071,7 +4217,8 @@ tr[aria-current='true'] {
 }
 
 /* The school's schedule: three steps, then one line for each standard with its month. */
-.schedule-steps {
+.schedule-steps,
+.map-steps {
   display: grid;
   gap: 0.4rem;
   margin: 0;

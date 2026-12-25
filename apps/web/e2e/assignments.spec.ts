@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp, uniqueEmail } from './helpers.ts';
+import { classWithStudents, signUp, uniqueEmail, openFromMenu } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -18,10 +18,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await classWithStudents(page, locale);
 
     // Assignments in the menu → the class → its Assignments page.
-    await page
-      .getByRole('navigation')
-      .getByRole('link', { name: t('nav.assignments'), exact: true })
-      .click();
+    await openFromMenu(page, locale, t('nav.assignments'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('assignmentsPage.title'));
     await page
       .getByRole('link', { name: t('assignmentsPage.openFor', { name: 'Historia 6' }) })

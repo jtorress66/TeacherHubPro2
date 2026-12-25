@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator } from '@thp/i18n';
-import { signUp } from './helpers.ts';
+import { signUp, openFromMenu } from './helpers.ts';
 
 const t = createTranslator('es');
 
@@ -24,7 +24,7 @@ test('semesters: one active at a time, and one used by a class cannot be deleted
   page,
 }) => {
   await signUp(page, 'es');
-  await page.getByRole('link', { name: t('nav.semesters'), exact: true }).click();
+  await openFromMenu(page, 'es', t('nav.semesters'));
 
   await createSemester(page, 'Otoño', '2026-08-15', '2026-12-20', true);
   await createSemester(page, 'Primavera', '2027-01-10', '2027-05-30');
@@ -52,7 +52,7 @@ test('semesters: one active at a time, and one used by a class cannot be deleted
   await form.getByRole('button', { name: t('classes.create') }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ciencias');
 
-  await page.getByRole('link', { name: t('nav.semesters'), exact: true }).click();
+  await openFromMenu(page, 'es', t('nav.semesters'));
   await page
     .getByRole('listitem', { name: 'Otoño' })
     .getByRole('button', { name: t('semesters.delete') })

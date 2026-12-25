@@ -516,16 +516,66 @@ input[type='radio'] {
   gap: 1.1rem;
 }
 
-.nav-group-title {
-  margin: 0 0 0.3rem 0.65rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+/* Everyday pages first, always in sight; the rest in groups that open with one tap. */
+.nav-groups {
+  display: grid;
+  gap: 0.1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
 }
 
-.nav-group ul {
+.nav-group summary {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.nav-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-group summary::after {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: auto 0.25rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-15%) rotate(45deg);
+  content: '';
+}
+
+.nav-group[open] > summary::after {
+  transform: translateY(15%) rotate(-135deg);
+}
+
+.nav-group summary:hover {
+  background: var(--surface-2);
+  color: var(--heading);
+}
+
+.nav-group summary .nav-badge {
+  margin-left: 0;
+}
+
+/* Once the group is open, each page shows its own count. */
+.nav-group[open] .nav-waiting {
+  display: none;
+}
+
+.nav-group[open] > ul {
+  margin: 0.1rem 0 0.5rem 0.65rem;
+  padding-left: 0.4rem;
+  border-left: 2px solid var(--border);
+}
+
+.sidebar-nav ul {
   display: grid;
   gap: 0.1rem;
   margin: 0;

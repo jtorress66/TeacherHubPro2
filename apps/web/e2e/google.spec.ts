@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator } from '@thp/i18n';
-import { continueWithGoogle, nameSchool, uniqueEmail } from './helpers.ts';
+import { continueWithGoogle, nameSchool, uniqueEmail, openFromMenu } from './helpers.ts';
 
 test('Google sign-in creates an account with its own school, and signs in to it again later', async ({
   page,
@@ -14,7 +14,7 @@ test('Google sign-in creates an account with its own school, and signs in to it 
     t('dashboard.trialDaysLeft', { days: 7 }),
   );
 
-  await page.getByRole('link', { name: t('nav.settings') }).click();
+  await openFromMenu(page, 'es', t('nav.settings'));
   const renamed = `Colegio ${email.slice(7, 15)}`;
   await page.getByLabel(t('settings.schoolName')).fill(renamed);
   await page

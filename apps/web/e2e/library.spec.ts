@@ -9,6 +9,7 @@ import {
   signUp,
   skipTour,
   uniqueEmail,
+  openFromMenu,
 } from './helpers.ts';
 
 const axe = async (page: Page) =>
@@ -59,7 +60,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await classWithStudents(page, locale);
 
     // A rubric with a student's name in it.
-    await page.getByRole('link', { name: t('nav.rubrics'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.rubrics'));
     const blank = page.getByRole('form', { name: t('rubrics.startBlank') });
     await blank.getByLabel(t('rubrics.title')).fill(title);
     await blank.getByLabel(t('rubrics.criteria')).fill('2');
@@ -200,7 +201,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   test(`a school with 2.0 turned off has no shared library (${locale})`, async ({ page }) => {
     await setPreviewOf(await signUp(page, locale, uniqueEmail('nolibrary')), false);
     await page.reload();
-    await expect(page.getByRole('link', { name: t('skills.libraryNav') })).toHaveCount(0);
+    await expect(
+      page.getByRole('link', { name: t('skills.libraryNav'), includeHidden: true }),
+    ).toHaveCount(0);
     const response = await page.goto(library);
     expect(response?.status()).toBe(404);
   });

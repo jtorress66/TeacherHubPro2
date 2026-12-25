@@ -79,6 +79,19 @@ describe('a class’s curriculum map', () => {
     expect((await fractionsRow())?.taughtOn).toBeNull();
   });
 
+  it('says who may set the school schedule: whoever runs the school, not every teacher', async () => {
+    const { world, setup, ref } = await setUp();
+    const colleague = colleagueOf(setup.actor);
+    const theirs = valueOf(
+      await new CreateClass(world).execute({ actor: colleague, details: { name: 'Arte 4' } }),
+    );
+    const get = new GetClassMap(world);
+    expect(valueOf(await get.execute({ ...ref, timeZone })).maySchedule).toBe(true);
+    expect(
+      valueOf(await get.execute({ actor: colleague, classId: theirs.id, timeZone })).maySchedule,
+    ).toBe(false);
+  });
+
   it('marks only standards on the map', async () => {
     const { choose, mark } = await setUp();
     expect(await mark(fractions)).toEqual(notFound);

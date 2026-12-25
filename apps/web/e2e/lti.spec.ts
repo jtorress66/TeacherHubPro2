@@ -10,6 +10,7 @@ import {
   signUp,
   skipTour,
   uniqueEmail,
+  openFold,
 } from './helpers.ts';
 
 const appUrl = 'http://localhost:3100';
@@ -225,6 +226,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     // The course's two active learners come in; its teacher, a learner who left and a learner
     // without a name do not.
     await page.goto(classPath);
+    await openFold(page, t('classes.addStudents'));
     await expect(page.getByText(t('lti.importHint'))).toBeVisible();
     const roster = page.getByRole('form', { name: t('lti.importRoster') });
     await roster.getByLabel(t('lti.course')).selectOption({ label: 'Test course' });
@@ -334,6 +336,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page).toHaveURL(new RegExp(`/${locale}/test-lms\\?client=`));
     const coursePage = page.url();
     await page.goto(classPath);
+    await openFold(page, t('classes.addStudents'));
     const roster = page.getByRole('form', { name: t('lti.importRoster') });
     await roster.getByLabel(t('lti.course')).selectOption({ label: 'Test course' });
     await roster.getByRole('button', { name: t('lti.importRoster') }).click();

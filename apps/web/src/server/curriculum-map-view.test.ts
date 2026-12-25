@@ -6,6 +6,7 @@ import {
   monthNames,
   reviewHref,
   scheduleChoice,
+  scheduleFrom,
   scheduleHref,
 } from './curriculum-map-view.ts';
 import { assistantStart } from './reteach-prefill.ts';
@@ -60,6 +61,15 @@ describe('a link to one schedule', () => {
         course: choice.course ?? '',
       });
     }
+  });
+
+  it('remembers the class it was opened from, and only a class', () => {
+    const url = new URL(scheduleHref('en', basis, 'c-1'), 'https://x.test');
+    const search = Object.fromEntries(url.searchParams);
+    expect(scheduleFrom(search)).toBe('c-1');
+    expect(scheduleFrom({})).toBeNull();
+    expect(scheduleFrom({ from: '../../super-admin' })).toBeNull();
+    expect(scheduleFrom({ from: '//evil.test' })).toBeNull();
   });
 
   it('is no choice without a subject and a grade', () => {

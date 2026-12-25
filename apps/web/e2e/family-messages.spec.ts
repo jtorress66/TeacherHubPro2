@@ -35,8 +35,16 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // The teacher's menu counts it; the email says only that a family wrote.
     await page.goto(`/${locale}/app`);
-    const menuLink = page.getByRole('link', { name: new RegExp(t('familyMessages.navLink'), 'u') });
-    await expect(menuLink).toContainText('1');
+    // The closed group says something waits inside; opened, the page itself does.
+    const group = page
+      .getByRole('navigation', { name: t('app.name') })
+      .locator('details')
+      .filter({ has: page.getByText(t('nav.groupFamilies'), { exact: true }) });
+    await expect(group.locator('summary')).toContainText('1');
+    await group.locator('summary').click();
+    await expect(
+      group.getByRole('link', { name: new RegExp(t('familyMessages.navLink'), 'u') }),
+    ).toContainText('1');
     await page.goto(`/${locale}/dev/mail`);
     const notice = page
       .getByRole('article')

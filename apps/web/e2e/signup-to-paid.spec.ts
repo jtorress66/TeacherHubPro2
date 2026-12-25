@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { continueWithGoogle, signUp, uniqueEmail } from './helpers.ts';
+import { continueWithGoogle, signUp, uniqueEmail, openFromMenu } from './helpers.ts';
 
 /** Text from the catalog with any non-breaking spaces made ordinary, as Playwright sees them. */
 const normalize = (text: string) => text.replaceAll(String.fromCharCode(160), ' ');
@@ -13,7 +13,7 @@ async function choosePlan(
 ) {
   const t = createTranslator(locale);
   const plan = t(`plans.${planKey}`);
-  await page.getByRole('link', { name: t('nav.billing') }).click();
+  await openFromMenu(page, locale, t('nav.billing'));
   const form = page.getByRole('form', { name: plan });
   if (teachers !== undefined) await form.getByLabel(t('billing.teachers')).fill(String(teachers));
   await form.getByRole('button', { name: t('billing.choose', { plan }) }).click();

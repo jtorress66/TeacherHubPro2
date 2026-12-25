@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { answerRequest, askFamilies } from './consent-helpers.ts';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFromMenu } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -17,7 +17,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     // Whoever runs the school asks every family about photos on the school website.
     await signUp(page, locale);
     const classPath = await classWithStudents(page, locale);
-    await page.getByRole('link', { name: t('consent.navLink'), exact: true }).click();
+    await openFromMenu(page, locale, t('consent.navLink'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('consent.pageTitle'));
     await askFamilies(page, locale, {
       title,

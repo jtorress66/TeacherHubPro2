@@ -7,7 +7,7 @@ import {
   quizPdf,
   studentAnswers,
 } from './grading-helpers.ts';
-import { signUp, studentLink } from './helpers.ts';
+import { signUp, studentLink, openFold } from './helpers.ts';
 
 for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -138,6 +138,7 @@ test('Google Classroom (local stand-in) connects, imports a roster and shares an
   ).toBeVisible();
 
   await page.goto(classPath);
+  await openFold(page, t('classes.addStudents'));
   const roster = page.getByRole('form', { name: t('classroom.importRoster') });
   await roster.getByRole('button', { name: t('classroom.importRoster') }).click();
   await expect(roster.getByRole('status')).toHaveText(

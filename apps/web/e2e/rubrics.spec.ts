@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFromMenu } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -11,7 +11,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await signUp(page, locale);
 
     // Start blank, fill a cell, save, and find it again after a reload.
-    await page.getByRole('link', { name: t('nav.rubrics'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.rubrics'));
     const blank = page.getByRole('form', { name: t('rubrics.startBlank') });
     await blank.getByLabel(t('rubrics.title')).fill('Lab report');
     await blank.getByLabel(t('rubrics.criteria')).fill('2');
@@ -45,7 +45,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     // Draft one with the AI (the worker's stand-in), with ESL support, in the other language,
     // and keep it.
     const other = locale === 'en' ? 'es' : 'en';
-    await page.getByRole('link', { name: t('nav.rubrics'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.rubrics'));
     const draft = page.getByRole('form', { name: t('rubrics.aiDraft') });
     await draft.getByLabel(t('rubrics.topic')).fill('Volcano poster');
     await draft.getByLabel(t('assistant.language')).selectOption(other);

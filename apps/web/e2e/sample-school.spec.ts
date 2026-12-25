@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { resetSampleSchoolLimit } from './database.ts';
-import { skipTour } from './helpers.ts';
+import { skipTour, openFromMenu } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
   await resetSampleSchoolLimit();
@@ -41,7 +41,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page.getByRole('link', { name: t('sample.className') })).toBeVisible();
 
     // One real AI draft uses one try.
-    await page.getByRole('link', { name: t('nav.rubrics'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.rubrics'));
     const draft = page.getByRole('form', { name: t('rubrics.aiDraft') });
     await draft.getByLabel(t('rubrics.topic')).fill('Volcano poster');
     await draft.getByRole('button', { name: t('rubrics.generate') }).click();
@@ -50,10 +50,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     );
 
     // Payments and connections say they come with the free trial.
-    await page.getByRole('link', { name: t('nav.billing'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.billing'));
     await expect(page.getByTestId('sample-locked')).toHaveText(t('sampleSchool.locked'));
     await expect(page.getByLabel(t('billing.teachers'))).toHaveCount(0);
-    await page.getByRole('link', { name: t('nav.connectedTools'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.connectedTools'));
     await expect(page.getByTestId('sample-locked')).toHaveText(t('sampleSchool.locked'));
 
     // Once the sample school's session is gone, the app says it has ended.

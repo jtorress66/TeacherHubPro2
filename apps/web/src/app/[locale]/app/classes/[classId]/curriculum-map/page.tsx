@@ -22,6 +22,7 @@ import {
   mapFilterOf,
   monthNames,
   reviewHref,
+  scheduleHref,
 } from '../../../../../../server/curriculum-map-view.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
 import { gradeOf, subjectOf } from '../../../../../../server/reteach-prefill.ts';
@@ -40,6 +41,9 @@ type Props = LocaleParams & {
 };
 
 export const metadata: Metadata = { title: 'TeacherHubPro' };
+
+/** What to do on the map, in the order a teacher does it. */
+const steps = ['standards.mapStep1', 'standards.mapStep2', 'standards.mapStep3'] as const;
 
 /** One stage of a standard: done or not, always said in words and not only by its color. */
 function Stage(props: {
@@ -224,7 +228,7 @@ export default async function CurriculumMapPage(props: Props) {
     app.getStandardsBook.execute({ actor: user }),
   ]);
   if (!found.ok) notFound();
-  const { cls, chosen } = found.value;
+  const { cls, chosen, maySchedule } = found.value;
   const said = subjectOf(cls.subject);
   const base = `/${locale}/app/classes/${cls.id}`;
   const form = (start: { subject: string; grade: string; course?: string }, main: string) => (
@@ -302,12 +306,29 @@ export default async function CurriculumMapPage(props: Props) {
       {back}
       <header className="page-hero card school-hero">
         {heading}
+        <ol className="map-steps">
+          {steps.map((step) => (
+            <li key={step}>{t(step)}</li>
+          ))}
+        </ol>
         <MapStats locale={locale} summary={map.summary} />
-        <p className={`map-pace ${map.summary.behind > 0 ? 'is-behind' : ''}`}>
-          {map.scheduled
-            ? t('standards.mapBehind', { count: map.summary.behind })
-            : t('standards.mapNoSchedule')}
-        </p>
+        {map.scheduled ? (
+          <p className={`map-pace ${map.summary.behind > 0 ? 'is-behind' : ''}`}>
+            {t('standards.mapBehind', { count: map.summary.behind })}
+          </p>
+        ) : (
+          <div className="map-pace map-no-schedule">
+            <p>
+              {t('standards.mapNoSchedule')}{' '}
+              {t(maySchedule ? 'standards.scheduleOpenHint' : 'standards.mapNoScheduleOthers')}
+            </p>
+            {maySchedule ? (
+              <Link className="button secondary" href={scheduleHref(locale, basis, cls.id)}>
+                {t('standards.scheduleOpen')}
+              </Link>
+            ) : null}
+          </div>
+        )}
         <details className="map-change" open={map.rows.length === 0}>
           <summary>{t('standards.mapChange')}</summary>
           {form(

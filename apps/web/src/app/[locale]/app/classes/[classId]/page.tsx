@@ -9,6 +9,8 @@ import {
   CopyStudentsForm,
   ImportStudentsForm,
 } from '../../../../../components/roster-forms.tsx';
+import { ClassTools } from '../../../../../components/class-tools.tsx';
+import { Fold } from '../../../../../components/fold.tsx';
 import { ImportRosterForm } from '../../../../../components/assignment-tools.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { ltiCourseOption } from '../../../../../server/lti.ts';
@@ -56,6 +58,7 @@ export default async function ClassPage(props: Props) {
   const teamsClasses = (await app.teams?.listClasses.execute({ actor: user })) ?? null;
   const ltiCourses = (await app.lti?.listCourses.execute({ actor: user })) ?? null;
   const archived = cls.archivedAt !== null;
+  const classPath = `/${locale}/app/classes/${cls.id}`;
 
   return (
     <section className="stack">
@@ -68,68 +71,22 @@ export default async function ClassPage(props: Props) {
       <p className="muted" data-testid="class-schedule">
         {scheduleSummary(cls.schedule, locale)}
       </p>
-      <p className="actions">
-        <Link href={`/${locale}/app/classes/${cls.id}/attendance`} className="button">
-          {t('attendance.take')}
-        </Link>
-        <Link
-          href={`/${locale}/app/classes/${cls.id}/attendance/report`}
-          className="button secondary"
-        >
-          {t('attendance.report')}
-        </Link>
-        <Link href={`/${locale}/app/classes/${cls.id}/assignments`} className="button secondary">
-          {t('assignmentsPage.open')}
-        </Link>
-        <Link href={`/${locale}/app/classes/${cls.id}/gradebook`} className="button secondary">
-          {t('gradebook.open')}
-        </Link>
-        <Link href={`/${locale}/app/classes/${cls.id}/report-cards`} className="button secondary">
-          {t('gradebook.reportCards')}
-        </Link>
-        <Link href={`/${locale}/app/classes/${cls.id}/standards`} className="button secondary">
-          {t('standards.coverageOpen')}
-        </Link>
-        {school.preview ? (
-          <Link
-            href={`/${locale}/app/classes/${cls.id}/curriculum-map`}
-            className="button secondary"
-          >
-            {t('standards.mapTitle')}
-          </Link>
-        ) : null}
-        {school.preview ? (
-          <Link href={`/${locale}/app/classes/${cls.id}/skills`} className="button secondary">
-            {t('skills.open')}
-          </Link>
-        ) : null}
-        {school.preview ? (
-          <Link href={`/${locale}/app/classes/${cls.id}/helper`} className="button secondary">
-            {t('skills.helperNav')}
-          </Link>
-        ) : null}
-        {school.preview ? (
-          <Link href={`/${locale}/app/classes/${cls.id}/projects`} className="button secondary">
-            {t('skills.projectNav')}
-          </Link>
-        ) : null}
-        <Link href={`/${locale}/app/classes/${cls.id}/student-links`} className="button secondary">
-          {t('studentLinks.open')}
-        </Link>
-        <Link href={`/${locale}/app/classes/${cls.id}/portal-links`} className="button secondary">
-          {t('portalLinks.open')}
-        </Link>
-        <Link href={`/${locale}/app/classes/${cls.id}/sub-packet`} className="button secondary">
-          {t('subPacket.open')}
-        </Link>
-        <Link href={`/${locale}/app/classes/${cls.id}/pickup-list`} className="button secondary">
-          {t('contacts.pickupLink')}
-        </Link>
+      <p className="class-jump">
+        <a href="#students">{t('classes.studentCount', { count: roster.length })} ↓</a>
       </p>
       {archived ? (
         <p role="status" className="notice">
           {t('classes.archivedNotice')}
         </p>
+      ) : null}
+      {archived ? (
+        <form action={restoreClassAction}>
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="classId" value={cls.id} />
+          <button type="submit" className="button secondary">
+            {t('classes.restore')}
+          </button>
+        </form>
       ) : null}
       {cls.sample && !archived ? (
         <>
@@ -144,157 +101,167 @@ export default async function ClassPage(props: Props) {
             </button>
           </form>
         </>
-      ) : (
-        <form action={archived ? restoreClassAction : archiveClassAction}>
-          <input type="hidden" name="locale" value={locale} />
-          <input type="hidden" name="classId" value={cls.id} />
-          <button type="submit" className="button secondary">
-            {archived ? t('classes.restore') : t('classes.archive')}
-          </button>
-        </form>
-      )}
+      ) : null}
 
-      <section className="stack" aria-labelledby="roster-heading">
-        <h2 id="roster-heading">
-          {t('students.roster')}{' '}
-          <span className="muted">({t('classes.studentCount', { count: roster.length })})</span>
-        </h2>
-        {roster.length === 0 ? (
-          <p className="muted">{t('students.empty')}</p>
-        ) : (
-          <TableScroll>
-            <table className="roster">
-              <thead>
-                <tr>
-                  <th scope="col">{t('students.lastName')}</th>
-                  <th scope="col">{t('students.firstName')}</th>
-                  <th scope="col">{t('students.studentNumber')}</th>
-                  {anySupports ? <th scope="col">{t('skills.rosterSupportsColumn')}</th> : null}
-                  <th scope="col">
-                    <span className="visually-hidden">{t('students.edit')}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {roster.map((student) => (
-                  <tr key={student.id}>
-                    <td>
-                      <Link href={`/${locale}/app/classes/${cls.id}/students/${student.id}`}>
-                        {student.lastName}
-                      </Link>
-                    </td>
-                    <td>{student.firstName}</td>
-                    <td>{student.studentNumber ?? ''}</td>
-                    {anySupports ? (
-                      <td>
-                        {(supports[student.id]?.length ?? 0) === 0 ? null : (
-                          <Link
-                            className="chip support-chip"
-                            data-testid="roster-supports"
-                            href={`/${locale}/app/classes/${cls.id}/students/${student.id}#supports`}
-                            title={(supports[student.id] ?? [])
-                              .map((support) => t(`skills.support_${support}`))
-                              .join(', ')}
-                          >
-                            {t('skills.rosterSupports', {
-                              count: supports[student.id]?.length ?? 0,
-                            })}
+      <div className="class-columns">
+        <ClassTools locale={locale} classPath={classPath} has2={school.preview} />
+        <div className="stack class-roster">
+          <section className="stack" aria-labelledby="roster-heading" id="students">
+            <h2 id="roster-heading">
+              {t('students.roster')}{' '}
+              <span className="muted">({t('classes.studentCount', { count: roster.length })})</span>
+            </h2>
+            {roster.length === 0 ? (
+              <p className="muted">{t('students.empty')}</p>
+            ) : (
+              <TableScroll>
+                <table className="roster">
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('students.lastName')}</th>
+                      <th scope="col">{t('students.firstName')}</th>
+                      <th scope="col">{t('students.studentNumber')}</th>
+                      {anySupports ? <th scope="col">{t('skills.rosterSupportsColumn')}</th> : null}
+                      <th scope="col">
+                        <span className="visually-hidden">{t('students.edit')}</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {roster.map((student) => (
+                      <tr key={student.id}>
+                        <td>
+                          <Link href={`/${locale}/app/classes/${cls.id}/students/${student.id}`}>
+                            {student.lastName}
                           </Link>
-                        )}
-                      </td>
-                    ) : null}
-                    <td className="row-actions">
-                      {archived ? null : (
-                        <>
-                          <Link
-                            href={`/${locale}/app/classes/${cls.id}/students/${student.id}/edit`}
-                            aria-label={`${t('students.edit')} ${student.firstName} ${student.lastName}`}
-                          >
-                            {t('students.edit')}
-                          </Link>
-                          <form action={deleteStudentAction}>
-                            <input type="hidden" name="locale" value={locale} />
-                            <input type="hidden" name="classId" value={cls.id} />
-                            <input type="hidden" name="studentId" value={student.id} />
-                            <button
-                              type="submit"
-                              className="link-button"
-                              aria-label={`${t('students.delete')} ${student.firstName} ${student.lastName}`}
-                            >
-                              {t('students.delete')}
-                            </button>
-                          </form>
-                        </>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </TableScroll>
-        )}
-      </section>
+                        </td>
+                        <td>{student.firstName}</td>
+                        <td>{student.studentNumber ?? ''}</td>
+                        {anySupports ? (
+                          <td>
+                            {(supports[student.id]?.length ?? 0) === 0 ? null : (
+                              <Link
+                                className="chip support-chip"
+                                data-testid="roster-supports"
+                                href={`/${locale}/app/classes/${cls.id}/students/${student.id}#supports`}
+                                title={(supports[student.id] ?? [])
+                                  .map((support) => t(`skills.support_${support}`))
+                                  .join(', ')}
+                              >
+                                {t('skills.rosterSupports', {
+                                  count: supports[student.id]?.length ?? 0,
+                                })}
+                              </Link>
+                            )}
+                          </td>
+                        ) : null}
+                        <td className="row-actions">
+                          {archived ? null : (
+                            <>
+                              <Link
+                                href={`/${locale}/app/classes/${cls.id}/students/${student.id}/edit`}
+                                aria-label={`${t('students.edit')} ${student.firstName} ${student.lastName}`}
+                              >
+                                {t('students.edit')}
+                              </Link>
+                              <form action={deleteStudentAction}>
+                                <input type="hidden" name="locale" value={locale} />
+                                <input type="hidden" name="classId" value={cls.id} />
+                                <input type="hidden" name="studentId" value={student.id} />
+                                <button
+                                  type="submit"
+                                  className="link-button"
+                                  aria-label={`${t('students.delete')} ${student.firstName} ${student.lastName}`}
+                                >
+                                  {t('students.delete')}
+                                </button>
+                              </form>
+                            </>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableScroll>
+            )}
+          </section>
 
-      {archived ? null : (
-        <div className="settings-grid">
-          <section className="card stack" aria-labelledby="add-student-heading">
-            <h2 id="add-student-heading">{t('students.add')}</h2>
-            <AddStudentForm locale={locale} classId={cls.id} />
-          </section>
-          <section className="card stack" aria-labelledby="import-heading">
-            <h2 id="import-heading">{t('students.importTitle')}</h2>
-            <ImportStudentsForm locale={locale} classId={cls.id} />
-          </section>
-          <section className="card stack" aria-labelledby="copy-heading">
-            <h2 id="copy-heading">{t('students.copyTitle')}</h2>
-            <CopyStudentsForm locale={locale} classId={cls.id} classes={otherClasses} />
-          </section>
+          {archived ? null : (
+            <>
+              <Fold title={t('classes.addStudents')} startOpen={roster.length === 0}>
+                <div className="settings-grid">
+                  <section className="card stack" aria-labelledby="add-student-heading">
+                    <h2 id="add-student-heading">{t('students.add')}</h2>
+                    <AddStudentForm locale={locale} classId={cls.id} />
+                  </section>
+                  <section className="card stack" aria-labelledby="import-heading">
+                    <h2 id="import-heading">{t('students.importTitle')}</h2>
+                    <ImportStudentsForm locale={locale} classId={cls.id} />
+                  </section>
+                  <section className="card stack" aria-labelledby="copy-heading">
+                    <h2 id="copy-heading">{t('students.copyTitle')}</h2>
+                    <CopyStudentsForm locale={locale} classId={cls.id} classes={otherClasses} />
+                  </section>
+                </div>
+                {courses.ok ? (
+                  <section className="card stack" aria-labelledby="classroom-import-heading">
+                    <h2 id="classroom-import-heading">{t('classroom.importRoster')}</h2>
+                    <ImportRosterForm
+                      locale={locale}
+                      classId={cls.id}
+                      courses={courses.value.map((course) => ({
+                        id: course.id,
+                        name: course.name,
+                      }))}
+                    />
+                  </section>
+                ) : null}
+                {teamsClasses?.ok === true && teamsClasses.value.length > 0 ? (
+                  <section className="card stack" aria-labelledby="teams-import-heading">
+                    <h2 id="teams-import-heading">{t('teams.importRoster')}</h2>
+                    <ImportRosterForm
+                      locale={locale}
+                      classId={cls.id}
+                      courses={teamsClasses.value}
+                      destination="teams"
+                    />
+                    <p className="hint">{t('teams.note')}</p>
+                  </section>
+                ) : null}
+                {ltiCourses?.ok === true && ltiCourses.value.length > 0 ? (
+                  <section className="card stack" aria-labelledby="lti-import-heading">
+                    <h2 id="lti-import-heading">{t('lti.importRoster')}</h2>
+                    <ImportRosterForm
+                      locale={locale}
+                      classId={cls.id}
+                      courses={ltiCourses.value.map((course) => ({
+                        id: ltiCourseOption(course),
+                        name: course.title,
+                      }))}
+                      destination="lti"
+                    />
+                    <p className="hint">{t('lti.importHint')}</p>
+                    <p className="hint">{t('lti.importNote')}</p>
+                  </section>
+                ) : null}
+              </Fold>
+              <Fold title={t('classes.settings')}>
+                <ClassForm locale={locale} semesters={semesters} cls={cls} />
+                {cls.sample ? null : (
+                  <form action={archiveClassAction}>
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="classId" value={cls.id} />
+                    <button type="submit" className="button secondary">
+                      {t('classes.archive')}
+                    </button>
+                  </form>
+                )}
+              </Fold>
+            </>
+          )}
         </div>
-      )}
-      {archived ? null : (
-        <details className="card">
-          <summary>{t('classes.save')}</summary>
-          <ClassForm locale={locale} semesters={semesters} cls={cls} />
-        </details>
-      )}
-      {courses.ok && !archived ? (
-        <section className="card stack" aria-labelledby="classroom-import-heading">
-          <h2 id="classroom-import-heading">{t('classroom.importRoster')}</h2>
-          <ImportRosterForm
-            locale={locale}
-            classId={cls.id}
-            courses={courses.value.map((course) => ({ id: course.id, name: course.name }))}
-          />
-        </section>
-      ) : null}
-      {teamsClasses?.ok === true && teamsClasses.value.length > 0 && !archived ? (
-        <section className="card stack" aria-labelledby="teams-import-heading">
-          <h2 id="teams-import-heading">{t('teams.importRoster')}</h2>
-          <ImportRosterForm
-            locale={locale}
-            classId={cls.id}
-            courses={teamsClasses.value}
-            destination="teams"
-          />
-          <p className="hint">{t('teams.note')}</p>
-        </section>
-      ) : null}
-      {ltiCourses?.ok === true && ltiCourses.value.length > 0 && !archived ? (
-        <section className="card stack" aria-labelledby="lti-import-heading">
-          <h2 id="lti-import-heading">{t('lti.importRoster')}</h2>
-          <ImportRosterForm
-            locale={locale}
-            classId={cls.id}
-            courses={ltiCourses.value.map((course) => ({
-              id: ltiCourseOption(course),
-              name: course.title,
-            }))}
-            destination="lti"
-          />
-          <p className="hint">{t('lti.importHint')}</p>
-          <p className="hint">{t('lti.importNote')}</p>
-        </section>
-      ) : null}
+      </div>
     </section>
   );
 }

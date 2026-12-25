@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { joinSchoolOf } from './database.ts';
 import { docxFile } from './docx.ts';
-import { continueHere, logIn, signUp } from './helpers.ts';
+import { continueHere, logIn, signUp, openFromMenu } from './helpers.ts';
 
 const guideLines = [
   'Grade 4 Mathematics Pacing Guide',
@@ -18,7 +18,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const t = createTranslator(locale);
     const ownerEmail = await signUp(page, locale);
 
-    await page.getByRole('link', { name: t('curriculum.link') }).click();
+    await openFromMenu(page, locale, t('curriculum.link'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('curriculum.title'));
     await expect(page.getByText(t('curriculum.empty'))).toBeVisible();
     const form = page.getByRole('form', { name: t('curriculum.addHeading') });

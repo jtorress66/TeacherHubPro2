@@ -104,6 +104,11 @@ export default async function SchoolMapPage(props: Props) {
           <p className="muted">{school.name}</p>
           <p>{t('standards.schoolMapIntro')}</p>
         </div>
+        <ol className="map-steps">
+          <li>{t('standards.schoolMapStep1')}</li>
+          <li>{t(maySchedule ? 'standards.schoolMapStep2' : 'standards.schoolMapStep2View')}</li>
+          <li>{t('standards.schoolMapStep3')}</li>
+        </ol>
         {maySchedule ? (
           <p className="schedule-link">
             <Link

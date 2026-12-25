@@ -3,7 +3,7 @@ import { extractText, getDocumentProxy } from 'unpdf';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { pdfPageCount } from '@thp/testing';
 import { formatGpa, formatPercent } from '../src/server/gradebook-display.ts';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFromMenu } from './helpers.ts';
 
 type Status = '' | 'late' | 'missing' | 'excused';
 
@@ -180,7 +180,7 @@ test('a school logo uploaded in settings appears on the dashboard and report car
   await signUp(page, 'en');
   const classPath = await classWithStudents(page, 'en');
 
-  await page.getByRole('link', { name: t('nav.settings') }).click();
+  await openFromMenu(page, 'en', t('nav.settings'));
   await page.getByLabel(t('settings.logoFile')).setInputFiles({
     name: 'logo.png',
     mimeType: 'image/png',

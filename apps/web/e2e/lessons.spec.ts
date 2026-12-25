@@ -1,12 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFromMenu } from './helpers.ts';
 
 /** AI slides (the local stand-in: four slides, a quick check last), kept; returns their page. */
 async function draftSlides(page: Page, locale: Locale): Promise<string> {
   const t = createTranslator(locale);
-  await page.getByRole('link', { name: t('nav.presentations'), exact: true }).click();
+  await openFromMenu(page, locale, t('nav.presentations'));
   await page.getByRole('link', { name: t('presentations.generate') }).click();
   const form = page.getByRole('form', { name: t('presentations.generate') });
   await form.getByLabel(t('assistant.topic'), { exact: true }).fill('Volcanes');

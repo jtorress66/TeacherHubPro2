@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createTranslator } from '@thp/i18n';
-import { signUp } from '../helpers.ts';
+import { signUp, openFromMenu } from '../helpers.ts';
 
 /**
  * Stripe Checkout renders card inputs inside embedded Stripe frames, so each field is searched for
@@ -185,7 +185,7 @@ test('a teacher signs up and buys the Individual monthly plan on Stripe Checkout
   await signUp(page, 'en', undefined, { confirm: false });
   await expect(page.getByTestId('school-name')).toHaveText(/^Escuela /u);
 
-  await page.getByRole('link', { name: t('nav.billing') }).click();
+  await openFromMenu(page, 'en', t('nav.billing'));
   const plan = t('plans.individual_monthly');
   await page
     .getByRole('form', { name: plan })

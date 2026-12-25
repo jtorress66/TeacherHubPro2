@@ -84,7 +84,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await continueHere(teacherPage, locale);
     await expect(teacherPage).toHaveURL(new RegExp(`/${locale}/app`));
     await expect(
-      teacherPage.getByRole('link', { name: t('admissions.navLink'), exact: true }),
+      teacherPage.getByRole('link', {
+        name: t('admissions.navLink'),
+        exact: true,
+        includeHidden: true,
+      }),
     ).toHaveCount(0);
     const blocked = await teacherPage.goto(`/${locale}/app/applications`);
     expect(blocked?.status()).toBe(404);

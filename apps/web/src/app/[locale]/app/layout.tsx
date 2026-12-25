@@ -3,13 +3,20 @@ import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { hasConfirmedEmail, isAdminOf } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
-import { AppNav, type NavGroup } from '../../../components/app-nav.tsx';
+import { AppNav, type NavGroup, type NavLink } from '../../../components/app-nav.tsx';
 import { TimeZoneCookie } from '../../../components/browser-helpers.tsx';
 import { WatchHow, type WatchHowVideo } from '../../../components/watch-how.tsx';
 import { ConfirmEmailBanner } from '../../../components/confirm-email-forms.tsx';
 import { Logo } from '../../../components/logo.tsx';
 import { SampleBar } from '../../../components/sample-bar.tsx';
 import { getAppContainer } from '../../../container.ts';
+import {
+  afterPlanLinks,
+  appMenu,
+  menuTitles,
+  type MenuCount,
+  type MenuLink,
+} from '../../../server/app-menu.ts';
 import { tourChapters, type TourChapterId } from '../../../server/demo-tour.ts';
 import { demoVideo } from '../../../server/demo-videos.ts';
 import { requireUser } from '../../_lib/auth.ts';
@@ -46,132 +53,36 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
   // The structured pilot: the same people; a principal only views it.
   const seesPilot = school.preview && (await app.getPilots.isOpenTo(user));
   const base = `/${locale}/app`;
-  const groups: NavGroup[] = [
-    {
-      title: t('nav.groupPlan'),
-      links: [
-        { href: base, label: t('nav.dashboard'), icon: 'dashboard' },
-        { href: `${base}/plans`, label: t('nav.lessonPlans'), icon: 'plans' },
-        { href: `${base}/assistant`, label: t('nav.assistant'), icon: 'assistant' },
-        { href: `${base}/presentations`, label: t('nav.presentations'), icon: 'presentations' },
-        { href: `${base}/rubrics`, label: t('nav.rubrics'), icon: 'rubrics' },
-        { href: `${base}/curriculum`, label: t('curriculum.link'), icon: 'curriculum' },
-        { href: `${base}/prep`, label: t('nav.prep'), icon: 'prep', badge: readyPrep },
-        ...(school.preview
-          ? [
-              { href: `${base}/growth`, label: t('skills.growthNav'), icon: 'growth' as const },
-              { href: `${base}/library`, label: t('skills.libraryNav'), icon: 'library' as const },
-            ]
-          : []),
-      ],
-    },
-    {
-      title: t('nav.groupTeach'),
-      links: [
-        { href: `${base}/classes`, label: t('nav.classes'), icon: 'classes' },
-        { href: `${base}/attendance`, label: t('nav.attendance'), icon: 'attendance' },
-        { href: `${base}/assignments`, label: t('nav.assignments'), icon: 'assignments' },
-        { href: `${base}/students`, label: t('student360.navLink'), icon: 'students' },
-        { href: `${base}/gradebook`, label: t('nav.gradebook'), icon: 'gradebook' },
-        { href: `${base}/games`, label: t('nav.games'), icon: 'games' },
-        { href: `${base}/live`, label: t('nav.live'), icon: 'live' },
-        { href: `${base}/learning`, label: t('nav.learning'), icon: 'learning' },
-        { href: `${base}/approvals`, label: t('nav.approvals'), icon: 'approvals' },
-        {
-          href: `${base}/announcements`,
-          label: t('schoolNews.navAnnouncements'),
-          icon: 'announcements',
-        },
-        {
-          href: `${base}/school-calendar`,
-          label: t('schoolNews.navCalendar'),
-          icon: 'schoolCalendar',
-        },
-        { href: `${base}/lunch-menu`, label: t('lunchMenu.navLink'), icon: 'lunchMenu' },
-        { href: `${base}/documents`, label: t('documents.navLink'), icon: 'documents' },
-        { href: `${base}/consent`, label: t('consent.navLink'), icon: 'consent' },
-        {
-          href: `${base}/messages`,
-          label: t('familyMessages.navLink'),
-          icon: 'messages',
-          badge: unreadMessages,
-        },
-      ],
-    },
-    {
-      title: t('nav.groupAccount'),
-      links: [
-        { href: `${base}/semesters`, label: t('nav.semesters'), icon: 'semesters' },
-        { href: `${base}/billing`, label: t('nav.billing'), icon: 'billing' },
-        ...(canInvite
-          ? [{ href: `${base}/invite`, label: t('nav.invite'), icon: 'invite' as const }]
-          : []),
-        ...(managesSchool
-          ? [
-              {
-                href: `${base}/applications`,
-                label: t('admissions.navLink'),
-                icon: 'applications' as const,
-                badge: newApplications,
-              },
-              {
-                href: `${base}/school`,
-                label: t('nav.schoolOverview'),
-                icon: 'schoolOverview' as const,
-              },
-            ]
-          : []),
-        { href: `${base}/integrations`, label: t('nav.connectedTools'), icon: 'connectedTools' },
-        { href: `${base}/settings`, label: t('nav.settings'), icon: 'settings' },
-      ],
-    },
-  ];
-  const adminLinks: NavGroup['links'] = [
-    ...(isAdminOf(user, user.schoolId)
-      ? [{ href: `${base}/admin`, label: t('nav.schoolUsers'), icon: 'admin' as const }]
-      : []),
-    // A principal views the school learning dashboard; admins reach it from the school overview.
-    ...(school.preview && user.role === 'principal'
-      ? [
-          {
-            href: `${base}/school/learning`,
-            label: t('skills.schoolNav'),
-            icon: 'schoolOverview' as const,
-          },
-          {
-            href: `${base}/school/curriculum-map`,
-            label: t('standards.mapTitle'),
-            icon: 'curriculum' as const,
-          },
-        ]
-      : []),
-    ...(seesPrivacy
-      ? [{ href: `${base}/privacy`, label: t('skills.privacyNav'), icon: 'privacy' as const }]
-      : []),
-    ...(seesPilot
-      ? [{ href: `${base}/pilot`, label: t('skills.pilotNav'), icon: 'pilot' as const }]
-      : []),
-    // Verified impact reports: the same people as the pilot; a principal only views them.
-    ...(seesPilot
-      ? [{ href: `${base}/impact`, label: t('skills.impactNav'), icon: 'impact' as const }]
-      : []),
-    ...(user.role === 'super_admin'
-      ? [{ href: `${base}/super-admin`, label: t('nav.superAdmin'), icon: 'superAdmin' as const }]
-      : []),
-  ];
-  if (adminLinks.length > 0) groups.push({ title: t('nav.groupAdmin'), links: adminLinks });
+  const counts: Readonly<Record<MenuCount, number>> = {
+    prep: readyPrep,
+    messages: unreadMessages,
+    applications: newApplications,
+  };
+  const menu = appMenu({
+    has2: school.preview,
+    invites: canInvite,
+    managesSchool,
+    managesUsers: isAdminOf(user, user.schoolId),
+    isPrincipal: user.role === 'principal',
+    seesPrivacy,
+    seesPilot,
+    isSuperAdmin: user.role === 'super_admin',
+  });
+  const shown = (links: readonly MenuLink[]): NavLink[] =>
+    links.map(({ path, label, icon, count }) => ({
+      href: `${base}${path}`,
+      label: t(label),
+      icon,
+      ...(count === undefined ? {} : { badge: counts[count] }),
+    }));
   // Once the trial or plan ends, only choosing a plan and Settings (download or delete) are left.
-  const shownGroups: NavGroup[] = access.hasAccess
-    ? groups
-    : [
-        {
-          title: t('nav.groupAccount'),
-          links: [
-            { href: `${base}/billing`, label: t('nav.billing'), icon: 'billing' },
-            { href: `${base}/settings`, label: t('nav.settings'), icon: 'settings' },
-          ],
-        },
-      ];
+  const everyday = shown(access.hasAccess ? menu.everyday : afterPlanLinks);
+  const groups: NavGroup[] = access.hasAccess
+    ? menu.groups.map(({ id, links }) => ({
+        title: t(`nav.${menuTitles[id]}`),
+        links: shown(links),
+      }))
+    : [];
 
   // "Watch how" videos for the pages a teacher can open (none once the plan has ended).
   const watchHow: Partial<Record<TourChapterId, WatchHowVideo>> = {};
@@ -202,7 +113,8 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
           label={t('app.name')}
           menuLabel={t('nav.menu')}
           logOutLabel={t('nav.logOut')}
-          groups={shownGroups}
+          everyday={everyday}
+          groups={groups}
         />
       </aside>
       <main className="app-main">

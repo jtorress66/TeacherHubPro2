@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFold } from './helpers.ts';
 
 /** A Word document as the browser uploads it: a ZIP archive, which is all the app checks. */
 const wordDocument = Buffer.concat([Buffer.from('PK\u0003\u0004'), Buffer.alloc(64)]);
@@ -36,6 +36,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     ).toEqual([]);
 
     await page.goto(classPath);
+    await openFold(page, t('classes.addStudents'));
     const roster = page.getByRole('form', { name: t('teams.importRoster') });
     await roster.getByLabel(t('teams.class')).selectOption({ label: 'Local Teams class' });
     await roster.getByRole('button', { name: t('teams.importRoster') }).click();

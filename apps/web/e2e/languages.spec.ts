@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp } from './helpers.ts';
+import { signUp, openFromMenu } from './helpers.ts';
 
 // The languages translated beyond English and Spanish: the site, Chat with Ed and the app speak
 // them on every page.
@@ -20,8 +20,7 @@ for (const locale of ['fr', 'pt', 'de', 'it', 'zh'] as const satisfies readonly 
     ).toBeVisible();
 
     await signUp(page, locale);
-    await expect(page.getByRole('link', { name: t('nav.rubrics'), exact: true })).toBeVisible();
-    await page.getByRole('link', { name: t('nav.rubrics'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.rubrics'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('rubrics.heading'));
   });
 }

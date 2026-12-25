@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp } from './helpers.ts';
+import { signUp, openFromMenu } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   test(`the account owner sees the school's use and turns AI and student flags off and on (${locale})`, async ({
@@ -11,7 +11,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await page.getByRole('button', { name: t('sample.add') }).click();
     await expect(page.getByTestId('sample-notice')).toBeVisible();
 
-    await page.getByRole('link', { name: t('nav.schoolOverview') }).click();
+    await openFromMenu(page, locale, t('nav.schoolOverview'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('schoolOverview.title'));
     await expect(page.getByTestId('usage-row')).toHaveCount(1);
     await expect(page.getByTestId('usage-row')).toContainText('Ana López');

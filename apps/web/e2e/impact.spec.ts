@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { joinSchoolOf, makePrincipal, makeSuperAdmin, setPreviewOf } from './database.ts';
-import { continueHere, logIn, signUp, skipTour, uniqueEmail } from './helpers.ts';
+import { continueHere, logIn, signUp, skipTour, uniqueEmail, openFromMenu } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -95,7 +95,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await register(page, locale, classPath, dayFromToday(-20), []);
 
     await page.goto(`/${locale}/app`);
-    await page.getByRole('link', { name: t('skills.impactNav'), exact: true }).click();
+    await openFromMenu(page, locale, t('skills.impactNav'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('skills.impactNav'));
     await expect(page.getByText(t('skills.impactStep4'))).toBeVisible();
 
@@ -215,7 +215,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await makePrincipal(principal.email);
     const p = principal.page;
     await signInAgain(p, locale, principal.email);
-    await p.getByRole('link', { name: t('skills.impactNav'), exact: true }).click();
+    await openFromMenu(p, locale, t('skills.impactNav'));
     await expect(p.getByTestId('impact-view-only')).toHaveText(t('skills.impactViewOnly'));
     await expect(p.getByRole('form', { name: t('skills.impactMakeTitle') })).toHaveCount(0);
     await p.getByRole('link', { name: title }).click();
@@ -229,7 +229,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await joinSchoolOf(teacher.email, email);
     await signInAgain(teacher.page, locale, teacher.email);
     await expect(
-      teacher.page.getByRole('link', { name: t('skills.impactNav'), exact: true }),
+      teacher.page.getByRole('link', {
+        name: t('skills.impactNav'),
+        exact: true,
+        includeHidden: true,
+      }),
     ).toHaveCount(0);
     expect((await teacher.page.goto(`/${locale}/app/impact`))?.status()).toBe(404);
     expect((await teacher.page.goto(reportPath))?.status()).toBe(404);

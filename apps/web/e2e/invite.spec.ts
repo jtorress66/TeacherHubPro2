@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp, uniqueEmail } from './helpers.ts';
+import { signUp, uniqueEmail, openFromMenu } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   test(`a colleague joins through the invite link and pays: the inviter gets a free month (${locale})`, async ({
@@ -9,7 +9,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const t = createTranslator(locale);
     const inviter = await (await browser.newContext()).newPage();
     await signUp(inviter, locale, uniqueEmail('inviter'));
-    await inviter.getByRole('link', { name: t('nav.invite') }).click();
+    await openFromMenu(inviter, locale, t('nav.invite'));
     await expect(inviter.getByRole('heading', { level: 1 })).toHaveText(t('invite.title'));
     const link = await inviter.getByRole('textbox', { name: t('invite.linkLabel') }).inputValue();
     expect(link).toMatch(new RegExp(`/${locale}/signup\\?ref=[A-HJKMNP-Z2-9]{8}$`));
@@ -24,7 +24,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const colleague = await (await browser.newContext()).newPage();
     await colleague.goto(new URL(link).pathname + new URL(link).search);
     await signUp(colleague, locale, uniqueEmail('colleague'));
-    await colleague.getByRole('link', { name: t('nav.billing') }).click();
+    await openFromMenu(colleague, locale, t('nav.billing'));
     const plan = t('plans.individual_monthly');
     await colleague
       .getByRole('form', { name: plan })
@@ -37,7 +37,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await inviter.reload();
     await expect(stats).toContainText(t('invite.joined', { count: 1 }));
     await expect(stats).toContainText(t('invite.freeMonths', { count: 1 }));
-    await inviter.getByRole('link', { name: t('nav.billing') }).click();
+    await openFromMenu(inviter, locale, t('nav.billing'));
     await expect(inviter.getByText(t('billing.onTrial', { days: 37 }))).toBeVisible();
   });
 }

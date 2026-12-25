@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp } from './helpers.ts';
+import { signUp, openFromMenu } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -54,7 +54,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await signUp(page, locale);
     await classWithFamilyLanguages(page, locale, emails);
 
-    await page.getByRole('link', { name: t('nav.prep'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.prep'));
     const form = page.getByRole('form', { name: t('prep.newTitle') });
     await form.getByLabel(t('prep.prompt')).fill('Unit 3: the Civil War');
     await form.getByLabel(t('prep.days')).fill('2');
