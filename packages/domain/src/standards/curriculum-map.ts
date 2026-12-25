@@ -109,9 +109,10 @@ export interface ClassMapInput extends Omit<CoverageInput, 'describe'> {
   readonly taught: readonly TaughtStandard[];
 }
 
-/** The standard a code is a lettered part of ("….3.a" of "….3"), or the code itself. */
+/** The standard a code is a part of ("….3a" and "….3.a" of "….3"), or the code itself. */
 function wholeOf(code: string, codes: ReadonlySet<string>): string {
-  let whole = code;
+  const lettered = /^(.*\d)[a-z]$/u.exec(code)?.[1];
+  let whole = lettered !== undefined && codes.has(lettered) ? lettered : code;
   for (let cut = code.lastIndexOf('.'); cut > 0; cut = code.lastIndexOf('.', cut - 1)) {
     const shorter = code.slice(0, cut);
     if (codes.has(shorter)) whole = shorter;
@@ -175,10 +176,11 @@ export function classMap(input: ClassMapInput): ClassMap {
 }
 
 /** Which standards a map's filter shows. */
-export const mapFilters = ['not_started', 'to_test', 'needs_work'] as const;
+export const mapFilters = ['started', 'not_started', 'to_test', 'needs_work'] as const;
 export type MapFilter = (typeof mapFilters)[number];
 
 const shows: Readonly<Record<MapFilter, (row: MapRow) => boolean>> = {
+  started: isStarted,
   not_started: (row) => !isStarted(row),
   /** Taught, and no results yet. */
   to_test: (row) => row.taughtOn !== null && !row.tested,

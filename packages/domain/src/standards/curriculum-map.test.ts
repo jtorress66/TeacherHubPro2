@@ -4,6 +4,7 @@ import type { LocalDate } from '../shared/local-date.ts';
 import {
   classMap,
   createMapBasis,
+  filterMap,
   mapBasisKey,
   schoolMaps,
   type ClassMapInput,
@@ -21,7 +22,8 @@ const basis: MapBasis = {
 const equivalence = 'CCSS.Math.Content.4.NF.A.1';
 const compare = 'CCSS.Math.Content.4.NF.A.2';
 const joining = 'CCSS.Math.Content.4.NF.B.3';
-const joiningPart = 'CCSS.Math.Content.4.NF.B.3.a';
+/** As the list writes it, and as some teachers type it. */
+const joiningParts = ['CCSS.Math.Content.4.NF.B.3a', 'CCSS.Math.Content.4.NF.B.3.b'];
 
 const students = ['s1', 's2', 's3', 's4', 's5'] as StudentId[];
 const input = (changes: Partial<ClassMapInput> = {}): ClassMapInput => ({
@@ -112,9 +114,11 @@ describe('a class’s curriculum map', () => {
 
   it('counts a lettered part with the standard it belongs to, as one row', () => {
     const map = classMap(
-      input({ plannedWeeks: [{ weekStart: day('2026-11-02'), codes: [joiningPart] }] }),
+      input({ plannedWeeks: [{ weekStart: day('2026-11-02'), codes: joiningParts }] }),
     );
-    expect(map.rows.some((r) => r.standard.code === joiningPart)).toBe(false);
+    const codes = map.rows.map((r) => r.standard.code);
+    expect(codes.filter((code) => code.startsWith(joining))).toEqual([joining]);
+    expect(map.otherCodes).toBe(1);
     expect(rowOf(map, joining).plannedWeeks).toEqual([day('2026-11-02')]);
   });
 
@@ -139,6 +143,26 @@ describe('a class’s curriculum map', () => {
     // Given, but nothing confirmed yet.
     expect(rowOf(map, joining)).toMatchObject({ assignments: 1, tested: false, learned: false });
     expect(map.summary).toMatchObject({ tested: 2, learned: 1 });
+  });
+
+  it('filters what is started, not started, taught but not tested, and needing work', () => {
+    const { rows } = classMap(
+      input({
+        taught: [
+          { code: equivalence, taughtOn: day('2026-09-11') },
+          { code: compare, taughtOn: day('2026-09-18') },
+        ],
+        assignments: [quiz('a1', [compare])],
+        grades: scores('a1', [5, 5, 5, 5, 5]),
+      }),
+    );
+    const codes = (filter: Parameters<typeof filterMap>[1]) =>
+      filterMap(rows, filter).map((r) => r.standard.code);
+    expect(codes(null)).toHaveLength(rows.length);
+    expect(codes('started')).toEqual([equivalence, compare]);
+    expect(codes('not_started')).toHaveLength(rows.length - 2);
+    expect(codes('to_test')).toEqual([equivalence]);
+    expect(codes('needs_work')).toEqual([compare]);
   });
 
   it('says how many codes the class used that are not on this map', () => {

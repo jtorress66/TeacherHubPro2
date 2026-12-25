@@ -650,6 +650,7 @@ async function games(tour: Tour) {
     await standard.getByRole('button').click();
     await expect(standard.locator('.map-taught.is-done')).toBeVisible();
   }
+  await page.goto(`${tour.sampleClass}/curriculum-map?show=started`);
   await take(tour, 'curriculumMap');
 }
 

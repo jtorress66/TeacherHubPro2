@@ -157,20 +157,21 @@ export default async function CurriculumMapPage(props: Props) {
   );
 
   if (chosen === null) {
+    const start = {
+      subject: said === 'english_language' ? 'ela' : (said ?? ''),
+      grade: gradeOf(cls.grade) ?? '',
+    };
     return (
       <section className="stack">
         {back}
         <header className="page-hero card school-hero">{heading}</header>
         <section className="card stack" aria-labelledby="map-choose">
           <h2 id="map-choose">{t('standards.mapChoose')}</h2>
-          <p className="hint">{t('standards.mapChooseHint')}</p>
-          {form(
-            {
-              subject: said === 'english_language' ? 'ela' : (said ?? ''),
-              grade: gradeOf(cls.grade) ?? '',
-            },
-            t('standards.mapOpenButton'),
-          )}
+          <p className="hint">
+            {t('standards.mapChooseHint')}
+            {start.subject === '' && start.grade === '' ? null : ` ${t('standards.mapFilled')}`}
+          </p>
+          {form(start, t('standards.mapOpenButton'))}
         </section>
       </section>
     );

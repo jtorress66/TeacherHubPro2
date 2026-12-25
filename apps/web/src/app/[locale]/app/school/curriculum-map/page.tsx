@@ -102,7 +102,7 @@ export default async function SchoolMapPage(props: Props) {
               </select>
             </div>
             <button type="submit" className="button">
-              {t('standards.show')}
+              {t('skills.schoolApply')}
             </button>
             <p className="hint school-filters-hint">
               {t('standards.schoolMapClasses', { count: map.classes })}
