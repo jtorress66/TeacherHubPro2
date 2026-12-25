@@ -3,6 +3,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { classWithStudents, signUp, uniqueEmail } from './helpers.ts';
 
+// Buttons fade to their new color after a click; the contrast checks need them settled.
+test.use({ reducedMotion: 'reduce' });
+
 const fractions = 'CCSS.Math.Content.4.NF.A.1';
 const compare = 'CCSS.Math.Content.4.NF.A.2';
 const before = 'CCSS.Math.Content.3.NF.A.1';
