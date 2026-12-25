@@ -104,6 +104,8 @@ export * from './contracts/portals.contract.ts';
 export * from './contracts/observations.contract.ts';
 export * from './contracts/class-maps.contract.ts';
 export * from './fakes/class-maps.ts';
+export * from './contracts/standards-schedules.contract.ts';
+export * from './fakes/standards-schedules.ts';
 export * from './contracts/student360.contract.ts';
 export * from './contracts/prep.contract.ts';
 export * from './contracts/admin.contract.ts';

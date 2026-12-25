@@ -331,7 +331,7 @@ export const demoIt: DemoMessages = {
       },
       curriculumMap: {
         title: 'Veda tutto l’anno in una mappa',
-        text: 'Tutti gli standard della classe: pianificati, insegnati, verificati e appresi. Lei segna con un tocco ciò che ha insegnato, e la direzione vede quante classi sono a ogni passo.',
+        text: 'Tutti gli standard della classe: pianificati, insegnati, verificati e appresi. Lei segna con un tocco ciò che ha insegnato, e la direzione sceglie il mese di ogni standard e vede quante classi sono a ogni passo.',
         alt: 'La mappa del curricolo di una classe, con ogni standard pianificato, insegnato, verificato o appreso.',
       },
       liveLobby: {

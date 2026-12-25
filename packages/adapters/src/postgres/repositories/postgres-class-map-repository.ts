@@ -1,37 +1,40 @@
 import type { Kysely, Selectable } from 'kysely';
-import {
-  assistantSubjects,
-  gradeLevels,
-  standardsListIds,
-  type ClassId,
-  type ClassMapRecord,
-  type MapBasis,
-  type SchoolId,
-  type TaughtStandard,
+import type {
+  ChosenReview,
+  ClassId,
+  ClassMapRecord,
+  MapBasis,
+  SchoolId,
+  TaughtStandard,
 } from '@thp/domain';
 import type { ClassMapRepository } from '@thp/ports';
-import { localDate, oneOf } from '../mappers/columns.ts';
-import type { ClassMapsTable, ClassTaughtStandardsTable, Database } from '../schema.ts';
+import { localDate } from '../mappers/columns.ts';
+import { basisColumns, basisOf } from '../mappers/map-basis.ts';
+import type {
+  ClassMapsTable,
+  ClassReviewsTable,
+  ClassTaughtStandardsTable,
+  Database,
+} from '../schema.ts';
 
 function mapOf(
   row: Selectable<ClassMapsTable>,
   marks: readonly Selectable<ClassTaughtStandardsTable>[],
+  reviews: readonly Selectable<ClassReviewsTable>[],
 ): ClassMapRecord {
   return {
     schoolId: row.school_id as SchoolId,
     classId: row.class_id as ClassId,
-    basis: {
-      standardsList: oneOf(standardsListIds, row.standards_list, 'class_maps.standards_list'),
-      subject: oneOf(assistantSubjects, row.subject, 'class_maps.subject'),
-      grade: oneOf(gradeLevels, row.grade, 'class_maps.grade'),
-      course: row.course,
-    },
+    basis: basisOf(row, 'class_maps'),
     taught: marks
       .filter((mark) => mark.class_id === row.class_id)
       .map(({ code, taught_on: day }) => ({
         code,
         taughtOn: localDate(day, 'class_taught_standards.taught_on'),
       })),
+    reviews: reviews
+      .filter((review) => review.class_id === row.class_id)
+      .map(({ code, earlier_code: earlier }) => ({ code, earlier })),
   };
 }
 
@@ -53,11 +56,19 @@ export class PostgresClassMapRepository implements ClassMapRepository {
       .where('class_id', '=', classId)
       .orderBy('code')
       .execute();
-    return mapOf(row, marks);
+    const reviews = await this.db
+      .selectFrom('class_reviews')
+      .selectAll()
+      .where('school_id', '=', schoolId)
+      .where('class_id', '=', classId)
+      .orderBy('code')
+      .orderBy('earlier_code')
+      .execute();
+    return mapOf(row, marks, reviews);
   }
 
   async listBySchool(schoolId: SchoolId): Promise<readonly ClassMapRecord[]> {
-    const [rows, marks] = await Promise.all([
+    const [rows, marks, reviews] = await Promise.all([
       this.db
         .selectFrom('class_maps')
         .selectAll()
@@ -70,17 +81,19 @@ export class PostgresClassMapRepository implements ClassMapRepository {
         .where('school_id', '=', schoolId)
         .orderBy('code')
         .execute(),
+      this.db
+        .selectFrom('class_reviews')
+        .selectAll()
+        .where('school_id', '=', schoolId)
+        .orderBy('code')
+        .orderBy('earlier_code')
+        .execute(),
     ]);
-    return rows.map((row) => mapOf(row, marks));
+    return rows.map((row) => mapOf(row, marks, reviews));
   }
 
   async setBasis(schoolId: SchoolId, classId: ClassId, basis: MapBasis): Promise<void> {
-    const chosen = {
-      standards_list: basis.standardsList,
-      subject: basis.subject,
-      grade: basis.grade,
-      course: basis.course,
-    };
+    const chosen = basisColumns(basis);
     await this.db
       .insertInto('class_maps')
       .values({ class_id: classId, school_id: schoolId, ...chosen })
@@ -109,6 +122,29 @@ export class PostgresClassMapRepository implements ClassMapRepository {
       .where('school_id', '=', schoolId)
       .where('class_id', '=', classId)
       .where('code', '=', code)
+      .execute();
+  }
+
+  async addReview(schoolId: SchoolId, classId: ClassId, review: ChosenReview): Promise<void> {
+    await this.db
+      .insertInto('class_reviews')
+      .values({
+        class_id: classId,
+        school_id: schoolId,
+        code: review.code,
+        earlier_code: review.earlier,
+      })
+      .onConflict((conflict) => conflict.columns(['class_id', 'code', 'earlier_code']).doNothing())
+      .execute();
+  }
+
+  async removeReview(schoolId: SchoolId, classId: ClassId, review: ChosenReview): Promise<void> {
+    await this.db
+      .deleteFrom('class_reviews')
+      .where('school_id', '=', schoolId)
+      .where('class_id', '=', classId)
+      .where('code', '=', review.code)
+      .where('earlier_code', '=', review.earlier)
       .execute();
   }
 }

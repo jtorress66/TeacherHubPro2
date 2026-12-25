@@ -98,6 +98,7 @@ import * as sharedSupports from './0097_shared_supports.ts';
 import * as schoolStandards from './0098_school_standards.ts';
 import * as ownStandards from './0099_own_standards.ts';
 import * as curriculumMaps from './0100_curriculum_maps.ts';
+import * as standardsSchedules from './0101_standards_schedules.ts';
 import * as previewForAll from './0094_preview_for_all.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
@@ -202,6 +203,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0098_school_standards': schoolStandards,
   '0099_own_standards': ownStandards,
   '0100_curriculum_maps': curriculumMaps,
+  '0101_standards_schedules': standardsSchedules,
 };
 
 export const migrationProvider: MigrationProvider = {

@@ -676,9 +676,9 @@ export const deAppA = {
     schoolTimeNone: 'Seit {date} keine freigegebene KI-Arbeit.',
     schoolMoreTitle: 'Abdeckung und Nutzung',
     schoolMoreHint:
-      'Die Abdeckung der Standards nach Klasse und die Nutzung der App nach Lehrkraft finden Sie auf der Schulseite.',
-    schoolMoreLink: 'Schulseite öffnen',
-    schoolBack: '← Zurück zur Schulseite',
+      'Die Abdeckung der Standards nach Klasse und die Nutzung der App nach Lehrkraft finden Sie in der Schulübersicht.',
+    schoolMoreLink: 'Schulübersicht öffnen',
+    schoolBack: '← Zurück zur Schulübersicht',
     projectNav: 'Praxisprojekte',
     projectEyebrow: 'Lernen an echten Aufgaben · Die KI entwirft, Sie entscheiden',
     projectIntro:

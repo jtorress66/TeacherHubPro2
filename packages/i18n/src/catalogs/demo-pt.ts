@@ -331,7 +331,7 @@ export const demoPt: DemoMessages = {
       },
       curriculumMap: {
         title: 'Veja o ano inteiro em um mapa',
-        text: 'Todos os padrões da série da turma: planejados, ensinados, avaliados e aprendidos. Você marca com um toque o que ensinou, e a direção vê quantas turmas estão em cada etapa.',
+        text: 'Todos os padrões da série da turma: planejados, ensinados, avaliados e aprendidos. Você marca com um toque o que ensinou, e a direção escolhe o mês de cada padrão e vê quantas turmas estão em cada etapa.',
         alt: 'O mapa curricular de uma turma, com cada padrão planejado, ensinado, avaliado ou aprendido.',
       },
       liveLobby: {

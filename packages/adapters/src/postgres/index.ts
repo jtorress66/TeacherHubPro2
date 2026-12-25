@@ -1,6 +1,7 @@
 import type { Kysely } from 'kysely';
 import type {
   ClassMapRepository,
+  StandardsScheduleRepository,
   ObservationRepository,
   AiUsageStats,
   ApprovalLogReader,
@@ -175,6 +176,7 @@ import { PostgresGameHomeworkRepository } from './repositories/postgres-game-hom
 import { PostgresSupportPlanRepository } from './repositories/postgres-support-plan-repository.ts';
 import { PostgresAssignmentVersionRepository } from './repositories/postgres-assignment-version-repository.ts';
 import { PostgresClassMapRepository } from './repositories/postgres-class-map-repository.ts';
+import { PostgresStandardsScheduleRepository } from './repositories/postgres-standards-schedule-repository.ts';
 import { PostgresObservationRepository } from './repositories/postgres-observation-repository.ts';
 import { PostgresGameVersionRepository } from './repositories/postgres-game-version-repository.ts';
 import { PostgresStudentProfileRepository } from './repositories/postgres-student-profile-repository.ts';
@@ -351,6 +353,7 @@ export interface PostgresRepositories {
   readonly studentNotes: StudentNoteRepository;
   readonly observations: ObservationRepository;
   readonly classMaps: ClassMapRepository;
+  readonly standardsSchedules: StandardsScheduleRepository;
   readonly studentInsights: StudentInsightRepository;
   readonly prepBatches: PrepBatchRepository;
   readonly schoolDirectory: SchoolDirectory;
@@ -476,6 +479,7 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     studentNotes: new PostgresStudentNoteRepository(db),
     observations: new PostgresObservationRepository(db),
     classMaps: new PostgresClassMapRepository(db),
+    standardsSchedules: new PostgresStandardsScheduleRepository(db),
     studentInsights: new PostgresStudentInsightRepository(db),
     prepBatches: new PostgresPrepBatchRepository(db),
     schoolDirectory: new PostgresSchoolDirectory(db),

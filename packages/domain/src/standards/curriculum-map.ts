@@ -5,10 +5,13 @@ import { ok, type Result } from '../shared/result.ts';
 import { invalid, type ValidationError } from '../shared/validation.ts';
 import { chosenCourse } from './chosen-course.ts';
 import { isGradeLevel, type GradeLevel } from './common-core.ts';
+import { earlierSkills } from './earlier-skills.ts';
 import { minStudentsShown } from './school-skills.ts';
 import { standardsCoverage, type CoverageInput } from './standards-coverage.ts';
 import { isStandardsListId, type StandardsListId } from './standards-list-ids.ts';
 import type { StandardInfo, StandardsBook } from './standards-list.ts';
+import { scheduleStatus, type ScheduleMonths, type ScheduleStatus } from './standards-schedule.ts';
+import { wholeOf } from './whole-standard.ts';
 
 /** What a class's map follows: a list, and the subject, grade and course in it. */
 export interface MapBasis {
@@ -25,12 +28,19 @@ export interface TaughtStandard {
   readonly taughtOn: LocalDate;
 }
 
-/** A class's map as it is kept: its choice, and what its teacher marked as taught. */
+/** An earlier standard the teacher chose to review with the class, before one on the map. */
+export interface ChosenReview {
+  readonly code: string;
+  readonly earlier: string;
+}
+
+/** A class's map as it is kept: its choice, and what its teacher marked and chose. */
 export interface ClassMapRecord {
   readonly schoolId: SchoolId;
   readonly classId: ClassId;
   readonly basis: MapBasis;
   readonly taught: readonly TaughtStandard[];
+  readonly reviews: readonly ChosenReview[];
 }
 
 const isSubject = (value: string): value is AssistantSubject =>
@@ -64,9 +74,22 @@ export function createMapBasis(
   return listed(basis, book).length === 0 ? invalid('subject', 'not_allowed') : ok(basis);
 }
 
+/** The standards on a map, in the documents' order: lettered parts belong to their standard. */
+export function mapStandards(basis: MapBasis, book: StandardsBook): readonly string[] {
+  const codes = new Set(listed(basis, book).map(({ code }) => code));
+  return [...new Set([...codes].map((code) => wholeOf(code, codes)))];
+}
+
 /** The same for classes that follow the same list, subject, grade and course. */
 export const mapBasisKey = ({ standardsList, subject, grade, course }: MapBasis): string =>
   [standardsList, subject, grade, ...(course === null ? [] : [course])].join('.');
+
+/** A standard of the grade before that builds up to one on the map. */
+export interface EarlierSkill {
+  readonly standard: StandardInfo;
+  /** The teacher chose to review it. */
+  readonly chosen: boolean;
+}
 
 /** One standard on a class's map: how far the class is with it. */
 export interface MapRow {
@@ -83,6 +106,12 @@ export interface MapRow {
   readonly tested: boolean;
   /** The class average is on track. */
   readonly learned: boolean;
+  /** The month the school planned it for, 1 to 12. */
+  readonly month: number | null;
+  /** Where it is in the school's schedule; null while the school has none for this map. */
+  readonly timing: ScheduleStatus | null;
+  /** Suggested only where the class tested it and is not on track. */
+  readonly earlier: readonly EarlierSkill[];
 }
 
 export interface MapSummary {
@@ -93,12 +122,16 @@ export interface MapSummary {
   readonly taught: number;
   readonly tested: number;
   readonly learned: number;
+  /** Their month is over and they are not taught yet. */
+  readonly behind: number;
 }
 
 export interface ClassMap {
   /** Every standard of the grade, in the documents' order. */
   readonly rows: readonly MapRow[];
   readonly summary: MapSummary;
+  /** The school has a schedule for this map. */
+  readonly scheduled: boolean;
   /** Codes the class planned or tested that this map does not have. */
   readonly otherCodes: number;
 }
@@ -107,17 +140,9 @@ export interface ClassMapInput extends Omit<CoverageInput, 'describe'> {
   readonly basis: MapBasis;
   readonly book: StandardsBook;
   readonly taught: readonly TaughtStandard[];
-}
-
-/** The standard a code is a part of ("….3a" and "….3.a" of "….3"), or the code itself. */
-function wholeOf(code: string, codes: ReadonlySet<string>): string {
-  const lettered = /^(.*\d)[a-z]$/u.exec(code)?.[1];
-  let whole = lettered !== undefined && codes.has(lettered) ? lettered : code;
-  for (let cut = code.lastIndexOf('.'); cut > 0; cut = code.lastIndexOf('.', cut - 1)) {
-    const shorter = code.slice(0, cut);
-    if (codes.has(shorter)) whole = shorter;
-  }
-  return whole;
+  readonly today: LocalDate;
+  readonly schedule?: ScheduleMonths | null;
+  readonly reviews?: readonly ChosenReview[];
 }
 
 const isStarted = (row: MapRow) =>
@@ -126,10 +151,12 @@ const isStarted = (row: MapRow) =>
 /**
  * A class's curriculum map: every standard of its grade, whether it is planned, taught, tested
  * and learned. Planned and tested come from the class's plans and confirmed results; only the
- * teacher says a standard was taught. Lettered parts count with their standard.
+ * teacher says a standard was taught. Lettered parts count with their standard. With the school's
+ * schedule, it also says which are behind; and where the class is not on track, which standards of
+ * the grade before could help.
  */
 export function classMap(input: ClassMapInput): ClassMap {
-  const { basis, book } = input;
+  const { basis, book, today, schedule = null, reviews = [] } = input;
   const codes = new Set(listed(basis, book).map(({ code }) => code));
   const whole = (code: string) => wholeOf(code, codes);
   const wholes = (all: readonly string[]) => [...new Set(all.map(whole))];
@@ -142,18 +169,35 @@ export function classMap(input: ClassMapInput): ClassMap {
     }).map((row) => [row.standard.code, row]),
   );
   const taught = new Map(input.taught.map(({ code, taughtOn }) => [code, taughtOn]));
+  const isChosen = (code: string, earlier: string) =>
+    reviews.some((review) => review.code === code && review.earlier === earlier);
   const rows = wholes([...codes]).map((code): MapRow => {
     const found = coverage.get(code);
     const average = found?.average ?? null;
+    const learned = found?.status === 'on_track';
+    const taughtOn = taught.get(code) ?? null;
+    const month = schedule?.months[code] ?? null;
     return {
       standard: book.describe(code),
       plannedWeeks: found?.plannedWeeks ?? [],
-      taughtOn: taught.get(code) ?? null,
+      taughtOn,
       assignments: found?.assignments ?? 0,
       average,
       studentsScored: found?.studentsScored ?? 0,
       tested: average !== null,
-      learned: found?.status === 'on_track',
+      learned,
+      month,
+      timing:
+        schedule === null
+          ? null
+          : scheduleStatus({ month, firstMonth: schedule.firstMonth, today, taughtOn }),
+      earlier:
+        average === null || learned
+          ? []
+          : earlierSkills(code, basis, book).map((standard) => ({
+              standard,
+              chosen: isChosen(code, standard.code),
+            })),
     };
   });
   const count = (has: (row: MapRow) => boolean) => rows.filter(has).length;
@@ -170,13 +214,15 @@ export function classMap(input: ClassMapInput): ClassMap {
       taught: count((row) => row.taughtOn !== null),
       tested: count((row) => row.tested),
       learned: count((row) => row.learned),
+      behind: count((row) => row.timing === 'behind'),
     },
+    scheduled: schedule !== null,
     otherCodes: new Set(used.filter((code) => !codes.has(code))).size,
   };
 }
 
 /** Which standards a map's filter shows. */
-export const mapFilters = ['started', 'not_started', 'to_test', 'needs_work'] as const;
+export const mapFilters = ['started', 'not_started', 'to_test', 'needs_work', 'behind'] as const;
 export type MapFilter = (typeof mapFilters)[number];
 
 const shows: Readonly<Record<MapFilter, (row: MapRow) => boolean>> = {
@@ -186,6 +232,8 @@ const shows: Readonly<Record<MapFilter, (row: MapRow) => boolean>> = {
   to_test: (row) => row.taughtOn !== null && !row.tested,
   /** Tested, and the class is not on track. */
   needs_work: (row) => row.tested && !row.learned,
+  /** Its month is over, and it is not taught. */
+  behind: (row) => row.timing === 'behind',
 };
 
 export const filterMap = (rows: readonly MapRow[], filter: MapFilter | null): readonly MapRow[] =>
@@ -200,6 +248,10 @@ export interface SchoolMapRow {
   readonly learned: number;
   /** Tested classes whose results stay hidden: fewer than five students have a score. */
   readonly tooFew: number;
+  /** The month the school planned it for. */
+  readonly month: number | null;
+  /** Classes that have not taught it although its month is over. */
+  readonly behind: number;
 }
 
 export interface SchoolMap {
@@ -207,6 +259,7 @@ export interface SchoolMap {
   readonly basis: MapBasis;
   /** How many classes follow it. */
   readonly classes: number;
+  readonly scheduled: boolean;
   readonly rows: readonly SchoolMapRow[];
 }
 
@@ -232,7 +285,8 @@ export function schoolMaps(
     key,
     basis,
     classes: maps.length,
-    rows: (maps[0]?.rows ?? []).map(({ standard }, index): SchoolMapRow => {
+    scheduled: maps[0]?.scheduled ?? false,
+    rows: (maps[0]?.rows ?? []).map(({ standard, month }, index): SchoolMapRow => {
       const same = maps.flatMap((map) => map.rows[index] ?? []);
       const count = (has: (row: MapRow) => boolean) => same.filter(has).length;
       const isShown = (row: MapRow) => row.studentsScored >= minStudentsShown;
@@ -243,6 +297,8 @@ export function schoolMaps(
         tested: count((row) => row.tested),
         learned: count((row) => row.learned && isShown(row)),
         tooFew: count((row) => row.tested && !isShown(row)),
+        month,
+        behind: count((row) => row.timing === 'behind'),
       };
     }),
   }));

@@ -662,9 +662,9 @@ export const zhAppA = {
     schoolTimeMethod: '这是估算而非测量：教师自 {date} 以来每批准一项 AI 工作，计入固定的分钟数。',
     schoolTimeNone: '{date} 以来没有已批准的 AI 工作。',
     schoolMoreTitle: '覆盖与使用',
-    schoolMoreHint: '各班标准覆盖情况和各教师的使用情况在“学校”页面。',
-    schoolMoreLink: '打开“学校”页面',
-    schoolBack: '← 返回“学校”页面',
+    schoolMoreHint: '各班标准覆盖情况和各教师的使用情况在“学校概览”页面。',
+    schoolMoreLink: '打开“学校概览”',
+    schoolBack: '← 返回“学校概览”',
     projectNav: '真实情境项目',
     projectEyebrow: '真实情境学习 · AI 起草，由您决定',
     projectIntro:

@@ -32,6 +32,7 @@ export function classMapRepositoryContract(name: string, make: () => ClassMapRep
         classId: first,
         basis: algebra,
         taught: [],
+        reviews: [],
       });
     });
 
@@ -58,6 +59,27 @@ export function classMapRepositoryContract(name: string, make: () => ClassMapRep
         basis: algebra,
         taught: [taught('A.1', '2026-10-01')],
       });
+    });
+
+    it('keeps the earlier standards a teacher chose, once each, and takes one back', async () => {
+      const repo = make();
+      const review = (code: string, earlier: string) => ({ code, earlier });
+      await repo.setBasis(schoolA, first, fractions);
+      await repo.addReview(schoolA, first, review('B.2', 'A.9'));
+      await repo.addReview(schoolA, first, review('A.1', 'A.8'));
+      await repo.addReview(schoolA, first, review('A.1', 'A.7'));
+      await repo.addReview(schoolA, first, review('A.1', 'A.7'));
+      const reviews = async () => (await repo.find(schoolA, first))?.reviews;
+      expect(await reviews()).toEqual([
+        review('A.1', 'A.7'),
+        review('A.1', 'A.8'),
+        review('B.2', 'A.9'),
+      ]);
+      expect((await repo.listBySchool(schoolA))[0]?.reviews).toHaveLength(3);
+      await repo.removeReview(schoolB, first, review('A.1', 'A.7'));
+      expect(await reviews()).toHaveLength(3);
+      await repo.removeReview(schoolA, first, review('A.1', 'A.7'));
+      expect(await reviews()).toEqual([review('A.1', 'A.8'), review('B.2', 'A.9')]);
     });
 
     it('lists the school’s maps, each with its own marks, and never another school’s', async () => {

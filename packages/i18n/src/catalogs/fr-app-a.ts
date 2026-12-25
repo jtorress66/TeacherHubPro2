@@ -674,9 +674,9 @@ export const frAppA = {
     schoolTimeNone: 'Aucun travail de l’IA approuvé depuis le {date}.',
     schoolMoreTitle: 'Couverture et utilisation',
     schoolMoreHint:
-      'La couverture des normes par classe et l’utilisation de l’application par enseignant sont sur la page École.',
-    schoolMoreLink: 'Ouvrir la page École',
-    schoolBack: '← Retour à la page École',
+      'La couverture des normes par classe et l’utilisation de l’application par enseignant sont dans Vue d’ensemble de l’école.',
+    schoolMoreLink: 'Ouvrir Vue d’ensemble de l’école',
+    schoolBack: '← Retour à Vue d’ensemble de l’école',
     projectNav: 'Projets concrets',
     projectEyebrow: 'Apprentissage concret · L’IA propose, vous décidez',
     projectIntro:

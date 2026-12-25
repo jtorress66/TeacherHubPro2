@@ -650,6 +650,22 @@ async function games(tour: Tour) {
     await standard.getByRole('button').click();
     await expect(standard.locator('.map-taught.is-done')).toBeVisible();
   }
+  // The school's schedule: the standards spread over the next eight months.
+  await page.goto(
+    `/${tour.locale}/app/school/curriculum-map/schedule?list=common_core&subject=math&grade=3`,
+  );
+  const month = (from: number) => String(((new Date().getUTCMonth() + from + 12) % 12) + 1);
+  const schedule = page.getByRole('form', { name: t('standards.scheduleTitle') });
+  await schedule
+    .getByLabel(t('standards.scheduleFirstMonth'), { exact: true })
+    .selectOption(month(-3));
+  const boxes = schedule.locator('select[name^="month:"]');
+  const count = await boxes.count();
+  for (let place = 0; place < count; place += 1) {
+    await boxes.nth(place).selectOption(month(place % 8));
+  }
+  await schedule.getByRole('button', { name: t('standards.scheduleSave') }).click();
+  await expect(page).toHaveURL(/saved=1$/u);
   await page.goto(`${tour.sampleClass}/curriculum-map?show=started`);
   await take(tour, 'curriculumMap');
 }

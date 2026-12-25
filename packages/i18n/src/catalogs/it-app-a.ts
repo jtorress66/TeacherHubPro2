@@ -675,9 +675,9 @@ export const itAppA = {
     schoolTimeNone: 'Nessun lavoro dell’IA approvato dal {date}.',
     schoolMoreTitle: 'Copertura e utilizzo',
     schoolMoreHint:
-      'La copertura degli standard per classe e l’uso dell’app per docente sono nella pagina Scuola.',
-    schoolMoreLink: 'Apri la pagina Scuola',
-    schoolBack: '← Torna alla pagina Scuola',
+      'La copertura degli standard per classe e l’uso dell’app per docente sono in Panoramica della scuola.',
+    schoolMoreLink: 'Apri Panoramica della scuola',
+    schoolBack: '← Torna a Panoramica della scuola',
     projectNav: 'Progetti dal mondo reale',
     projectEyebrow: 'Apprendimento reale · L’IA propone, lei decide',
     projectIntro:

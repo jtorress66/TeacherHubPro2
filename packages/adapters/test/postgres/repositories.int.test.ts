@@ -55,6 +55,7 @@ import {
   microsoftConnectionRepositoryContract,
   student360RepositoryContract,
   classMapRepositoryContract,
+  standardsScheduleRepositoryContract,
   observationRepositoryContract,
   prepBatchRepositoryContract,
   adminContract,
@@ -185,6 +186,7 @@ withParents(parentsFor.teacher, () => {
 
 withParents(parentsFor.rosters, () => {
   classMapRepositoryContract('Postgres', () => repos.classMaps);
+  standardsScheduleRepositoryContract('Postgres', () => repos.standardsSchedules);
   announcementRepositoryContract('PostgresAnnouncementRepository', () => repos.announcements);
 });
 

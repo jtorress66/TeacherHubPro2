@@ -3950,6 +3950,174 @@ tr[aria-current='true'] {
   }
 }
 
+/* The school's schedule on a map: a badge that says it in words, and the month. */
+.map-about {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.map-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: center;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.map-month {
+  color: var(--muted);
+}
+
+.map-timing {
+  --pace: var(--border-strong);
+
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid var(--pace);
+  border-radius: 999px;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.map-timing::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--pace);
+  content: '';
+}
+
+.map-timing.is-on_time,
+.map-timing.is-caught_up {
+  --pace: #6fdc8c;
+}
+
+.map-timing.is-behind {
+  --pace: #ff9f6b;
+}
+
+.map-pace {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+}
+
+.map-pace.is-behind {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+/* Earlier skills under a standard the class is still working on. */
+.earlier-skills {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.6rem;
+}
+
+.earlier-skills summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.earlier-skills details .hint {
+  margin: 0.4rem 0 0.7rem;
+}
+
+.earlier-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earlier-skill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.earlier-skill.is-chosen {
+  border-color: var(--accent);
+}
+
+.earlier-skill .map-standard {
+  flex: 1 1 18rem;
+  font-size: 0.9rem;
+}
+
+.earlier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.earlier-chosen {
+  color: var(--heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* The school's schedule: three steps, then one line for each standard with its month. */
+.schedule-steps {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+
+.schedule-link {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin: 0;
+}
+
+.schedule-start .field {
+  max-width: 22rem;
+}
+
+.map-row.schedule-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.schedule-row select {
+  width: 12rem;
+}
+
+.schedule-name p {
+  margin: 0;
+}
+
+.schedule-save {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 40rem) {
+  .map-row.schedule-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schedule-row select {
+    width: 100%;
+  }
+}
+
 /* On a computer the words and the four stages share a line, so a whole grade stays short. */
 @media (min-width: 72rem) {
   .map-row {

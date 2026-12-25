@@ -332,7 +332,7 @@ export const demoDe: DemoMessages = {
       },
       curriculumMap: {
         title: 'Das ganze Jahr auf einer Karte',
-        text: 'Alle Standards der Klassenstufe: geplant, unterrichtet, geprüft und gelernt. Sie markieren mit einem Tipp, was Sie unterrichtet haben, und die Schulleitung sieht, wie viele Klassen bei jedem Schritt sind.',
+        text: 'Alle Standards der Klassenstufe: geplant, unterrichtet, geprüft und gelernt. Sie markieren mit einem Tipp, was Sie unterrichtet haben, und die Schulleitung legt für jeden Standard den Monat fest und sieht, wie viele Klassen bei jedem Schritt sind.',
         alt: 'Die Lehrplankarte einer Klasse mit geplanten, unterrichteten, geprüften und gelernten Standards.',
       },
       liveLobby: {

@@ -3,22 +3,35 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   filterMap,
+  linksEarlierSkills,
   mapFilters,
   onTrackPercent,
   type ClassId,
   type LocalDate,
+  type MapBasis,
   type MapFilter,
   type MapRow,
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { ClassMapForm } from '../../../../../../components/class-map-form.tsx';
+import { MapBasisForm } from '../../../../../../components/map-basis-form.tsx';
 import { MapStats } from '../../../../../../components/map-stats.tsx';
+import { MapTiming } from '../../../../../../components/map-timing.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
-import { basisName, mapFilterOf } from '../../../../../../server/curriculum-map-view.ts';
+import {
+  basisName,
+  mapFilterOf,
+  monthNames,
+  reviewHref,
+} from '../../../../../../server/curriculum-map-view.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
 import { gradeOf, subjectOf } from '../../../../../../server/reteach-prefill.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
-import { markStandardTaughtAction } from '../../../../../_lib/curriculum-map-actions.ts';
+import {
+  chooseClassMapAction,
+  chooseEarlierSkillAction,
+  markStandardTaughtAction,
+} from '../../../../../_lib/curriculum-map-actions.ts';
+import { teacherTimeZone } from '../../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
 
 type Props = LocaleParams & {
@@ -48,9 +61,77 @@ function Stage(props: {
   );
 }
 
+/** The standards of the grade before that could help, for the teacher to choose from. */
+function EarlierSkills(props: {
+  readonly locale: Locale;
+  readonly classId: string;
+  readonly basis: MapBasis;
+  readonly row: MapRow;
+}) {
+  const { locale, row } = props;
+  const t = createTranslator(locale);
+  const { code } = row.standard;
+  // The chosen ones stay in sight; the rest open on request, so a whole grade stays short.
+  const chosen = row.earlier.filter((skill) => skill.chosen);
+  const others = row.earlier.filter((skill) => !skill.chosen);
+  const item = ({ standard, chosen: isChosen }: MapRow['earlier'][number]) => (
+    <li key={standard.code} className={`earlier-skill ${isChosen ? 'is-chosen' : ''}`}>
+      <p className="map-standard">
+        <span className="standard-chip">{standard.code}</span>
+        {standard.description === null ? null : <span> {standard.description}</span>}
+      </p>
+      <div className="earlier-actions">
+        {isChosen ? (
+          <>
+            <span className="earlier-chosen">✓ {t('standards.earlierChosen')}</span>
+            <Link
+              className="button secondary map-teach"
+              href={reviewHref(locale, props.basis, code, standard)}
+              aria-label={t('standards.earlierPlanFor', { earlier: standard.code })}
+            >
+              {t('standards.earlierPlan')}
+            </Link>
+          </>
+        ) : null}
+        <form action={chooseEarlierSkillAction}>
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="classId" value={props.classId} />
+          <input type="hidden" name="code" value={code} />
+          <input type="hidden" name="earlier" value={standard.code} />
+          <input type="hidden" name="chosen" value={isChosen ? 'no' : 'yes'} />
+          <button
+            type="submit"
+            className={isChosen ? 'link-button' : 'button secondary map-teach'}
+            aria-label={t(isChosen ? 'standards.earlierRemoveFor' : 'standards.earlierChooseFor', {
+              earlier: standard.code,
+              code,
+            })}
+          >
+            {t(isChosen ? 'standards.earlierRemove' : 'standards.earlierChoose')}
+          </button>
+        </form>
+      </div>
+    </li>
+  );
+  return (
+    <div className="earlier-skills">
+      {chosen.length === 0 ? null : <ul className="earlier-list">{chosen.map(item)}</ul>}
+      {others.length === 0 ? null : (
+        <details>
+          <summary>{t('standards.earlierTitle', { count: others.length })}</summary>
+          <p className="hint">{t('standards.earlierHint')}</p>
+          <ul className="earlier-list">{others.map(item)}</ul>
+        </details>
+      )}
+    </div>
+  );
+}
+
 function Standard(props: {
   readonly locale: Locale;
   readonly classId: string;
+  readonly basis: MapBasis;
+  readonly months: Readonly<Record<number, string>>;
   readonly row: MapRow;
   readonly day: (date: LocalDate) => string;
 }) {
@@ -61,10 +142,23 @@ function Standard(props: {
   const average = formatPercent(row.average, locale);
   return (
     <li className="map-row" data-testid="map-row">
-      <p className="map-standard">
-        <span className="standard-chip">{code}</span>
-        {description === null ? null : <span> {description}</span>}
-      </p>
+      <div className="map-about">
+        <p className="map-standard">
+          <span className="standard-chip">{code}</span>
+          {description === null ? null : <span> {description}</span>}
+        </p>
+        {row.timing === null ? null : (
+          <MapTiming
+            timing={row.timing}
+            name={t(`standards.mapTiming_${row.timing}`)}
+            detail={
+              row.month === null
+                ? null
+                : t('standards.mapMonth', { month: props.months[row.month] ?? '' })
+            }
+          />
+        )}
+      </div>
       <ul className="map-stages">
         <Stage
           name={t('standards.mapStage_planned')}
@@ -104,6 +198,9 @@ function Standard(props: {
             : '—'}
         </Stage>
       </ul>
+      {row.earlier.length === 0 ? null : (
+        <EarlierSkills locale={locale} classId={props.classId} basis={props.basis} row={row} />
+      )}
     </li>
   );
 }
@@ -119,7 +216,11 @@ export default async function CurriculumMapPage(props: Props) {
   const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const [found, book] = await Promise.all([
-    app.getClassMap.execute({ actor: user, classId: classId as ClassId }),
+    app.getClassMap.execute({
+      actor: user,
+      classId: classId as ClassId,
+      timeZone: await teacherTimeZone(),
+    }),
     app.getStandardsBook.execute({ actor: user }),
   ]);
   if (!found.ok) notFound();
@@ -127,9 +228,12 @@ export default async function CurriculumMapPage(props: Props) {
   const said = subjectOf(cls.subject);
   const base = `/${locale}/app/classes/${cls.id}`;
   const form = (start: { subject: string; grade: string; course?: string }, main: string) => (
-    <ClassMapForm
+    <MapBasisForm
       locale={locale}
-      classId={cls.id}
+      label={t('standards.mapChoose')}
+      action={chooseClassMapAction}
+      hidden={{ classId: cls.id }}
+      hints={{ list: t('standards.mapListHint'), course: t('standards.mapCourseHint') }}
       lists={{
         main: book.lists[school.standardsList] === undefined ? 'common_core' : school.standardsList,
         ownName: book.lists.own?.name ?? null,
@@ -185,14 +289,25 @@ export default async function CurriculumMapPage(props: Props) {
   const day = (date: LocalDate) => format.format(new Date(`${date}T00:00:00Z`));
   const filters: readonly { readonly id: MapFilter | null; readonly label: string }[] = [
     { id: null, label: t('standards.coverageAll') },
-    ...mapFilters.map((id) => ({ id, label: t(`standards.mapFilter_${id}`) })),
+    ...mapFilters
+      .filter((id) => id !== 'behind' || map.scheduled)
+      .map((id) => ({ id, label: t(`standards.mapFilter_${id}`) })),
   ];
+  const needsWork = filterMap(map.rows, 'needs_work');
+  const codes = map.rows.map(({ standard }) => standard.code);
+  const suggestsNone = needsWork.length > 0 && !linksEarlierSkills(basis, codes);
+  const months = monthNames(locale);
   return (
     <section className="stack curriculum-map">
       {back}
       <header className="page-hero card school-hero">
         {heading}
         <MapStats locale={locale} summary={map.summary} />
+        <p className={`map-pace ${map.summary.behind > 0 ? 'is-behind' : ''}`}>
+          {map.scheduled
+            ? t('standards.mapBehind', { count: map.summary.behind })
+            : t('standards.mapNoSchedule')}
+        </p>
         <details className="map-change" open={map.rows.length === 0}>
           <summary>{t('standards.mapChange')}</summary>
           {form(
@@ -232,6 +347,8 @@ export default async function CurriculumMapPage(props: Props) {
                   key={row.standard.code}
                   locale={locale}
                   classId={cls.id}
+                  basis={basis}
+                  months={months}
                   row={row}
                   day={day}
                 />
@@ -241,6 +358,8 @@ export default async function CurriculumMapPage(props: Props) {
         </>
       )}
       <p className="hint">{t('standards.mapRules', { percent: onTrackPercent })}</p>
+      {map.scheduled ? <p className="hint">{t('standards.mapTimingRules')}</p> : null}
+      {suggestsNone ? <p className="hint">{t('standards.earlierNone')}</p> : null}
       {map.otherCodes === 0 ? null : (
         <p className="hint">
           {t('standards.mapOther', { count: map.otherCodes })}{' '}

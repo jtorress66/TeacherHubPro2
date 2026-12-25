@@ -30,6 +30,7 @@ const input = (changes: Partial<ClassMapInput> = {}): ClassMapInput => ({
   basis,
   book: officialStandards,
   taught: [],
+  today: day('2026-12-25'),
   plannedWeeks: [],
   assignments: [],
   grades: [],
@@ -109,6 +110,7 @@ describe('a class’s curriculum map', () => {
       taught: 0,
       tested: 0,
       learned: 0,
+      behind: 0,
     });
   });
 
@@ -177,6 +179,54 @@ describe('a class’s curriculum map', () => {
   });
 });
 
+describe('a class’s map and the school’s schedule', () => {
+  const schedule = { firstMonth: 8, months: { [equivalence]: 10, [compare]: 10, [joining]: 12 } };
+  const today = day('2026-12-25');
+
+  it('says nothing about time while the school has no schedule', () => {
+    const map = classMap(input({ today }));
+    expect(map.scheduled).toBe(false);
+    expect(rowOf(map, equivalence)).toMatchObject({ month: null, timing: null });
+  });
+
+  it('shows each standard’s month and which ones are behind', () => {
+    const taught = [{ code: compare, taughtOn: day('2026-10-09') }];
+    const map = classMap(input({ today, schedule, taught }));
+    expect(map.scheduled).toBe(true);
+    expect(rowOf(map, equivalence)).toMatchObject({ month: 10, timing: 'behind' });
+    expect(rowOf(map, compare)).toMatchObject({ month: 10, timing: 'on_time' });
+    expect(rowOf(map, joining)).toMatchObject({ month: 12, timing: 'on_time' });
+    expect(map.summary.behind).toBe(1);
+    expect(filterMap(map.rows, 'behind').map((r) => r.standard.code)).toEqual([equivalence]);
+    expect(map.rows.filter((r) => r.timing === 'not_scheduled')).toHaveLength(map.rows.length - 3);
+  });
+});
+
+describe('earlier skills on a class’s map', () => {
+  const [first, second] = ['CCSS.Math.Content.3.NF.A.1', 'CCSS.Math.Content.3.NF.A.2'] as const;
+  const struggling = {
+    assignments: [quiz('a1', [equivalence]), quiz('a2', [compare])],
+    grades: [...scores('a1', [5, 5, 5, 5, 5]), ...scores('a2', [9, 9, 9, 9, 9])],
+  };
+
+  it('suggests them only where the class tested and is not on track', () => {
+    const map = classMap(input(struggling));
+    expect(rowOf(map, equivalence).earlier.map((e) => e.standard.code)).toContain(first);
+    expect(rowOf(map, equivalence).earlier.every((e) => !e.chosen)).toBe(true);
+    expect(rowOf(map, compare).earlier).toEqual([]);
+    expect(rowOf(map, joining).earlier).toEqual([]);
+  });
+
+  it('marks the ones the teacher chose, for that standard only', () => {
+    const reviews = [
+      { code: equivalence, earlier: second },
+      { code: joining, earlier: first },
+    ];
+    const chosen = rowOf(classMap(input({ ...struggling, reviews })), equivalence).earlier;
+    expect(chosen.filter((e) => e.chosen).map((e) => e.standard.code)).toEqual([second]);
+  });
+});
+
 describe('the school’s maps', () => {
   const one = (id: string, changes: Partial<ClassMapInput> = {}) => ({
     classId: id as ClassId,
@@ -211,5 +261,18 @@ describe('the school’s maps', () => {
     const [map] = schoolMaps([one('c1', results(5)), one('c2', results(4))]);
     const row = map?.rows.find((r) => r.standard.code === equivalence);
     expect(row).toMatchObject({ tested: 2, learned: 1, tooFew: 1 });
+  });
+
+  it('shows the month of each standard and how many classes are behind', () => {
+    const schedule = { firstMonth: 8, months: { [equivalence]: 10 } };
+    const today = day('2026-12-25');
+    const [map] = schoolMaps([
+      one('c1', { schedule, today, taught }),
+      one('c2', { schedule, today }),
+    ]);
+    expect(map?.scheduled).toBe(true);
+    const row = map?.rows.find((r) => r.standard.code === equivalence);
+    expect(row).toMatchObject({ month: 10, behind: 1 });
+    expect(schoolMaps([one('c1')])[0]).toMatchObject({ scheduled: false });
   });
 });

@@ -327,7 +327,7 @@ export const demoEn = {
       },
       curriculumMap: {
         title: 'See the whole year on one map',
-        text: 'Every standard for the class’s grade: planned, taught, tested and learned. You mark what you taught with one tap, and school leaders see how many classes are at each step.',
+        text: 'Every standard for the class’s grade: planned, taught, tested and learned. You mark what you taught with one tap, and school leaders set the month for each standard and see how many classes are at each step.',
         alt: 'A class’s curriculum map, with each standard planned, taught, tested or learned.',
       },
       liveLobby: {
