@@ -333,7 +333,7 @@ export const demoFr: DemoMessages = {
       },
       curriculumMap: {
         title: 'Voyez toute l’année sur une carte',
-        text: 'Toutes les normes du niveau de la classe : planifiées, enseignées, évaluées et acquises. Vous marquez d’un geste ce que vous avez enseigné, et la direction voit combien de classes en sont à chaque étape.',
+        text: 'Toutes les normes du niveau de la classe : planifiées, enseignées, évaluées et acquises. Vous marquez d’un geste ce que vous avez enseigné, et la direction choisit le mois de chaque norme et voit combien de classes en sont à chaque étape.',
         alt: 'La carte du programme d’une classe, avec chaque norme planifiée, enseignée, évaluée ou acquise.',
       },
       liveLobby: {

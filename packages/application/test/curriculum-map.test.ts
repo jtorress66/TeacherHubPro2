@@ -29,7 +29,7 @@ async function setUp() {
   const mark = (code: string, taught = true, actor = setup.actor) =>
     new MarkStandardTaught(world).execute({ ...ref, actor, code, taught, timeZone });
   const map = async () => {
-    const view = valueOf(await new GetClassMap(world).execute(ref));
+    const view = valueOf(await new GetClassMap(world).execute({ ...ref, timeZone }));
     if (view.chosen === null) throw new Error('no map');
     return view.chosen.map;
   };
@@ -40,7 +40,7 @@ async function setUp() {
 describe('a class’s curriculum map', () => {
   it('waits for the teacher to choose what it follows, then shows the whole grade', async () => {
     const { world, ref, choose, map } = await setUp();
-    expect(valueOf(await new GetClassMap(world).execute(ref)).chosen).toBeNull();
+    expect(valueOf(await new GetClassMap(world).execute({ ...ref, timeZone })).chosen).toBeNull();
     valueOf(await choose());
     expect((await map()).summary.standards).toBeGreaterThan(20);
     expect(await choose({ subject: 'art' })).toMatchObject({ error: { field: 'subject' } });
@@ -92,13 +92,17 @@ describe('a class’s curriculum map', () => {
     const colleague = colleagueOf(setup.actor);
     expect(await choose({}, colleague)).toEqual(forbidden);
     expect(await mark(fractions, true, colleague)).toEqual(forbidden);
-    expect(await new GetClassMap(world).execute({ ...ref, actor: outsider })).toEqual(notFound);
+    expect(await new GetClassMap(world).execute({ ...ref, actor: outsider, timeZone })).toEqual(
+      notFound,
+    );
     expect(await mark(fractions, true, outsider)).toEqual(notFound);
     const school = await world.schools.findById(setup.actor.schoolId);
     if (school === null) throw new Error('no school');
     await world.schools.save({ ...school, preview: false });
-    expect(await new GetClassMap(world).execute(ref)).toEqual(notFound);
-    expect(await new GetSchoolMaps(world).execute({ actor: setup.actor })).toEqual(notFound);
+    expect(await new GetClassMap(world).execute({ ...ref, timeZone })).toEqual(notFound);
+    expect(await new GetSchoolMaps(world).execute({ actor: setup.actor, timeZone })).toEqual(
+      notFound,
+    );
   });
 });
 
@@ -111,16 +115,16 @@ describe('the school’s maps', () => {
       await new CreateClass(world).execute({ actor: setup.actor, details: { name: 'Arte 4' } }),
     );
     const principal = colleagueOf(setup.actor, 'principal');
-    const view = valueOf(await new GetSchoolMaps(world).execute({ actor: principal }));
+    const view = valueOf(await new GetSchoolMaps(world).execute({ actor: principal, timeZone }));
     expect(view.withoutMap).toBe(1);
     expect(view.maps).toHaveLength(1);
     expect(view.maps[0]).toMatchObject({ classes: 1, basis: { subject: 'math', grade: '4' } });
     expect(view.maps[0]?.rows.find((r) => r.standard.code === fractions)?.taught).toBe(1);
-    expect(await new GetSchoolMaps(world).execute({ actor: colleagueOf(setup.actor) })).toEqual(
-      forbidden,
-    );
+    expect(
+      await new GetSchoolMaps(world).execute({ actor: colleagueOf(setup.actor), timeZone }),
+    ).toEqual(forbidden);
     // Another school's leader sees their own school, never this one.
     const other = { ...outsider, role: 'principal' as const };
-    expect(await new GetSchoolMaps(world).execute({ actor: other })).toEqual(notFound);
+    expect(await new GetSchoolMaps(world).execute({ actor: other, timeZone })).toEqual(notFound);
   });
 });

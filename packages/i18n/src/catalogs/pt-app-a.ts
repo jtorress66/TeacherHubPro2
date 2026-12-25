@@ -673,9 +673,9 @@ export const ptAppA = {
     schoolTimeNone: 'Nenhum trabalho da IA aprovado desde {date}.',
     schoolMoreTitle: 'Cobertura e uso',
     schoolMoreHint:
-      'A cobertura de padrões por turma e o uso do aplicativo por professor estão na página Escola.',
-    schoolMoreLink: 'Abrir a página Escola',
-    schoolBack: '← Voltar à página Escola',
+      'A cobertura de padrões por turma e o uso do aplicativo por professor estão em Visão geral da escola.',
+    schoolMoreLink: 'Abrir Visão geral da escola',
+    schoolBack: '← Voltar a Visão geral da escola',
     projectNav: 'Projetos do mundo real',
     projectEyebrow: 'Aprendizagem do mundo real · A IA sugere, você decide',
     projectIntro:

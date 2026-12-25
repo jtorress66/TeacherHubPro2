@@ -387,6 +387,10 @@ import {
   ShareSupports,
   GetStudentTools,
   ChooseClassMap,
+  ChooseEarlierSkill,
+  GetStandardsSchedule,
+  ListStandardsSchedules,
+  SaveStandardsSchedule,
   GetClassMap,
   GetSchoolMaps,
   MarkStandardTaught,
@@ -969,6 +973,10 @@ export interface AppContainer {
   readonly getClassMap: GetClassMap;
   readonly chooseClassMap: ChooseClassMap;
   readonly markStandardTaught: MarkStandardTaught;
+  readonly chooseEarlierSkill: ChooseEarlierSkill;
+  readonly getStandardsSchedule: GetStandardsSchedule;
+  readonly listStandardsSchedules: ListStandardsSchedules;
+  readonly saveStandardsSchedule: SaveStandardsSchedule;
   readonly getSchoolMaps: GetSchoolMaps;
   readonly getObservations: GetObservations;
   readonly saveObservation: SaveObservation;
@@ -1803,6 +1811,10 @@ export function createAppContainer(
     getClassMap: new GetClassMap(deps),
     chooseClassMap: new ChooseClassMap(deps),
     markStandardTaught: new MarkStandardTaught(deps),
+    chooseEarlierSkill: new ChooseEarlierSkill(deps),
+    getStandardsSchedule: new GetStandardsSchedule(deps),
+    listStandardsSchedules: new ListStandardsSchedules(deps),
+    saveStandardsSchedule: new SaveStandardsSchedule(deps),
     getSchoolMaps: new GetSchoolMaps(deps),
     getObservations: new GetObservations(deps),
     saveObservation: new SaveObservation(deps),

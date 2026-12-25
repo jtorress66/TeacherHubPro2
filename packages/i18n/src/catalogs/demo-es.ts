@@ -334,7 +334,7 @@ export const demoEs: DemoMessages = {
       },
       curriculumMap: {
         title: 'Vea todo el año en un mapa',
-        text: 'Todos los estándares del grado de la clase: planificados, enseñados, evaluados y aprendidos. Usted marca lo que enseñó con un toque, y la dirección ve cuántas clases van en cada paso.',
+        text: 'Todos los estándares del grado de la clase: planificados, enseñados, evaluados y aprendidos. Usted marca lo que enseñó con un toque, y la dirección elige el mes de cada estándar y ve cuántas clases van en cada paso.',
         alt: 'El mapa curricular de una clase, con cada estándar planificado, enseñado, evaluado o aprendido.',
       },
       liveLobby: {

@@ -4,9 +4,11 @@ import { notFound } from 'next/navigation';
 import { minStudentsShown, type SchoolMapRow } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { mapStages } from '../../../../../components/map-stats.tsx';
+import { MapTiming } from '../../../../../components/map-timing.tsx';
 import { getAppContainer } from '../../../../../container.ts';
-import { basisName } from '../../../../../server/curriculum-map-view.ts';
+import { basisName, monthNames, scheduleHref } from '../../../../../server/curriculum-map-view.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
+import { teacherTimeZone } from '../../../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 
 type Props = LocaleParams & { readonly searchParams: Promise<{ map?: string }> };
@@ -18,15 +20,35 @@ function Standard(props: {
   readonly locale: Locale;
   readonly row: SchoolMapRow;
   readonly classes: number;
+  /** The month names, when the school has a schedule for this map. */
+  readonly months: Readonly<Record<number, string>> | null;
 }) {
   const t = createTranslator(props.locale);
-  const { row, classes } = props;
+  const { row, classes, months } = props;
+  const timing = row.month === null ? 'not_scheduled' : row.behind > 0 ? 'behind' : 'on_time';
   return (
     <li className="map-row" data-testid="school-map-row">
-      <p className="map-standard">
-        <span className="standard-chip">{row.standard.code}</span>
-        {row.standard.description === null ? null : <span> {row.standard.description}</span>}
-      </p>
+      <div className="map-about">
+        <p className="map-standard">
+          <span className="standard-chip">{row.standard.code}</span>
+          {row.standard.description === null ? null : <span> {row.standard.description}</span>}
+        </p>
+        {months === null ? null : (
+          <MapTiming
+            timing={timing}
+            name={
+              timing === 'behind'
+                ? t('standards.mapBehindOf', { count: row.behind, total: classes })
+                : t(`standards.mapTiming_${timing}`)
+            }
+            detail={
+              row.month === null
+                ? null
+                : t('standards.mapMonth', { month: months[row.month] ?? '' })
+            }
+          />
+        )}
+      </div>
       <ul className="map-stages">
         {mapStages.map((stage) => (
           <li key={stage} className={`map-stage map-${stage}`}>
@@ -57,11 +79,11 @@ export default async function SchoolMapPage(props: Props) {
   const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const [found, book] = await Promise.all([
-    app.getSchoolMaps.execute({ actor: user }),
+    app.getSchoolMaps.execute({ actor: user, timeZone: await teacherTimeZone() }),
     app.getStandardsBook.execute({ actor: user }),
   ]);
   if (!found.ok) notFound();
-  const { withoutMap } = found.value;
+  const { withoutMap, maySchedule } = found.value;
   const maps = found.value.maps
     .map((map) => ({ ...map, name: basisName(locale, map.basis, book) }))
     .sort((a, b) => a.name.localeCompare(b.name, locale, { numeric: true }));
@@ -82,6 +104,21 @@ export default async function SchoolMapPage(props: Props) {
           <p className="muted">{school.name}</p>
           <p>{t('standards.schoolMapIntro')}</p>
         </div>
+        {maySchedule ? (
+          <p className="schedule-link">
+            <Link
+              className="button"
+              href={
+                map === undefined
+                  ? `/${locale}/app/school/curriculum-map/schedule`
+                  : scheduleHref(locale, map.basis)
+              }
+            >
+              {t('standards.scheduleOpen')}
+            </Link>{' '}
+            <span className="muted">{t('standards.scheduleOpenHint')}</span>
+          </p>
+        ) : null}
         <p className="hint profile-privacy school-privacy">
           {t('standards.schoolMapPrivacy', { min: minStudentsShown })}
         </p>
@@ -110,9 +147,16 @@ export default async function SchoolMapPage(props: Props) {
           </form>
           <ul className="map-rows" aria-label={map.name}>
             {map.rows.map((row) => (
-              <Standard key={row.standard.code} locale={locale} row={row} classes={map.classes} />
+              <Standard
+                key={row.standard.code}
+                locale={locale}
+                row={row}
+                classes={map.classes}
+                months={map.scheduled ? monthNames(locale) : null}
+              />
             ))}
           </ul>
+          {map.scheduled ? <p className="hint">{t('standards.mapTimingRules')}</p> : null}
         </>
       )}
       {withoutMap === 0 || map === undefined ? null : (

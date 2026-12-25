@@ -14,6 +14,7 @@ import {
   type AssistantSubject,
   type GradeLevel,
   type StandardCoverage,
+  type StandardInfo,
 } from '@thp/domain';
 import { createTranslator, locales, type Locale } from '@thp/i18n';
 import type { SubmittedValues } from './form-values.ts';
@@ -70,8 +71,8 @@ export function courseValue(code: string): { standardsCourse?: string } {
 export const isCourse = (value: string): boolean =>
   stateListIds.some((list) => stateLists[list].courses.some(({ id }) => id === value));
 
-function topicOf(row: StandardCoverage): string {
-  const { code, description } = row.standard;
+/** A standard as the assistant's topic: its code and, when known, what it says. */
+export function topicOf({ code, description }: StandardInfo): string {
   const topic = description === null ? code : `${code}: ${description}`;
   return topic.length <= maxShortTextLength
     ? topic
@@ -93,7 +94,7 @@ export function reteachValues(
   const lesson = kind === 'lesson';
   const values: Record<string, string> & ReteachValues = {
     type: lesson ? 'lesson_plan' : 'quiz',
-    topic: topicOf(row),
+    topic: topicOf(row.standard),
     language: locale,
     followCurriculum: 'on',
     instructions: lesson

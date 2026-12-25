@@ -968,6 +968,25 @@ export interface ClassTaughtStandardsTable {
   taught_on: DateText;
 }
 
+export interface ClassReviewsTable {
+  class_id: string;
+  school_id: string;
+  code: string;
+  earlier_code: string;
+}
+
+export interface StandardsSchedulesTable {
+  school_id: string;
+  map_key: string;
+  standards_list: string;
+  subject: string;
+  grade: string;
+  course: string | null;
+  first_month: number;
+  /** The month of each standard that has one, by code. */
+  months: unknown;
+}
+
 export interface ObservationsTable {
   id: string;
   school_id: string;
@@ -1500,6 +1519,8 @@ export interface Database {
   observations: ObservationsTable;
   class_maps: ClassMapsTable;
   class_taught_standards: ClassTaughtStandardsTable;
+  class_reviews: ClassReviewsTable;
+  standards_schedules: StandardsSchedulesTable;
   student_insights: StudentInsightsTable;
   prep_batches: PrepBatchesTable;
   password_tokens: PasswordTokensTable;

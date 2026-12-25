@@ -1004,4 +1004,12 @@ export {
   type ClassMapDeps,
   type ClassMapView,
   type SchoolMapsView,
+  ChooseEarlierSkill,
 } from './curriculum/curriculum-map.ts';
+export {
+  GetStandardsSchedule,
+  ListStandardsSchedules,
+  SaveStandardsSchedule,
+  type StandardsScheduleSummary,
+  type StandardsScheduleView,
+} from './curriculum/standards-schedule.ts';

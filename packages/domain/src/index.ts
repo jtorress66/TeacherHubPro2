@@ -225,6 +225,8 @@ export * from './lti/lti-grades.ts';
 export * from './lti/lti-placement.ts';
 export * from './standards/standards-coverage.ts';
 export * from './standards/curriculum-map.ts';
+export * from './standards/standards-schedule.ts';
+export * from './standards/earlier-skills.ts';
 export * from './standards/student-skills.ts';
 export * from './standards/class-skills.ts';
 export * from './standards/support-plan.ts';
