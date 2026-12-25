@@ -996,3 +996,12 @@ export {
 } from './standards/school-standards.ts';
 export type { StandardsCsvError, StandardWords } from './standards/standards-csv.ts';
 export { GetStandardsBook, schoolBook, type SchoolBookDeps } from './standards/school-book.ts';
+export {
+  ChooseClassMap,
+  GetClassMap,
+  GetSchoolMaps,
+  MarkStandardTaught,
+  type ClassMapDeps,
+  type ClassMapView,
+  type SchoolMapsView,
+} from './curriculum/curriculum-map.ts';

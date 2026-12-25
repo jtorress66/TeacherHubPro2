@@ -329,6 +329,11 @@ export const demoPt: DemoMessages = {
         text: 'O relatório de cobertura mostra o desempenho da turma em cada padrão que você marcou, com um clique para retomar o que precisa de reforço.',
         alt: 'O relatório de cobertura de padrões de uma turma.',
       },
+      curriculumMap: {
+        title: 'Veja o ano inteiro em um mapa',
+        text: 'Todos os padrões da série da turma: planejados, ensinados, avaliados e aprendidos. Você marca com um toque o que ensinou, e a direção vê quantas turmas estão em cada etapa.',
+        alt: 'O mapa curricular de uma turma, com cada padrão planejado, ensinado, avaliado ou aprendido.',
+      },
       liveLobby: {
         title: 'Inicie um jogo ao vivo',
         text: 'Coloque o jogo no telão. Os alunos leem o código QR ou digitam um PIN de 6 dígitos e tocam no próprio nome, da sua lista. Da própria página, entram com um toque.',

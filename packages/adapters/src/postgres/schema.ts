@@ -952,6 +952,22 @@ export interface StudyHelperTurnsTable {
   created_at: Date;
 }
 
+export interface ClassMapsTable {
+  class_id: string;
+  school_id: string;
+  standards_list: string;
+  subject: string;
+  grade: string;
+  course: string | null;
+}
+
+export interface ClassTaughtStandardsTable {
+  class_id: string;
+  school_id: string;
+  code: string;
+  taught_on: DateText;
+}
+
 export interface ObservationsTable {
   id: string;
   school_id: string;
@@ -1482,6 +1498,8 @@ export interface Database {
   forms_exports: FormsExportsTable;
   student_notes: StudentNotesTable;
   observations: ObservationsTable;
+  class_maps: ClassMapsTable;
+  class_taught_standards: ClassTaughtStandardsTable;
   student_insights: StudentInsightsTable;
   prep_batches: PrepBatchesTable;
   password_tokens: PasswordTokensTable;

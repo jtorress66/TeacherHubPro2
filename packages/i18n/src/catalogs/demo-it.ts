@@ -329,6 +329,11 @@ export const demoIt: DemoMessages = {
         text: 'Il rapporto di copertura mostra i risultati della classe su ogni standard che ha indicato, con un clic per riprendere ciò che richiede più lavoro.',
         alt: 'Il rapporto di copertura degli standard di una classe.',
       },
+      curriculumMap: {
+        title: 'Veda tutto l’anno in una mappa',
+        text: 'Tutti gli standard della classe: pianificati, insegnati, verificati e appresi. Lei segna con un tocco ciò che ha insegnato, e la direzione vede quante classi sono a ogni passo.',
+        alt: 'La mappa del curricolo di una classe, con ogni standard pianificato, insegnato, verificato o appreso.',
+      },
       liveLobby: {
         title: 'Avvii un gioco dal vivo',
         text: 'Proietti il gioco sul grande schermo. Gli studenti inquadrano il codice QR o digitano un PIN di 6 cifre, poi toccano il proprio nome nel Suo elenco. Dalla propria pagina entrano con un tocco.',

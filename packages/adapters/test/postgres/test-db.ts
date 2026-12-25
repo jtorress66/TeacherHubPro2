@@ -94,6 +94,8 @@ const tables = [
   'student_insights',
   'student_notes',
   'observations',
+  'class_taught_standards',
+  'class_maps',
   'forms_exports',
   'sent_mail',
   'trial_reminders',

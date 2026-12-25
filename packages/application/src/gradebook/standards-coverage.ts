@@ -6,6 +6,7 @@ import {
   summarizeCoverage,
   type Class,
   type ClassId,
+  type CoverageInput,
   type CoverageStatus,
   type Result,
   type StandardCoverage,
@@ -41,14 +42,11 @@ export interface ClassStandardsCoverage {
   readonly summary: CoverageSummary;
 }
 
-/**
- * Reads one class's plans, tagged assignments, confirmed grades and shared games into the
- * coverage report.
- */
-async function coverageOf(
+/** One class's plans, tagged assignments, confirmed grades and shared games. */
+export async function loadCoverage(
   deps: StandardsCoverageDeps,
   cls: Class,
-): Promise<ClassStandardsCoverage> {
+): Promise<CoverageInput> {
   const [plans, assignments, students, games] = await Promise.all([
     deps.lessonPlans.listByClass(cls.schoolId, cls.id),
     deps.assignments.listByClass(cls.schoolId, cls.id),
@@ -63,15 +61,22 @@ async function coverageOf(
           cls.schoolId,
           tagged.map((assignment) => assignment.id),
         );
-  const { describe } = await schoolBook(deps, cls.schoolId);
-  const rows = standardsCoverage({
-    describe,
+  return {
     plannedWeeks: plans.flatMap((plan) => planStandardWeeks(plan.body)),
     assignments: tagged,
     grades,
     studentIds: students.map((student) => student.id),
     games: games.map((game) => ({ standards: standardsOf(game.content) })),
-  });
+  };
+}
+
+/** One class's coverage report. */
+async function coverageOf(
+  deps: StandardsCoverageDeps,
+  cls: Class,
+): Promise<ClassStandardsCoverage> {
+  const { describe } = await schoolBook(deps, cls.schoolId);
+  const rows = standardsCoverage({ ...(await loadCoverage(deps, cls)), describe });
   return { rows, summary: summarizeCoverage(rows) };
 }
 

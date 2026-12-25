@@ -3791,6 +3791,190 @@ tr[aria-current='true'] {
 }
 
 /*
+ * Curriculum map: one tile for each stage in the hero, then one card for each standard with its
+ * four stages. A stage always says in words where it is; colour only marks it.
+ */
+.map-planned {
+  --stage: #7aa2ff;
+}
+
+.map-taught {
+  --stage: #c79bff;
+}
+
+.map-tested {
+  --stage: #f5c25b;
+}
+
+.map-learned {
+  --stage: #6fdc8c;
+}
+
+.profile-stat.map-stat {
+  border-inline-start-color: var(--stage);
+}
+
+.profile-stat.map-stat dd {
+  font-size: 1.25rem;
+}
+
+.map-bar {
+  display: block;
+  overflow: hidden;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.map-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--stage);
+}
+
+.map-follows {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.map-change {
+  grid-column: 1 / -1;
+}
+
+.map-change summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.map-change form {
+  margin-top: 1rem;
+}
+
+.map-rows {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-row {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.map-standard {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.map-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.map-stage.is-done {
+  border-color: var(--stage);
+}
+
+.map-stage-name {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  color: var(--heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.map-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.map-stage.is-done .map-mark {
+  border-color: var(--stage);
+  background: var(--stage);
+  color: #0b1020;
+}
+
+.map-stage-detail {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.map-stage-detail form {
+  display: inline;
+}
+
+.map-teach {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.school-filters .map-pick {
+  flex: 1 1 18rem;
+}
+
+@media (max-width: 48rem) {
+  .map-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On a computer the words and the four stages share a line, so a whole grade stays short. */
+@media (min-width: 72rem) {
+  .map-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .map-standard {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .map-stage {
+    gap: 0.2rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .map-teach {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/*
  * TeacherHubPro 2.0 school learning dashboard: the hero's stat tiles, a filter bar, one row per
  * standard with its bar and change, classes folded beneath, and figure cards. Numbers wear text
  * tokens; colour only marks the bars, swatches and the change pill's border.

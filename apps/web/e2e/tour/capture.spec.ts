@@ -639,6 +639,19 @@ async function games(tour: Tour) {
 
   await page.goto(`${tour.sampleClass}/standards`);
   await take(tour, 'coverage');
+
+  await page.goto(`${tour.sampleClass}/curriculum-map`);
+  const mapForm = page.getByRole('form', { name: t('standards.mapChoose') });
+  await mapForm.getByLabel(t('standards.subject'), { exact: true }).selectOption('math');
+  await mapForm.getByLabel(t('standards.grade'), { exact: true }).selectOption('3');
+  await mapForm.getByRole('button', { name: t('standards.mapOpenButton') }).click();
+  for (const place of [0, 1]) {
+    const standard = page.getByTestId('map-row').nth(place);
+    await standard.getByRole('button').click();
+    await expect(standard.locator('.map-taught.is-done')).toBeVisible();
+  }
+  await page.goto(`${tour.sampleClass}/curriculum-map?show=started`);
+  await take(tour, 'curriculumMap');
 }
 
 /** The supports a sample student's teacher ticks, which then follow them into the live game. */

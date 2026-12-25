@@ -91,6 +91,14 @@ export default async function ClassPage(props: Props) {
           {t('standards.coverageOpen')}
         </Link>
         {school.preview ? (
+          <Link
+            href={`/${locale}/app/classes/${cls.id}/curriculum-map`}
+            className="button secondary"
+          >
+            {t('standards.mapTitle')}
+          </Link>
+        ) : null}
+        {school.preview ? (
           <Link href={`/${locale}/app/classes/${cls.id}/skills`} className="button secondary">
             {t('skills.open')}
           </Link>

@@ -57,6 +57,8 @@ describe('migrations', () => {
       'canva_connections',
       'chat_sessions',
       'chat_turns',
+      'class_maps',
+      'class_taught_standards',
       'classes',
       'classroom_connections',
       'consent_answers',
@@ -166,6 +168,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0100_curriculum_maps',
           '0099_own_standards',
           '0098_school_standards',
           '0097_shared_supports',
@@ -373,10 +376,11 @@ describe('migrations', () => {
           '0097_shared_supports',
           '0098_school_standards',
           '0099_own_standards',
+          '0100_curriculum_maps',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(123);
+    expect(await tableNames()).toHaveLength(125);
   });
 
   it('allows Religion and Health material and a school’s own list after 0099, and undoes both', async () => {

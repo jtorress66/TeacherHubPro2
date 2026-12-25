@@ -332,6 +332,11 @@ export const demoEs: DemoMessages = {
         text: 'El informe de cobertura muestra cómo le fue a la clase en cada estándar que etiquetó, con un clic para volver a enseñar lo que necesita más trabajo.',
         alt: 'El informe de cobertura de estándares de una clase.',
       },
+      curriculumMap: {
+        title: 'Vea todo el año en un mapa',
+        text: 'Todos los estándares del grado de la clase: planificados, enseñados, evaluados y aprendidos. Usted marca lo que enseñó con un toque, y la dirección ve cuántas clases van en cada paso.',
+        alt: 'El mapa curricular de una clase, con cada estándar planificado, enseñado, evaluado o aprendido.',
+      },
       liveLobby: {
         title: 'Inicie un juego en vivo',
         text: 'Ponga el juego en la pantalla grande. Los estudiantes escanean el código QR o escriben un PIN de 6 dígitos y tocan su nombre en su lista. Desde su propia página, entran con un toque.',
