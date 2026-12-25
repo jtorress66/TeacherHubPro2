@@ -8,6 +8,7 @@ import { OpenInCanvaForm } from '../../../../../components/canva-forms.tsx';
 import { SaveToOneDriveForm } from '../../../../../components/microsoft-forms.tsx';
 import { SlideEditor } from '../../../../../components/slide-editor.tsx';
 import { PresentLiveForm } from '../../../../../components/lessons/present-live-form.tsx';
+import { CreateClassStep } from '../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { joinAddress } from '../../../../../server/join-address.ts';
 import { deletePresentationAction } from '../../../../_lib/assistant-actions.ts';
@@ -97,7 +98,7 @@ export default async function PresentationPage(props: Props) {
           </p>
         )}
         {classes.length === 0 ? (
-          <p className="muted">{t('lessons.needClass')}</p>
+          <CreateClassStep locale={locale} text={t('lessons.needClass')} />
         ) : (
           <PresentLiveForm
             locale={locale}

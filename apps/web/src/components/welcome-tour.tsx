@@ -7,8 +7,8 @@ export const TOUR_SEEN_COOKIE = 'thp_tour_seen';
 
 const steps: readonly { readonly title: MessageKey; readonly body: MessageKey }[] = [
   { title: 'tour.welcomeTitle', body: 'tour.welcomeBody' },
+  { title: 'tour.menuTitle', body: 'tour.menuBody' },
   { title: 'tour.classesTitle', body: 'tour.classesBody' },
-  { title: 'tour.semestersTitle', body: 'tour.semestersBody' },
   { title: 'tour.billingTitle', body: 'tour.billingBody' },
 ];
 

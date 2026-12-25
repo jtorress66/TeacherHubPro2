@@ -189,7 +189,11 @@ export default async function ClassPage(props: Props) {
 
           {archived ? null : (
             <>
-              <Fold title={t('classes.addStudents')} startOpen={roster.length === 0}>
+              <Fold
+                id="add-students"
+                title={t('classes.addStudents')}
+                startOpen={roster.length === 0}
+              >
                 <div className="settings-grid">
                   <section className="card stack" aria-labelledby="add-student-heading">
                     <h2 id="add-student-heading">{t('students.add')}</h2>

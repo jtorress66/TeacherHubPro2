@@ -38,8 +38,9 @@ test('the welcome tour shows once, steps through, and does not come back', async
   const tour = page.getByRole('dialog', { name: es('tour.welcomeTitle') });
   await expect(tour).toBeVisible();
   await page.getByRole('button', { name: es('tour.next') }).click();
-  await expect(page.getByRole('heading', { name: es('tour.classesTitle') })).toBeVisible();
+  await expect(page.getByRole('heading', { name: es('tour.menuTitle') })).toBeVisible();
   await page.getByRole('button', { name: es('tour.next') }).click();
+  await expect(page.getByRole('heading', { name: es('tour.classesTitle') })).toBeVisible();
   await page.getByRole('button', { name: es('tour.next') }).click();
   await page.getByRole('button', { name: es('tour.done') }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);

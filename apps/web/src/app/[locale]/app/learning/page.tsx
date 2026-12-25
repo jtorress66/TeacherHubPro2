@@ -4,6 +4,7 @@ import { createTranslator } from '@thp/i18n';
 import { DraftJobs } from '../../../../components/learning/draft-jobs.tsx';
 import { DraftPathForm } from '../../../../components/learning/draft-path-form.tsx';
 import { PathFocusChips } from '../../../../components/learning/path-focus.tsx';
+import { AddStudentsStep, CreateClassStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -31,7 +32,7 @@ export default async function LearningPage(props: Props) {
     return (
       <section className="stack">
         <h1>{t('learning.title')}</h1>
-        <p>{t('learning.noClasses')}</p>
+        <CreateClassStep locale={locale} text={t('learning.noClasses')} />
       </section>
     );
   }
@@ -70,16 +71,20 @@ export default async function LearningPage(props: Props) {
       ) : null}
 
       <h2>{t('learning.draftTitle')}</h2>
-      <DraftPathForm
-        locale={locale}
-        classId={cls.id}
-        grade={cls.grade}
-        learningSupports={school.preview}
-        students={rows.map((row) => ({
-          id: row.studentId,
-          name: `${row.firstName} ${row.lastName}`,
-        }))}
-      />
+      {rows.length === 0 ? (
+        <AddStudentsStep locale={locale} classId={cls.id} />
+      ) : (
+        <DraftPathForm
+          locale={locale}
+          classId={cls.id}
+          grade={cls.grade}
+          learningSupports={school.preview}
+          students={rows.map((row) => ({
+            id: row.studentId,
+            name: `${row.firstName} ${row.lastName}`,
+          }))}
+        />
+      )}
 
       <h2>{t('learning.toReview')}</h2>
       {drafts.length === 0 ? (

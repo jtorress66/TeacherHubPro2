@@ -8,6 +8,7 @@ import {
   NewPortalLinkForm,
 } from '../../../../../../components/portal-link-tools.tsx';
 import { SampleLocked } from '../../../../../../components/sample-bar.tsx';
+import { AddStudentsStep } from '../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { revokePortalLinkAction } from '../../../../../_lib/portal-actions.ts';
@@ -37,6 +38,7 @@ export default async function PortalLinksPage(props: Props) {
       <h1>{t('portalLinks.title')}</h1>
       <p>{t('portalLinks.intro')}</p>
       {app.mailDelivers ? null : <p className="notice">{t('portalLinks.noEmailYet')}</p>}
+      {listed.value.length === 0 ? <AddStudentsStep locale={locale} classId={classId} /> : null}
       <ul className="list portal-links" aria-label={t('portalLinks.title')}>
         {listed.value.map(({ student, link, usable }) => {
           const name = `${student.firstName} ${student.lastName}`;

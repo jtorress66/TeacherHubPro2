@@ -14,6 +14,7 @@ import { SkillPathsPanel } from '../../../../../../components/skill-paths-panel.
 import { SupportPlanCard } from '../../../../../../components/support-plan-card.tsx';
 import { DraftSupportPlanForm } from '../../../../../../components/support-plan-forms.tsx';
 import { DraftFamilyCardForm } from '../../../../../../components/family-card-forms.tsx';
+import { NextStep } from '../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { classSkillSummary } from '../../../../../../server/class-skill-summary.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
@@ -180,7 +181,15 @@ export default async function ClassSkillsPage(props: Props) {
       ) : null}
       <SkillBarLegend locale={locale} />
       {skills.length === 0 ? (
-        <p className="muted">{t('skills.empty')}</p>
+        <NextStep
+          text={t('skills.empty')}
+          actions={[
+            {
+              href: `/${locale}/app/classes/${classId}/assignments`,
+              label: t('assignmentsPage.open'),
+            },
+          ]}
+        />
       ) : (
         skills.map((skill) => (
           <section

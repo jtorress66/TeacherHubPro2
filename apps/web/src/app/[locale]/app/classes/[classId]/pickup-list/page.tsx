@@ -5,6 +5,7 @@ import type { ClassId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../../../components/browser-helpers.tsx';
 import { TableScroll } from '../../../../../../components/table-scroll.tsx';
+import { AddStudentsStep } from '../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
@@ -36,6 +37,7 @@ export default async function PickupListPage(props: Props) {
       <p className="no-print">
         <PrintButton locale={locale} label={t('contacts.print')} />
       </p>
+      {list.value.length === 0 ? <AddStudentsStep locale={locale} classId={classId} /> : null}
       <TableScroll>
         <table className="roster" data-testid="pickup-list" aria-label={t('contacts.pickupLink')}>
           <thead>

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { parseLocalDate, type ClassId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { AttendanceSheetForm } from '../../../../../../components/attendance-sheet.tsx';
+import { AddStudentsStep } from '../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { reopenAttendanceAction } from '../../../../../_lib/attendance-actions.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
@@ -82,7 +83,12 @@ export default async function TakeAttendancePage(props: Props) {
       ) : null}
 
       {rows.length === 0 ? (
-        <p className="muted">{t('attendance.noStudents')}</p>
+        <AddStudentsStep
+          locale={locale}
+          classId={cls.id}
+          archived={cls.archivedAt !== null}
+          text={t('attendance.noStudents')}
+        />
       ) : editable ? (
         <AttendanceSheetForm
           key={`${date}-${status}`}

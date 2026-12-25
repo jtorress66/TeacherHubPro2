@@ -5,12 +5,17 @@ import type { TourChapterId } from './demo-tour.ts';
 
 const rules: readonly (readonly [pattern: RegExp, chapter: TourChapterId | null])[] = [
   // No video explains these pages yet: offering the class's or the school's would confuse.
-  [/^\/classes\/[^/]+\/(curriculum-map|standards|skills|helper|projects)(\/|$)/u, null],
+  [/^\/classes\/[^/]+\/(curriculum-map|standards)(\/|$)/u, null],
   [/^\/school\/curriculum-map(\/|$)/u, null],
   [/^\/classes\/[^/]+\/(assignments|student-links)(\/|$)/u, 'assignments'],
   [/^\/classes\/[^/]+\/(gradebook|report-cards)(\/|$)/u, 'gradebook'],
   [/^\/classes\/[^/]+\/(portal-links|progress|pickup-list)(\/|$)/u, 'families'],
   [/^\/classes\/[^/]+\/sub-packet(\/|$)/u, 'substitutes'],
+  [/^\/classes\/[^/]+\/(students|skills)(\/|$)/u, 'students'],
+  [/^\/classes\/[^/]+\/(helper|projects)(\/|$)/u, 'learning'],
+  [/^\/students(\/|$)/u, 'students'],
+  [/^\/assignments(\/|$)/u, 'assignments'],
+  [/^\/(growth|library)(\/|$)/u, 'growth'],
   [/^\/(classes|attendance)(\/|$)/u, 'classes'],
   [/^\/(plans|templates|curriculum|standards)(\/|$)/u, 'planning'],
   [/^\/(assistant|rubrics)(\/|$)/u, 'assistant'],

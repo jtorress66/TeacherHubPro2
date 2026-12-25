@@ -8,6 +8,7 @@ import {
   AssignmentForm,
   CategoryRow,
 } from '../../../../../../components/gradebook-forms.tsx';
+import { AddStudentsStep } from '../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import {
   formatPercent,
@@ -124,6 +125,14 @@ export default async function GradebookPage(props: Props) {
           </tbody>
         </table>
       </TableScroll>
+      {rows.length === 0 ? (
+        <AddStudentsStep
+          locale={locale}
+          classId={cls.id}
+          archived={cls.archivedAt !== null}
+          text={t('gradebook.noStudents')}
+        />
+      ) : null}
       {assignments.length === 0 ? <p className="muted">{t('gradebook.noAssignments')}</p> : null}
 
       <section className="card stack" aria-labelledby="categories-heading">

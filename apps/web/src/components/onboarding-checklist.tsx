@@ -46,7 +46,9 @@ export function OnboardingChecklist({
             {item.done ? (
               <span>✓ {labelFor(locale, item.labelKey)}</span>
             ) : (
-              <Link href={`/${locale}${item.route}`}>{labelFor(locale, item.labelKey)}</Link>
+              <Link href={`/${locale}${item.route}`} className="button">
+                {labelFor(locale, item.labelKey)}
+              </Link>
             )}
           </li>
         ))}

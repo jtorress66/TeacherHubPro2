@@ -1967,8 +1967,8 @@ export const es: Messages = {
     classesTitle: 'Tus clases',
     classesBody:
       'Crea clases con su periodo, horario y días, y agrega estudiantes uno por uno o desde un archivo CSV.',
-    semestersTitle: 'Semestres',
-    semestersBody: 'Organiza el año escolar en semestres y elige el activo.',
+    menuTitle: 'Cómo moverte por la app',
+    menuBody: 'Lo que usas cada día está arriba en el menú. Abre un grupo, como “Crear” o “Familias”, para ver lo demás.',
     billingTitle: 'Tu prueba gratis',
     billingBody:
       'Tienes 7 días gratis. Elige un plan cuando quieras; el primer pago espera a que termine la prueba.',
@@ -1985,6 +1985,16 @@ export const es: Messages = {
     Fri: 'Vie',
     Sat: 'Sáb',
     Sun: 'Dom',
+  },
+  nextStep: {
+    noClasses: 'Aún no tienes clases. Crea una para empezar.',
+    noStudents: 'Esta clase aún no tiene estudiantes. Agrégalos para continuar.',
+    dashboard: 'Crea tu primera clase y aquí verás tu día: asistencia, calificaciones y clases planificadas.',
+    live: 'Los juegos en vivo necesitan una clase y un juego. Empieza por la clase.',
+    createGame: 'Crear un juego',
+    messages: 'Envía a las familias su enlace privado y podrán escribirte desde ahí.',
+    familyLinks: 'Enlaces de familias: {name}',
+    newPlan: 'Nuevo plan de clase',
   },
   classes: {
     title: 'Clases',
