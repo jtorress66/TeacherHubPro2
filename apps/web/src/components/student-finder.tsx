@@ -21,9 +21,6 @@ export function StudentFinder(props: {
   const names = new Map(classes.map((cls) => [cls.id, cls.name]));
   const found = findStudents(students, search, classId);
 
-  if (students.length === 0) {
-    return <p className="muted">{t('student360.finderEmpty')}</p>;
-  }
   return (
     <div className="stack student-finder">
       <div className="field finder-search">

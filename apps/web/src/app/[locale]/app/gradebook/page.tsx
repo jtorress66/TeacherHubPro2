@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
+import { CreateClassStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -19,7 +20,7 @@ export default async function GradebookOverviewPage(props: LocaleParams) {
       <h1>{t('gradebook.title')}</h1>
       <p className="muted">{t('gradebook.overviewIntro')}</p>
       {classes.length === 0 ? (
-        <p className="muted">{t('gradebook.noClasses')}</p>
+        <CreateClassStep locale={locale} />
       ) : (
         <TableScroll>
           <table className="roster">

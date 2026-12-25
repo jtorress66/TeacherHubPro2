@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
 import { ConsentPostForm, ConsentRulesForm } from '../../../../components/consent-forms.tsx';
 import { postedOn } from '../../../../components/school-news.tsx';
+import { CreateClassStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { formatDate } from '../../../../server/lesson-plan-display.ts';
 import { requireUser } from '../../../_lib/auth.ts';
@@ -94,7 +95,7 @@ export default async function ConsentPage(
             {...(start === undefined ? {} : { template: start })}
           />
         ) : (
-          <p className="muted">{t('consent.noClasses')}</p>
+          <CreateClassStep locale={locale} text={t('consent.noClasses')} />
         )}
       </section>
 

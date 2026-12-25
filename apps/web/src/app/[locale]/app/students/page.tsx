@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { StudentFinder } from '../../../../components/student-finder.tsx';
+import { CreateClassStep, NextStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -42,11 +43,25 @@ export default async function StudentsPage(props: LocaleParams) {
           </p>
         </div>
       </header>
-      <StudentFinder
-        locale={locale}
-        classes={classes.map((cls) => ({ id: cls.id, name: cls.name }))}
-        students={students}
-      />
+      {students.length === 0 ? (
+        classes.length === 0 ? (
+          <CreateClassStep locale={locale} />
+        ) : (
+          <NextStep
+            text={t('student360.finderEmpty')}
+            actions={classes.map((cls) => ({
+              href: `/${locale}/app/classes/${cls.id}#add-students`,
+              label: `${t('classes.addStudents')}: ${cls.name}`,
+            }))}
+          />
+        )
+      ) : (
+        <StudentFinder
+          locale={locale}
+          classes={classes.map((cls) => ({ id: cls.id, name: cls.name }))}
+          students={students}
+        />
+      )}
     </section>
   );
 }

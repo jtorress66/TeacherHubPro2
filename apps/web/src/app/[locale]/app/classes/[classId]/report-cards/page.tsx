@@ -5,6 +5,7 @@ import type { ClassId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { CommentForm } from '../../../../../../components/gradebook-forms.tsx';
 import { ProgressSendForm } from '../../../../../../components/progress-forms.tsx';
+import { AddStudentsStep } from '../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
@@ -48,7 +49,12 @@ export default async function ReportCardsPage(props: Props) {
       </h1>
       <p className="muted">{t('reportCards.intro')}</p>
       {cards.length === 0 ? (
-        <p className="muted">{t('reportCards.noStudents')}</p>
+        <AddStudentsStep
+          locale={locale}
+          classId={cls.id}
+          archived={cls.archivedAt !== null}
+          text={t('reportCards.noStudents')}
+        />
       ) : (
         <>
           <p>

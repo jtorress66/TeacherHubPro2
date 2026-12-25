@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
 import { postedOn } from '../../../../components/school-news.tsx';
 import { AnnouncementForm } from '../../../../components/school-news-forms.tsx';
+import { CreateClassStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { deleteAnnouncementAction } from '../../../_lib/school-news-actions.ts';
@@ -44,7 +45,7 @@ export default async function AnnouncementsPage(
             classes={list.classes.map((cls) => ({ id: cls.id, name: cls.name }))}
           />
         ) : (
-          <p className="muted">{t('schoolNews.noClasses')}</p>
+          <CreateClassStep locale={locale} text={t('schoolNews.noClasses')} />
         )}
       </section>
 

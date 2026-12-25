@@ -638,6 +638,8 @@ input[type='radio'] {
 @media (max-width: 56rem) {
   .app {
     grid-template-columns: minmax(0, 1fr);
+    /* The top bar keeps its own height on a short page. */
+    grid-template-rows: auto 1fr;
   }
 
   .sidebar {

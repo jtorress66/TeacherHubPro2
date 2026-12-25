@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
 import { StartLiveForm } from '../../../../components/live/start-live-form.tsx';
+import { CreateClassStep, NextStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { deleteLiveSessionAction } from '../../../_lib/live-actions.ts';
 import { requireUser } from '../../../_lib/auth.ts';
@@ -32,8 +33,13 @@ export default async function LivePage(props: Props) {
         <Link href={`/${locale}/help/games`}>{t('gamesGuide.appLink')}</Link>
       </p>
       <h2>{t('live.startTitle')}</h2>
-      {games.length === 0 || classes.length === 0 ? (
-        <p>{t('live.needGame')}</p>
+      {classes.length === 0 ? (
+        <CreateClassStep locale={locale} text={t('nextStep.live')} />
+      ) : games.length === 0 ? (
+        <NextStep
+          text={t('live.needGame')}
+          actions={[{ href: `/${locale}/app/games`, label: t('nextStep.createGame') }]}
+        />
       ) : (
         <StartLiveForm
           locale={locale}

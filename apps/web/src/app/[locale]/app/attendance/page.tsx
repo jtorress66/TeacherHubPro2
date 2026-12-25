@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { parseLocalDate } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
+import { CreateClassStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { teacherTimeZone } from '../../../_lib/time-zone.ts';
@@ -36,7 +37,7 @@ export default async function AttendanceOverviewPage(
         </button>
       </form>
       {classes.length === 0 ? (
-        <p className="muted">{t('attendance.noClasses')}</p>
+        <CreateClassStep locale={locale} />
       ) : (
         <TableScroll>
           <table className="roster">

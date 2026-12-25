@@ -10,6 +10,7 @@ import {
 import { AssignmentStandards } from '../../../../../../../components/assignment-standards.tsx';
 import { AssignmentVersions } from '../../../../../../../components/assignment-versions.tsx';
 import { SendLtiGrades } from '../../../../../../../components/lti-grades.tsx';
+import { AddStudentsStep } from '../../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../../container.ts';
 import { requireUser } from '../../../../../../_lib/auth.ts';
 import { standardsProblem } from '../../../../../../../server/assignment-standards-form.ts';
@@ -156,7 +157,12 @@ export default async function AssignmentPage(props: Props) {
         </p>
       )}
       {rows.length === 0 ? (
-        <p className="muted">{t('gradebook.noStudents')}</p>
+        <AddStudentsStep
+          locale={locale}
+          classId={classId}
+          archived={!editable}
+          text={t('gradebook.noStudents')}
+        />
       ) : (
         <GradeEntryForm
           locale={locale}

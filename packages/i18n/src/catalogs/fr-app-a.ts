@@ -1939,8 +1939,8 @@ export const frAppA = {
     classesTitle: 'Vos classes',
     classesBody:
       'Créez des classes avec leur période, leurs horaires et leurs jours, et ajoutez les élèves un par un ou depuis un fichier CSV.',
-    semestersTitle: 'Semestres',
-    semestersBody: "Organisez l'année scolaire en semestres et choisissez le semestre actif.",
+    menuTitle: 'Trouver son chemin',
+    menuBody: 'Ce que vous utilisez chaque jour est en haut du menu. Ouvrez un groupe, comme « Créer » ou « Familles », pour voir le reste.',
     billingTitle: 'Votre essai gratuit',
     billingBody:
       "Vous avez 7 jours gratuits. Choisissez un forfait quand vous voulez ; votre premier paiement attend la fin de l'essai.",
@@ -1957,6 +1957,16 @@ export const frAppA = {
     Fri: 'Ven',
     Sat: 'Sam',
     Sun: 'Dim',
+  },
+  nextStep: {
+    noClasses: 'Vous n’avez pas encore de classe. Créez-en une pour commencer.',
+    noStudents: 'Cette classe n’a pas encore d’élèves. Ajoutez-les pour continuer.',
+    dashboard: 'Créez votre première classe, et votre journée s’affiche ici : présences, corrections et cours.',
+    live: 'Les jeux en direct demandent une classe et un jeu. Commencez par la classe.',
+    createGame: 'Créer un jeu',
+    messages: 'Envoyez aux familles leur lien privé : elles pourront vous écrire depuis celui-ci.',
+    familyLinks: 'Liens des familles : {name}',
+    newPlan: 'Nouveau plan de cours',
   },
   classes: {
     title: 'Classes',

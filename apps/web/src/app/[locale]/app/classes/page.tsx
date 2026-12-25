@@ -32,7 +32,7 @@ export default async function ClassesPage(
     <section className="stack">
       <h1>{t('classes.title')}</h1>
       {hasSample ? null : <SampleClassOffer locale={locale} />}
-      <section className="card stack" aria-labelledby="new-class-heading">
+      <section id="new-class" className="card stack" aria-labelledby="new-class-heading">
         <h2 id="new-class-heading">{t('classes.newClass')}</h2>
         <ClassForm locale={locale} semesters={semesters} />
       </section>

@@ -1934,8 +1934,8 @@ export const itAppA = {
     classesTitle: 'Le Sue classi',
     classesBody:
       'Crei classi con ora, orari e giorni, e aggiunga gli studenti uno per uno o da un file CSV.',
-    semestersTitle: 'Semestri',
-    semestersBody: "Organizzi l'anno scolastico in semestri e scelga quello attivo.",
+    menuTitle: 'Come orientarsi',
+    menuBody: 'Ciò che usa ogni giorno è in cima al menu. Apra un gruppo, come “Crea” o “Famiglie”, per vedere il resto.',
     billingTitle: 'La Sua prova gratuita',
     billingBody:
       'Ha 7 giorni gratuiti. Può scegliere un piano in qualsiasi momento; il primo pagamento avviene solo al termine della prova.',
@@ -1952,6 +1952,16 @@ export const itAppA = {
     Fri: 'Ven',
     Sat: 'Sab',
     Sun: 'Dom',
+  },
+  nextStep: {
+    noClasses: 'Non ha ancora classi. Ne crei una per iniziare.',
+    noStudents: 'Questa classe non ha ancora studenti. Li aggiunga per continuare.',
+    dashboard: 'Crei la Sua prima classe e qui vedrà la Sua giornata: presenze, correzioni e lezioni.',
+    live: 'I giochi dal vivo richiedono una classe e un gioco. Inizi dalla classe.',
+    createGame: 'Crea un gioco',
+    messages: 'Invii alle famiglie il loro link privato: da lì potranno scriverLe.',
+    familyLinks: 'Link delle famiglie: {name}',
+    newPlan: 'Nuovo piano di lezione',
   },
   classes: {
     title: 'Classi',

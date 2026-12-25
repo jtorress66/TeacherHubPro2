@@ -1920,8 +1920,8 @@ export const ptAppA = {
     classesTitle: 'Suas turmas',
     classesBody:
       'Crie turmas com período, horários e dias, e adicione alunos um a um ou a partir de um arquivo CSV.',
-    semestersTitle: 'Semestres',
-    semestersBody: 'Organize o ano letivo em semestres e escolha o semestre ativo.',
+    menuTitle: 'Como se orientar',
+    menuBody: 'O que você usa todos os dias fica no topo do menu. Abra um grupo, como “Criar” ou “Famílias”, para ver o restante.',
     billingTitle: 'Seu teste grátis',
     billingBody:
       'Você tem 7 dias grátis. Escolha um plano quando quiser; o primeiro pagamento só acontece quando o teste terminar.',
@@ -1938,6 +1938,16 @@ export const ptAppA = {
     Fri: 'Sex',
     Sat: 'Sáb',
     Sun: 'Dom',
+  },
+  nextStep: {
+    noClasses: 'Você ainda não tem turmas. Crie uma para começar.',
+    noStudents: 'Esta turma ainda não tem alunos. Adicione-os para continuar.',
+    dashboard: 'Crie sua primeira turma e seu dia aparece aqui: frequência, correções e aulas.',
+    live: 'Os jogos ao vivo precisam de uma turma e de um jogo. Comece pela turma.',
+    createGame: 'Criar um jogo',
+    messages: 'Envie às famílias o link privado delas, e elas poderão escrever para você por ele.',
+    familyLinks: 'Links das famílias: {name}',
+    newPlan: 'Novo plano de aula',
   },
   classes: {
     title: 'Turmas',

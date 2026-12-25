@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { addDays, localDateIn, type LocalDate } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { NewPrepForm, type PrepClass } from '../../../../components/prep-forms.tsx';
+import { CreateClassStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { curriculumChoices } from '../../../../server/curriculum-choices.ts';
 import { formatDate } from '../../../../server/lesson-plan-display.ts';
@@ -58,9 +59,7 @@ export default async function PrepPage(props: LocaleParams) {
       <section className="card stack" aria-labelledby="new-prep-heading">
         <h2 id="new-prep-heading">{t('prep.newTitle')}</h2>
         {prepClasses.length === 0 ? (
-          <p>
-            <Link href={`/${locale}/app/classes`}>{t('prep.noClasses')}</Link>
-          </p>
+          <CreateClassStep locale={locale} text={t('prep.noClasses')} />
         ) : (
           <NewPrepForm
             locale={locale}

@@ -7,6 +7,7 @@ import { OnboardingChecklist } from '../../../components/onboarding-checklist.ts
 import { SampleClassOffer } from '../../../components/sample-class-offer.tsx';
 import { SchoolEventItems, postedOn } from '../../../components/school-news.tsx';
 import { WelcomeTour } from '../../../components/welcome-tour.tsx';
+import { CreateClassStep } from '../../../components/next-step.tsx';
 import { getAppContainer } from '../../../container.ts';
 import { formatDate, planName } from '../../../server/lesson-plan-display.ts';
 import { planBadge, trialAiLabel } from '../../../server/plan-display.ts';
@@ -61,6 +62,17 @@ export default async function DashboardPage(props: LocaleParams) {
   const ownClasses = (await app.listClasses.execute({ actor: user })).filter(
     (cls) => cls.teacherId === user.id,
   );
+  // Before the first class there is no day to show: one clear step, not a page of empty boxes.
+  const nothingYet =
+    ownClasses.length === 0 &&
+    center.ok &&
+    [
+      center.value.classesToday,
+      center.value.recommendations,
+      center.value.atRisk,
+      center.value.toGrade,
+      center.value.upcoming,
+    ].every((list) => list.length === 0);
   const base = `/${locale}`;
   // A sample school's bar says how long it has; its trial is not one the visitor can use.
   const inSample = (await app.getSampleSchool.execute({ actor: user })) !== null;
@@ -112,7 +124,7 @@ export default async function DashboardPage(props: LocaleParams) {
           <span>
             <strong>{t('skills.growthNav')}</strong> · {t('skills.growthCommandHint')}
           </span>{' '}
-          <Link className="button" href={`${base}/app/growth`}>
+          <Link className="button secondary" href={`${base}/app/growth`}>
             {t('skills.growthNav')}
           </Link>
         </p>
@@ -185,7 +197,10 @@ export default async function DashboardPage(props: LocaleParams) {
         </p>
       )}
 
-      {center.ok ? (
+      {nothingYet && !onboarding.show ? (
+        <CreateClassStep locale={locale} text={t('nextStep.dashboard')} />
+      ) : null}
+      {center.ok && !nothingYet ? (
         <>
           <dl className="stats" aria-label={t('nav.dashboard')}>
             <div>
@@ -334,7 +349,12 @@ export default async function DashboardPage(props: LocaleParams) {
           <section className="card stack" aria-labelledby="upcoming-heading">
             <h2 id="upcoming-heading">{t('commandCenter.upcoming')}</h2>
             {center.value.upcoming.length === 0 ? (
-              <p className="muted">{t('commandCenter.upcomingEmpty')}</p>
+              <p className="muted">
+                {t('commandCenter.upcomingEmpty')}{' '}
+                <Link className="button secondary" href={`${base}/app/plans/new`}>
+                  {t('nextStep.newPlan')}
+                </Link>
+              </p>
             ) : (
               <ul className="list">
                 {center.value.upcoming.map(({ plan, className }) => (

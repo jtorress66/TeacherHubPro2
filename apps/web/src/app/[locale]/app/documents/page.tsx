@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
 import { DocumentPostForm } from '../../../../components/document-forms.tsx';
 import { postedOn } from '../../../../components/school-news.tsx';
+import { CreateClassStep } from '../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
 import { deleteDocumentAction } from '../../../_lib/document-actions.ts';
@@ -45,7 +46,7 @@ export default async function DocumentsPage(
             classes={list.classes.map((cls) => ({ id: cls.id, name: cls.name }))}
           />
         ) : (
-          <p className="muted">{t('documents.noClasses')}</p>
+          <CreateClassStep locale={locale} text={t('documents.noClasses')} />
         )}
       </section>
 

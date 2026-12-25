@@ -4142,6 +4142,17 @@ tr[aria-current='true'] {
   }
 }
 
+/* An empty page's next step. */
+.card.next-step {
+  display: grid;
+  gap: 0.9rem;
+  border-inline-start: 4px solid var(--accent);
+}
+
+.next-step p {
+  margin: 0;
+}
+
 .fold > summary {
   color: var(--accent);
   font-weight: 700;

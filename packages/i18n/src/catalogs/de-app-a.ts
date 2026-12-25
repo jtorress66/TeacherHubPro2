@@ -1941,8 +1941,8 @@ export const deAppA = {
     classesTitle: 'Ihre Klassen',
     classesBody:
       'Legen Sie Klassen mit Stunde, Uhrzeiten und Tagen an und fügen Sie Schüler:innen einzeln oder per CSV-Datei hinzu.',
-    semestersTitle: 'Halbjahre',
-    semestersBody: 'Gliedern Sie das Schuljahr in Halbjahre und wählen Sie das aktive aus.',
+    menuTitle: 'So finden Sie sich zurecht',
+    menuBody: 'Was Sie täglich brauchen, steht oben im Menü. Öffnen Sie eine Gruppe wie „Erstellen“ oder „Familien“, um den Rest zu sehen.',
     billingTitle: 'Ihr kostenloser Test',
     billingBody:
       'Sie haben 7 kostenlose Tage. Wählen Sie jederzeit einen Tarif; die erste Zahlung erfolgt erst nach dem Testzeitraum.',
@@ -1959,6 +1959,16 @@ export const deAppA = {
     Fri: 'Fr',
     Sat: 'Sa',
     Sun: 'So',
+  },
+  nextStep: {
+    noClasses: 'Sie haben noch keine Klasse. Legen Sie eine an, um zu beginnen.',
+    noStudents: 'Diese Klasse hat noch keine Schüler:innen. Fügen Sie sie hinzu, um fortzufahren.',
+    dashboard: 'Legen Sie Ihre erste Klasse an, dann sehen Sie hier Ihren Tag: Anwesenheit, Korrekturen und Unterricht.',
+    live: 'Live-Spiele brauchen eine Klasse und ein Spiel. Beginnen Sie mit der Klasse.',
+    createGame: 'Spiel erstellen',
+    messages: 'Senden Sie den Familien ihren privaten Link, dann können sie Ihnen darüber schreiben.',
+    familyLinks: 'Familien-Links: {name}',
+    newPlan: 'Neuer Unterrichtsplan',
   },
   classes: {
     title: 'Klassen',

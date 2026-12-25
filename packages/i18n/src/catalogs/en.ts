@@ -1943,8 +1943,8 @@ export const en = {
     classesTitle: 'Your classes',
     classesBody:
       'Create classes with their period, times and days, and add students one by one or from a CSV file.',
-    semestersTitle: 'Semesters',
-    semestersBody: 'Organise the school year into semesters and choose the active one.',
+    menuTitle: 'Finding your way',
+    menuBody: 'What you use every day is at the top of the menu. Open a group, such as “Create” or “Families”, to see the rest.',
     billingTitle: 'Your free trial',
     billingBody:
       'You have 7 free days. Choose a plan any time; your first payment waits until the trial ends.',
@@ -1961,6 +1961,16 @@ export const en = {
     Fri: 'Fri',
     Sat: 'Sat',
     Sun: 'Sun',
+  },
+  nextStep: {
+    noClasses: 'You have no classes yet. Create one to start.',
+    noStudents: 'This class has no students yet. Add them to continue.',
+    dashboard: 'Create your first class, and your day shows here: attendance, grading and lessons.',
+    live: 'Live games need a class and a game. Start with the class.',
+    createGame: 'Create a game',
+    messages: 'Send families their private link, and they can write to you from it.',
+    familyLinks: 'Family links: {name}',
+    newPlan: 'New lesson plan',
   },
   classes: {
     title: 'Classes',

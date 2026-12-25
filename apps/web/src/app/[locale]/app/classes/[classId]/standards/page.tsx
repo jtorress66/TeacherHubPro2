@@ -11,6 +11,7 @@ import {
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../../../components/browser-helpers.tsx';
 import { TableScroll } from '../../../../../../components/table-scroll.tsx';
+import { NextStep } from '../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
 import { reteachHref } from '../../../../../../server/reteach-prefill.ts';
@@ -67,7 +68,13 @@ export default async function StandardsCoveragePage(props: Props) {
       </h1>
       <p>{t('standards.coverageIntro')}</p>
       {rows.length === 0 ? (
-        <p className="notice">{t('standards.coverageEmpty')}</p>
+        <NextStep
+          text={t('standards.coverageEmpty')}
+          actions={[
+            { href: `/${locale}/app/plans/new`, label: t('nextStep.newPlan') },
+            { href: `${base}/assignments`, label: t('assignmentsPage.open') },
+          ]}
+        />
       ) : (
         <>
           <p className="no-print">
