@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp } from './helpers.ts';
+import { signUp, openFromMenu } from './helpers.ts';
 
 /** Asks the assistant (the worker's scripted stand-in in tests) for a worksheet; returns its page. */
 async function writeWorksheet(page: Page, locale: Locale, topic: string): Promise<string> {
@@ -19,7 +19,7 @@ async function writeWorksheet(page: Page, locale: Locale, topic: string): Promis
 /** Asks for slides, keeps them, and waits for the editor; returns its page. */
 async function draftSlides(page: Page, locale: Locale, topic: string): Promise<string> {
   const t = createTranslator(locale);
-  await page.getByRole('link', { name: t('nav.presentations'), exact: true }).click();
+  await openFromMenu(page, locale, t('nav.presentations'));
   await page.getByRole('link', { name: t('presentations.generate') }).click();
   const form = page.getByRole('form', { name: t('presentations.generate') });
   await form.getByLabel(t('assistant.topic'), { exact: true }).fill(topic);
@@ -111,7 +111,7 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     page,
   }) => {
     await signUp(page, locale);
-    await page.getByRole('link', { name: t('nav.presentations'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.presentations'));
     await page.getByRole('link', { name: t('presentations.generate') }).click();
     await expect(
       page
@@ -211,7 +211,7 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     page,
   }) => {
     await signUp(page, locale);
-    await page.getByRole('link', { name: t('nav.presentations'), exact: true }).click();
+    await openFromMenu(page, locale, t('nav.presentations'));
     await page.getByRole('link', { name: t('presentations.generate') }).click();
     const form = page.getByRole('form', { name: t('presentations.generate') });
     await form.getByLabel(t('assistant.topic'), { exact: true }).fill('Volcanoes');
@@ -231,7 +231,7 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
 test('slides can be reordered, duplicated and removed before saving', async ({ page }) => {
   const t = createTranslator('en');
   await signUp(page, 'en');
-  await page.getByRole('link', { name: t('nav.presentations'), exact: true }).click();
+  await openFromMenu(page, 'en', t('nav.presentations'));
   const create = page.getByRole('form', { name: t('presentations.newBlank') });
   await create.getByLabel(t('presentations.name')).fill('Plants');
   await create.getByRole('button', { name: t('presentations.create') }).click();
@@ -254,7 +254,7 @@ test('slides can be reordered, duplicated and removed before saving', async ({ p
 test('a slide with a lot of text shrinks to fit inside its card', async ({ page }) => {
   const t = createTranslator('en');
   await signUp(page, 'en');
-  await page.getByRole('link', { name: t('nav.presentations'), exact: true }).click();
+  await openFromMenu(page, 'en', t('nav.presentations'));
   const create = page.getByRole('form', { name: t('presentations.newBlank') });
   await create.getByLabel(t('presentations.name')).fill('Adjectives');
   await create.getByRole('button', { name: t('presentations.create') }).click();

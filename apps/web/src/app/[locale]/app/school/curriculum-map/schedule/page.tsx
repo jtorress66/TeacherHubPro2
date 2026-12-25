@@ -10,6 +10,7 @@ import {
   basisName,
   monthNames,
   scheduleChoice,
+  scheduleFrom,
   scheduleHref,
 } from '../../../../../../server/curriculum-map-view.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
@@ -127,12 +128,19 @@ export default async function SchedulePage(props: Props) {
   const found = await app.getStandardsSchedule.execute({ actor: user, choice });
   if (!found.ok) notFound();
   const { basis, standards, firstMonth, months } = found.value;
+  // Opened from a class's map, the page leads back to that map, not to the school's.
+  const from = scheduleFrom(search);
+  const back = from === null ? here : `/${locale}/app/classes/${from}/curriculum-map`;
   const names = monthNames(locale);
   const scheduled = standards.filter(({ code }) => months[code] !== undefined).length;
   return (
     <section className="stack curriculum-map">
       <p>
-        <Link href={`${here}/schedule`}>{t('standards.scheduleAll')}</Link>
+        {from === null ? (
+          <Link href={`${here}/schedule`}>{t('standards.scheduleAll')}</Link>
+        ) : (
+          <Link href={back}>{t('standards.scheduleBackMap')}</Link>
+        )}
       </p>
       <header className="page-hero card school-hero">
         <div className="page-hero-text">
@@ -150,7 +158,7 @@ export default async function SchedulePage(props: Props) {
           {scheduled === 0
             ? t('standards.scheduleRemoved')
             : t('standards.scheduleSaved', { count: scheduled, total: standards.length })}{' '}
-          <Link href={here}>{t('standards.scheduleBackMap')}</Link>
+          <Link href={back}>{t('standards.scheduleBackMap')}</Link>
         </p>
       ) : null}
       <ScheduleForm
@@ -160,6 +168,7 @@ export default async function SchedulePage(props: Props) {
           subject: basis.subject,
           grade: basis.grade,
           standardsCourse: basis.course ?? '',
+          from: from ?? '',
         }}
         standards={standards}
         months={schoolYearMonths(firstMonth ?? usualStart).map((month) => ({

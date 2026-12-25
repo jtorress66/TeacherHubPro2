@@ -10,6 +10,7 @@ import {
   signUp,
   skipTour,
   uniqueEmail,
+  openFromMenu,
 } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
@@ -26,7 +27,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // Whoever runs the school asks every family for the enrollment packet.
     const ownerEmail = await signUp(page, locale);
-    await page.getByRole('link', { name: t('documents.navLink'), exact: true }).click();
+    await openFromMenu(page, locale, t('documents.navLink'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('documents.pageTitle'));
     await postDocument(page, locale, { title: packet, mustReturn: true });
 

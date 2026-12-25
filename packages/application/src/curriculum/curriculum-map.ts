@@ -82,10 +82,12 @@ export interface ClassMapView {
   readonly cls: Class;
   /** Null until the teacher chooses what the map follows. */
   readonly chosen: { readonly basis: MapBasis; readonly map: ClassMap } | null;
+  /** The actor may set the school's schedule themselves, so the page offers it. */
+  readonly maySchedule: boolean;
 }
 
 export class GetClassMap {
-  constructor(private readonly deps: ClassMapDeps) {}
+  constructor(private readonly deps: ClassMapDeps & SchoolAccessDeps) {}
 
   async execute(
     input: ClassRef & { readonly timeZone: string },
@@ -93,15 +95,18 @@ export class GetClassMap {
     const cls = await mappedClass(this.deps, input);
     if (!cls.ok) return cls;
     const { schoolId, id } = cls.value;
-    const record = await this.deps.classMaps.find(schoolId, id);
-    if (record === null) return ok({ cls: cls.value, chosen: null });
+    const [record, maySchedule] = await Promise.all([
+      this.deps.classMaps.find(schoolId, id),
+      mayManageSchool(this.deps, input.actor),
+    ]);
+    if (record === null) return ok({ cls: cls.value, chosen: null, maySchedule });
     const [book, schedule] = await Promise.all([
       schoolBook(this.deps, schoolId),
       this.deps.standardsSchedules.find(schoolId, record.basis),
     ]);
     const today = localDateIn(this.deps.clock.now(), input.timeZone);
     const map = await mapFor(this.deps, cls.value, record, { book, today, schedule });
-    return ok({ cls: cls.value, chosen: { basis: record.basis, map } });
+    return ok({ cls: cls.value, chosen: { basis: record.basis, map }, maySchedule });
   }
 }
 

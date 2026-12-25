@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { joinSchoolOf } from './database.ts';
-import { continueHere, logIn, signUp, skipTour, uniqueEmail } from './helpers.ts';
+import { continueHere, logIn, signUp, skipTour, uniqueEmail, openFromMenu } from './helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from './school-news-helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
@@ -35,7 +35,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // Whoever runs the school posts to everyone, emailing the families, and adds a day off.
     const schoolTitle = `School news ${id}`;
-    await page.getByRole('link', { name: t('schoolNews.navAnnouncements'), exact: true }).click();
+    await openFromMenu(page, locale, t('schoolNews.navAnnouncements'));
     await postAnnouncement(page, locale, {
       title: schoolTitle,
       body: 'No school on Friday.\n\nSee you Monday.',

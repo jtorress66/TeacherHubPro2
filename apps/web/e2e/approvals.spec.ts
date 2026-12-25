@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { classWithAssignment, importQuestions, studentAnswers } from './grading-helpers.ts';
-import { signUp } from './helpers.ts';
+import { signUp, openFromMenu } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -48,7 +48,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await ben.getByRole('button', { name: t('grading.confirm') }).click();
     await expect(ben).toContainText(t('grading.confirmed', { score: 9, max: 10 }));
 
-    await page.getByRole('link', { name: t('nav.approvals') }).click();
+    await openFromMenu(page, locale, t('nav.approvals'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('approvals.title'));
     await expect(page.getByText(t('approvals.before'), { exact: false })).toBeVisible();
     const table = page.getByRole('table', { name: t('approvals.title') });

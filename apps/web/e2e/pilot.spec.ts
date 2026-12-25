@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { joinSchoolOf, makePrincipal, setPreviewOf } from './database.ts';
-import { continueHere, logIn, signUp, skipTour, uniqueEmail } from './helpers.ts';
+import { continueHere, logIn, signUp, skipTour, uniqueEmail, openFromMenu } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -93,7 +93,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await register(page, locale, classPath, dayFromToday(-5), []);
 
     await page.goto(`/${locale}/app`);
-    await page.getByRole('link', { name: t('skills.pilotNav'), exact: true }).click();
+    await openFromMenu(page, locale, t('skills.pilotNav'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('skills.pilotNav'));
     await expect(page.getByText(t('skills.pilotStep4'))).toBeVisible();
 
@@ -145,7 +145,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await makePrincipal(principal.email);
     const p = principal.page;
     await signInAgain(p, locale, principal.email);
-    await p.getByRole('link', { name: t('skills.pilotNav'), exact: true }).click();
+    await openFromMenu(p, locale, t('skills.pilotNav'));
     await expect(p.getByTestId('pilot-view-only')).toHaveText(t('skills.pilotViewOnly'));
     await expect(p.getByTestId('pilot-current')).toContainText('Pilot 2026');
     await expect(p.getByRole('button', { name: t('skills.pilotFinish') })).toHaveCount(0);
@@ -156,7 +156,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const teacher = await colleagueOf(page, locale, email, 'pilot-teacher');
     await signInAgain(teacher.page, locale, teacher.email);
     await expect(
-      teacher.page.getByRole('link', { name: t('skills.pilotNav'), exact: true }),
+      teacher.page.getByRole('link', {
+        name: t('skills.pilotNav'),
+        exact: true,
+        includeHidden: true,
+      }),
     ).toHaveCount(0);
     expect((await teacher.page.goto(`/${locale}/app/pilot`))?.status()).toBe(404);
     await teacher.context.close();

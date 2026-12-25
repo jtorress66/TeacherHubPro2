@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { choosePlanFormat, signUp, uniqueEmail } from './helpers.ts';
+import { choosePlanFormat, signUp, uniqueEmail, openFromMenu } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -40,7 +40,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await signUp(page, locale, uniqueEmail('own'));
     // The way in: the school's curriculum in the menu, then the standards lists.
     const menu = page.getByRole('link', { name: t('curriculum.link'), exact: true });
-    await menu.click();
+    await openFromMenu(page, locale, t('curriculum.link'));
     await page.getByRole('link', { name: t('ownStandards.allLists') }).click();
     await expect(menu).toHaveAttribute('aria-current', 'page');
     await page.getByRole('link', { name: t('ownStandards.add') }).click();

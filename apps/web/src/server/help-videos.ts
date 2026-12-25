@@ -3,7 +3,10 @@ import type { TourChapterId } from './demo-tour.ts';
 // "Watch how": each app page offers the narrated /demo video for its part of the app. The rules
 // are checked in order, so a class's gradebook matches before the class itself.
 
-const rules: readonly (readonly [pattern: RegExp, chapter: TourChapterId])[] = [
+const rules: readonly (readonly [pattern: RegExp, chapter: TourChapterId | null])[] = [
+  // No video explains these pages yet: offering the class's or the school's would confuse.
+  [/^\/classes\/[^/]+\/(curriculum-map|standards|skills|helper|projects)(\/|$)/u, null],
+  [/^\/school\/curriculum-map(\/|$)/u, null],
   [/^\/classes\/[^/]+\/(assignments|student-links)(\/|$)/u, 'assignments'],
   [/^\/classes\/[^/]+\/(gradebook|report-cards)(\/|$)/u, 'gradebook'],
   [/^\/classes\/[^/]+\/(portal-links|progress|pickup-list)(\/|$)/u, 'families'],
@@ -25,7 +28,7 @@ const rules: readonly (readonly [pattern: RegExp, chapter: TourChapterId])[] = [
 
 /** Every chapter some app page offers. */
 export const helpVideoChapters: readonly TourChapterId[] = [
-  ...new Set(rules.map(([, chapter]) => chapter)),
+  ...new Set(rules.flatMap(([, chapter]) => (chapter === null ? [] : [chapter]))),
 ];
 
 /** The /demo chapter whose video explains the app page at `pathname`, or null for none. */

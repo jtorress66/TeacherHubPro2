@@ -134,6 +134,30 @@ export async function continueWithGoogle(
   if (page.url().endsWith('/name-school')) await nameSchool(page, locale);
 }
 
+/** Opens a page from the app's menu, opening the group it waits in first. */
+export async function openFromMenu(page: Page, locale: Locale, name: string): Promise<void> {
+  const menu = page.getByRole('navigation', { name: createTranslator(locale)('app.name') });
+  const link = menu.getByRole('link', { name, exact: true, includeHidden: true });
+  // Signing in may still be under way: wait for the menu before asking what is open in it.
+  await link.waitFor({ state: 'attached' });
+  const group = menu
+    .locator('details')
+    .filter({ has: page.getByRole('link', { name, exact: true, includeHidden: true }) });
+  if ((await group.count()) > 0 && (await group.getAttribute('open')) === null) {
+    await group.locator('summary').click();
+  }
+  await link.click();
+}
+
+/** Opens a folded section of a page, unless it is open already. */
+export async function openFold(page: Page, title: string): Promise<void> {
+  const fold = page
+    .locator('details.fold')
+    .filter({ has: page.getByText(title, { exact: true }) })
+    .first();
+  if ((await fold.getAttribute('open')) === null) await fold.locator('summary').first().click();
+}
+
 /** Creates a class with Ana Zayas, Ben Acosta and Cara Morales; returns its page's path. */
 export async function classWithStudents(page: Page, locale: Locale): Promise<string> {
   const t = createTranslator(locale);

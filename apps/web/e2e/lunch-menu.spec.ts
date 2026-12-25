@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { joinSchoolOf } from './database.ts';
-import { continueHere, logIn, signUp, skipTour, uniqueEmail } from './helpers.ts';
+import { continueHere, logIn, signUp, skipTour, uniqueEmail, openFromMenu } from './helpers.ts';
 import { fillLunchWeek, lunchWeek } from './lunch-helpers.ts';
 import { daysFromToday } from './school-news-helpers.ts';
 
@@ -35,7 +35,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page.getByRole('status')).toHaveText(t('students.imported', { count: 1 }));
 
     // This week's lunches, typed from the menu link.
-    await page.getByRole('link', { name: t('lunchMenu.navLink'), exact: true }).click();
+    await openFromMenu(page, locale, t('lunchMenu.navLink'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('lunchMenu.title'));
     await fillLunchWeek(page, locale, week);
 

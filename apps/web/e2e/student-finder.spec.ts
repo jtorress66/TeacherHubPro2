@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFromMenu } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -37,10 +37,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await secondClass(page, locale);
 
     // The left panel opens the list of every student, by class.
-    await page
-      .getByRole('navigation')
-      .getByRole('link', { name: t('student360.navLink'), exact: true })
-      .click();
+    await openFromMenu(page, locale, t('student360.navLink'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('student360.finderTitle'));
     await expect(
       page.getByText(t('student360.finderCount', { students: 4, classes: 2 })),

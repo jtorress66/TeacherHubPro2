@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp, uniqueEmail } from './helpers.ts';
+import { signUp, uniqueEmail, openFromMenu } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   test(`the account owner asks to delete all school data, then cancels (${locale})`, async ({
@@ -10,7 +10,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await signUp(page, locale, uniqueEmail('deletion'));
     const schoolName = (await page.getByTestId('school-name').textContent())?.trim() ?? '';
 
-    await page.getByRole('link', { name: t('nav.settings') }).click();
+    await openFromMenu(page, locale, t('nav.settings'));
     const card = page.getByRole('region', { name: t('schoolDeletion.title') });
     const nameField = card.getByLabel(t('schoolDeletion.confirmLabel', { school: schoolName }));
 

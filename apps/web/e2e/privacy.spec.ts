@@ -10,6 +10,7 @@ import {
   signUp,
   skipTour,
   uniqueEmail,
+  openFromMenu,
 } from './helpers.ts';
 
 const axe = async (page: Page) =>
@@ -68,7 +69,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await makeSchoolAdmin(admin.email);
     const principal = await colleagueOf(page, locale, email, 'privacy-principal');
     await signInAgain(admin.page, locale, admin.email);
-    await admin.page.getByRole('link', { name: t('nav.schoolUsers'), exact: true }).click();
+    await openFromMenu(admin.page, locale, t('nav.schoolUsers'));
     const row = admin.page
       .getByRole('table', { name: t('admin.title') })
       .getByRole('row')
@@ -81,9 +82,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     // The principal finds the privacy center and the learning dashboard in the menu.
     const p = principal.page;
     await signInAgain(p, locale, principal.email);
-    await p.getByRole('link', { name: t('skills.schoolNav'), exact: true }).click();
+    await openFromMenu(p, locale, t('skills.schoolNav'));
     await expect(p.getByRole('heading', { level: 1 })).toHaveText(t('skills.schoolTitle'));
-    await p.getByRole('link', { name: t('skills.privacyNav'), exact: true }).click();
+    await openFromMenu(p, locale, t('skills.privacyNav'));
     await expect(p.getByRole('heading', { level: 1 })).toHaveText(t('skills.privacyNav'));
     await expect(p.getByTestId('privacy-view-only')).toHaveText(t('skills.privacyViewOnly'));
     await expect(p.getByText(t('skills.privacyStep2'))).toBeVisible();
@@ -114,7 +115,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await p.screenshot({ path: test.info().outputPath(`privacy-${locale}.png`), fullPage: true });
 
     // The principal changes nothing: no school users page, no school settings.
-    await expect(p.getByRole('link', { name: t('nav.schoolUsers'), exact: true })).toHaveCount(0);
+    await expect(
+      p.getByRole('link', { name: t('nav.schoolUsers'), exact: true, includeHidden: true }),
+    ).toHaveCount(0);
     for (const path of ['admin', 'school']) {
       const response = await p.goto(`/${locale}/app/${path}`);
       expect(response?.status()).toBe(404);
