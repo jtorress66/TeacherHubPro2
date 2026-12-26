@@ -24,6 +24,7 @@ import {
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { EslSwitch, Hidden, Select, TextArea, type Option } from './form-fields.tsx';
 import { CurriculumSwitch } from './curriculum-forms.tsx';
+import { MoreOptions } from './more-options.tsx';
 import { ScheduleFields } from './schedule-fields.tsx';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
 import { prefill, type Prefill, type SubmittedValues } from '../server/form-values.ts';
@@ -127,59 +128,81 @@ export function ContentForm({
         error={errors?.topic}
         required
       />
-      <div className="field-row">
-        <Select
-          id="difficulty"
-          name="difficulty"
-          label={t('assistant.difficulty')}
-          options={(['easy', 'medium', 'hard'] as const).map((d) =>
-            option(d, t(`drafts.difficulty_${d}`)),
-          )}
-          defaultValue={sent.text('difficulty', 'medium')}
+      <MoreOptions
+        locale={locale}
+        contains={[
+          t('assistant.difficulty'),
+          t('assistant.questionCount'),
+          t('assistant.duration'),
+          t('assistant.language'),
+          t('assistant.instructions'),
+          t('planner.standardsList'),
+          ...(learningSupports ? [t('skills.materialSupports')] : []),
+        ]}
+        errors={errors}
+        fields={[
+          'questionCount',
+          'durationMinutes',
+          'instructions',
+          'standardsList',
+          'standardsCourse',
+        ]}
+        startOpen={(sent.text('instructions') ?? '') !== ''}
+      >
+        <div className="field-row">
+          <Select
+            id="difficulty"
+            name="difficulty"
+            label={t('assistant.difficulty')}
+            options={(['easy', 'medium', 'hard'] as const).map((d) =>
+              option(d, t(`drafts.difficulty_${d}`)),
+            )}
+            defaultValue={sent.text('difficulty', 'medium')}
+          />
+          <Field
+            id="questionCount"
+            name="questionCount"
+            type="number"
+            min={questionCountRange.min}
+            max={questionCountRange.max}
+            label={t('assistant.questionCount')}
+            defaultValue={sent.text('questionCount', questionCountRange.default)}
+            hint={t('assistant.questionCountHint', {
+              min: questionCountRange.min,
+              max: questionCountRange.max,
+              part: questionPartSize,
+            })}
+            error={errors?.questionCount}
+          />
+          <Field
+            id="durationMinutes"
+            name="durationMinutes"
+            type="number"
+            min={contentMinutesRange.min}
+            max={contentMinutesRange.max}
+            label={t('assistant.duration')}
+            defaultValue={sent.text('durationMinutes', contentMinutesRange.default)}
+            error={errors?.durationMinutes}
+          />
+          <LanguageSelect locale={locale} sent={sent} />
+        </div>
+        <TextArea
+          id="instructions"
+          name="instructions"
+          label={t('assistant.instructions')}
+          defaultValue={sent.text('instructions')}
+          error={errors?.instructions}
         />
-        <Field
-          id="questionCount"
-          name="questionCount"
-          type="number"
-          min={questionCountRange.min}
-          max={questionCountRange.max}
-          label={t('assistant.questionCount')}
-          defaultValue={sent.text('questionCount', questionCountRange.default)}
-          hint={t('assistant.questionCountHint', {
-            min: questionCountRange.min,
-            max: questionCountRange.max,
-            part: questionPartSize,
-          })}
-          error={errors?.questionCount}
+        <StandardsListSelect locale={locale} lists={standardsList} sent={sent} errors={errors} />
+        <EslSwitch
+          label={t('esl.label')}
+          help={t('esl.assistantHelp')}
+          defaultChecked={sent.checked('esl')}
         />
-        <Field
-          id="durationMinutes"
-          name="durationMinutes"
-          type="number"
-          min={contentMinutesRange.min}
-          max={contentMinutesRange.max}
-          label={t('assistant.duration')}
-          defaultValue={sent.text('durationMinutes', contentMinutesRange.default)}
-          error={errors?.durationMinutes}
-        />
-        <LanguageSelect locale={locale} sent={sent} />
-      </div>
-      <TextArea
-        id="instructions"
-        name="instructions"
-        label={t('assistant.instructions')}
-        defaultValue={sent.text('instructions')}
-        error={errors?.instructions}
-      />
-      <StandardsListSelect locale={locale} lists={standardsList} sent={sent} errors={errors} />
-      <EslSwitch
-        label={t('esl.label')}
-        help={t('esl.assistantHelp')}
-        defaultChecked={sent.checked('esl')}
-      />
-      {learningSupports ? (
-        <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
-      ) : null}
+        {learningSupports ? (
+          <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
+        ) : null}
+      </MoreOptions>
       <CurriculumSwitch
         locale={locale}
         choices={curriculum}
@@ -242,30 +265,44 @@ export function PresentationRequestForm({
       />
       <div className="field-row">
         <SubjectAndGrade locale={locale} errors={errors} sent={sent} />
-        <Field
-          id="slideCount"
-          name="slideCount"
-          type="number"
-          min={slideCountRange.min}
-          max={slideCountRange.max}
-          label={t('presentations.slideCount')}
-          defaultValue={sent.text('slideCount', slideCountRange.default)}
-          error={errors?.slideCount}
-        />
-        <ThemeSelect locale={locale} sent={sent} />
-        <LanguageSelect locale={locale} sent={sent} />
       </div>
-      <label className="checkbox">
-        <input
-          type="checkbox"
-          name="interactive"
-          defaultChecked={sent.checked('interactive', true)}
-        />{' '}
-        {t('presentations.interactive')}
-      </label>
-      {learningSupports ? (
-        <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
-      ) : null}
+      <MoreOptions
+        locale={locale}
+        contains={[
+          t('presentations.slideCount'),
+          t('presentations.theme'),
+          t('assistant.language'),
+          ...(learningSupports ? [t('skills.materialSupports')] : []),
+        ]}
+        errors={errors}
+        fields={['slideCount']}
+      >
+        <div className="field-row">
+          <Field
+            id="slideCount"
+            name="slideCount"
+            type="number"
+            min={slideCountRange.min}
+            max={slideCountRange.max}
+            label={t('presentations.slideCount')}
+            defaultValue={sent.text('slideCount', slideCountRange.default)}
+            error={errors?.slideCount}
+          />
+          <ThemeSelect locale={locale} sent={sent} />
+          <LanguageSelect locale={locale} sent={sent} />
+        </div>
+        <label className="checkbox">
+          <input
+            type="checkbox"
+            name="interactive"
+            defaultChecked={sent.checked('interactive', true)}
+          />{' '}
+          {t('presentations.interactive')}
+        </label>
+        {learningSupports ? (
+          <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
+        ) : null}
+      </MoreOptions>
       <Submit label={t('presentations.draftSubmit')} />
     </form>
   );

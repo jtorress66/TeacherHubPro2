@@ -1088,6 +1088,7 @@ export const frAppB = {
     openDoc: 'Ouvrir le fichier',
   },
   games: {
+    byHand: 'Ou créer un jeu vous-même',
     prefilled:
       'Prérempli avec votre plan de soutien. Vérifiez-le et modifiez ce que vous voulez avant que l’IA écrive le jeu.',
     explainTitle: 'Explications par l’IA',

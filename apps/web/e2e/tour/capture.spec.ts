@@ -9,7 +9,15 @@ import {
   setPreviewOf,
 } from '../database.ts';
 import { quizPdf } from '../grading-helpers.ts';
-import { confirmEmail, issuedLink, nameSchool, password, studentTab } from '../helpers.ts';
+import {
+  confirmEmail,
+  issuedLink,
+  nameSchool,
+  password,
+  studentTab,
+  openFold,
+  openMore,
+} from '../helpers.ts';
 import { postDocument, sendBack } from '../document-helpers.ts';
 import { replyToFamily, writeToTeacher } from '../message-helpers.ts';
 import { fillApplication, openApplications, setApplicationStatus } from '../admission-helpers.ts';
@@ -191,6 +199,7 @@ async function planning(tour: Tour) {
   await page
     .getByLabel(t('planner.class'), { exact: true })
     .selectOption({ label: t('sample.className') });
+  await openMore(page);
   await page.getByLabel(t('planner.unit')).fill(t('sample.planUnit'));
   await page.getByLabel(t('planner.standardsList')).selectOption('pr');
   await page.getByLabel(t('planner.listSubject')).selectOption({ label: t('standards.pr_math') });
@@ -291,6 +300,7 @@ async function assistant(tour: Tour) {
   const form = page.getByRole('form', { name: t('assistant.title') });
   await form.getByLabel(t('assistant.type')).selectOption('worksheet');
   await form.getByLabel(t('assistant.topic'), { exact: true }).fill(t('sample.day3Theme'));
+  await openMore(form);
   await form.getByLabel(t('esl.label')).check();
   await take(tour, 'assistantForm', { focus: form.getByLabel(t('esl.label')) });
   await form.getByRole('button', { name: t('assistant.submit') }).click();
@@ -323,6 +333,7 @@ async function presentations(tour: Tour) {
   await page.getByRole('link', { name: t('presentations.generate') }).click();
   const form = page.getByRole('form', { name: t('presentations.generate') });
   await form.getByLabel(t('assistant.topic'), { exact: true }).fill(t('sample.planUnit'));
+  await openMore(form);
   await form.getByLabel(t('presentations.slideCount')).fill('6');
   await form.getByRole('button', { name: t('presentations.draftSubmit') }).click();
   await page.getByRole('button', { name: t('presentations.keep') }).click(worker);
@@ -593,6 +604,7 @@ async function games(tour: Tour) {
 
   // A new card turned into a slider question: the class answers with a number.
   await page.goto(`/${locale}/app/games`);
+  await openFold(page, t('games.byHand'));
   const form = page.getByRole('form', { name: t('games.newGame') });
   await form.getByLabel(t('games.mode')).selectOption('quiz');
   const card = form.getByRole('group', { name: t('games.builderLegend_questions', { number: 1 }) });
@@ -611,6 +623,7 @@ async function games(tour: Tour) {
 
   // Sort into groups: fractions less or more than one half (numbers read the same everywhere).
   await page.goto(`/${locale}/app/games`);
+  await openFold(page, t('games.byHand'));
   const sortForm = page.getByRole('form', { name: t('games.newGame') });
   await sortForm.getByLabel(t('games.mode')).selectOption('drag_drop');
   const sorted = [

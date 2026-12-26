@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Locator } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp, studentLink } from './helpers.ts';
+import { classWithStudents, signUp, studentLink, openFold, openMore } from './helpers.ts';
 
 const moon = 'The Moon is a planet';
 const why = 'The Moon travels around the Earth, so it is a moon.';
@@ -30,6 +30,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const classPath = await classWithStudents(page, locale);
 
     await page.goto(`/${locale}/app/games`);
+    await openFold(page, t('games.byHand'));
     const form = page.getByRole('form', { name: t('games.newGame') });
     await form.getByLabel(t('games.titleLabel')).fill('Space facts');
     await form.getByLabel(t('games.mode')).selectOption('true_false');
@@ -49,6 +50,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         .getByLabel(isTrue ? t('games.builderTrue') : t('games.builderFalse'))
         .check();
     }
+    await openMore(card(form, 2));
     await card(form, 2).getByLabel(t('games.builderExplanation')).fill(why);
     await form.getByRole('button', { name: t('games.create') }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Space facts');

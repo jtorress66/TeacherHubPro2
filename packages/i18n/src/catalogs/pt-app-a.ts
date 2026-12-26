@@ -1940,6 +1940,7 @@ export const ptAppA = {
     Sun: 'Dom',
   },
   nextStep: {
+    moreOptions: 'Mais opções',
     noClasses: 'Você ainda não tem turmas. Crie uma para começar.',
     noStudents: 'Esta turma ainda não tem alunos. Adicione-os para continuar.',
     dashboard: 'Crie sua primeira turma e seu dia aparece aqui: frequência, correções e aulas.',

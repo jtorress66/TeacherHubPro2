@@ -1959,6 +1959,7 @@ export const frAppA = {
     Sun: 'Dim',
   },
   nextStep: {
+    moreOptions: 'Plus d’options',
     noClasses: 'Vous n’avez pas encore de classe. Créez-en une pour commencer.',
     noStudents: 'Cette classe n’a pas encore d’élèves. Ajoutez-les pour continuer.',
     dashboard: 'Créez votre première classe, et votre journée s’affiche ici : présences, corrections et cours.',

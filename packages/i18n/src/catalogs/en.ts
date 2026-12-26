@@ -1963,6 +1963,7 @@ export const en = {
     Sun: 'Sun',
   },
   nextStep: {
+    moreOptions: 'More options',
     noClasses: 'You have no classes yet. Create one to start.',
     noStudents: 'This class has no students yet. Add them to continue.',
     dashboard: 'Create your first class, and your day shows here: attendance, grading and lessons.',
@@ -3596,6 +3597,7 @@ export const en = {
     openDoc: 'Open the file',
   },
   games: {
+    byHand: 'Or make a game yourself',
     prefilled:
       'Filled in from your support plan. Check it and change anything you like before the AI writes the game.',
     explainTitle: 'Explanations by AI',

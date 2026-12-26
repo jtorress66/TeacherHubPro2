@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { setPreviewOf } from './database.ts';
-import { signUp, uniqueEmail } from './helpers.ts';
+import { signUp, uniqueEmail, openMore } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -29,11 +29,13 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await setPreviewOf(email, true);
     for (const path of ['plans/draft', 'presentations/draft', 'rubrics']) {
       await page.goto(`/${locale}/app/${path}`);
+      await openMore(page);
       await expect(switches(page)).toBeVisible();
     }
 
     await page.goto(`/${locale}/app/assistant`);
     const form = page.getByRole('form', { name: t('assistant.title') });
+    await openMore(form);
     const group = switches(form);
     await expect(group.getByText(t('skills.materialSupportsHelp'))).toBeVisible();
     await expect(group.getByRole('checkbox')).toHaveCount(6);

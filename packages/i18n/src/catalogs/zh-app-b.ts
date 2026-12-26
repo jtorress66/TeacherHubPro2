@@ -1021,6 +1021,7 @@ export const zhAppB = {
     openDoc: '打开文件',
   },
   games: {
+    byHand: '或自己制作游戏',
     prefilled: '已按您的支持计划填好。在 AI 写游戏之前，请检查并修改任何内容。',
     explainTitle: 'AI 撰写解释',
     explainIntro:

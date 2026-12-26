@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { setPreviewOf } from './database.ts';
-import { classWithStudents, signUp, uniqueEmail } from './helpers.ts';
+import { classWithStudents, signUp, uniqueEmail, openFold } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -51,6 +51,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // A quiz for the class, set as homework.
     await page.goto(`/${locale}/app/games`);
+    await openFold(page, t('games.byHand'));
     const form = page.getByRole('form', { name: t('games.newGame') });
     await form.getByLabel(t('games.titleLabel')).fill(title);
     await form.getByLabel(t('games.mode')).selectOption('quiz');

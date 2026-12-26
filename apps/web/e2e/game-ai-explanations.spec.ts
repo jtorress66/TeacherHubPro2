@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFold, openMore } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -17,6 +17,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await classWithStudents(page, locale);
 
     await page.goto(`/${locale}/app/games`);
+    await openFold(page, t('games.byHand'));
     const form = page.getByRole('form', { name: t('games.newGame') });
     await form.getByLabel(t('games.titleLabel')).fill('Puerto Rico');
     await form.getByLabel(t('games.mode')).selectOption('quiz');
@@ -40,6 +41,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         .fill(wrong);
     }
     const mine = 'Ponce is on the Caribbean coast.';
+    await openMore(card(form, 1));
     await why(form, 1).fill(mine);
     await form.getByRole('button', { name: t('games.create') }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Puerto Rico');

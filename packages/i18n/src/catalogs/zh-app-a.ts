@@ -1866,6 +1866,7 @@ export const zhAppA = {
     Sun: '周日',
   },
   nextStep: {
+    moreOptions: '更多选项',
     noClasses: '您还没有班级。请先创建一个。',
     noStudents: '此班级还没有学生。请先添加学生。',
     dashboard: '创建您的第一个班级后，这里会显示您的一天：出勤、批改和课程。',

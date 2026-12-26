@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFold } from './helpers.ts';
 
 type T = ReturnType<typeof createTranslator>;
 
@@ -29,6 +29,7 @@ async function createQuiz(
 ) {
   const t = createTranslator(locale);
   await page.goto(`/${locale}/app/games`);
+  await openFold(page, t('games.byHand'));
   const form = page.getByRole('form', { name: t('games.newGame') });
   await form.getByLabel(t('games.titleLabel')).fill(title);
   await form.getByLabel(t('games.mode')).selectOption(mode);
