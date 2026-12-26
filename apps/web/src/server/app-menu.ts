@@ -135,10 +135,25 @@ export function appMenu(access: MenuAccess) {
   return { everyday, groups };
 }
 
-/** The longest link that the open page sits under is the current one. */
+/** Pages that are not in the menu, and the page there that they open from. */
+const opensFrom: readonly (readonly [page: string, from: string])[] = [
+  ['standards', 'curriculum'],
+  ['templates', 'plans'],
+  ['lessons', 'presentations'],
+];
+
+/**
+ * The menu link of the open page: the longest one it sits under. The dashboard is every page's
+ * parent, so it is current only on itself.
+ */
 export function currentPath(pathname: string, hrefs: readonly string[]): string | null {
-  // The standards lists open from the school's curriculum.
-  const path = pathname.replace(/\/app\/standards(?=\/|$)/u, '/app/curriculum');
-  const matches = hrefs.filter((href) => path === href || path.startsWith(`${href}/`));
+  const path = opensFrom.reduce(
+    (current, [page, from]) =>
+      current.replace(new RegExp(`/app/${page}(?=/|$)`, 'u'), `/app/${from}`),
+    pathname,
+  );
+  const matches = hrefs.filter(
+    (href) => path === href || (!href.endsWith('/app') && path.startsWith(`${href}/`)),
+  );
   return matches.sort((a, b) => b.length - a.length)[0] ?? null;
 }

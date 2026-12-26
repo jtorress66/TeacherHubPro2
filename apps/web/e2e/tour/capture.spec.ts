@@ -217,6 +217,7 @@ async function planning(tour: Tour) {
   // The AI's form, with the Puerto Rico list chosen.
   await page.goto(`/${locale}/app/plans/draft`);
   await page.getByLabel(t('drafts.topic'), { exact: true }).fill(t('sample.planUnit'));
+  await openMore(page);
   const list = page.getByLabel(t('planner.standardsList'), { exact: true });
   await list.selectOption({ label: t('standards.set_puerto_rico') });
   await list.evaluate((field) => {
@@ -554,7 +555,7 @@ async function games(tour: Tour) {
     .getByLabel(t('games.builderExplanation'))
     .first()
     .evaluate((field) => {
-      field.closest('fieldset')?.scrollIntoView({ block: 'start' });
+      field.scrollIntoView({ block: 'center' });
     });
   await take(tour, 'aiExplanations', {
     focus: page.getByLabel(t('games.builderExplanation')).first(),
@@ -975,7 +976,7 @@ async function schools(tour: Tour) {
   await page.goto(`/${locale}/app/approvals`);
   await take(tour, 'approvals');
   await page.goto(`/${locale}/app/settings`);
-  await scrollTo(page, `section:has(h2:text-is("${t('schoolExport.title')}"))`);
+  await scrollTo(page, 'section[aria-labelledby="export-heading"]');
   await take(tour, 'dataExport');
   await page.goto(`/${locale}/app/settings`);
   await page.getByLabel(t('settings.language')).focus();
