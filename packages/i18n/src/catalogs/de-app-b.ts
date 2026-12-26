@@ -1089,6 +1089,7 @@ export const deAppB = {
     openDoc: 'Datei öffnen',
   },
   games: {
+    byHand: 'Oder selbst ein Spiel erstellen',
     prefilled:
       'Aus Ihrem Förderplan ausgefüllt. Prüfen und ändern Sie alles, bevor die KI das Spiel schreibt.',
     explainTitle: 'Erklärungen per KI',

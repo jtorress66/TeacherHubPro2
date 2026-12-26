@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { choosePlanFormat, signUp, uniqueSchoolName } from './helpers.ts';
+import { choosePlanFormat, signUp, uniqueSchoolName, openMore } from './helpers.ts';
 
 const schoolName = 'Colegio De La Inmaculada Concepción';
 
@@ -31,6 +31,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // This school types its own codes, so no list.
     await page.getByLabel(t('planner.standardsList')).selectOption('none');
+    await openMore(page);
     await page.getByLabel(t('planner.unit')).fill('Chapter four Determining Point of View');
     await page.getByLabel(t('planner.story')).fill('The Doll’s House');
     await page.getByLabel(t('planner.teacherName'), { exact: true }).fill('Mrs. Fred');
@@ -115,6 +116,7 @@ test('a refused save keeps everything the teacher typed and says what to fix', a
   const t = createTranslator('en');
   await signUp(page, 'en');
   await page.goto('/en/app/plans/new?kind=weekly&start=2026-11-02');
+  await openMore(page);
   await page.getByLabel(t('planner.unit')).fill('Point of view');
   await page.getByLabel(t('planner.standardsList')).selectOption('none');
   await page.getByText(t('planner.ccAlso'), { exact: true }).click();

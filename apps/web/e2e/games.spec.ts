@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import type { GameModeId } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { formatPercent } from '../src/server/gradebook-display.ts';
-import { classWithStudents, signUp, studentLink } from './helpers.ts';
+import { classWithStudents, signUp, studentLink, openFold, openMore } from './helpers.ts';
 
 type T = ReturnType<typeof createTranslator>;
 
@@ -248,6 +248,7 @@ const kindOf: Readonly<Record<GameModeId, keyof typeof content>> = {
 async function createGame(page: Page, locale: Locale, title: string, mode: GameModeId) {
   const t = createTranslator(locale);
   await page.goto(`/${locale}/app/games`);
+  await openFold(page, t('games.byHand'));
   const form = page.getByRole('form', { name: t('games.newGame') });
   await form.getByLabel(t('games.titleLabel')).fill(title);
   await form.getByLabel(t('games.mode')).selectOption(mode);
@@ -356,6 +357,7 @@ test('the AI writes a game the teacher reviews and saves', async ({ page }) => {
   const form = page.getByRole('form', { name: t('games.aiTitle') });
   await form.getByLabel(t('games.mode')).selectOption('word_search');
   await form.getByLabel(t('games.topic')).fill('Space');
+  await openMore(form);
   await form.getByLabel(t('games.count')).fill('6');
   await form.getByRole('button', { name: t('games.generate') }).click();
   const editor = page.getByRole('form', { name: t('games.newGame') });

@@ -1954,6 +1954,7 @@ export const itAppA = {
     Sun: 'Dom',
   },
   nextStep: {
+    moreOptions: 'Altre opzioni',
     noClasses: 'Non ha ancora classi. Ne crei una per iniziare.',
     noStudents: 'Questa classe non ha ancora studenti. Li aggiunga per continuare.',
     dashboard: 'Crei la Sua prima classe e qui vedrà la Sua giornata: presenze, correzioni e lezioni.',

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp, openFromMenu } from './helpers.ts';
+import { signUp, openFromMenu, openMore } from './helpers.ts';
 
 /** Asks the assistant (the worker's scripted stand-in in tests) for a worksheet; returns its page. */
 async function writeWorksheet(page: Page, locale: Locale, topic: string): Promise<string> {
@@ -9,6 +9,7 @@ async function writeWorksheet(page: Page, locale: Locale, topic: string): Promis
   const form = page.getByRole('form', { name: t('assistant.title') });
   await form.getByLabel(t('assistant.type')).selectOption('worksheet');
   await form.getByLabel(t('assistant.topic')).fill(topic);
+  await openMore(form);
   await form.getByLabel(t('esl.label')).check();
   await form.getByRole('button', { name: t('assistant.submit') }).click();
   await expect(page).toHaveURL(/\/assistant\/[^/]+$/, { timeout: 30_000 });
@@ -23,6 +24,7 @@ async function draftSlides(page: Page, locale: Locale, topic: string): Promise<s
   await page.getByRole('link', { name: t('presentations.generate') }).click();
   const form = page.getByRole('form', { name: t('presentations.generate') });
   await form.getByLabel(t('assistant.topic'), { exact: true }).fill(topic);
+  await openMore(form);
   await form.getByLabel(t('presentations.slideCount')).fill('4');
   await form.getByRole('button', { name: t('presentations.draftSubmit') }).click();
   await page.getByRole('button', { name: t('presentations.keep') }).click({ timeout: 30_000 });
@@ -156,6 +158,7 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     const form = page.getByRole('form', { name: t('assistant.title') });
     await form.getByLabel(t('assistant.type')).selectOption({ label: t('assistant.type_quiz') });
     await form.getByLabel(t('assistant.topic')).fill('Parts of speech');
+    await openMore(form);
     await form.getByLabel(t('assistant.questionCount')).fill('3');
     await form.getByRole('button', { name: t('assistant.submit') }).click();
     await expect(page).toHaveURL(/\/assistant\/[^/]+$/, { timeout: 30_000 });
@@ -176,6 +179,7 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     await form.getByLabel(t('assistant.subject')).selectOption('science');
     await form.getByLabel(t('assistant.grade')).selectOption('6');
     await form.getByLabel(t('assistant.topic')).fill('The water cycle');
+    await openMore(form);
     await form.getByLabel(t('assistant.difficulty')).selectOption('hard');
     await form.getByLabel(t('assistant.language')).selectOption(other);
     await form.getByLabel(t('assistant.instructions')).fill('Use local rivers');
@@ -216,6 +220,7 @@ for (const locale of ['es', 'en'] as const satisfies readonly Locale[]) {
     const form = page.getByRole('form', { name: t('presentations.generate') });
     await form.getByLabel(t('assistant.topic'), { exact: true }).fill('Volcanoes');
     await form.getByLabel(t('assistant.subject')).selectOption('science');
+    await openMore(form);
     await form.getByLabel(t('presentations.theme')).selectOption('forest');
     await form.getByLabel(t('presentations.slideCount')).fill('13');
     await form.getByRole('button', { name: t('presentations.draftSubmit') }).click();

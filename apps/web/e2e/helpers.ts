@@ -158,6 +158,15 @@ export async function openFold(page: Page, title: string): Promise<void> {
   if ((await fold.getAttribute('open')) === null) await fold.locator('summary').first().click();
 }
 
+/** Opens every "More options" in sight that is still closed. */
+export async function openMore(scope: Page | Locator): Promise<void> {
+  await scope.locator('details.more-options').first().waitFor({ state: 'attached' });
+  const closed = scope
+    .locator('details.more-options:not([open]) > summary')
+    .filter({ visible: true });
+  while ((await closed.count()) > 0) await closed.first().click();
+}
+
 /** Creates a class with Ana Zayas, Ben Acosta and Cara Morales; returns its page's path. */
 export async function classWithStudents(page: Page, locale: Locale): Promise<string> {
   const t = createTranslator(locale);

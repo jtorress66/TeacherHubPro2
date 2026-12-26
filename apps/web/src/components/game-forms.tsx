@@ -37,6 +37,7 @@ import { parseContentText } from '../server/game-text.ts';
 import { GameBuilder } from './game-builder.tsx';
 import { PictureSourceProvider, uploadedPicture } from './game-picture.tsx';
 import { TableScroll } from './table-scroll.tsx';
+import { MoreOptions } from './more-options.tsx';
 import { StandardsListSelect, type SchoolLists } from './standards-list-select.tsx';
 import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
@@ -381,40 +382,52 @@ function DraftForm(
           error={errors?.grade}
         />
       </div>
-      <div className="field-row">
-        <Field
-          id="draft-topic"
-          name="topic"
-          label={t('games.topic')}
-          defaultValue={sent.text('topic', props.topic)}
-          error={errors?.topic}
-          required
-        />
-        <Field
-          id="draft-count"
-          name="count"
-          type="number"
-          min={range.min}
-          max={range.max}
-          label={t('games.count')}
-          defaultValue={sent.text('count', range.default)}
-          error={errors?.count}
-        />
-        <LanguageSelect
-          locale={props.locale}
-          value={sent.text('language', props.locale) ?? props.locale}
-        />
-      </div>
-      <StandardsListSelect
-        locale={props.locale}
-        lists={props.standardsList}
-        sent={sent}
-        course={props.standardsCourse}
-        errors={errors}
+      <Field
+        id="draft-topic"
+        name="topic"
+        label={t('games.topic')}
+        defaultValue={sent.text('topic', props.topic)}
+        error={errors?.topic}
+        required
       />
-      {props.learningSupports === true ? (
-        <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports', [])} />
-      ) : null}
+      <MoreOptions
+        locale={props.locale}
+        contains={[
+          t('games.count'),
+          t('games.language'),
+          t('planner.standardsList'),
+          ...(props.learningSupports === true ? [t('skills.materialSupports')] : []),
+        ]}
+        errors={errors}
+        fields={['count', 'standardsList', 'standardsCourse']}
+      >
+        <div className="field-row">
+          <Field
+            id="draft-count"
+            name="count"
+            type="number"
+            min={range.min}
+            max={range.max}
+            label={t('games.count')}
+            defaultValue={sent.text('count', range.default)}
+            error={errors?.count}
+          />
+          <LanguageSelect
+            locale={props.locale}
+            value={sent.text('language', props.locale) ?? props.locale}
+          />
+        </div>
+        <StandardsListSelect
+          locale={props.locale}
+          lists={props.standardsList}
+          sent={sent}
+          course={props.standardsCourse}
+          errors={errors}
+        />
+        {props.learningSupports === true ? (
+          <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports', [])} />
+        ) : null}
+      </MoreOptions>
       <Submit label={t('games.generate')} />
     </form>
   );

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp, studentLink } from './helpers.ts';
+import { classWithStudents, signUp, studentLink, openFold } from './helpers.ts';
 
 const questions = [
   { prompt: 'Largest planet?', right: 'Jupiter', wrong: 'Mars' },
@@ -60,6 +60,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // A quiz for the class, then homework from its page.
     await page.goto(`/${locale}/app/games`);
+    await openFold(page, t('games.byHand'));
     const form = page.getByRole('form', { name: t('games.newGame') });
     await form.getByLabel(t('games.titleLabel')).fill('Planets homework');
     await form.getByLabel(t('games.mode')).selectOption('quiz');

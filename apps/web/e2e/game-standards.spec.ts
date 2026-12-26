@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp } from './helpers.ts';
+import { classWithStudents, signUp, openFold, openMore } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -16,6 +16,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const classPath = await classWithStudents(page, locale);
 
     await page.goto(`/${locale}/app/games`);
+    await openFold(page, t('games.byHand'));
     const form = page.getByRole('form', { name: t('games.newGame') });
     await form.getByLabel(t('games.titleLabel')).fill('Geography race');
     await form.getByLabel(t('games.mode')).selectOption('quiz');
@@ -35,6 +36,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         .getByLabel(t('games.builderAnswer', { option: 2 }), { exact: true })
         .fill('North');
     }
+    await openMore(card(form, 1));
     await standardsBox(card(form, 1)).fill('6.G.1, 6.G.2');
 
     // One code added to every card at once.

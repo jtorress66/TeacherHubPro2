@@ -80,6 +80,12 @@ export function StandardsListSelect(props: {
       form.removeEventListener('change', read);
     };
   });
+  // A course to choose is never left waiting in a closed "More options".
+  const asksCourse = courses.length > 0;
+  useEffect(() => {
+    const section = box.current?.closest('details');
+    if (asksCourse && section) section.open = true;
+  }, [asksCourse]);
   return (
     <div ref={box} className="field-row standards-choice">
       <Select

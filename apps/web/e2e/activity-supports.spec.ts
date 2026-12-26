@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { setPreviewOf } from './database.ts';
-import { classWithStudents, signUp, uniqueEmail } from './helpers.ts';
+import { classWithStudents, signUp, uniqueEmail, openMore } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -66,6 +66,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // AI games offer the support switches.
     await page.goto(`/${locale}/app/games`);
+    await openMore(page);
     const gameSwitches = page.getByRole('group', { name: t('skills.materialSupports') });
     await expect(gameSwitches).toBeVisible();
     await expect(gameSwitches.getByRole('checkbox')).toHaveCount(6);

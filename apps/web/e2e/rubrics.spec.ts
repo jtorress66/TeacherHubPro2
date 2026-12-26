@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp, openFromMenu } from './helpers.ts';
+import { classWithStudents, signUp, openFromMenu, openMore } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -48,6 +48,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await openFromMenu(page, locale, t('nav.rubrics'));
     const draft = page.getByRole('form', { name: t('rubrics.aiDraft') });
     await draft.getByLabel(t('rubrics.topic')).fill('Volcano poster');
+    await openMore(draft);
     await draft.getByLabel(t('assistant.language')).selectOption(other);
     await draft.getByLabel(t('esl.label')).check();
     await draft.getByRole('button', { name: t('rubrics.generate') }).click();

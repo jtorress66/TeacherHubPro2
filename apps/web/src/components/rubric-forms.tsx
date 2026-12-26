@@ -22,6 +22,7 @@ import { ContentLanguage } from './content-language.tsx';
 import { Field, FormAlert, Submit } from './forms.tsx';
 import { EslSwitch, Hidden, Select, TextArea, type Option } from './form-fields.tsx';
 import { prefill, type Prefill } from '../server/form-values.ts';
+import { MoreOptions } from './more-options.tsx';
 import { RubricGrid } from './rubric-grid.tsx';
 import { SupportAreasSwitch } from './support-areas-switch.tsx';
 
@@ -133,38 +134,52 @@ export function RubricDraftForm({
       <div className="field-row">
         <SubjectAndGrade locale={locale} errors={errors} sent={sent} />
       </div>
-      <div className="field-row">
-        <Field
-          id="draft-title"
-          name="title"
-          label={t('rubrics.titleOptional')}
-          defaultValue={sent.text('title')}
-          error={errors?.title}
+      <MoreOptions
+        locale={locale}
+        contains={[
+          t('rubrics.titleOptional'),
+          t('assistant.language'),
+          ...(learningSupports ? [t('skills.materialSupports')] : []),
+          t('rubrics.criteria'),
+          t('rubrics.levels'),
+          t('assistant.instructions'),
+        ]}
+        errors={errors}
+        fields={['title', 'criteriaCount', 'criteria', 'levelCount', 'levels', 'instructions']}
+      >
+        <div className="field-row">
+          <Field
+            id="draft-title"
+            name="title"
+            label={t('rubrics.titleOptional')}
+            defaultValue={sent.text('title')}
+            error={errors?.title}
+          />
+          <Select
+            id="language"
+            name="language"
+            label={t('assistant.language')}
+            options={locales.map((l) => option(l, localeInfo[l].nativeName))}
+            defaultValue={sent.text('language', locale)}
+          />
+        </div>
+        <EslSwitch
+          label={t('esl.label')}
+          help={t('esl.rubricHelp')}
+          defaultChecked={sent.checked('esl')}
         />
-        <Select
-          id="language"
-          name="language"
-          label={t('assistant.language')}
-          options={locales.map((l) => option(l, localeInfo[l].nativeName))}
-          defaultValue={sent.text('language', locale)}
+        {learningSupports ? (
+          <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
+        ) : null}
+        <Counts locale={locale} prefix="draft" errors={errors} sent={sent} />
+        <TextArea
+          id="instructions"
+          name="instructions"
+          label={t('assistant.instructions')}
+          defaultValue={sent.text('instructions')}
+          error={errors?.instructions}
         />
-      </div>
-      <EslSwitch
-        label={t('esl.label')}
-        help={t('esl.rubricHelp')}
-        defaultChecked={sent.checked('esl')}
-      />
-      {learningSupports ? (
-        <SupportAreasSwitch locale={locale} chosen={sent.all('supports')} />
-      ) : null}
-      <Counts locale={locale} prefix="draft" errors={errors} sent={sent} />
-      <TextArea
-        id="instructions"
-        name="instructions"
-        label={t('assistant.instructions')}
-        defaultValue={sent.text('instructions')}
-        error={errors?.instructions}
-      />
+      </MoreOptions>
       <Submit label={t('rubrics.generate')} />
     </form>
   );

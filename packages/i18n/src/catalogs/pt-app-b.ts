@@ -1077,6 +1077,7 @@ export const ptAppB = {
     openDoc: 'Abrir o arquivo',
   },
   games: {
+    byHand: 'Ou crie um jogo você mesmo',
     prefilled:
       'Preenchido com o seu plano de apoio. Confira e mude o que quiser antes de a IA escrever o jogo.',
     explainTitle: 'Explicações com IA',

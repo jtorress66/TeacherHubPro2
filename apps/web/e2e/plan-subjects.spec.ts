@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { choosePlanFormat, signUp, uniqueEmail } from './helpers.ts';
+import { choosePlanFormat, signUp, uniqueEmail, openMore } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -34,6 +34,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await form.getByLabel(t('drafts.subject'), { exact: true }).selectOption(ask.subject);
     await form.getByLabel(t('drafts.grade'), { exact: true }).selectOption(ask.grade);
     await form.getByLabel(t('drafts.topic'), { exact: true }).fill('Los cuentos');
+    await openMore(form);
     await form.getByLabel(t('planner.standardsList'), { exact: true }).selectOption(ask.list);
     const language = await form.getByLabel(t('assistant.language'), { exact: true }).inputValue();
     await form.getByRole('button', { name: t('drafts.submit') }).click();

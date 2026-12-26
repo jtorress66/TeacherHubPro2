@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import { openFold } from '../helpers.ts';
 import { gradedTest } from '../skills-helpers.ts';
 import { scrollTo } from './tour-kit.ts';
 import { reveal, take, worker, type Tour } from './tour-state.ts';
@@ -245,6 +246,7 @@ async function adaptedAssignment(tour: Tour) {
 async function adaptedGame(tour: Tour) {
   const { page, t, locale, words } = tour;
   await page.goto(`/${locale}/app/games`);
+  await openFold(page, t('games.byHand'));
   const form = page.getByRole('form', { name: t('games.newGame') });
   await form.getByLabel(t('games.titleLabel')).fill(words.spaceGame);
   await form.getByLabel(t('games.mode')).selectOption('quiz');

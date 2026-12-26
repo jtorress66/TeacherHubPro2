@@ -3,7 +3,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { setPreviewOf } from './database.ts';
 import { fakeVoices, spokenBy } from './fake-voices.ts';
-import { classWithStudents, signUp, uniqueEmail } from './helpers.ts';
+import { classWithStudents, signUp, uniqueEmail, openFold } from './helpers.ts';
 
 type T = ReturnType<typeof createTranslator>;
 
@@ -21,6 +21,7 @@ const content = [
 async function createQuiz(page: Page, locale: Locale) {
   const t = createTranslator(locale);
   await page.goto(`/${locale}/app/games`);
+  await openFold(page, t('games.byHand'));
   const form = page.getByRole('form', { name: t('games.newGame') });
   await form.getByLabel(t('games.titleLabel')).fill('Planets live');
   await form.getByLabel(t('games.mode')).selectOption('quiz');

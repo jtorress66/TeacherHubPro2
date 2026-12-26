@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
+import { Fold } from '../../../../components/fold.tsx';
 import { GameDraftForm, GameEditor } from '../../../../components/game-forms.tsx';
 import { getAppContainer } from '../../../../container.ts';
 import { requireUser } from '../../../_lib/auth.ts';
@@ -51,28 +52,32 @@ export default async function GamesPage(props: Props) {
         </ul>
       )}
       <h2>{t('games.newGame')}</h2>
-      <GameEditor
-        suggestions={suggestions}
-        locale={locale}
-        classes={classes.map((cls) => ({ id: cls.id, name: cls.name }))}
-        values={{ title: '', mode: 'quiz', content: '', classId: null, language: locale }}
-      />
-      <h2 id="ai-game">{t('games.aiTitle')}</h2>
-      <p>{t('games.aiIntro')}</p>
-      {start.topic === undefined ? null : (
-        <p className="notice" role="status">
-          {t('games.prefilled')}
-        </p>
-      )}
-      <GameDraftForm
-        locale={locale}
-        {...start}
-        standardsList={{
-          main: school.standardsList,
-          ownName: book.lists.own?.name ?? null,
-        }}
-        learningSupports={school.preview}
-      />
+      <div className="card stack">
+        <h3 id="ai-game">{t('games.aiTitle')}</h3>
+        <p>{t('games.aiIntro')}</p>
+        {start.topic === undefined ? null : (
+          <p className="notice" role="status">
+            {t('games.prefilled')}
+          </p>
+        )}
+        <GameDraftForm
+          locale={locale}
+          {...start}
+          standardsList={{
+            main: school.standardsList,
+            ownName: book.lists.own?.name ?? null,
+          }}
+          learningSupports={school.preview}
+        />
+      </div>
+      <Fold title={t('games.byHand')}>
+        <GameEditor
+          suggestions={suggestions}
+          locale={locale}
+          classes={classes.map((cls) => ({ id: cls.id, name: cls.name }))}
+          values={{ title: '', mode: 'quiz', content: '', classId: null, language: locale }}
+        />
+      </Fold>
     </section>
   );
 }

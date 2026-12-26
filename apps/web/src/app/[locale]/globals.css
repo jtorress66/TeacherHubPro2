@@ -4142,6 +4142,34 @@ tr[aria-current='true'] {
   }
 }
 
+/* The rest of a form, one tap away; its title says what is inside. */
+.more-options {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.more-options > summary {
+  cursor: pointer;
+}
+
+.more-title {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.more-contains {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.more-body {
+  margin-top: 1rem;
+}
+
 /* An empty page's next step. */
 .card.next-step {
   display: grid;
@@ -6318,7 +6346,7 @@ tr[aria-current='true'] {
 
 .support-switch-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
   gap: 0.6rem 1rem;
   margin-top: 0.35rem;
 }

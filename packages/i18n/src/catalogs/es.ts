@@ -1987,6 +1987,7 @@ export const es: Messages = {
     Sun: 'Dom',
   },
   nextStep: {
+    moreOptions: 'Más opciones',
     noClasses: 'Aún no tienes clases. Crea una para empezar.',
     noStudents: 'Esta clase aún no tiene estudiantes. Agrégalos para continuar.',
     dashboard: 'Crea tu primera clase y aquí verás tu día: asistencia, calificaciones y clases planificadas.',
@@ -3638,6 +3639,7 @@ export const es: Messages = {
     openDoc: 'Abrir el archivo',
   },
   games: {
+    byHand: 'O crea un juego a mano',
     prefilled:
       'Completado con su plan de apoyo. Revíselo y cambie lo que quiera antes de que la IA escriba el juego.',
     explainTitle: 'Explicaciones con IA',

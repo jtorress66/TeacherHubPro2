@@ -35,6 +35,7 @@ import { CurriculumSwitch } from './curriculum-forms.tsx';
 import { JobProgress } from './job-progress.tsx';
 import { useCategoriesWithCodes } from './category-codes-picker.tsx';
 import { draftLanguage } from './draft-language.ts';
+import { MoreOptions } from './more-options.tsx';
 import { PlanStandards, type PlanStandardsProps } from './plan-standards.tsx';
 import { chosenOf, chooseList, withClassGrade } from './standards-selection.ts';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
@@ -173,26 +174,34 @@ function WeekFields(props: {
         defaultValue={week.objective}
         error={errors?.[`${prefix}.objective`]}
       />
-      <fieldset className="field-row plan-skills">
-        <legend>{t('planner.skills')}</legend>
-        {Array.from({ length: maxSkills }, (_, i) => (
-          <Field
-            key={i}
-            id={`${prefix}.skill.${String(i)}`}
-            name={`${prefix}.skill.${String(i)}`}
-            label={t('planner.skill', { number: i + 1 })}
-            defaultValue={week.skills?.[i]}
-          />
-        ))}
-        <ErrorText id={`${prefix}.skills`} message={errors?.[`${prefix}.skills`]} />
-      </fieldset>
       <PlanStandards {...props.standards} prefix={prefix} week={week} errors={errors} />
-      <TextArea
-        id={`${prefix}.expectations`}
-        name={`${prefix}.expectations`}
-        label={t('planner.expectations')}
-        defaultValue={week.expectations}
-      />
+      <MoreOptions
+        locale={props.locale}
+        contains={[t('planner.skills'), t('planner.expectations')]}
+        errors={errors}
+        fields={[`${prefix}.skills`]}
+        startOpen={(week.skills ?? []).some(Boolean) || Boolean(week.expectations)}
+      >
+        <fieldset className="field-row plan-skills">
+          <legend>{t('planner.skills')}</legend>
+          {Array.from({ length: maxSkills }, (_, i) => (
+            <Field
+              key={i}
+              id={`${prefix}.skill.${String(i)}`}
+              name={`${prefix}.skill.${String(i)}`}
+              label={t('planner.skill', { number: i + 1 })}
+              defaultValue={week.skills?.[i]}
+            />
+          ))}
+          <ErrorText id={`${prefix}.skills`} message={errors?.[`${prefix}.skills`]} />
+        </fieldset>
+        <TextArea
+          id={`${prefix}.expectations`}
+          name={`${prefix}.expectations`}
+          label={t('planner.expectations')}
+          defaultValue={week.expectations}
+        />
+      </MoreOptions>
       {planWeekdays.map((weekday, j) => (
         <DayFields
           key={weekday}
@@ -259,37 +268,53 @@ function WeeklyFields(props: {
   };
   return (
     <>
-      <div className="field-row plan-facts">
-        <Field
-          id="unit"
-          name="unit"
-          label={t('planner.unit')}
-          defaultValue={body.unit}
-          error={errors?.unit}
+      <MoreOptions
+        locale={props.locale}
+        contains={[
+          t('planner.unit'),
+          t('planner.story'),
+          t('planner.teacherName'),
+          t('planner.grade'),
+          t('planner.subjectIntegration'),
+        ]}
+        errors={errors}
+        fields={['unit', 'grade']}
+        startOpen={
+          Boolean(body.unit) || Boolean(body.story) || (body.subjectIntegration ?? []).length > 0
+        }
+      >
+        <div className="field-row plan-facts">
+          <Field
+            id="unit"
+            name="unit"
+            label={t('planner.unit')}
+            defaultValue={body.unit}
+            error={errors?.unit}
+          />
+          <Field id="story" name="story" label={t('planner.story')} defaultValue={body.story} />
+          <Field
+            id="teacherName"
+            name="teacherName"
+            label={t('planner.teacherName')}
+            defaultValue={body.teacherName}
+          />
+          <Field
+            id="grade"
+            name="grade"
+            label={t('planner.grade')}
+            defaultValue={body.grade === 'K' ? t('drafts.grade_K') : body.grade}
+            error={errors?.grade}
+          />
+        </div>
+        <Checks
+          legend={t('planner.subjectIntegration')}
+          chips
+          name="subjectIntegration"
+          values={subjectIntegrations}
+          chosen={body.subjectIntegration}
+          label={(subject) => t(`planner.subject_${subject}`)}
         />
-        <Field id="story" name="story" label={t('planner.story')} defaultValue={body.story} />
-        <Field
-          id="teacherName"
-          name="teacherName"
-          label={t('planner.teacherName')}
-          defaultValue={body.teacherName}
-        />
-        <Field
-          id="grade"
-          name="grade"
-          label={t('planner.grade')}
-          defaultValue={body.grade === 'K' ? t('drafts.grade_K') : body.grade}
-          error={errors?.grade}
-        />
-      </div>
-      <Checks
-        legend={t('planner.subjectIntegration')}
-        chips
-        name="subjectIntegration"
-        values={subjectIntegrations}
-        chosen={body.subjectIntegration}
-        label={(subject) => t(`planner.subject_${subject}`)}
-      />
+      </MoreOptions>
       <FormAlert message={errors?.weeks} />
       <WeekFields
         locale={props.locale}
@@ -714,25 +739,6 @@ export function DraftForm(props: {
         required
       />
       <div className="field-row">
-        <Select
-          id="difficulty"
-          name="difficulty"
-          label={t('drafts.difficulty')}
-          options={(['easy', 'medium', 'hard'] as const).map((d) =>
-            option(d, t(`drafts.difficulty_${d}`)),
-          )}
-          defaultValue={sent.text('difficulty', 'medium')}
-        />
-        <Field
-          id="durationMinutes"
-          name="durationMinutes"
-          type="number"
-          min={minDraftMinutes}
-          max={maxDraftMinutes}
-          label={t('drafts.duration')}
-          defaultValue={sent.text('durationMinutes', 45)}
-          error={errors?.durationMinutes}
-        />
         <Field
           id="start"
           name="start"
@@ -751,34 +757,69 @@ export function DraftForm(props: {
           error={errors?.classId}
         />
       </div>
-      <TextArea
-        id="instructions"
-        name="instructions"
-        label={t('drafts.instructions')}
-        defaultValue={sent.text('instructions')}
-        error={errors?.instructions}
-      />
-      <div className="field-row">
-        <Select
-          id="language"
-          name="language"
-          label={t('assistant.language')}
-          hint={t('drafts.languageHint')}
-          options={locales.map((l) => option(l, localeInfo[l].nativeName))}
-          value={chosenLanguage ?? draftLanguage(plan, props.locale)}
-          onChange={setLanguage}
-          error={errors?.language}
+      <MoreOptions
+        locale={props.locale}
+        contains={[
+          t('drafts.difficulty'),
+          t('drafts.duration'),
+          t('drafts.instructions'),
+          t('assistant.language'),
+          t('planner.standardsList'),
+          ...(learningSupports ? [t('skills.materialSupports')] : []),
+        ]}
+        errors={errors}
+        fields={['durationMinutes', 'instructions', 'language', 'standardsList', 'standardsCourse']}
+      >
+        <div className="field-row">
+          <Select
+            id="difficulty"
+            name="difficulty"
+            label={t('drafts.difficulty')}
+            options={(['easy', 'medium', 'hard'] as const).map((d) =>
+              option(d, t(`drafts.difficulty_${d}`)),
+            )}
+            defaultValue={sent.text('difficulty', 'medium')}
+          />
+          <Field
+            id="durationMinutes"
+            name="durationMinutes"
+            type="number"
+            min={minDraftMinutes}
+            max={maxDraftMinutes}
+            label={t('drafts.duration')}
+            defaultValue={sent.text('durationMinutes', 45)}
+            error={errors?.durationMinutes}
+          />
+        </div>
+        <TextArea
+          id="instructions"
+          name="instructions"
+          label={t('drafts.instructions')}
+          defaultValue={sent.text('instructions')}
+          error={errors?.instructions}
         />
-        <StandardsListSelect
-          locale={props.locale}
-          lists={props.standardsList}
-          sent={sent}
-          errors={errors}
-        />
-      </div>
-      {learningSupports ? (
-        <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports')} />
-      ) : null}
+        <div className="field-row">
+          <Select
+            id="language"
+            name="language"
+            label={t('assistant.language')}
+            hint={t('drafts.languageHint')}
+            options={locales.map((l) => option(l, localeInfo[l].nativeName))}
+            value={chosenLanguage ?? draftLanguage(plan, props.locale)}
+            onChange={setLanguage}
+            error={errors?.language}
+          />
+          <StandardsListSelect
+            locale={props.locale}
+            lists={props.standardsList}
+            sent={sent}
+            errors={errors}
+          />
+        </div>
+        {learningSupports ? (
+          <SupportAreasSwitch locale={props.locale} chosen={sent.all('supports')} />
+        ) : null}
+      </MoreOptions>
       <CurriculumSwitch
         locale={props.locale}
         choices={props.curriculum}

@@ -5,6 +5,7 @@ import {
   maxGameItems,
   maxOptions,
   type ContentKind,
+  type GamePicture,
   type GroupItem,
   type ItemOf,
   type PairItem,
@@ -41,6 +42,7 @@ import {
   textAsStandards,
   withQuestionType,
 } from '../server/game-builder-state.ts';
+import { MoreOptions } from './more-options.tsx';
 import { PictureField } from './game-picture.tsx';
 
 type T = ReturnType<typeof createTranslator>;
@@ -123,20 +125,6 @@ function QuestionCard({
         value={item.prompt}
         onChange={(prompt) => {
           onChange({ ...item, prompt });
-        }}
-      />
-      <PictureField
-        t={t}
-        picture={item.picture}
-        onChange={(picture) => {
-          onChange(setPicture(item, picture));
-        }}
-      />
-      <ExplanationField
-        t={t}
-        value={item.explanation}
-        onChange={(explanation) => {
-          onChange({ ...item, explanation });
         }}
       />
       <QuestionTypeField t={t} item={item} onChange={onChange} />
@@ -429,20 +417,6 @@ function StatementCard({
           onChange({ ...item, statement });
         }}
       />
-      <PictureField
-        t={t}
-        picture={item.picture}
-        onChange={(picture) => {
-          onChange(setPicture(item, picture));
-        }}
-      />
-      <ExplanationField
-        t={t}
-        value={item.explanation}
-        onChange={(explanation) => {
-          onChange({ ...item, explanation });
-        }}
-      />
       <fieldset className="builder-truth">
         <legend>{t('games.builderTruth')}</legend>
         {([true, false] as const).map((truth) => (
@@ -489,20 +463,6 @@ function SentenceCard({
           onChange({ ...item, answer });
         }}
       />
-      <PictureField
-        t={t}
-        picture={item.picture}
-        onChange={(picture) => {
-          onChange(setPicture(item, picture));
-        }}
-      />
-      <ExplanationField
-        t={t}
-        value={item.explanation}
-        onChange={(explanation) => {
-          onChange({ ...item, explanation });
-        }}
-      />
     </>
   );
 }
@@ -534,13 +494,6 @@ function PairCard({
           }}
         />
       </div>
-      <PictureField
-        t={t}
-        picture={item.picture}
-        onChange={(picture) => {
-          onChange(setPicture(item, picture));
-        }}
-      />
     </>
   );
 }
@@ -683,6 +636,78 @@ const cards: {
   groups: GroupCard,
 };
 
+/** What a card can carry besides its question and answers. */
+interface Extras {
+  readonly picture?: GamePicture;
+  readonly explanation?: string;
+  readonly standards?: readonly string[];
+}
+
+/** Which kinds of card take a picture, and which say why the answer is right. */
+const extras: Readonly<
+  Record<ContentKind, { readonly picture: boolean; readonly explanation: boolean }>
+> = {
+  questions: { picture: true, explanation: true },
+  statements: { picture: true, explanation: true },
+  sentences: { picture: true, explanation: true },
+  pairs: { picture: true, explanation: false },
+  steps: { picture: false, explanation: false },
+  groups: { picture: false, explanation: false },
+};
+
+/** A card's picture, reason and standards: optional, so they wait under "More options". */
+function CardExtras(props: {
+  readonly locale: Locale;
+  readonly has: (typeof extras)[ContentKind];
+  readonly item: Extras;
+  readonly onChange: (item: Extras) => void;
+}) {
+  const t = createTranslator(props.locale);
+  const { has, item, onChange } = props;
+  return (
+    <MoreOptions
+      locale={props.locale}
+      contains={[
+        ...(has.picture ? [t('games.pictureAdd')] : []),
+        ...(has.explanation ? [t('games.builderExplanation')] : []),
+        t('games.builderStandards'),
+      ]}
+      startOpen={
+        item.picture !== undefined ||
+        (item.explanation ?? '') !== '' ||
+        (item.standards ?? []).length > 0
+      }
+    >
+      {has.picture ? (
+        <PictureField
+          t={t}
+          picture={item.picture}
+          onChange={(picture) => {
+            onChange(setPicture(item, picture));
+          }}
+        />
+      ) : null}
+      {has.explanation ? (
+        <ExplanationField
+          t={t}
+          value={item.explanation}
+          onChange={(explanation) => {
+            onChange({ ...item, explanation });
+          }}
+        />
+      ) : null}
+      <CardText
+        label={t('games.builderStandards')}
+        hint={t('games.builderStandardsHint')}
+        value={standardsText(item.standards)}
+        onChange={(text) => {
+          onChange({ ...item, standards: textAsStandards(text) });
+        }}
+      />
+    </MoreOptions>
+  );
+}
+
 /**
  * The visual question builder: one card per item, each with its own fields, and buttons to add,
  * move and delete cards. The parent holds the items and sends them with the form.
@@ -719,13 +744,12 @@ export function GameBuilder<K extends ContentKind>(props: {
                   }}
                 />
                 {typeof item === 'object' ? (
-                  <CardText
-                    label={t('games.builderStandards')}
-                    hint={t('games.builderStandardsHint')}
-                    value={standardsText(item.standards)}
-                    onChange={(text) => {
-                      const tagged = { ...item, standards: textAsStandards(text) } as ItemOf<K>;
-                      onChange(replaceItem(items, index, tagged));
+                  <CardExtras
+                    locale={props.locale}
+                    has={extras[kind]}
+                    item={item}
+                    onChange={(changed) => {
+                      onChange(replaceItem(items, index, changed as ItemOf<K>));
                     }}
                   />
                 ) : null}

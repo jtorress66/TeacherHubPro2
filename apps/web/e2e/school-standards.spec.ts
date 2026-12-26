@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp, uniqueEmail } from './helpers.ts';
+import { signUp, uniqueEmail, openMore } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -41,6 +41,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await page.goto(`/${locale}/app/plans/draft`);
       const form = page.getByRole('form', { name: t('drafts.title') });
       await expect(list(page)).toHaveValue('puerto_rico');
+      await openMore(form);
       await expect(form.getByText(t('planner.standardsListHint'))).toBeVisible();
       expect(await axe(page)).toEqual([]);
       await form
@@ -66,6 +67,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         await page.goto(`/${locale}/app/assistant`);
         const form = page.getByRole('form', { name: t('assistant.title') });
         await expect(list(page)).toHaveValue('puerto_rico');
+        await openMore(form);
         if (choose !== undefined) await list(page).selectOption({ label: choose });
         await form.getByLabel(t('assistant.topic')).fill('Fracciones');
         await form.getByRole('button', { name: t('assistant.submit') }).click();

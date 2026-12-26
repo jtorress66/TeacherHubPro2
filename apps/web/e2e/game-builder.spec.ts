@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { signUp } from './helpers.ts';
+import { signUp, openFold } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
   const t = createTranslator(locale);
@@ -22,6 +22,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
   async function newGameForm(page: Page, title: string) {
     await page.goto(`/${locale}/app/games`);
+    await openFold(page, t('games.byHand'));
     const form = page.getByRole('form', { name: t('games.newGame') });
     await form.getByLabel(t('games.titleLabel')).fill(title);
     await form.getByLabel(t('games.mode')).selectOption('quiz');

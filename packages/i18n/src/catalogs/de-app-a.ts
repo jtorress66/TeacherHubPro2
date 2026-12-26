@@ -1961,6 +1961,7 @@ export const deAppA = {
     Sun: 'So',
   },
   nextStep: {
+    moreOptions: 'Weitere Optionen',
     noClasses: 'Sie haben noch keine Klasse. Legen Sie eine an, um zu beginnen.',
     noStudents: 'Diese Klasse hat noch keine Schüler:innen. Fügen Sie sie hinzu, um fortzufahren.',
     dashboard: 'Legen Sie Ihre erste Klasse an, dann sehen Sie hier Ihren Tag: Anwesenheit, Korrekturen und Unterricht.',

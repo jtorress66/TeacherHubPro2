@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Locator } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { classWithStudents, signUp, studentLink } from './helpers.ts';
+import { classWithStudents, signUp, studentLink, openFold, openMore } from './helpers.ts';
 
 /** A real 1×1 PNG, so the browser can draw it before it is sent. */
 const dot = {
@@ -57,11 +57,13 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const classPath = await classWithStudents(page, locale);
 
     await page.goto(`/${locale}/app/games`);
+    await openFold(page, t('games.byHand'));
     const form = page.getByRole('form', { name: t('games.newGame') });
     await form.getByLabel(t('games.titleLabel')).fill('Puerto Rico');
     await form.getByLabel(t('games.mode')).selectOption('quiz');
     await form.getByLabel(t('games.class')).selectOption({ label: 'Historia 6' });
     await fillQuestion(form, 1, ponce, ['South coast', 'North coast']);
+    await openMore(card(form, 1));
     await card(form, 1).getByLabel(t('games.pictureAdd')).setInputFiles(dot);
     await expect(card(form, 1).locator('img.game-picture')).toBeVisible();
     for (const [number, prompt] of [
