@@ -4,13 +4,24 @@ import { createTranslator, type Locale } from '@thp/i18n';
 import { classWithStudents } from './helpers.ts';
 
 /** A small typed test, as a teacher's PDF would be. */
-export async function quizPdf(): Promise<Buffer> {
+const spaceQuestions: readonly string[] = [
+  'Space Quiz',
+  '1. Which planet is closest to the Sun?',
+  '2. True or false: the Sun is a star.',
+];
+
+/** A quiz on paper, as a PDF: its title, then a question a line (Latin letters only). */
+export async function quizPdf([
+  title = '',
+  ...questions
+]: readonly string[] = spaceQuestions): Promise<Buffer> {
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.Helvetica);
-  const page = doc.addPage([500, 300]);
-  page.drawText('Space Quiz', { x: 30, y: 260, size: 16, font });
-  page.drawText('1. Which planet is closest to the Sun?', { x: 30, y: 230, size: 12, font });
-  page.drawText('2. True or false: the Sun is a star.', { x: 30, y: 210, size: 12, font });
+  const page = doc.addPage([640, 300]);
+  page.drawText(title, { x: 30, y: 260, size: 16, font });
+  for (const [index, question] of questions.entries()) {
+    page.drawText(question, { x: 30, y: 230 - index * 20, size: 12, font });
+  }
   return Buffer.from(await doc.save());
 }
 

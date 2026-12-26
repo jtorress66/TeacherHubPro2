@@ -1,4 +1,5 @@
 import type { ReviewAnswer, RoundReviewItem } from '@thp/domain';
+import { BoldText } from './bold-text.tsx';
 import { createTranslator, type Locale } from '@thp/i18n';
 
 const answerText = (answer: ReviewAnswer, t: ReturnType<typeof createTranslator>): string =>
@@ -22,7 +23,9 @@ export function RoundReview(props: {
       <ol className="round-review-list">
         {props.items.map((item, index) => (
           <li key={index} className="card stack">
-            <p className="round-review-prompt">{item.prompt}</p>
+            <p className="round-review-prompt">
+              <BoldText text={item.prompt} />
+            </p>
             <p>
               {item.given === null
                 ? t('gamePlay.reviewNoAnswer')

@@ -6,6 +6,7 @@ import {
   type StudentQuestion,
   type StudentTools,
 } from '@thp/domain';
+import { BoldText } from './bold-text.tsx';
 import { createTranslator, type Locale, type Translate } from '@thp/i18n';
 import { BreakReminder } from './break-reminder.tsx';
 import { MathTools } from './math-tools.tsx';
@@ -31,7 +32,7 @@ function AnswerMarks(props: {
       <ol className="list" data-testid="answer-marks">
         {marked.map(({ question, mark }) => (
           <li key={question.id}>
-            {question.prompt}{' '}
+            <BoldText text={question.prompt} />{' '}
             <span className={`mark mark-${mark}`}>
               <span aria-hidden="true">{symbols[mark]}</span> {props.t(`grading.${mark}`)}
             </span>
@@ -71,7 +72,7 @@ export function StudentAssignment(props: {
           <p id="assignment-instructions">
             {readingParts(assignment.instructions).map((sentence, index) => (
               <span key={index} data-read-part={`s${String(index)}`}>
-                {sentence}{' '}
+                <BoldText text={sentence} />{' '}
               </span>
             ))}
           </p>

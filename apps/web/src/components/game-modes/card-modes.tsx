@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { FillBlanksView, FlashcardsView, MatchingView, MemoryView } from '@thp/domain';
+import { BoldText } from '../bold-text.tsx';
 import { createTranslator } from '@thp/i18n';
 import { GamePictureImage } from '../game-picture.tsx';
 import type { RendererProps } from './renderer.ts';
@@ -32,9 +33,9 @@ export function FillBlanksRound({ view, locale, onDone }: RendererProps<FillBlan
               {t('gamePlay.answerFor', { n: i + 1 })}
             </label>
             <GamePictureImage picture={sentence.picture} />
-            {sentence.before}
+            <BoldText text={sentence.before} />
             <input id={`blank-${String(i)}`} name={`blank-${String(i)}`} className="blank-input" />
-            {sentence.after}
+            <BoldText text={sentence.after} />
           </li>
         ))}
       </ol>

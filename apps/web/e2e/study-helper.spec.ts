@@ -84,6 +84,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await student.setViewportSize({ width: 1280, height: 720 });
     await ask(student, locale, 'Why is 1/2 the same as 2/4?');
     await expect(student.getByTestId('helper-reply').last()).toContainText('Local hint');
+    // The AI's bold words are bold, not wrapped in asterisks.
+    await expect(student.getByTestId('helper-reply').last().locator('strong')).toHaveText(
+      'model it',
+    );
+    await expect(student.getByTestId('helper-reply').last()).not.toContainText('**');
     await expect(student.getByTestId('helper-left')).toHaveText(
       t('skills.helperLeft', { left: 2, limit: 3 }),
     );

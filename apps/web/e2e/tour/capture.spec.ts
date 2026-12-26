@@ -217,6 +217,7 @@ async function planning(tour: Tour) {
   // The AI's form, with the Puerto Rico list chosen.
   await page.goto(`/${locale}/app/plans/draft`);
   await page.getByLabel(t('drafts.topic'), { exact: true }).fill(t('sample.planUnit'));
+  await openMore(page);
   const list = page.getByLabel(t('planner.standardsList'), { exact: true });
   await list.selectOption({ label: t('standards.set_puerto_rico') });
   await list.evaluate((field) => {
@@ -468,7 +469,10 @@ async function assignments(tour: Tour) {
   await importForm.getByLabel(t('pdfImport.file')).setInputFiles({
     name: 'space-quiz.pdf',
     mimeType: 'application/pdf',
-    buffer: await quizPdf(),
+    buffer: await quizPdf([
+      locale === 'zh' ? 'Space quiz' : title,
+      ...tour.words.quizQuestions.map((question, i) => `${String(i + 1)}. ${question}`),
+    ]),
   });
   await importForm.getByRole('button', { name: t('pdfImport.submit') }).click();
   await expect(page.getByRole('note')).toHaveText(t('questions.imported'), worker);
@@ -554,7 +558,7 @@ async function games(tour: Tour) {
     .getByLabel(t('games.builderExplanation'))
     .first()
     .evaluate((field) => {
-      field.closest('fieldset')?.scrollIntoView({ block: 'start' });
+      field.scrollIntoView({ block: 'center' });
     });
   await take(tour, 'aiExplanations', {
     focus: page.getByLabel(t('games.builderExplanation')).first(),
@@ -764,6 +768,11 @@ async function learning(tour: Tour) {
   await form.getByRole('button', { name: t('learning.draft') }).click();
   const drafts = page.getByRole('list', { name: t('learning.toReview') });
   await drafts.getByRole('link').first().click(worker);
+  // The draft opens on its own page, at the top: wait for it, or the list is caught mid-scroll.
+  await expect(page.getByRole('form', { name: t('learning.edit') })).toBeVisible();
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
   await take(tour, 'learningPath');
   await page.getByRole('button', { name: t('learning.assign') }).click();
   await expect(page.getByText(t('learning.status_assigned'), { exact: true })).toBeVisible();
@@ -975,7 +984,7 @@ async function schools(tour: Tour) {
   await page.goto(`/${locale}/app/approvals`);
   await take(tour, 'approvals');
   await page.goto(`/${locale}/app/settings`);
-  await scrollTo(page, `section:has(h2:text-is("${t('schoolExport.title')}"))`);
+  await scrollTo(page, 'section[aria-labelledby="export-heading"]');
   await take(tour, 'dataExport');
   await page.goto(`/${locale}/app/settings`);
   await page.getByLabel(t('settings.language')).focus();

@@ -95,4 +95,12 @@ describe('currentPath', () => {
     expect(currentPath('/en/app/standards/own', hrefs)).toBe('/en/app/curriculum');
     expect(currentPath('/en/login', hrefs)).toBeNull();
   });
+
+  it('marks where a page outside the menu belongs, and the dashboard only on itself', () => {
+    const menu = [...hrefs, '/en/app/plans', '/en/app/presentations'];
+    expect(currentPath('/en/app', menu)).toBe('/en/app');
+    expect(currentPath('/en/app/templates', menu)).toBe('/en/app/plans');
+    expect(currentPath('/en/app/lessons/s1/results', menu)).toBe('/en/app/presentations');
+    expect(currentPath('/en/app/lti/place', menu)).toBeNull();
+  });
 });

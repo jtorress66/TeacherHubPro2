@@ -198,6 +198,7 @@ export * from './seo/seo.ts';
 export * from './seo/site-audit.ts';
 export * from './seo/snippet-fixes.ts';
 export * from './standards/puerto-rico.ts';
+export * from './shared/bold-text.ts';
 export * from './shared/plain-text.ts';
 export * from './standards/list-course.ts';
 export * from './standards/state-list.ts';

@@ -523,7 +523,7 @@ function pathReply(request: LlmRequest): string {
     title: `Local lesson ${nth(l)}`,
     objective: `Compare numbers, part ${nth(l)}`,
     minutes: 10,
-    content: `${keyWord}In lesson ${nth(l)} we compare numbers: the larger number is the one further along the number line.`,
+    content: `${keyWord}In lesson ${nth(l)} we compare numbers: the **larger number** is the one further along the number line.`,
     checks: [0, 1, 2].map((c) => {
       const larger = (l + 1) * 10 + c + 2;
       const smaller = larger - 1;
@@ -720,7 +720,7 @@ function outreachReply(request: LlmRequest): string {
 }
 
 /** The stand-in's tip on each game line: short, so the line stays within the limit. */
-const gameTip = ' (read it twice)';
+const gameTip = ' (read it **twice**)';
 
 /**
  * An adapted game (a stand-in for local runs): each line with a short reading tip (unless it would
@@ -934,8 +934,8 @@ function studyHelperReply(request: LlmRequest): string {
   }
   // With learning supports, one small step at a time, as the guidance asks.
   const reply = prompt.includes('How to explain')
-    ? 'Local hint, one small step: model it first?'
-    : 'Local hint: model it, practise it, check it?';
+    ? 'Local hint, one small step: **model it** first?'
+    : 'Local hint: **model it**, practise it, check it?';
   return JSON.stringify({ kind: 'help', reply });
 }
 

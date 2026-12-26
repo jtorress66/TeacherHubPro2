@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import type { LiveQuestion, LiveStyle, LiveTools } from '@thp/domain';
 import type { GameRound, LiveView } from '@thp/application';
+import { BoldText } from '../bold-text.tsx';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
   finishLivePracticeAction,
@@ -260,7 +261,7 @@ function QuestionTurn(props: {
           <p className="live-calm">{t('play.takeYourTime')}</p>
         ) : null}
         <h2 className="live-question" data-read-part={questionPart}>
-          {question.prompt}
+          <BoldText text={question.prompt} />
         </h2>
         <LivePicture picture={question.picture} ticket={props.ticket} />
         {tools?.readAloud === true && answering ? (
