@@ -5,6 +5,7 @@ import type { LearningPathId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PathEditor } from '../../../../../components/learning/path-editor.tsx';
 import { PathFocusChips } from '../../../../../components/learning/path-focus.tsx';
+import { Markdown } from '../../../../../components/markdown.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import {
   archivePathAction,
@@ -109,7 +110,9 @@ export default async function LearningPathPage(props: Props) {
                 {t('learning.lesson', { n: index + 1 })}: {lesson.title}
               </h2>
               <p className="muted">{lesson.objective}</p>
-              <p className="lesson-reading">{lesson.content}</p>
+              <div className="lesson-reading">
+                <Markdown source={lesson.content} locale={locale} />
+              </div>
               <ol>
                 {lesson.checks.map((check, c) => (
                   <li key={c}>

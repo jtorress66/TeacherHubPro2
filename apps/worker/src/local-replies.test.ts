@@ -235,7 +235,7 @@ describe('the local stand-in replies', () => {
     for (const language of languages) {
       expect(unwrap(await ask('Why is 1/2 bigger?', language))).toEqual({
         kind: 'help',
-        reply: 'Local hint: model it, practise it, check it?',
+        reply: 'Local hint: **model it**, practise it, check it?',
       });
     }
     expect(unwrap(await ask('Who won the football game?', 'en')).kind).toBe('off_topic');
@@ -256,7 +256,7 @@ describe('the local stand-in replies', () => {
       message: 'Why is 1/2 bigger?',
       supports: ['attention'],
     });
-    expect(unwrap(supported).reply).toBe('Local hint, one small step: model it first?');
+    expect(unwrap(supported).reply).toBe('Local hint, one small step: **model it** first?');
   });
 
   it('writes a usable worksheet with a table and blanks', async () => {

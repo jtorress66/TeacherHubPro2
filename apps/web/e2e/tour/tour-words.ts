@@ -6,6 +6,11 @@ export interface TourWords {
   readonly schoolName: string;
   readonly className: string;
   readonly quizTitle: string;
+  /**
+   * The quiz's two questions: daily shadows (5-ESS1-2) and the Sun's brightness (5-ESS1-1). The
+   * PDF has Latin letters only, so the Chinese tour imports an English quiz.
+   */
+  readonly quizQuestions: readonly [string, string];
   readonly prepSentence: string;
   readonly guideTitle: string;
   readonly guideText: string;
@@ -65,6 +70,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     schoolName: 'Riverside Elementary',
     className: 'Science 4',
     quizTitle: 'Space quiz',
+    quizQuestions: [
+      'At sunrise a tree has a long shadow. When is its shadow shortest: at noon or at sunset?',
+      'True or false: the Sun looks brighter than other stars because it is closer to Earth.',
+    ],
     prepSentence:
       'The water cycle: evaporation, condensation and precipitation, with a hands-on experiment.',
     guideTitle: 'Math 3 pacing guide',
@@ -132,6 +141,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     schoolName: 'Escuela Elemental Riverside',
     className: 'Ciencias 4',
     quizTitle: 'Prueba del espacio',
+    quizQuestions: [
+      'Al amanecer, un árbol tiene una sombra larga. ¿Cuándo es más corta: al mediodía o al atardecer?',
+      'Verdadero o falso: el Sol se ve más brillante que otras estrellas porque está más cerca de la Tierra.',
+    ],
     prepSentence:
       'El ciclo del agua: evaporación, condensación y precipitación, con un experimento práctico.',
     guideTitle: 'Guía de secuencia de Matemáticas 3',
@@ -205,6 +218,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     schoolName: 'École Riverside',
     className: 'Sciences CM1',
     quizTitle: 'Quiz sur l’espace',
+    quizQuestions: [
+      'Au lever du soleil, un arbre a une longue ombre. Quand est-elle la plus courte : à midi ou au soir ?',
+      'Vrai ou faux : le Soleil paraît plus brillant que les autres étoiles car il est plus près de la Terre.',
+    ],
     prepSentence:
       'Le cycle de l’eau : évaporation, condensation et précipitations, avec une expérience pratique.',
     guideTitle: 'Progression de maths CE2',
@@ -278,6 +295,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     schoolName: 'Escola Riverside',
     className: 'Ciências 4',
     quizTitle: 'Quiz do espaço',
+    quizQuestions: [
+      'Ao nascer do sol, uma árvore tem sombra longa. Quando ela é mais curta: ao meio-dia ou no fim da tarde?',
+      'Verdadeiro ou falso: o Sol parece mais brilhante que outras estrelas porque está mais perto da Terra.',
+    ],
     prepSentence:
       'O ciclo da água: evaporação, condensação e precipitação, com um experimento prático.',
     guideTitle: 'Guia de sequência de Matemática 3',
@@ -351,6 +372,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     schoolName: 'Grundschule Riverside',
     className: 'Sachkunde 4',
     quizTitle: 'Weltraum-Quiz',
+    quizQuestions: [
+      'Bei Sonnenaufgang hat ein Baum einen langen Schatten. Wann ist er am kürzesten: mittags oder abends?',
+      'Richtig oder falsch: Die Sonne wirkt heller als andere Sterne, weil sie der Erde näher ist.',
+    ],
     prepSentence:
       'Der Wasserkreislauf: Verdunstung, Kondensation und Niederschlag, mit einem Experiment zum Mitmachen.',
     guideTitle: 'Stoffverteilungsplan Mathe 3',
@@ -424,6 +449,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     schoolName: 'Scuola Primaria Riverside',
     className: 'Scienze 4',
     quizTitle: 'Quiz sullo spazio',
+    quizQuestions: [
+      'All’alba un albero ha un’ombra lunga. Quando è più corta: a mezzogiorno o al tramonto?',
+      'Vero o falso: il Sole appare più luminoso delle altre stelle perché è più vicino alla Terra.',
+    ],
     prepSentence:
       'Il ciclo dell’acqua: evaporazione, condensazione e precipitazioni, con un esperimento pratico.',
     guideTitle: 'Programmazione di matematica 3',
@@ -497,6 +526,10 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     schoolName: '河畔小学',
     className: '四年级科学',
     quizTitle: '太空小测验',
+    quizQuestions: [
+      'At sunrise a tree has a long shadow. When is its shadow shortest: at noon or at sunset?',
+      'True or false: the Sun looks brighter than other stars because it is closer to Earth.',
+    ],
     prepSentence: '水循环：蒸发、凝结和降水，并配一个动手实验。',
     guideTitle: '三年级数学进度表',
     guideText:

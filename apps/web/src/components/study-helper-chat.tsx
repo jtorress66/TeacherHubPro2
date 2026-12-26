@@ -1,5 +1,6 @@
 import type { StudyHelperTurn } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { Markdown } from './markdown.tsx';
 
 /**
  * A study helper conversation, oldest first. The student sees their own words and the helper's;
@@ -93,7 +94,9 @@ function HelperReply(props: {
     <div className="helper-bubble from-helper" data-testid="helper-reply">
       {who}
       {kind}
-      <p lang={turn.language}>{turn.reply}</p>
+      <div lang={turn.language}>
+        <Markdown source={turn.reply} locale={props.locale} />
+      </div>
     </div>
   );
 }

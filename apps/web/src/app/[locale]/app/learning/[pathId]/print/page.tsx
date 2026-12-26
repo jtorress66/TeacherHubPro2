@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { LearningPathId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { PrintButton } from '../../../../../../components/browser-helpers.tsx';
+import { Markdown } from '../../../../../../components/markdown.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
@@ -43,7 +44,9 @@ export default async function PrintLearningPathPage(props: Props) {
           <p className="muted">
             {lesson.objective} · {t('learning.minutesShort', { minutes: lesson.minutes })}
           </p>
-          <p className="lesson-reading">{lesson.content}</p>
+          <div className="lesson-reading">
+            <Markdown source={lesson.content} locale={locale} />
+          </div>
           <h3>{t('learning.checkTitle')}</h3>
           <ol>
             {lesson.checks.map((check, c) => (

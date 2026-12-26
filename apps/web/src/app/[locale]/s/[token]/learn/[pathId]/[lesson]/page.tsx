@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { LearningPathId } from '@thp/domain';
+import { plainText, type LearningPathId } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import { LessonCheck } from '../../../../../../../components/learning/lesson-check.tsx';
 import { ReadAloud } from '../../../../../../../components/read-aloud.tsx';
+import { Markdown } from '../../../../../../../components/markdown.tsx';
 import { getAppContainer } from '../../../../../../../container.ts';
 import { localeFrom, type LocaleParams } from '../../../../../locale-param.ts';
 
@@ -53,9 +54,11 @@ export default async function StudentLessonPage(props: Props) {
       </p>
       <h1>{view.lesson.title}</h1>
       <p className="muted">{view.lesson.objective}</p>
-      <p className="lesson-reading">{view.lesson.content}</p>
+      <div className="lesson-reading">
+        <Markdown source={view.lesson.content} locale={locale} />
+      </div>
       <div className="button-row">
-        <ReadAloud locale={locale} language={view.language} text={view.lesson.content} />
+        <ReadAloud locale={locale} language={view.language} text={plainText(view.lesson.content)} />
       </div>
       {view.best === null ? null : (
         <p className="chip">{t('learning.yourBest', { percent: view.best })}</p>

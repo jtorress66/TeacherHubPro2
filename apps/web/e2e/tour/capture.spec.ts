@@ -469,7 +469,10 @@ async function assignments(tour: Tour) {
   await importForm.getByLabel(t('pdfImport.file')).setInputFiles({
     name: 'space-quiz.pdf',
     mimeType: 'application/pdf',
-    buffer: await quizPdf(),
+    buffer: await quizPdf([
+      locale === 'zh' ? 'Space quiz' : title,
+      ...tour.words.quizQuestions.map((question, i) => `${String(i + 1)}. ${question}`),
+    ]),
   });
   await importForm.getByRole('button', { name: t('pdfImport.submit') }).click();
   await expect(page.getByRole('note')).toHaveText(t('questions.imported'), worker);

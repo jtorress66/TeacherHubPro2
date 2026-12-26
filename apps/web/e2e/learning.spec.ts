@@ -67,6 +67,10 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await answerCheck(student, 1, true);
     await answerCheck(student, 2, false);
     await answerCheck(student, 3, true);
+    // The lesson's bold words are bold, not wrapped in asterisks.
+    const reading = student.locator('.lesson-reading');
+    await expect(reading.locator('strong')).toHaveText('larger number');
+    await expect(reading).not.toContainText('**');
     await student.getByRole('button', { name: t('learning.submit') }).click();
     await expect(student.getByRole('status')).toHaveText(
       t('learning.score', { score: 2, total: 3, percent: 67 }),
