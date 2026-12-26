@@ -110,7 +110,11 @@ export function shotOf(device: Device, highlight: Focus | null): Shot {
     ...base,
     focus,
     move: {
-      x: place.target.x - place.centre.x - zoom * (focus.x + focus.width / 2 - place.width / 2),
+      // A phone moves only up and down, so it never slides under the headline beside it.
+      x:
+        place.target.x -
+        place.centre.x -
+        (device === 'phone' ? 0 : zoom * (focus.x + focus.width / 2 - place.width / 2)),
       y: place.target.y - place.centre.y - zoom * (focus.y + focus.height / 2 - height / 2),
       scale: zoom,
     },

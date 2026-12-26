@@ -87,7 +87,10 @@ describe('the camera’s way through a scene', () => {
   });
 
   it('reads a phone downwards, never over the headline beside it', () => {
-    for (const { move } of pathOf('phone', { x: 20, y: 200, width: 350, height: 500 }, 16)) {
+    const wide = { x: 20, y: 200, width: 350, height: 500 };
+    const atItsEdge = { x: 30, y: 300, width: 60, height: 36 };
+    const ways = [wide, atItsEdge].flatMap((highlight) => pathOf('phone', highlight, 16));
+    for (const { move } of ways) {
       const right = 380 + move.x + (296 * move.scale) / 2;
       expect(right).toBeLessThan(640);
     }
