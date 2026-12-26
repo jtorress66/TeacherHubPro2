@@ -70,6 +70,9 @@ function madeFor(day: (typeof planWeekdays)[number]): readonly (1 | 2 | 3 | 4 | 
   return day === 'Fri' ? [2, 3, 4, 5] : [2, 3];
 }
 
+/** Screens whose point is the whole page: the camera travels over them. */
+const wholePage: ReadonlySet<string> = new Set(['assistantSources', 'presentation']);
+
 /** Chapters' lights, a small turn of the colour wheel apart. */
 const hueOf = (index: number): number => [0, 26, -22, 44, -38, 14][index % 6] ?? 0;
 
@@ -101,7 +104,7 @@ export function planVideos(manifest: Manifest, locale: Locale, trialDays: number
         headline: headline(words.show),
         image: framePath(locale, step.id),
         device: step.device,
-        focus: step.focus,
+        focus: wholePage.has(step.id) ? null : step.focus,
         seconds,
         side: index % 2 === 0 ? 1 : -1,
         cheer: step.id === 'liveReveal',

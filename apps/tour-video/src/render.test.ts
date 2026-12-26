@@ -19,10 +19,13 @@ describe('soundArgs', () => {
     expect(filterOf(args)).toContain('adelay=7650:all=1[l1]');
   });
 
-  it('lowers the music under the voice, and evens the whole to YouTube’s loudness', () => {
+  it('evens the voice alone, so the music never swells in its pauses, and lowers the music under it', () => {
     expect(filterOf(args)).toContain('[2:a]volume=');
     expect(filterOf(args)).toContain('sidechaincompress');
-    expect(filterOf(args)).toContain('loudnorm=I=-14');
+    const graph = filterOf(args);
+    expect(graph).toMatch(/loudnorm=I=-14[^;]*asplit\[voice\]/u);
+    expect(graph.split(';').at(-1)).not.toContain('loudnorm');
+    expect(graph).toContain('alimiter');
     expect(args.at(-1)).toBe('sound.m4a');
   });
 });

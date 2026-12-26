@@ -36,11 +36,11 @@ export function soundArgs(sound: SoundInput): string[] {
   const names = sound.lines.map((_, i) => `[l${String(i)}]`).join('');
   const graph = [
     ...placed,
-    `${names}amix=inputs=${String(sound.lines.length)}:normalize=0:duration=longest,apad,atrim=0:${String(sound.seconds)},asplit[voice][key]`,
-    `[${String(sound.lines.length)}:a]volume=0.4[music]`,
+    `${names}amix=inputs=${String(sound.lines.length)}:normalize=0:duration=longest,apad,atrim=0:${String(sound.seconds)},loudnorm=I=-14.5:TP=-2:LRA=9,aresample=44100,asplit[voice][key]`,
+    // The voice alone is evened to YouTube's loudness (-14 LUFS with the music).
+    `[${String(sound.lines.length)}:a]volume=0.5[music]`,
     '[music][key]sidechaincompress=threshold=0.02:ratio=5:attack=90:release=650[under]',
-    // Evened to YouTube's loudness (-14 LUFS).
-    `[voice][under]amix=inputs=2:normalize=0,atrim=0:${String(sound.seconds)},loudnorm=I=-14:TP=-1.5:LRA=11[out]`,
+    `[voice][under]amix=inputs=2:normalize=0,atrim=0:${String(sound.seconds)},alimiter=limit=0.84:level=0[out]`,
   ];
   return [
     '-y',

@@ -3,6 +3,13 @@ import { createTranslator } from '@thp/i18n';
 import type { Manifest } from './manifest.ts';
 import { planVideos } from './script.ts';
 
+const first = {
+  id: 'liveLobby',
+  chapter: 'live',
+  device: 'desktop' as const,
+  focus: { x: 10, y: 20, width: 300, height: 90 },
+};
+
 const manifest: Manifest = {
   locale: 'en',
   chapters: [
@@ -10,12 +17,7 @@ const manifest: Manifest = {
     { id: 'families', hero: 'parentPortal' },
   ],
   steps: [
-    {
-      id: 'liveLobby',
-      chapter: 'live',
-      device: 'desktop',
-      focus: { x: 10, y: 20, width: 30, height: 40 },
-    },
+    first,
     { id: 'liveReveal', chapter: 'live', device: 'desktop', focus: null },
     { id: 'parentPortal', chapter: 'families', device: 'phone', focus: null },
   ],
@@ -85,6 +87,12 @@ https://teacherhubpro.com/en/demo`,
     );
     expect(scenes[1]?.draw(6)).toContain('frames/en/liveLobby.png');
     expect(scenes.at(-1)?.narration).toBe(en('demo.video.outroLine', { days: 7 }));
+  });
+
+  it('lets the camera travel over a screen whose whole page is the point', () => {
+    const steps = [{ ...first, id: 'assistantSources', chapter: 'live' }];
+    const chapter = planVideos({ ...manifest, steps }, 'en', 7)[1];
+    expect(chapter?.scenes[1]?.draw(6)).not.toContain('class="spot"');
   });
 
   it('joins a title and its words the way the language writes sentences', () => {
