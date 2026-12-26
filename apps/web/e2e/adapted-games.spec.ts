@@ -15,7 +15,7 @@ const content = [
 ].join('\n');
 
 /** What the local stand-in adds to each adapted line. */
-const tip = '(read it twice)';
+const tip = '(read it **twice**)';
 
 /** A date some days from now, as a date box takes it. */
 const daysAhead = (days: number) =>
@@ -153,7 +153,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         : shown.includes('Sun')
           ? 'Mercury'
           : 'Mars';
-      if (right !== 'Jupiter') expect(shown).toMatch(/ \(read it twice\)$/u);
+      if (right !== 'Jupiter') {
+        // The version's key word is bold on Ana's screen, not wrapped in asterisks.
+        expect(shown).toMatch(/ \(read it twice\)$/u);
+        await expect(questions.locator('strong')).toHaveText('twice');
+      }
       await ana.getByRole('button', { name: right, exact: true }).click();
     }
     await expect(

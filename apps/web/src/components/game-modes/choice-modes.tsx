@@ -8,6 +8,7 @@ import {
   type TimeAttackView,
   type TrueFalseView,
 } from '@thp/domain';
+import { BoldText } from '../bold-text.tsx';
 import { createTranslator } from '@thp/i18n';
 import { GamePictureImage } from '../game-picture.tsx';
 import { SliderAnswerForm, TypedAnswerForm } from '../answer-inputs.tsx';
@@ -66,7 +67,9 @@ function OneAtATime(props: {
   return (
     <div className="stack game-question">
       <p className="muted small">{t('gamePlay.progress', { n: index + 1, total: props.total })}</p>
-      <h2>{props.prompt(index)}</h2>
+      <h2>
+        <BoldText text={props.prompt(index)} />
+      </h2>
       <GamePictureImage picture={props.picture(index)} />
       {control.kind === 'typed' ? (
         <TypedAnswerForm key={index} locale={props.locale} onSend={answer} />
@@ -85,7 +88,7 @@ function OneAtATime(props: {
                 answer(choice.value);
               }}
             >
-              {choice.label}
+              <BoldText text={choice.label} />
             </button>
           ))}
         </div>

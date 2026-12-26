@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import type { DragDropView, SequenceView } from '@thp/domain';
+import { BoldText } from '../bold-text.tsx';
+import { withoutBold } from '@thp/domain';
 import { createTranslator } from '@thp/i18n';
 import type { RendererProps } from './renderer.ts';
 
@@ -21,11 +23,13 @@ export function SequenceRound({ view, locale, onDone }: RendererProps<SequenceVi
       <ol className="sequence-list">
         {order.map((step, position) => (
           <li key={view.steps[step]}>
-            <span>{view.steps[step]}</span>{' '}
+            <span>
+              <BoldText text={view.steps[step] ?? ''} />
+            </span>{' '}
             <button
               type="button"
               className="button secondary small"
-              aria-label={`${t('gamePlay.moveUp')}: ${view.steps[step] ?? ''}`}
+              aria-label={`${t('gamePlay.moveUp')}: ${withoutBold(view.steps[step] ?? '')}`}
               disabled={position === 0}
               onClick={() => {
                 move(position, -1);
@@ -36,7 +40,7 @@ export function SequenceRound({ view, locale, onDone }: RendererProps<SequenceVi
             <button
               type="button"
               className="button secondary small"
-              aria-label={`${t('gamePlay.moveDown')}: ${view.steps[step] ?? ''}`}
+              aria-label={`${t('gamePlay.moveDown')}: ${withoutBold(view.steps[step] ?? '')}`}
               disabled={position === order.length - 1}
               onClick={() => {
                 move(position, 1);

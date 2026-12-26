@@ -1,7 +1,13 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import { spokenQuestion, spokenQuestionParts, type StudentQuestion } from '@thp/domain';
+import {
+  spokenQuestion,
+  spokenQuestionParts,
+  type StudentQuestion,
+  withoutBold,
+} from '@thp/domain';
+import { BoldText } from './bold-text.tsx';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
   submitAnswersAction,
@@ -51,7 +57,7 @@ function Answer({
           ]
         : question.options.map((option, index) => [String(index), option]);
     return (
-      <div className="choices" role="radiogroup" aria-label={question.prompt}>
+      <div className="choices" role="radiogroup" aria-label={withoutBold(question.prompt)}>
         {choices.map(([value, label], index) => (
           <label key={value} className="checkbox" data-read-part={`choice-${String(index)}`}>
             <input
@@ -60,7 +66,7 @@ function Answer({
               value={value}
               defaultChecked={sent.text(name) === value}
             />{' '}
-            {label}
+            <BoldText text={label ?? ''} />
           </label>
         ))}
       </div>
@@ -97,14 +103,14 @@ function Answer({
       id={answerId(question)}
       name={name}
       rows={question.type === 'essay' ? 8 : 3}
-      aria-label={question.prompt}
+      aria-label={withoutBold(question.prompt)}
       defaultValue={sent.text(name)}
     />
   ) : (
     <input
       id={answerId(question)}
       name={name}
-      aria-label={question.prompt}
+      aria-label={withoutBold(question.prompt)}
       autoComplete="off"
       defaultValue={sent.text(name)}
     />
@@ -166,11 +172,13 @@ export function StudentAnswerForm(props: {
           >
             {question.instructions === null ? null : (
               <p className="hint" data-read-part="instructions">
-                {question.instructions}
+                <BoldText text={question.instructions} />
               </p>
             )}
             <p>
-              <strong data-read-part="prompt">{question.prompt}</strong>{' '}
+              <strong data-read-part="prompt">
+                <BoldText text={question.prompt} />
+              </strong>{' '}
               <span className="muted small">
                 {t('student.questionPoints', { points: question.points })}
               </span>

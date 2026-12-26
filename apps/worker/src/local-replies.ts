@@ -720,7 +720,7 @@ function outreachReply(request: LlmRequest): string {
 }
 
 /** The stand-in's tip on each game line: short, so the line stays within the limit. */
-const gameTip = ' (read it twice)';
+const gameTip = ' (read it **twice**)';
 
 /**
  * An adapted game (a stand-in for local runs): each line with a short reading tip (unless it would

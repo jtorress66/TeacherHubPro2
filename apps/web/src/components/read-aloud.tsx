@@ -1,6 +1,7 @@
 'use client';
 
 import { useContext, useEffect, useRef, useState } from 'react';
+import { withoutBold } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { ReadingRate } from './reading-tools.tsx';
 
@@ -68,7 +69,7 @@ export function ReadAloud(props: {
         }
         const parts = props.parts ?? [{ key: '', text: props.text }];
         parts.forEach((part, index) => {
-          const utterance = new SpeechSynthesisUtterance(part.text);
+          const utterance = new SpeechSynthesisUtterance(withoutBold(part.text));
           utterance.lang = props.language;
           utterance.rate = rate;
           utterance.onstart = () => {

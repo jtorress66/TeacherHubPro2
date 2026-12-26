@@ -1,6 +1,7 @@
 'use client';
 
 import type { LiveView } from '@thp/application';
+import { BoldText } from '../bold-text.tsx';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { JoinPanel } from './join-panel.tsx';
 import { AnswerOptions } from './answer-options.tsx';
@@ -151,7 +152,9 @@ export function HostScreen(props: {
           <p className="muted">
             {t('live.questionOf', { n: view.current + 1, total: view.questionCount })}
           </p>
-          <h2 className="live-question">{view.question.prompt}</h2>
+          <h2 className="live-question">
+            <BoldText text={view.question.prompt} />
+          </h2>
           <LivePicture picture={view.question.picture} ticket={props.ticket} />
           {view.status === 'question' ? (
             <p role="timer" className="chip">

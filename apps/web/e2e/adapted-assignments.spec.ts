@@ -116,6 +116,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await ana.goto(anaLink);
     await ana.getByRole('link', { name: title }).click();
     await expect(ana.getByText(/Take your time/u)).toBeVisible();
+    await expect(ana.getByText('planet', { exact: true })).toBeVisible();
+    await expect(ana.locator('.question-list')).not.toContainText('**');
     await expect(ana.getByText(t('skills.versionsMarker'))).toHaveCount(0);
     await ana.getByRole('radio', { name: 'Mercury' }).check();
     await ana.context().close();

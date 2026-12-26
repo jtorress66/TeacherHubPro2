@@ -1,6 +1,8 @@
 'use client';
 
 import type { LiveQuestion } from '@thp/domain';
+import { BoldText } from '../bold-text.tsx';
+import { withoutBold } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 
 /** One color and shape per option, so answers are easy to tell apart from across the room. */
@@ -42,7 +44,7 @@ export function AnswerOptions(props: {
               {shapes[option] ?? '●'}
             </span>
             <span className="answer-text" data-read-part={option}>
-              {label}
+              <BoldText text={label} />
             </span>
             {props.counts ? (
               <span className="answer-count">{props.counts[option] ?? 0}</span>
@@ -54,7 +56,7 @@ export function AnswerOptions(props: {
             key={option}
             type="button"
             className={`answer answer-${String(option)}${marked}`}
-            aria-label={t('play.chooseAnswer', { n: option + 1, option: label })}
+            aria-label={t('play.chooseAnswer', { n: option + 1, option: withoutBold(label) })}
             onClick={() => {
               props.onChoose?.(option);
             }}

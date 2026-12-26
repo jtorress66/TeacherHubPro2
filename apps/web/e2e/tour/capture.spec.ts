@@ -768,6 +768,11 @@ async function learning(tour: Tour) {
   await form.getByRole('button', { name: t('learning.draft') }).click();
   const drafts = page.getByRole('list', { name: t('learning.toReview') });
   await drafts.getByRole('link').first().click(worker);
+  // The draft opens on its own page, at the top: wait for it, or the list is caught mid-scroll.
+  await expect(page.getByRole('form', { name: t('learning.edit') })).toBeVisible();
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
   await take(tour, 'learningPath');
   await page.getByRole('button', { name: t('learning.assign') }).click();
   await expect(page.getByText(t('learning.status_assigned'), { exact: true })).toBeVisible();

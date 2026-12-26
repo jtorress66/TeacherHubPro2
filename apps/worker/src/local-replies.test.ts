@@ -282,7 +282,7 @@ describe('the local stand-in replies', () => {
     );
     expect(quiz.items[0]).toEqual({
       index: 0,
-      text: 'Which planet is closest to the Sun? (read it twice)',
+      text: 'Which planet is closest to the Sun? (read it **twice**)',
       options: ['Mercury', 'Venus'],
     });
     // A line already near the limit is kept as it is.
@@ -290,7 +290,7 @@ describe('the local stand-in replies', () => {
     const sentences = unwrap(
       await adapt('sentences', [{ text: 'The Sun is a ___.', options: [] }]),
     );
-    expect(sentences.items[0]?.text).toBe('The Sun is a ___. (read it twice)');
+    expect(sentences.items[0]?.text).toBe('The Sun is a ___. (read it **twice**)');
   });
 
   it('adapts an assignment’s wording, keeping every question and choice in place', async () => {
