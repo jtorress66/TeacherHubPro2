@@ -2429,6 +2429,8 @@ export const ptAppA = {
     smBody: 'Acesse recursos para ajudar a planejar suas aulas',
     smButton: 'Ir para SM Aprendizaje',
     expectations: 'Expectativas',
+    expectationsHint:
+      'O texto de cada código escolhido é adicionado aqui, sem o código. Você pode alterá-lo.',
     addWeek2: 'Este plano tem uma segunda semana',
     day_Mon: 'Segunda-feira',
     day_Tue: 'Terça-feira',

@@ -168,7 +168,7 @@ export const demoFr: DemoMessages = {
       },
       planner: {
         title: 'Planifiez votre semaine avec les normes',
-        text: 'Rédigez votre plan hebdomadaire jour par jour et choisissez les normes dans les listes officielles du Common Core et de Porto Rico. L’application n’invente jamais de code de norme.',
+        text: 'Rédigez votre plan hebdomadaire jour par jour et choisissez les normes dans les listes officielles du Common Core et de Porto Rico. Le texte de chaque code remplit vos attentes. L’application n’invente jamais de code de norme.',
         alt: 'Le planificateur hebdomadaire avec le sélecteur des normes de Porto Rico ouvert.',
       },
       schoolStandards: {

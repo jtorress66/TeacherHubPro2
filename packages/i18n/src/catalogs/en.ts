@@ -2450,6 +2450,8 @@ export const en = {
     smBody: 'Access resources to help plan your lessons',
     smButton: 'Go to SM Aprendizaje',
     expectations: 'Expectations',
+    expectationsHint:
+      'What each code you choose says is added here, without the code. You can change it.',
     addWeek2: 'This plan has a second week',
     day_Mon: 'Monday',
     day_Tue: 'Tuesday',

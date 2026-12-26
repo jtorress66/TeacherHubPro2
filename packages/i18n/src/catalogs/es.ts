@@ -2479,6 +2479,8 @@ export const es: Messages = {
     smBody: 'Accede a recursos para planificar tus lecciones',
     smButton: 'Ir a SM Aprendizaje',
     expectations: 'Expectativas',
+    expectationsHint:
+      'Aquí se añade lo que dice cada código que eliges, sin el código. Puedes cambiarlo.',
     addWeek2: 'Este plan tiene una segunda semana',
     day_Mon: 'Lunes',
     day_Tue: 'Martes',

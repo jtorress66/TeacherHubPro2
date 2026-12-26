@@ -167,7 +167,7 @@ export const demoDe: DemoMessages = {
       },
       planner: {
         title: 'Die Woche mit Standards planen',
-        text: 'Schreiben Sie Ihren Wochenplan Tag für Tag und wählen Sie Standards aus den offiziellen Listen von Common Core und Puerto Rico. Die App erfindet nie einen Standardcode.',
+        text: 'Schreiben Sie Ihren Wochenplan Tag für Tag und wählen Sie Standards aus den offiziellen Listen von Common Core und Puerto Rico. Der Text jedes Codes füllt Ihre Erwartungen aus. Die App erfindet nie einen Standardcode.',
         alt: 'Der Wochenplaner mit geöffneter Auswahl der Standards von Puerto Rico.',
       },
       schoolStandards: {

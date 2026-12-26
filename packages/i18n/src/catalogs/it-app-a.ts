@@ -2444,6 +2444,8 @@ export const itAppA = {
     smBody: 'Acceda a risorse utili per pianificare le Sue lezioni',
     smButton: 'Vai a SM Aprendizaje',
     expectations: 'Aspettative',
+    expectationsHint:
+      'Qui si aggiunge il testo di ogni codice scelto, senza il codice. Può modificarlo.',
     addWeek2: 'Questo piano ha una seconda settimana',
     day_Mon: 'Lunedì',
     day_Tue: 'Martedì',

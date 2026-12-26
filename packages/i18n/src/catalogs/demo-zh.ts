@@ -154,7 +154,7 @@ export const demoZh: DemoMessages = {
       },
       planner: {
         title: '按标准规划一周',
-        text: '逐日撰写每周计划，并从 Common Core 和波多黎各的官方标准列表中选择标准。应用绝不会编造标准代码。',
+        text: '逐日撰写每周计划，并从 Common Core 和波多黎各的官方标准列表中选择标准。每个代码的内容会自动填入“预期”。应用绝不会编造标准代码。',
         alt: '每周教案规划器，已打开波多黎各标准选择器。',
       },
       schoolStandards: {

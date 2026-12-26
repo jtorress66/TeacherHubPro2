@@ -18,6 +18,8 @@ export function MoreOptions(props: {
   readonly contains: readonly string[];
   readonly title?: string;
   readonly startOpen?: boolean;
+  /** Opens it when it turns true: something inside was just filled in for the teacher. */
+  readonly filled?: boolean;
   readonly errors?: Readonly<Record<string, string | undefined>> | undefined;
   /** The fields inside whose mistakes open it. */
   readonly fields?: readonly string[];
@@ -31,6 +33,10 @@ export function MoreOptions(props: {
   useEffect(() => {
     if (mistaken && details.current !== null) details.current.open = true;
   }, [mistaken, errors]);
+  const { filled } = props;
+  useEffect(() => {
+    if (filled === true && details.current !== null) details.current.open = true;
+  }, [filled]);
   return (
     <details ref={details} className="more-options" open={startOpen}>
       <summary>

@@ -2,7 +2,7 @@ import { compareDates, parseLocalDate, type LocalDate } from '../shared/local-da
 import { ok, type Result } from '../shared/result.ts';
 import { invalid, optionalText, type ValidationError } from '../shared/validation.ts';
 import { findStandard } from '../standards/common-core.ts';
-import { isMonday, longText, shiftDate, subsetOf } from './plan-fields.ts';
+import { isMonday, longText, maxExpectationsLength, shiftDate, subsetOf } from './plan-fields.ts';
 import { domainStandardsOf, type DomainStandards } from './plan-standards.ts';
 
 export const planWeekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] as const;
@@ -195,7 +195,11 @@ function week(field: string, input: PlanWeekInput): Checked<PlanWeek> {
   if (!codes.ok) return codes;
   const typed = domainStandardsOf(`${field}.domainStandards`, input.domainStandards);
   if (!typed.ok) return typed;
-  const expectations = longText(`${field}.expectations`, input.expectations);
+  const expectations = optionalText(
+    `${field}.expectations`,
+    input.expectations,
+    maxExpectationsLength,
+  );
   if (!expectations.ok) return expectations;
   const dayInputs = input.days ?? planWeekdays.map(() => ({}));
   if (dayInputs.length !== planWeekdays.length) return invalid(`${field}.days`, 'out_of_range');

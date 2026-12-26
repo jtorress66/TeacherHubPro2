@@ -166,7 +166,7 @@ export const demoIt: DemoMessages = {
       },
       planner: {
         title: 'Pianifichi la settimana con gli standard',
-        text: 'Scriva il piano settimanale giorno per giorno e scelga gli standard dagli elenchi ufficiali del Common Core e di Porto Rico. L’app non inventa mai un codice di standard.',
+        text: 'Scriva il piano settimanale giorno per giorno e scelga gli standard dagli elenchi ufficiali del Common Core e di Porto Rico. Il testo di ogni codice compila le Sue aspettative. L’app non inventa mai un codice di standard.',
         alt: 'Il pianificatore settimanale con il selettore degli standard di Porto Rico aperto.',
       },
       schoolStandards: {

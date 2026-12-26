@@ -120,6 +120,14 @@ describe('weekly lesson plans', () => {
     });
   });
 
+  it('has room for what every chosen code says in the expectations', () => {
+    const expectations = 'x'.repeat(20_000);
+    const plan = valueOf(
+      createLessonPlan(weekly({ weeks: [{ weekStart: '2026-09-07', expectations }] })),
+    );
+    expect(plan.body).toMatchObject({ weeks: [{ expectations }] });
+  });
+
   it('may hold a second week, which must start later', () => {
     const plan = valueOf(
       createLessonPlan(
@@ -176,7 +184,7 @@ describe('weekly lesson plans', () => {
       'too_long',
     ],
     [
-      weekly({ weeks: [{ weekStart: '2026-09-07', expectations: 'x'.repeat(5001) }] }),
+      weekly({ weeks: [{ weekStart: '2026-09-07', expectations: 'x'.repeat(20_001) }] }),
       'weeks.0.expectations',
       'too_long',
     ],

@@ -2451,6 +2451,8 @@ export const frAppA = {
     smBody: 'Accédez à des ressources pour vous aider à planifier vos cours',
     smButton: 'Aller sur SM Aprendizaje',
     expectations: 'Attentes',
+    expectationsHint:
+      'Le texte de chaque code choisi s’ajoute ici, sans le code. Vous pouvez le modifier.',
     addWeek2: 'Ce plan a une deuxième semaine',
     day_Mon: 'Lundi',
     day_Tue: 'Mardi',
