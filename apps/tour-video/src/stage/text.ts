@@ -10,7 +10,9 @@ export interface Headline {
 const wordStarts = (text: string, locale: Locale): number[] =>
   [...new Intl.Segmenter(locale, { granularity: 'word' }).segment(text)]
     .filter((part) => part.isWordLike === true)
-    .map((part) => part.index);
+    .map((part) => part.index)
+    // The second half of "KI-Assistenten" is no word of its own.
+    .filter((index) => !/[\p{L}\p{N}]\p{Pd}$/u.test(text.slice(0, index)));
 
 /**
  * Splits a headline for its accent: the last two words (the last one of three; a headline of one

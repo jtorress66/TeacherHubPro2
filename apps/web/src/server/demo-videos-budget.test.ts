@@ -48,7 +48,7 @@ describe('the demo video run', () => {
 
   it('records one language per machine, and none stops the others', () => {
     expect(workflow).toMatch(/TOUR_LOCALES: \$\{\{ matrix\.locale \}\}/u);
-    expect(workflow.match(/fail-fast: false/gu)).toHaveLength(3);
+    expect(workflow.match(/fail-fast: false/gu)).toHaveLength(4);
   });
 
   it('saves what was paid for before any filming, even when a step fails', () => {
@@ -56,6 +56,14 @@ describe('the demo video run', () => {
     expect(saved).toBeGreaterThan(place('name: Say every line'));
     expect(saved).toBeLessThan(place('name: Film ('));
     expect(workflow.slice(saved, saved + 200)).toMatch(/if: always\(\)/u);
+  });
+
+  it('says only changed lines from an earlier run, without paying to record the app again', () => {
+    const again = workflow.slice(place('name: Say the changed lines'), place('name: Film ('));
+    expect(again).toContain('run-id: ${{ inputs.material_run }}');
+    expect(again).toContain('pnpm --filter @thp/tour-video speak');
+    expect(again).not.toMatch(/ANTHROPIC_API_KEY|tour:capture/u);
+    expect(again).toContain('name: tour-material-${{ matrix.locale }}');
   });
 
   it('gives the filming machines no key, so filming again can never cost money', () => {

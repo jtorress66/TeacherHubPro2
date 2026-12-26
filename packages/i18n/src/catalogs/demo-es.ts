@@ -154,7 +154,7 @@ export const demoEs: DemoMessages = {
           'Categorías ponderadas, semestres y boletas, a partir de las notas que usted confirmó.',
       },
       students: {
-        title: 'Conoce a cada estudiante',
+        title: 'Conozca a cada estudiante',
         intro:
           'Vea las destrezas de cada estudiante, agrupe la clase según lo que necesita y planifique apoyos que usted aprueba.',
       },
@@ -375,7 +375,7 @@ export const demoEs: DemoMessages = {
       },
       questionTypes: {
         title: 'Preguntas para escribir, deslizador y encuesta',
-        text: 'Además de selección múltiple, los estudiantes pueden escribir la respuesta (no importan los acentos ni las mayúsculas), elegir un número en un deslizador con puntos por acercarse, o votar en una encuesta que no da puntos. Después de un juego en vivo ves lo que escribieron, sin nombres.',
+        text: 'Además de selección múltiple, los estudiantes pueden escribir la respuesta (no importan los acentos ni las mayúsculas), elegir un número en un deslizador con puntos por acercarse, o votar en una encuesta que no da puntos. Después de un juego en vivo usted ve lo que escribieron, sin nombres.',
         alt: 'Una tarjeta de pregunta cambiada a deslizador, con su rango, número correcto y margen.',
       },
       gameReview: {
@@ -454,38 +454,38 @@ export const demoEs: DemoMessages = {
         alt: 'La página de un estudiante con notas, asistencia y un resumen de la IA.',
       },
       announcements: {
-        title: 'Publica noticias para las familias',
-        text: 'Publica un anuncio para toda la escuela o para una clase. Las familias lo leen en su portal, y también puedes enviar un solo correo a cada familia, en su idioma.',
+        title: 'Publique noticias para las familias',
+        text: 'Publique un anuncio para toda la escuela o para una clase. Las familias lo leen en su portal, y también puede enviar un solo correo a cada familia, en su idioma.',
         alt: 'La página de anuncios con una excursión publicada para toda la escuela.',
       },
       schoolCalendar: {
         title: 'Un calendario escolar que las familias pueden seguir',
-        text: 'Añade los días sin clases y las actividades de la escuela. Las familias ven los próximos 90 días en su portal y pueden añadir el calendario a su teléfono.',
+        text: 'Añada los días sin clases y las actividades de la escuela. Las familias ven los próximos 90 días en su portal y pueden añadir el calendario a su teléfono.',
         alt: 'El calendario escolar con un día sin clases y una actividad para las familias.',
       },
       lunchMenu: {
         title: 'El menú de almuerzo de la semana',
-        text: 'Escribe el almuerzo de cada día con sus notas sobre alergias, copia la semana pasada para ahorrar tiempo o sube el menú del mes en PDF. Las familias ven esta semana y la próxima en su portal.',
+        text: 'Escriba el almuerzo de cada día con sus notas sobre alergias, copie la semana pasada para ahorrar tiempo o suba el menú del mes en PDF. Las familias ven esta semana y la próxima en su portal.',
         alt: 'La página del menú de almuerzo con una semana de almuerzos y notas sobre alergias.',
       },
       familyForms: {
         title: 'Formularios que las familias devuelven',
-        text: 'Publica el manual, los formularios y los permisos. Las familias los descargan y devuelven copias firmadas desde su teléfono; tú apruebas cada una o pides cambios, y cada apertura queda registrada.',
+        text: 'Publique el manual, los formularios y los permisos. Las familias los descargan y devuelven copias firmadas desde su teléfono; usted aprueba cada una o pide cambios, y cada apertura queda registrada.',
         alt: 'La lista de devoluciones con el estado de cada estudiante para un permiso.',
       },
       familyConsent: {
         title: 'Consentimiento familiar con firma escrita',
-        text: 'Pide a las familias un sí o un no: una excursión, fotos, o el uso de la información de los estudiantes y de herramientas de IA. Las familias firman en su portal escribiendo su nombre; tú ves quién respondió, recuerdas a quienes faltan y descargas el registro. Tu escuela también puede exigir el consentimiento antes de que se abran los enlaces de los estudiantes, o antes de que la IA trabaje con sus tareas.',
+        text: 'Pida a las familias un sí o un no: una excursión, fotos, o el uso de la información de los estudiantes y de herramientas de IA. Las familias firman en su portal escribiendo su nombre; usted ve quién respondió, envía un recordatorio a quienes faltan y descarga el registro. Su escuela también puede exigir el consentimiento antes de que se abran los enlaces de los estudiantes, o antes de que la IA trabaje con sus tareas.',
         alt: 'Las respuestas a una solicitud de uso de fotos, con la respuesta y la firma de cada familia.',
       },
       progressReports: {
         title: 'Informes de progreso que las familias firman',
-        text: 'Envía a cada familia una copia del boletín de su hijo con un clic: las notas confirmadas por ti, la asistencia y tu comentario, tal como estaban ese día. Las familias lo leen en su portal y firman que lo leyeron; tú ves quién firmó, recuerdas a los demás con un enlace nuevo y descargas el registro.',
+        text: 'Envíe a cada familia una copia del boletín de su hijo con un clic: las notas que usted confirmó, la asistencia y su comentario, tal como estaban ese día. Las familias lo leen en su portal y firman que lo leyeron; usted ve quién firmó, envía un recordatorio a los demás con un enlace nuevo y descarga el registro.',
         alt: 'Un envío de informes de progreso, con la familia de cada estudiante marcada como firmada o en espera.',
       },
       pickupList: {
         title: 'Contactos y lista de recogida',
-        text: 'Guarda los padres y los contactos de emergencia de cada estudiante, e imprime quién puede recogerlo. Las familias revisan los suyos en el portal, con los números parcialmente ocultos.',
+        text: 'Guarde los padres y los contactos de emergencia de cada estudiante, e imprima quién puede recogerlo. Las familias revisan los suyos en el portal, con los números parcialmente ocultos.',
         alt: 'Una lista de recogida para imprimir con quién puede recoger a cada estudiante y a quién llamar en una emergencia.',
       },
       familyMessages: {
@@ -525,7 +525,7 @@ export const demoEs: DemoMessages = {
       },
       admissions: {
         title: 'Solicitudes en línea',
-        text: 'Comparte un enlace y las familias solicitan en línea en su idioma: padres, dirección y cada hijo. Revisas cada solicitud, guardas notas que la familia nunca ve, y la aceptas o no.',
+        text: 'Comparta un enlace y las familias solicitan en línea en su idioma: padres, dirección y cada hijo. Usted revisa cada solicitud, guarda notas que la familia nunca ve, y la acepta o no.',
         alt: 'Una solicitud con el estudiante, los padres y el estado y las notas de la escuela.',
       },
       schoolUsers: {

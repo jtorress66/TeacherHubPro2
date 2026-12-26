@@ -152,7 +152,7 @@ export const demoIt: DemoMessages = {
         intro: 'Categorie ponderate, semestri e pagelle, a partire dai voti che ha confermato.',
       },
       students: {
-        title: 'Conosci ogni studente',
+        title: 'Conosca ogni studente',
         intro:
           'Veda le abilità di ogni studente, raggruppi la classe in base a ciò di cui ha bisogno e pianifichi un supporto che approva Lei.',
       },
@@ -211,7 +211,7 @@ export const demoIt: DemoMessages = {
         alt: 'La pagina della classe di esempio con sei studenti inventati.',
       },
       trySample: {
-        title: 'Prova senza registrarti',
+        title: 'Provi senza registrarsi',
         text: 'Chi visita il sito può aprire una scuola di esempio con un clic, senza account. Una barra mostra il tempo e i tentativi di IA rimasti; e-mail, pagamenti e collegamenti restano disattivati, e viene cancellata dopo 24 ore.',
         alt: 'La dashboard di una scuola di esempio, con la barra del tempo e dei tentativi di IA rimasti.',
       },
@@ -451,23 +451,23 @@ export const demoIt: DemoMessages = {
         alt: 'La pagina di uno studente con voti, presenze e un riepilogo dell’IA.',
       },
       announcements: {
-        title: 'Pubblica notizie per le famiglie',
-        text: 'Pubblica un avviso per tutta la scuola o per una classe. Le famiglie lo leggono nel loro portale, e puoi anche inviare una sola e-mail a ogni famiglia, nella sua lingua.',
+        title: 'Pubblichi notizie per le famiglie',
+        text: 'Pubblichi un avviso per tutta la scuola o per una classe. Le famiglie lo leggono nel loro portale, e può anche inviare una sola e-mail a ogni famiglia, nella sua lingua.',
         alt: 'La pagina degli avvisi con una gita pubblicata per tutta la scuola.',
       },
       schoolCalendar: {
         title: 'Un calendario scolastico che le famiglie possono seguire',
-        text: 'Aggiungi i giorni senza scuola e gli eventi della scuola. Le famiglie vedono i prossimi 90 giorni nel portale e possono aggiungere il calendario al telefono.',
+        text: 'Aggiunga i giorni senza scuola e gli eventi della scuola. Le famiglie vedono i prossimi 90 giorni nel portale e possono aggiungere il calendario al telefono.',
         alt: 'Il calendario scolastico con un giorno senza scuola e una serata per le famiglie.',
       },
       lunchMenu: {
         title: 'Il menù della mensa della settimana',
-        text: 'Scrivi il pranzo di ogni giorno con le note sulle allergie, copia la settimana scorsa per risparmiare tempo o carica il menù del mese in PDF. Le famiglie vedono questa settimana e la prossima nel portale.',
+        text: 'Scriva il pranzo di ogni giorno con le note sulle allergie, copi la settimana scorsa per risparmiare tempo o carichi il menù del mese in PDF. Le famiglie vedono questa settimana e la prossima nel portale.',
         alt: 'La pagina del menù della mensa con una settimana di pranzi e note sulle allergie.',
       },
       familyForms: {
         title: 'I moduli che le famiglie restituiscono',
-        text: 'Pubblica il regolamento, i moduli e le autorizzazioni. Le famiglie li scaricano e rimandano copie firmate dal telefono; tu approvi ognuna o chiedi modifiche, e ogni apertura viene registrata.',
+        text: 'Pubblichi il regolamento, i moduli e le autorizzazioni. Le famiglie li scaricano e rimandano copie firmate dal telefono; Lei approva ognuna o chiede modifiche, e ogni apertura viene registrata.',
         alt: 'L’elenco delle restituzioni con lo stato di ogni studente per un’autorizzazione.',
       },
       familyConsent: {
@@ -482,7 +482,7 @@ export const demoIt: DemoMessages = {
       },
       pickupList: {
         title: 'Contatti ed elenco per l’uscita',
-        text: 'Registra i genitori e i contatti di emergenza di ogni studente e stampa chi può ritirarlo. Le famiglie controllano i propri nel portale, con i numeri in parte nascosti.',
+        text: 'Registri i genitori e i contatti di emergenza di ogni studente e stampi chi può ritirarlo. Le famiglie controllano i propri nel portale, con i numeri in parte nascosti.',
         alt: 'Un elenco per l’uscita da stampare: chi può ritirare ogni studente e chi chiamare in caso di emergenza.',
       },
       familyMessages: {
@@ -517,12 +517,12 @@ export const demoIt: DemoMessages = {
       },
       applyForm: {
         title: 'La domanda di iscrizione online',
-        text: 'Le famiglie fanno domanda da un link sul vostro sito. Il modulo si apre con il logo e il nome della scuola, le ringrazia nella loro lingua e funziona su qualsiasi telefono.',
+        text: 'Le famiglie fanno domanda da un link sul Suo sito. Il modulo si apre con il logo e il nome della scuola, le ringrazia nella loro lingua e funziona su qualsiasi telefono.',
         alt: 'La domanda di iscrizione online su un telefono, con il logo e il nome della scuola in alto.',
       },
       admissions: {
         title: 'Iscrizioni online',
-        text: 'Condividi un link e le famiglie fanno domanda online nella loro lingua: genitori, indirizzo e ogni figlio. Esamini ogni domanda, prendi note che la famiglia non vede mai, e la accetti o no.',
+        text: 'Condivida un link e le famiglie fanno domanda online nella loro lingua: genitori, indirizzo e ogni figlio. Esamini ogni domanda, prendi note che la famiglia non vede mai, e la accetti o no.',
         alt: 'Una domanda con lo studente, i genitori e lo stato e le note della scuola.',
       },
       schoolUsers: {
@@ -561,7 +561,7 @@ export const demoIt: DemoMessages = {
         alt: 'Una bozza di piano di supporto dell’IA con un obiettivo e attività a tempo.',
       },
       followUp: {
-        title: 'Verifica che abbia funzionato',
+        title: 'Verifichi che abbia funzionato',
         text: 'Una verifica di controllo mostra il punteggio di ogni studente prima e dopo il piano. Lei registra l’esito e il Centro di controllo conta il tempo risparmiato.',
         alt: 'Il controllo di un piano di supporto con i punteggi prima e dopo.',
       },
