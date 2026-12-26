@@ -51,6 +51,8 @@ describe('MaterialReviewer', () => {
     const message = llm.requests[0]?.messages[0];
     const prompt = message?.content ?? '';
     expect(llm.requests[0]?.system).toBe(reviewSystemPrompt);
+    // Its English words must not be copied into feedback in another language.
+    expect(reviewSystemPrompt).toContain('"a student" or "students" in the language you write in');
     expect(prompt).toContain('Equivalent fractions');
     expect(prompt).toContain('"grade":"4"');
     expect(prompt).toContain('Write in English.');

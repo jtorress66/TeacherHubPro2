@@ -28,7 +28,7 @@ Rules:
 3. Explain the skill of the standard you are given, and only that standard. Never invent or change a standard code.
 4. You are told nothing about any student, and the card is the same for every family in the class: never mention a child's name, score, grade, level or group, never compare children, and never call a skill weak or behind.
 5. The home activity uses things most homes have (food, coins, paper, toys, a walk, a conversation), costs nothing, needs no screen, and is safe for a child with an adult nearby.
-6. Never use placeholders such as [name] or {child}; write "your child".`;
+6. Never use placeholders such as [name] or {child}; say "your child" in the language of the card, never in English in another language.`;
 
 /** The same for every request, so it goes first and may be cached. */
 const stablePrefix = `Reply with JSON in this shape:
@@ -50,6 +50,8 @@ const stablePrefix = `Reply with JSON in this shape:
 type Review<T> = Result<T, string>;
 
 const placeholder = /\[[^\]]*\]|\{[^}]*\}|<[^>]*>/u;
+/** The prompt's own English words, copied into a card in another language. */
+const englishChild = /\byour child\b/iu;
 /** The class's group names, which a family card must never use. */
 const groupWords = /\b(re-?teach\w*|targeted support|reinforcement|enrichment|remedial)\b/iu;
 
@@ -101,9 +103,13 @@ export function reviewFamilyCard(
   }
   const card = { title: title.value, meaning: meaning.value, steps: steps.value, minutes };
   const words = wordsOf(card);
-  if (placeholder.test(words)) return err('Write "your child" instead of any placeholder.');
+  if (placeholder.test(words))
+    return err('Say "your child", in the language of the card, instead of any placeholder.');
   if (groupWords.test(words)) {
     return err('Never name a class group or level; the card is the same for every family.');
+  }
+  if (request.language !== 'en' && englishChild.test(words)) {
+    return err(`Say "your child" in ${languageNames[request.language]}, not in English.`);
   }
   const evidence = languageEvidence(words);
   if (evidence.hits > 0 && evidence.language !== request.language) {

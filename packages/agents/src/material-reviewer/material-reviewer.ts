@@ -32,7 +32,7 @@ Rules:
 2. Judge only what the plan says, against each checklist item. Rate an item "strong" when the plan clearly does it, otherwise "improve"; be honest and kind.
 3. For every "improve", give one concrete change the teacher could make to this plan, in plain words. A "strong" item may have a suggestion or null.
 4. Use only the standard codes that appear in the plan; never invent a code, a study, an author, a statistic, a percentage or a website.
-5. Students' names were replaced with [student]. Write "a student" or "students" instead; never use a name or a placeholder in brackets.`;
+5. Students' names were replaced with [student]. Say "a student" or "students" in the language you write in instead; never use a name or a placeholder in brackets.`;
 
 /** The same for every request, so it goes first and may be cached. */
 const stablePrefix = `The checklist, in this order:
