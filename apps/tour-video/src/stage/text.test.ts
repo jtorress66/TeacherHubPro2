@@ -13,16 +13,23 @@ describe('a headline on the stage', () => {
     });
   });
 
-  it('accents a short headline whole, and Chinese by its last word', () => {
+  it('accents a short headline whole', () => {
     expect(accentParts('Homework games', 'en')).toEqual({ lead: '', accent: 'Homework games' });
     expect(accentParts('Build rubrics fast', 'en')).toEqual({
       lead: 'Build rubrics',
       accent: 'fast',
     });
-    const zh = accentParts('几秒钟完成考勤', 'zh');
-    expect(zh.lead + zh.accent).toBe('几秒钟完成考勤');
-    expect(zh.accent.length).toBeGreaterThan(0);
-    expect(zh.lead.length).toBeGreaterThan(0);
+  });
+
+  it('never cuts a Chinese phrase: it accents what follows the comma, or all of it', () => {
+    expect(accentParts('一句话，整整一周', 'zh')).toEqual({ lead: '一句话，', accent: '整整一周' });
+    expect(accentParts('几秒钟完成考勤', 'zh')).toEqual({ lead: '', accent: '几秒钟完成考勤' });
+    expect(headlineHtml({ lead: '一句话，', accent: '整整一周' }, 0)).not.toContain('</span> ');
+  });
+
+  it('keeps French marks with the word before them', () => {
+    const html = headlineHtml({ lead: 'Prêt', accent: 'pour vendredi ?' }, 0);
+    expect(html).toContain('vendredi\u00a0?</span>');
   });
 
   it('brings its words in one after another, the accent last, and escapes them', () => {

@@ -96,6 +96,10 @@ export interface Thumb {
   readonly device: Device;
 }
 
+/** A long question takes smaller letters, so it stays on two lines between the rings. */
+const sizeOf = ({ lead, accent }: Headline): string =>
+  lead.length + accent.length > 44 ? 'big long' : 'big';
+
 /** A chapter's opening question, with the chapter's own screens circling behind it. */
 export function ringScene(input: {
   readonly kicker: string;
@@ -113,7 +117,7 @@ export function ringScene(input: {
       const thumb = cycle(input.thumbs, place);
       return `<div class="ring-card ${thumb.device}" style="transform:translate(-50%,-50%) rotateY(${String((360 / around) * index)}deg) translateZ(820px)">${picture(thumb.image, 'shot')}</div>`;
     }).join('');
-  return `<div class="ringed"><div class="rig"><div class="ring-arrive"><div class="ring upper">${ring(0)}</div><div class="ring lower">${ring(1)}</div></div></div><div class="veil"></div><div class="centre"><p class="kicker"><img src="logo.png" alt="" decoding="sync"><span>${escape(input.kicker)}</span></p><h1 class="big">${headlineHtml(input.question, 0.35)}</h1><p class="under" style="animation-delay:${secs(Math.min(2.4, input.seconds * 0.4))}">${escape(input.title)}</p></div><p class="foot"><span>${escape(input.footer)}</span></p></div>`;
+  return `<div class="ringed"><div class="rig"><div class="ring-arrive"><div class="ring upper">${ring(0)}</div><div class="ring lower">${ring(1)}</div></div></div><div class="veil"></div><div class="centre"><p class="kicker"><img src="logo.png" alt="" decoding="sync"><span>${escape(input.kicker)}</span></p><h1 class="${sizeOf(input.question)}">${headlineHtml(input.question, 0.35)}</h1><p class="under" style="animation-delay:${secs(Math.min(2.4, input.seconds * 0.4))}">${escape(input.title)}</p></div><p class="foot"><span>${escape(input.footer)}</span></p></div>`;
 }
 
 const wallColumns = 8;

@@ -65,6 +65,7 @@ h1,.clock{font-family:'Playfair Display','Noto Serif SC','WenQuanYi Zen Hei','Mi
 
 .centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 110px}
 .big{font-size:78px;line-height:1.08;text-wrap:balance;text-shadow:0 6px 40px rgb(2 6 23/.75);perspective:800px}
+.big.long{font-size:62px}
 .mark{width:112px;height:112px;margin-bottom:22px;filter:drop-shadow(0 0 34px rgb(255 255 255/.75));animation:mark 1.1s cubic-bezier(.2,1.5,.4,1) .15s both}
 @keyframes mark{from{opacity:0;transform:scale(.1) rotate(-50deg)}to{opacity:1;transform:none}}
 .name{margin-top:20px;font-size:34px;font-weight:800;letter-spacing:.01em;animation:soft .8s ease 1.5s both}

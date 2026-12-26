@@ -37,8 +37,8 @@ export const demoIt: DemoMessages = {
       'Tutti i nomi, le classi e i voti in queste schermate sono inventati. Le bozze IA sono state scritte dall’IA dell’app e sono mostrate così come le ha scritte.',
     video: {
       introTitle: 'TeacherHubPro in due minuti',
-      outroTitle: 'Provalo gratis per {days} giorni',
-      outroLine: 'Prova TeacherHubPro gratis per {days} giorni, senza carta, su teacherhubpro.com.',
+      outroTitle: 'Lo provi gratis per {days} giorni',
+      outroLine: 'Provi TeacherHubPro gratis per {days} giorni, senza carta, su teacherhubpro.com.',
       madeUp: 'Tutti gli studenti mostrati sono inventati.',
     },
     // What the films say and show: the overview’s story, then each chapter’s opening question.
