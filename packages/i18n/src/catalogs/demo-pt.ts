@@ -28,8 +28,7 @@ export const demoPt: DemoMessages = {
       fullscreen: 'Tela cheia',
       exitFullscreen: 'Sair da tela cheia',
       position: 'Posição do vídeo',
-      keys:
-        'Teclas: Espaço reproduz ou pausa, as setas pulam 5 segundos, M silencia, C legendas, F tela cheia.',
+      keys: 'Teclas: Espaço reproduz ou pausa, as setas pulam 5 segundos, M silencia, C legendas, F tela cheia.',
       chipLanguages: '{count} idiomas',
       chipCaptions: 'Legendas',
       chipRealScreens: 'Telas reais do app',
@@ -38,12 +37,80 @@ export const demoPt: DemoMessages = {
       'Todos os nomes, turmas e notas destas capturas são fictícios. Os rascunhos de IA foram escritos pela IA do aplicativo e aparecem exatamente como ela os escreveu.',
     video: {
       introTitle: 'TeacherHubPro em dois minutos',
-      introLine:
-        'Bem-vindo ao TeacherHubPro, o espaço de ensino com IA para professores, escolas e famílias que educam em casa. Veja em poucos minutos tudo o que ele faz.',
       outroTitle: 'Experimente grátis por {days} dias',
       outroLine:
         'Experimente o TeacherHubPro grátis por {days} dias, sem cartão, em teacherhubpro.com.',
       madeUp: 'Todos os alunos mostrados são fictícios.',
+    },
+    // What the films say and show: the overview’s story, then each chapter’s opening question.
+    story: {
+      clock: '23:47',
+      paper1: 'Planos de aula',
+      paper2: 'Testes para corrigir',
+      paper3: 'Mensagens das famílias',
+      paper4: 'Boletins',
+      paper5: 'Segunda-feira',
+      nightSay:
+        'É domingo à noite. Planos de aula para escrever. Testes para corrigir. Famílias esperando uma resposta. E a segunda-feira está quase chegando.',
+      nightShow: 'Domingo à noite',
+      dawnSay:
+        'Agora imagine abrir o seu computador e ver a sua semana já tomando forma. Este é o TeacherHubPro.',
+      dawnShow: 'E se a sua semana já estivesse tomando forma?',
+      prepSay: 'Escreva uma frase, e o Agente de preparação redige a sua semana inteira.',
+      sentence: 'Frações na reta numérica, com um teste na sexta-feira',
+      piece1: 'Plano',
+      piece2: 'Slides',
+      piece3: 'Exercícios',
+      piece4: 'Teste',
+      piece5: 'Recado para casa',
+      prepShow: 'Uma frase. A semana inteira.',
+      reviewSay: 'Você lê, você muda, e nada sai sem a sua aprovação.',
+      reviewShow: 'Nada sai sem você',
+      standardsSay:
+        'Veja o seu ano inteiro em um mapa: cada padrão planejado, ensinado, avaliado e aprendido.',
+      standardsShow: 'O ano inteiro em um mapa',
+      createSay:
+        'Folhas de exercícios, testes e rubricas, redigidos para o seu ano e o seu tema em segundos.',
+      createShow: 'Pronto em segundos',
+      lessonSay: 'Transforme uma aula em slides, e cada aluno responde no próprio aparelho.',
+      lessonShow: 'Cada aluno responde',
+      playSay:
+        'Depois, transforme a revisão em um jogo. As respostas chegam dos celulares, e a turma toda joga junta.',
+      playShow: 'A turma toda joga',
+      revealSay: 'Depois de cada pergunta, a tela grande mostra a resposta certa, e por quê.',
+      revealShow: 'A resposta certa, e por quê',
+      gradingSay:
+        'Quando os trabalhos chegam, a IA sugere uma nota e um comentário. Cada decisão é sua.',
+      gradingShow: 'A IA sugere. Você decide.',
+      skillsSay: 'Veja quem está pronto para avançar, e quem vai precisar de você amanhã.',
+      skillsShow: 'Veja quem precisa de você',
+      familiesSay: 'As famílias acompanham por um link privado, sem criar conta.',
+      familiesShow: 'As famílias sempre por perto',
+      languagesSay: 'E tudo isso fala sete idiomas.',
+      languagesShow: 'Sete idiomas',
+      leadersSay: 'Para a direção, a escola inteira em uma visão clara.',
+      leadersShow: 'A escola inteira à vista',
+      finaleSay:
+        'Recupere os seus domingos à noite. Experimente o TeacherHubPro grátis por {days} dias, sem cartão, em teacherhubpro.com.',
+    },
+    hooks: {
+      start: 'O que você consegue fazer no primeiro minuto?',
+      classes: 'Quantos minutos a chamada leva?',
+      planning: 'E se planejar ocupasse menos o seu fim de semana?',
+      assistant: 'Precisa de uma folha de exercícios para amanhã?',
+      presentations: 'E se todas as mãos se levantassem?',
+      prep: 'E se uma frase preparasse a sua semana inteira?',
+      assignments: 'Uma pilha de trabalhos para corrigir hoje à noite?',
+      gradebook: 'Os boletins são para sexta-feira?',
+      students: 'Quem mais vai precisar de você amanhã?',
+      games: 'E se praticar fosse como brincar?',
+      live: 'Quando a sua turma vibrou com frações pela última vez?',
+      learning: 'E se cada aluno tivesse o próprio caminho?',
+      families: 'As famílias sabem como foi a semana?',
+      substitutes: 'Vai faltar amanhã e nada está pronto?',
+      connections: 'Já usa Google, Microsoft ou Canva?',
+      schools: 'O que está acontecendo de verdade na sua escola?',
+      growth: 'Quem ajuda o professor a crescer?',
     },
     chapters: {
       start: {
@@ -84,7 +151,8 @@ export const demoPt: DemoMessages = {
       },
       students: {
         title: 'Conheça cada aluno',
-        intro: 'Veja as habilidades de cada aluno, agrupe a turma pelo que ela precisa e planeje apoios que você aprova.',
+        intro:
+          'Veja as habilidades de cada aluno, agrupe a turma pelo que ela precisa e planeje apoios que você aprova.',
       },
       games: {
         title: 'Jogos educativos',
@@ -120,7 +188,8 @@ export const demoPt: DemoMessages = {
       },
       growth: {
         title: 'Cresça como professor',
-        intro: 'Um coach privado e uma biblioteca compartilhada entre professores ajudam você a continuar melhorando.',
+        intro:
+          'Um coach privado e uma biblioteca compartilhada entre professores ajudam você a continuar melhorando.',
       },
     },
     steps: {

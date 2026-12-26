@@ -2,7 +2,10 @@ import { err, ok, type Result } from '@thp/domain';
 import { isLocale, locales, type Locale } from '@thp/i18n';
 
 export type VoiceConfig =
-  { readonly provider: 'local' } | { readonly provider: 'openai'; readonly apiKey: string };
+  | { readonly provider: 'local' }
+  /** Only lines an earlier paid run spoke and saved; nothing new can be said, or paid for. */
+  | { readonly provider: 'saved' }
+  | { readonly provider: 'openai'; readonly apiKey: string };
 
 export interface VideoConfig {
   readonly framesDir: string;
@@ -12,6 +15,8 @@ export interface VideoConfig {
   readonly only: readonly string[];
   readonly voice: VoiceConfig;
   readonly voiceName: string;
+  /** How many cameras film at once; each is a browser page and an encoder. */
+  readonly cameras: number;
 }
 
 const list = (value: string | undefined): string[] =>
@@ -33,10 +38,17 @@ export function parseVideoConfig(
   if (unknown.length > 0) return err(`TOUR_LOCALES has unknown languages: ${unknown.join(', ')}.`);
 
   let voice: VoiceConfig = { provider: 'local' };
-  if (env.TTS_PROVIDER?.trim().toLowerCase() === 'openai') {
+  const provider = env.TTS_PROVIDER?.trim().toLowerCase();
+  if (provider === 'saved') voice = { provider };
+  if (provider === 'openai') {
     const apiKey = env.OPENAI_API_KEY?.trim() ?? '';
     if (apiKey === '') return err('OPENAI_API_KEY is required when TTS_PROVIDER is "openai".');
     voice = { provider: 'openai', apiKey };
+  }
+
+  const cameras = Number(env.TOUR_CAMERAS ?? '3');
+  if (!Number.isInteger(cameras) || cameras < 1 || cameras > 16) {
+    return err('TOUR_CAMERAS must be a whole number from 1 to 16.');
   }
 
   const out = env.TOUR_VIDEOS_OUT?.trim() ?? '';
@@ -48,5 +60,6 @@ export function parseVideoConfig(
     only: list(env.TOUR_ONLY),
     voice,
     voiceName: name === '' ? 'marin' : name,
+    cameras,
   });
 }

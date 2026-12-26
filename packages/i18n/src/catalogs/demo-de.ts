@@ -28,8 +28,7 @@ export const demoDe: DemoMessages = {
       fullscreen: 'Vollbild',
       exitFullscreen: 'Vollbild verlassen',
       position: 'Position im Video',
-      keys:
-        'Tasten: Leertaste spielt oder pausiert, die Pfeile springen 5 Sekunden, M Ton aus, C Untertitel, F Vollbild.',
+      keys: 'Tasten: Leertaste spielt oder pausiert, die Pfeile springen 5 Sekunden, M Ton aus, C Untertitel, F Vollbild.',
       chipLanguages: '{count} Sprachen',
       chipCaptions: 'Untertitel',
       chipRealScreens: 'Echte App-Ansichten',
@@ -38,12 +37,80 @@ export const demoDe: DemoMessages = {
       'Alle Namen, Klassen und Noten auf diesen Screenshots sind erfunden. Die KI-Entwürfe hat die KI der App geschrieben, und sie werden so gezeigt, wie sie entstanden sind.',
     video: {
       introTitle: 'TeacherHubPro in zwei Minuten',
-      introLine:
-        'Willkommen bei TeacherHubPro, dem KI-Arbeitsplatz für Lehrkräfte, Schulen und Familien mit Heimunterricht. Hier ein kurzer Überblick über alles, was es kann.',
       outroTitle: '{days} Tage kostenlos testen',
       outroLine:
         'Testen Sie TeacherHubPro {days} Tage kostenlos, ohne Karte, auf teacherhubpro.com.',
       madeUp: 'Alle gezeigten Schülerinnen und Schüler sind erfunden.',
+    },
+    // What the films say and show: the overview’s story, then each chapter’s opening question.
+    story: {
+      clock: '23:47',
+      paper1: 'Unterrichtspläne',
+      paper2: 'Tests korrigieren',
+      paper3: 'Nachrichten von Familien',
+      paper4: 'Zeugnisse',
+      paper5: 'Montag',
+      nightSay:
+        'Es ist Sonntagabend. Unterricht planen. Tests korrigieren. Familien warten auf eine Antwort. Und der Montag ist fast da.',
+      nightShow: 'Sonntagabend',
+      dawnSay:
+        'Stellen Sie sich vor: Sie öffnen Ihren Laptop, und Ihre Woche nimmt schon Form an. Das ist TeacherHubPro.',
+      dawnShow: 'Was, wenn Ihre Woche schon Form annähme?',
+      prepSay: 'Schreiben Sie einen Satz, und der Prep-Agent entwirft Ihre ganze Woche.',
+      sentence: 'Brüche am Zahlenstrahl, mit einem Test am Freitag',
+      piece1: 'Plan',
+      piece2: 'Folien',
+      piece3: 'Arbeitsblätter',
+      piece4: 'Test',
+      piece5: 'Elternbrief',
+      prepShow: 'Ein Satz. Die ganze Woche.',
+      reviewSay: 'Sie lesen, Sie ändern, und nichts geht hinaus, bevor Sie es freigeben.',
+      reviewShow: 'Nichts geht ohne Sie hinaus',
+      standardsSay:
+        'Sehen Sie Ihr ganzes Jahr auf einer Karte: jeder Standard geplant, unterrichtet, geprüft und gelernt.',
+      standardsShow: 'Ihr ganzes Jahr auf einer Karte',
+      createSay:
+        'Arbeitsblätter, Tests und Bewertungsraster, in Sekunden entworfen für Ihre Klassenstufe und Ihr Thema.',
+      createShow: 'In Sekunden fertig',
+      lessonSay: 'Machen Sie aus einer Stunde Folien, und alle antworten auf dem eigenen Gerät.',
+      lessonShow: 'Alle antworten',
+      playSay:
+        'Dann wird die Wiederholung zum Spiel. Die Antworten kommen von den Handys, und die ganze Klasse spielt gemeinsam.',
+      playShow: 'Die ganze Klasse spielt',
+      revealSay: 'Nach jeder Frage zeigt der große Bildschirm die richtige Antwort, und warum.',
+      revealShow: 'Die richtige Antwort, und warum',
+      gradingSay:
+        'Wenn die Arbeiten da sind, schlägt die KI Punkte und Rückmeldung vor. Jede Entscheidung treffen Sie.',
+      gradingShow: 'Die KI schlägt vor. Sie entscheiden.',
+      skillsSay: 'Sehen Sie, wer weitergehen kann, und wer Sie morgen braucht.',
+      skillsShow: 'Sehen Sie, wer Sie braucht',
+      familiesSay: 'Familien sehen alles über einen privaten Link, ganz ohne Konto.',
+      familiesShow: 'Familien bleiben nah dran',
+      languagesSay: 'Und das alles in sieben Sprachen.',
+      languagesShow: 'Sieben Sprachen',
+      leadersSay: 'Für die Schulleitung: die ganze Schule klar im Blick.',
+      leadersShow: 'Ihre ganze Schule im Blick',
+      finaleSay:
+        'Holen Sie sich Ihre Sonntagabende zurück. Testen Sie TeacherHubPro {days} Tage kostenlos, ohne Karte, auf teacherhubpro.com.',
+    },
+    hooks: {
+      start: 'Was schaffen Sie in Ihrer ersten Minute?',
+      classes: 'Wie viele Minuten kostet Sie die Anwesenheit?',
+      planning: 'Was, wenn Planen weniger vom Wochenende nähme?',
+      assistant: 'Brauchen Sie ein Arbeitsblatt für morgen?',
+      presentations: 'Was, wenn alle Hände hochgingen?',
+      prep: 'Was, wenn ein Satz Ihre ganze Woche vorbereitete?',
+      assignments: 'Ein Stapel Arbeiten zu korrigieren, heute Abend?',
+      gradebook: 'Sind am Freitag die Zeugnisse fällig?',
+      students: 'Wer braucht Sie morgen am meisten?',
+      games: 'Was, wenn Üben sich wie Spielen anfühlte?',
+      live: 'Wann hat Ihre Klasse zuletzt über Brüche gejubelt?',
+      learning: 'Was, wenn jedes Kind seinen eigenen Weg hätte?',
+      families: 'Wissen die Familien, wie die Woche war?',
+      substitutes: 'Morgen krank, und nichts ist bereit?',
+      connections: 'Nutzen Sie schon Google, Microsoft oder Canva?',
+      schools: 'Was passiert wirklich an Ihrer Schule?',
+      growth: 'Wer hilft der Lehrkraft beim Wachsen?',
     },
     chapters: {
       start: {
@@ -86,7 +153,8 @@ export const demoDe: DemoMessages = {
       },
       students: {
         title: 'Jede Schülerin und jeden Schüler kennen',
-        intro: 'Sehen Sie die Fähigkeiten jedes Kindes, gruppieren Sie die Klasse nach Bedarf und planen Sie Förderung, die Sie freigeben.',
+        intro:
+          'Sehen Sie die Fähigkeiten jedes Kindes, gruppieren Sie die Klasse nach Bedarf und planen Sie Förderung, die Sie freigeben.',
       },
       games: {
         title: 'Lernspiele',
@@ -121,7 +189,8 @@ export const demoDe: DemoMessages = {
       },
       growth: {
         title: 'Als Lehrkraft wachsen',
-        intro: 'Ein privater Coach und eine Bibliothek, die Lehrkräfte teilen, helfen Ihnen, immer besser zu werden.',
+        intro:
+          'Ein privater Coach und eine Bibliothek, die Lehrkräfte teilen, helfen Ihnen, immer besser zu werden.',
       },
     },
     steps: {

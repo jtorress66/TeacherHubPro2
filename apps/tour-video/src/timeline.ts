@@ -3,10 +3,10 @@ import type { Locale } from '@thp/i18n';
 // How long each scene lasts and when each caption shows.
 
 /** Quiet before the narrator starts, so a cut never clips the first word. */
-export const leadSeconds = 0.3;
+export const leadSeconds = 0.55;
 /** Time to take in the screen after the narrator stops. */
-const tailSeconds = 0.8;
-const shortestScene = 3;
+const tailSeconds = 0.5;
+const shortestScene = 3.4;
 
 export const sceneSeconds = (speechSeconds: number): number =>
   Math.max(shortestScene, leadSeconds + speechSeconds + tailSeconds);

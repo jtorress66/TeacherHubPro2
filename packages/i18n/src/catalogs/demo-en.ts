@@ -28,8 +28,7 @@ export const demoEn = {
       fullscreen: 'Full screen',
       exitFullscreen: 'Leave full screen',
       position: 'Video position',
-      keys:
-        'Keys: Space plays or pauses, the arrows jump 5 seconds, M mutes, C captions, F full screen.',
+      keys: 'Keys: Space plays or pauses, the arrows jump 5 seconds, M mutes, C captions, F full screen.',
       chipLanguages: '{count} languages',
       chipCaptions: 'Captions',
       chipRealScreens: 'Real app screens',
@@ -38,12 +37,80 @@ export const demoEn = {
       'All names, classes and grades in these screenshots are made up. The AI drafts were written by the app’s AI and are shown as it wrote them.',
     video: {
       introTitle: 'TeacherHubPro in two minutes',
-      introLine:
-        'Welcome to TeacherHubPro, the AI teaching workspace for teachers, schools and homeschool families. Here is a quick look at what it does.',
       outroTitle: 'Try it free for {days} days',
       outroLine:
         'Try TeacherHubPro free for {days} days, with no card needed, at teacherhubpro.com.',
       madeUp: 'Every student shown is made up.',
+    },
+    // What the films say and show: the overview’s story, then each chapter’s opening question.
+    story: {
+      clock: '11:47 PM',
+      paper1: 'Lesson plans',
+      paper2: 'Quizzes to grade',
+      paper3: 'Messages from families',
+      paper4: 'Report cards',
+      paper5: 'Monday',
+      nightSay:
+        'It’s Sunday night. Lesson plans to write. Quizzes to grade. Families waiting for an answer. And Monday is almost here.',
+      nightShow: 'Sunday night',
+      dawnSay:
+        'Now imagine opening your laptop, and your week is already taking shape. This is TeacherHubPro.',
+      dawnShow: 'What if your week was already taking shape?',
+      prepSay: 'Write one sentence, and the Prep Agent drafts your whole week.',
+      sentence: 'Fractions on a number line, with a quiz on Friday',
+      piece1: 'Plan',
+      piece2: 'Slides',
+      piece3: 'Worksheets',
+      piece4: 'Quiz',
+      piece5: 'Note home',
+      prepShow: 'One sentence. A whole week.',
+      reviewSay: 'You read it, you change it, and nothing goes out until you approve it.',
+      reviewShow: 'Nothing goes out without you',
+      standardsSay:
+        'See your whole year on one map: every standard planned, taught, tested and learned.',
+      standardsShow: 'Your whole year on one map',
+      createSay:
+        'Worksheets, quizzes and rubrics, drafted for your grade and your topic in seconds.',
+      createShow: 'Ready in seconds',
+      lessonSay: 'Turn a lesson into slides, and every student answers from their own device.',
+      lessonShow: 'Every student answers',
+      playSay:
+        'Then turn review into a game. The answers come in from their phones, and the whole class plays together.',
+      playShow: 'The whole class plays',
+      revealSay: 'After each question, the big screen shows the right answer, and why.',
+      revealShow: 'The right answer, and why',
+      gradingSay:
+        'When the work comes in, AI suggests a score and feedback. You make every decision.',
+      gradingShow: 'AI suggests. You decide.',
+      skillsSay: 'See who is ready to move on, and who needs you tomorrow.',
+      skillsShow: 'See who needs you',
+      familiesSay: 'Families follow along through a private link, with no account to create.',
+      familiesShow: 'Families stay close',
+      languagesSay: 'And all of it speaks seven languages.',
+      languagesShow: 'Seven languages',
+      leadersSay: 'For school leaders, the whole school in one clear view.',
+      leadersShow: 'Your whole school in view',
+      finaleSay:
+        'Take back your Sunday nights. Try TeacherHubPro free for {days} days, with no card needed, at teacherhubpro.com.',
+    },
+    hooks: {
+      start: 'What can you do in your first minute?',
+      classes: 'How many minutes does attendance take you?',
+      planning: 'What if planning took less of your weekend?',
+      assistant: 'Need a worksheet for tomorrow?',
+      presentations: 'What if every hand went up?',
+      prep: 'What if one sentence prepared your whole week?',
+      assignments: 'A stack of papers to grade tonight?',
+      gradebook: 'Are report cards due on Friday?',
+      students: 'Who needs you most tomorrow?',
+      games: 'What if practice felt like play?',
+      live: 'When did your class last cheer for fractions?',
+      learning: 'What if every student had their own path?',
+      families: 'Do families know how the week went?',
+      substitutes: 'Sick tomorrow, and nothing is ready?',
+      connections: 'Already using Google, Microsoft or Canva?',
+      schools: 'What is really happening across your school?',
+      growth: 'Who helps the teacher grow?',
     },
     chapters: {
       start: {
@@ -83,7 +150,8 @@ export const demoEn = {
       },
       students: {
         title: 'Know every student',
-        intro: 'See each student’s skills, group the class by what they need, and plan support you approve.',
+        intro:
+          'See each student’s skills, group the class by what they need, and plan support you approve.',
       },
       games: {
         title: 'Educational games',

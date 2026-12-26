@@ -28,8 +28,7 @@ export const demoFr: DemoMessages = {
       fullscreen: 'Plein écran',
       exitFullscreen: 'Quitter le plein écran',
       position: 'Position dans la vidéo',
-      keys:
-        'Touches : Espace lit ou met en pause, les flèches sautent de 5 secondes, M coupe le son, C sous-titres, F plein écran.',
+      keys: 'Touches : Espace lit ou met en pause, les flèches sautent de 5 secondes, M coupe le son, C sous-titres, F plein écran.',
       chipLanguages: '{count} langues',
       chipCaptions: 'Sous-titres',
       chipRealScreens: 'Vrais écrans de l’app',
@@ -38,12 +37,81 @@ export const demoFr: DemoMessages = {
       'Les noms, classes et notes de ces captures d’écran sont fictifs. Les brouillons IA ont été rédigés par l’IA de l’application et sont montrés tels quels.',
     video: {
       introTitle: 'TeacherHubPro en deux minutes',
-      introLine:
-        'Bienvenue dans TeacherHubPro, l’espace de travail avec IA pour les enseignants, les écoles et les familles qui font l’instruction en famille. Voici un aperçu de tout ce qu’il fait.',
       outroTitle: 'Essayez-le gratuitement pendant {days} jours',
       outroLine:
         'Essayez TeacherHubPro gratuitement pendant {days} jours, sans carte bancaire, sur teacherhubpro.com.',
       madeUp: 'Tous les élèves présentés sont fictifs.',
+    },
+    // What the films say and show: the overview’s story, then each chapter’s opening question.
+    story: {
+      clock: '23:47',
+      paper1: 'Plans de cours',
+      paper2: 'Quiz à corriger',
+      paper3: 'Messages des familles',
+      paper4: 'Bulletins',
+      paper5: 'Lundi',
+      nightSay:
+        'C’est dimanche soir. Des cours à préparer. Des quiz à corriger. Des familles qui attendent une réponse. Et lundi est presque là.',
+      nightShow: 'Dimanche soir',
+      dawnSay:
+        'Imaginez maintenant : vous ouvrez votre ordinateur, et votre semaine prend déjà forme. Voici TeacherHubPro.',
+      dawnShow: 'Et si votre semaine prenait déjà forme ?',
+      prepSay: 'Écrivez une phrase, et l’Agent de préparation rédige toute votre semaine.',
+      sentence: 'Les fractions sur une droite graduée, avec un quiz vendredi',
+      piece1: 'Plan',
+      piece2: 'Diapositives',
+      piece3: 'Fiches',
+      piece4: 'Quiz',
+      piece5: 'Mot aux familles',
+      prepShow: 'Une phrase. Toute la semaine.',
+      reviewSay: 'Vous la lisez, vous la modifiez, et rien ne part sans votre accord.',
+      reviewShow: 'Rien ne part sans vous',
+      standardsSay:
+        'Voyez toute votre année sur une seule carte : chaque standard planifié, enseigné, évalué et acquis.',
+      standardsShow: 'Toute votre année sur une carte',
+      createSay:
+        'Fiches, quiz et grilles d’évaluation, rédigés pour votre niveau et votre sujet en quelques secondes.',
+      createShow: 'Prêt en quelques secondes',
+      lessonSay:
+        'Transformez un cours en diapositives, et chaque élève répond depuis son propre appareil.',
+      lessonShow: 'Chaque élève répond',
+      playSay:
+        'Puis faites de la révision un jeu. Les réponses arrivent des téléphones, et toute la classe joue ensemble.',
+      playShow: 'Toute la classe joue',
+      revealSay: 'Après chaque question, le grand écran montre la bonne réponse, et pourquoi.',
+      revealShow: 'La bonne réponse, et pourquoi',
+      gradingSay:
+        'Quand les travaux arrivent, l’IA suggère une note et un commentaire. Chaque décision vous revient.',
+      gradingShow: 'L’IA suggère. Vous décidez.',
+      skillsSay: 'Voyez qui est prêt à avancer, et qui aura besoin de vous demain.',
+      skillsShow: 'Voyez qui a besoin de vous',
+      familiesSay: 'Les familles suivent les progrès par un lien privé, sans créer de compte.',
+      familiesShow: 'Les familles restent proches',
+      languagesSay: 'Et le tout parle sept langues.',
+      languagesShow: 'Sept langues',
+      leadersSay: 'Pour la direction, toute l’école en une vue claire.',
+      leadersShow: 'Toute votre école en vue',
+      finaleSay:
+        'Retrouvez vos dimanches soir. Essayez TeacherHubPro gratuitement pendant {days} jours, sans carte, sur teacherhubpro.com.',
+    },
+    hooks: {
+      start: 'Que pouvez-vous faire en une minute ?',
+      classes: 'Combien de minutes vous prend l’appel ?',
+      planning: 'Et si préparer la semaine prenait moins de votre week-end ?',
+      assistant: 'Besoin d’une fiche pour demain ?',
+      presentations: 'Et si toutes les mains se levaient ?',
+      prep: 'Et si une phrase préparait toute votre semaine ?',
+      assignments: 'Une pile de copies à corriger ce soir ?',
+      gradebook: 'Les bulletins sont pour vendredi ?',
+      students: 'Qui aura le plus besoin de vous demain ?',
+      games: 'Et si s’exercer ressemblait à un jeu ?',
+      live: 'Quand votre classe a-t-elle applaudi les fractions ?',
+      learning: 'Et si chaque élève avait son propre parcours ?',
+      families: 'Les familles savent-elles comment s’est passée la semaine ?',
+      substitutes: 'Absent demain, et rien n’est prêt ?',
+      connections: 'Vous utilisez déjà Google, Microsoft ou Canva ?',
+      schools: 'Que se passe-t-il vraiment dans votre école ?',
+      growth: 'Qui aide l’enseignant à progresser ?',
     },
     chapters: {
       start: {
@@ -85,7 +153,8 @@ export const demoFr: DemoMessages = {
       },
       students: {
         title: 'Connaître chaque élève',
-        intro: 'Voyez les compétences de chaque élève, regroupez la classe selon ses besoins et planifiez un soutien que vous approuvez.',
+        intro:
+          'Voyez les compétences de chaque élève, regroupez la classe selon ses besoins et planifiez un soutien que vous approuvez.',
       },
       games: {
         title: 'Jeux éducatifs',
@@ -122,7 +191,8 @@ export const demoFr: DemoMessages = {
       },
       growth: {
         title: 'Progresser comme enseignant',
-        intro: 'Un coach privé et une bibliothèque partagée entre enseignants vous aident à progresser.',
+        intro:
+          'Un coach privé et une bibliothèque partagée entre enseignants vous aident à progresser.',
       },
     },
     steps: {

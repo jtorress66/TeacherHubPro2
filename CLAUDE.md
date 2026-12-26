@@ -113,7 +113,9 @@ pnpm test:e2e      # Playwright
 pnpm eval          # LLM evals against real Claude (only when asked: costs money)
 pnpm tour:capture  # retake the /demo tour's screenshots (TOUR_LOCALES=en for one language)
 # demo videos: TOUR_FRAMES=<folder> pnpm tour:capture, then TOUR_FRAMES=<folder> pnpm --filter @thp/tour-video make
-# (a silent preview; the narrated videos: CI → Make demo videos, only when the owner OKs the cost;
+# (a preview with music and no voice; TOUR_ONLY=overview makes one film, TOUR_CAMERAS=6 films faster;
+#  the narrated videos: CI → Make demo videos, only when the owner OKs the cost. A new look for
+#  videos already recorded is free: the same workflow with material_run = the earlier run's number;
 #  it publishes them to Bunny, and CI → Publish demo videos re-publishes an earlier run for free;
 #  list the printed folders in apps/web/src/server/demo-videos.ts for /demo to play them)
 pnpm typecheck

@@ -57,4 +57,15 @@ describe('Narrator', () => {
     ).speak('Hi', 'en');
     expect(result).toEqual({ ok: false, error: { code: 'rate_limited' } });
   });
+
+  it('says a story’s line in its mood, kept apart from the same words said plainly', async () => {
+    const tts = new FakeTextToSpeech();
+    const store = new MemoryStore();
+    const narrator = new Narrator(tts, store, 'marin');
+    await narrator.speak('It is Sunday night.', 'en', 'quiet');
+    await narrator.speak('It is Sunday night.', 'en');
+    expect(tts.requests[0]?.style).toMatch(/hushed/u);
+    expect(tts.requests[1]?.style).toBe(narratorStyle);
+    expect(store.files.size).toBe(2);
+  });
 });

@@ -77,8 +77,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     const script = section.locator('details');
     await script.getByText(t('marketing.video.scriptTitle')).click();
-    await expect(script.getByText(t('demo.video.introLine'))).toBeVisible();
-    await expect(script.getByText(t('demo.chapters.prep.intro'))).toBeVisible();
+    await expect(script.getByText(t('demo.story.nightSay'))).toBeVisible();
+    await expect(script.getByText(t('demo.story.prepSay'))).toBeVisible();
 
     await expect(section.getByRole('link', { name: t('demo.youtube') })).toHaveAttribute(
       'href',

@@ -39,12 +39,11 @@ export function IntroVideo({ locale }: { readonly locale: Locale }) {
         <p>{t('marketing.video.note')}</p>
         <details className="m-video-script">
           <summary>{t('marketing.video.scriptTitle')}</summary>
-          <p>{script.welcome}</p>
-          {script.chapters.map((chapter) => (
-            <p key={chapter.title}>
-              <strong>{chapter.title}</strong>
+          {script.lines.map((line) => (
+            <p key={line.title}>
+              <strong>{line.title}</strong>
               <br />
-              {chapter.text}
+              {line.text}
             </p>
           ))}
           <p>{script.closing}</p>

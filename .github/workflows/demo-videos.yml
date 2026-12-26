@@ -1,17 +1,19 @@
 name: Make demo videos
 
-# Records the app with real Claude for the AI screens, narrates each screen with OpenAI's voice,
-# publishes the videos to the Bunny.net storage behind the /demo page (with the
-# BUNNY_STORAGE_PASSWORD secret; each language's log prints the folder to list in
-# apps/web/src/server/demo-videos.ts), and offers downloads per language: "demo-videos-<lang>"
-# (an overview and one video per chapter, with .srt captions and YouTube titles and descriptions
-# in videos.json) and "tour-screenshots-<lang>" (the /demo page's screenshots from the same run).
-# Costs money: Claude for the AI screens and OpenAI for the voice. It runs only when started by hand.
+# Makes the narrated films behind the /demo page in three stages, one machine per language:
+# 1. Record (costs money): walks through the app with real Claude for the AI screens, has OpenAI's
+#    voice say every line, and saves both at once as "tour-material-<lang>", with the /demo page's
+#    screenshots as "tour-screenshots-<lang>".
+# 2. Film (free): draws the films picture by picture from that material, with their own music
+#    (apps/tour-video), as "demo-videos-<lang>-<part>".
+# 3. Publish (free): puts them on the Bunny.net storage (with the BUNNY_STORAGE_PASSWORD secret);
+#    the log prints the folder to list in apps/web/src/server/demo-videos.ts.
+# It runs only when started by hand. To change how the films look, give an earlier run's number as
+# "material_run": stages 2 and 3 run again from its recordings, and nothing is paid for.
 #
 # Paid work is never thrown away by a time limit:
-# - every language runs on its own machine, with its own limits, so languages never add up;
-# - the capture and narration steps have their own limits, below the job's, so a step that runs
-#   long fails alone and the steps after it still publish and save what was finished;
+# - every language runs on its own machines, with its own limits, so languages never add up;
+# - what was paid for is saved before any filming starts, even when a later step fails;
 # - apps/web/src/server/demo-videos-budget.test.ts fails on an ordinary push when the tour grows
 #   past what these limits allow, before anyone can start a paid run that would not fit.
 
@@ -22,8 +24,8 @@ on:
         description: 'Only these languages (e.g. "en es"); empty makes all seven'
         required: false
         default: ''
-      only:
-        description: 'Only these videos (e.g. "overview chapter-live"); empty makes them all'
+      material_run:
+        description: 'Free: film again from this earlier run (its number); empty records anew'
         required: false
         default: ''
       voice:
@@ -31,23 +33,20 @@ on:
         required: false
         default: 'marin'
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
-  check:
-    name: Check before paying for anything
+  languages:
+    name: Choose the languages
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       locales: ${{ steps.languages.outputs.locales }}
     env:
       LOCALES: ${{ inputs.locales }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     steps:
-      - name: Require the Claude and OpenAI keys
-        if: env.ANTHROPIC_API_KEY == '' || env.OPENAI_API_KEY == ''
-        run: |
-          echo "::error::Add the ANTHROPIC_API_KEY and OPENAI_API_KEY repository secrets to make the videos."
-          exit 1
       - name: Check the languages
         id: languages
         run: |
@@ -63,6 +62,22 @@ jobs:
           done
           echo "locales=[${json%,}]" >> "$GITHUB_OUTPUT"
           echo "Making: $chosen (one machine each)"
+
+  check:
+    name: Check before paying for anything
+    # Filming again from an earlier run's recordings pays for nothing.
+    if: inputs.material_run == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - name: Require the Claude and OpenAI keys
+        if: env.ANTHROPIC_API_KEY == '' || env.OPENAI_API_KEY == ''
+        run: |
+          echo "::error::Add the ANTHROPIC_API_KEY and OPENAI_API_KEY repository secrets to make the videos."
+          exit 1
       - name: Check the voice works
         # One word from OpenAI's voice (well under a cent). Without credit or with a wrong key it
         # stops here, before any Claude work is paid for.
@@ -75,9 +90,9 @@ jobs:
             exit 1
           fi
 
-  videos:
-    name: Make the demo videos (${{ matrix.locale }})
-    needs: check
+  record:
+    name: Record the app and the voice (${{ matrix.locale }})
+    needs: [languages, check]
     # Playwright cannot install its fonts on ubuntu-26.04 yet (tests/browser-jobs.test.ts).
     runs-on: ubuntu-24.04
     strategy:
@@ -86,19 +101,17 @@ jobs:
       # A few at a time, so Claude's and OpenAI's rate limits are not hit.
       max-parallel: 4
       matrix:
-        locale: ${{ fromJSON(needs.check.outputs.locales) }}
-    timeout-minutes: 175
+        locale: ${{ fromJSON(needs.languages.outputs.locales) }}
+    timeout-minutes: 100
     env:
       DATABASE_URL: postgres://teacherhub:teacherhub@localhost:5432/teacherhub
       TOUR_AI: claude
       TOUR_LOCALES: ${{ matrix.locale }}
-      TOUR_ONLY: ${{ inputs.only }}
       TOUR_VOICE: ${{ inputs.voice }}
       TOUR_FRAMES: ${{ github.workspace }}/tour-work
       TTS_PROVIDER: openai
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
     services:
       postgres:
         image: postgres:16-alpine
@@ -121,47 +134,120 @@ jobs:
       - run: pnpm --filter @thp/web exec playwright install --with-deps chromium
       - run: pnpm db:migrate
       - name: Capture the tour
-        id: capture
-        # A capture that fails is retried once.
-        continue-on-error: true
         timeout-minutes: 55
         run: pnpm tour:capture
-      - name: Make the videos
-        id: make
-        if: always() && steps.capture.outcome == 'success'
-        timeout-minutes: 90
-        run: pnpm --filter @thp/tour-video make
-      - name: Publish the finished videos to Bunny
-        if: always() && steps.make.outcome == 'success' && env.BUNNY_STORAGE_PASSWORD != ''
-        timeout-minutes: 10
-        env:
-          TOUR_PUBLISH_FOLDER: ${{ github.run_id }}
-          TOUR_VIDEOS_OUT: ${{ github.workspace }}/tour-work/videos
-        run: pnpm --filter @thp/tour-video publish-videos
-      - uses: actions/upload-artifact@v4
+      - name: Say every line
+        timeout-minutes: 20
+        # Lines already said are kept, so trying again only asks for the ones that are missing.
+        run: |
+          speak() { pnpm --filter @thp/tour-video speak; }
+          speak || { sleep 60; speak; } || { sleep 120; speak; }
+      - name: Save what was paid for
+        uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: demo-videos-${{ matrix.locale }}
-          # The folder itself (not a pattern), so the download keeps the language's folder.
-          path: |
-            tour-work/videos/
-            !tour-work/videos/work/
+          name: tour-material-${{ matrix.locale }}
+          path: tour-work/
           if-no-files-found: ignore
-          retention-days: 14
+          # Kept long: every new look is filmed from these.
+          retention-days: 90
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tour-screenshots-${{ matrix.locale }}
           path: apps/web/public/tour/
           retention-days: 14
-      - name: Fail the run if the capture did not finish
-        if: steps.capture.outcome == 'failure'
-        run: |
-          echo "::error::The ${{ matrix.locale }} capture failed; see the report. The other languages are not affected."
-          exit 1
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: tour-report-${{ matrix.locale }}
           path: apps/web/test-results/
           retention-days: 7
+
+  film:
+    name: Film (${{ matrix.locale }}, ${{ matrix.part.name }})
+    needs: [languages, record]
+    # Films whatever was recorded; a language that was not recorded stops at its download.
+    if: ${{ !cancelled() && needs.languages.result == 'success' && (inputs.material_run != '' || needs.record.result != 'skipped') }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        locale: ${{ fromJSON(needs.languages.outputs.locales) }}
+        part:
+          - name: first
+            only: overview chapter-start chapter-classes chapter-planning chapter-assistant chapter-presentations
+          - name: second
+            only: chapter-prep chapter-assignments chapter-gradebook chapter-students chapter-games chapter-live
+          - name: third
+            only: chapter-learning chapter-families chapter-substitutes chapter-connections chapter-schools chapter-growth
+    timeout-minutes: 240
+    env:
+      TOUR_LOCALES: ${{ matrix.locale }}
+      TOUR_ONLY: ${{ matrix.part.only }}
+      TOUR_VOICE: ${{ inputs.voice }}
+      TOUR_FRAMES: ${{ github.workspace }}/tour-work
+      # Every line is already spoken and saved, so no key is given and nothing can be paid for.
+      TTS_PROVIDER: saved
+      TOUR_CAMERAS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @thp/tour-video exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: tour-material-${{ matrix.locale }}
+          run-id: ${{ inputs.material_run || github.run_id }}
+          github-token: ${{ github.token }}
+          path: tour-work
+      - name: Make the videos
+        timeout-minutes: 220
+        run: pnpm --filter @thp/tour-video make
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-videos-${{ matrix.locale }}-${{ matrix.part.name }}
+          # The folder itself (not a pattern), so the download keeps the language's folder.
+          path: |
+            tour-work/videos/
+            !tour-work/videos/work/
+            !tour-work/videos/voice/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  publish:
+    name: Publish (${{ matrix.locale }})
+    needs: [languages, film]
+    if: ${{ !cancelled() && needs.film.result == 'success' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        locale: ${{ fromJSON(needs.languages.outputs.locales) }}
+    timeout-minutes: 30
+    env:
+      BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
+      TOUR_PUBLISH_FOLDER: ${{ github.run_id }}
+      TOUR_LOCALES: ${{ matrix.locale }}
+      TOUR_VIDEOS_OUT: ${{ github.workspace }}/tour-work/videos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: demo-videos-${{ matrix.locale }}-*
+          merge-multiple: true
+          path: tour-work/videos
+      - name: Publish the finished videos to Bunny
+        if: env.BUNNY_STORAGE_PASSWORD != ''
+        run: pnpm --filter @thp/tour-video publish-videos

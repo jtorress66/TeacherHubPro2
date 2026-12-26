@@ -25,10 +25,9 @@ import { fillLunchWeek, lunchWeek } from '../lunch-helpers.ts';
 import { addSchoolDay, daysFromToday, postAnnouncement } from '../school-news-helpers.ts';
 import { riversideCrest } from './tour-logo.ts';
 import { scrollTo, windowFor, writeManifest } from './tour-kit.ts';
-import { drawMotion } from './tour-motion.ts';
 import { tourWords, type TourWords } from './tour-words.ts';
 import { answerRequest, askFamilies } from '../consent-helpers.ts';
-import { jobResult, take, worker, type Tour } from './tour-state.ts';
+import { jobResult, reveal, take, worker, type Tour } from './tour-state.ts';
 import { students } from './tour-students.ts';
 import { familyCards, project, studyHelper } from './tour-two.ts';
 import { growth, leaders } from './tour-leaders.ts';
@@ -94,7 +93,6 @@ for (const locale of tourLocales) {
       chapters: tourChapters,
       steps: tourSteps.map((s) => ({ ...tour.taken.get(s.id), chapter: s.chapter })),
     });
-    await drawMotion(tour.page, locale, tour.taken);
     await context.close();
   });
 }
@@ -395,6 +393,9 @@ async function presentLive(tour: Tour) {
   await page.getByRole('button', { name: t('lessons.showResults') }).click();
   const results = page.getByRole('region', { name: t('lessons.results') });
   await expect(results).toBeVisible();
+  await results.evaluate((el) => {
+    el.scrollIntoView({ block: 'center' });
+  });
   await take(tour, 'presentationLive', { focus: results });
   await page.getByRole('button', { name: t('lessons.end') }).click();
   for (const { phone } of phones) await phone.close();
@@ -444,7 +445,7 @@ async function prep(tour: Tour) {
   await take(tour, 'prepStart', { focus: form.getByLabel(t('prep.prompt')) });
   await form.getByRole('button', { name: t('prep.start') }).click();
   await expect(page.getByTestId('prep-status')).toHaveText(t('prep.status_ready'), worker);
-  await take(tour, 'prepReview');
+  await take(tour, 'prepReview', { focus: page.locator('.prep-preview') });
 }
 
 async function assignments(tour: Tour) {
@@ -650,9 +651,11 @@ async function games(tour: Tour) {
       await field.fill(member);
     }
   }
-  await take(tour, 'sortGroups', {
-    focus: sortForm.getByRole('group', { name: t('games.builderLegend_groups', { number: 1 }) }),
+  const firstGroup = sortForm.getByRole('group', {
+    name: t('games.builderLegend_groups', { number: 1 }),
   });
+  await reveal(firstGroup);
+  await take(tour, 'sortGroups', { focus: firstGroup });
 
   await page.goto(`${tour.sampleClass}/standards`);
   await take(tour, 'coverage');
@@ -685,7 +688,9 @@ async function games(tour: Tour) {
   await expect(page).toHaveURL(/saved=1$/u);
   await presentationStandards(tour);
   await page.goto(`${tour.sampleClass}/curriculum-map?show=started`);
-  await take(tour, 'curriculumMap');
+  await take(tour, 'curriculumMap', {
+    focus: page.locator('main .map-planned').first().locator('..'),
+  });
 }
 
 /** A presentation's class and two standards, chosen from the list; they count on the map. */
@@ -919,7 +924,11 @@ async function families(tour: Tour) {
   const parent = await phone.newPage();
   await parent.goto(url);
   await expect(parent.getByRole('table', { name: t('family.grades') })).toBeVisible();
-  await take(tour, 'parentPortal', { page: parent });
+  const grades = parent.getByRole('table', { name: t('family.grades') });
+  await grades.evaluate((el) => {
+    el.scrollIntoView({ block: 'center' });
+  });
+  await take(tour, 'parentPortal', { page: parent, focus: grades });
   await sendBack(parent, locale, tour.words.slipTitle);
   await page.goto(`/${locale}/app/documents`);
   await page
@@ -1004,7 +1013,7 @@ async function applyOnline(tour: Tour) {
 async function schools(tour: Tour) {
   const { page, t, locale } = tour;
   await page.goto(`/${locale}/app/school`);
-  await take(tour, 'schoolOverview');
+  await take(tour, 'schoolOverview', { focus: page.locator('main table').first() });
   await applyOnline(tour);
   await page.goto(`/${locale}/app/admin`);
   await take(tour, 'schoolUsers');
