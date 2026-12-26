@@ -683,8 +683,35 @@ async function games(tour: Tour) {
   }
   await schedule.getByRole('button', { name: t('standards.scheduleSave') }).click();
   await expect(page).toHaveURL(/saved=1$/u);
+  await presentationStandards(tour);
   await page.goto(`${tour.sampleClass}/curriculum-map?show=started`);
   await take(tour, 'curriculumMap');
+}
+
+/** A presentation's class and two standards, chosen from the list; they count on the map. */
+async function presentationStandards(tour: Tour) {
+  const { page, t, locale } = tour;
+  const className = t('sample.className');
+  await page.goto(`/${locale}/app/presentations`);
+  const create = page.getByRole('form', { name: t('presentations.newBlank') });
+  await create.getByLabel(t('presentations.name')).fill(t('sample.planUnit'));
+  await create.getByRole('button', { name: t('presentations.create') }).click();
+  await openFold(page, t('presentations.standardsNone'));
+  const form = page.getByRole('form', { name: t('presentations.standardsForm') });
+  await form.getByLabel(className, { exact: true }).check();
+  await form.getByLabel(t('planner.standardsList')).selectOption('cc');
+  await form.getByLabel(t('planner.listSubject')).selectOption('math');
+  await form.getByLabel(t('planner.listGrade'), { exact: true }).selectOption('3');
+  await form.getByRole('button', { name: t('planner.prChoose') }).click();
+  const codes = page.getByRole('dialog').getByRole('checkbox');
+  for (const place of [0, 2]) await codes.nth(place).check();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: t('planner.prAdd') })
+    .click();
+  await form.getByRole('button', { name: t('presentations.standardsSave') }).click();
+  await expect(form.getByRole('link', { name: className, exact: true })).toBeVisible();
+  await take(tour, 'presentationStandards', { focus: form });
 }
 
 /** The supports a sample student's teacher ticks, which then follow them into the live game. */

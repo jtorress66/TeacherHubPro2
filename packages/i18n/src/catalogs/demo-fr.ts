@@ -331,6 +331,11 @@ export const demoFr: DemoMessages = {
         text: 'Le rapport de couverture montre les résultats de la classe pour chaque norme indiquée, avec un clic pour retravailler ce qui en a besoin.',
         alt: 'Le rapport de couverture des normes d’une classe.',
       },
+      presentationStandards: {
+        title: 'Les diapositives comptent aussi dans le plan',
+        text: 'Choisissez les classes et les normes d’une présentation : elles apparaissent comme planifiées sur la carte du programme de chaque classe. Rien n’est marqué comme enseigné tant que vous ne le dites pas.',
+        alt: 'Les classes et les normes d’une présentation, choisies dans la liste officielle.',
+      },
       curriculumMap: {
         title: 'Voyez toute l’année sur une carte',
         text: 'Toutes les normes du niveau de la classe : planifiées, enseignées, évaluées et acquises. Vous marquez d’un geste ce que vous avez enseigné, et la direction choisit le mois de chaque norme et voit combien de classes en sont à chaque étape.',

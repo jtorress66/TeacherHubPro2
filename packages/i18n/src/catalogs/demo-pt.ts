@@ -329,6 +329,11 @@ export const demoPt: DemoMessages = {
         text: 'O relatório de cobertura mostra o desempenho da turma em cada padrão que você marcou, com um clique para retomar o que precisa de reforço.',
         alt: 'O relatório de cobertura de padrões de uma turma.',
       },
+      presentationStandards: {
+        title: 'Os slides também contam no planejamento',
+        text: 'Escolha as turmas e os padrões que uma apresentação ensina, e eles aparecem como planejados no mapa curricular de cada turma. Nada é marcado como ensinado até você dizer.',
+        alt: 'As turmas e os padrões de uma apresentação, escolhidos da lista oficial.',
+      },
       curriculumMap: {
         title: 'Veja o ano inteiro em um mapa',
         text: 'Todos os padrões da série da turma: planejados, ensinados, avaliados e aprendidos. Você marca com um toque o que ensinou, e a direção escolhe o mês de cada padrão e vê quantas turmas estão em cada etapa.',

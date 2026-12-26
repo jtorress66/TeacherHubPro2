@@ -20,6 +20,7 @@ import {
   type ListPlace,
   type PlanBodyInput,
   type PrChoice,
+  type Presentation,
   type PrSubject,
   type StandardDomain,
   type StandardsBook,
@@ -191,7 +192,10 @@ export function standardsOptionsFor(input: {
   readonly body: PlanBodyInput;
   readonly classId?: string | null;
   readonly asked?:
-    Pick<DraftRequest, 'standardsList' | 'standardsCourse' | 'subject' | 'grade'> | undefined;
+    | (Pick<DraftRequest, 'standardsList' | 'standardsCourse' | 'grade'> & {
+        readonly subject: AssistantSubject | null;
+      })
+    | undefined;
 }): StandardsOptions {
   const cls = input.classes.find(({ id }) => id === input.classId);
   const focus =
@@ -222,4 +226,24 @@ export function standardsOptionsFor(input: {
     grade: focus.grade,
     described: describeCodes(codesIn(input.body), input.book),
   };
+}
+
+/** The lists for a presentation's standards, opened on its codes or on its subject and grade. */
+export function presentationStandardsOptions(input: {
+  readonly presentation: Pick<Presentation, 'subject' | 'grade' | 'standards'>;
+  readonly classes: readonly { readonly id: string; readonly grade: string | null }[];
+  readonly schoolList: StandardsListId;
+  readonly book: StandardsBook;
+}): StandardsOptions {
+  const { subject, grade, standards } = input.presentation;
+  return standardsOptionsFor({
+    classes: input.classes,
+    schoolList: input.schoolList,
+    book: input.book,
+    body: { kind: 'weekly', grade, weeks: [{ weekStart: '', standards }] },
+    asked:
+      standards.length > 0 || subject === null || grade === null
+        ? undefined
+        : { standardsList: input.schoolList, subject, grade },
+  });
 }

@@ -668,6 +668,13 @@ export class InMemoryPresentationRepository
       .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
       .map(presentationSummary);
   }
+
+  async listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly PresentationSummary[]> {
+    const rows = await this.listWhere(schoolId, (row) => row.classIds.includes(classId));
+    return [...rows]
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+      .map(presentationSummary);
+  }
 }
 
 export class InMemoryRubricRepository

@@ -37,6 +37,8 @@ export interface CoverageInput {
   /** What a code says for the school; the official lists alone without it. */
   readonly describe?: (code: string) => StandardInfo;
   readonly plannedWeeks: readonly PlannedWeek[];
+  /** The standards of each presentation the teacher chose the class for. */
+  readonly presentations?: readonly { readonly standards: readonly string[] }[];
   readonly assignments: readonly CoverageAssignment[];
   /** Teacher-confirmed grades only: AI drafts are never Grades. */
   readonly grades: readonly CoverageGrade[];
@@ -50,6 +52,8 @@ export interface CoverageInput {
 export interface StandardCoverage {
   readonly standard: StandardInfo;
   readonly plannedWeeks: readonly LocalDate[];
+  /** How many of the class's presentations teach it. */
+  readonly presentations: number;
   readonly assignments: number;
   /** How many of the class's games practise it. */
   readonly games: number;
@@ -94,15 +98,17 @@ function studentPercents(
 function orderedCodes(input: CoverageInput): string[] {
   const weeks = [...input.plannedWeeks].sort((a, b) => compareDates(a.weekStart, b.weekStart));
   const planned = weeks.flatMap((week) => week.codes);
+  const presented = (input.presentations ?? []).flatMap(({ standards }) => standards);
   const tested = input.assignments.flatMap((assignment) => assignment.standards);
   const practised = (input.games ?? []).flatMap((game) => game.standards);
-  return [...new Set([...planned, ...tested, ...practised])];
+  return [...new Set([...planned, ...presented, ...tested, ...practised])];
 }
 
 /**
  * Per standard a class planned, tested or practised: the weeks it was planned, how many
- * assignments test it and games practise it, and how the class did on the assignments. Codes
- * come in plan order, then those only assignments test, then those only games practise.
+ * presentations teach it, assignments test it and games practise it, and how the class did on the
+ * assignments. Codes come in plan order, then those only presentations teach, then those only
+ * assignments test, then those only games practise.
  */
 export function standardsCoverage(input: CoverageInput): StandardCoverage[] {
   const roster = new Set(input.studentIds);
@@ -113,13 +119,16 @@ export function standardsCoverage(input: CoverageInput): StandardCoverage[] {
       percents.length === 0
         ? null
         : Math.round(percents.reduce((sum, p) => sum + p, 0) / percents.length);
-    const games = (input.games ?? []).filter((game) => game.standards.includes(code)).length;
+    const within = (all: readonly { readonly standards: readonly string[] }[] = []) =>
+      all.filter(({ standards }) => standards.includes(code)).length;
+    const games = within(input.games);
     const weeks = input.plannedWeeks
       .filter((week) => week.codes.includes(code))
       .map((week) => week.weekStart);
     return {
       standard: (input.describe ?? describeStandard)(code),
       plannedWeeks: [...new Set(weeks)].sort(compareDates),
+      presentations: within(input.presentations),
       assignments: testing.length,
       games,
       average,

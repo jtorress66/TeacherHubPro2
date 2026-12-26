@@ -26,6 +26,8 @@ const presentation = (slides: readonly Slide[], theme: Presentation['theme'] = '
     grade: null,
     theme,
     slides,
+    standards: [],
+    classIds: [],
     language: null,
     createdAt: new Date(),
     updatedAt: new Date(),

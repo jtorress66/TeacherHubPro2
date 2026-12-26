@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   parseContentForm,
   parsePresentationRequestForm,
+  parsePresentationStandards,
   parseSlides,
   parseSubPacketForm,
 } from './assistant-forms.ts';
@@ -163,5 +164,19 @@ describe('parseSubPacketForm', () => {
       },
     });
     expect(parseSubPacketForm(form([])).details.includeAccommodations).toBe(false);
+  });
+});
+
+describe('parsePresentationStandards', () => {
+  it('reads the ticked classes and the codes however they were separated', () => {
+    const data = new FormData();
+    data.append('classIds', 'c1');
+    data.append('classIds', 'c2');
+    data.append('standards', '4.N.1.1, OWN.2;OWN.3\nOWN.4 ,');
+    expect(parsePresentationStandards(data)).toEqual({
+      classIds: ['c1', 'c2'],
+      standards: ['4.N.1.1', 'OWN.2', 'OWN.3', 'OWN.4'],
+    });
+    expect(parsePresentationStandards(new FormData())).toEqual({ classIds: [], standards: [] });
   });
 });

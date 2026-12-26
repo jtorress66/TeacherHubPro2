@@ -143,6 +143,13 @@ export class PostgresUserDirectory implements UserDirectory {
         .set({ school_id: schoolId, class_id: null })
         .where('teacher_id', '=', id)
         .execute();
+      // The classes a presentation was for stay in the old school.
+      await trx
+        .deleteFrom('presentation_classes')
+        .where('presentation_id', 'in', (eb) =>
+          eb.selectFrom('presentations').select('id').where('teacher_id', '=', id),
+        )
+        .execute();
       for (const table of [
         'plan_templates',
         'plan_folders',

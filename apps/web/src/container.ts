@@ -437,6 +437,7 @@ import {
   RequestSpeech,
   SaveSubPacket,
   UpdatePresentation,
+  SetPresentationStandards,
   CreateFolder,
   CreatePlan,
   DeleteFolder,
@@ -734,6 +735,7 @@ export interface AppContainer {
   readonly listPresentations: ListPresentations;
   readonly getPresentation: GetPresentation;
   readonly updatePresentation: UpdatePresentation;
+  readonly setPresentationStandards: SetPresentationStandards;
   readonly deletePresentation: DeletePresentation;
   readonly requestRubricDraft: RequestRubricDraft;
   readonly createRubric: CreateRubric;
@@ -1514,6 +1516,7 @@ export function createAppContainer(
     listPresentations: new ListPresentations(deps),
     getPresentation: new GetPresentation(deps),
     updatePresentation: new UpdatePresentation(deps),
+    setPresentationStandards: new SetPresentationStandards(deps),
     deletePresentation: new DeletePresentation(deps),
     requestRubricDraft: new RequestRubricDraft(deps),
     createRubric: new CreateRubric(deps),

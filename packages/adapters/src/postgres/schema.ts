@@ -146,9 +146,16 @@ export interface PresentationsTable {
   grade: string | null;
   theme: string;
   slides: Json;
+  standards: Json;
   language: string | null;
   created_at: Date;
   updated_at: Date;
+}
+
+export interface PresentationClassesTable {
+  presentation_id: string;
+  class_id: string;
+  school_id: string;
 }
 
 export interface SubPacketsTable {
@@ -1494,6 +1501,7 @@ export interface Database {
   jobs: JobsTable;
   ai_generations: AiGenerationsTable;
   presentations: PresentationsTable;
+  presentation_classes: PresentationClassesTable;
   sub_packets: SubPacketsTable;
   grade_categories: GradeCategoriesTable;
   assignments: AssignmentsTable;

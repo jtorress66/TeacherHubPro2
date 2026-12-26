@@ -6,6 +6,7 @@ import {
   type StudentId,
   type LessonPlanId,
   type PasswordTokenId,
+  type PresentationId,
   type SchoolId,
   type SubscriptionId,
   type UserId,
@@ -15,6 +16,7 @@ import type {
   LessonPlanRepository,
   PasswordTokenRepository,
   PlatformStats,
+  PresentationRepository,
   SchoolDirectory,
   SchoolRepository,
   StudentRepository,
@@ -22,7 +24,15 @@ import type {
   UserDirectory,
   UserRepository,
 } from '@thp/ports';
-import { aClass, aLessonPlan, aSchool, aStudent, aSubscription, aUser } from '../fixtures.ts';
+import {
+  aClass,
+  aLessonPlan,
+  aPresentation,
+  aSchool,
+  aStudent,
+  aSubscription,
+  aUser,
+} from '../fixtures.ts';
 
 /** The admin ports with the repositories a test writes its own rows through. */
 export interface AdminSetup {
@@ -35,6 +45,7 @@ export interface AdminSetup {
   readonly classes: ClassRepository;
   readonly students: StudentRepository;
   readonly lessonPlans: LessonPlanRepository;
+  readonly presentations: PresentationRepository;
   readonly subscriptions: SubscriptionRepository;
 }
 
@@ -156,6 +167,22 @@ export function adminContract(name: string, make: () => AdminSetup): void {
         await setup.lessonPlans.findById(schoolB, 'adm-plan-2' as LessonPlanId),
       ).not.toBeNull();
       expect(await setup.lessonPlans.findById(schoolA, 'adm-plan-2' as LessonPlanId)).toBeNull();
+    });
+
+    it('moves their presentations without the classes, which stay in the old school', async () => {
+      const setup = make();
+      const { ana } = await seed(setup);
+      const cls = aClass({ id: 'adm-class-3' as ClassId, schoolId: schoolA });
+      await setup.classes.save({ ...cls, teacherId: ana.id });
+      const id = 'adm-deck' as PresentationId;
+      const deck = { id, schoolId: schoolA, teacherId: ana.id, standards: ['4.N.1.1'] };
+      await setup.presentations.save(aPresentation({ ...deck, classIds: [cls.id] }));
+      await setup.userDirectory.moveToSchool(ana.id, schoolB);
+      expect(await setup.presentations.findById(schoolB, id)).toMatchObject({
+        standards: ['4.N.1.1'],
+        classIds: [],
+      });
+      expect(await setup.presentations.listByClass(schoolA, cls.id)).toEqual([]);
     });
   });
 

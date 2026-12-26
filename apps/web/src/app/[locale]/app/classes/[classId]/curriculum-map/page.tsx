@@ -26,6 +26,7 @@ import {
 } from '../../../../../../server/curriculum-map-view.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
 import { gradeOf, subjectOf } from '../../../../../../server/reteach-prefill.ts';
+import { plannedText } from '../../../../../../server/planned-text.ts';
 import { requireUser } from '../../../../../_lib/auth.ts';
 import {
   chooseClassMapAction,
@@ -164,14 +165,8 @@ function Standard(props: {
         )}
       </div>
       <ul className="map-stages">
-        <Stage
-          name={t('standards.mapStage_planned')}
-          done={row.plannedWeeks.length > 0}
-          className="map-planned"
-        >
-          {row.plannedWeeks.length === 0
-            ? t('standards.mapNotPlanned')
-            : row.plannedWeeks.map(day).join(', ')}
+        <Stage name={t('standards.mapStage_planned')} done={row.planned} className="map-planned">
+          {row.planned ? plannedText(t, row, day) : t('standards.mapNotPlanned')}
         </Stage>
         <Stage name={t('standards.mapStage_taught')} done={taught} className="map-taught">
           {row.taughtOn === null ? null : `${day(row.taughtOn)} `}

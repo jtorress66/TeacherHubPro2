@@ -134,6 +134,7 @@ const tables = [
   'generation_sources',
   'source_cache',
   'ai_generations',
+  'presentation_classes',
   'presentations',
   'sub_packets',
   'jobs',

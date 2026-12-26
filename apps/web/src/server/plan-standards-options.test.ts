@@ -7,7 +7,11 @@ import {
   type UserId,
 } from '@thp/domain';
 import { describe, expect, it } from 'vitest';
-import { describeCodes, standardsOptionsFor } from './plan-standards-options.ts';
+import {
+  describeCodes,
+  presentationStandardsOptions,
+  standardsOptionsFor,
+} from './plan-standards-options.ts';
 
 const blank: PlanBodyInput = { kind: 'weekly', weeks: [{ weekStart: '2026-12-28' }] };
 const school = (
@@ -196,5 +200,34 @@ describe('describeCodes', () => {
       officialStandards,
     );
     expect(Object.keys(described)).toEqual(['CCSS.Math.Content.4.NF.A.1', '3.AO.PC.6']);
+  });
+});
+
+describe('presentationStandardsOptions', () => {
+  const options = (
+    presentation: Parameters<typeof presentationStandardsOptions>[0]['presentation'],
+  ) =>
+    presentationStandardsOptions({
+      presentation,
+      classes: [],
+      schoolList: 'common_core',
+      book: officialStandards,
+    });
+  const code = 'CCSS.Math.Content.4.NF.A.1';
+
+  it('opens on the subject and grade the AI was asked for', () => {
+    const { start, places } = options({ subject: 'math', grade: '4', standards: [] });
+    expect(start).toBe('cc');
+    expect(places.cc).toMatchObject({ subject: 'math', grade: '4' });
+  });
+
+  it('opens on the codes already chosen, and says what each means', () => {
+    const { places, described } = options({ subject: 'art', grade: '7', standards: [code] });
+    expect(places.cc).toMatchObject({ subject: 'math', grade: '4' });
+    expect(described[code]).toContain('fraction');
+  });
+
+  it('guesses no subject for a presentation that has none', () => {
+    expect(options({ subject: null, grade: null, standards: [] }).places).toEqual({});
   });
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { presentationSummary } from '@thp/domain';
 import type {
   ClassId,
   GenerationId,
@@ -106,6 +107,42 @@ export function assistantRepositoryContract(name: string, make: () => AssistantR
       expect(list.map((row) => row.id)).toEqual(['pres-new', 'pres-old']);
       expect(list[0]).not.toHaveProperty('slides');
       expect(list[0]?.slideCount).toBe(newer.slides.length);
+    });
+  });
+
+  describe(`${name} (PresentationRepository.listByClass)`, () => {
+    const classId = 'class-1' as ClassId;
+    const tagged = aPresentation({
+      schoolId: schoolA,
+      standards: ['4.N.1.1', 'OWN.2'],
+      classIds: [classId],
+    });
+
+    it('lists the presentations chosen for a class, with their standards', async () => {
+      const repo = make().presentations;
+      await repo.save(tagged);
+      await repo.save(aPresentation({ schoolId: schoolA, id: 'pres-2' as PresentationId }));
+
+      expect(await repo.findById(schoolA, tagged.id)).toEqual(tagged);
+      expect(await repo.listByClass(schoolA, classId)).toEqual([presentationSummary(tagged)]);
+      expect(await repo.listByTeacher(schoolA, teacher)).toContainEqual(
+        presentationSummary(tagged),
+      );
+    });
+
+    it('forgets a class that is no longer chosen', async () => {
+      const repo = make().presentations;
+      await repo.save(tagged);
+      await repo.save({ ...tagged, classIds: [] });
+
+      expect(await repo.listByClass(schoolA, classId)).toEqual([]);
+      expect((await repo.findById(schoolA, tagged.id))?.classIds).toEqual([]);
+    });
+
+    it('never lists another school’s', async () => {
+      const repo = make().presentations;
+      await repo.save(tagged);
+      expect(await repo.listByClass(schoolB, classId)).toEqual([]);
     });
   });
 

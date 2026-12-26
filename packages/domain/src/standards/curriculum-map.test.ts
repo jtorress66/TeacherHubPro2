@@ -124,6 +124,27 @@ describe('a class’s curriculum map', () => {
     expect(rowOf(map, joining).plannedWeeks).toEqual([day('2026-11-02')]);
   });
 
+  it('plans a standard with the class’s presentations too, never as taught', () => {
+    const presentations = [
+      { standards: [equivalence, 'CCSS.Math.Content.4.NF.B.3a'] },
+      { standards: [equivalence, 'NOT.ON.MAP'] },
+    ];
+    const map = classMap(input({ presentations }));
+    expect(rowOf(map, equivalence)).toMatchObject({
+      plannedWeeks: [],
+      presentations: 2,
+      planned: true,
+      taughtOn: null,
+    });
+    expect(rowOf(map, joining)).toMatchObject({ presentations: 1, planned: true });
+    expect(rowOf(map, compare)).toMatchObject({ presentations: 0, planned: false });
+    expect(map.summary).toMatchObject({ planned: 2, taught: 0 });
+    expect(map.otherCodes).toBe(1);
+    expect(filterMap(map.rows, 'started')).toHaveLength(2);
+    const school = schoolMaps([{ classId: 'c1' as ClassId, basis, map }])[0];
+    expect(school?.rows.find((r) => r.standard.code === equivalence)?.planned).toBe(1);
+  });
+
   it('never takes a planned standard as taught: only the teacher says so', () => {
     const plannedWeeks = [{ weekStart: day('2026-09-07'), codes: [equivalence] }];
     expect(rowOf(classMap(input({ plannedWeeks })), equivalence).taughtOn).toBeNull();

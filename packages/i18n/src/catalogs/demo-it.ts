@@ -329,6 +329,11 @@ export const demoIt: DemoMessages = {
         text: 'Il rapporto di copertura mostra i risultati della classe su ogni standard che ha indicato, con un clic per riprendere ciò che richiede più lavoro.',
         alt: 'Il rapporto di copertura degli standard di una classe.',
       },
+      presentationStandards: {
+        title: 'Anche le diapositive contano nel piano',
+        text: 'Scelga le classi e gli standard di una presentazione: appaiono come pianificati nella mappa del curricolo di ogni classe. Nulla è segnato come insegnato finché non lo dice Lei.',
+        alt: 'Le classi e gli standard di una presentazione, scelti dall’elenco ufficiale.',
+      },
       curriculumMap: {
         title: 'Veda tutto l’anno in una mappa',
         text: 'Tutti gli standard della classe: pianificati, insegnati, verificati e appresi. Lei segna con un tocco ciò che ha insegnato, e la direzione sceglie il mese di ogni standard e vede quante classi sono a ogni passo.',

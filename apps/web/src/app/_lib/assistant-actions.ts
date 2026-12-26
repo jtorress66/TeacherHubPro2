@@ -7,6 +7,7 @@ import { isLocale, type Locale } from '@thp/i18n';
 import { getAppContainer } from '../../container.ts';
 import {
   parseContentForm,
+  parsePresentationStandards,
   parsePresentationRequestForm,
   parseSlides,
   parseSubPacketForm,
@@ -118,6 +119,24 @@ export async function savePresentationAction(
     changes: { name: text(data, 'name'), theme: text(data, 'theme'), slides },
   });
   if (!updated.ok) return { errors: formErrors(updated.error, locale) };
+  revalidatePath(`${presentationsPath(locale)}/${presentationId}`);
+  return done(state);
+}
+
+/** Saves the standards a presentation teaches and the classes it is for. */
+export async function savePresentationStandardsAction(
+  state: AssistantFormState,
+  data: FormData,
+): Promise<AssistantFormState> {
+  const locale = localeOf(data);
+  const { user } = await requireUser(locale);
+  const presentationId = text(data, 'presentationId') as PresentationId;
+  const saved = await getAppContainer().setPresentationStandards.execute({
+    actor: user,
+    presentationId,
+    ...parsePresentationStandards(data),
+  });
+  if (!saved.ok) return rejectedForm(saved.error, locale, data);
   revalidatePath(`${presentationsPath(locale)}/${presentationId}`);
   return done(state);
 }
