@@ -162,7 +162,7 @@ export const demoEn = {
       },
       planner: {
         title: 'Plan your week with standards',
-        text: 'Write your weekly plan day by day and pick standards from the official Common Core and Puerto Rico lists. The app never invents a standard code.',
+        text: 'Write your weekly plan day by day and pick standards from the official Common Core and Puerto Rico lists. What each code says fills in your expectations. The app never invents a standard code.',
         alt: 'The weekly lesson planner with the Puerto Rico standards picker open.',
       },
       schoolStandards: {

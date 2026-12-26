@@ -169,7 +169,7 @@ export const demoEs: DemoMessages = {
       },
       planner: {
         title: 'Planifique su semana con estándares',
-        text: 'Escriba su plan semanal día por día y elija estándares de las listas oficiales de Common Core y de Puerto Rico. La aplicación nunca inventa un código de estándar.',
+        text: 'Escriba su plan semanal día por día y elija estándares de las listas oficiales de Common Core y de Puerto Rico. Lo que dice cada código completa sus expectativas. La aplicación nunca inventa un código de estándar.',
         alt: 'El planificador semanal con el selector de estándares de Puerto Rico abierto.',
       },
       schoolStandards: {

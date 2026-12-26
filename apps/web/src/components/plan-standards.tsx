@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import {
   isGradeLevel,
   standardDomains,
@@ -39,6 +39,8 @@ export interface PlanStandardsProps {
   /** Both weeks share one list, subject and grade. */
   readonly selection: StandardsSelection;
   readonly onSelect: (selection: StandardsSelection) => void;
+  /** Hears what each box's codes say (see CodesBox). */
+  readonly onTexts?: ComponentProps<typeof CodesBox>['onTexts'];
   /** The categories the chosen list has codes for; null offers every category's button. */
   readonly withCodes: ReadonlySet<StandardDomain> | null;
 }
@@ -195,6 +197,7 @@ function CategoryBoxes(props: PlanStandardsProps & { readonly onUsed: () => void
         key={domain}
         initial={initial}
         described={props.options.described}
+        onTexts={props.onTexts}
         // A subject shows only its own categories, and any other one that holds codes.
         hidden={
           domains !== null && !domains.includes(domain) && !used.has(domain) && error === undefined
@@ -241,6 +244,7 @@ function CommonCoreBox(props: PlanStandardsProps & { readonly onUsed: () => void
         className="stack"
         initial={initial}
         described={options.described}
+        onTexts={props.onTexts}
         onCodes={(codes) => {
           if (codes.length > 0) props.onUsed();
         }}

@@ -2454,6 +2454,8 @@ export const deAppA = {
     smBody: 'Ressourcen für Ihre Unterrichtsplanung',
     smButton: 'Zu SM Aprendizaje',
     expectations: 'Erwartungen',
+    expectationsHint:
+      'Der Text jedes gewählten Codes wird hier ohne den Code eingefügt. Sie können ihn ändern.',
     addWeek2: 'Dieser Plan hat eine zweite Woche',
     day_Mon: 'Montag',
     day_Tue: 'Dienstag',

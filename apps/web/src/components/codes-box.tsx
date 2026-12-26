@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { typedCodes } from './codes-picker.tsx';
 
 /** What codes say, once asked for; null for a code no official list has. */
@@ -52,15 +52,29 @@ export function CodesBox(props: {
   readonly described: Readonly<Record<string, string>>;
   readonly hidden?: boolean;
   readonly onCodes: (codes: readonly string[]) => void;
+  /**
+   * Hears what the box's codes say, when the page opens and as they change; `changed` once the
+   * teacher has changed them. Keep the function the same between renders.
+   */
+  readonly onTexts?:
+    ((box: string, texts: readonly string[], changed: boolean) => void) | undefined;
   readonly className?: string;
   readonly children: ReactNode;
 }) {
   const [codes, setCodes] = useState(props.initial);
+  const [changed, setChanged] = useState(false);
+  const boxId = useId();
   const describe = useDescriptions(codes, props.described);
   const official = [...new Set(codes)].flatMap((code) => {
     const description = describe(code);
     return description === null ? [] : [{ code, description }];
   });
+  const { onTexts } = props;
+  // One string, so the effect below runs only when the words change.
+  const texts = official.map((o) => o.description.replace(/\s+/gu, ' ').trim()).join('\n');
+  useEffect(() => {
+    onTexts?.(boxId, texts === '' ? [] : texts.split('\n'), changed);
+  }, [onTexts, boxId, texts, changed]);
   return (
     <div
       className="codes-box"
@@ -75,6 +89,7 @@ export function CodesBox(props: {
         ) {
           const now = typedCodes(target);
           setCodes(now);
+          setChanged(true);
           props.onCodes(now);
         }
       }}

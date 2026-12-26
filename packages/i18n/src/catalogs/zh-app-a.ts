@@ -2346,6 +2346,7 @@ export const zhAppA = {
     smBody: '获取帮助您规划课程的资源',
     smButton: '前往 SM Aprendizaje',
     expectations: '预期',
+    expectationsHint: '您选择的每个代码的内容会添加到这里，不含代码编号。您可以修改。',
     addWeek2: '此教案包含第二周',
     day_Mon: '星期一',
     day_Tue: '星期二',

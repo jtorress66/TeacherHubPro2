@@ -166,7 +166,7 @@ export const demoPt: DemoMessages = {
       },
       planner: {
         title: 'Planeje sua semana com os padrões',
-        text: 'Escreva seu plano semanal dia a dia e escolha padrões das listas oficiais do Common Core e de Porto Rico. O aplicativo nunca inventa um código de padrão.',
+        text: 'Escreva seu plano semanal dia a dia e escolha padrões das listas oficiais do Common Core e de Porto Rico. O texto de cada código preenche as suas expectativas. O aplicativo nunca inventa um código de padrão.',
         alt: 'O planejador semanal com o seletor de padrões de Porto Rico aberto.',
       },
       schoolStandards: {

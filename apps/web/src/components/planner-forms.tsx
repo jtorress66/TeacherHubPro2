@@ -37,6 +37,7 @@ import { useCategoriesWithCodes } from './category-codes-picker.tsx';
 import { draftLanguage } from './draft-language.ts';
 import { MoreOptions } from './more-options.tsx';
 import { PlanStandards, type PlanStandardsProps } from './plan-standards.tsx';
+import { useCodeExpectations } from './use-code-expectations.ts';
 import { chosenOf, chooseList, withClassGrade } from './standards-selection.ts';
 import type { CurriculumChoice } from '../server/curriculum-choices.ts';
 import type { StandardsOptions } from '../server/plan-standards-options.ts';
@@ -156,6 +157,7 @@ function WeekFields(props: {
   const t = createTranslator(props.locale);
   const { week, errors } = props;
   const prefix = `w${String(props.index)}`;
+  const expectations = useCodeExpectations(`${prefix}.expectations`);
   return (
     <fieldset className="stack plan-week">
       <legend>{t('planner.week', { number: props.index + 1 })}</legend>
@@ -174,12 +176,19 @@ function WeekFields(props: {
         defaultValue={week.objective}
         error={errors?.[`${prefix}.objective`]}
       />
-      <PlanStandards {...props.standards} prefix={prefix} week={week} errors={errors} />
+      <PlanStandards
+        {...props.standards}
+        prefix={prefix}
+        week={week}
+        errors={errors}
+        onTexts={expectations.onTexts}
+      />
       <MoreOptions
         locale={props.locale}
         contains={[t('planner.skills'), t('planner.expectations')]}
         errors={errors}
-        fields={[`${prefix}.skills`]}
+        fields={[`${prefix}.skills`, `${prefix}.expectations`]}
+        filled={expectations.filled}
         startOpen={(week.skills ?? []).some(Boolean) || Boolean(week.expectations)}
       >
         <fieldset className="field-row plan-skills">
@@ -199,7 +208,10 @@ function WeekFields(props: {
           id={`${prefix}.expectations`}
           name={`${prefix}.expectations`}
           label={t('planner.expectations')}
+          hint={t('planner.expectationsHint')}
           defaultValue={week.expectations}
+          rows={5}
+          error={errors?.[`${prefix}.expectations`]}
         />
       </MoreOptions>
       {planWeekdays.map((weekday, j) => (
