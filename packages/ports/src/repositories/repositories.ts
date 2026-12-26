@@ -149,6 +149,8 @@ export interface PresentationRepository
   extends ScopedRepository<Presentation>, Deletable<Presentation> {
   /** Most recently updated first. */
   listByTeacher(schoolId: SchoolId, teacherId: UserId): Promise<readonly PresentationSummary[]>;
+  /** The ones chosen for a class, most recently updated first. */
+  listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly PresentationSummary[]>;
 }
 
 export interface RubricRepository extends ScopedRepository<Rubric>, Deletable<Rubric> {

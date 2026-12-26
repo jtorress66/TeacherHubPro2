@@ -117,6 +117,8 @@ describe('slide activities', () => {
       grade: null,
       theme: 'ocean',
       slides: [slide],
+      standards: [],
+      classIds: [],
       language: null,
       createdAt: new Date(0),
       updatedAt: new Date(0),

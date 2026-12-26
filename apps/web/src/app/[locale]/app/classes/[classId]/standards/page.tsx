@@ -14,6 +14,7 @@ import { TableScroll } from '../../../../../../components/table-scroll.tsx';
 import { NextStep } from '../../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../../container.ts';
 import { formatPercent } from '../../../../../../server/gradebook-display.ts';
+import { plannedText } from '../../../../../../server/planned-text.ts';
 import { reteachHref } from '../../../../../../server/reteach-prefill.ts';
 import { standardSourceName } from '../../../../../../server/standard-source.ts';
 import {
@@ -133,11 +134,9 @@ export default async function StandardsCoveragePage(props: Props) {
                         )}
                       </th>
                       <td>
-                        {row.plannedWeeks.length === 0
-                          ? t('standards.coverageNotPlanned')
-                          : row.plannedWeeks
-                              .map((date) => week.format(new Date(`${date}T00:00:00Z`)))
-                              .join(', ')}
+                        {plannedText(t, row, (date) =>
+                          week.format(new Date(`${date}T00:00:00Z`)),
+                        ) || t('standards.coverageNotPlanned')}
                       </td>
                       <td>{row.assignments}</td>
                       <td>{row.games}</td>

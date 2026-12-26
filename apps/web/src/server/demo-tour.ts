@@ -90,6 +90,7 @@ const chapters = [
       'homework',
       'aiExplanations',
       'coverage',
+      'presentationStandards',
       'curriculumMap',
     ],
     hero: 'aiExplanations',

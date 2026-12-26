@@ -260,6 +260,7 @@ export {
   presentationDraftJobKind,
   type NewPresentation,
 } from './presentations/presentations.ts';
+export { SetPresentationStandards } from './presentations/presentation-standards.ts';
 export {
   CreateRubric,
   DeleteRubric,

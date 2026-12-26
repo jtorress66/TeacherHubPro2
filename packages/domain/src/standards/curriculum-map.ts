@@ -95,6 +95,10 @@ export interface EarlierSkill {
 export interface MapRow {
   readonly standard: StandardInfo;
   readonly plannedWeeks: readonly LocalDate[];
+  /** How many of the class's presentations teach it. */
+  readonly presentations: number;
+  /** It is in a lesson plan or a presentation of the class. */
+  readonly planned: boolean;
   /** The day the teacher marked it as taught; null until they do. */
   readonly taughtOn: LocalDate | null;
   /** The assignments that test it, with results or not. */
@@ -145,13 +149,12 @@ export interface ClassMapInput extends Omit<CoverageInput, 'describe'> {
   readonly reviews?: readonly ChosenReview[];
 }
 
-const isStarted = (row: MapRow) =>
-  row.plannedWeeks.length > 0 || row.taughtOn !== null || row.assignments > 0;
+const isStarted = (row: MapRow) => row.planned || row.taughtOn !== null || row.assignments > 0;
 
 /**
  * A class's curriculum map: every standard of its grade, whether it is planned, taught, tested
- * and learned. Planned and tested come from the class's plans and confirmed results; only the
- * teacher says a standard was taught. Lettered parts count with their standard. With the school's
+ * and learned. Planned comes from the class's plans and presentations, and tested from confirmed
+ * results; only the teacher says a standard was taught. Lettered parts count with their standard. With the school's
  * schedule, it also says which are behind; and where the class is not on track, which standards of
  * the grade before could help.
  */
@@ -165,6 +168,7 @@ export function classMap(input: ClassMapInput): ClassMap {
       ...input,
       describe: book.describe,
       plannedWeeks: input.plannedWeeks.map((week) => ({ ...week, codes: wholes(week.codes) })),
+      presentations: input.presentations?.map((p) => ({ standards: wholes(p.standards) })) ?? [],
       assignments: input.assignments.map((a) => ({ ...a, standards: wholes(a.standards) })),
     }).map((row) => [row.standard.code, row]),
   );
@@ -173,13 +177,17 @@ export function classMap(input: ClassMapInput): ClassMap {
     reviews.some((review) => review.code === code && review.earlier === earlier);
   const rows = wholes([...codes]).map((code): MapRow => {
     const found = coverage.get(code);
+    const plannedWeeks = found?.plannedWeeks ?? [];
+    const presentations = found?.presentations ?? 0;
     const average = found?.average ?? null;
     const learned = found?.status === 'on_track';
     const taughtOn = taught.get(code) ?? null;
     const month = schedule?.months[code] ?? null;
     return {
       standard: book.describe(code),
-      plannedWeeks: found?.plannedWeeks ?? [],
+      plannedWeeks,
+      presentations,
+      planned: plannedWeeks.length > 0 || presentations > 0,
       taughtOn,
       assignments: found?.assignments ?? 0,
       average,
@@ -203,6 +211,7 @@ export function classMap(input: ClassMapInput): ClassMap {
   const count = (has: (row: MapRow) => boolean) => rows.filter(has).length;
   const used = [
     ...input.plannedWeeks.flatMap((week) => week.codes),
+    ...(input.presentations ?? []).flatMap((p) => p.standards),
     ...input.assignments.flatMap((a) => a.standards),
   ];
   return {
@@ -210,7 +219,7 @@ export function classMap(input: ClassMapInput): ClassMap {
     summary: {
       standards: rows.length,
       notStarted: count((row) => !isStarted(row)),
-      planned: count((row) => row.plannedWeeks.length > 0),
+      planned: count((row) => row.planned),
       taught: count((row) => row.taughtOn !== null),
       tested: count((row) => row.tested),
       learned: count((row) => row.learned),
@@ -292,7 +301,7 @@ export function schoolMaps(
       const isShown = (row: MapRow) => row.studentsScored >= minStudentsShown;
       return {
         standard,
-        planned: count((row) => row.plannedWeeks.length > 0),
+        planned: count((row) => row.planned),
         taught: count((row) => row.taughtOn !== null),
         tested: count((row) => row.tested),
         learned: count((row) => row.learned && isShown(row)),

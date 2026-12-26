@@ -44,6 +44,8 @@ describe('createPresentation', () => {
       subject: null,
       grade: null,
       theme: 'ocean',
+      standards: [],
+      classIds: [],
       language: null,
       slides: [
         {

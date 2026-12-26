@@ -332,6 +332,11 @@ export const demoEs: DemoMessages = {
         text: 'El informe de cobertura muestra cómo le fue a la clase en cada estándar que etiquetó, con un clic para volver a enseñar lo que necesita más trabajo.',
         alt: 'El informe de cobertura de estándares de una clase.',
       },
+      presentationStandards: {
+        title: 'Las diapositivas también cuentan en el plan',
+        text: 'Elija las clases y los estándares que enseña una presentación, y aparecen como planificados en el mapa curricular de cada clase. Nada se marca como enseñado hasta que usted lo diga.',
+        alt: 'Las clases y los estándares de una presentación, elegidos de la lista oficial.',
+      },
       curriculumMap: {
         title: 'Vea todo el año en un mapa',
         text: 'Todos los estándares del grado de la clase: planificados, enseñados, evaluados y aprendidos. Usted marca lo que enseñó con un toque, y la dirección elige el mes de cada estándar y ve cuántas clases van en cada paso.',

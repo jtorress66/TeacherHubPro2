@@ -6,11 +6,14 @@ import { createTranslator } from '@thp/i18n';
 import { PresentationClassroomForm } from '../../../../../components/assistant-forms.tsx';
 import { OpenInCanvaForm } from '../../../../../components/canva-forms.tsx';
 import { SaveToOneDriveForm } from '../../../../../components/microsoft-forms.tsx';
+import { Fold } from '../../../../../components/fold.tsx';
+import { PresentationStandards } from '../../../../../components/presentation-standards.tsx';
 import { SlideEditor } from '../../../../../components/slide-editor.tsx';
 import { PresentLiveForm } from '../../../../../components/lessons/present-live-form.tsx';
 import { CreateClassStep } from '../../../../../components/next-step.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { joinAddress } from '../../../../../server/join-address.ts';
+import { presentationStandardsOptions } from '../../../../../server/plan-standards-options.ts';
 import { deletePresentationAction } from '../../../../_lib/assistant-actions.ts';
 import { deleteLessonAction } from '../../../../_lib/lesson-actions.ts';
 import { requireUser } from '../../../../_lib/auth.ts';
@@ -28,7 +31,7 @@ export default async function PresentationPage(props: Props) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const { presentationId } = await props.params;
-  const { user } = await requireUser(locale);
+  const { user, school } = await requireUser(locale);
   const app = getAppContainer();
   const found = await app.getPresentation.execute({
     actor: user,
@@ -48,6 +51,7 @@ export default async function PresentationPage(props: Props) {
   const lessonsBase = `/${locale}/app/lessons`;
   const joinUrl = joinAddress(app.appUrl);
   const questions = activitySlideCount(presentation.slides);
+  const { standards } = presentation;
 
   return (
     <section className="stack">
@@ -137,6 +141,34 @@ export default async function PresentationPage(props: Props) {
           </>
         ) : null}
       </section>
+      {school.preview ? (
+        <Fold
+          id="standards"
+          title={
+            standards.length === 0
+              ? t('presentations.standardsNone')
+              : t('presentations.standardsCount', { count: standards.length })
+          }
+        >
+          {classes.length === 0 ? (
+            <CreateClassStep locale={locale} text={t('presentations.standardsNoClass')} />
+          ) : (
+            <PresentationStandards
+              locale={locale}
+              presentationId={presentation.id}
+              classes={classes.map((c) => ({ id: c.id, name: c.name }))}
+              classIds={presentation.classIds}
+              standards={standards}
+              options={presentationStandardsOptions({
+                presentation,
+                classes,
+                schoolList: school.standardsList,
+                book: await app.getStandardsBook.execute({ actor: user }),
+              })}
+            />
+          )}
+        </Fold>
+      ) : null}
       <SlideEditor
         locale={locale}
         presentation={presentation}

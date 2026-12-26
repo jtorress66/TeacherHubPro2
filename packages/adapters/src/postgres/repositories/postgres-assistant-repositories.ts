@@ -80,18 +80,45 @@ export class PostgresAiGenerationRepository implements AiGenerationRepository {
 export class PostgresPresentationRepository implements PresentationRepository {
   constructor(private readonly db: Kysely<Database>) {}
 
-  async findById(schoolId: SchoolId, id: PresentationId): Promise<Presentation | null> {
-    const row = await this.db
+  /** The school's presentations, each with the classes it is for. */
+  private rows(schoolId: SchoolId) {
+    return this.db
       .selectFrom('presentations')
       .selectAll()
-      .where('school_id', '=', schoolId)
-      .where('id', '=', id)
-      .executeTakeFirst();
-    return row === undefined ? null : presentationMapper.fromRow(row);
+      .select((eb) =>
+        eb
+          .selectFrom('presentation_classes')
+          .whereRef('presentation_classes.presentation_id', '=', 'presentations.id')
+          .select(sql<string[]>`coalesce(array_agg(class_id order by class_id), '{}')`.as('ids'))
+          .as('class_ids'),
+      )
+      .where('school_id', '=', schoolId);
   }
 
-  save(entity: Presentation): Promise<void> {
-    return upsert(this.db, 'presentations', presentationMapper.toRow(entity));
+  async findById(schoolId: SchoolId, id: PresentationId): Promise<Presentation | null> {
+    const row = await this.rows(schoolId).where('id', '=', id).executeTakeFirst();
+    return row === undefined ? null : presentationMapper.fromRow(row, row.class_ids ?? []);
+  }
+
+  async save(entity: Presentation): Promise<void> {
+    await this.db.transaction().execute(async (trx) => {
+      await upsert(trx, 'presentations', presentationMapper.toRow(entity));
+      await trx
+        .deleteFrom('presentation_classes')
+        .where('presentation_id', '=', entity.id)
+        .execute();
+      if (entity.classIds.length === 0) return;
+      await trx
+        .insertInto('presentation_classes')
+        .values(
+          entity.classIds.map((classId) => ({
+            presentation_id: entity.id,
+            class_id: classId,
+            school_id: entity.schoolId,
+          })),
+        )
+        .execute();
+    });
   }
 
   async delete(schoolId: SchoolId, id: PresentationId): Promise<void> {
@@ -107,15 +134,31 @@ export class PostgresPresentationRepository implements PresentationRepository {
     schoolId: SchoolId,
     teacherId: UserId,
   ): Promise<readonly PresentationSummary[]> {
-    const rows = await this.db
-      .selectFrom('presentations')
-      .selectAll()
-      .where('school_id', '=', schoolId)
+    const rows = await this.rows(schoolId)
       .where('teacher_id', '=', teacherId)
       .orderBy('updated_at', 'desc')
       .orderBy('id')
       .execute();
-    return rows.map((row) => presentationSummary(presentationMapper.fromRow(row)));
+    return rows.map((row) =>
+      presentationSummary(presentationMapper.fromRow(row, row.class_ids ?? [])),
+    );
+  }
+
+  async listByClass(schoolId: SchoolId, classId: ClassId): Promise<readonly PresentationSummary[]> {
+    const rows = await this.rows(schoolId)
+      .where('id', 'in', (eb) =>
+        eb
+          .selectFrom('presentation_classes')
+          .select('presentation_id')
+          .where('school_id', '=', schoolId)
+          .where('class_id', '=', classId),
+      )
+      .orderBy('updated_at', 'desc')
+      .orderBy('id')
+      .execute();
+    return rows.map((row) =>
+      presentationSummary(presentationMapper.fromRow(row, row.class_ids ?? [])),
+    );
   }
 }
 

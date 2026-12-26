@@ -124,7 +124,9 @@ export class InMemoryUserDirectory implements UserDirectory {
     await this.stores.users.save({ ...user, schoolId });
     for (const store of ownWork(this.stores)) {
       for (const row of store.all().filter((r) => r.teacherId === id)) {
-        store.replace({ ...row, schoolId } as never);
+        // The classes stay in the old school.
+        const classes = 'classIds' in row ? { classIds: [] } : {};
+        store.replace({ ...row, schoolId, ...classes } as never);
       }
     }
   }

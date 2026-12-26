@@ -154,6 +154,22 @@ describe('standardsCoverage', () => {
     ]);
   });
 
+  it('counts the presentations that cover each standard, right after the planned weeks', () => {
+    const rows = standardsCoverage({
+      plannedWeeks: [{ weekStart: week('2026-11-02'), codes: ['4.N.1.1'] }],
+      presentations: [{ standards: ['OWN.2', '4.N.1.1'] }, { standards: ['OWN.2'] }],
+      assignments: [assignment('a1', ['OWN.3'])],
+      grades: [],
+      studentIds: [ana],
+    });
+    expect(rows.map((row) => [row.standard.code, row.presentations])).toEqual([
+      ['4.N.1.1', 1],
+      ['OWN.2', 2],
+      ['OWN.3', 0],
+    ]);
+    expect(rows[1]).toMatchObject({ plannedWeeks: [], status: 'not_tested' });
+  });
+
   it('has nothing to report for a class with no plans or tagged assignments', () => {
     expect(
       standardsCoverage({

@@ -56,7 +56,7 @@ const gradeName = (
 };
 
 /** A subject as its list calls it. */
-function nameOfSubject(
+export function nameOfSubject(
   t: ReturnType<typeof createTranslator>,
   list: StandardsSelection['list'],
   subject: string,
@@ -67,7 +67,9 @@ function nameOfSubject(
 }
 
 /** The list, subject and grade the "Choose codes" buttons below show. */
-function ListChoice(props: PlanStandardsProps) {
+export function ListChoice(
+  props: Pick<PlanStandardsProps, 'locale' | 'prefix' | 'options' | 'selection' | 'onSelect'>,
+) {
   const t = createTranslator(props.locale);
   const { selection, options, prefix, onSelect } = props;
   const allCourses: Readonly<Record<string, Readonly<Record<string, string>> | undefined>> =

@@ -330,6 +330,11 @@ export const demoDe: DemoMessages = {
         text: 'Der Bericht zur Abdeckung der Standards zeigt, wie die Klasse bei jedem markierten Standard abgeschnitten hat, und mit einem Klick wiederholen Sie, was mehr Übung braucht.',
         alt: 'Der Bericht zur Abdeckung der Standards für eine Klasse.',
       },
+      presentationStandards: {
+        title: 'Auch Folien zählen zur Planung',
+        text: 'Wählen Sie die Klassen und die Standards einer Präsentation, und sie erscheinen auf der Lehrplankarte jeder Klasse als geplant. Nichts gilt als unterrichtet, bis Sie es sagen.',
+        alt: 'Die Klassen und Standards einer Präsentation, aus der offiziellen Liste gewählt.',
+      },
       curriculumMap: {
         title: 'Das ganze Jahr auf einer Karte',
         text: 'Alle Standards der Klassenstufe: geplant, unterrichtet, geprüft und gelernt. Sie markieren mit einem Tipp, was Sie unterrichtet haben, und die Schulleitung legt für jeden Standard den Monat fest und sieht, wie viele Klassen bei jedem Schritt sind.',

@@ -7,6 +7,7 @@ const fractions = 'CCSS.Math.Content.4.NF.A.1';
 const row = (overrides: Partial<StandardCoverage> = {}): StandardCoverage => ({
   standard: describeStandard(fractions),
   plannedWeeks: [],
+  presentations: 0,
   assignments: 2,
   games: 0,
   average: 62,

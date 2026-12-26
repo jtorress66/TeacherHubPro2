@@ -1,4 +1,4 @@
-import type { Selectable } from 'kysely';
+import type { Insertable, Selectable } from 'kysely';
 import {
   assistantSubjects,
   contentTypes,
@@ -48,8 +48,9 @@ export const generationMapper: TimedRowMapper<AiGeneration, AiGenerationsTable> 
   }),
 };
 
-export const presentationMapper: TimedRowMapper<Presentation, PresentationsTable> = {
-  toRow: (presentation) => ({
+/** A presentation's own row; the classes it is for are kept in `presentation_classes`. */
+export const presentationMapper = {
+  toRow: (presentation: Presentation): Insertable<PresentationsTable> => ({
     id: presentation.id,
     school_id: presentation.schoolId,
     teacher_id: presentation.teacherId,
@@ -59,11 +60,12 @@ export const presentationMapper: TimedRowMapper<Presentation, PresentationsTable
     grade: presentation.grade,
     theme: presentation.theme,
     slides: toJson(presentation.slides),
+    standards: toJson(presentation.standards),
     language: presentation.language,
     created_at: presentation.createdAt,
     updated_at: presentation.updatedAt,
   }),
-  fromRow: (row) => ({
+  fromRow: (row: Selectable<PresentationsTable>, classIds: readonly string[]): Presentation => ({
     id: row.id as PresentationId,
     schoolId: row.school_id as SchoolId,
     teacherId: row.teacher_id as UserId,
@@ -73,6 +75,8 @@ export const presentationMapper: TimedRowMapper<Presentation, PresentationsTable
     grade: nullableOneOf(gradeLevels, row.grade, 'presentations.grade'),
     theme: oneOf(presentationThemes, row.theme, 'presentations.theme'),
     slides: slidesFromJson(readJson(row.slides) as unknown[]),
+    standards: readJson(row.standards) as readonly string[],
+    classIds: classIds as readonly ClassId[],
     language: nullableOneOf(languages, row.language, 'presentations.language'),
     createdAt: row.created_at,
     updatedAt: row.updated_at,

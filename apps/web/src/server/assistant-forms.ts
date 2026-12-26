@@ -147,6 +147,21 @@ export function parseSlides(json: string): SlideInput[] | null {
   }
 }
 
+/** The classes ticked and the codes in the box, split by commas, spaces or lines. */
+export function parsePresentationStandards(data: FormData): {
+  readonly classIds: readonly ClassId[];
+  readonly standards: readonly string[];
+} {
+  const texts = (name: string) =>
+    data.getAll(name).filter((value): value is string => typeof value === 'string');
+  return {
+    classIds: texts('classIds') as ClassId[],
+    standards: texts('standards')
+      .flatMap((value) => value.split(/[\s,;]+/u))
+      .filter((code) => code !== ''),
+  };
+}
+
 export function parseSubPacketForm(data: FormData): {
   locale: Locale;
   classId: ClassId;

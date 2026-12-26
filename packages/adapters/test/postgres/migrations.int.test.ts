@@ -114,6 +114,7 @@ describe('migrations', () => {
       'plan_templates',
       'portal_links',
       'prep_batches',
+      'presentation_classes',
       'presentations',
       'progress_reports',
       'projects',
@@ -170,6 +171,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0102_presentation_standards',
           '0101_standards_schedules',
           '0100_curriculum_maps',
           '0099_own_standards',
@@ -381,10 +383,11 @@ describe('migrations', () => {
           '0099_own_standards',
           '0100_curriculum_maps',
           '0101_standards_schedules',
+          '0102_presentation_standards',
         ],
       },
     });
-    expect(await tableNames()).toHaveLength(127);
+    expect(await tableNames()).toHaveLength(128);
   });
 
   it('allows Religion and Health material and a school’s own list after 0099, and undoes both', async () => {

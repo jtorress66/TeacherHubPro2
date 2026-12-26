@@ -90,13 +90,14 @@ export function useCategoriesWithCodes(
 }
 
 /**
- * "Choose codes" for one standards category: the chosen list's (Puerto Rico or US Common Core)
- * codes for the subject, grade and that category, to tick and add to the category's box.
+ * "Choose codes" for one standards category, or for all of them: the chosen list's codes for the
+ * subject, grade and category, to tick and add to the box.
  */
 export function CategoryCodesPicker(props: {
   readonly locale: Locale;
   readonly selection: ChosenList;
-  readonly domain: StandardDomain;
+  /** Null offers every code of the subject and grade in one list. */
+  readonly domain: StandardDomain | null;
   readonly categoryLabel: string;
   /** The id of the category's text box. */
   readonly inputId: string;
@@ -104,8 +105,8 @@ export function CategoryCodesPicker(props: {
   readonly withCodes: ReadonlySet<StandardDomain> | null;
 }) {
   const t = createTranslator(props.locale);
-  const { selection } = props;
-  if (props.withCodes !== null && !props.withCodes.has(props.domain)) return null;
+  const { selection, domain } = props;
+  if (props.withCodes !== null && domain !== null && !props.withCodes.has(domain)) return null;
   return (
     <CodesPicker
       locale={props.locale}
@@ -117,7 +118,7 @@ export function CategoryCodesPicker(props: {
       separator=", "
       load={async (): Promise<PickableCode[]> =>
         (await codesFor(selection))
-          .filter((code) => code.domain === props.domain)
+          .filter((code) => domain === null || code.domain === domain)
           .map((code) => ({
             code: code.code,
             description: code.description,

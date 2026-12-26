@@ -119,6 +119,7 @@ export const schoolTables = [
   'plan_templates',
   'generation_sources',
   'ai_generations',
+  'presentation_classes',
   'presentations',
   'rubrics',
   'curriculum_guides',
