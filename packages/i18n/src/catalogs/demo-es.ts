@@ -38,7 +38,8 @@ export const demoEs: DemoMessages = {
     video: {
       introTitle: 'TeacherHubPro en dos minutos',
       outroTitle: 'Pruébelo gratis por {days} días',
-      outroLine: 'Pruebe TeacherHubPro gratis por {days} días, sin tarjeta, en teacherhubpro.com.',
+      fullTitle: 'El recorrido completo en un solo video',
+      fullText: 'Los {count} capítulos en {minutes} minutos. Elija un capítulo para ir directamente a él.',
       madeUp: 'Todos los estudiantes que aparecen son ficticios.',
     },
     // What the films say and show: the overview’s story, then each chapter’s opening question.

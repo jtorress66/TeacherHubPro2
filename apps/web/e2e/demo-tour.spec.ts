@@ -24,7 +24,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page).toHaveURL(/#live$/u);
     // Each video carries its details for search engines, so it can be listed as a video.
     const videos = (await structuredData(page)).filter((item) => item['@type'] === 'VideoObject');
-    expect(videos).toHaveLength(tourChapters.length + 1);
+    // The overview, the full tour and one for each chapter.
+    expect(videos).toHaveLength(tourChapters.length + 2);
     expect(videos[0]).toMatchObject({
       '@type': 'VideoObject',
       name: t('demo.video.introTitle'),
@@ -39,7 +40,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const reveal = live.getByRole('img', { name: t('demo.steps.liveReveal.alt') });
     await reveal.scrollIntoViewIfNeeded();
     await expect(reveal).toHaveAttribute('src', `/tour/${locale}/liveReveal.jpg`);
-    expect(await reveal.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect
+      .poll(() => reveal.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
 
     const violations = (
       await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze()
@@ -58,7 +61,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await expect(players).toHaveCount(0);
       return;
     }
-    await expect(players).toHaveCount(tourChapters.length + 1);
+    await expect(players).toHaveCount(tourChapters.length + 2);
     const label = t('demo.player.label', { title: t('demo.video.introTitle') });
     const player = page.getByRole('group', { name: label }).locator('video');
     await expect(player).toHaveAttribute('poster', overview.poster);

@@ -8,9 +8,10 @@ import { manifestSchema } from './manifest.ts';
 import { manifestPath, splitReady } from './ready.ts';
 import { planVideos } from './script.ts';
 import { makeThumbs } from './thumbs.ts';
+import { chapterList } from './timeline.ts';
 
 // `pnpm --filter @thp/tour-video make`: turns the frames from `TOUR_FRAMES=… pnpm tour:capture`
-// into narrated, scored and captioned films, one overview and one per chapter, per language.
+// into narrated, scored and captioned films, one overview, one per chapter and the full tour, per language.
 // `speak` only says and saves the lines (the part that costs money), so the filming that follows
 // can be done again for free.
 
@@ -73,7 +74,8 @@ for (const locale of ready) {
     const started = Date.now();
     const video = await makeVideo(deps, plan, locale);
     if (!video.ok) stop(locale, plan.id, video.error);
-    made.push({ ...video.value, description: plan.description });
+    const description = plan.description + chapterList(video.value.chapters);
+    made.push({ ...video.value, description });
     const minutes = ((Date.now() - started) / 60_000).toFixed(1);
     console.log(`${locale} ${plan.id}: ${String(video.value.seconds)} s (made in ${minutes} min)`);
   }

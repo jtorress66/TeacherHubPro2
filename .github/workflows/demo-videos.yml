@@ -237,7 +237,9 @@ jobs:
             only: chapter-prep chapter-assignments chapter-gradebook chapter-students chapter-games chapter-live
           - name: third
             only: chapter-learning chapter-families chapter-substitutes chapter-connections chapter-schools chapter-growth
-    timeout-minutes: 240
+          - name: full
+            only: full
+    timeout-minutes: 290
     env:
       TOUR_LOCALES: ${{ matrix.locale }}
       TOUR_ONLY: ${{ matrix.part.only }}
@@ -262,7 +264,7 @@ jobs:
           github-token: ${{ github.token }}
           path: tour-work
       - name: Make the videos
-        timeout-minutes: 220
+        timeout-minutes: 265
         run: pnpm --filter @thp/tour-video make
       - uses: actions/upload-artifact@v4
         if: always()

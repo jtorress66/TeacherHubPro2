@@ -7,6 +7,7 @@ import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { YouTubeChannelLink } from '../../../../components/social-links.tsx';
 import { tourChapters, tourImage, tourScreens, tourSteps } from '../../../../server/demo-tour.ts';
 import { demoVideo } from '../../../../server/demo-videos.ts';
+import { fullTour } from '../../../../server/full-tour.ts';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
 
@@ -24,6 +25,7 @@ export default async function DemoPage(props: LocaleParams) {
   const locale = await localeFrom(props);
   const t = createTranslator(locale);
   const overview = demoVideo(locale, 'overview');
+  const full = fullTour(locale);
   return (
     <MarketingShell locale={locale} path="/demo">
       <section className="m-section m-intro">
@@ -47,6 +49,20 @@ export default async function DemoPage(props: LocaleParams) {
             label={t('demo.player.label', { title: t('demo.video.introTitle') })}
             fallback={t('demo.player.fallback')}
             search={{ title: t('demo.video.introTitle'), description: t('demo.metaDescription') }}
+          />
+        </section>
+      )}
+      {full && (
+        <section className="demo-tour-overview demo-tour-full" aria-labelledby="demo-tour-full">
+          <h2 id="demo-tour-full">{t('demo.video.fullTitle')}</h2>
+          <p>{t('demo.video.fullText', { count: tourChapters.length, minutes: full.minutes })}</p>
+          <DemoVideoPlayer
+            video={full.video}
+            locale={locale}
+            label={t('demo.player.label', { title: t('demo.video.fullTitle') })}
+            fallback={t('demo.player.fallback')}
+            chapters={full.chapters}
+            search={{ title: t('demo.video.fullTitle'), description: t('demo.metaDescription') }}
           />
         </section>
       )}

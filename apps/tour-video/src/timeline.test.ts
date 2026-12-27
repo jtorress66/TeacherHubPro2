@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { captionsFor, sceneSeconds, speakingSeconds, toSrt } from './timeline.ts';
+import { chapterList, captionsFor, sceneSeconds, speakingSeconds, toSrt } from './timeline.ts';
 
 describe('sceneSeconds', () => {
   it('holds each screen while its narration plays, with a short breath before and after', () => {
@@ -63,5 +63,17 @@ describe('captions', () => {
         { start: 62.25, end: 3725.5, text: 'Bye.' },
       ]),
     ).toBe('1\n00:00:00,300 --> 00:00:02,500\nHello.\n\n2\n00:01:02,250 --> 01:02:05,500\nBye.\n');
+  });
+});
+
+describe('chapterList', () => {
+  it('writes the chapters the way YouTube reads them, under the description', () => {
+    expect(
+      chapterList([
+        { title: 'The story', start: 0 },
+        { title: 'Live games', start: 754.6 },
+      ]),
+    ).toBe('\n\n0:00 The story\n12:34 Live games');
+    expect(chapterList([])).toBe('');
   });
 });

@@ -18,25 +18,30 @@ import { accentParts, type Headline } from './stage/text.ts';
 
 // What each film shows and says, scene by scene. The overview tells a story, from Sunday night to
 // a week that is ready; each chapter opens with a question and then shows its screens in the
-// /demo page's own words. The captions say exactly what the voice says.
+// /demo page's own words. The full tour is all of them in one film, with one invitation at its end. The captions say exactly what the voice says.
 
 export interface Scene {
+  /** What the voice says; empty for a scene that only shows. */
   readonly narration: string;
   /** How the line is said; the narrator's usual voice without one. */
   readonly mood?: SpeechMood;
   readonly sky: SkyMoment['sky'];
+  /** Turns the sky's colours, so each chapter has its own light. */
+  readonly hue: number;
+  /** In a film of several chapters, the name of the one this scene opens. */
+  readonly opens?: string;
+  /** The film's still picture is taken here. */
+  readonly still?: boolean;
   /** Draws the scene once its length is known. */
   readonly draw: (seconds: number) => string;
 }
 
 export interface VideoPlan {
-  /** `overview` or `chapter-{id}`; also the file name. */
+  /** `overview`, `chapter-{id}` or `full`; also the file name. */
   readonly id: string;
   readonly title: string;
   /** For the video site: what it shows, that its students are made up, and the tour's link. */
   readonly description: string;
-  /** Turns the sky's colours, so each chapter has its own light. */
-  readonly hue: number;
   readonly scenes: readonly Scene[];
 }
 
@@ -82,7 +87,7 @@ const spoken = (locale: Locale, ...lines: readonly string[]): string =>
     .map((line) => (/[.!?。！？]$/u.test(line) ? line : `${line}${locale === 'zh' ? '。' : '.'}`))
     .join(locale === 'zh' ? '' : ' ');
 
-/** The overview and one film per chapter, for one language. */
+/** The overview, one film per chapter and the full tour, for one language. */
 export function planVideos(manifest: Manifest, locale: Locale, trialDays: number): VideoPlan[] {
   const t = createTranslator(locale);
   const say = (key: string) => t(key as MessageKey);
@@ -96,9 +101,11 @@ export function planVideos(manifest: Manifest, locale: Locale, trialDays: number
     step: Manifest['steps'][number],
     index: number,
     words: { readonly show: string; readonly narration: string },
+    hue: number,
   ): Scene => ({
     narration: words.narration,
     sky: 'day',
+    hue,
     draw: (seconds) =>
       screenScene({
         headline: headline(words.show),
@@ -128,17 +135,30 @@ export function planVideos(manifest: Manifest, locale: Locale, trialDays: number
     play: (show) => crowdScene({ headline: show, image: framePath(locale, 'livePlayer') }),
     languages: (show) => helloScene(show),
   };
-  const finale = (narration: string): Scene => ({
-    narration,
+  const ending = {
+    address: 'teacherhubpro.com',
+    footer: madeUp,
+    thumbs: thumbsOf(manifest.steps),
+  };
+  /** The invitation to a free trial. */
+  const finale: Scene = {
+    narration: t('demo.story.finaleSay', { days: trialDays }),
     sky: 'day',
+    hue: 0,
     draw: () =>
       finaleScene({
+        ...ending,
         title: headline(t('demo.video.outroTitle', { days: trialDays })),
-        address: 'teacherhubpro.com',
         button: t('marketing.nav.startTrial'),
-        footer: madeUp,
-        thumbs: thumbsOf(manifest.steps),
       }),
+  };
+  /** A chapter's quiet ending: only the name. */
+  const signOff = (hue: number): Scene => ({
+    narration: '',
+    sky: 'day',
+    hue,
+    draw: () =>
+      finaleScene({ ...ending, title: { lead: '', accent: 'TeacherHubPro' }, button: null }),
   });
   const describe = (text: string) =>
     `${text}
@@ -146,17 +166,17 @@ export function planVideos(manifest: Manifest, locale: Locale, trialDays: number
 ${madeUp}
 https://teacherhubpro.com/${locale}/demo`;
 
-  const overview: VideoPlan = {
+  const overview = {
     id: 'overview',
     title: t('demo.video.introTitle'),
     description: describe(t('demo.metaDescription')),
-    hue: 0,
     scenes: [
       {
         narration: t('demo.story.nightSay'),
-        mood: 'quiet',
-        sky: 'night',
-        draw: (seconds) =>
+        mood: 'quiet' as const,
+        sky: 'night' as const,
+        hue: 0,
+        draw: (seconds: number) =>
           nightScene({
             clock: t('demo.story.clock'),
             title: t('demo.story.nightShow'),
@@ -166,8 +186,9 @@ https://teacherhubpro.com/${locale}/demo`;
       },
       {
         narration: t('demo.story.dawnSay'),
-        mood: 'hopeful',
-        sky: 'dawn',
+        mood: 'hopeful' as const,
+        sky: 'dawn' as const,
+        hue: 0,
         draw: () => dawnScene({ title: headline(t('demo.story.dawnShow')), name: 'TeacherHubPro' }),
       },
       ...story.flatMap(({ line, step }, index) => {
@@ -176,30 +197,34 @@ https://teacherhubpro.com/${locale}/demo`;
         const draw = drawn[line];
         if (draw !== undefined) {
           const picture = (seconds: number) => draw(headline(show), seconds);
-          return [{ narration, sky: 'day' as const, draw: picture }];
+          return [
+            { narration, sky: 'day' as const, hue: 0, still: line === 'play', draw: picture },
+          ];
         }
         const shown = step === null ? undefined : stepOf.get(step);
-        return shown === undefined ? [] : [screen(shown, index, { show, narration })];
+        return shown === undefined ? [] : [screen(shown, index, { show, narration }, 0)];
       }),
-      finale(t('demo.story.finaleSay', { days: trialDays })),
     ],
   };
 
-  const chapters = manifest.chapters.map((chapter, chapterIndex): VideoPlan => {
+  const chapters = manifest.chapters.map((chapter, chapterIndex) => {
     const title = say(`demo.chapters.${chapter.id}.title`);
     const intro = say(`demo.chapters.${chapter.id}.intro`);
     const question = say(`demo.hooks.${chapter.id}`);
     const steps = manifest.steps.filter((step) => step.chapter === chapter.id);
+    const hue = hueOf(chapterIndex);
     return {
       id: `chapter-${chapter.id}`,
+      name: title,
       title: `TeacherHubPro: ${title}`,
       description: describe(intro),
-      hue: hueOf(chapterIndex),
+      hue,
       scenes: [
         {
           narration: spoken(locale, question, title, intro),
-          sky: 'day',
-          draw: (seconds) =>
+          sky: 'day' as const,
+          hue,
+          draw: (seconds: number) =>
             ringScene({
               kicker: t('demo.chapterNumber', { n: chapterIndex + 1 }),
               question: headline(question),
@@ -211,15 +236,36 @@ https://teacherhubpro.com/${locale}/demo`;
         },
         ...steps.map((step, index) => {
           const show = say(`demo.steps.${step.id}.title`);
-          return screen(step, index, {
-            show,
-            narration: spoken(locale, show, say(`demo.steps.${step.id}.text`)),
-          });
+          const narration = spoken(locale, show, say(`demo.steps.${step.id}.text`));
+          return screen(step, index, { show, narration }, hue);
         }),
-        finale(t('demo.video.outroLine', { days: trialDays })),
       ],
     };
   });
 
-  return [overview, ...chapters];
+  /** A film's scenes as a chapter of the full tour, marked where it opens. */
+  const within = (name: string, scenes: readonly Scene[]): Scene[] =>
+    scenes.map((scene, i) => (i === 0 ? { ...scene, opens: name } : scene));
+  const film = ({ id, title, description }: Omit<VideoPlan, 'scenes'>, scenes: Scene[]) => ({
+    id,
+    title,
+    description,
+    scenes,
+  });
+  return [
+    film(overview, [...overview.scenes.map((scene) => ({ ...scene, still: false })), finale]),
+    ...chapters.map((chapter) => film(chapter, [...chapter.scenes, signOff(chapter.hue)])),
+    film(
+      {
+        id: 'full',
+        title: t('demo.video.fullTitle'),
+        description: describe(t('demo.metaDescription')),
+      },
+      [
+        ...within(overview.title, overview.scenes),
+        ...chapters.flatMap((chapter) => within(chapter.name, chapter.scenes)),
+        finale,
+      ],
+    ),
+  ];
 }

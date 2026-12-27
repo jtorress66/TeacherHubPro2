@@ -33,7 +33,8 @@ const limits: VideoWorkflowLimits = {
 /** What each filming machine makes. */
 const parts = [...workflow.matchAll(/^ +only: (.+)$/gmu)].map((m) => (m[1] ?? '').split(' '));
 const stepsIn = (part: readonly string[]): number =>
-  tourSteps.filter((step) => part.includes(`chapter-${step.chapter}`)).length;
+  tourSteps.filter((step) => part.includes('full') || part.includes(`chapter-${step.chapter}`))
+    .length;
 
 describe('the demo video run', () => {
   it('leaves time to spare for the current tour', () => {
@@ -41,8 +42,8 @@ describe('the demo video run', () => {
     expect(videoRunBudget(tourSteps.length, filmed, limits).problems).toEqual([]);
   });
 
-  it('films the overview and every chapter, each once', () => {
-    const wanted = ['overview', ...tourChapters.map((chapter) => `chapter-${chapter.id}`)];
+  it('films the overview, every chapter and the full tour, each once', () => {
+    const wanted = ['overview', ...tourChapters.map((chapter) => `chapter-${chapter.id}`), 'full'];
     expect(parts.flat().sort()).toEqual(wanted.sort());
   });
 

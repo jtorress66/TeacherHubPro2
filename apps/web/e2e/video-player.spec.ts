@@ -1,16 +1,39 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page, type Route } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
+import { tourChapters } from '../src/server/demo-tour.ts';
 import { demoVideosHost } from '../src/server/demo-videos.ts';
+import { fullTour } from '../src/server/full-tour.ts';
 
 const clip = readFileSync(new URL('./fixtures/sample-video.mp4', import.meta.url));
+/** 25 minutes of plain blue, for a video with chapters. */
+const longClip = readFileSync(new URL('./fixtures/long-video.mp4', import.meta.url));
 const captions = readFileSync(new URL('./fixtures/sample-captions.vtt', import.meta.url));
+
+/** Answers with the part of the clip the browser asks for, as a video host does, so it can jump. */
+function playable(route: Route, body: Buffer) {
+  const [, first = '0', last = ''] =
+    /bytes=(\d+)-(\d*)/u.exec(route.request().headers().range ?? '') ?? [];
+  const from = Number(first);
+  const to = last === '' ? body.length - 1 : Number(last);
+  return route.fulfill({
+    status: 206,
+    body: body.subarray(from, to + 1),
+    contentType: 'video/mp4',
+    headers: {
+      'accept-ranges': 'bytes',
+      'access-control-allow-origin': '*',
+      'content-range': `bytes ${String(from)}-${String(to)}/${String(body.length)}`,
+    },
+  });
+}
 
 /** Plays a 4-second local clip and its captions in place of the published videos. */
 async function localVideos(page: Page) {
   await page.route(`${demoVideosHost}/**`, (route) => {
     const url = route.request().url();
+    if (url.endsWith('/full.mp4')) return playable(route, longClip);
     if (url.endsWith('.mp4')) {
       return route.fulfill({ body: clip, contentType: 'video/mp4' });
     }
@@ -87,5 +110,62 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     ).toBeVisible();
     expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
     await page.screenshot({ path: test.info().outputPath(`player-${locale}.png`) });
+  });
+
+  test(`the full tour plays from the chapter a visitor chooses (${locale})`, async ({ page }) => {
+    await localVideos(page);
+    await page.goto(`/${locale}/demo`);
+    const tour = fullTour(locale);
+    if (tour === null) throw new Error('no full tour');
+    const section = page.getByRole('region', { name: t('demo.video.fullTitle') });
+    await expect(
+      section.getByText(
+        t('demo.video.fullText', { count: tourChapters.length, minutes: tour.minutes }),
+      ),
+    ).toBeVisible();
+    const chapters = section.getByRole('list', { name: t('demo.contents') });
+    await expect(chapters.getByRole('button')).toHaveCount(tourChapters.length + 1);
+
+    // Choosing a chapter plays the video from there, and the list and the bar say where it is.
+    const video = section.locator('video');
+    const at = () => video.evaluate((v: HTMLVideoElement) => v.currentTime);
+    const opens = (id: 'live' | 'gradebook') =>
+      tour.chapters[tourChapters.findIndex((chapter) => chapter.id === id) + 1]?.start ?? 0;
+    const live = chapters.getByRole('button', { name: t('demo.chapters.live.title') });
+    await live.click();
+    await expect.poll(at).toBeGreaterThan(opens('live') + 0.2);
+    expect(await at()).toBeLessThan(opens('live') + 20);
+    await expect(live).toHaveAttribute('aria-current', 'true');
+    await expect(section.getByTestId('video-chapter')).toHaveText(t('demo.chapters.live.title'));
+
+    const gradebook = chapters.getByRole('button', { name: t('demo.chapters.gradebook.title') });
+    await gradebook.click();
+    await expect.poll(at).toBeLessThan(opens('gradebook') + 20);
+    expect(await at()).toBeGreaterThanOrEqual(opens('gradebook') - 0.1);
+    await expect(gradebook).toHaveAttribute('aria-current', 'true');
+    await expect(live).not.toHaveAttribute('aria-current');
+    const violations = (
+      await new AxeBuilder({ page })
+        .include('.demo-tour-full')
+        .withTags(['wcag2a', 'wcag2aa'])
+        .analyze()
+    ).violations;
+    expect(violations).toEqual([]);
+    await section.screenshot({ path: test.info().outputPath(`full-${locale}.png`) });
+
+    // On a phone the chapters are a strip to swipe; the page itself never runs off the screen.
+    await page.setViewportSize({ width: 320, height: 720 });
+    await section.scrollIntoViewIfNeeded();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+    // Every button of the bar fits in the picture, full screen included.
+    const right = async (part: Locator) => {
+      const box = await part.boundingBox();
+      return (box?.x ?? 0) + (box?.width ?? 0);
+    };
+    const fullScreen = section.getByRole('button', { name: t('demo.player.fullscreen') });
+    expect(await right(fullScreen)).toBeLessThan(await right(video));
+    await section.screenshot({ path: test.info().outputPath(`full-phone-${locale}.png`) });
   });
 }

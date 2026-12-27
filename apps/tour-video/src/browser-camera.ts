@@ -34,13 +34,18 @@ export class BrowserCamera implements Camera {
     private readonly cameras: number,
   ) {}
 
-  async film(html: string, seconds: number, folder: string): Promise<readonly string[]> {
+  async film(
+    page: (from: number, to: number) => string,
+    seconds: number,
+    folder: string,
+  ): Promise<readonly string[]> {
     await mkdir(folder, { recursive: true });
     const browser = await chromium.launch();
     try {
       return await Promise.all(
         shares(Math.round(seconds * filmFps), this.cameras).map(async (share, index) => {
           const part = join(folder, `part-${String(index).padStart(2, '0')}.mp4`);
+          const html = page(share.from / filmFps, share.to / filmFps);
           await this.record(await this.open(browser, html), share, part);
           return part;
         }),

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { clock, keyAction, nextSpeed, playedPercent, seekTo } from './video-player-logic.ts';
+import {
+  chapterAt,
+  clock,
+  keyAction,
+  nextSpeed,
+  playedPercent,
+  seekTo,
+} from './video-player-logic.ts';
 
 describe('the video player', () => {
   it('shows times as minutes and seconds, and hours only when needed', () => {
@@ -13,6 +20,20 @@ describe('the video player', () => {
     expect(clock(Number.NaN)).toBe('0:00');
     expect(clock(Number.POSITIVE_INFINITY)).toBe('0:00');
     expect(clock(-4)).toBe('0:00');
+  });
+
+  it('knows which chapter is playing', () => {
+    const chapters = [
+      { title: 'The story', start: 0, number: null },
+      { title: 'Getting started', start: 90.5, number: 1 },
+      { title: 'Classes', start: 150, number: 2 },
+    ];
+    expect(chapterAt(chapters, 0)?.title).toBe('The story');
+    expect(chapterAt(chapters, 90.4)?.title).toBe('The story');
+    // A jump to a chapter lands on it, even when the video rounds the moment down a little.
+    expect(chapterAt(chapters, 90.45)?.title).toBe('Getting started');
+    expect(chapterAt(chapters, 999)?.title).toBe('Classes');
+    expect(chapterAt([], 5)).toBeNull();
   });
 
   it('steps through the speeds and comes back to normal', () => {

@@ -70,3 +70,16 @@ export const toSrt = (cues: readonly Cue[]): string =>
   cues
     .map((cue, i) => `${String(i + 1)}\n${stamp(cue.start)} --> ${stamp(cue.end)}\n${cue.text}\n`)
     .join('\n');
+
+/** Chapters for a video's description: YouTube turns these lines into its own chapter marks. */
+export const chapterList = (
+  chapters: readonly { readonly title: string; readonly start: number }[],
+): string =>
+  chapters.length === 0
+    ? ''
+    : `\n\n${chapters
+        .map(({ title, start }) => {
+          const seconds = Math.floor(start);
+          return `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')} ${title}`;
+        })
+        .join('\n')}`;

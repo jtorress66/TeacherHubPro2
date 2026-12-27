@@ -28,8 +28,13 @@ const en = createTranslator('en');
 describe('planVideos', () => {
   const videos = planVideos(manifest, 'en', 7);
 
-  it('makes a short overview, then one video per chapter', () => {
-    expect(videos.map((v) => v.id)).toEqual(['overview', 'chapter-live', 'chapter-families']);
+  it('makes a short overview, one video per chapter, then the full tour', () => {
+    expect(videos.map((v) => v.id)).toEqual([
+      'overview',
+      'chapter-live',
+      'chapter-families',
+      'full',
+    ]);
     expect(videos[0]?.title).toBe(en('demo.video.introTitle'));
     expect(videos[1]?.title).toBe(`TeacherHubPro: ${en('demo.chapters.live.title')}`);
   });
@@ -86,7 +91,30 @@ https://teacherhubpro.com/en/demo`,
       `${en('demo.steps.liveLobby.title')}. ${en('demo.steps.liveLobby.text')}`,
     );
     expect(scenes[1]?.draw(6)).toContain('frames/en/liveLobby.png');
-    expect(scenes.at(-1)?.narration).toBe(en('demo.video.outroLine', { days: 7 }));
+    // It ends on a quiet logo: only the overview and the full tour invite to a trial.
+    expect(scenes.at(-1)?.narration).toBe('');
+    expect(scenes.at(-1)?.draw(4)).toContain('teacherhubpro.com');
+    expect(scenes.at(-1)?.draw(4)).not.toContain(en('marketing.nav.startTrial'));
+  });
+
+  it('tells the whole tour in one film: the story, every chapter, and one invitation', () => {
+    const [overview, live, families, full] = videos;
+    const said = (plan: typeof full) => plan?.scenes.map((s) => s.narration) ?? [];
+    expect(full?.title).toBe(en('demo.video.fullTitle'));
+    expect(said(full)).toEqual([
+      ...said(overview).slice(0, -1),
+      ...said(live).slice(0, -1),
+      ...said(families).slice(0, -1),
+      en('demo.story.finaleSay', { days: 7 }),
+    ]);
+    // Each chapter is marked where it opens, so the player can jump to it.
+    expect(full?.scenes.flatMap((s) => (s.opens === undefined ? [] : [s.opens]))).toEqual([
+      en('demo.video.introTitle'),
+      en('demo.chapters.live.title'),
+      en('demo.chapters.families.title'),
+    ]);
+    // Its still is the class playing, not the overview's.
+    expect(full?.scenes.filter((s) => s.still === true)).toHaveLength(1);
   });
 
   it('lets the camera travel over a screen whose whole page is the point', () => {

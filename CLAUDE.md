@@ -117,7 +117,8 @@ pnpm tour:capture  # retake the /demo tour's screenshots (TOUR_LOCALES=en for on
 #  the narrated videos: CI → Make demo videos, only when the owner OKs the cost. A new look for
 #  videos already recorded is free: the same workflow with material_run = the earlier run's number;
 #  it publishes them to Bunny, and CI → Publish demo videos re-publishes an earlier run for free;
-#  list the printed folders in apps/web/src/server/demo-videos.ts for /demo to play them)
+#  list the printed folders in apps/web/src/server/demo-videos.ts, and the times of each
+#  videos-full.json in full-tour.ts, for /demo to play them)
 pnpm typecheck
 pnpm lint
 ```
