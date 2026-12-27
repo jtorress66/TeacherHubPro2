@@ -19,10 +19,10 @@ const publicDir = fileURLToPath(new URL('../../public', import.meta.url));
 const framesSetting = process.env.TOUR_FRAMES?.trim() ?? '';
 export const framesDir = framesSetting === '' ? null : framesSetting;
 
-/** Laptop screens are drawn at 1.5× so a video frame is sharp at 1920 pixels wide. */
-const desktopScale = 1.5;
+/** Laptop screens are drawn at 2× so they stay sharp when a film's camera comes close. */
+const desktopScale = 2;
 
-/** A highlighted area on a frame, in the frame's own pixels. */
+/** A highlighted area of a screen, in its own CSS pixels. */
 export interface FrameFocus {
   readonly x: number;
   readonly y: number;
@@ -81,12 +81,11 @@ export async function shot(
   });
   if (framesDir === null) return { id: step, device, focus: null };
 
-  // A clean frame: the video's scene pops the focus area out of it (tour-motion.ts).
-  const box = focus === undefined ? null : await focus.boundingBox();
+  // A clean frame: the film's camera dives into the focus area (apps/tour-video/src/stage).
+  const box = focus === undefined ? await mainPart(page) : await focus.boundingBox();
   const frame = join(framesDir, 'frames', locale, `${step}.png`);
   mkdirSync(dirname(frame), { recursive: true });
   await page.screenshot({ path: frame, animations: 'disabled', caret: 'hide' });
-  const pixels = device === 'desktop' ? desktopScale : 2;
   return {
     id: step,
     device,
@@ -94,13 +93,29 @@ export async function shot(
       box === null
         ? null
         : {
-            x: Math.round(box.x * pixels),
-            y: Math.round(box.y * pixels),
-            width: Math.round(box.width * pixels),
-            height: Math.round(box.height * pixels),
+            x: Math.round(box.x),
+            y: Math.round(box.y),
+            width: Math.round(box.width),
+            height: Math.round(box.height),
           },
   };
 }
+
+/** What a screen is about when its step names nothing: its first table, form or card in sight. */
+const mainPart = (page: Page): Promise<FrameFocus | null> =>
+  page.evaluate(() => {
+    const parts = document.querySelectorAll(
+      'main table, main article, main form, main dl, main fieldset, main .card',
+    );
+    for (const part of parts) {
+      const { x, y, width, height } = part.getBoundingClientRect();
+      const seen = Math.min(height, window.innerHeight - y);
+      if (y >= 0 && width >= window.innerWidth * 0.3 && seen >= 90 && seen <= 560) {
+        return { x, y, width, height: seen };
+      }
+    }
+    return null;
+  });
 
 /** Writes what the video tool needs to know about a language's frames. */
 export function writeManifest(locale: Locale, manifest: unknown): void {

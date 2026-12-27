@@ -3,6 +3,13 @@ import { createTranslator } from '@thp/i18n';
 import type { Manifest } from './manifest.ts';
 import { planVideos } from './script.ts';
 
+const first = {
+  id: 'liveLobby',
+  chapter: 'live',
+  device: 'desktop' as const,
+  focus: { x: 10, y: 20, width: 300, height: 90 },
+};
+
 const manifest: Manifest = {
   locale: 'en',
   chapters: [
@@ -10,12 +17,7 @@ const manifest: Manifest = {
     { id: 'families', hero: 'parentPortal' },
   ],
   steps: [
-    {
-      id: 'liveLobby',
-      chapter: 'live',
-      device: 'desktop',
-      focus: { x: 10, y: 20, width: 30, height: 40 },
-    },
+    first,
     { id: 'liveReveal', chapter: 'live', device: 'desktop', focus: null },
     { id: 'parentPortal', chapter: 'families', device: 'phone', focus: null },
   ],
@@ -42,32 +44,55 @@ https://teacherhubpro.com/en/demo`,
     expect(videos[1]?.description.startsWith(en('demo.chapters.live.intro'))).toBe(true);
   });
 
-  it('opens the overview with its card, shows each chapter’s hero screen, and ends on the trial', () => {
+  it('tells the overview as a story, from Sunday night to the trial', () => {
     const scenes = videos[0]?.scenes ?? [];
-    expect(scenes.map((s) => s.motion)).toEqual([
-      'motion/en/card-intro',
-      'motion/en/liveReveal',
-      'motion/en/parentPortal',
-      'motion/en/card-outro',
-    ]);
-    expect(scenes[0]?.narration).toBe(en('demo.video.introLine'));
-    expect(scenes[1]?.narration).toBe(
-      `${en('demo.chapters.live.title')}. ${en('demo.chapters.live.intro')}`,
-    );
-    expect(scenes.at(-1)?.narration).toBe(en('demo.video.outroLine', { days: 7 }));
+    expect(scenes.map((s) => s.sky).slice(0, 3)).toEqual(['night', 'dawn', 'day']);
+    expect(scenes[0]?.narration).toBe(en('demo.story.nightSay'));
+    expect(scenes[0]?.mood).toBe('quiet');
+    expect(scenes.at(-1)?.narration).toBe(en('demo.story.finaleSay', { days: 7 }));
+    expect(scenes.at(-1)?.draw(6)).toContain('teacherhubpro.com');
   });
 
-  it('walks a chapter step by step, each screen with its recorded motion', () => {
-    const scenes = videos[1]?.scenes ?? [];
-    expect(scenes.map((s) => s.motion)).toEqual([
-      'motion/en/card-chapter-live',
-      'motion/en/liveLobby',
-      'motion/en/liveReveal',
-      'motion/en/card-outro',
+  it('shows the story’s own pictures, and only screens that were recorded', () => {
+    const scenes = videos[0]?.scenes ?? [];
+    const drawn = scenes.map((s) => s.draw(6));
+    // One sentence, the class playing, the right answer, families, and seven languages.
+    expect(scenes).toHaveLength(8);
+    expect(drawn[2]).toContain(en('planner.day_Fri'));
+    expect(drawn[3]).toContain('frames/en/livePlayer.png');
+    expect(drawn[4]).toContain('frames/en/liveReveal.png');
+    expect(drawn[4]).toContain('confetti');
+    expect(drawn[5]).toContain('frames/en/parentPortal.png');
+    expect(drawn[6]).toContain('Bonjour');
+  });
+
+  it('promises no more than the Prep Agent makes: one plan, one quiz and one note a week', () => {
+    const week = videos[0]?.scenes[2]?.draw(6) ?? '';
+    const times = (piece: 'piece1' | 'piece2' | 'piece4' | 'piece5') =>
+      week.split(`</i>${en(`demo.story.${piece}`)}<`).length - 1;
+    expect([times('piece1'), times('piece2'), times('piece4'), times('piece5')]).toEqual([
+      1, 5, 1, 1,
     ]);
+  });
+
+  it('opens a chapter with its question, then walks it step by step', () => {
+    const scenes = videos[1]?.scenes ?? [];
+    expect(scenes).toHaveLength(4);
+    expect(scenes[0]?.narration).toBe(
+      `${en('demo.hooks.live')} ${en('demo.chapters.live.title')}. ${en('demo.chapters.live.intro')}`,
+    );
+    expect(scenes[0]?.draw(6)).toContain('thumbs/en/liveLobby.jpg');
     expect(scenes[1]?.narration).toBe(
       `${en('demo.steps.liveLobby.title')}. ${en('demo.steps.liveLobby.text')}`,
     );
+    expect(scenes[1]?.draw(6)).toContain('frames/en/liveLobby.png');
+    expect(scenes.at(-1)?.narration).toBe(en('demo.video.outroLine', { days: 7 }));
+  });
+
+  it('lets the camera travel over a screen whose whole page is the point', () => {
+    const steps = [{ ...first, id: 'assistantSources', chapter: 'live' }];
+    const chapter = planVideos({ ...manifest, steps }, 'en', 7)[1];
+    expect(chapter?.scenes[1]?.draw(6)).not.toContain('class="spot"');
   });
 
   it('joins a title and its words the way the language writes sentences', () => {

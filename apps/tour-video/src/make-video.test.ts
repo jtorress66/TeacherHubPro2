@@ -1,22 +1,36 @@
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { err, ok } from '@thp/domain';
-import { makeVideo, type Files, type Media, type Voice } from './make-video.ts';
+import {
+  makeVideo,
+  skiesOf,
+  speakLines,
+  type Camera,
+  type Files,
+  type Media,
+  type Voice,
+} from './make-video.ts';
+import type { SpeechMood } from './narrator.ts';
 import type { VideoPlan } from './script.ts';
 
 const plan: VideoPlan = {
   id: 'chapter-live',
   title: 'TeacherHubPro: Live classroom games',
   description: 'Play together.',
+  hue: 0,
   scenes: [
-    { motion: 'motion/en/card-chapter-live', narration: 'Live games.' },
-    { motion: 'motion/en/liveLobby', narration: 'Start a live game. Students join with a PIN.' },
+    { narration: 'Live games.', mood: 'quiet', sky: 'night', draw: () => '<p>card</p>' },
+    {
+      narration: 'Start a live game. Students join with a PIN.',
+      sky: 'day',
+      draw: (seconds) => `<p>lobby for ${String(seconds)}</p>`,
+    },
   ],
 };
 
 class FakeMedia implements Media {
   readonly runs: (readonly string[])[] = [];
-  constructor(private readonly audioSeconds = 2) {}
+  constructor(private readonly audioSeconds = 3) {}
   seconds() {
     return Promise.resolve(this.audioSeconds);
   }
@@ -27,40 +41,47 @@ class FakeMedia implements Media {
 }
 
 class MemoryFiles implements Files {
-  readonly written = new Map<string, string>();
-  write(path: string, text: string) {
-    this.written.set(path, text);
+  readonly written = new Map<string, string | Uint8Array>();
+  write(path: string, content: string | Uint8Array) {
+    this.written.set(path, content);
     return Promise.resolve();
   }
 }
 
-const voice: Voice = { speak: (text) => Promise.resolve(ok(`voice/${String(text.length)}.mp3`)) };
+class FakeCamera implements Camera {
+  readonly filmed: { readonly page: string; readonly seconds: number }[] = [];
+  film(page: string, seconds: number, folder: string) {
+    this.filmed.push({ page, seconds });
+    return Promise.resolve([`${folder}/part-00.mp4`]);
+  }
+}
+
+class FakeVoice implements Voice {
+  readonly said: { readonly text: string; readonly mood: SpeechMood | undefined }[] = [];
+  speak(text: string, _language: string, mood?: SpeechMood) {
+    this.said.push({ text, mood });
+    return Promise.resolve(ok(`voice/${String(text.length)}.mp3`));
+  }
+}
 
 const deps = (media = new FakeMedia(), paced = false) => ({
-  voice,
+  voice: new FakeVoice(),
   media,
   files: new MemoryFiles(),
-  framesDir: 'shots',
+  camera: new FakeCamera(),
   outDir: 'out',
   paced,
 });
 
 describe('makeVideo', () => {
-  it('renders each scene from its frame and narration, then joins them into one file', async () => {
+  it('films the whole story in one go, each scene as long as its line needs', async () => {
     const d = deps();
     const result = await makeVideo(d, plan, 'en');
 
-    const media = d.media;
-    expect(media.runs).toHaveLength(3);
-    expect(media.runs[0]).toContain(`${join('shots', 'motion/en/card-chapter-live')}/hold.png`);
-    expect(media.runs[1]).toContain('voice/44.mp3');
-    expect(media.runs[2]).toEqual(
-      expect.arrayContaining(['concat', join('out', 'en', 'chapter-live.mp4')]),
-    );
-    // Joining keeps the picture as it is and evens the voice to YouTube's loudness.
-    expect(media.runs[2]).toEqual(
-      expect.arrayContaining(['-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11']),
-    );
+    // Each scene: 0.55 s to arrive, 3 s of voice, 0.5 s to take it in.
+    expect(d.camera.filmed).toHaveLength(1);
+    expect(d.camera.filmed[0]?.seconds).toBeCloseTo(8.1);
+    expect(d.camera.filmed[0]?.page).toContain('lobby for 4.05');
     expect(result).toEqual({
       ok: true,
       value: {
@@ -68,32 +89,82 @@ describe('makeVideo', () => {
         title: plan.title,
         file: join('out', 'en', 'chapter-live.mp4'),
         captions: join('out', 'en', 'chapter-live.srt'),
-        seconds: 6.2,
+        seconds: 8.1,
+        // Just after daylight comes, when the words are all there.
+        poster: 6.8,
       },
     });
+  });
+
+  it('puts the voice over its own music, then joins picture and sound', async () => {
+    const d = deps();
+    await makeVideo(d, plan, 'en');
+    const work = resolve('out', 'work', 'en', 'chapter-live');
+    expect(d.files.written.get(join(work, 'music.wav'))).toBeInstanceOf(Uint8Array);
+    expect(d.media.runs).toHaveLength(2);
+    expect(d.media.runs[0]).toEqual(
+      expect.arrayContaining(['voice/11.mp3', 'voice/44.mp3', join(work, 'music.wav')]),
+    );
+    expect(d.media.runs[1]?.at(-1)).toBe(join('out', 'en', 'chapter-live.mp4'));
+  });
+
+  it('says each line in its mood', async () => {
+    const d = deps();
+    await makeVideo(d, plan, 'en');
+    expect(d.voice.said.map((line) => line.mood)).toEqual(['quiet', undefined]);
   });
 
   it('writes captions that follow each scene’s start', async () => {
     const d = deps();
     await makeVideo(d, plan, 'en');
-    const srt = d.files.written.get(join('out', 'en', 'chapter-live.srt')) ?? '';
-    expect(srt).toContain('00:00:00,300 --> 00:00:02,300\nLive games.');
-    expect(srt).toContain('00:00:03,400 --> ');
+    const srt = d.files.written.get(join('out', 'en', 'chapter-live.srt'));
+    expect(srt).toContain('00:00:00,550 --> 00:00:03,550\nLive games.');
+    expect(srt).toContain('00:00:04,600 --> ');
     expect(srt).toContain('Students join with a PIN.');
   });
 
   it('holds scenes as long as their words take to say when the voice is a silent stand-in', async () => {
     const result = await makeVideo(deps(new FakeMedia(0.25), true), plan, 'en');
-    // "Live games." (2 words) holds the 3-second minimum; the second line (9 words) takes 3.6 s.
-    expect(result.ok && result.value.seconds).toBeCloseTo(3 + 0.3 + 3.6 + 0.8);
+    // "Live games." holds the shortest scene; the second line (9 words) takes 3.6 s.
+    expect(result.ok && result.value.seconds).toBeCloseTo(3.4 + 0.55 + 3.6 + 0.5, 1);
   });
 
-  it('stops with the scene whose narration failed', async () => {
+  it('stops with the scene whose narration failed, before filming anything', async () => {
     const failing: Voice = { speak: () => Promise.resolve(err({ code: 'rate_limited' })) };
-    const result = await makeVideo({ ...deps(), voice: failing }, plan, 'en');
-    expect(result).toEqual({
+    const d = { ...deps(), voice: failing };
+    const problem = {
       ok: false,
       error: { code: 'voice_failed', scene: 0, reason: 'rate_limited' },
-    });
+    };
+    expect(await makeVideo(d, plan, 'en')).toEqual(problem);
+    expect(await speakLines(d, plan, 'en')).toEqual(problem);
+    expect(d.camera.filmed).toHaveLength(0);
+  });
+});
+
+describe('skiesOf', () => {
+  it('changes the sky around the scene that asks for another', () => {
+    expect(
+      skiesOf(
+        [
+          { sky: 'night', start: 0 },
+          { sky: 'dawn', start: 9 },
+          { sky: 'dawn', start: 14 },
+        ],
+        20,
+      ),
+    ).toEqual([
+      { at: 0, sky: 'night' },
+      { at: 8.4, sky: 'night' },
+      { at: 10.7, sky: 'dawn' },
+      { at: 20, sky: 'dawn' },
+    ]);
+  });
+
+  it('stays in daylight when nothing asks for more', () => {
+    expect(skiesOf([], 5)).toEqual([
+      { at: 0, sky: 'day' },
+      { at: 5, sky: 'day' },
+    ]);
   });
 });

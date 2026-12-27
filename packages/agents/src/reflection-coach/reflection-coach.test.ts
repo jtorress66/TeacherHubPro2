@@ -46,6 +46,8 @@ describe('ReflectionCoach', () => {
     const message = llm.requests[0]?.messages[0];
     const prompt = message?.content ?? '';
     expect(llm.requests[0]?.system).toBe(coachSystemPrompt);
+    // Its English words must not be copied into feedback in another language.
+    expect(coachSystemPrompt).toContain('"a student" or "students" in the language you write in');
     expect(prompt).toContain('"focus":"student engagement"');
     expect(prompt).toContain('"code":"4.NF.A.1"');
     expect(prompt).toContain('Group work ran long');

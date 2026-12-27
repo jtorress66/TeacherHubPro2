@@ -111,4 +111,21 @@ describe('reviewFamilyCard', () => {
   it('refuses a card in another language than the teacher’s', () => {
     expect(problemOf(card, 'end', { ...request, language: 'es' })).toMatch(/Spanish/u);
   });
+
+  it('refuses the English words "your child" in a card written in another language', () => {
+    const italian = {
+      ...card,
+      title: 'Confrontare le frazioni',
+      meaning: 'Your child impara a capire quale di due frazioni è più grande, e perché.',
+      steps: ['Tagliate un panino in 4 pezzi e un altro in 8.', 'Chiedete: qual è il più grande?'],
+    };
+    const inItalian = { ...request, language: 'it' as const };
+    expect(problemOf(italian, 'end', inItalian)).toMatch(/Italian/u);
+    const fixed = { ...italian, meaning: italian.meaning.replace('Your child', 'Vostro figlio') };
+    expect(problemOf(fixed, 'end', inItalian)).toBeNull();
+  });
+
+  it('asks for "your child" in the card’s own language', () => {
+    expect(familyCardSystemPrompt).toContain('in the language of the card');
+  });
 });

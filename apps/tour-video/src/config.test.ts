@@ -19,6 +19,7 @@ describe('parseVideoConfig', () => {
         only: [],
         voice: { provider: 'local' },
         voiceName: 'marin',
+        cameras: 3,
       },
     });
   });
@@ -54,5 +55,18 @@ describe('parseVideoConfig', () => {
       ok: false,
       error: 'TOUR_LOCALES has unknown languages: klingon.',
     });
+  });
+
+  it('films with as many cameras as the machine can take', () => {
+    const cameras = (value: string) =>
+      parseVideoConfig({ TOUR_FRAMES: 'work', TOUR_CAMERAS: value });
+    const six = cameras('6');
+    expect(six.ok && six.value.cameras).toBe(6);
+    for (const wrong of ['0', '1.5', 'many', '40']) expect(cameras(wrong).ok).toBe(false);
+  });
+
+  it('can film from lines already spoken, with no key at all', () => {
+    const config = parseVideoConfig({ TOUR_FRAMES: 'work', TTS_PROVIDER: 'saved' });
+    expect(config.ok && config.value.voice).toEqual({ provider: 'saved' });
   });
 });

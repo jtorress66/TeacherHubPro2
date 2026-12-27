@@ -12,11 +12,11 @@ describe('toVtt', () => {
 });
 
 describe('posterArgs', () => {
-  it('takes one still from a few seconds in, after the fade, at web size', () => {
-    expect(posterArgs('v/en/overview.mp4', 'v/en/overview.jpg')).toEqual([
+  it('takes one still at the film’s chosen moment, at web size', () => {
+    expect(posterArgs('v/en/overview.mp4', 12.4, 'v/en/overview.jpg')).toEqual([
       '-y',
       '-ss',
-      '3',
+      '12.4',
       '-i',
       'v/en/overview.mp4',
       '-frames:v',
@@ -46,8 +46,13 @@ function fakes(files: Record<string, string>) {
         const text = files[path.replaceAll('\\', '/')];
         return text === undefined ? Promise.reject(new Error(`no ${path}`)) : Promise.resolve(text);
       },
+      list: (folder) => {
+        const inside = `${folder.replaceAll('\\', '/')}/`;
+        const names = Object.keys(files).filter((path) => path.startsWith(inside));
+        return Promise.resolve(names.map((path) => path.slice(inside.length)));
+      },
       write: (path, text) => {
-        written[path.replaceAll('\\', '/')] = text;
+        written[path.replaceAll('\\', '/')] = String(text);
         return Promise.resolve();
       },
     },
@@ -66,10 +71,9 @@ function fakes(files: Record<string, string>) {
 describe('publishLocale', () => {
   it('uploads each video with its captions and poster into a folder of its own run', async () => {
     const { deps, written, ran, uploaded } = fakes({
-      'out/es/videos.json': JSON.stringify([
-        { id: 'overview', title: 'x' },
-        { id: 'chapter-live' },
-      ]),
+      // Two machines each filmed a part of the language.
+      'out/es/videos-overview.json': JSON.stringify([{ id: 'overview', title: 'x', poster: 12.4 }]),
+      'out/es/videos-chapter-live.json': JSON.stringify([{ id: 'chapter-live' }]),
       'out/es/overview.srt': '1\n00:00:00,300 --> 00:00:01,000\nHola.\n',
       'out/es/chapter-live.srt': '1\n00:00:00,300 --> 00:00:01,000\nEn vivo.\n',
     });
@@ -80,16 +84,17 @@ describe('publishLocale', () => {
       'WEBVTT\n\n1\n00:00:00.300 --> 00:00:01.000\nHola.\n',
     );
     expect(ran.map((args) => args.at(-1)?.replaceAll('\\', '/'))).toEqual([
-      'out/es/overview.jpg',
       'out/es/chapter-live.jpg',
+      'out/es/overview.jpg',
     ]);
+    expect(ran.map((args) => args[2])).toEqual(['3', '12.4']);
     expect(uploaded).toEqual([
-      { remote: 'es/123/overview.mp4', local: 'out/es/overview.mp4', type: 'video/mp4' },
-      { remote: 'es/123/overview.vtt', local: 'out/es/overview.vtt', type: 'text/vtt' },
-      { remote: 'es/123/overview.jpg', local: 'out/es/overview.jpg', type: 'image/jpeg' },
       { remote: 'es/123/chapter-live.mp4', local: 'out/es/chapter-live.mp4', type: 'video/mp4' },
       { remote: 'es/123/chapter-live.vtt', local: 'out/es/chapter-live.vtt', type: 'text/vtt' },
       { remote: 'es/123/chapter-live.jpg', local: 'out/es/chapter-live.jpg', type: 'image/jpeg' },
+      { remote: 'es/123/overview.mp4', local: 'out/es/overview.mp4', type: 'video/mp4' },
+      { remote: 'es/123/overview.vtt', local: 'out/es/overview.vtt', type: 'text/vtt' },
+      { remote: 'es/123/overview.jpg', local: 'out/es/overview.jpg', type: 'image/jpeg' },
     ]);
     expect(folder).toBe('es/123');
   });

@@ -1,31 +1,47 @@
 import { trialDays } from '@thp/domain';
-import { createTranslator, type Locale, type MessageKey } from '@thp/i18n';
-import { tourChapters } from './demo-tour.ts';
+import { createTranslator, type Locale } from '@thp/i18n';
 
-/** One chapter of the overview video: its title card and what the narrator says. */
-export interface OverviewChapterLine {
+/** One scene of the overview video: the words on screen and what the narrator says. */
+export interface OverviewLine {
   readonly title: string;
   readonly text: string;
 }
 
 export interface OverviewScript {
-  readonly welcome: string;
-  readonly chapters: readonly OverviewChapterLine[];
+  readonly lines: readonly OverviewLine[];
   readonly closing: string;
 }
 
+/** The overview's story, in order. */
+const scenes = [
+  'night',
+  'dawn',
+  'prep',
+  'review',
+  'standards',
+  'create',
+  'lesson',
+  'play',
+  'reveal',
+  'grading',
+  'skills',
+  'families',
+  'languages',
+  'leaders',
+] as const;
+
 /**
- * What the two-minute overview video says, for the home page's "Read the video script". The
- * video is made from these same /demo words (apps/tour-video/src/script.ts), so they agree.
+ * What the overview video says, for the home page's "Read the video script". The video is made
+ * from these same words (apps/tour-video/src/script.ts); tests/overview-script.test.ts checks
+ * that they agree.
  */
 export function overviewScript(locale: Locale): OverviewScript {
   const t = createTranslator(locale);
   return {
-    welcome: t('demo.video.introLine'),
-    chapters: tourChapters.map((chapter) => ({
-      title: t(`demo.chapters.${chapter.id}.title` as MessageKey),
-      text: t(`demo.chapters.${chapter.id}.intro` as MessageKey),
+    lines: scenes.map((scene) => ({
+      title: t(`demo.story.${scene}Show`),
+      text: t(`demo.story.${scene}Say`),
     })),
-    closing: t('demo.video.outroLine', { days: trialDays }),
+    closing: t('demo.story.finaleSay', { days: trialDays }),
   };
 }

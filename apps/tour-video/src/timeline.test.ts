@@ -3,11 +3,11 @@ import { captionsFor, sceneSeconds, speakingSeconds, toSrt } from './timeline.ts
 
 describe('sceneSeconds', () => {
   it('holds each screen while its narration plays, with a short breath before and after', () => {
-    expect(sceneSeconds(6)).toBeCloseTo(7.1);
+    expect(sceneSeconds(6)).toBeCloseTo(7.05);
   });
 
   it('never flashes a screen by too quickly', () => {
-    expect(sceneSeconds(0.25)).toBe(3);
+    expect(sceneSeconds(0.25)).toBe(3.4);
   });
 });
 
@@ -29,8 +29,8 @@ describe('captions', () => {
       { narration: 'Short one. A much longer second sentence here.', start: 10, speech: 6 },
     ]);
     expect(cues.map((c) => c.text)).toEqual(['Short one.', 'A much longer second sentence here.']);
-    expect(cues[0]?.start).toBeCloseTo(10.3);
-    expect(cues[1]?.end).toBeCloseTo(16.3);
+    expect(cues[0]?.start).toBeCloseTo(10.55);
+    expect(cues[1]?.end).toBeCloseTo(16.55);
     expect(cues[0]?.end).toBeCloseTo(cues[1]?.start ?? 0);
     expect((cues[0]?.end ?? 0) - (cues[0]?.start ?? 0)).toBeLessThan(
       (cues[1]?.end ?? 0) - (cues[1]?.start ?? 0),

@@ -9,7 +9,11 @@ export const maxOptions = 6;
 
 /** Filler a model or a hurried teacher leaves behind (from the original app's validator). */
 const placeholderPatterns: readonly RegExp[] = [
-  /\btodo\b/i,
+  // A note to finish something. Never the word alone: "todo" is "all" in Spanish and "a whole" in
+  // Portuguese, as in "uma parte de um todo".
+  /^\W*TODO\b(?!\s+\p{Lu}{2})/u,
+  /^\W*todo\s*:/i,
+  /\bTODO\s*:|[.!?]\s+TODO$/,
   /lorem ipsum/i,
   /your (answer|question|text) here/i,
   /^option [a-f]$/i,

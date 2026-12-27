@@ -28,8 +28,7 @@ export const demoIt: DemoMessages = {
       fullscreen: 'Schermo intero',
       exitFullscreen: 'Esci da schermo intero',
       position: 'Posizione nel video',
-      keys:
-        'Tasti: Spazio riproduce o mette in pausa, le frecce saltano 5 secondi, M disattiva audio, C sottotitoli, F schermo intero.',
+      keys: 'Tasti: Spazio riproduce o mette in pausa, le frecce saltano 5 secondi, M disattiva audio, C sottotitoli, F schermo intero.',
       chipLanguages: '{count} lingue',
       chipCaptions: 'Sottotitoli',
       chipRealScreens: 'Schermate reali dell’app',
@@ -38,11 +37,81 @@ export const demoIt: DemoMessages = {
       'Tutti i nomi, le classi e i voti in queste schermate sono inventati. Le bozze IA sono state scritte dall’IA dell’app e sono mostrate così come le ha scritte.',
     video: {
       introTitle: 'TeacherHubPro in due minuti',
-      introLine:
-        'Benvenuti in TeacherHubPro, lo spazio di lavoro con IA per insegnanti, scuole e famiglie che fanno istruzione parentale. Ecco in breve tutto quello che fa.',
-      outroTitle: 'Provalo gratis per {days} giorni',
-      outroLine: 'Prova TeacherHubPro gratis per {days} giorni, senza carta, su teacherhubpro.com.',
+      outroTitle: 'Lo provi gratis per {days} giorni',
+      outroLine: 'Provi TeacherHubPro gratis per {days} giorni, senza carta, su teacherhubpro.com.',
       madeUp: 'Tutti gli studenti mostrati sono inventati.',
+    },
+    // What the films say and show: the overview’s story, then each chapter’s opening question.
+    story: {
+      clock: '23:47',
+      paper1: 'Piani di lezione',
+      paper2: 'Quiz da correggere',
+      paper3: 'Messaggi delle famiglie',
+      paper4: 'Pagelle',
+      paper5: 'Lunedì',
+      nightSay:
+        'È domenica sera. Lezioni da preparare. Quiz da correggere. Famiglie che aspettano una risposta. E lunedì è quasi qui.',
+      nightShow: 'Domenica sera',
+      dawnSay:
+        'Ora immagini di aprire il computer e di vedere la Sua settimana già prendere forma. Questo è TeacherHubPro.',
+      dawnShow: 'E se la Sua settimana stesse già prendendo forma?',
+      prepSay:
+        'Scriva una frase, e l’Agente di preparazione prepara la bozza di tutta la settimana.',
+      sentence: 'Frazioni sulla retta numerica, con un quiz venerdì',
+      piece1: 'Piano',
+      piece2: 'Diapositive',
+      piece3: 'Schede',
+      piece4: 'Quiz',
+      piece5: 'Nota a casa',
+      prepShow: 'Una frase. Tutta la settimana.',
+      reviewSay: 'Lei la legge, la modifica, e nulla esce senza la Sua approvazione.',
+      reviewShow: 'Nulla esce senza di Lei',
+      standardsSay:
+        'Veda tutto l’anno su una sola mappa: ogni standard pianificato, insegnato, verificato e appreso.',
+      standardsShow: 'Tutto l’anno su una mappa',
+      createSay:
+        'Schede, quiz e rubriche, in bozza per la Sua classe e il Suo argomento in pochi secondi.',
+      createShow: 'Pronto in pochi secondi',
+      lessonSay:
+        'Trasformi una lezione in diapositive, e ogni studente risponde dal proprio dispositivo.',
+      lessonShow: 'Ogni studente risponde',
+      playSay:
+        'Poi il ripasso diventa un gioco. Le risposte arrivano dai telefoni, e tutta la classe gioca insieme.',
+      playShow: 'Tutta la classe gioca',
+      revealSay: 'Dopo ogni domanda, il grande schermo mostra la risposta giusta, e il perché.',
+      revealShow: 'La risposta giusta, e il perché',
+      gradingSay:
+        'Quando arrivano i compiti, l’IA suggerisce un punteggio e un commento. Ogni decisione è Sua.',
+      gradingShow: 'L’IA suggerisce. Lei decide.',
+      skillsSay: 'Veda chi è pronto ad andare avanti, e chi domani avrà bisogno di Lei.',
+      skillsShow: 'Veda chi ha bisogno di Lei',
+      familiesSay: 'Le famiglie seguono i progressi con un link privato, senza creare un account.',
+      familiesShow: 'Le famiglie restano vicine',
+      languagesSay: 'E tutto parla sette lingue.',
+      languagesShow: 'Sette lingue',
+      leadersSay: 'Per la dirigenza, tutta la scuola in una vista chiara.',
+      leadersShow: 'Tutta la scuola in vista',
+      finaleSay:
+        'Si riprenda le domeniche sera. Provi TeacherHubPro gratis per {days} giorni, senza carta, su teacherhubpro.com.',
+    },
+    hooks: {
+      start: 'Che cosa può fare nel primo minuto?',
+      classes: 'Quanti minuti Le porta via l’appello?',
+      planning: 'E se pianificare occupasse meno il fine settimana?',
+      assistant: 'Le serve una scheda per domani?',
+      presentations: 'E se si alzassero tutte le mani?',
+      prep: 'E se una frase preparasse tutta la settimana?',
+      assignments: 'Una pila di compiti da correggere stasera?',
+      gradebook: 'Le pagelle sono per venerdì?',
+      students: 'Chi avrà più bisogno di Lei domani?',
+      games: 'E se esercitarsi fosse come giocare?',
+      live: 'Quando la Sua classe ha esultato per le frazioni?',
+      learning: 'E se ogni studente avesse il proprio percorso?',
+      families: 'Le famiglie sanno com’è andata la settimana?',
+      substitutes: 'Domani è assente e non c’è nulla di pronto?',
+      connections: 'Usa già Google, Microsoft o Canva?',
+      schools: 'Che cosa succede davvero nella Sua scuola?',
+      growth: 'Chi aiuta l’insegnante a crescere?',
     },
     chapters: {
       start: {
@@ -83,8 +152,9 @@ export const demoIt: DemoMessages = {
         intro: 'Categorie ponderate, semestri e pagelle, a partire dai voti che ha confermato.',
       },
       students: {
-        title: 'Conosci ogni studente',
-        intro: 'Veda le abilità di ogni studente, raggruppi la classe in base a ciò di cui ha bisogno e pianifichi un supporto che approva Lei.',
+        title: 'Conosca ogni studente',
+        intro:
+          'Veda le abilità di ogni studente, raggruppi la classe in base a ciò di cui ha bisogno e pianifichi un supporto che approva Lei.',
       },
       games: {
         title: 'Giochi educativi',
@@ -120,7 +190,8 @@ export const demoIt: DemoMessages = {
       },
       growth: {
         title: 'Crescere come insegnante',
-        intro: 'Un coach privato e una biblioteca condivisa tra insegnanti La aiutano a migliorare sempre.',
+        intro:
+          'Un coach privato e una biblioteca condivisa tra insegnanti La aiutano a migliorare sempre.',
       },
     },
     steps: {
@@ -140,7 +211,7 @@ export const demoIt: DemoMessages = {
         alt: 'La pagina della classe di esempio con sei studenti inventati.',
       },
       trySample: {
-        title: 'Prova senza registrarti',
+        title: 'Provi senza registrarsi',
         text: 'Chi visita il sito può aprire una scuola di esempio con un clic, senza account. Una barra mostra il tempo e i tentativi di IA rimasti; e-mail, pagamenti e collegamenti restano disattivati, e viene cancellata dopo 24 ore.',
         alt: 'La dashboard di una scuola di esempio, con la barra del tempo e dei tentativi di IA rimasti.',
       },
@@ -380,23 +451,23 @@ export const demoIt: DemoMessages = {
         alt: 'La pagina di uno studente con voti, presenze e un riepilogo dell’IA.',
       },
       announcements: {
-        title: 'Pubblica notizie per le famiglie',
-        text: 'Pubblica un avviso per tutta la scuola o per una classe. Le famiglie lo leggono nel loro portale, e puoi anche inviare una sola e-mail a ogni famiglia, nella sua lingua.',
+        title: 'Pubblichi notizie per le famiglie',
+        text: 'Pubblichi un avviso per tutta la scuola o per una classe. Le famiglie lo leggono nel loro portale, e può anche inviare una sola e-mail a ogni famiglia, nella sua lingua.',
         alt: 'La pagina degli avvisi con una gita pubblicata per tutta la scuola.',
       },
       schoolCalendar: {
         title: 'Un calendario scolastico che le famiglie possono seguire',
-        text: 'Aggiungi i giorni senza scuola e gli eventi della scuola. Le famiglie vedono i prossimi 90 giorni nel portale e possono aggiungere il calendario al telefono.',
+        text: 'Aggiunga i giorni senza scuola e gli eventi della scuola. Le famiglie vedono i prossimi 90 giorni nel portale e possono aggiungere il calendario al telefono.',
         alt: 'Il calendario scolastico con un giorno senza scuola e una serata per le famiglie.',
       },
       lunchMenu: {
         title: 'Il menù della mensa della settimana',
-        text: 'Scrivi il pranzo di ogni giorno con le note sulle allergie, copia la settimana scorsa per risparmiare tempo o carica il menù del mese in PDF. Le famiglie vedono questa settimana e la prossima nel portale.',
+        text: 'Scriva il pranzo di ogni giorno con le note sulle allergie, copi la settimana scorsa per risparmiare tempo o carichi il menù del mese in PDF. Le famiglie vedono questa settimana e la prossima nel portale.',
         alt: 'La pagina del menù della mensa con una settimana di pranzi e note sulle allergie.',
       },
       familyForms: {
         title: 'I moduli che le famiglie restituiscono',
-        text: 'Pubblica il regolamento, i moduli e le autorizzazioni. Le famiglie li scaricano e rimandano copie firmate dal telefono; tu approvi ognuna o chiedi modifiche, e ogni apertura viene registrata.',
+        text: 'Pubblichi il regolamento, i moduli e le autorizzazioni. Le famiglie li scaricano e rimandano copie firmate dal telefono; Lei approva ognuna o chiede modifiche, e ogni apertura viene registrata.',
         alt: 'L’elenco delle restituzioni con lo stato di ogni studente per un’autorizzazione.',
       },
       familyConsent: {
@@ -411,7 +482,7 @@ export const demoIt: DemoMessages = {
       },
       pickupList: {
         title: 'Contatti ed elenco per l’uscita',
-        text: 'Registra i genitori e i contatti di emergenza di ogni studente e stampa chi può ritirarlo. Le famiglie controllano i propri nel portale, con i numeri in parte nascosti.',
+        text: 'Registri i genitori e i contatti di emergenza di ogni studente e stampi chi può ritirarlo. Le famiglie controllano i propri nel portale, con i numeri in parte nascosti.',
         alt: 'Un elenco per l’uscita da stampare: chi può ritirare ogni studente e chi chiamare in caso di emergenza.',
       },
       familyMessages: {
@@ -446,12 +517,12 @@ export const demoIt: DemoMessages = {
       },
       applyForm: {
         title: 'La domanda di iscrizione online',
-        text: 'Le famiglie fanno domanda da un link sul vostro sito. Il modulo si apre con il logo e il nome della scuola, le ringrazia nella loro lingua e funziona su qualsiasi telefono.',
+        text: 'Le famiglie fanno domanda da un link sul Suo sito. Il modulo si apre con il logo e il nome della scuola, le ringrazia nella loro lingua e funziona su qualsiasi telefono.',
         alt: 'La domanda di iscrizione online su un telefono, con il logo e il nome della scuola in alto.',
       },
       admissions: {
         title: 'Iscrizioni online',
-        text: 'Condividi un link e le famiglie fanno domanda online nella loro lingua: genitori, indirizzo e ogni figlio. Esamini ogni domanda, prendi note che la famiglia non vede mai, e la accetti o no.',
+        text: 'Condivida un link e le famiglie fanno domanda online nella loro lingua: genitori, indirizzo e ogni figlio. Esamini ogni domanda, prendi note che la famiglia non vede mai, e la accetti o no.',
         alt: 'Una domanda con lo studente, i genitori e lo stato e le note della scuola.',
       },
       schoolUsers: {
@@ -490,7 +561,7 @@ export const demoIt: DemoMessages = {
         alt: 'Una bozza di piano di supporto dell’IA con un obiettivo e attività a tempo.',
       },
       followUp: {
-        title: 'Verifica che abbia funzionato',
+        title: 'Verifichi che abbia funzionato',
         text: 'Una verifica di controllo mostra il punteggio di ogni studente prima e dopo il piano. Lei registra l’esito e il Centro di controllo conta il tempo risparmiato.',
         alt: 'Il controllo di un piano di supporto con i punteggi prima e dopo.',
       },

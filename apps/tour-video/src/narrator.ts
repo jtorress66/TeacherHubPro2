@@ -10,6 +10,16 @@ export const narratorStyle =
   'Delivery: lively pitch and rhythm that varies from sentence to sentence, stress on key words, short purposeful pauses for emphasis, never flat or sing-song. ' +
   'Pace: brisk but clear. Speak naturally in the language of the text, with a native accent.';
 
+/** How a story's line is said, when it is not the narrator's usual energy. */
+export type SpeechMood = 'quiet' | 'hopeful';
+
+const moods: Readonly<Record<SpeechMood, string>> = {
+  quiet:
+    'For this line only: hushed, close and a little tired, as if talking to a friend late at night, with real pauses between the sentences.',
+  hopeful:
+    'For this line only: a slow breath, then warmth and wonder that grow, like the sun coming up.',
+};
+
 /** Where spoken lines are kept between runs, by a key that changes when the line would. */
 export interface VoiceStore {
   has(key: string): Promise<boolean>;
@@ -29,16 +39,21 @@ export class Narrator {
     private readonly voice: string,
   ) {}
 
-  async speak(text: string, language: Language): Promise<Result<string, TextToSpeechError>> {
+  async speak(
+    text: string,
+    language: Language,
+    mood?: SpeechMood,
+  ): Promise<Result<string, TextToSpeechError>> {
+    const style = mood === undefined ? narratorStyle : `${narratorStyle} ${moods[mood]}`;
     const key = createHash('sha256')
-      .update(JSON.stringify([this.voice, narratorStyle, language, text]))
+      .update(JSON.stringify([this.voice, style, language, text]))
       .digest('hex');
     if (await this.store.has(key)) return ok(this.store.path(key));
     const speech = await this.tts.synthesize({
       text,
       language,
       voice: this.voice,
-      style: narratorStyle,
+      style,
     });
     if (!speech.ok) return speech;
     await this.store.write(key, speech.value.audio);

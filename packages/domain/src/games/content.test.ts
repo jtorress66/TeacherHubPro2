@@ -76,6 +76,30 @@ describe('validateContent', () => {
     }
   });
 
+  it('rejects a TODO note left in a text, however it is written', () => {
+    for (const filler of ['TODO: write this', 'todo: add a question', 'A star. TODO', '[TODO]']) {
+      const item = { prompt: filler, options: ['Mars', 'Earth'], answer: 0 };
+      expect(
+        errorOf(validateContent({ ...questions, items: [...questions.items, item] })).code,
+      ).toBe('not_allowed');
+    }
+  });
+
+  it('keeps the everyday word "todo" of Spanish and Portuguese ("all", "a whole")', () => {
+    for (const prompt of [
+      '¿Qué parte de todo el pastel queda?',
+      'Uma fração é uma parte de um todo.',
+      'Todo número par termina em 0, 2, 4, 6 ou 8?',
+      'O TODO tem quatro partes iguais. Quantas estão pintadas?',
+      'TODO TRIÁNGULO TIENE TRES LADOS. ¿CIERTO?',
+      'Sobre todo: ¿qué fracción es mayor?',
+    ]) {
+      const item = { prompt, options: ['Todo', 'Nada'], answer: 0 };
+      const checked = validateContent({ ...questions, items: [...questions.items, item] });
+      expect(checked.ok, prompt).toBe(true);
+    }
+  });
+
   it('a question needs 2 to 6 different options and a correct answer among them', () => {
     const withItem = (item: { prompt: string; options: string[]; answer: number }) =>
       validateContent({ ...questions, items: [...questions.items, item] });

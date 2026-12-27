@@ -1,11 +1,11 @@
-import { access, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import ffmpegPath from 'ffmpeg-static';
 import { BunnyStorage } from './bunny.ts';
 import { DiskFiles } from './disk.ts';
 import { FfmpegMedia } from './ffmpeg-media.ts';
 import { parsePublishConfig } from './publish-config.ts';
-import { publishLocale } from './publish.ts';
+import { isVideoList, publishLocale } from './publish.ts';
 
 // `pnpm --filter @thp/tour-video publish-videos`: uploads the finished videos (with captions and
 // posters) of every language that has them to the Bunny storage zone behind the /demo page.
@@ -27,12 +27,8 @@ const deps = {
 
 const published: string[] = [];
 for (const locale of settings.locales) {
-  const list = join(settings.outDir, locale, 'videos.json');
-  const found = await access(list).then(
-    () => true,
-    () => false,
-  );
-  if (!found) continue;
+  const found = await deps.files.list(join(settings.outDir, locale));
+  if (!found.some(isVideoList)) continue;
   published.push(await publishLocale(deps, locale));
   console.log(`${locale}: published`);
 }

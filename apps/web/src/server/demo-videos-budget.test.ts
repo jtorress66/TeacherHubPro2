@@ -1,78 +1,98 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { tourSteps } from './demo-tour.ts';
+import { tourChapters, tourSteps } from './demo-tour.ts';
 import { videoRunBudget, type VideoWorkflowLimits } from './demo-videos-budget.ts';
 
-// The narrated demo videos cost money (Claude and OpenAI's voice). A run that hits GitHub's time
-// limit is stopped and throws that money away, so this check fails on an ordinary push, before
+// Recording the narrated demo videos costs money (Claude and OpenAI's voice). A paid step that
+// hits its time limit throws that money away, so this check fails on an ordinary push, before
 // anyone can start a paid run that would not fit.
 
 const workflow = readFileSync(
   new URL('../../../../.github/workflows/demo-videos.yml', import.meta.url),
   'utf8',
 );
+const place = (marker: string): number => {
+  const start = workflow.indexOf(marker);
+  if (start < 0) throw new Error(`demo-videos.yml has no "${marker}"`);
+  return start;
+};
 
 /** The `timeout-minutes` right after a line holding `marker`. */
 function minutesAfter(marker: string): number {
-  const start = workflow.indexOf(marker);
-  if (start < 0) throw new Error(`demo-videos.yml has no "${marker}"`);
-  const found = /timeout-minutes:\s*(\d+)/u.exec(workflow.slice(start));
+  const found = /timeout-minutes:\s*(\d+)/u.exec(workflow.slice(place(marker)));
   if (found?.[1] === undefined) throw new Error(`no time limit after "${marker}"`);
   return Number(found[1]);
 }
 
 const limits: VideoWorkflowLimits = {
-  job: minutesAfter('name: Make the demo videos ('),
+  record: minutesAfter('name: Record the app and the voice ('),
   capture: minutesAfter('name: Capture the tour'),
-  make: minutesAfter('name: Make the videos'),
+  speak: minutesAfter('name: Say every line'),
+  film: minutesAfter('name: Make the videos'),
 };
+/** What each filming machine makes. */
+const parts = [...workflow.matchAll(/^ +only: (.+)$/gmu)].map((m) => (m[1] ?? '').split(' '));
+const stepsIn = (part: readonly string[]): number =>
+  tourSteps.filter((step) => part.includes(`chapter-${step.chapter}`)).length;
 
-describe('the demo video run fits its time limits', () => {
-  it('makes one language per machine, so the languages never add up against one limit', () => {
+describe('the demo video run', () => {
+  it('leaves time to spare for the current tour', () => {
+    const filmed = Math.max(...parts.map(stepsIn));
+    expect(videoRunBudget(tourSteps.length, filmed, limits).problems).toEqual([]);
+  });
+
+  it('films the overview and every chapter, each once', () => {
+    const wanted = ['overview', ...tourChapters.map((chapter) => `chapter-${chapter.id}`)];
+    expect(parts.flat().sort()).toEqual(wanted.sort());
+  });
+
+  it('records one language per machine, and none stops the others', () => {
     expect(workflow).toMatch(/TOUR_LOCALES: \$\{\{ matrix\.locale \}\}/u);
-    expect(workflow).toMatch(/fail-fast: false/u);
+    expect(workflow.match(/fail-fast: false/gu)).toHaveLength(4);
   });
 
-  it('leaves at least twice the expected time for the current tour', () => {
-    const budget = videoRunBudget(tourSteps.length, limits);
-    expect(budget.problems).toEqual([]);
+  it('saves what was paid for before any filming, even when a step fails', () => {
+    const saved = place('name: Save what was paid for');
+    expect(saved).toBeGreaterThan(place('name: Say every line'));
+    expect(saved).toBeLessThan(place('name: Film ('));
+    expect(workflow.slice(saved, saved + 200)).toMatch(/if: always\(\)/u);
   });
 
-  it('saves and publishes a language’s finished work even when a later step runs out of time', () => {
-    // A step's own limit fails just that step; the job's limit would cancel the saving steps too.
-    expect(limits.capture + limits.make).toBeLessThan(limits.job);
-    for (const step of ['Publish the finished videos', 'name: demo-videos-', 'name: tour-screenshots-']) {
-      const at = workflow.indexOf(step);
-      expect(at, step).toBeGreaterThan(workflow.indexOf('name: Make the videos'));
-      expect(workflow.slice(Math.max(0, at - 160), at + 160), step).toMatch(/if: always\(\)/u);
-    }
+  it('says only changed lines from an earlier run, without paying to record the app again', () => {
+    const again = workflow.slice(place('name: Say the changed lines'), place('name: Film ('));
+    expect(again).toContain('run-id: ${{ inputs.material_run }}');
+    expect(again).toContain('pnpm --filter @thp/tour-video speak');
+    expect(again).not.toMatch(/ANTHROPIC_API_KEY|tour:capture/u);
+    expect(again).toContain('name: tour-material-${{ matrix.locale }}');
   });
 
-  it('refuses a tour that has grown past what the limits allow', () => {
-    const grown = videoRunBudget(400, limits);
-    expect(grown.problems.length).toBeGreaterThan(0);
+  it('gives the filming machines no key, so filming again can never cost money', () => {
+    const filming = workflow.slice(place('name: Film ('));
+    expect(filming).toContain('TTS_PROVIDER: saved');
+    expect(filming).not.toMatch(/OPENAI_API_KEY|ANTHROPIC_API_KEY/u);
   });
 });
 
 describe('the video run budget', () => {
-  const roomy: VideoWorkflowLimits = { job: 100, capture: 35, make: 45 };
+  const roomy: VideoWorkflowLimits = { record: 100, capture: 55, speak: 20, film: 200 };
 
-  it('expects about 15 seconds a step to capture (twice, with a retry) and 25 to narrate', () => {
-    const budget = videoRunBudget(52, roomy);
-    expect(budget.captureMinutes).toBe(26);
-    expect(budget.makeMinutes).toBe(22);
-    expect(budget.problems).toEqual([]);
+  it('expects time for each stage of a tour', () => {
+    expect(videoRunBudget(80, 30, roomy)).toEqual({
+      captureMinutes: 40,
+      speakMinutes: 8,
+      filmMinutes: 40,
+      problems: [],
+    });
   });
 
   it('names each limit that is too tight', () => {
-    expect(videoRunBudget(52, { job: 100, capture: 20, make: 45 }).problems).toEqual([
-      'capture: 26 min expected, limit 20',
+    expect(videoRunBudget(400, 30, roomy).problems).toEqual([
+      'capture: 200 min needed, limit 55',
+      'speak: 80 min needed, limit 20',
     ]);
-    expect(videoRunBudget(52, { job: 100, capture: 35, make: 30 }).problems).toEqual([
-      'make: 22 min expected (44 with a margin), limit 30',
-    ]);
-    expect(videoRunBudget(52, { job: 90, capture: 35, make: 45 }).problems).toEqual([
-      'job: steps may use 80 min of 90 (setup and saving need 15 more)',
+    expect(videoRunBudget(80, 90, roomy).problems).toEqual(['film: 240 min needed, limit 200']);
+    expect(videoRunBudget(80, 30, { ...roomy, record: 80 }).problems).toEqual([
+      'record: 90 min needed, limit 80',
     ]);
   });
 });

@@ -1,4 +1,4 @@
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import type { Files } from './make-video.ts';
 import type { VoiceStore } from './narrator.ts';
@@ -9,9 +9,14 @@ export class DiskFiles implements Files {
     return readFile(path, 'utf8');
   }
 
-  async write(path: string, text: string): Promise<void> {
+  /** The names of a folder's files; none when the folder is not there. */
+  list(folder: string): Promise<readonly string[]> {
+    return readdir(folder).catch(() => []);
+  }
+
+  async write(path: string, content: string | Uint8Array): Promise<void> {
     await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, text);
+    await writeFile(path, content);
   }
 }
 
