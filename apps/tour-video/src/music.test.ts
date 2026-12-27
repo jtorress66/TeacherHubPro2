@@ -9,6 +9,8 @@ const loudness = (wave: Float32Array, from: number, to: number): number => {
 describe('the films’ soundtrack', () => {
   const score = { seconds: 24, dayAt: 8, cuts: [8, 15] };
   const music = compose(score);
+  // Composed here, not in its test: making the notes is slow on a busy computer.
+  const again = compose(score);
 
   it('lasts exactly as long as the film, and never clips', () => {
     expect(music.left).toHaveLength(24 * sampleRate);
@@ -27,12 +29,8 @@ describe('the films’ soundtrack', () => {
   });
 
   it('is the same every time', () => {
-    // Short, for speed: night, dawn, day and a scene change all fit in it.
-    const short = { seconds: 4, dayAt: 1, cuts: [1, 3] };
-    const first = compose(short);
-    const again = compose(short);
-    expect(again.left.every((value, i) => value === first.left[i])).toBe(true);
-    expect(again.right.every((value, i) => value === first.right[i])).toBe(true);
+    expect(again.left.every((value, i) => value === music.left[i])).toBe(true);
+    expect(again.right.every((value, i) => value === music.right[i])).toBe(true);
   });
 
   it('is written as a stereo WAV file', () => {
