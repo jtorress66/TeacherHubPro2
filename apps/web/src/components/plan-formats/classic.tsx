@@ -16,6 +16,7 @@ import {
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { planName } from '../../server/lesson-plan-display.ts';
+import { OneSheetPage } from './one-sheet-page.tsx';
 import type { PlanPrintProps } from './types.ts';
 
 /** MM/DD/YYYY, as the original printed plans showed dates in both languages. */
@@ -222,7 +223,7 @@ function PlanningPage(props: {
   const t = createTranslator(locale);
   const [first, second] = body.weeks;
   return (
-    <section className="cp-page" aria-label={t('planPrint.teachersPlanning')}>
+    <OneSheetPage label={t('planPrint.teachersPlanning')}>
       <SchoolHeader locale={locale} school={props.school} />
       <h2 className="cp-title">{t('planPrint.teachersPlanning')}</h2>
       <div className="cp-info-row">
@@ -271,7 +272,7 @@ function PlanningPage(props: {
         <p>{t('planPrint.teacherSignature')}</p>
         <p>{t('planPrint.principalSignature')}</p>
       </div>
-    </section>
+    </OneSheetPage>
   );
 }
 
