@@ -213,6 +213,7 @@ export * from './standards/standards-focus.ts';
 export * from './standards/school-standards.ts';
 export * from './standards/standards-book.ts';
 export * from './standards/standard-info.ts';
+export * from './standards/typed-codes.ts';
 export * from './security/audit-event.ts';
 export * from './security/rate-rules.ts';
 export * from './calendar/calendar-feed.ts';

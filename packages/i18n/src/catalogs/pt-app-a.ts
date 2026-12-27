@@ -2516,7 +2516,7 @@ export const ptAppA = {
       weeks: 'Um plano tem uma ou duas semanas.',
       typedCodes: 'Separe os códigos com vírgulas; um código não tem espaços.',
       typedCodesLong: 'Um código pode ter até 40 caracteres.',
-      typedCodesMany: 'Até 12 códigos por categoria.',
+      typedCodesMany: 'Até 100 códigos por categoria.',
     },
   },
 };

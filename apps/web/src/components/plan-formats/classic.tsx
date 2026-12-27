@@ -16,6 +16,7 @@ import {
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { planName } from '../../server/lesson-plan-display.ts';
+import { CodeList } from '../code-list.tsx';
 import { OneSheetPage } from './one-sheet-page.tsx';
 import type { PlanPrintProps } from './types.ts';
 
@@ -196,13 +197,14 @@ function StandardsColumn(props: {
         return (
           <p key={domain} className="cp-std-item">
             <Box checked={codes.length > 0} /> <strong>{t(`planner.domain_${domain}`)}</strong>
-            {codes.length > 0 ? ` ${codes.join(', ')}` : ''}
+            {codes.length > 0 ? ' ' : ''}
+            <CodeList codes={codes} />
           </p>
         );
       })}
       {other.length > 0 ? (
         <p className="cp-std-item">
-          <Box checked /> <strong>{t('planPrint.commonCore')}</strong> {other.join(', ')}
+          <Box checked /> <strong>{t('planPrint.commonCore')}</strong> <CodeList codes={other} />
         </p>
       ) : null}
       <div className="cp-expectations">

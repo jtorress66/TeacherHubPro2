@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   isLanguage,
+  readTypedCodes,
   type ClassId,
   type ContentRequestInput,
   type PresentationRequestInput,
@@ -156,9 +157,7 @@ export function parsePresentationStandards(data: FormData): {
     data.getAll(name).filter((value): value is string => typeof value === 'string');
   return {
     classIds: texts('classIds') as ClassId[],
-    standards: texts('standards')
-      .flatMap((value) => value.split(/[\s,;]+/u))
-      .filter((code) => code !== ''),
+    standards: texts('standards').flatMap(readTypedCodes),
   };
 }
 

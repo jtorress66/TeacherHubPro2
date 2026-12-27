@@ -2566,7 +2566,7 @@ export const es: Messages = {
       weeks: 'Un plan tiene una o dos semanas.',
       typedCodes: 'Separa los códigos con comas; un código no lleva espacios.',
       typedCodesLong: 'Un código puede tener hasta 40 caracteres.',
-      typedCodesMany: 'Hasta 12 códigos por categoría.',
+      typedCodesMany: 'Hasta 100 códigos por categoría.',
     },
   },
   folders: {

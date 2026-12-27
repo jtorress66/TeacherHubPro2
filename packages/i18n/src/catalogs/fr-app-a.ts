@@ -2540,7 +2540,7 @@ export const frAppA = {
       weeks: 'Un plan comporte une ou deux semaines.',
       typedCodes: "Séparez les codes par des virgules ; un code ne contient pas d'espace.",
       typedCodesLong: "Un code peut contenir jusqu'à 40 caractères.",
-      typedCodesMany: "Jusqu'à 12 codes par catégorie.",
+      typedCodesMany: "Jusqu'à 100 codes par catégorie.",
     },
   },
 };

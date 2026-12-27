@@ -2532,7 +2532,7 @@ export const itAppA = {
       weeks: 'Un piano ha una o due settimane.',
       typedCodes: 'Separi i codici con virgole; un codice non contiene spazi.',
       typedCodesLong: 'Un codice può contenere al massimo 40 caratteri.',
-      typedCodesMany: 'Fino a 12 codici per categoria.',
+      typedCodesMany: 'Fino a 100 codici per categoria.',
     },
   },
 };

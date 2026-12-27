@@ -1440,6 +1440,12 @@ tr[aria-current='true'] {
   margin: 0;
 }
 
+/* A standards code stays whole at the end of a line. */
+.whole-code {
+  display: inline-block;
+  max-width: 100%;
+}
+
 /* The classic plan print format: letter-size pages, black lines, small Arial type */
 .classic-plan {
   display: flex;

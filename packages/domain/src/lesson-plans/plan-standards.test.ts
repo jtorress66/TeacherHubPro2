@@ -51,6 +51,13 @@ describe('standards typed by category', () => {
     expect(firstWeek(plan({}))?.domainStandards).toEqual(noDomainStandards);
   });
 
+  it('holds every code of a category, however many a grade has', () => {
+    const writing = Array.from({ length: 100 }, (_, i) => `7.W.${String(i)}`);
+    expect(firstWeek(plan({ domainStandards: { writing } }))?.domainStandards.writing).toEqual(
+      writing,
+    );
+  });
+
   it('refuses an unknown category, a code with spaces, a long code and too many codes', () => {
     const error = (domainStandards: Record<string, readonly string[]>) =>
       errorOf(createLessonPlan(plan({ domainStandards })));
@@ -67,7 +74,7 @@ describe('standards typed by category', () => {
       field: 'weeks.0.domainStandards.reading',
       code: 'too_long',
     });
-    expect(error({ writing: Array.from({ length: 13 }, (_, i) => `7.W.${String(i)}`) })).toEqual({
+    expect(error({ writing: Array.from({ length: 101 }, (_, i) => `7.W.${String(i)}`) })).toEqual({
       field: 'weeks.0.domainStandards.writing',
       code: 'out_of_range',
     });

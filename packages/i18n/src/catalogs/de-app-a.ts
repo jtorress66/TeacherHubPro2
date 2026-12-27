@@ -2543,7 +2543,7 @@ export const deAppA = {
       weeks: 'Ein Plan hat eine oder zwei Wochen.',
       typedCodes: 'Trennen Sie Codes durch Kommas; ein Code enthält keine Leerzeichen.',
       typedCodesLong: 'Ein Code darf bis zu 40 Zeichen lang sein.',
-      typedCodesMany: 'Bis zu 12 Codes pro Bereich.',
+      typedCodesMany: 'Bis zu 100 Codes pro Bereich.',
     },
   },
 };

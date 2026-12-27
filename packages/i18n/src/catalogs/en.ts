@@ -2537,7 +2537,7 @@ export const en = {
       weeks: 'A plan has one or two weeks.',
       typedCodes: 'Separate codes with commas; a code has no spaces.',
       typedCodesLong: 'A code can be up to 40 characters.',
-      typedCodesMany: 'Up to 12 codes per category.',
+      typedCodesMany: 'Up to 100 codes per category.',
     },
   },
   folders: {

@@ -1,3 +1,5 @@
+import { readTypedCodes } from '@thp/domain';
+
 /** Which rule a refused list of standards broke, as the page names it. */
 export type StandardsProblem = 'tooLong' | 'tooMany';
 
@@ -16,12 +18,9 @@ const texts = (data: FormData, key: string): string[] =>
 export function nextStandards(data: FormData): string[] {
   const removed = new Set(texts(data, 'remove'));
   const kept = texts(data, 'standards').filter((code) => !removed.has(code));
-  const added = texts(data, 'add').flatMap((value) => value.split(/[\s,;]+/u));
+  const added = texts(data, 'add').flatMap(readTypedCodes);
   return [...kept, ...added].filter((code) => code !== '');
 }
-
-const typedCodes = (values: readonly string[]): string[] =>
-  values.flatMap((value) => value.split(/[\s,;]+/u)).filter((code) => code !== '');
 
 /**
  * The standards of each question on the "standards for each question" form: the ticked codes,
@@ -31,7 +30,7 @@ export function questionTags(data: FormData): Record<string, string[]> {
   return Object.fromEntries(
     texts(data, 'question').map((id) => [
       id,
-      [...texts(data, `tag.${id}`), ...typedCodes(texts(data, `typed.${id}`))],
+      [...texts(data, `tag.${id}`), ...texts(data, `typed.${id}`).flatMap(readTypedCodes)],
     ]),
   );
 }

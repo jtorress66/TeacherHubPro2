@@ -3,6 +3,7 @@ import {
   isLanguage,
   maxSkills,
   planWeekdays,
+  readTypedCodes,
   standardDomains,
   type ClassId,
   type ConversationalBodyInput,
@@ -67,14 +68,11 @@ function week(data: FormData, index: number): PlanWeekInput {
     skills: Array.from({ length: maxSkills }, (_, i) =>
       field(data, `${prefix}.skill.${String(i)}`),
     ),
-    standards: field(data, `${prefix}.standards`).split(/[\s,]+/),
+    standards: readTypedCodes(field(data, `${prefix}.standards`)),
     domainStandards: Object.fromEntries(
       standardDomains.map((domain) => [
         domain,
-        field(data, `${prefix}.domain.${domain}`)
-          .split(/[\n,]+/u)
-          .map((code) => code.trim())
-          .filter((code) => code !== ''),
+        readTypedCodes(field(data, `${prefix}.domain.${domain}`)),
       ]),
     ),
     expectations: optional(data, `${prefix}.expectations`),

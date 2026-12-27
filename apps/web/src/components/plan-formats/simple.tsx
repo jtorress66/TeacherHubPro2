@@ -10,6 +10,7 @@ import {
 } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { formatDate, planDates, planName } from '../../server/lesson-plan-display.ts';
+import { CodeList } from '../code-list.tsx';
 import { Markdown } from '../markdown.tsx';
 import type { PlanPrintProps } from './types.ts';
 
@@ -124,7 +125,8 @@ function WeekView({
             ))}
             {typed.map(([domain, codes]) => (
               <li key={domain}>
-                <strong>{t(`planner.domain_${domain as 'reading'}`)}:</strong> {codes.join(', ')}
+                <strong>{t(`planner.domain_${domain as 'reading'}`)}:</strong>{' '}
+                <CodeList codes={codes} />
                 <CodeNotes codes={codes} describe={describe} />
               </li>
             ))}

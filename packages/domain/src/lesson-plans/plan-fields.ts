@@ -5,8 +5,8 @@ import { invalid, optionalText, type ValidationError } from '../shared/validatio
 /** Long free text in a plan (notes, objectives, activities); short fields use the default. */
 export const maxPlanTextLength = 5000;
 
-/** Expectations hold what every chosen code says: up to twelve codes in each category. */
-export const maxExpectationsLength = 20_000;
+/** Expectations hold what every chosen code says, a sentence or two each. */
+export const maxExpectationsLength = 100_000;
 
 export const longText = (field: string, value: string | null | undefined) =>
   optionalText(field, value, maxPlanTextLength);

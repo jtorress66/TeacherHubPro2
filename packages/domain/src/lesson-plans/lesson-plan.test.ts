@@ -121,7 +121,7 @@ describe('weekly lesson plans', () => {
   });
 
   it('has room for what every chosen code says in the expectations', () => {
-    const expectations = 'x'.repeat(20_000);
+    const expectations = 'x'.repeat(100_000);
     const plan = valueOf(
       createLessonPlan(weekly({ weeks: [{ weekStart: '2026-09-07', expectations }] })),
     );
@@ -184,7 +184,7 @@ describe('weekly lesson plans', () => {
       'too_long',
     ],
     [
-      weekly({ weeks: [{ weekStart: '2026-09-07', expectations: 'x'.repeat(20_001) }] }),
+      weekly({ weeks: [{ weekStart: '2026-09-07', expectations: 'x'.repeat(100_001) }] }),
       'weeks.0.expectations',
       'too_long',
     ],
