@@ -15,6 +15,7 @@ import {
   upgradeAction,
   type FormState,
 } from '../app/_lib/actions.ts';
+import { codeInput } from './code-input.ts';
 import { ErrorText, Select } from './form-fields.tsx';
 import { standardsListOptions } from './standards-list-select.tsx';
 import { StateFinder } from './state-finder.tsx';
@@ -33,6 +34,8 @@ interface FieldProps {
   readonly min?: number;
   readonly max?: number | string;
   readonly required?: boolean;
+  /** For standards codes: the browser and the keyboard add, change and suggest nothing. */
+  readonly code?: boolean;
 }
 
 export function Field(props: FieldProps) {
@@ -61,12 +64,12 @@ export function Field(props: FieldProps) {
         type={type}
         lang={type === 'text' ? lang : undefined}
         defaultValue={defaultValue ?? undefined}
-        autoComplete={autoComplete}
         min={min}
         max={max}
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
+        {...(props.code === true ? codeInput : { autoComplete })}
       />
       {hint && !error ? (
         <p id={`${id}-hint`} className="hint">

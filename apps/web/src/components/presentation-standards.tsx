@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from 'react';
 import Link from 'next/link';
+import { readTypedCodes } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import {
   savePresentationStandardsAction,
@@ -107,7 +108,7 @@ export function PresentationStandards(props: {
           <p className="hint">{t('planner.listPickFirst')}</p>
         ) : null}
         <CodesBox
-          initial={codes.split(/[\s,;]+/u).filter((code) => code !== '')}
+          initial={readTypedCodes(codes)}
           described={options.described}
           onCodes={() => undefined}
         >
@@ -118,7 +119,7 @@ export function PresentationStandards(props: {
             hint={t('planner.codesHint')}
             defaultValue={codes}
             error={errors?.standards}
-            autoComplete="off"
+            code
           />
           {chosen === null ? null : (
             <CategoryCodesPicker

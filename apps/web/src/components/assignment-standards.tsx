@@ -81,7 +81,7 @@ export function AssignmentStandards(props: Props) {
               name="add"
               label={t('standards.assignmentCode')}
               hint={t('standards.assignmentCodeHint')}
-              autoComplete="off"
+              code
             />
             <p>
               <button type="submit" className="button">

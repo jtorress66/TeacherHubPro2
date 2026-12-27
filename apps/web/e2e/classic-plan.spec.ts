@@ -200,6 +200,53 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(planning).toContainText(`${t('planner.domain_other')} 5.N.2.1`);
   });
 
+  // Teachers met "Up to 12 codes per category", and codes a tablet had split with a space.
+  test(`every code of a category fits, and a space inside a code is taken out (${locale})`, async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await signUp(page, locale);
+    await page.goto(`/${locale}/app/plans/new?kind=weekly&start=2026-11-02`);
+    await page.getByLabel(t('planner.standardsList')).selectOption('pr');
+    await page
+      .getByLabel(t('planner.listSubject'))
+      .selectOption({ label: t('standards.pr_english') });
+    await page.getByLabel(t('planner.listGrade')).selectOption('3');
+
+    const listening = t('planner.domain_listening_speaking');
+    const box = page.getByLabel(listening, { exact: true }).first();
+    await box.fill('3. LS. 1.1a');
+    await page
+      .getByRole('button', { name: `${t('planner.prChoose')}: ${listening}` })
+      .first()
+      .click();
+    const dialog = page.getByRole('dialog', {
+      name: t('planner.prChooseFor', { category: listening }),
+    });
+    // The code typed with spaces is the list's own code, already ticked.
+    await expect(dialog.getByRole('checkbox', { name: /^3\.LS\.1\.1a\b/u })).toBeChecked();
+    const all = await dialog.getByRole('checkbox').all();
+    expect(all.length).toBeGreaterThan(12);
+    for (const code of all) await code.check();
+    await dialog.getByRole('button', { name: t('planner.prAdd') }).click();
+    const chosen = (await box.inputValue()).split(', ');
+    expect(chosen).toHaveLength(all.length);
+
+    // Leaving a box tidies it.
+    const writing = page.getByLabel(t('planner.domain_writing'), { exact: true }).first();
+    await writing.fill('3.W. 1 3.W.2;3. W.3');
+    await writing.blur();
+    await expect(writing).toHaveValue('3.W.1, 3.W.2, 3.W.3');
+
+    await page.getByRole('button', { name: t('planner.save') }).click();
+    await expect(page).toHaveURL(/\/plans\/[^/?]+\?saved=1$/);
+    await expect(box).toHaveValue(chosen.join(', '));
+    await page.getByRole('link', { name: t('planner.print') }).click();
+    const planning = page.getByRole('region', { name: t('planPrint.teachersPlanning') });
+    await expect(planning).toContainText(`${listening} ${chosen.join(', ')}`);
+    await expect(planning).toContainText('3.W.1, 3.W.2, 3.W.3');
+  });
+
   test(`a teacher picks US Common Core codes for each category, as with Puerto Rico's (${locale})`, async ({
     page,
   }) => {

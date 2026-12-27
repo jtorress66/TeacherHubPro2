@@ -1085,6 +1085,9 @@ export const en = {
     versionsDraftNote: 'Nothing is saved until you approve. Edit any line. Questions and choices stay in the same order, so every answer stays right.',
     versionsOriginal: 'Original',
     versionsAdapted: 'Adapted',
+    versionsBold: 'Bold',
+    versionsBoldHint:
+      'Words in bold stay bold for students. To change one, select it and press Bold.',
     versionsInstructions: 'Assignment instructions',
     versionsPrompt: 'Question {number}',
     versionsQuestionInstructions: 'Question {number} instructions',
@@ -2534,7 +2537,7 @@ export const en = {
       weeks: 'A plan has one or two weeks.',
       typedCodes: 'Separate codes with commas; a code has no spaces.',
       typedCodesLong: 'A code can be up to 40 characters.',
-      typedCodesMany: 'Up to 12 codes per category.',
+      typedCodesMany: 'Up to 100 codes per category.',
     },
   },
   folders: {

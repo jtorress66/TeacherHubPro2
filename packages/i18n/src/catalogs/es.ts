@@ -1097,6 +1097,9 @@ export const es: Messages = {
     versionsDraftNote: 'No se guarda nada hasta que apruebes. Edita cualquier línea. Las preguntas y opciones siguen en el mismo orden, así que cada respuesta sigue siendo correcta.',
     versionsOriginal: 'Original',
     versionsAdapted: 'Adaptada',
+    versionsBold: 'Negrita',
+    versionsBoldHint:
+      'Las palabras en negrita también las ven así los estudiantes. Para cambiar una, selecciónala y pulsa Negrita.',
     versionsInstructions: 'Instrucciones de la tarea',
     versionsPrompt: 'Pregunta {number}',
     versionsQuestionInstructions: 'Instrucciones de la pregunta {number}',
@@ -2563,7 +2566,7 @@ export const es: Messages = {
       weeks: 'Un plan tiene una o dos semanas.',
       typedCodes: 'Separa los códigos con comas; un código no lleva espacios.',
       typedCodesLong: 'Un código puede tener hasta 40 caracteres.',
-      typedCodesMany: 'Hasta 12 códigos por categoría.',
+      typedCodesMany: 'Hasta 100 códigos por categoría.',
     },
   },
   folders: {

@@ -208,7 +208,14 @@ function CategoryBoxes(props: PlanStandardsProps & { readonly onUsed: () => void
           props.onUsed();
         }}
       >
-        <Field id={id} name={id} label={label} defaultValue={initial.join(', ')} error={error} />
+        <Field
+          id={id}
+          name={id}
+          label={label}
+          defaultValue={initial.join(', ')}
+          error={error}
+          code
+        />
         {chosen === null ? null : (
           <CategoryCodesPicker
             locale={props.locale}

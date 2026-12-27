@@ -2,6 +2,7 @@ import type { StandardInfo } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { saveQuestionTagsAction } from '../app/_lib/assignment-standards-actions.ts';
 import type { QuestionTagsProblem } from '../server/assignment-standards-form.ts';
+import { codeInput } from './code-input.ts';
 import { SuggestStandardsForm } from './suggest-standards-form.tsx';
 
 interface TaggedQuestion {
@@ -78,11 +79,7 @@ export function QuestionStandards(props: Props) {
                 <label htmlFor={`typed-${question.id}`}>
                   {t('standards.questionTagsTyped', { number: index + 1 })}
                 </label>
-                <input
-                  id={`typed-${question.id}`}
-                  name={`typed.${question.id}`}
-                  autoComplete="off"
-                />
+                <input id={`typed-${question.id}`} name={`typed.${question.id}`} {...codeInput} />
               </div>
             </fieldset>
           );

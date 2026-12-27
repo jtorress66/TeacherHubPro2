@@ -5,7 +5,7 @@ export const contactsIt: ContactsMessages = {
   contacts: {
     heading: 'Contatti',
     intro:
-      'Genitori o tutori e contatti di emergenza. Le famiglie li vedono nel loro portale (con telefoni ed e-mail in parte nascosti) e possono scriverti per correggerli.',
+      'Genitori o tutori e contatti di emergenza. Le famiglie li vedono nel loro portale (con telefoni ed e-mail in parte nascosti) e possono scriverLe per correggerli.',
     guardianHeading: 'Genitore o tutore {n}',
     emergencyHeading: 'Contatto di emergenza {n}',
     name: 'Nome',
@@ -22,7 +22,7 @@ export const contactsIt: ContactsMessages = {
     phone: 'Telefono',
     canPickUp: 'Può ritirare il bambino',
     blankHint:
-      'Lascia vuota una riga se non ti serve. Ogni genitore o tutore deve avere un’e-mail o un telefono.',
+      'Lasci vuota una riga se non Le serve. Ogni genitore o tutore deve avere un’e-mail o un telefono.',
     save: 'Salva i contatti',
     saved: 'Contatti salvati.',
     none: 'Ancora nessun contatto registrato.',
@@ -37,9 +37,9 @@ export const contactsIt: ContactsMessages = {
     familyHeading: 'Contatti registrati',
     familyIntro: 'Telefoni ed e-mail si vedono solo in parte, per proteggerne la privacy.',
     familyHint:
-      'Qualcosa non va o non è aggiornato? Scrivi all’insegnante qui sotto e la scuola lo correggerà.',
+      'Qualcosa non va o non è aggiornato? Scriva all’insegnante qui sotto e la scuola lo correggerà.',
     familyNone:
-      'La scuola non ha ancora contatti registrati per tuo figlio o tua figlia. Scrivi all’insegnante qui sotto con i nomi e i numeri giusti.',
+      'La scuola non ha ancora contatti registrati per Suo figlio o Sua figlia. Scriva all’insegnante qui sotto con i nomi e i numeri giusti.',
     mayPickUp: 'Può ritirare',
     file: 'contatti',
     col_kind: 'Tipo',

@@ -1,4 +1,9 @@
-import { projectLimits, type GradeCategoryId, type ProjectContent } from '@thp/domain';
+import {
+  projectLimits,
+  readTypedCodes,
+  type GradeCategoryId,
+  type ProjectContent,
+} from '@thp/domain';
 import { supportsField } from './support-areas.ts';
 
 const text = (data: FormData, key: string): string => {
@@ -20,10 +25,7 @@ const lines = (value: string): string[] =>
 export const projectRequestForm = (data: FormData) => ({
   standards: [
     ...data.getAll('standards').filter((value): value is string => typeof value === 'string'),
-    ...text(data, 'typed')
-      .split(',')
-      .map((code) => code.trim())
-      .filter((code) => code !== ''),
+    ...readTypedCodes(text(data, 'typed')),
   ],
   angle: text(data, 'angle'),
   days: numberOf(data, 'days'),

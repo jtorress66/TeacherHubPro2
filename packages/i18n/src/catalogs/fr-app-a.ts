@@ -1058,6 +1058,9 @@ export const frAppA = {
     versionsDraftNote: 'Rien n’est enregistré avant votre approbation. Modifiez n’importe quelle ligne. Les questions et les choix restent dans le même ordre, donc chaque réponse reste juste.',
     versionsOriginal: 'Original',
     versionsAdapted: 'Adaptée',
+    versionsBold: 'Gras',
+    versionsBoldHint:
+      'Les mots en gras le restent pour les élèves. Pour en changer un, sélectionnez-le et appuyez sur Gras.',
     versionsInstructions: 'Consignes du devoir',
     versionsPrompt: 'Question {number}',
     versionsQuestionInstructions: 'Consignes de la question {number}',
@@ -2537,7 +2540,7 @@ export const frAppA = {
       weeks: 'Un plan comporte une ou deux semaines.',
       typedCodes: "Séparez les codes par des virgules ; un code ne contient pas d'espace.",
       typedCodesLong: "Un code peut contenir jusqu'à 40 caractères.",
-      typedCodesMany: "Jusqu'à 12 codes par catégorie.",
+      typedCodesMany: "Jusqu'à 100 codes par catégorie.",
     },
   },
 };

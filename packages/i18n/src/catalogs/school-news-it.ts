@@ -7,7 +7,7 @@ export const schoolNewsIt: SchoolNewsMessages = {
     navCalendar: 'Calendario scolastico',
     announcementsTitle: 'Avvisi',
     announcementsIntro:
-      'Pubblica notizie per le famiglie. Ogni famiglia vede nel suo portale famiglia, per 30 giorni, gli avvisi di tutta la scuola e quelli della classe del proprio figlio o figlia.',
+      'Pubblichi notizie per le famiglie. Ogni famiglia vede nel suo portale famiglia, per 30 giorni, gli avvisi di tutta la scuola e quelli della classe del proprio figlio o figlia.',
     newAnnouncement: 'Nuovo avviso',
     title: 'Titolo',
     message: 'Messaggio',
@@ -19,7 +19,7 @@ export const schoolNewsIt: SchoolNewsMessages = {
     post: 'Pubblica',
     posted: 'Pubblicato.',
     postedEmailing: 'Pubblicato. Le e-mail sono in arrivo.',
-    noClasses: 'Aggiungi prima una classe. Poi potrai pubblicare avvisi per le sue famiglie.',
+    noClasses: 'Aggiunga prima una classe. Poi potrà pubblicare avvisi per le sue famiglie.',
     listHeading: 'Pubblicati',
     noAnnouncements: 'Ancora nessun avviso.',
     forSchool: 'Tutta la scuola',
@@ -31,9 +31,9 @@ export const schoolNewsIt: SchoolNewsMessages = {
     calendarTitle: 'Calendario scolastico',
     calendarIntro:
       'Giorni senza scuola ed eventi della scuola. Le famiglie vedono i prossimi 90 giorni nel portale famiglia e possono aggiungere il calendario al telefono.',
-    calendarReadOnly: 'Chi gestisce la tua scuola tiene aggiornato questo calendario.',
+    calendarReadOnly: 'Chi gestisce la Sua scuola tiene aggiornato questo calendario.',
     calendarLinkHint:
-      'Anche il tuo link del calendario (in Strumenti collegati) mostra questi giorni.',
+      'Anche il Suo link del calendario (in Strumenti collegati) mostra questi giorni.',
     newEvent: 'Aggiungi al calendario',
     kind: 'Tipo',
     kind_no_school: 'Niente scuola',
@@ -57,7 +57,7 @@ export const schoolNewsIt: SchoolNewsMessages = {
     portalNoEvents: 'Niente nel calendario scolastico nei prossimi 90 giorni.',
     portalAddCalendar: 'Aggiungi il calendario scolastico al mio telefono',
     portalAddCalendarHint:
-      'L’app calendario del tuo telefono aggiunge i giorni di scuola e li tiene aggiornati.',
+      'L’app calendario del Suo telefono aggiunge i giorni di scuola e li tiene aggiornati.',
     feedName: '{school}: calendario scolastico',
     noSchoolEntry: 'Niente scuola: {title}',
     emailSchoolFooter: 'Inviato da {school} con TeacherHubPro.',
@@ -71,7 +71,7 @@ export const schoolNewsIt: SchoolNewsMessages = {
     col_lastDay: 'Ultimo giorno',
     sampleTitle: 'Benvenute, famiglie!',
     sampleBody:
-      'Questo è un avviso di esempio. Nella tua scuola, le famiglie vedono avvisi come questo nel portale famiglia, e puoi anche inviarglieli via e-mail.',
+      'Questo è un avviso di esempio. Nella Sua scuola, le famiglie vedono avvisi come questo nel portale famiglia, e può anche inviarglieli via e-mail.',
     sampleNoSchool: 'Giornata di formazione dei docenti',
     sampleEvent: 'Fiera della scienza',
   },

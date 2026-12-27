@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boldParts, withoutBold } from './bold-text.ts';
+import { boldParts, markBold, withoutBold } from './bold-text.ts';
 
 describe('boldParts', () => {
   it('finds the key words between double asterisks', () => {
@@ -28,5 +28,34 @@ describe('withoutBold', () => {
   it('keeps the words and drops the marks, for reading aloud and names', () => {
     expect(withoutBold('Which **planet**?')).toBe('Which planet?');
     expect(withoutBold('Name two **planet**s.')).toBe('Name two planets.');
+  });
+});
+
+describe('markBold', () => {
+  it('writes edited words back with the marks students’ pages read', () => {
+    const text = 'Which **planet** is **closest to** the Sun?';
+    expect(markBold(boldParts(text))).toBe(text);
+  });
+
+  it('joins bold pieces side by side and keeps spaces outside the marks', () => {
+    expect(
+      markBold([
+        { text: 'The ', bold: false },
+        { text: ' big', bold: true },
+        { text: 'gest ', bold: true },
+        { text: 'planet', bold: false },
+      ]),
+    ).toBe('The  **biggest** planet');
+  });
+
+  it('leaves out marks that a student would see as asterisks', () => {
+    expect(
+      markBold([
+        { text: '3', bold: false },
+        { text: 'cm', bold: true },
+      ]),
+    ).toBe('3cm');
+    expect(markBold([{ text: '2*3', bold: true }])).toBe('2*3');
+    expect(markBold([{ text: '  ', bold: true }])).toBe('  ');
   });
 });

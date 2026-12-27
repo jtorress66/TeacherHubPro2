@@ -36,8 +36,8 @@ describe('planErrors', () => {
     [
       { field: 'weeks.1.domainStandards.writing', code: 'out_of_range' },
       'w1.domain.writing',
-      'Up to 12 codes per category.',
-      'Hasta 12 códigos por categoría.',
+      'Up to 100 codes per category.',
+      'Hasta 100 códigos por categoría.',
     ],
     [{ field: 'start', code: 'not_allowed' }, 'start', 'Choose a Monday.', 'Elige un lunes.'],
     [

@@ -33,7 +33,8 @@ export const noDomainStandards: DomainStandards = {
   other: [],
 };
 
-export const maxCodesPerDomain = 12;
+/** Far above a real week: only a guard. Puerto Rico's largest category of a grade has 83 codes. */
+export const maxCodesPerDomain = 100;
 export const maxTypedCodeLength = 40;
 
 const isDomain = (value: string): value is StandardDomain =>

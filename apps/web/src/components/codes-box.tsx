@@ -46,6 +46,14 @@ function useDescriptions(
   return (code) => described[code] ?? known.get(code) ?? null;
 }
 
+/** The code box itself; not the picker's search or ticks. */
+const codeBox = (target: EventTarget): HTMLInputElement | HTMLTextAreaElement | null =>
+  (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) &&
+  target.name !== '' &&
+  target.closest('dialog') === null
+    ? target
+    : null;
+
 /** A box of standards codes with its "Choose codes" button, and below it what each code says. */
 export function CodesBox(props: {
   readonly initial: readonly string[];
@@ -80,18 +88,19 @@ export function CodesBox(props: {
       className="codes-box"
       hidden={props.hidden}
       onInput={(event) => {
-        const { target } = event;
-        // The box itself; not the picker's search or ticks.
-        if (
-          (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) &&
-          target.name !== '' &&
-          target.closest('dialog') === null
-        ) {
-          const now = typedCodes(target);
-          setCodes(now);
-          setChanged(true);
-          props.onCodes(now);
-        }
+        const box = codeBox(event.target);
+        if (box === null) return;
+        const now = typedCodes(box);
+        setCodes(now);
+        setChanged(true);
+        props.onCodes(now);
+      }}
+      // On leaving the box, it shows the codes as they are saved: no space inside a code.
+      onBlur={(event) => {
+        const box = codeBox(event.target);
+        if (box === null) return;
+        const tidy = typedCodes(box).join(box instanceof HTMLTextAreaElement ? '\n' : ', ');
+        if (box.value !== tidy) box.value = tidy;
       }}
     >
       <div className={props.className ?? 'pr-category'}>{props.children}</div>

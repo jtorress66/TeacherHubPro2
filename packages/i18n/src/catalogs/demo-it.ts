@@ -328,7 +328,7 @@ export const demoIt: DemoMessages = {
       },
       assignmentList: {
         title: 'Tutti i compiti in un unico posto',
-        text: 'Compiti, nel menu, elenca i compiti di ogni classe con la scadenza, se gli studenti li vedono già e chi li ha consegnati. Creane uno nuovo in alto e passa subito alle sue domande.',
+        text: 'Compiti, nel menu, elenca i compiti di ogni classe con la scadenza, se gli studenti li vedono già e chi li ha consegnati. Ne crei uno nuovo in alto e passi subito alle sue domande.',
         alt: 'La pagina Compiti di una classe: un modulo per un nuovo compito sopra l’elenco dei compiti con scadenze e consegne.',
       },
       pdfImport: {
@@ -433,7 +433,7 @@ export const demoIt: DemoMessages = {
       },
       liveTeams: {
         title: 'Giocare a squadre',
-        text: 'Dividi la classe in 2–6 squadre di colori. Ogni squadra ottiene la media dei suoi giocatori, quindi anche una squadra piccola può vincere.',
+        text: 'Divida la classe in 2–6 squadre di colori. Ogni squadra ottiene la media dei suoi giocatori, quindi anche una squadra piccola può vincere.',
         alt: 'Il grande schermo con le squadre di colori in ordine di media dei punti.',
       },
       learningPath: {

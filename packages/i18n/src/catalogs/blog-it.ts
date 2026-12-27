@@ -3,19 +3,19 @@ import type { BlogMessages } from './marketing-types.ts';
 export const blogIt: BlogMessages = {
   blog: {
     faq6Q: 'Posso suggerire un argomento?',
-    faq6A: 'Sì. Invialo dalla pagina Contatti e raccontaci cosa ti aiuterebbe in classe.',
+    faq6A: 'Sì. Lo invii dalla pagina Contatti e ci racconti cosa La aiuterebbe in classe.',
     faq5Q: 'Serve un account per leggere il blog?',
     faq5A:
-      'No. Tutti gli articoli sono gratuiti e puoi condividere il link di qualsiasi articolo con colleghi e famiglie.',
+      'No. Tutti gli articoli sono gratuiti e può condividere il link di qualsiasi articolo con colleghi e famiglie.',
     faqTitle: 'Domande frequenti',
     faq1Q: 'Di cosa parla il blog?',
     faq1A:
-      'Di programmazione delle lezioni, valutazione e feedback, rapporto con le famiglie, IA in classe, standard di Porto Rico e gestione della scuola. Scegli un tema qui sopra per vedere solo quegli articoli.',
+      'Di programmazione delle lezioni, valutazione e feedback, rapporto con le famiglie, IA in classe, standard di Porto Rico e gestione della scuola. Scelga un tema qui sopra per vedere solo quegli articoli.',
     faq2Q: 'Chi scrive gli articoli?',
     faq2A: 'Il team di TeacherHubPro. Leggiamo e correggiamo ogni articolo prima di pubblicarlo.',
     faq3Q: 'Come ricevo i nuovi articoli?',
     faq3A:
-      'Usa i pulsanti qui sotto: seguici su Feedly o LinkedIn, oppure incolla il link del feed in qualsiasi app per leggere i feed.',
+      'Usi i pulsanti qui sotto: ci segua su Feedly o LinkedIn, oppure incolli il link del feed in qualsiasi app per leggere i feed.',
     faq4Q: 'Perché ci sono meno articoli nella mia lingua?',
     faq4A:
       'Un articolo appare in ogni lingua quando la sua traduzione è pronta, quindi per ora alcune lingue ne hanno meno.',
@@ -57,19 +57,19 @@ export const blogIt: BlogMessages = {
     resources: {
       faq7Q: 'Posso suggerire una risorsa?',
       faq7A:
-        'Sì. Invia la tua idea dalla pagina Contatti e raccontaci cosa ti aiuterebbe in classe.',
+        'Sì. Invii la Sua idea dalla pagina Contatti e ci racconti cosa La aiuterebbe in classe.',
       faq6Q: 'Dove trovo altre idee?',
       faq6A:
-        'Leggi il blog per idee pratiche su programmazione delle lezioni, valutazione e famiglie, oppure prova gli strumenti gratuiti: un calcolatore di voti, un generatore di gruppi casuali e un creatore di rubriche.',
+        'Legga il blog per idee pratiche su programmazione delle lezioni, valutazione e famiglie, oppure provi gli strumenti gratuiti: un calcolatore di voti, un generatore di gruppi casuali e un creatore di rubriche.',
       faqTitle: 'Domande frequenti',
       faq1Q: 'Cosa trovo qui?',
       faq1A:
         'Liste di controllo, modelli e guide da stampare per programmare le lezioni, valutare, lavorare con le famiglie e gestire una classe.',
       faq2Q: 'Serve un account?',
-      faq2A: 'No. Apri qualsiasi risorsa e usala subito, gratis.',
+      faq2A: 'No. Apra qualsiasi risorsa e la usi subito, gratis.',
       faq3Q: 'Come ne stampo una?',
       faq3A:
-        'Aprila e fai clic su «Stampa o salva come PDF». Il browser ti permette poi di stamparla o di salvare un PDF.',
+        'La apra e faccia clic su «Stampa o salva come PDF». Il browser Le permette poi di stamparla o di salvare un PDF.',
       faq4Q: 'Posso usarle nella mia scuola?',
       faq4A:
         'Sì. Usale in classe, condividile con i colleghi o distribuiscile durante una riunione del personale.',
@@ -90,12 +90,12 @@ export const blogIt: BlogMessages = {
     ai: {
       title: 'Aiuto IA',
       intro:
-        'L’IA prepara una bozza; lei la legge, la modifica e la pubblica. Ogni richiesta costa pochi centesimi e conta nel budget mensile dell’assistente aziendale.',
+        'L’IA prepara una bozza; Lei la legge, la modifica e la pubblica. Ogni richiesta costa pochi centesimi e conta nel budget mensile dell’assistente aziendale.',
       suggest: 'Suggerisci argomenti',
       suggesting: 'Ricerca di argomenti…',
       topicsTitle: 'Argomenti suggeriti',
       draftThis: 'Scrivi la bozza',
-      ownTopic: 'Una bozza su un suo argomento',
+      ownTopic: 'Una bozza su un Suo argomento',
       angle: 'Che cosa deve trattare l’articolo (facoltativo)',
       draft: 'Bozza con IA',
       drafting: 'Scrittura della bozza… circa un minuto.',
@@ -114,7 +114,7 @@ export const blogIt: BlogMessages = {
     plan: {
       title: 'Piano dei contenuti',
       intro:
-        'L’assistente tiene pronta una settimana di bozze da leggere. Nulla esce finché non lo approvi; gli articoli approvati escono nei tuoi giorni di pubblicazione.',
+        'L’assistente tiene pronta una settimana di bozze da leggere. Nulla esce finché non lo approva; gli articoli approvati escono nei Suoi giorni di pubblicazione.',
       enabled: 'L’assistente scrive bozze per me',
       days: 'Giorni di pubblicazione',
       resourceDays: 'Giorni delle risorse gratuite',
@@ -192,7 +192,7 @@ export const blogIt: BlogMessages = {
       kind: 'Tipo',
       imageCredit: 'Credito dell’immagine',
       imageCreditHint:
-        'Inizia con “Foto di” o “Immagine di” e il nome; ogni lingua mostra le proprie parole. I link si scrivono così: [Pixabay](https://pixabay.com).',
+        'Inizi con “Foto di” o “Immagine di” e il nome; ogni lingua mostra le proprie parole. I link si scrivono così: [Pixabay](https://pixabay.com).',
       save: 'Salva',
       saved: 'Salvato.',
       publish: 'Pubblica',
@@ -212,7 +212,7 @@ export const blogIt: BlogMessages = {
       write: 'Scrivi in {language}',
       coverSaved: 'Copertina salvata.',
       brandedCover:
-        'Ancora nessuna foto: questa copertina con i colori del marchio viene usata in ogni lingua, con il titolo dell’articolo. Carica una foto per usarla al suo posto.',
+        'Ancora nessuna foto: questa copertina con i colori del marchio viene usata in ogni lingua, con il titolo dell’articolo. Carichi una foto per usarla al suo posto.',
       removeCover: 'Rimuovi foto',
       coverRemoved: 'Foto rimossa. Viene di nuovo usata la copertina con i colori del marchio.',
       author: 'Autore',

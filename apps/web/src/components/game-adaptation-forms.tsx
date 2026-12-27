@@ -7,6 +7,7 @@ import {
   requestGameAdaptationAction,
 } from '../app/_lib/game-version-actions.ts';
 import type { LiveFormState } from '../app/_lib/live-actions.ts';
+import { BoldField } from './bold-field.tsx';
 import { FormAlert, Submit } from './forms.tsx';
 import { Hidden } from './form-fields.tsx';
 import { SupportAreasSwitch } from './support-areas-switch.tsx';
@@ -62,6 +63,7 @@ export function ApproveGameAdaptationForm(props: {
     <form action={action} className="stack" noValidate aria-label={t('skills.versionsReview')}>
       <Hidden values={{ locale: props.locale, gameId: props.gameId, jobId: props.jobId }} />
       <FormAlert message={state.errors?.form} />
+      <p className="hint">{t('skills.versionsBoldHint')}</p>
       {props.sentences ? <p className="hint">{t('skills.gameVersionsBlankHint')}</p> : null}
       {props.items.map((item) => {
         const number = item.index + 1;
@@ -83,29 +85,23 @@ export function ApproveGameAdaptationForm(props: {
               </div>
               <div className="version-adapted stack-tight">
                 <span className="version-label">{t('skills.versionsAdapted')}</span>
-                <label className="stack-tight">
-                  <span className="visually-hidden">
-                    {t('skills.gameVersionsItem', { number })}
-                  </span>
-                  <textarea
-                    name={`text.${String(item.index)}`}
-                    rows={3}
-                    maxLength={300}
-                    defaultValue={item.adapted.text}
-                  />
-                </label>
+                <BoldField
+                  name={`text.${String(item.index)}`}
+                  label={t('skills.gameVersionsItem', { number })}
+                  text={item.adapted.text}
+                  boldLabel={t('skills.versionsBold')}
+                />
                 {item.adapted.options.map((option, i) => (
-                  <label key={i} className="stack-tight">
-                    <span className="hint small">
+                  <div key={i} className="stack-tight">
+                    <span className="hint small" aria-hidden="true">
                       {t('skills.gameVersionsChoice', { number, letter: letter(i) })}
                     </span>
-                    <input
-                      type="text"
+                    <BoldField
                       name={`option.${String(item.index)}`}
-                      maxLength={300}
-                      defaultValue={option}
+                      label={t('skills.gameVersionsChoice', { number, letter: letter(i) })}
+                      text={option}
                     />
-                  </label>
+                  </div>
                 ))}
               </div>
             </div>

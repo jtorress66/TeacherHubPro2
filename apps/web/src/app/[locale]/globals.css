@@ -1440,6 +1440,12 @@ tr[aria-current='true'] {
   margin: 0;
 }
 
+/* A standards code stays whole at the end of a line. */
+.whole-code {
+  display: inline-block;
+  max-width: 100%;
+}
+
 /* The classic plan print format: letter-size pages, black lines, small Arial type */
 .classic-plan {
   display: flex;
@@ -6407,9 +6413,30 @@ tr[aria-current='true'] {
   color: var(--muted);
 }
 
-.version-adapted textarea,
-.version-adapted input[type='text'] {
+/* A text box that shows bold words in bold (bold-field.tsx); it grows with its text. */
+.bold-field {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+
+.bold-field-box {
+  box-sizing: border-box;
   width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bold-field-box:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .version-question {

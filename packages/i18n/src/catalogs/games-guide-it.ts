@@ -5,10 +5,10 @@ export const gamesGuideIt: GamesGuideMessages = {
   gamesGuide: {
     metaTitle: 'Guida ai giochi: come funzionano i giochi di TeacherHubPro',
     metaDescription:
-      'Passo dopo passo: crea un gioco, lascia giocare gli studenti da soli, guida un gioco dal vivo a squadre, fai esercitare sugli errori, assegna compiti e decidi cosa conta come voto.',
+      'Passo dopo passo: crei un gioco, lasci giocare gli studenti da soli, guidi un gioco dal vivo a squadre, faccia esercitare sugli errori, assegni compiti e decida cosa conta come voto.',
     title: 'Come funzionano i giochi',
     intro:
-      'Tutto sui giochi di TeacherHubPro in un solo posto, passo dopo passo. Inizia dal quadro generale, poi vai alla parte che ti serve.',
+      'Tutto sui giochi di TeacherHubPro in un solo posto, passo dopo passo. Inizi dal quadro generale, poi vada alla parte che Le serve.',
     contents: 'In questa pagina',
     summaryLink: 'Riepilogo di una pagina da stampare',
     watchTour: 'Guarda il tour dei giochi',
@@ -17,23 +17,23 @@ export const gamesGuideIt: GamesGuideMessages = {
 
     bigPictureTitle: 'Il quadro generale',
     bigPicture1:
-      'Un gioco è un insieme di domande o carte che scrivi una volta, oppure che l’IA scrive perché tu le riveda. Assegnalo a una delle tue classi così i suoi studenti possono giocarci.',
+      'Un gioco è un insieme di domande o carte che scrive una volta, oppure che l’IA scrive perché Lei le riveda. Lo assegni a una delle Sue classi così i suoi studenti possono giocarci.',
     bigPicture2: 'Lo stesso gioco si può usare in tre modi:',
     way_own:
       'Da soli: ogni studente apre il proprio link personale (senza account né password) e gioca quando vuole, tutte le volte che vuole.',
     way_live:
       'Dal vivo in classe: mostri un PIN alla lavagna, gli studenti entrano dal telefono e tutti rispondono alla stessa domanda nello stesso momento, da soli o a squadre.',
     way_homework:
-      'Come compito: scegli una data di consegna, gli studenti giocano dal loro link e tu vedi chi ha finito, chi è in ritardo e quali domande hanno sbagliato di più.',
+      'Come compito: scelga una data di consegna, gli studenti giocano dal loro link e Lei vede chi ha finito, chi è in ritardo e quali domande hanno sbagliato di più.',
     bigPicture3:
-      'Un gioco è esercizio finché non decidi diversamente: nulla arriva al registro dei voti se non attivi la valutazione e confermi i punteggi. I giri di esercizio non contano mai.',
+      'Un gioco è esercizio finché non decide diversamente: nulla arriva al registro dei voti se non attiva la valutazione e conferma i punteggi. I giri di esercizio non contano mai.',
 
     modesTitle: 'Le 11 modalità di gioco',
     modesIntro:
-      'La modalità decide cosa fanno gli studenti. Ciò che scrivi decide quali modalità vanno bene: domande, affermazioni, frasi, termini e definizioni, passaggi o gruppi.',
+      'La modalità decide cosa fanno gli studenti. Ciò che scrive decide quali modalità vanno bene: domande, affermazioni, frasi, termini e definizioni, passaggi o gruppi.',
     modeCol: 'Modalità',
     doesCol: 'Cosa fanno gli studenti',
-    writeCol: 'Cosa scrivi',
+    writeCol: 'Cosa scrive',
     practiseCol: 'Esercitati sugli errori',
     liveCol: 'Dal vivo in classe',
     yes: 'Sì',
@@ -51,25 +51,25 @@ export const gamesGuideIt: GamesGuideMessages = {
     mode_sequence: 'Mettono i passaggi nell’ordine giusto.',
     mode_drag_drop: 'Mettono ogni elemento nel suo gruppo.',
     modesAll:
-      'Scegli “Tutte le modalità (sceglie lo studente)” e gli studenti scelgono qualsiasi modalità adatta a ciò che hai scritto. Così un gioco di termini e definizioni si può giocare anche come quiz.',
+      'Scelga “Tutte le modalità (sceglie lo studente)” e gli studenti scelgono qualsiasi modalità adatta a ciò che ha scritto. Così un gioco di termini e definizioni si può giocare anche come quiz.',
 
     makeTitle: 'Creare un gioco',
-    make1: 'Apri Giochi. In “Crea un gioco”, scrivi un titolo e scegli la modalità e la classe.',
+    make1: 'Apra Giochi. In “Crea un gioco”, scriva un titolo e scelga la modalità e la classe.',
     make2:
-      'Scrivi le carte: una domanda, affermazione, frase, termine, passaggio o gruppo per carta. Oppure scegli “Modifica come testo” e incollane uno per riga.',
+      'Scriva le carte: una domanda, affermazione, frase, termine, passaggio o gruppo per carta. Oppure scelga “Modifica come testo” e ne incolli uno per riga.',
     make3:
-      'Oppure lascia scrivere l’IA: in “Scrivi un gioco con l’IA”, indica un argomento e quante carte. Leggi e modifichi ogni carta prima di salvare.',
+      'Oppure lasci scrivere l’IA: in “Scrivi un gioco con l’IA”, indichi un argomento e quante carte. Legga e modifichi ogni carta prima di salvare.',
     make4:
-      'Aggiungi un’immagine a una carta se aiuta, con una breve descrizione per chi non può vederla. Non usare mai foto che mostrano studenti.',
-    make5: 'Etichetta le carte con gli standard che esercitano, se la tua scuola usa gli standard.',
-    make6: 'Salva. Premi Anteprima per giocarci tu: le anteprime non vengono mai salvate.',
+      'Aggiunga un’immagine a una carta se aiuta, con una breve descrizione per chi non può vederla. Non usi mai foto che mostrano studenti.',
+    make5: 'Etichetti le carte con gli standard che esercitano, se la Sua scuola usa gli standard.',
+    make6: 'Salvi. Prema Anteprima per giocarci Lei: le anteprime non vengono mai salvate.',
     makeTypes:
       'Le carte domanda hanno quattro tipi: Scelta multipla, Scrivere la risposta (indichi le risposte accettate), Cursore (un numero, con il margine che consenti) e Sondaggio (nessuna risposta giusta; non riceve mai punteggio).',
     makeExplanations:
-      'Gli studenti imparano di più quando vedono il perché. Scrivi una breve spiegazione su ogni carta, oppure premi “Chiedi all’IA di scrivere le spiegazioni”: l’IA ne scrive una per ogni carta che non ce l’ha, e tu le modifichi prima di salvare.',
+      'Gli studenti imparano di più quando vedono il perché. Scriva una breve spiegazione su ogni carta, oppure prema “Chiedi all’IA di scrivere le spiegazioni”: l’IA ne scrive una per ogni carta che non ce l’ha, e Lei le modifica prima di salvare.',
 
     ownTitle: 'Gli studenti giocano da soli',
-    own1: 'Dai agli studenti i loro link: nella classe, apri Link degli studenti e creali. Ogni link apre la pagina dello studente; non ci sono account né password.',
+    own1: 'Dia agli studenti i loro link: nella classe, apra Link degli studenti e li crei. Ogni link apre la pagina dello studente; non ci sono account né password.',
     own2: 'Il gioco compare in Giochi, nella pagina di ogni studente della classe del gioco.',
     own3: 'Gli studenti rispondono al proprio ritmo. Alla fine vedono il punteggio e “Rivedi le tue risposte”: ogni domanda sbagliata, con la risposta giusta e la spiegazione.',
     own4: '“Gioca ancora” avvia un nuovo giro. La classifica non mostra mai i nomi completi.',
@@ -82,22 +82,22 @@ export const gamesGuideIt: GamesGuideMessages = {
     liveIntro:
       'I giochi dal vivo funzionano con i giochi Quiz, Vero o falso e Smista nei gruppi, e con i giochi “Tutte le modalità” fatti di domande o affermazioni.',
     live1:
-      'Apri Giochi dal vivo e scegli il gioco. Scegli Dal vivo (tutti rispondono insieme, sulla tua lavagna) o Al proprio ritmo (ogni studente gioca da solo durante la lezione).',
+      'Apra Giochi dal vivo e scelga il gioco. Scelga Dal vivo (tutti rispondono insieme, sulla Sua lavagna) o Al proprio ritmo (ogni studente gioca da solo durante la lezione).',
     live2:
-      'Per un gioco dal vivo puoi scegliere un numero di squadre. Gli studenti vengono divisi in squadre quando entrano, e la lavagna mostra il punteggio di ogni squadra. Le squadre giocano solo nei giochi dal vivo.',
+      'Per un gioco dal vivo può scegliere un numero di squadre. Gli studenti vengono divisi in squadre quando entrano, e la lavagna mostra il punteggio di ogni squadra. Le squadre giocano solo nei giochi dal vivo.',
     live3:
-      'Avvia. La lavagna mostra il PIN e l’indirizzo da aprire. Gli studenti lo aprono su qualsiasi telefono o computer, scrivono il PIN e toccano il proprio nome.',
+      'Avvii. La lavagna mostra il PIN e l’indirizzo da aprire. Gli studenti lo aprono su qualsiasi telefono o computer, scrivono il PIN e toccano il proprio nome.',
     live4:
-      'Quando sono entrati tutti, avvia le domande. Dopo ognuna, la lavagna mostra la risposta giusta e come ha risposto la classe; vai avanti quando sei pronto.',
+      'Quando sono entrati tutti, avvii le domande. Dopo ognuna, la lavagna mostra la risposta giusta e come ha risposto la classe; vada avanti quando vuole.',
     live5:
-      'Alla fine vedi i risultati finali, la classifica e i punteggi delle squadre. “Vedi cosa hanno scritto gli studenti” mostra le risposte scritte, e “Assegna come compito” manda il gioco a casa.',
+      'Alla fine vede i risultati finali, la classifica e i punteggi delle squadre. “Vedi cosa hanno scritto gli studenti” mostra le risposte scritte, e “Assegna come compito” manda il gioco a casa.',
     live6: 'Poi il telefono di ogni studente offre “Esercitati sugli errori”.',
     liveNote:
       'I giochi dal vivo servono a imparare: non diventano mai voti. La pagina di ogni gioco mostra i suoi “Dati delle sessioni dal vivo”: le domande più difficili e la precisione di ogni studente.',
 
     homeworkTitle: 'Compiti',
     homework1:
-      'Nella pagina del gioco, in Compiti, scegli la data di consegna (e un’ora, altrimenti scade a fine giornata) e premi “Assegna come compito”. Il gioco deve avere una classe.',
+      'Nella pagina del gioco, in Compiti, scelga la data di consegna (e un’ora, altrimenti scade a fine giornata) e prema “Assegna come compito”. Il gioco deve avere una classe.',
     homework2:
       'Gli studenti lo vedono in cima alla pagina del loro link con “Consegna …”, poi “Fatto ✓” quando giocano. Possono giocarci tutte le volte che vogliono, senza timer su ogni domanda.',
     homework3:
@@ -111,13 +111,13 @@ export const gamesGuideIt: GamesGuideMessages = {
 
     gradingTitle: 'Voti',
     gradingIntro:
-      'La valutazione è spenta in ogni nuovo gioco. Attivala solo quando vuoi che un gioco conti.',
+      'La valutazione è spenta in ogni nuovo gioco. La attivi solo quando vuole che un gioco conti.',
     grading1:
-      'Nella pagina del gioco, in Valutazione, spunta “Conta come voto”, imposta i punti e la categoria del registro e scegli quale tentativo conta: Tentativo migliore, Primo tentativo o Media dei tentativi. Salva.',
+      'Nella pagina del gioco, in Valutazione, spunti “Conta come voto”, imposti i punti e la categoria del registro e scelga quale tentativo conta: Tentativo migliore, Primo tentativo o Media dei tentativi. Salvi.',
     grading2:
       'Man mano che gli studenti giocano, la tabella Risultati mostra un voto provvisorio per ciascuno.',
     grading3:
-      'Controlla i voti, cambia quelli che vuoi e premi “Conferma i voti”. Solo i voti confermati arrivano al registro dei voti, alle pagelle e al portale famiglie.',
+      'Controlli i voti, cambi quelli che vuole e prema “Conferma i voti”. Solo i voti confermati arrivano al registro dei voti, alle pagelle e al portale famiglie.',
     rulesTitle: 'Quattro regole da ricordare:',
     rule1: 'I giri di esercizio e le anteprime non contano mai.',
     rule2: 'I giochi dal vivo non diventano mai voti.',
@@ -141,19 +141,19 @@ export const gamesGuideIt: GamesGuideMessages = {
     q1: 'L’esercizio cambia un voto?',
     a1: 'No. I giri di esercizio e le anteprime non vengono mai salvati, quindi non cambiano mai un punteggio, un voto o un compito.',
     q2: 'Gli studenti possono giocare un compito dopo la data di consegna?',
-    a2: 'Sì. Resta segnato in ritardo finché non lo chiudi. Chiudilo per toglierlo dalle pagine degli studenti.',
+    a2: 'Sì. Resta segnato in ritardo finché non lo chiude. Lo chiuda per toglierlo dalle pagine degli studenti.',
     q3: 'Perché non posso assegnare un compito o attivare la valutazione?',
     a3: 'Il gioco deve avere una classe. Scegline una in cima alla pagina del gioco e salva.',
     q4: 'Perché i miei studenti non vedono le risposte giuste dopo un giro?',
-    a4: 'Il gioco conta come voto che tiene il tentativo migliore o la media. Mostrare le risposte permetterebbe di alzare il voto rigiocando. Scegli Primo tentativo, o spegni la valutazione, per mostrarle.',
+    a4: 'Il gioco conta come voto che tiene il tentativo migliore o la media. Mostrare le risposte permetterebbe di alzare il voto rigiocando. Scelga Primo tentativo, o spenga la valutazione, per mostrarle.',
     q5: 'Quali giochi posso giocare dal vivo?',
     a5: 'I giochi Quiz, Vero o falso e Smista nei gruppi, e i giochi “Tutte le modalità” fatti di domande o affermazioni. Ogni gioco si può giocare dai link degli studenti e come compito.',
     q6: 'Gli studenti hanno bisogno di un account?',
     a6: 'No. Usano il loro link personale, oppure il PIN e il proprio nome in un gioco dal vivo.',
     q7: 'Cosa fa “Tutte le modalità”?',
-    a7: 'Gli studenti scelgono qualsiasi modalità adatta a ciò che hai scritto. Un gioco di termini e definizioni si può giocare anche come quiz.',
+    a7: 'Gli studenti scelgono qualsiasi modalità adatta a ciò che ha scritto. Un gioco di termini e definizioni si può giocare anche come quiz.',
     q8: 'Chi vede i nomi degli studenti?',
-    a8: 'Tu. Le classifiche non mostrano mai i nomi completi, le domande più sbagliate mostrano numeri senza nomi e ogni famiglia vede solo il proprio figlio o figlia.',
+    a8: 'Lei. Le classifiche non mostrano mai i nomi completi, le domande più sbagliate mostrano numeri senza nomi e ogni famiglia vede solo il proprio figlio o figlia.',
 
     summaryTitle: 'I giochi in breve',
     summaryIntro:

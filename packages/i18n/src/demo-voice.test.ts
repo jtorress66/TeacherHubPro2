@@ -15,7 +15,7 @@ const linesOf = (value: unknown): string[] =>
 /** Lines whose steps start by telling the teacher what to do, in the informal form. */
 const informal = {
   es: /(?<!\p{L})(?:tú|tu|tus|ti|puedes|pides|ves|recuerdas|descargas|apruebas|revisas|guardas)(?!\p{L})|^(?:Publica|Añade|Escribe|Pide|Envía|Guarda|Comparte|Conoce) /iu,
-  it: /(?<!\p{L})(?:tuo|tua|tuoi|tue|puoi|approvi|registrarti)(?!\p{L})|^(?:Pubblica|Aggiungi|Scrivi|Registra|Condividi|Conosci|Prova|Verifica) /u,
+  it: /(?<!\p{L})(?:tuo|tua|tuoi|tue|puoi|approvi|registrarti|creane|passa)(?!\p{L})|^(?:Dividi|Pubblica|Aggiungi|Scrivi|Registra|Condividi|Conosci|Prova|Verifica) /u,
 };
 
 describe('the product tour’s formal voice', () => {

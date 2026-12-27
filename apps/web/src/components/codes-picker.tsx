@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
+import { readTypedCodes } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 
 /** One standard the teacher can tick: its code, what it says, and an optional note (a course). */
@@ -13,12 +14,9 @@ export interface PickableCode {
 /** Letters without accents, in lower case, so "fraccion" finds "fracción". */
 const folded = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-/** The codes in a box, split by commas or new lines. */
+/** The codes in a box, as saving will read them. */
 export const typedCodes = (box: HTMLInputElement | HTMLTextAreaElement | null): string[] =>
-  (box?.value ?? '')
-    .split(/[\n,]+/u)
-    .map((code) => code.trim())
-    .filter((code) => code !== '');
+  readTypedCodes(box?.value ?? '');
 
 /**
  * "Choose codes": a dialog listing standards to tick and add to a text box, with a search box.

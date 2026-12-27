@@ -1019,6 +1019,9 @@ export const zhAppA = {
     versionsDraftNote: '在您批准之前不会保存任何内容。可以修改任意一行。题目和选项顺序不变，因此每个答案依然正确。',
     versionsOriginal: '原版',
     versionsAdapted: '调整版',
+    versionsBold: '加粗',
+    versionsBoldHint:
+      '加粗的词语学生看到时也是加粗的。要更改，请选中词语，然后点按“加粗”。',
     versionsInstructions: '作业说明',
     versionsPrompt: '第 {number} 题',
     versionsQuestionInstructions: '第 {number} 题说明',
@@ -2428,7 +2431,7 @@ export const zhAppA = {
       weeks: '一份教案包含一周或两周。',
       typedCodes: '代码之间用逗号分隔；代码中不能有空格。',
       typedCodesLong: '代码最多 40 个字符。',
-      typedCodesMany: '每个类别最多 12 个代码。',
+      typedCodesMany: '每个类别最多 100 个代码。',
     },
   },
 };

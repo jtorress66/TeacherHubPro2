@@ -7,7 +7,7 @@ export const lunchMenuIt: LunchMenuMessages = {
     title: 'Menù della mensa',
     intro:
       'I pranzi della scuola, giorno per giorno. Le famiglie vedono questa settimana e la prossima nel portale famiglia, con le note sulle allergie.',
-    readOnly: 'Chi gestisce la tua scuola tiene aggiornato il menù della mensa.',
+    readOnly: 'Chi gestisce la Sua scuola tiene aggiornato il menù della mensa.',
     weekOf: 'Settimana del {date}',
     previousWeek: 'Settimana precedente',
     thisWeek: 'Questa settimana',
@@ -23,7 +23,7 @@ export const lunchMenuIt: LunchMenuMessages = {
     noLunch: 'Nessun menù pubblicato',
     pdfHeading: 'Menù in PDF',
     pdfHint:
-      'Carica il menù in PDF (quello del mese, per esempio) invece di scriverlo, oppure in aggiunta. Un nuovo PDF sostituisce il precedente.',
+      'Carichi il menù in PDF (quello del mese, per esempio) invece di scriverlo, oppure in aggiunta. Un nuovo PDF sostituisce il precedente.',
     pdfFile: 'File PDF',
     upload: 'Carica',
     uploaded: 'Caricato.',
@@ -32,7 +32,7 @@ export const lunchMenuIt: LunchMenuMessages = {
     pdfRemove: 'Rimuovi il PDF',
     pdfRemoved: 'Rimosso.',
     noPdf: 'Nessun PDF caricato.',
-    pdfOnly: 'Scegli un file PDF fino a 10 MB.',
+    pdfOnly: 'Scelga un file PDF fino a 10 MB.',
     dashboardToday: 'Il pranzo di oggi',
     portalHeading: 'Menù della mensa',
     portalNone: 'Nessun menù pubblicato per questa settimana né per la prossima.',
