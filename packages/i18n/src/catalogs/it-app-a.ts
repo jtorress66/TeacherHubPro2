@@ -1706,7 +1706,7 @@ export const itAppA = {
   invite: {
     title: 'Invita un collega',
     intro:
-      'Conosce un insegnante a cui piacerebbe TeacherHubPro? Condivida il Suo link. Quando si iscrive ed effettua il primo pagamento, Lei riceve un mese gratis.',
+      'Conosce un insegnante a cui piacerebbe TeacherHubPro? Condivida il Suo link. Quando il collega si iscrive ed effettua il primo pagamento, Lei riceve un mese gratis.',
     linkLabel: 'Il Suo link di invito',
     shareEmail: 'Condividi via email',
     emailSubject: 'Prova TeacherHubPro con me',
@@ -1719,7 +1719,7 @@ export const itAppA = {
     howTitle: 'Come funziona',
     rule1: 'Il Suo collega si iscrive con il Suo link, via email o con Google.',
     rule2:
-      'Quando effettua il primo pagamento, Lei riceve un mese gratis: 30 giorni di prova in più, oppure il Suo prossimo addebito slitta di 30 giorni.',
+      'Quando il collega effettua il primo pagamento, Lei riceve un mese gratis: 30 giorni di prova in più, oppure il Suo prossimo addebito slitta di 30 giorni.',
     rule3: 'Può guadagnare fino a {max} mesi gratis all’anno.',
     rule4: 'Non inviamo mai email ai Suoi colleghi. Il link lo condivide Lei.',
     privacy: 'Questa pagina mostra solo numeri, mai i nomi dei Suoi colleghi.',
