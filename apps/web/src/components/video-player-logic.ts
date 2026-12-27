@@ -47,3 +47,19 @@ const keys: Readonly<Record<string, KeyAction>> = {
 export function keyAction(key: string): KeyAction | null {
   return keys[key.toLowerCase()] ?? null;
 }
+
+/** A chapter of a long video. */
+export interface VideoChapter {
+  readonly title: string;
+  /** Where it opens, in seconds. */
+  readonly start: number;
+  /** Its number; null for an opening that is not a chapter of its own. */
+  readonly number: number | null;
+}
+
+/** A video lands a little before the moment it was asked for. */
+const landing = 0.05;
+
+/** The chapter playing at a moment; null for a video without chapters. */
+export const chapterAt = (chapters: readonly VideoChapter[], time: number): VideoChapter | null =>
+  chapters.findLast((chapter) => chapter.start <= time + landing) ?? null;

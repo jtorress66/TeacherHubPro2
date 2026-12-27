@@ -2,7 +2,15 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { createTranslator, localeInfo, type Locale } from '@thp/i18n';
-import { clock, keyAction, nextSpeed, playedPercent, seekTo } from './video-player-logic.ts';
+import {
+  chapterAt,
+  clock,
+  keyAction,
+  nextSpeed,
+  playedPercent,
+  seekTo,
+  type VideoChapter,
+} from './video-player-logic.ts';
 
 // Line icons on a 24×24 grid; every button keeps a text label, so they are hidden from readers.
 const icons = {
@@ -56,7 +64,8 @@ function Icon({ name }: { readonly name: keyof typeof icons }) {
  * The demo videos' own player: a big play button over the poster, then a control bar (position,
  * play, sound, time, captions, speed, picture in picture, full screen) and captions in a box.
  * Nothing downloads before play and it never plays by itself. Keyboard: Space or K, the arrows,
- * M, C and F, while the player has focus.
+ * M, C and F, while the player has focus. A long video lists its chapters below; choosing one plays
+ * it from there.
  */
 export function VideoPlayer(props: {
   readonly locale: Locale;
@@ -65,6 +74,7 @@ export function VideoPlayer(props: {
   readonly poster: string;
   readonly label: string;
   readonly fallback: string;
+  readonly chapters: readonly VideoChapter[];
 }) {
   const t = createTranslator(props.locale);
   const frame = useRef<HTMLDivElement>(null);
@@ -118,6 +128,14 @@ export function VideoPlayer(props: {
     const v = video.current;
     if (v !== null) v.currentTime = seekTo(v.currentTime, delta, v.duration);
   };
+  const openChapter = (chapter: VideoChapter) => {
+    const v = video.current;
+    if (v === null) return;
+    v.currentTime = chapter.start;
+    setTime(chapter.start);
+    void v.play();
+    frame.current?.scrollIntoView({ block: 'nearest' });
+  };
   const toggleMute = () => {
     const v = video.current;
     if (v === null) return;
@@ -166,7 +184,8 @@ export function VideoPlayer(props: {
 
   const percent = playedPercent(time, duration);
   const rate = String(speed);
-  return (
+  const chapter = chapterAt(props.chapters, time);
+  const player = (
     <div
       ref={frame}
       className="vp"
@@ -229,6 +248,16 @@ export function VideoPlayer(props: {
       )}
       {/* Out of reach until the video starts: before that only the big play button is shown. */}
       <div className="vp-bar" inert={!started}>
+        {props.chapters.length > 0 && Number.isFinite(duration) ? (
+          <span className="vp-marks" aria-hidden="true">
+            {props.chapters.slice(1).map((mark) => (
+              <i
+                key={mark.start}
+                style={{ insetInlineStart: `${String(playedPercent(mark.start, duration))}%` }}
+              />
+            ))}
+          </span>
+        ) : null}
         <input
           type="range"
           className="vp-position"
@@ -260,6 +289,11 @@ export function VideoPlayer(props: {
           <span className="vp-time" aria-hidden="true">
             {clock(time)} / {clock(duration)}
           </span>
+          {chapter === null ? null : (
+            <span className="vp-chapter" data-testid="video-chapter">
+              {chapter.title}
+            </span>
+          )}
           <span className="vp-spacer" />
           <button
             type="button"
@@ -281,7 +315,7 @@ export function VideoPlayer(props: {
             <span className="visually-hidden">{t('demo.player.speed', { rate })}</span>
           </button>
           {pipAllowed ? (
-            <button type="button" className="vp-button" onClick={pictureInPicture}>
+            <button type="button" className="vp-button vp-pip" onClick={pictureInPicture}>
               <Icon name="pip" />
               <span className="visually-hidden">{t('demo.player.pictureInPicture')}</span>
             </button>
@@ -295,5 +329,30 @@ export function VideoPlayer(props: {
         </div>
       </div>
     </div>
+  );
+  if (props.chapters.length === 0) return player;
+  return (
+    <>
+      {player}
+      <ol className="vp-chapters" aria-label={t('demo.contents')}>
+        {props.chapters.map((item) => (
+          <li key={item.start}>
+            <button
+              type="button"
+              aria-current={started && item === chapter ? 'true' : undefined}
+              onClick={() => {
+                openChapter(item);
+              }}
+            >
+              <span className="vp-chapter-number" aria-hidden="true">
+                {item.number ?? '★'}
+              </span>
+              <span className="vp-chapter-title">{item.title}</span>
+              <span className="vp-chapter-time">{clock(item.start)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }

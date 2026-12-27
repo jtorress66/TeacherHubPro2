@@ -3495,6 +3495,113 @@ html:has(.m-chat) {
   color: #e2e8f0;
 }
 
+.vp-marks {
+  position: absolute;
+  inset: 0.55rem 1.35rem auto;
+  height: 1.1rem;
+  pointer-events: none;
+}
+
+.vp-marks i {
+  position: absolute;
+  top: 0.3rem;
+  width: 0.16rem;
+  height: 0.5rem;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #f8fafc;
+}
+
+.vp-chapter {
+  min-width: 0;
+  margin-left: 0.75rem;
+  overflow: hidden;
+  color: var(--vp-lime);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vp-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-chapters button {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  height: 100%;
+  min-height: 3.25rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    translate 0.2s ease;
+}
+
+.vp-chapters button:hover {
+  border-color: var(--accent);
+  translate: 0 -2px;
+}
+
+.vp-chapters button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.vp-chapters button[aria-current='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.vp-chapter-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.vp-chapters button[aria-current='true'] .vp-chapter-number {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.vp-chapter-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.vp-chapter-time {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-tour-full {
+  margin-top: 3rem;
+}
+
 .vp-info {
   display: grid;
   gap: 0.75rem;
@@ -3538,9 +3645,41 @@ html:has(.m-chat) {
   color: var(--on-accent);
 }
 
+@media (max-width: 56rem) {
+  .vp-chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On a phone the chapters are a strip to swipe, so the steps below stay close. */
 @media (max-width: 40rem) {
-  .vp-time {
+  .vp-chapters {
+    display: flex;
+    margin-inline: -1.5rem;
+    padding: 0.25rem 1.5rem 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.5rem;
+  }
+
+  .vp-chapters li {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+
+  .vp-chapter,
+  .vp-time,
+  .vp-pip {
     display: none;
+  }
+
+  .vp-bar {
+    inset: auto 0.4rem 0.4rem;
+    padding-inline: 0.5rem;
+  }
+
+  .vp-marks {
+    inset-inline: 0.95rem;
   }
 
   .vp-big-play {
@@ -3551,7 +3690,8 @@ html:has(.m-chat) {
 
 @media (prefers-reduced-motion: reduce) {
   .vp-big-play,
-  .vp-bar {
+  .vp-bar,
+  .vp-chapters button {
     transition: none;
   }
 }
