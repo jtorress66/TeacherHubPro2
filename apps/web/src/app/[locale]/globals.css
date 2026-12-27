@@ -1607,7 +1607,7 @@ tr[aria-current='true'] {
 .cp-title {
   font-size: 15px;
   text-align: center;
-  margin: 10px 0;
+  margin: calc(10px * var(--cp-fit, 1)) 0;
 }
 
 .cp-info-row {
@@ -1615,9 +1615,9 @@ tr[aria-current='true'] {
   justify-content: space-between;
   gap: 1rem;
   border: 1px solid #000;
-  padding: 10px;
-  margin-bottom: 12px;
-  font-size: 11px;
+  padding: calc(10px * var(--cp-fit, 1));
+  margin-bottom: calc(12px * var(--cp-fit, 1));
+  font-size: calc(11px * var(--cp-fit, 1));
 }
 
 .cp-info-row p {
@@ -1631,38 +1631,38 @@ tr[aria-current='true'] {
 .cp-std-row {
   display: flex;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: calc(12px * var(--cp-fit, 1));
   flex: 1;
 }
 
 .cp-std-col {
   flex: 1;
   border: 2px solid #000;
-  padding: 10px;
+  padding: calc(10px * var(--cp-fit, 1));
   display: flex;
   flex-direction: column;
 }
 
 .cp-std-heading {
-  font-size: 13px;
+  font-size: calc(13px * var(--cp-fit, 1));
   border-bottom: 2px solid #000;
   padding-bottom: 5px;
-  margin: 0 0 10px;
+  margin: 0 0 calc(10px * var(--cp-fit, 1));
 }
 
 .cp-std-item {
-  font-size: 11px;
-  margin-bottom: 7px !important;
+  font-size: calc(11px * var(--cp-fit, 1));
+  margin-bottom: calc(7px * var(--cp-fit, 1)) !important;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .cp-expectations {
   border: 1px solid #000;
-  padding: 8px;
+  padding: calc(8px * var(--cp-fit, 1));
   margin-top: auto;
   min-height: 90px;
-  font-size: 11px;
+  font-size: calc(11px * var(--cp-fit, 1));
 }
 
 .cp-expectations p {
@@ -1672,16 +1672,16 @@ tr[aria-current='true'] {
 
 .cp-integration {
   border: 1px solid #000;
-  padding: 10px;
-  margin-bottom: 14px;
-  font-size: 11px;
+  padding: calc(10px * var(--cp-fit, 1));
+  margin-bottom: calc(14px * var(--cp-fit, 1));
+  font-size: calc(11px * var(--cp-fit, 1));
 }
 
 .cp-integration-items {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 8px !important;
+  margin-top: calc(8px * var(--cp-fit, 1)) !important;
 }
 
 .cp-signatures {
@@ -1705,6 +1705,19 @@ tr[aria-current='true'] {
   }
 }
 
+/* A page that goes on to the next sheet starts both weeks' expectations right below their codes. */
+.cp-continues .cp-expectations {
+  margin-top: 0;
+}
+
+/* The page at its printed size and its text's own height, while one-sheet-page.tsx measures it. */
+.cp-page.cp-measuring {
+  width: 8.2in;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+}
+
 @media print {
   /* Ordinary pages keep a margin every printer can reach; only the classic plan, laid out to
      fill the sheet, prints near the edge. */
@@ -1717,7 +1730,9 @@ tr[aria-current='true'] {
     margin: 0.2in 0.15in;
   }
 
-  .classic-plan {
+  /* The whole document, not only the plan: anything before the plan, even an empty element a
+     browser extension adds, would otherwise start on an ordinary page and leave it blank. */
+  html:has(.classic-plan) {
     page: classic-plan;
   }
 
@@ -1738,11 +1753,11 @@ tr[aria-current='true'] {
   .cp-page {
     width: 8.2in;
     max-width: none;
-    height: 10.4in;
-    min-height: 0;
+    min-height: 10.4in;
     padding: 0;
     box-shadow: none;
-    overflow: hidden;
+    /* A page with more than a sheet holds goes on to the next one; nothing is cut. */
+    overflow: visible;
     break-after: page;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
@@ -1750,6 +1765,14 @@ tr[aria-current='true'] {
 
   .cp-page:last-child {
     break-after: auto;
+  }
+
+  .cp-item,
+  .cp-std-item,
+  .cp-info-row,
+  .cp-integration,
+  .cp-signatures {
+    break-inside: avoid;
   }
 }
 
