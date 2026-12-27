@@ -2,6 +2,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { err, ok } from '@thp/domain';
 import {
+  huesOf,
   makeVideo,
   skiesOf,
   speakLines,
@@ -17,12 +18,12 @@ const plan: VideoPlan = {
   id: 'chapter-live',
   title: 'TeacherHubPro: Live classroom games',
   description: 'Play together.',
-  hue: 0,
   scenes: [
-    { narration: 'Live games.', mood: 'quiet', sky: 'night', draw: () => '<p>card</p>' },
+    { narration: 'Live games.', mood: 'quiet', sky: 'night', hue: 0, draw: () => '<p>card</p>' },
     {
       narration: 'Start a live game. Students join with a PIN.',
       sky: 'day',
+      hue: 26,
       draw: (seconds) => `<p>lobby for ${String(seconds)}</p>`,
     },
   ],
@@ -50,8 +51,8 @@ class MemoryFiles implements Files {
 
 class FakeCamera implements Camera {
   readonly filmed: { readonly page: string; readonly seconds: number }[] = [];
-  film(page: string, seconds: number, folder: string) {
-    this.filmed.push({ page, seconds });
+  film(page: (from: number, to: number) => string, seconds: number, folder: string) {
+    this.filmed.push({ page: page(0, seconds), seconds });
     return Promise.resolve([`${folder}/part-00.mp4`]);
   }
 }
@@ -92,6 +93,7 @@ describe('makeVideo', () => {
         seconds: 8.1,
         // Just after daylight comes, when the words are all there.
         poster: 6.8,
+        chapters: [],
       },
     });
   });
@@ -129,6 +131,34 @@ describe('makeVideo', () => {
     expect(result.ok && result.value.seconds).toBeCloseTo(3.4 + 0.55 + 3.6 + 0.5, 1);
   });
 
+  it('says nothing over a scene without words, and gives it its time', async () => {
+    const d = deps();
+    const quiet = { narration: '', sky: 'day' as const, hue: 0, draw: () => '<p>logo</p>' };
+    const result = await makeVideo(d, { ...plan, scenes: [...plan.scenes, quiet] }, 'en');
+    expect(d.voice.said).toHaveLength(2);
+    expect(result.ok && result.value.seconds).toBeCloseTo(8.1 + 3.4);
+  });
+
+  it('marks where each chapter opens, takes its still where asked, and lets the music breathe', async () => {
+    const d = deps();
+    const [night, lobby] = plan.scenes;
+    if (night === undefined || lobby === undefined) throw new Error('no scenes');
+    const scenes = [
+      { ...night, opens: 'The story' },
+      { ...lobby, still: true },
+      { ...lobby, opens: 'Live games' },
+    ];
+    const result = await makeVideo(d, { ...plan, id: 'full', scenes }, 'en');
+    expect(result.ok && result.value.chapters).toEqual([
+      { title: 'The story', start: 0 },
+      { title: 'Live games', start: 8.1 },
+    ]);
+    expect(result.ok && result.value.poster).toBe(6.8);
+    const music = d.files.written.get(join(resolve('out', 'work', 'en', 'full'), 'music.wav'));
+    // Two pieces of music, one after the other, exactly as long as the film.
+    expect(music).toHaveLength(44 + Math.round(12.15 * 44_100) * 4);
+  });
+
   it('stops with the scene whose narration failed, before filming anything', async () => {
     const failing: Voice = { speak: () => Promise.resolve(err({ code: 'rate_limited' })) };
     const d = { ...deps(), voice: failing };
@@ -139,6 +169,21 @@ describe('makeVideo', () => {
     expect(await makeVideo(d, plan, 'en')).toEqual(problem);
     expect(await speakLines(d, plan, 'en')).toEqual(problem);
     expect(d.camera.filmed).toHaveLength(0);
+  });
+});
+
+describe('huesOf', () => {
+  it('turns the light around the scene that brings another colour', () => {
+    const scenes = [
+      { hue: 0, start: 0 },
+      { hue: 26, start: 9 },
+    ];
+    expect(huesOf(scenes, 20)).toEqual([
+      { at: 0, hue: 0 },
+      { at: 8.4, hue: 0 },
+      { at: 10.7, hue: 26 },
+      { at: 20, hue: 26 },
+    ]);
   });
 });
 

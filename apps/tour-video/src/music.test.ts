@@ -34,12 +34,20 @@ describe('the films’ soundtrack', () => {
   });
 
   it('is written as a stereo WAV file', () => {
-    const wav = toWav({ left: Float32Array.of(0, 1, -2), right: Float32Array.of(0, 0.5, 0) });
+    const wav = toWav([{ left: Float32Array.of(0, 1, -2), right: Float32Array.of(0, 0.5, 0) }]);
     const view = new DataView(wav.buffer);
     expect(new TextDecoder().decode(wav.subarray(0, 4))).toBe('RIFF');
     expect(view.getUint16(22, true)).toBe(2);
     expect(view.getUint32(40, true)).toBe(12);
     expect(view.getInt16(48, true)).toBe(32_767);
     expect(view.getInt16(52, true)).toBe(-32_767);
+  });
+
+  it('joins several pieces into one file, one after the other', () => {
+    const piece = { left: Float32Array.of(1), right: Float32Array.of(0) };
+    const wav = toWav([piece, { ...piece, left: Float32Array.of(-1) }]);
+    const view = new DataView(wav.buffer);
+    expect(view.getUint32(40, true)).toBe(8);
+    expect(view.getInt16(48, true)).toBe(-32_767);
   });
 });

@@ -127,7 +127,8 @@ const wallRows = 5;
 export function finaleScene(input: {
   readonly title: Headline;
   readonly address: string;
-  readonly button: string;
+  /** The invitation's button; null for an ending that only shows the name. */
+  readonly button: string | null;
   readonly footer: string;
   readonly thumbs: readonly Thumb[];
 }): string {
@@ -135,7 +136,7 @@ export function finaleScene(input: {
   const tiles = Array.from({ length: wide.length === 0 ? 0 : wallColumns * wallRows }, (_, i) =>
     picture(cycle(wide, i).image, 'tile'),
   ).join('');
-  return `<div class="finale"><div class="rig"><div class="wall">${tiles}</div></div><div class="veil"></div><div class="centre"><img class="mark" src="logo.png" alt="" decoding="sync"><h1 class="big">${headlineHtml(input.title, 0.5)}</h1><p class="cta">${escape(input.button)}</p><p class="address">${escape(input.address)}</p></div><p class="foot"><span>${escape(input.footer)}</span></p></div>`;
+  return `<div class="finale"><div class="rig"><div class="wall">${tiles}</div></div><div class="veil"></div><div class="centre"><img class="mark" src="logo.png" alt="" decoding="sync"><h1 class="big">${headlineHtml(input.title, 0.5)}</h1>${input.button === null ? '' : `<p class="cta">${escape(input.button)}</p>`}<p class="address">${escape(input.address)}</p></div><p class="foot"><span>${escape(input.footer)}</span></p></div>`;
 }
 
 export interface Piece {

@@ -38,8 +38,8 @@ export const demoEn = {
     video: {
       introTitle: 'TeacherHubPro in two minutes',
       outroTitle: 'Try it free for {days} days',
-      outroLine:
-        'Try TeacherHubPro free for {days} days, with no card needed, at teacherhubpro.com.',
+      fullTitle: 'The full tour in one video',
+      fullText: 'All {count} chapters in {minutes} minutes. Choose a chapter to jump straight to it.',
       madeUp: 'Every student shown is made up.',
     },
     // What the films say and show: the overview’s story, then each chapter’s opening question.

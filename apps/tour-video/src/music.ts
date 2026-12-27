@@ -273,9 +273,9 @@ export function compose(score: Score): Stereo {
   return { left, right };
 }
 
-/** A 16-bit stereo WAV file. */
-export function toWav(sound: Stereo): Uint8Array {
-  const frames = sound.left.length;
+/** A 16-bit stereo WAV file of these pieces, one after the other. */
+export function toWav(pieces: readonly Stereo[]): Uint8Array {
+  const frames = pieces.reduce((sum, piece) => sum + piece.left.length, 0);
   const bytes = new Uint8Array(44 + frames * 4);
   const view = new DataView(bytes.buffer);
   const text = (at: number, value: string) => {
@@ -293,11 +293,14 @@ export function toWav(sound: Stereo): Uint8Array {
   view.setUint16(34, 16, true);
   text(36, 'data');
   view.setUint32(40, frames * 4, true);
-  for (let i = 0; i < frames; i += 1) {
-    const l = Math.max(-1, Math.min(1, sound.left[i] ?? 0));
-    const r = Math.max(-1, Math.min(1, sound.right[i] ?? 0));
-    view.setInt16(44 + i * 4, Math.round(l * 32_767), true);
-    view.setInt16(46 + i * 4, Math.round(r * 32_767), true);
+  let at = 44;
+  for (const { left, right } of pieces) {
+    for (let i = 0; i < left.length; i += 1, at += 4) {
+      const l = Math.max(-1, Math.min(1, left[i] ?? 0));
+      const r = Math.max(-1, Math.min(1, right[i] ?? 0));
+      view.setInt16(at, Math.round(l * 32_767), true);
+      view.setInt16(at + 2, Math.round(r * 32_767), true);
+    }
   }
   return bytes;
 }

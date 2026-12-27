@@ -36,7 +36,8 @@ export const demoZh: DemoMessages = {
     video: {
       introTitle: '两分钟了解 TeacherHubPro',
       outroTitle: '免费试用 {days} 天',
-      outroLine: '在 teacherhubpro.com 免费试用 TeacherHubPro {days} 天，无需银行卡。',
+      fullTitle: '一个视频看完整个导览',
+      fullText: '全部 {count} 章，共 {minutes} 分钟。选择一章即可直接跳转。',
       madeUp: '画面中的所有学生均为虚构。',
     },
     // What the films say and show: the overview’s story, then each chapter’s opening question.
