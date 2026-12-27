@@ -74,10 +74,10 @@ export const itAppB = {
     failed_pdf_unreadable:
       'Non è stato possibile aprire questo PDF. Verifichi che non sia protetto da password.',
     failed_course_system_refused:
-      'La tua piattaforma dei corsi non ha permesso a TeacherHubPro di inviare i voti a questo corso. Chiedi al team informatico della tua scuola di attivare Assignment and Grade Services (AGS) per TeacherHubPro.',
+      'La Sua piattaforma dei corsi non ha permesso a TeacherHubPro di inviare i voti a questo corso. Chieda al team informatico della Sua scuola di attivare Assignment and Grade Services (AGS) per TeacherHubPro.',
     failed_over_budget:
       'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
-    failed_course_system_unavailable: 'La tua piattaforma dei corsi non ha risposto. Riprova.',
+    failed_course_system_unavailable: 'La Sua piattaforma dei corsi non ha risposto. Riprovi.',
     tryAgain: 'Riprova',
     open: 'Apri la bozza',
     subject_math: 'Matematica',
@@ -275,7 +275,7 @@ export const itAppB = {
     scheduleListHint: 'Il calendario usa gli standard di questo elenco.',
     scheduleCourseHint: 'Alle superiori questo elenco è organizzato per corso. Il calendario vale solo per questo corso.',
     scheduleFirstMonth: 'L’anno scolastico inizia a',
-    scheduleFirstHint: 'Indica all’app quali mesi vengono prima.',
+    scheduleFirstHint: 'Indichi all’app quali mesi vengono prima.',
     scheduleMonthFor: 'Mese per {code}',
     scheduleNoMonth: 'Nessun mese',
     scheduleSave: 'Salva il calendario',
@@ -326,7 +326,7 @@ export const itAppB = {
     assignmentTooMany: 'Un compito può valutare al massimo 12 standard.',
     questionTagsTitle: 'Standard di ogni domanda',
     questionTagsHint:
-      'Spunta gli standard valutati da ogni domanda, fino a 5 per domanda. Un codice digitato viene aggiunto anche agli standard del compito. Puoi cambiarli anche dopo che gli studenti hanno consegnato il lavoro.',
+      'Spunti gli standard valutati da ogni domanda, fino a 5 per domanda. Un codice digitato viene aggiunto anche agli standard del compito. Può cambiarli anche dopo che gli studenti hanno consegnato il lavoro.',
     questionTagsNoStandards:
       'Questo compito non ha ancora standard. Aggiungili nella pagina del compito o digita un codice per una domanda qui sotto.',
     questionTagsTyped: 'Altro codice per la domanda {number}',
@@ -341,7 +341,7 @@ export const itAppB = {
     suggestTitle: 'Standard suggeriti',
     suggestWorking: 'L’IA sta leggendo le domande…',
     suggestDraftNote:
-      'Questi sono suggerimenti dell’IA, già spuntati. Togli la spunta a quelli che non condividi o spuntane altri, poi approva. Nulla viene salvato prima.',
+      'Questi sono suggerimenti dell’IA, già spuntati. Tolga la spunta a quelli che non condivide o ne spunti altri, poi approvi. Nulla viene salvato prima.',
     suggestApprove: 'Approva questi standard',
     suggestNone: 'L’IA non ha trovato nessuno standard adatto a questa domanda.',
     suggestBadge: 'Suggerito',
@@ -399,13 +399,13 @@ export const itAppB = {
     intro: 'Siti affidabili che supportano questo contenuto.',
     unconfirmedTitle: 'Non confermato, da verificare',
     none: 'Non è stato trovato nessun sito affidabile per questo contenuto.',
-    failed: 'Non è stato possibile trovare fonti ora. Puoi riprovare.',
+    failed: 'Non è stato possibile trovare fonti ora. Può riprovare.',
     tryAgain: 'Riprova',
-    limit: 'Hai usato le {total} ricerche di fonti di questo mese. Tornano il giorno 1.',
+    limit: 'Ha usato le {total} ricerche di fonti di questo mese. Tornano il giorno 1.',
   },
   assistant: {
     prefilled:
-      'Compilato dalla sua copertura degli standard. Lo controlli e cambi ciò che vuole, poi prema “Scrivi”.',
+      'Compilato dalla Sua copertura degli standard. Lo controlli e cambi ciò che vuole, poi prema “Scrivi”.',
     blank: 'spazio vuoto',
     title: 'Assistente IA',
     intro: "L'IA scrive una prima bozza. La riveda prima di usarla in classe.",
@@ -463,9 +463,9 @@ export const itAppB = {
     standardsSave: 'Salva gli standard',
     standardsSaved: 'Salvato.',
     standardsPlanned: 'Pianificato per (apra la mappa del curricolo):',
-    standardsNeedClass: 'Scelga anche una classe, così questi standard appaiono nella sua mappa del curricolo.',
+    standardsNeedClass: 'Scelga anche una classe, così questi standard appaiono nella Sua mappa del curricolo.',
     standardsNeedCodes: 'Scelga almeno uno standard, così appare nella mappa del curricolo.',
-    standardsNoClass: 'Crei prima una classe. Poi gli standard scelti qui appaiono nella sua mappa del curricolo.',
+    standardsNoClass: 'Crei prima una classe. Poi gli standard scelti qui appaiono nella Sua mappa del curricolo.',
     classroomTitle: 'Invia a Google Classroom',
     classroomIntro:
       'Classroom riceve queste diapositive come presentazione Google Slides, pubblicata come compito. Gli studenti possono vederla; solo Lei può modificarla.',
@@ -644,7 +644,7 @@ export const itAppB = {
     stepQuestionsDone:
       'Domande: {questions} · File: {files}. Gli studenti possono vedere questo compito.',
     stepNotVisible:
-      'Gli studenti non vedono ancora questo compito: aggiungi domande o file e salva.',
+      'Gli studenti non vedono ancora questo compito: aggiunga domande o file e salvi.',
     stepShare: 'Condividi con gli studenti',
     stepLinked:
       '{linked} studenti su {total} hanno un link attivo. Ogni studente usa un solo link per tutti i compiti.',
@@ -815,7 +815,7 @@ export const itAppB = {
     all: 'Tutti',
     onRequest: 'Disponibile su richiesta',
     onRequestText: 'Lo attiviamo per le scuole che lo richiedono.',
-    ltiSetUp: 'La tua scuola lo ha configurato: apri TeacherHubPro dal tuo corso.',
+    ltiSetUp: 'La Sua scuola lo ha configurato: apra TeacherHubPro dal Suo corso.',
     ltiSetUpBadge: 'Configurato',
     ltiAdminLink: 'Configuralo in Sistemi scolastici',
     askAbout: 'Chiedi informazioni su {tool}',
@@ -926,11 +926,11 @@ export const itAppB = {
   lti: {
     adminLink: 'Sistemi scolastici (LTI)',
     adminLinkText:
-      'Permetti ai docenti di aprire TeacherHubPro dalla piattaforma dei corsi della tua scuola.',
+      'Permetta ai docenti di aprire TeacherHubPro dalla piattaforma dei corsi della Sua scuola.',
     title: 'Sistemi scolastici',
     intro:
-      'I docenti possono aprire TeacherHubPro dalla piattaforma dei corsi della tua scuola (Canvas, Schoology, Moodle o Brightspace) con LTI 1.3. Dai al tuo team IT i valori qui sotto, poi aggiungi i dati che la piattaforma mostra quando aggiunge TeacherHubPro.',
-    toolValues: 'Valori per la tua piattaforma dei corsi',
+      'I docenti possono aprire TeacherHubPro dalla piattaforma dei corsi della Sua scuola (Canvas, Schoology, Moodle o Brightspace) con LTI 1.3. Dia al Suo team IT i valori qui sotto, poi aggiunga i dati che la piattaforma mostra quando aggiunge TeacherHubPro.',
+    toolValues: 'Valori per la Sua piattaforma dei corsi',
     toolValuesHint:
       'Incollali dove la piattaforma chiede uno strumento LTI 1.3 e imposta TeacherHubPro in modo che si apra in una nuova scheda.',
     loginUrl: 'URL di accesso (avvio OpenID Connect)',
@@ -940,9 +940,9 @@ export const itAppB = {
     copy: 'Copia {label}',
     copyButton: 'Copia',
     copied: 'Copiato',
-    addTitle: 'Aggiungi la tua piattaforma dei corsi',
+    addTitle: 'Aggiungi la Sua piattaforma dei corsi',
     name: 'Nome',
-    nameHint: 'Un nome che la tua scuola riconosca, come “Canvas del distretto”.',
+    nameHint: 'Un nome che la Sua scuola riconosca, come “Canvas del distretto”.',
     issuer: 'Emittente (ID della piattaforma)',
     clientId: 'ID client',
     deploymentIds: 'ID di deployment',
@@ -952,89 +952,89 @@ export const itAppB = {
     platformJwksUrl: 'URL del set di chiavi',
     add: 'Aggiungi piattaforma dei corsi',
     added: 'Piattaforma dei corsi aggiunta.',
-    registered: 'Le tue piattaforme dei corsi',
+    registered: 'Le Sue piattaforme dei corsi',
     none: 'Nessuna piattaforma dei corsi è ancora configurata.',
     deployments: 'Deployment: {ids}',
     remove: 'Rimuovi',
     removeNamed: 'Rimuovi {name}',
     removeHint:
       'Rimuovendo una piattaforma dei corsi, i suoi avvii smettono di funzionare e si dimentica quali docenti hanno collegato il proprio account.',
-    linkTitle: 'Collega il tuo account del corso',
+    linkTitle: 'Collega il Suo account del corso',
     linkIntro:
-      'Hai aperto TeacherHubPro da {platform}. Collegalo una volta al tuo account TeacherHubPro e la prossima volta entrerai direttamente.',
-    linkLogInFirst: 'Accedi con il tuo account TeacherHubPro per continuare.',
+      'Ha aperto TeacherHubPro da {platform}. Lo colleghi una volta al Suo account TeacherHubPro e la prossima volta entrerà direttamente.',
+    linkLogInFirst: 'Acceda con il Suo account TeacherHubPro per continuare.',
     linkNoAccount:
-      'Non hai ancora un account? Chiedi all’amministratore di TeacherHubPro della tua scuola.',
-    linkSignedInAs: 'Hai effettuato l’accesso come {name} ({email}).',
+      'Non ha ancora un account? Chieda all’amministratore di TeacherHubPro della Sua scuola.',
+    linkSignedInAs: 'Ha effettuato l’accesso come {name} ({email}).',
     linkConfirm: 'Collega questo account del corso a TeacherHubPro',
     linkCancel: 'Annulla',
-    linkNotYou: 'Non sei tu? Esci, poi accedi con il tuo account.',
+    linkNotYou: 'Non è Lei? Esca, poi acceda con il Suo account.',
     problemTitle: 'Non è stato possibile aprire TeacherHubPro',
     problem_not_set_up:
-      'La tua scuola non ha ancora finito di configurare TeacherHubPro in questa piattaforma dei corsi. Rivolgiti al team IT della tua scuola.',
-    problem_expired: 'Questa pagina è scaduta. Torna al tuo corso e apri di nuovo TeacherHubPro.',
+      'La Sua scuola non ha ancora finito di configurare TeacherHubPro in questa piattaforma dei corsi. Si rivolga al team IT della Sua scuola.',
+    problem_expired: 'Questa pagina è scaduta. Per continuare, aprire di nuovo TeacherHubPro dal corso.',
     problem_suspended: 'Questo account è sospeso. Se pensi che sia un errore, contattaci.',
     problem_wrong_school:
-      'Questa piattaforma dei corsi appartiene a un’altra scuola, quindi non può essere collegata a questo account. Accedi con l’account che usa la tua scuola.',
+      'Questa piattaforma dei corsi appartiene a un’altra scuola, quindi non può essere collegata a questo account. Acceda con l’account che usa la Sua scuola.',
     problem_failed:
-      'Qualcosa è andato storto durante l’apertura di TeacherHubPro dal tuo corso. Torna indietro e riprova. Se continua a succedere, chiedi al team IT della tua scuola di controllare la configurazione di TeacherHubPro.',
+      'Qualcosa è andato storto durante l’apertura di TeacherHubPro dal corso. Tornare indietro e riprovare. Se continua a succedere, il team IT della scuola può controllare la configurazione di TeacherHubPro.',
     studentTitle: 'Qui non c’è ancora niente da aprire',
     studentText:
       'Apri il compito o il gioco che il tuo insegnante ha aggiunto al tuo corso. Se non lo trovi, chiedi al tuo insegnante.',
     askTeacherTitle: 'Chiedi al tuo insegnante',
     askTeacherText:
       'Chiedi al tuo insegnante di aggiornare l’elenco della classe in TeacherHubPro. Poi apri di nuovo questo dal tuo corso.',
-    sendGradesTitle: 'Invia i voti al tuo corso',
+    sendGradesTitle: 'Invia i voti al Suo corso',
     sendGradesIntro:
-      'Vengono inviati solo i voti che hai confermato, come punteggi nel registro dei voti del corso. Inviandoli di nuovo si aggiornano.',
+      'Vengono inviati solo i voti che ha confermato, come punteggi nel registro dei voti del corso. Inviandoli di nuovo si aggiornano.',
     sendGrades: 'Invia i voti a {course}',
-    sendingGrades: 'Invio dei voti al tuo corso…',
+    sendingGrades: 'Invio dei voti al Suo corso…',
     gradesSentTitle: 'Voti inviati a {course}',
     gradesSentCount: 'Inviati: {count}',
     gradesNotConfirmed: 'Non ancora confermati: {count}',
     gradesNotLinked: 'Non collegati al corso: {count}',
     gradesFailed: 'Non accettati dalla piattaforma dei corsi: {count}',
     gradesNotLinkedHint:
-      'Gli studenti non ancora collegati si aggiungono quando importi l’elenco della classe dalla tua piattaforma dei corsi, nella pagina della classe.',
+      'Gli studenti non ancora collegati si aggiungono quando importa l’elenco della classe dalla Sua piattaforma dei corsi, nella pagina della classe.',
     toolValuesGrades:
       'Perché gli insegnanti possano inviare i voti confermati al registro dei voti dei loro corsi, attiva anche Assignment and Grade Services (AGS) per TeacherHubPro.',
     toolValuesRosters:
       'Perché i docenti possano importare i loro elenchi di classe, attiva anche il servizio Names and Role Provisioning (NRPS) della piattaforma per TeacherHubPro.',
-    importRoster: 'Importa gli studenti dalla tua piattaforma dei corsi',
+    importRoster: 'Importa gli studenti dalla Sua piattaforma dei corsi',
     course: 'Corso',
-    importHint: 'I corsi compaiono qui dopo che hai aperto TeacherHubPro da essi almeno una volta.',
+    importHint: 'I corsi compaiono qui dopo che ha aperto TeacherHubPro da essi almeno una volta.',
     importNote:
-      'Vengono importati solo gli studenti attivi, con nome e cognome. Gli studenti che lasciano il corso restano nel tuo elenco.',
+      'Vengono importati solo gli studenti attivi, con nome e cognome. Gli studenti che lasciano il corso restano nel Suo elenco.',
     imported:
       '{added} aggiunti, {alreadyThere} già nell’elenco, {noName} saltati perché la piattaforma non ha condiviso il loro nome.',
     toolValuesDeepLinking:
       'Perché i docenti possano aggiungere compiti e giochi ai loro corsi, attiva anche il Deep Linking con lo stesso URL di avvio: le posizioni “Assignment Selection” e “Link Selection” in Canvas, oppure il Deep Linking in Moodle, Schoology e Brightspace.',
-    placeTitle: 'Aggiungi al tuo corso',
+    placeTitle: 'Aggiungi al Suo corso',
     placeIntro:
-      'Scegli cosa aggiungere al tuo corso in {platform}. Ogni elemento vi compare come un link che si apre in una nuova scheda.',
+      'Scelga cosa aggiungere al Suo corso in {platform}. Ogni elemento vi compare come un link che si apre in una nuova scheda.',
     placeChoose: 'Cosa aggiungere',
-    placeChooseOne: 'La tua piattaforma dei corsi accetta un elemento alla volta.',
-    placeChooseSeveral: 'Puoi sceglierne più di uno.',
+    placeChooseOne: 'La Sua piattaforma dei corsi accetta un elemento alla volta.',
+    placeChooseSeveral: 'Può sceglierne più di uno.',
     placeAssignmentItem: 'Compito: {title} ({className})',
     placeGameItem: 'Gioco: {title}',
     placeSubmit: 'Aggiungi al corso',
     placeEmpty:
-      'Non c’è ancora niente da aggiungere. Aggiungi domande o file a un compito, oppure crea un gioco, poi aggiungi di nuovo contenuti dal tuo corso.',
-    placeNothingChosen: 'Scegli almeno un elemento da aggiungere.',
-    placeTooMany: 'La tua piattaforma dei corsi accetta un elemento alla volta. Scegline uno solo.',
+      'Non c’è ancora niente da aggiungere. Aggiunga domande o file a un compito, oppure crei un gioco, poi aggiunga di nuovo contenuti dal Suo corso.',
+    placeNothingChosen: 'Scelga almeno un elemento da aggiungere.',
+    placeTooMany: 'La Sua piattaforma dei corsi accetta un elemento alla volta. Ne scelga uno solo.',
     placeNotPlaceable:
-      'Uno di questi elementi non può più essere aggiunto. Ricarica la pagina e scegli di nuovo.',
-    placeSending: 'Aggiunta al tuo corso…',
-    placeContinue: 'Continua verso il tuo corso',
+      'Uno di questi elementi non può più essere aggiunto. Ricarichi la pagina e scelga di nuovo.',
+    placeSending: 'Aggiunta al Suo corso…',
+    placeContinue: 'Continua verso il Suo corso',
     problem_other_account:
-      'Hai effettuato l’accesso con un account diverso da quello collegato a questo corso. Esci, poi apri di nuovo TeacherHubPro dal tuo corso.',
+      'Ha effettuato l’accesso con un account diverso da quello collegato a questo corso. Esca, poi apra di nuovo TeacherHubPro dal Suo corso.',
   },
   teams: {
     title: 'Microsoft Teams',
     allowed:
-      'Teams è consentito: può importare gli elenchi degli studenti dalle sue classi di Teams e condividere compiti con esse.',
+      'Teams è consentito: può importare gli elenchi degli studenti dalle Sue classi di Teams e condividere compiti con esse.',
     notAllowed:
-      'Con un account Microsoft della scuola, può anche importare gli elenchi degli studenti da Microsoft Teams e condividere compiti con le sue classi di Teams. Potrebbe essere necessario che l’amministratore IT della sua scuola approvi prima TeacherHubPro.',
+      'Con un account Microsoft della scuola, può anche importare gli elenchi degli studenti da Microsoft Teams e condividere compiti con le Sue classi di Teams. Potrebbe essere necessario che l’amministratore IT della Sua scuola approvi prima TeacherHubPro.',
     allow: 'Consenti Teams',
     allowedNotice: 'Microsoft Teams consentito.',
     class: 'Classe di Teams',
@@ -1046,11 +1046,11 @@ export const itAppB = {
       'Gli studenti rispondono tramite i loro link personali di TeacherHubPro; Teams riceve il titolo, le istruzioni e la scadenza.',
     wordTitle: 'Pubblica un documento Word su Microsoft Teams',
     wordIntro:
-      'Ogni studente riceve la propria copia del suo documento Word in un compito di Teams, su cui scrivere.',
+      'Ogni studente riceve la propria copia del Suo documento Word in un compito di Teams, su cui scrivere.',
     wordSubmit: 'Pubblica su Teams',
     wordPosted: 'Pubblicato su Microsoft Teams.',
     wordNote:
-      'Il suo documento arriva invariato nei file della classe su Teams. Nessuna IA lo legge e nulla viene conservato in TeacherHubPro.',
+      'Il Suo documento arriva invariato nei file della classe su Teams. Nessuna IA lo legge e nulla viene conservato in TeacherHubPro.',
     note: 'Vengono importati solo nomi e cognomi. I compiti contengono titolo, istruzioni, scadenza e un link, mai informazioni sugli studenti.',
   },
   forms: {
@@ -1093,14 +1093,14 @@ export const itAppB = {
   games: {
     byHand: 'Oppure crei un gioco a mano',
     prefilled:
-      'Compilato dal tuo piano di supporto. Controllalo e cambia quello che vuoi prima che l’IA scriva il gioco.',
+      'Compilato dal Suo piano di supporto. Lo controlli e cambi quello che vuole prima che l’IA scriva il gioco.',
     explainTitle: 'Spiegazioni con l’IA',
     explainIntro:
-      'Schede senza “Perché”: {count}. L’IA ne scrive una per ciascuna; tu le controlli e modifichi prima di salvare. Le tue spiegazioni restano.',
+      'Schede senza “Perché”: {count}. L’IA ne scrive una per ciascuna; Lei le controlla e modifica prima di salvare. Le Sue spiegazioni restano.',
     explainButton: 'Chiedi all’IA di scrivere le spiegazioni',
     explainWorking: 'Scrittura delle spiegazioni…',
     explainReview:
-      'L’IA ha aggiunto un “Perché” alle schede che non l’avevano. Leggi ciascuno, modificalo o eliminalo, poi salva.',
+      'L’IA ha aggiunto un “Perché” alle schede che non l’avevano. Legga ciascuno, lo modifichi o lo elimini, poi salvi.',
     builderExplanation: 'Perché questa è la risposta (facoltativo)',
     builderExplanationHint:
       'Una frase. Gli studenti la vedono dopo aver risposto e alla rivelazione in un gioco dal vivo.',
@@ -1111,21 +1111,21 @@ export const itAppB = {
       'Codici da aggiungere a tutte le schede in una volta, separati da virgole.',
     builderAllAdd: 'Aggiungi a tutte le schede',
     builderAllAddCode: 'Aggiungi {code} a tutte le schede',
-    builderPlanned: 'Dai tuoi piani di lezione:',
+    builderPlanned: 'Dai Suoi piani di lezione:',
     standardsTooMany: 'Una scheda può avere al massimo 5 standard.',
     standardsSpaces: 'Separa i codici con virgole.',
     practisesTitle: 'Standard che questo gioco esercita',
     pictureAdd: 'Aggiungi un’immagine',
     pictureHint:
-      'PNG, JPEG, WebP o GIF, fino a 2 MB. Le foto grandi vengono ridotte e i dati di posizione rimossi. Non caricare foto in cui compaiono studenti.',
+      'PNG, JPEG, WebP o GIF, fino a 2 MB. Le foto grandi vengono ridotte e i dati di posizione rimossi. Non carichi foto in cui compaiono studenti.',
     pictureSending: 'Caricamento dell’immagine…',
-    pictureFailed: 'Non è stato possibile caricare l’immagine. Riprova.',
+    pictureFailed: 'Non è stato possibile caricare l’immagine. Riprovi.',
     pictureTooLarge: 'L’immagine supera i 2 MB. Scegline una più piccola.',
-    pictureInvalid: 'Usa un’immagine PNG, JPEG, WebP o GIF.',
+    pictureInvalid: 'Usi un’immagine PNG, JPEG, WebP o GIF.',
     pictureAlt: 'Descrizione dell’immagine',
     pictureAltHint:
       'Di’ cosa mostra, per gli studenti che non possono vederla. Esempio: Una mappa di Porto Rico con Ponce segnata.',
-    pictureAltRequired: 'Aggiungi una descrizione dell’immagine.',
+    pictureAltRequired: 'Aggiunga una descrizione dell’immagine.',
     pictureRemove: 'Rimuovi l’immagine',
     builderLegend_questions: 'Domanda {number}',
     builderLegend_statements: 'Affermazione {number}',
@@ -1194,7 +1194,7 @@ export const itAppB = {
       'Copia salvata. Ora sta modificando la copia; non è ancora condivisa con nessuna classe.',
     addFromTitle: 'Aggiungi elementi da un altro gioco',
     addFromHint:
-      'Scelga uno dei suoi giochi. I suoi elementi vengono aggiunti alla fine, i doppioni saltati e le coppie diventano domande.',
+      'Scelga uno dei Suoi giochi. I suoi elementi vengono aggiunti alla fine, i doppioni saltati e le coppie diventano domande.',
     addFromGame: 'Gioco',
     addFromSubmit: 'Aggiungi elementi',
     addedItems: '{added} aggiunti, {skipped} saltati.',
@@ -1753,30 +1753,30 @@ export const itAppB = {
     lesson_not_ended: 'Termini prima la lezione, così l’IA può leggere tutte le risposte.',
     no_answers: 'Questa lezione non ha ancora risposte da leggere.',
     no_standards:
-      'Aggiungi prima gli standard valutati da questo compito, nella pagina del compito.',
-    no_questions: 'Aggiungi prima delle domande, così l’IA ha qualcosa da leggere.',
+      'Aggiunga prima gli standard valutati da questo compito, nella pagina del compito.',
+    no_questions: 'Aggiunga prima delle domande, così l’IA ha qualcosa da leggere.',
     assignment_changed: 'Il compito è cambiato dopo questa versione. Ricreala.',
-    adaptation_invalid: 'Mantieni ogni domanda e opzione nello stesso ordine e non nominare alcuna condizione.',
+    adaptation_invalid: 'Mantenga ogni domanda e opzione nello stesso ordine e non nomini alcuna condizione.',
     game_changed: 'Il gioco è cambiato dopo la bozza di questa versione. Ricreala.',
     game_adaptation_invalid:
-      'Mantieni ogni elemento e opzione nello stesso ordine, uno spazio vuoto in ogni frase, opzioni diverse, e non nominare alcuna condizione.',
+      'Mantenga ogni elemento e opzione nello stesso ordine, uno spazio vuoto in ogni frase, opzioni diverse, e non nomini alcuna condizione.',
     game_not_adaptable:
       'Le coppie e i gruppi mantengono la loro formulazione, quindi questo gioco non ha versioni.',
-    game_not_shared: 'Condividi prima questo gioco con una classe.',
+    game_not_shared: 'Condivida prima questo gioco con una classe.',
     empty_group:
       'Al momento nel gruppo non c’è nessuno, quindi non c’è nessuno per cui pianificare.',
     over_budget:
       'Il budget IA dell’assistente aziendale per questo mese è esaurito. Riparte il mese prossimo.',
     sample_school:
-      'Disponibile nella tua prova gratuita. Una scuola di esempio non invia e-mail, non accetta pagamenti e non si collega ad altre app.',
+      'Disponibile nella Sua prova gratuita. Una scuola di esempio non invia e-mail, non accetta pagamenti e non si collega ad altre app.',
     sample_ai_used_up:
-      'Questa scuola di esempio ha usato i suoi tentativi di IA. Puoi continuare a usare l’IA nella tua prova gratuita.',
+      'Questa scuola di esempio ha usato i suoi tentativi di IA. Può continuare a usare l’IA nella Sua prova gratuita.',
     sample_schools_full:
-      'Le scuole di esempio di oggi sono tutte in uso. Riprova domani o inizia la tua prova gratuita.',
+      'Le scuole di esempio di oggi sono tutte in uso. Riprovi domani o inizi la Sua prova gratuita.',
     school_is_paying:
       'Questa scuola ha o ha avuto un piano a pagamento, quindi non ha una prova da estendere.',
     translations_outdated:
-      'Hai modificato l’email dopo la traduzione. Premi di nuovo Traduci per le famiglie perché ogni famiglia riceva il nuovo testo.',
+      'Ha modificato l’email dopo la traduzione. Prema di nuovo Traduci per le famiglie perché ogni famiglia riceva il nuovo testo.',
     own_account: 'Non può farlo sul Suo account.',
     has_classes:
       'Questa persona insegna ancora in alcune classi. Prima assegni le sue classi a un altro insegnante della scuola.',
@@ -1807,7 +1807,7 @@ export const itAppB = {
       'Microsoft Teams non è stato consentito. Se Microsoft ha indicato che deve approvarlo un amministratore, chieda all’amministratore IT della sua scuola di approvare TeacherHubPro.',
     teams_failed: 'Microsoft Teams non ha risposto. Riprovi.',
     course_system_refused:
-      'La tua piattaforma dei corsi non ha condiviso l’elenco della classe di questo corso. Chiedi al reparto IT della scuola di attivare Names and Role Provisioning per TeacherHubPro.',
+      'La Sua piattaforma dei corsi non ha condiviso l’elenco della classe di questo corso. Chieda al reparto IT della scuola di attivare Names and Role Provisioning per TeacherHubPro.',
     course_system_unavailable: 'La piattaforma dei corsi non ha risposto. Riprovi.',
     grading_off: 'Prima attivi “Conta come voto” per questo gioco.',
     name_taken: 'Questo nome sta già giocando. Scegli il tuo nome.',
@@ -1820,13 +1820,13 @@ export const itAppB = {
     required: 'Questo campo è obbligatorio.',
     invalid_format: 'Verifichi questo valore.',
     out_of_range: "Questo valore è fuori dall'intervallo consentito.",
-    outOfRangeBetween: 'Scegli un numero da {min} a {max}.',
+    outOfRangeBetween: 'Scelga un numero da {min} a {max}.',
     too_short: 'È troppo corto.',
     too_long: 'È troppo lungo.',
     too_large: 'Questo file è troppo grande.',
     not_allowed: 'Questo valore non è consentito.',
     duplicate: 'Compare più di una volta.',
-    names_a_condition: 'Descrivi ciò che hai visto invece di nominare un disturbo.',
+    names_a_condition: 'Descriva ciò che ha visto invece di nominare un disturbo.',
     invalid_order: "Verifichi l'ordine di questi valori.",
     passwordTooShort: 'Usi almeno 10 caratteri.',
     passwordTooLong: 'Usi al massimo 200 caratteri.',
@@ -1865,9 +1865,9 @@ export const itAppB = {
     blocked_domain:
       'Gli account TeacherHubPro sono per insegnanti, personale scolastico, tutor e genitori. Se è uno studente, chieda al Suo insegnante il link del compito.',
     email_unconfirmed:
-      'Confermi la Sua email per usare gli strumenti di IA. Usi Invia di nuovo nel banner in cima alla pagina se le serve un nuovo link.',
+      'Confermi la Sua email per usare gli strumenti di IA. Usi Invia di nuovo nel banner in cima alla pagina se Le serve un nuovo link.',
     resend_limit: "Può inviare di nuovo l'email fino a 5 volte al giorno. Riprovi domani.",
-    sources_limit: 'Hai usato le ricerche di fonti di questo mese. Tornano il giorno 1.',
+    sources_limit: 'Ha usato le ricerche di fonti di questo mese. Tornano il giorno 1.',
     consent_needed: 'La famiglia di questo studente non ha ancora dato il consenso.',
     no_ai_permission:
       'Le famiglie di questi studenti non hanno dato il permesso per l’IA. Può farlo a mano.',
@@ -1881,12 +1881,12 @@ export const itAppB = {
     placeholder: 'Scriva il nome reale della Sua scuola.',
     school_still_open:
       'La prova o il piano di questa scuola è ancora attivo, quindi non può essere eliminata in questo modo.',
-    name_mismatch: 'Il nome non corrisponde. Scrivi il nome della scuola esattamente come appare.',
+    name_mismatch: 'Il nome non corrisponde. Scriva il nome della scuola esattamente come appare.',
     ai_off_for_school:
-      'La tua scuola ha spento le funzioni dell’IA. Se ti servono, chiedi all’amministratore della scuola.',
-    student_flags_off: 'La tua scuola ha spento le analisi sugli studenti.',
+      'La Sua scuola ha spento le funzioni dell’IA. Se Le servono, chieda all’amministratore della scuola.',
+    student_flags_off: 'La Sua scuola ha spento le analisi sugli studenti.',
     renewal_failed:
-      'Non riusciamo a raggiungere il servizio di pagamento. Riprova tra qualche minuto.',
+      'Non riusciamo a raggiungere il servizio di pagamento. Riprovi tra qualche minuto.',
     account_suspended: 'Questo account è sospeso. Se pensa che sia un errore, ci contatti.',
   },
 };

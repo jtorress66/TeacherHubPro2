@@ -7,6 +7,7 @@ import {
   requestAdaptationAction,
 } from '../app/_lib/assignment-version-actions.ts';
 import type { LiveFormState } from '../app/_lib/live-actions.ts';
+import { BoldField } from './bold-field.tsx';
 import { FormAlert, Submit } from './forms.tsx';
 import { Hidden } from './form-fields.tsx';
 import { SupportAreasSwitch } from './support-areas-switch.tsx';
@@ -82,15 +83,24 @@ export function ApproveAdaptationForm(props: {
         }}
       />
       <FormAlert message={state.errors?.form} />
+      <p className="hint">{t('skills.versionsBoldHint')}</p>
       <div className="version-pair">
         <div className="version-original">
           <span className="version-label">{t('skills.versionsOriginal')}</span>
           <p className="pre-line">{props.instructions.original ?? '—'}</p>
         </div>
-        <label className="version-adapted stack-tight">
-          <span className="version-label">{t('skills.versionsInstructions')}</span>
-          <textarea name="instructions" rows={5} defaultValue={props.instructions.adapted ?? ''} />
-        </label>
+        <div className="version-adapted stack-tight">
+          <span className="version-label" aria-hidden="true">
+            {t('skills.versionsInstructions')}
+          </span>
+          <BoldField
+            name="instructions"
+            label={t('skills.versionsInstructions')}
+            text={props.instructions.adapted ?? ''}
+            multiline
+            boldLabel={t('skills.versionsBold')}
+          />
+        </div>
       </div>
       {props.questions.map((question) => (
         <fieldset key={question.id} className="version-question stack">
@@ -113,33 +123,38 @@ export function ApproveAdaptationForm(props: {
             </div>
             <div className="version-adapted stack-tight">
               <span className="version-label">{t('skills.versionsAdapted')}</span>
-              <label className="stack-tight">
-                <span className="visually-hidden">
-                  {t('skills.versionsPrompt', { number: question.number })}
-                </span>
-                <textarea
-                  name={`prompt.${question.id}`}
-                  rows={4}
-                  defaultValue={question.adapted.prompt}
-                />
-              </label>
-              <label className="stack-tight">
-                <span className="hint small">
+              <BoldField
+                name={`prompt.${question.id}`}
+                label={t('skills.versionsPrompt', { number: question.number })}
+                text={question.adapted.prompt}
+                multiline
+                boldLabel={t('skills.versionsBold')}
+              />
+              <div className="stack-tight">
+                <span className="hint small" aria-hidden="true">
                   {t('skills.versionsQuestionInstructions', { number: question.number })}
                 </span>
-                <textarea
+                <BoldField
                   name={`instructions.${question.id}`}
-                  rows={2}
-                  defaultValue={question.adapted.instructions ?? ''}
+                  label={t('skills.versionsQuestionInstructions', { number: question.number })}
+                  text={question.adapted.instructions ?? ''}
+                  multiline
                 />
-              </label>
+              </div>
               {question.adapted.options.map((option, i) => (
-                <label key={i} className="stack-tight">
-                  <span className="hint small">
+                <div key={i} className="stack-tight">
+                  <span className="hint small" aria-hidden="true">
                     {t('skills.versionsChoice', { number: question.number, letter: letter(i) })}
                   </span>
-                  <input type="text" name={`option.${question.id}`} defaultValue={option} />
-                </label>
+                  <BoldField
+                    name={`option.${question.id}`}
+                    label={t('skills.versionsChoice', {
+                      number: question.number,
+                      letter: letter(i),
+                    })}
+                    text={option}
+                  />
+                </div>
               ))}
             </div>
           </div>

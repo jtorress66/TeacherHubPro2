@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { setPreviewOf } from './database.ts';
 import { classWithAssignment, importQuestions } from './grading-helpers.ts';
-import { signUp, uniqueEmail } from './helpers.ts';
+import { makeBold, signUp, uniqueEmail } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -84,10 +84,11 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       name: t('skills.versionsPrompt', { number: 1 }),
       exact: true,
     });
-    await expect(prompt).toHaveValue(new RegExp(tip, 'u'));
+    await expect(prompt).toContainText(tip);
+    await expect(review).not.toContainText('**');
     await expect(
       first.getByRole('textbox', { name: t('skills.versionsChoice', { number: 1, letter: 'A' }) }),
-    ).toHaveValue('Mercury');
+    ).toHaveText('Mercury');
     const who = review.getByRole('group', { name: t('skills.versionsWho') });
     await expect(who.getByRole('checkbox', { name: /Zayas, Ana/u })).toBeChecked();
     await expect(who.getByRole('checkbox', { name: /Acosta, Ben/u })).not.toBeChecked();
@@ -96,7 +97,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       path: test.info().outputPath(`adapted-review-${locale}.png`),
       fullPage: true,
     });
-    await prompt.fill(`Which **planet** is closest to the Sun? Take your time: ${tip}.`);
+    await prompt.fill(`Which planet is closest to the Sun? Take your time: ${tip}.`);
+    await makeBold(first, prompt, 'planet', t('skills.versionsBold'));
     await review.getByRole('button', { name: t('skills.versionsApprove') }).click();
 
     // The version is listed, in use, for Ana.

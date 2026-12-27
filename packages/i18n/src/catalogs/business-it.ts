@@ -5,7 +5,7 @@ export const businessIt: BusinessMessages = {
     nav: 'Assistente aziendale',
     title: 'Assistente aziendale',
     intro:
-      'Ogni mattina dopo le 7:00 (ora di Porto Rico) l’assistente scrive un breve riepilogo dai numeri della piattaforma e glielo invia per email. Suggerisce soltanto; decide lei. Non legge mai informazioni sugli studenti.',
+      'Ogni mattina dopo le 7:00 (ora di Porto Rico) l’assistente scrive un breve riepilogo dai numeri della piattaforma e Glielo invia per email. Suggerisce soltanto; decide Lei. Non legge mai informazioni sugli studenti.',
     spend: 'IA spesa questo mese: {spent} su {cap}',
     writeNow: 'Scrivi ora il riepilogo di oggi',
     requested: 'Richiesto. Il riepilogo comparirà qui tra pochi minuti; aggiorni la pagina.',
@@ -25,9 +25,9 @@ export const businessIt: BusinessMessages = {
     target_seo: 'Ricerca (SEO)',
     cost: 'Costo IA: {cost}',
     history: 'Riepiloghi precedenti',
-    emailSubject: 'Il suo riepilogo mattutino di TeacherHubPro, {day}',
+    emailSubject: 'Il Suo riepilogo mattutino di TeacherHubPro, {day}',
     emailIntro:
-      'Ecco il riepilogo di oggi del suo assistente aziendale. Suggerisce soltanto; decide lei.',
+      'Ecco il riepilogo di oggi del Suo assistente aziendale. Suggerisce soltanto; decide Lei.',
     emailActions: 'Azioni suggerite:',
     emailButton: 'Apri l’Assistente aziendale',
   },
@@ -43,13 +43,13 @@ export const businessIt: BusinessMessages = {
     sampleNote: 'Numeri inventati per i test: questo motore di ricerca non è collegato qui.',
     notConnected: 'Non collegato',
     error_not_connected:
-      'Aggiungi la chiave di questo motore di ricerca in Render per vederne i numeri.',
+      'Aggiunga la chiave di questo motore di ricerca in Render per vederne i numeri.',
     error_unauthorized:
-      'Il motore di ricerca ha rifiutato la chiave. Controlla la chiave in Render.',
+      'Il motore di ricerca ha rifiutato la chiave. Controlli la chiave in Render.',
     error_not_found: 'Il sito non è in questo account, oppure la chiave non vi ha accesso.',
     error_unavailable:
-      'Il motore di ricerca non ha risposto. I numeri vengono raccolti di nuovo domani, oppure premi Aggiorna ora.',
-    never: 'Ancora nessun numero. Vengono raccolti dopo le 6:00, oppure premi Aggiorna ora.',
+      'Il motore di ricerca non ha risposto. I numeri vengono raccolti di nuovo domani, oppure prema Aggiorna ora.',
+    never: 'Ancora nessun numero. Vengono raccolti dopo le 6:00, oppure prema Aggiorna ora.',
     period: 'Dal {from} al {to}',
     collected: 'Raccolti {time}',
     metric: 'Numero',
@@ -72,13 +72,13 @@ export const businessIt: BusinessMessages = {
     suggested: {
       title: 'Miglioramenti suggeriti',
       intro:
-        'Una volta a settimana, dopo il controllo del sito, l’assistente prepara titoli e descrizioni di ricerca migliori per gli articoli del blog e le risorse gratuite che ne hanno bisogno. Sul sito non cambia nulla finché non premi Usa questa, e l’indirizzo di un articolo non cambia mai. Ogni esecuzione costa circa 2 centesimi del budget IA dell’assistente.',
+        'Una volta a settimana, dopo il controllo del sito, l’assistente prepara titoli e descrizioni di ricerca migliori per gli articoli del blog e le risorse gratuite che ne hanno bisogno. Sul sito non cambia nulla finché non preme Usa questa, e l’indirizzo di un articolo non cambia mai. Ogni esecuzione costa circa 2 centesimi del budget IA dell’assistente.',
       suggest: 'Suggerisci miglioramenti ora',
       started: 'Richiesta inviata. Le proposte compaiono qui tra pochi minuti.',
       drafting: 'L’assistente sta scrivendo. Questa pagina si aggiorna da sola.',
       overBudget:
         'Il budget IA di questo mese è esaurito. Le proposte riprendono il mese prossimo.',
-      none: 'Nessuna proposta in attesa. Le prossime arrivano dopo il controllo settimanale, oppure premi Suggerisci miglioramenti ora.',
+      none: 'Nessuna proposta in attesa. Le prossime arrivano dopo il controllo settimanale, oppure prema Suggerisci miglioramenti ora.',
       now: 'Ora',
       suggested: 'Suggerito',
       titleLabel: 'Titolo',
@@ -102,12 +102,12 @@ export const businessIt: BusinessMessages = {
       started: 'Richiesto. Il controllo inizia entro un minuto e dura qualche minuto.',
       running: 'Il controllo è in corso. Questa pagina si aggiorna da sola.',
       never:
-        'Nessun controllo ancora. Il primo parte dopo le 5:00 (ora di Porto Rico), oppure premi Controlla ora.',
+        'Nessun controllo ancora. Il primo parte dopo le 5:00 (ora di Porto Rico), oppure prema Controlla ora.',
       sampleNote:
         'Pagine e velocità inventate per i test: questa copia dell’app non legge il sito reale.',
       checked: 'Controllato {time} · Pagine controllate: {count}',
       sitemapFailed:
-        'Non è stato possibile leggere la mappa del sito, quindi nessuna pagina è stata controllata. Il prossimo controllo riproverà, oppure premi Controlla ora.',
+        'Non è stato possibile leggere la mappa del sito, quindi nessuna pagina è stata controllata. Il prossimo controllo riproverà, oppure prema Controlla ora.',
       problems: 'Problemi trovati',
       none: 'Nessun problema trovato nelle pagine.',
       pageCount: 'Pagine: {count}',
@@ -122,9 +122,9 @@ export const businessIt: BusinessMessages = {
       seconds: '{seconds} s',
       notChecked: 'Non controllata',
       speedError_not_connected:
-        'Non collegato: aggiungi una chiave PageSpeed Insights (PAGESPEED_API_KEY) al worker su Render per controllare la velocità.',
+        'Non collegato: aggiunga una chiave PageSpeed Insights (PAGESPEED_API_KEY) al worker su Render per controllare la velocità.',
       speedError_unauthorized:
-        'Google ha rifiutato la chiave PageSpeed. Verifica che l’API PageSpeed Insights sia attivata per questa chiave.',
+        'Google ha rifiutato la chiave PageSpeed. Verifichi che l’API PageSpeed Insights sia attivata per questa chiave.',
       speedError_not_found: 'Google non è riuscito a controllare queste pagine.',
       speedError_unavailable:
         'PageSpeed Insights non ha risposto. Il prossimo controllo riproverà.',
@@ -151,9 +151,9 @@ export const businessIt: BusinessMessages = {
     },
     fixes: {
       unreachable:
-        'L’indirizzo non ha risposto. Aprilo per controllare; potrebbe essere stato un breve disservizio.',
+        'L’indirizzo non ha risposto. Lo apra per controllare; potrebbe essere stato un breve disservizio.',
       error_status:
-        'La mappa del sito contiene un indirizzo che risponde con un errore. Ripristina la pagina o toglila dalla mappa del sito.',
+        'La mappa del sito contiene un indirizzo che risponde con un errore. Ripristini la pagina o la tolga dalla mappa del sito.',
       noindex:
         'La pagina chiede ai motori di ricerca di non mostrarla. Va bene per le pagine private, ma non per una pagina pubblica.',
       redirected:
@@ -166,20 +166,20 @@ export const businessIt: BusinessMessages = {
         'I motori di ricerca mostrano la descrizione sotto il link. Scrivine una da 70 a 160 caratteri.',
       duplicate_title:
         'Ogni pagina ha bisogno di un titolo suo, perché i motori di ricerca sappiano quale mostrare.',
-      duplicate_description: 'Dai a ogni pagina una descrizione sua che dica cosa contiene.',
+      duplicate_description: 'Dia a ogni pagina una descrizione sua che dica cosa contiene.',
       short_title:
-        'Usa da 30 a 60 caratteri (circa la metà in cinese), con le parole che le persone cercano.',
+        'Usi da 30 a 60 caratteri (circa la metà in cinese), con le parole che le persone cercano.',
       long_title:
-        'I risultati di ricerca tagliano i titoli dopo circa 60 caratteri. Metti prima le parole importanti.',
+        'I risultati di ricerca tagliano i titoli dopo circa 60 caratteri. Metta prima le parole importanti.',
       short_description:
-        'Usa da 70 a 160 caratteri (circa la metà in cinese) che dicano cosa offre la pagina.',
+        'Usi da 70 a 160 caratteri (circa la metà in cinese) che dicano cosa offre la pagina.',
       long_description: 'I risultati di ricerca tagliano le descrizioni dopo circa 160 caratteri.',
       no_h1: 'Ogni pagina dovrebbe avere un titolo principale (H1) che dica di cosa parla.',
-      many_h1: 'Tieni un solo titolo principale (H1) e trasforma gli altri in sottotitoli.',
+      many_h1: 'Tenga un solo titolo principale (H1) e trasformi gli altri in sottotitoli.',
       missing_lang:
         'La pagina non indica la sua lingua, cosa che aiuta i motori di ricerca a mostrarla alle persone giuste.',
       thin_content:
-        'Meno di 200 parole. Le pagine che spiegano di più tendono a posizionarsi meglio; aggiungi testo dove aiuta i lettori.',
+        'Meno di 200 parole. Le pagine che spiegano di più tendono a posizionarsi meglio; aggiunga testo dove aiuta i lettori.',
       images_without_alt:
         'Le immagini hanno bisogno di una breve descrizione (testo alternativo) per gli screen reader e la ricerca di immagini.',
     },
@@ -188,35 +188,35 @@ export const businessIt: BusinessMessages = {
     nav: 'Posta in arrivo',
     title: 'Posta in arrivo',
     intro:
-      'Le email dei tuoi contatti e clienti, ciascuna con una risposta che l’assistente ha scritto per te. Leggila, cambia ciò che vuoi e inviala, oppure scarta l’email. Le email di chiunque altro restano solo nella tua casella.',
+      'Le email dei Suoi contatti e clienti, ciascuna con una risposta che l’assistente ha scritto per Lei. La legga, cambi ciò che vuole e la invii, oppure scarti l’email. Le email di chiunque altro restano solo nella Sua casella.',
     studentRule:
-      'Le email che potrebbero riguardare uno studente in particolare, o che chiedono di privacy, dati personali, rimborsi o disdette, vengono segnalate e non vengono mai mostrate all’IA: rispondi tu.',
+      'Le email che potrebbero riguardare uno studente in particolare, o che chiedono di privacy, dati personali, rimborsi o disdette, vengono segnalate e non vengono mai mostrate all’IA: risponde Lei.',
     notConnected:
-      'La posta in arrivo non è ancora collegata. Quando la tua casella inoltrerà una copia delle email a Resend e il webhook di Resend sarà configurato, le nuove email appariranno qui.',
+      'La posta in arrivo non è ancora collegata. Quando la Sua casella inoltrerà una copia delle email a Resend e il webhook di Resend sarà configurato, le nuove email appariranno qui.',
     empty: 'Nessuna email in attesa di risposta.',
     from: 'Da {name} <{email}>',
     sender_lead: 'Contatto',
     sender_customer: 'Cliente',
     received: 'Ricevuta il {date}',
     theirEmail: 'La sua email',
-    flagged: 'Potrebbe riguardare uno studente, quindi l’IA non l’ha letta. Scrivi tu la risposta.',
+    flagged: 'Potrebbe riguardare uno studente, quindi l’IA non l’ha letta. Scriva Lei la risposta.',
     flagged_privacy:
-      'Chiede di privacy o dati personali, quindi l’IA non l’ha letta. Scrivi tu la risposta.',
+      'Chiede di privacy o dati personali, quindi l’IA non l’ha letta. Scriva Lei la risposta.',
     flagged_refund:
-      'Chiede un rimborso o una disdetta, quindi l’IA non l’ha letta. Scrivi tu la risposta.',
+      'Chiede un rimborso o una disdetta, quindi l’IA non l’ha letta. Scriva Lei la risposta.',
     waiting:
-      'Nessuna bozza: l’assistente non era disponibile o il budget IA di questo mese è esaurito. Scrivi la risposta qui sotto.',
+      'Nessuna bozza: l’assistente non era disponibile o il budget IA di questo mese è esaurito. Scriva la risposta qui sotto.',
     drafted: 'Scritta dall’assistente. Controllala prima di inviarla.',
     language: 'Lingua della firma',
     subject: 'Oggetto',
-    reply: 'La tua risposta',
+    reply: 'La Sua risposta',
     replyHint:
-      'La tua firma viene aggiunta sotto la risposta. Le risposte arrivano nella tua casella.',
+      'La Sua firma viene aggiunta sotto la risposta. Le risposte arrivano nella Sua casella.',
     send: 'Invia risposta',
     dismiss: 'Scarta',
     sent: 'Risposta inviata.',
-    failed: 'Non è stato possibile inviare la risposta. Riprova tra un minuto.',
-    emptyBody: 'Scrivi una risposta prima di inviare.',
+    failed: 'Non è stato possibile inviare la risposta. Riprovi tra un minuto.',
+    emptyBody: 'Scriva una risposta prima di inviare.',
     closedTitle: 'Gestite di recente',
     status_replied: 'Risposta il {date}',
     status_dismissed: 'Scartata il {date}',
@@ -233,7 +233,7 @@ export const businessIt: BusinessMessages = {
     overBudget: 'Il budget IA di questo mese è esaurito. Le bozze riprendono il mese prossimo.',
     drafting: 'L’assistente sta scrivendo i post di questa settimana…',
     empty:
-      'Ancora nessuna bozza. Le prime vengono scritte lunedì dopo le 8:00, oppure premi Scrivi ora.',
+      'Ancora nessuna bozza. Le prime vengono scritte lunedì dopo le 8:00, oppure prema Scrivi ora.',
     week: 'Settimana del {date}',
     copy: 'Copia testo e link',
     copied: 'Copiato',
@@ -246,25 +246,25 @@ export const businessIt: BusinessMessages = {
   outreach: {
     waitingCount:
       '{count} contatti di scuole, distretti o aziende aspettano una risposta da 3 giorni o più.',
-    waiting: 'Ti aspetta',
+    waiting: 'In attesa di Lei',
     draft: 'Scrivi lettera di contatto',
     drafting: 'L’assistente sta scrivendo la lettera…',
     drafted:
       'Scritta dall’assistente a partire da nome, organizzazione, ruolo e richiesta. Controllala prima di inviarla.',
-    failed: 'L’assistente non è riuscito a scrivere questa lettera. Scrivila qui sotto.',
+    failed: 'L’assistente non è riuscito a scrivere questa lettera. La scriva qui sotto.',
     letterFor: 'Lettera per {name}',
     subject: 'Oggetto',
     language: 'Lingua della firma',
-    letter: 'La tua lettera',
-    hint: 'La tua firma viene aggiunta sotto la lettera. Inviandola, il contatto risulta contattato.',
+    letter: 'La Sua lettera',
+    hint: 'La Sua firma viene aggiunta sotto la lettera. Inviandola, il contatto risulta contattato.',
     send: 'Invia lettera',
     dismiss: 'Scarta',
     sentOn: 'Lettera inviata il {date}',
     notice_sent: 'Lettera inviata.',
-    notice_failed: 'Non è stato possibile inviare la lettera. Riprova tra un minuto.',
-    notice_emptyBody: 'Scrivi un oggetto e una lettera prima di inviare.',
+    notice_failed: 'Non è stato possibile inviare la lettera. Riprovi tra un minuto.',
+    notice_emptyBody: 'Scriva un oggetto e una lettera prima di inviare.',
     notice_overBudget:
-      'Il budget IA di questo mese è esaurito. Scrivi tu la lettera o riprova il mese prossimo.',
+      'Il budget IA di questo mese è esaurito. Scriva Lei la lettera o riprovi il mese prossimo.',
   },
   health: {
     emailSubject: 'Numeri settimanali di TeacherHubPro: settimana del {week}',

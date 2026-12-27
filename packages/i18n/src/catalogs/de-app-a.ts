@@ -1059,6 +1059,9 @@ export const deAppA = {
     versionsDraftNote: 'Nichts wird gespeichert, bevor Sie freigeben. Bearbeiten Sie jede Zeile. Fragen und Auswahlmöglichkeiten bleiben in derselben Reihenfolge, damit jede Antwort richtig bleibt.',
     versionsOriginal: 'Original',
     versionsAdapted: 'Angepasst',
+    versionsBold: 'Fett',
+    versionsBoldHint:
+      'Fette Wörter sehen auch die Schülerinnen und Schüler fett. Um eines zu ändern, markieren Sie es und klicken Sie auf Fett.',
     versionsInstructions: 'Anweisungen der Aufgabe',
     versionsPrompt: 'Frage {number}',
     versionsQuestionInstructions: 'Anweisungen zu Frage {number}',

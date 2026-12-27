@@ -103,7 +103,7 @@ export const consentIt = {
       'I link degli studenti e i giochi dal vivo si aprono senza il consenso della famiglia.',
     rulesAiNow: 'Uso dell’IA sul lavoro degli studenti: {rule}.',
     templateHeading: 'Testo pronto',
-    templateHint: 'Compila il modulo qui sotto. Lo legga e cambi ciò che vuole prima di inviarlo.',
+    templateHint: 'Compili il modulo qui sotto. Lo legga e cambi ciò che vuole prima di inviarlo.',
     template_data_consent: 'Uso delle informazioni dello studente',
     template_ai_use: 'Uso di strumenti di IA',
     template_data_consent_title: 'Uso delle informazioni dello studente in TeacherHubPro',

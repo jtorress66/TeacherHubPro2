@@ -1097,6 +1097,9 @@ export const es: Messages = {
     versionsDraftNote: 'No se guarda nada hasta que apruebes. Edita cualquier línea. Las preguntas y opciones siguen en el mismo orden, así que cada respuesta sigue siendo correcta.',
     versionsOriginal: 'Original',
     versionsAdapted: 'Adaptada',
+    versionsBold: 'Negrita',
+    versionsBoldHint:
+      'Las palabras en negrita también las ven así los estudiantes. Para cambiar una, selecciónala y pulsa Negrita.',
     versionsInstructions: 'Instrucciones de la tarea',
     versionsPrompt: 'Pregunta {number}',
     versionsQuestionInstructions: 'Instrucciones de la pregunta {number}',

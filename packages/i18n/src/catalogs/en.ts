@@ -1085,6 +1085,9 @@ export const en = {
     versionsDraftNote: 'Nothing is saved until you approve. Edit any line. Questions and choices stay in the same order, so every answer stays right.',
     versionsOriginal: 'Original',
     versionsAdapted: 'Adapted',
+    versionsBold: 'Bold',
+    versionsBoldHint:
+      'Words in bold stay bold for students. To change one, select it and press Bold.',
     versionsInstructions: 'Assignment instructions',
     versionsPrompt: 'Question {number}',
     versionsQuestionInstructions: 'Question {number} instructions',

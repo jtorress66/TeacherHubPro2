@@ -1053,6 +1053,9 @@ export const ptAppA = {
     versionsDraftNote: 'Nada é salvo até você aprovar. Edite qualquer linha. As perguntas e opções ficam na mesma ordem, então cada resposta continua certa.',
     versionsOriginal: 'Original',
     versionsAdapted: 'Adaptada',
+    versionsBold: 'Negrito',
+    versionsBoldHint:
+      'As palavras em negrito também aparecem assim para os alunos. Para mudar uma, selecione-a e clique em Negrito.',
     versionsInstructions: 'Instruções da tarefa',
     versionsPrompt: 'Pergunta {number}',
     versionsQuestionInstructions: 'Instruções da pergunta {number}',

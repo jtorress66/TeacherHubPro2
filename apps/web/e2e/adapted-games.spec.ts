@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { setPreviewOf } from './database.ts';
-import { classWithStudents, signUp, uniqueEmail, openFold } from './helpers.ts';
+import { classWithStudents, makeBold, signUp, uniqueEmail, openFold } from './helpers.ts';
 
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze())
@@ -15,7 +15,7 @@ const content = [
 ].join('\n');
 
 /** What the local stand-in adds to each adapted line. */
-const tip = '(read it **twice**)';
+const tip = '(read it twice)';
 
 /** A date some days from now, as a date box takes it. */
 const daysAhead = (days: number) =>
@@ -106,12 +106,15 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       name: t('skills.gameVersionsItem', { number: 1 }),
       exact: true,
     });
-    await expect(text).toHaveValue(`Largest planet? ${tip}`);
+    // Key words show in bold, never their marks.
+    await expect(text).toHaveText(`Largest planet? ${tip}`);
+    await expect(text.locator('strong')).toHaveText('twice');
+    await expect(review).not.toContainText('**');
     await expect(
       first.getByRole('textbox', {
         name: t('skills.gameVersionsChoice', { number: 1, letter: 'B' }),
       }),
-    ).toHaveValue('Jupiter');
+    ).toHaveText('Jupiter');
     const who = review.getByRole('group', { name: t('skills.versionsWho') });
     await expect(who.getByRole('checkbox', { name: /Zayas, Ana/u })).toBeChecked();
     await expect(who.getByRole('checkbox', { name: /Acosta, Ben/u })).not.toBeChecked();
@@ -120,7 +123,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       path: test.info().outputPath(`adapted-game-review-${locale}.png`),
       fullPage: true,
     });
-    await text.fill('Which **planet** is the largest? Take your time.');
+    await text.fill('Which planet is the largest? Take your time.');
+    await makeBold(first, text, 'planet', t('skills.versionsBold'));
     await review.getByRole('button', { name: t('skills.versionsApprove') }).click();
 
     // The version is listed, in use, for Ana.

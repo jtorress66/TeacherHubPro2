@@ -127,16 +127,16 @@ export const marketingIt: MarketingMessages = {
     freeTools: {
       faq1Q: 'Questi strumenti sono davvero gratuiti?',
       faq1A:
-        'Sì. Usa il calcolatore di voti, il generatore di gruppi casuali e il creatore di rubriche quante volte vuoi, senza account e senza prova.',
+        'Sì. Usi il calcolatore di voti, il generatore di gruppi casuali e il creatore di rubriche quante volte vuole, senza account e senza prova.',
       faq2Q: 'Salvate quello che scrivo?',
       faq2A:
-        'No. Ogni strumento funziona nel tuo browser, quindi nomi, voti e testi delle rubriche non ci arrivano mai. Quando chiudi la pagina tutto sparisce: stampa o copia ciò che vuoi conservare.',
+        'No. Ogni strumento funziona nel Suo browser, quindi nomi, voti e testi delle rubriche non ci arrivano mai. Quando chiude la pagina tutto sparisce: stampi o copi ciò che vuole conservare.',
       faq3Q: 'Posso usarli con la mia classe?',
       faq3A:
-        'Sì. Estrai nomi o forma gruppi alla lavagna, stampa una rubrica da distribuire o controlla una media ponderata durante un colloquio con i genitori.',
+        'Sì. Estragga nomi o formi gruppi alla lavagna, stampi una rubrica da distribuire o controlli una media ponderata durante un colloquio con i genitori.',
       faq4Q: 'Cosa aggiunge TeacherHubPro?',
       faq4A:
-        'Lo spazio di lavoro completo riunisce classi, registro dei voti, presenze e pagelle, e la sua IA prepara bozze di piani di lezione, schede di esercizi e quiz da rivedere. Inizia una prova gratuita per scoprirlo.',
+        'Lo spazio di lavoro completo riunisce classi, registro dei voti, presenze e pagelle, e la sua IA prepara bozze di piani di lezione, schede di esercizi e quiz da rivedere. Inizi una prova gratuita per scoprirlo.',
       metaTitle: 'Strumenti gratuiti: voti, gruppi e rubriche',
       metaDescription:
         'Strumenti gratuiti per insegnanti, senza registrazione: media ponderata, gruppi casuali, estrazione di nomi e rubriche da stampare.',
@@ -144,16 +144,16 @@ export const marketingIt: MarketingMessages = {
       intro: 'Usali subito, senza account.',
       open: 'Apri',
       privacy:
-        'Tutto resta sul tuo computer: niente di ciò che scrivi qui viene inviato a noi o salvato.',
+        'Tutto resta sul Suo computer: niente di ciò che scrive qui viene inviato a noi o salvato.',
       more: 'Altri strumenti gratuiti',
       gradeName: 'Calcolatore di voti',
       gradeMetaTitle: 'Calcolo della media ponderata dei voti: gratis',
       gradeMetaDescription:
-        'Calcolatore gratuito della media ponderata: inserisca pesi e voti per vedere la percentuale finale, il voto in lettere e il GPA. Nulla lascia il suo computer.',
+        'Calcolatore gratuito della media ponderata: inserisca pesi e voti per vedere la percentuale finale, il voto in lettere e il GPA. Nulla lascia il Suo computer.',
       gradeSummary:
         'Categorie con il loro peso in entrata; percentuale finale, lettera e GPA in uscita.',
       gradeIntro:
-        'Aggiungi ogni categoria con il suo peso e scrivi i punteggi. Il voto finale si aggiorna mentre scrivi.',
+        'Aggiunga ogni categoria con il suo peso e scriva i punteggi. Il voto finale si aggiorna mentre scrive.',
       category: 'Categoria {n}',
       name: 'Nome',
       weight: 'Peso (%)',
@@ -167,7 +167,7 @@ export const marketingIt: MarketingMessages = {
       noScores: 'Ancora nessun punteggio',
       letter: 'Lettera',
       gpa: 'GPA (scala 4,0)',
-      empty: 'Scrivi qualche punteggio per vedere il voto.',
+      empty: 'Scriva qualche punteggio per vedere il voto.',
       weightWarning:
         'I pesi sommano {total}%, non 100%, quindi ogni categoria conta in proporzione al suo peso.',
       gradeCta:
@@ -175,10 +175,10 @@ export const marketingIt: MarketingMessages = {
       groupName: 'Generatore di gruppi casuali',
       groupMetaTitle: 'Generatore di gruppi casuali ed estrazione di nomi: gratis',
       groupMetaDescription:
-        'Incolli l’elenco della classe per formare gruppi casuali o estrarre uno studente a caso. Gratis, senza registrazione, e i nomi restano sul suo computer.',
-      groupSummary: 'Incolla un elenco della classe, poi forma gruppi casuali o estrai un nome.',
+        'Incolli l’elenco della classe per formare gruppi casuali o estrarre uno studente a caso. Gratis, senza registrazione, e i nomi restano sul Suo computer.',
+      groupSummary: 'Incolli un elenco della classe, poi formi gruppi casuali o estragga un nome.',
       groupIntro:
-        'Incolla i nomi, scegli come dividerli e premi il pulsante. Premilo di nuovo per nuovi gruppi.',
+        'Incolli i nomi, scelga come dividerli e prema il pulsante. Lo prema di nuovo per nuovi gruppi.',
       names: 'Nomi',
       namesHint: 'Uno per riga, o separati da virgole.',
       namesCount: '{count} nomi',
@@ -191,14 +191,14 @@ export const marketingIt: MarketingMessages = {
       pick: 'Estrai un nome',
       picked: 'Estratto: {name}',
       groupCta:
-        'In TeacherHubPro gli elenchi delle tue classi sono già pronti per presenze, voti e giochi dal vivo.',
+        'In TeacherHubPro gli elenchi delle Sue classi sono già pronti per presenze, voti e giochi dal vivo.',
       rubricName: 'Creatore di rubriche',
       rubricMetaTitle: 'Creatore di rubriche di valutazione gratis per insegnanti',
       rubricMetaDescription:
         'Crei una rubrica di valutazione con criteri e livelli propri, poi la stampi o la copi in un documento. Gratis, senza registrazione.',
       rubricSummary: 'Criteri e livelli in una griglia da stampare o copiare.',
       rubricIntro:
-        'Dai un nome a criteri e livelli, descrivi ogni casella, poi stampa o copia la rubrica.',
+        'Dia un nome a criteri e livelli, descriva ogni casella, poi stampi o copi la rubrica.',
       rubricTitle: 'Titolo della rubrica',
       rubricTitleDefault: 'La mia rubrica',
       print: 'Stampa',
@@ -215,7 +215,7 @@ export const marketingIt: MarketingMessages = {
         'A è dal 90% in su, B dall’80%, C dal 70% e D dal 60%; sotto il 60% è F. Il GPA è sulla scala 4,0: dal 90% in su è 4,0 e, in ogni fascia, ogni punto vale un decimo, quindi 85% corrisponde a 3,5.',
       gradeFaq3Q: 'I pesi devono sommare 100%?',
       gradeFaq3A:
-        'No. Se sommano di più o di meno, ogni categoria conta comunque in proporzione al suo peso, e il calcolatore le mostra il totale.',
+        'No. Se sommano di più o di meno, ogni categoria conta comunque in proporzione al suo peso, e il calcolatore Le mostra il totale.',
       groupFaq1Q: 'Quanti nomi posso usare?',
       groupFaq1A: 'Fino a 200, uno per riga o separati da virgole.',
       groupFaq2Q: 'Posso formare gruppi di dimensione fissa?',
@@ -223,7 +223,7 @@ export const marketingIt: MarketingMessages = {
         'Sì. Scelga «Persone per gruppo» per gruppi di una certa dimensione, oppure «Numero di gruppi» per dividere la classe in quel numero di gruppi. Prema di nuovo il pulsante per un nuovo mix.',
       groupFaq3Q: 'I nomi vengono salvati da qualche parte?',
       groupFaq3A:
-        'No. I gruppi vengono formati nel suo browser; nulla di ciò che incolla viene inviato a noi o salvato.',
+        'No. I gruppi vengono formati nel Suo browser; nulla di ciò che incolla viene inviato a noi o salvato.',
       rubricFaq1Q: 'Che cos’è una rubrica di valutazione?',
       rubricFaq1A:
         'Una guida alla valutazione: una tabella con i criteri valutati sul lato, i livelli di prestazione in alto e una descrizione di ogni livello per ogni criterio.',
@@ -232,7 +232,7 @@ export const marketingIt: MarketingMessages = {
         'Le dia un titolo, nomini criteri e livelli e descriva ogni casella. Poi prema Stampa, oppure Copia come testo per incollarla in un documento.',
       rubricFaq3Q: 'L’IA può scrivere la rubrica per me?',
       rubricFaq3A:
-        'In TeacherHubPro sì: l’IA prepara una bozza di rubrica e lei la modifica prima di usarla. Questo strumento gratuito è la versione manuale, senza account.',
+        'In TeacherHubPro sì: l’IA prepara una bozza di rubrica e Lei la modifica prima di usarla. Questo strumento gratuito è la versione manuale, senza account.',
     },
     home: {
       bestValue: 'Miglior rapporto qualità-prezzo',
@@ -245,7 +245,7 @@ export const marketingIt: MarketingMessages = {
       demoEyebrow: 'Guardalo all’opera',
       demoTitle: 'Una frase. Un’intera settimana.',
       demoIntro:
-        'Scegli un compito e guarda TeacherHubPro svolgerlo. L’IA prepara bozze, e niente arriva a studenti o famiglie finché non lo approvi tu.',
+        'Scelga un compito e guardi TeacherHubPro svolgerlo. L’IA prepara bozze, e niente arriva a studenti o famiglie finché non lo approva Lei.',
       demoLabel: 'Demo',
       sampleNote: 'Classe di esempio, solo a scopo illustrativo.',
       replay: 'Rivedi',
@@ -255,8 +255,8 @@ export const marketingIt: MarketingMessages = {
       tabFamily: 'Informa le famiglie',
       prepTitle: 'Agente di preparazione',
       prepText:
-        'Scrivi una frase. Ricevi un piano dal lunedì al venerdì, slide, schede, un quiz del venerdì e un’email per i genitori, pronti da controllare.',
-      prepRule: 'Tutto resta una bozza finché non lo approvi.',
+        'Scriva una frase. Riceve un piano dal lunedì al venerdì, slide, schede, un quiz del venerdì e un’email per i genitori, pronti da controllare.',
+      prepRule: 'Tutto resta una bozza finché non lo approva.',
       prepPrompt: 'Le frazioni per la mia classe quarta, settimana del 23 novembre',
       prepMon: 'Lun',
       prepTue: 'Mar',
@@ -274,12 +274,12 @@ export const marketingIt: MarketingMessages = {
       prepEmail: 'Email ai genitori',
       draft: 'Bozza',
       approved: 'Approvato',
-      prepReview: 'Controlla ogni parte, cambia ciò che vuoi, poi approva.',
+      prepReview: 'Controlli ogni parte, cambi ciò che vuole, poi approvi.',
       prepApprove: 'Approva la settimana',
       prepDone: 'Approvato. Slide e schede sono pronte, e l’email ai genitori è stata inviata.',
       gradeTitle: 'Correzione con IA',
       gradeText:
-        'Gli studenti rispondono da un link privato. L’IA suggerisce un voto e spiega perché, e tu lo tieni o lo cambi con un clic.',
+        'Gli studenti rispondono da un link privato. L’IA suggerisce un voto e spiega perché, e Lei lo tiene o lo cambia con un clic.',
       gradeRule: 'Solo i voti che confermi arrivano al registro e alle pagelle.',
       gradeQuestionLabel: 'Domanda 4 · Risposta breve',
       gradeQuestion: 'Perché serve un denominatore comune prima di sommare 1/3 e 1/4?',
@@ -292,11 +292,11 @@ export const marketingIt: MarketingMessages = {
       gradeReason3: 'Potrebbe nominare le «frazioni equivalenti»',
       gradeKeep: 'Tieni {score}',
       gradeChange: 'Cambia in {score}',
-      gradeKept: 'Confermato da te · ora nel registro',
-      gradeChanged: 'Cambiato in {score} da te · ora nel registro',
+      gradeKept: 'Confermato da Lei · ora nel registro',
+      gradeChanged: 'Cambiato in {score} da Lei · ora nel registro',
       gameTitle: 'Giochi dal vivo',
       gameText:
-        'Avvia un gioco, mostra il PIN, e la classe entra da qualsiasi telefono, tablet o computer. I punteggi si aggiornano dal vivo.',
+        'Avvii un gioco, mostri il PIN, e la classe entra da qualsiasi telefono, tablet o computer. I punteggi si aggiornano dal vivo.',
       gameRule: 'Gli studenti entrano con un PIN e il loro nome. Nessun account.',
       gameJoin: 'Entra su teacherhubpro.com/play',
       gameTeam1: 'Squadra Gufo',
@@ -308,7 +308,7 @@ export const marketingIt: MarketingMessages = {
       familyTitle: 'Portale per le famiglie',
       familyText:
         'Ogni famiglia riceve un link privato, di sola lettura, con i voti confermati e le presenze.',
-      familyRule: 'I voti che non hai confermato restano nascosti.',
+      familyRule: 'I voti che Lei non ha confermato restano nascosti.',
       familyPortal: 'Portale per le famiglie · link privato',
       familyQuiz: 'Quiz sulle frazioni',
       familyReading: 'Diario di lettura, settimana 3',
@@ -320,28 +320,28 @@ export const marketingIt: MarketingMessages = {
       prepRow2: 'Slide e schede',
       prepRow3: 'Email ai genitori',
       ready: 'Pronto',
-      waiting: 'Ti aspetta',
+      waiting: 'In attesa di Lei',
       languagesEyebrow: 'Sette lingue, tradotte completamente',
-      languagesWrites: 'L’IA scrive nella lingua che scegli:',
+      languagesWrites: 'L’IA scrive nella lingua che sceglie:',
       languagesPick: 'Scegli una lingua',
       pauseMotion: 'Mettere in pausa le animazioni',
       playMotion: 'Riprendere le animazioni',
       hello: 'Ciao, classe!',
       sampleTitle: 'Scheda sulle frazioni',
-      toolsEyebrow: 'Funziona con ciò che usi già',
-      toolsTitle: 'Si inserisce nella tua giornata a scuola',
-      toolsIntro: 'Invia il lavoro agli strumenti che i tuoi studenti aprono già.',
+      toolsEyebrow: 'Funziona con ciò che usa già',
+      toolsTitle: 'Si inserisce nella Sua giornata a scuola',
+      toolsIntro: 'Invii il lavoro agli strumenti che i Suoi studenti aprono già.',
       toolsReady: 'Pronti all’uso',
       pathStep1: 'L’IA prepara',
       pathText1: 'Voti, piani ed email ai genitori iniziano come bozze.',
-      pathStep2: 'Tu controlli',
+      pathStep2: 'Lei controlla',
       pathText2: 'Tienilo, cambialo o scartalo.',
-      pathStep3: 'Tu approvi',
+      pathStep3: 'Lei approva',
       pathText3: 'Ogni approvazione è registrata con chi e quando.',
       pathStep4: 'Le famiglie lo vedono',
       pathText4: 'Solo i voti confermati arrivano a pagelle e portali.',
       save: 'Risparmi il {percent}%',
-      stickyText: 'Prova tutti gli strumenti gratis per {days} giorni',
+      stickyText: 'Provi tutti gli strumenti gratis per {days} giorni',
     },
     video: {
       title: 'Scopra TeacherHubPro in due minuti',
@@ -424,10 +424,10 @@ export const marketingIt: MarketingMessages = {
       presentations:
         'Presentazioni con IA da mostrare a schermo intero, stampare, scaricare in PowerPoint o inviare a Google Classroom',
       tests:
-        'Verifiche online a cui gli studenti rispondono da un link privato; scrivi le domande o importa una verifica in PDF',
+        'Verifiche online a cui gli studenti rispondono da un link privato; scriva le domande o importi una verifica in PDF',
       aiGrading:
         'Correzione con IA delle risposte aperte, come suggerimenti che l’insegnante conferma',
-      gradebook: 'Registro dei voti ponderato e pagelle in PDF con il logo della tua scuola',
+      gradebook: 'Registro dei voti ponderato e pagelle in PDF con il logo della Sua scuola',
       attendance: 'Presenze giornaliere con ritardi, assenze giustificate e report',
       games:
         'Giochi educativi in molte modalità e giochi dal vivo in classe a cui gli studenti accedono con un PIN',
@@ -440,7 +440,7 @@ export const marketingIt: MarketingMessages = {
       subPacket: 'Pacchetti per i supplenti',
       listen: 'Ascolta: piani e materiali letti ad alta voce',
       google:
-        'Integrazione con Google: accesso con Google, Google Classroom (importa le classi, pubblica compiti, documenti Word e presentazioni), quiz in Google Moduli e file nel tuo Google Drive',
+        'Integrazione con Google: accesso con Google, Google Classroom (importa le classi, pubblica compiti, documenti Word e presentazioni), quiz in Google Moduli e file nel Suo Google Drive',
       canva:
         'Canva: apra presentazioni e schede di lavoro nel Suo account Canva come design modificabili',
       microsoft:
@@ -448,11 +448,11 @@ export const marketingIt: MarketingMessages = {
       teams:
         'Microsoft Teams, per le scuole che usano Teams in classe: su richiesta, importi gli elenchi della classe da una classe di Teams e condivida compiti con essa. L’amministratore IT della Sua scuola approva il collegamento una sola volta.',
       languages:
-        'Sette lingue: inglese, spagnolo, francese, portoghese, tedesco, italiano e cinese; l’IA scrive nella lingua che scegli',
+        'Sette lingue: inglese, spagnolo, francese, portoghese, tedesco, italiano e cinese; l’IA scrive nella lingua che sceglie',
       privacy:
         'Nessun account per studenti o famiglie: link privati salvati solo come hash, revocabili e con scadenza; pensato per FERPA e COPPA',
       aiDrafts:
-        'L’IA suggerisce, l’insegnante decide: voti, analisi ed email alle famiglie restano bozze finché non le approvi',
+        'L’IA suggerisce, l’insegnante decide: voti, analisi ed email alle famiglie restano bozze finché non le approva',
       schools:
         'Per scuole e distretti: pagine di amministrazione, ruoli e importazione in blocco di insegnanti e studenti',
       audiences: 'Per insegnanti, scuole, tutor e famiglie che fanno istruzione parentale',
@@ -467,10 +467,10 @@ export const marketingIt: MarketingMessages = {
           'Sì. Le bozze dell’IA possono contenere errori, ed è per questo che Lei legge ciascuna prima di pubblicarla. I codici degli standard provengono dagli elenchi ufficiali, e ogni scheda può essere supportata da fonti affidabili in un clic.',
         faq3Q: 'Cosa succede dopo la pubblicazione?',
         faq3A:
-          'Ogni bozza che ha tenuto viene salvata nel Suo account, e può modificarla nel suo editor abituale come qualsiasi cosa creata da Lei.',
+          'Ogni bozza che ha tenuto viene salvata nel Suo account, e può modificarla nel Suo editor abituale come qualsiasi cosa creata da Lei.',
         faq4Q: 'E se l’agente si ferma prima di finire?',
         faq4A:
-          'Prema Riprendi per continuare da dove si era fermato, oppure Riprova per ricominciare la preparazione da capo.',
+          'Prema «Riprendi» per continuare da dove si era fermato, oppure «Riprova» per ricominciare la preparazione da capo.',
         metaDescription:
           'Scriva una frase sulla prossima settimana. L’Agente di preparazione abbozza piano, diapositive, schede, quiz del venerdì ed email ai genitori.',
         metaTitle: 'Agente di preparazione: una settimana da una frase',
@@ -1082,7 +1082,7 @@ export const marketingIt: MarketingMessages = {
     },
     contactPage: {
       pilotMessage:
-        'Vorremmo provare TeacherHubPro nella nostra scuola. Potete darci informazioni su un progetto pilota?',
+        'Vorremmo provare TeacherHubPro nella nostra scuola. È possibile ricevere informazioni su un progetto pilota?',
       metaTitle: 'Contatti: domande, demo e assistenza | TeacherHubPro',
       metaDescription:
         'Domande, una demo per la Sua scuola o assistenza: scriva al team di TeacherHubPro.',
@@ -1251,7 +1251,7 @@ export const marketingIt: MarketingMessages = {
         'Scuole e distretti possono firmare con noi il National Data Privacy Agreement (NDPA) dello Student Data Privacy Consortium, l’accordo standard che molti distretti statunitensi usano già. Se il Suo distretto ha un proprio accordo, ce lo invii e lo esamineremo. Scriva a privacy@teacherhubpro.com per iniziare.',
       s10Title: 'Dati utente di Google',
       s10Text:
-        'L’uso e il trasferimento da parte di TeacherHubPro delle informazioni ricevute dalle API di Google rispettano la Google API Services User Data Policy (Norme relative ai dati utente dei servizi API di Google), inclusi i requisiti di uso limitato (Limited Use). Usiamo i dati di Google (il suo nome e la sua email per l’accesso con Google, i suoi corsi ed elenchi di Google Classroom e i file di Google Drive e Google Forms che l’app crea per lei) solo per fornire le funzioni che richiede, e non li vendiamo né li usiamo mai per la pubblicità. Non usiamo i dati utente di Google per sviluppare, migliorare o addestrare modelli generali di IA o di apprendimento automatico.',
+        'L’uso e il trasferimento da parte di TeacherHubPro delle informazioni ricevute dalle API di Google rispettano la Google API Services User Data Policy (Norme relative ai dati utente dei servizi API di Google), inclusi i requisiti di uso limitato (Limited Use). Usiamo i dati di Google (il Suo nome e la sua email per l’accesso con Google, i suoi corsi ed elenchi di Google Classroom e i file di Google Drive e Google Forms che l’app crea per lei) solo per fornire le funzioni che richiede, e non li vendiamo né li usiamo mai per la pubblicità. Non usiamo i dati utente di Google per sviluppare, migliorare o addestrare modelli generali di IA o di apprendimento automatico.',
       s11Title: 'Contatti',
       s11Text: 'Domande sulla privacy, accordi e richieste di dati: privacy@teacherhubpro.com.',
     },

@@ -1058,6 +1058,9 @@ export const frAppA = {
     versionsDraftNote: 'Rien n’est enregistré avant votre approbation. Modifiez n’importe quelle ligne. Les questions et les choix restent dans le même ordre, donc chaque réponse reste juste.',
     versionsOriginal: 'Original',
     versionsAdapted: 'Adaptée',
+    versionsBold: 'Gras',
+    versionsBoldHint:
+      'Les mots en gras le restent pour les élèves. Pour en changer un, sélectionnez-le et appuyez sur Gras.',
     versionsInstructions: 'Consignes du devoir',
     versionsPrompt: 'Question {number}',
     versionsQuestionInstructions: 'Consignes de la question {number}',

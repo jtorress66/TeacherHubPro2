@@ -24,3 +24,24 @@ export function boldParts(text: string): readonly BoldPart[] {
 
 /** The same words without the marks, for reading aloud and for screen readers' names. */
 export const withoutBold = (text: string): string => text.replace(marked, '$1');
+
+/** Plain and bold parts written back as one marked text; marks nobody would read are left out. */
+export function markBold(parts: readonly BoldPart[]): string {
+  const joined: BoldPart[] = [];
+  for (const part of parts) {
+    const last = joined.at(-1);
+    if (last?.bold === part.bold) {
+      joined[joined.length - 1] = { text: last.text + part.text, bold: part.bold };
+    } else joined.push(part);
+  }
+  return joined.reduce((text, part, i) => {
+    const words = part.text.trim();
+    if (!part.bold || words === '') return text + part.text;
+    const start = part.text.indexOf(words);
+    const before = text + part.text.slice(0, start);
+    const after = part.text.slice(start + words.length);
+    const next = after + (joined[i + 1]?.text ?? '');
+    const readable = !/[\d*]$/u.test(before) && !/^[\d*]/u.test(next) && !words.includes('*');
+    return `${before}${readable ? `**${words}**` : words}${after}`;
+  }, '');
+}

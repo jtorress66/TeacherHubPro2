@@ -263,3 +263,15 @@ export async function structuredData(page: Page): Promise<Record<string, unknown
     .evaluateAll((elements) => elements.map((element) => element.textContent));
   return scripts.map((text) => JSON.parse(text) as Record<string, unknown>);
 }
+
+/** Selects a word in an adapted version's text box and presses its Bold button. */
+export async function makeBold(scope: Locator, box: Locator, word: string, button: string) {
+  await box.evaluate((element, chosen) => {
+    const node = [...element.childNodes].find((child) => child.textContent?.includes(chosen));
+    if (node === undefined) throw new Error(`no "${chosen}" in the box`);
+    const start = (node.textContent ?? '').indexOf(chosen);
+    window.getSelection()?.setBaseAndExtent(node, start, node, start + chosen.length);
+  }, word);
+  await scope.getByRole('button', { name: button }).first().click();
+  await expect(box.locator('strong')).toHaveText(word);
+}
