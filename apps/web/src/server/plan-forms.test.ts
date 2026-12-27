@@ -60,7 +60,7 @@ describe('parsePlanForm', () => {
       weekStart: '2026-09-07',
       objective: 'Comparar',
       skills: ['Equivalencia', '', 'Recta', ''],
-      standards: ['CCSS.Math.Content.4.NF.A.1', 'CCSS.Math.Content.4.NF.A.2', ''],
+      standards: ['CCSS.Math.Content.4.NF.A.1', 'CCSS.Math.Content.4.NF.A.2'],
     });
     expect(weeks[0]?.days?.[0]).toEqual({
       theme: 'Inicio',
