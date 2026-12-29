@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import type { PictureMakerError } from '@thp/ports';
 import { pictureMakerContract } from '@thp/testing';
 import { LocalPictureMaker } from '../src/ai/local-picture-maker.ts';
+import { UnavailablePictureMaker } from '../src/ai/unavailable-picture-maker.ts';
 import { OpenAiPictureMaker } from '../src/ai/openai-picture-maker.ts';
 
 const baseURL = 'https://openai.test/v1';
@@ -51,6 +52,13 @@ pictureMakerContract('OpenAiPictureMaker', {
 pictureMakerContract('LocalPictureMaker', {
   working: () => new LocalPictureMaker(),
   failing: (code) => new LocalPictureMaker(code),
+});
+
+it('draws nothing on a live site without a picture service', async () => {
+  expect(await new UnavailablePictureMaker().draw()).toEqual({
+    ok: false,
+    error: { code: 'unavailable' },
+  });
 });
 
 describe('OpenAiPictureMaker', () => {

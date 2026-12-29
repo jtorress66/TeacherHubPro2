@@ -25,8 +25,8 @@ export interface LessonWriting {
   readonly checks: readonly LessonCheck[];
 }
 
-/** Pictures in one lesson, and how many of them the AI may illustrate. */
-export const lessonPictureLimits = { pictures: 2, illustrations: 1 } as const;
+/** What comes with a lesson the AI writes: always an illustration, and a diagram when it helps. */
+export const lessonPictureLimits = { diagrams: 1, illustrations: 1 } as const;
 
 /** The writing with an id for each piece, ready to put in the lesson. */
 export function draftFrom(writing: LessonWriting, nextId: () => string): LessonDraft {

@@ -30,7 +30,7 @@ Rules:
 - Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 - Units and lessons go from the first ideas to the harder ones. No two lessons teach the same thing.
 - Titles are short and say what the lesson is about, without numbers such as "Lesson 1".
-- Goals say what a student will be able to do, for the grade asked for.
+- Goals speak to the student, as they will read them: one short sentence that starts like "You will" (or the same in the language asked for), in words for their grade. Never "Students will".
 - Use only standards codes from the list you are given, copied exactly. Never invent a code.
 - Never mention any student, teacher or school.`;
 

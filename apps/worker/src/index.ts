@@ -63,6 +63,7 @@ for (const signal of ['SIGTERM', 'SIGINT'] as const) {
 process.stdout.write(
   `Worker started (${llm.value.provider} model, ${tts.value.provider} voice, ${mail.value.provider} mail).\n`,
 );
+process.stdout.write(`Lesson illustrations: ${pictures.value.provider}.\n`);
 process.stdout.write(`${emailLinksLine(mail.value)}\n`);
 process.stdout.write(`${await checkClaudeKey(llm.value)}\n`);
 await runWorkerLoop({

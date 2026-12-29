@@ -58,6 +58,7 @@ describe('the course outline writer', () => {
     expect(message?.stablePrefix).toContain(`${code}: `);
     expect(message?.content).toContain('exactly 2 units of exactly 1 lessons');
     expect(message?.content).toContain('The teacher also wants: Use cooking');
+    expect(llm.requests[0]?.system).toContain('Never "Students will"');
   });
 
   it('keeps only codes it was given, and asks again when none was', async () => {
@@ -161,7 +162,7 @@ const questions = [
   { prompt: 'Are the parts equal?', options: ['Yes', 'No'], correct: 'Yes' },
 ];
 const lessonJson = (
-  parts: unknown[] = [{ text: 'A **fraction** is part of a whole.' }, diagram()],
+  parts: unknown[] = [{ text: 'A **fraction** is part of a whole.' }, diagram(), scene()],
 ) => ({
   parts,
   questions,
@@ -177,6 +178,7 @@ describe('the course lesson writer', () => {
         parts: [
           { kind: 'text' },
           { kind: 'picture', picture: { figure: { kind: 'diagram' }, caption: null } },
+          { kind: 'picture', picture: { figure: { kind: 'wanted' } } },
         ],
         checks: [{ answer: 0 }, { answer: 1 }, { answer: 0 }],
       },
@@ -215,7 +217,27 @@ describe('the course lesson writer', () => {
     expect(llm.requests[1]?.messages.at(-1)?.content).toContain('could not be used');
   });
 
-  it('keeps at most two pictures and one illustration', () => {
+  it('always comes with an illustration: asked for once more, then made from the topic', async () => {
+    const without = JSON.stringify(lessonJson([{ text: 'Words' }, diagram()]));
+    const kinds = async (llm: FakeLlmClient) => {
+      const written = await new CourseLessonWriter(llm).write(lessonRequest);
+      return written.ok
+        ? written.value.parts.map((p) => (p.kind === 'text' ? 'text' : p.picture))
+        : [];
+    };
+    const second = new FakeLlmClient().replyWith(without).replyWith(JSON.stringify(lessonJson()));
+    expect(await kinds(second)).toHaveLength(3);
+    expect(second.requests[1]?.messages.at(-1)?.content).toContain('no "illustration"');
+
+    const never = new FakeLlmClient().replyWith(without).replyWith(without);
+    expect((await kinds(never)).at(-1)).toEqual({
+      figure: { kind: 'wanted', scene: 'Parts of a whole. Name equal parts' },
+      alt: 'Parts of a whole',
+      caption: null,
+    });
+  });
+
+  it('keeps at most one diagram and one illustration', () => {
     const words = { text: 'Words' };
     const reviewed = reviewCourseLesson(
       reply(lessonJson([words, scene(), scene('Another'), diagram(), diagram(1)])),
@@ -224,6 +246,9 @@ describe('the course lesson writer', () => {
       reviewed.ok &&
         reviewed.value.parts.map((p) => (p.kind === 'text' ? 'text' : p.picture.figure.kind)),
     ).toEqual(['text', 'wanted', 'diagram']);
+    // Diagrams never take the illustration's place.
+    const last = reviewCourseLesson(reply(lessonJson([words, diagram(), diagram(1), scene()])));
+    expect(last.ok && last.value.parts).toHaveLength(3);
   });
 
   it('leaves out a picture that would draw wrong or has no description, and keeps the lesson', () => {

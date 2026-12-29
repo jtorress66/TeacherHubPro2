@@ -130,7 +130,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       .toBeGreaterThan(0);
     await expect(editor.getByText(t('courses.madeWithAi'))).toBeVisible();
     await expect(
-      editor.getByText(t('courses.picturesLeft', { left: 29, total: 30 })),
+      editor.getByRole('button', { name: t('courses.newWithAi') }).first(),
     ).toBeVisible();
     expect(await axe(page)).toEqual([]);
     await fitsPhone(page);
@@ -150,12 +150,21 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await fraction.getByLabel(t('courses.alt')).fill('A circle in 4 equal parts, 3 of them shaded');
     await expect(editor.getByText(t('courses.unsaved'))).toBeVisible();
 
-    // Another illustration, from the teacher's own words.
-    const scene = editor.getByLabel(t('courses.scene'));
-    const before = await illustration.getAttribute('src');
+    // Another illustration: one box, one button, and its description follows it.
+    const scenePart = editor.getByRole('group', { name: t('courses.picture', { n: 4 }) });
+    await scenePart.getByRole('button', { name: t('courses.newWithAi') }).click();
+    const scene = scenePart.getByLabel(t('courses.scene'));
+    await expect(scene).toHaveValue('Two friends share a pizza');
     await scene.fill('A fair slice for everyone');
-    await editor.getByRole('button', { name: t('courses.makeAgain') }).click();
-    await expect(illustration).not.toHaveAttribute('src', before ?? '', { timeout: 60_000 });
+    await scenePart.getByRole('button', { name: t('courses.make'), exact: true }).click();
+    const remade = scenePart.getByRole('img', { name: 'A fair slice for everyone' });
+    await expect(remade).toBeVisible({ timeout: 60_000 });
+    await expect(scenePart.getByLabel(t('courses.alt'))).toHaveValue('A fair slice for everyone');
+    await expect(scene).toBeHidden();
+    // The optional words wait under More options.
+    await expect(scenePart.getByLabel(t('courses.caption'))).toBeHidden();
+    expect(await axe(page)).toEqual([]);
+    await fitsPhone(page);
 
     await editor.getByRole('button', { name: t('courses.saveReady') }).click();
     await expect(editor.getByText(t('courses.readyNow'))).toBeVisible();
@@ -190,9 +199,20 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await editor
       .getByRole('textbox', { name: t('courses.text', { n: 1 }) })
       .pressSequentially('Two equal parts make a whole.');
-    await editor.getByRole('button', { name: t('courses.addUpload') }).click();
+    await editor.getByRole('button', { name: t('courses.addPicture') }).click();
+    // Three ways, in sight above the bar that stays at the bottom.
+    const bar = await editor.locator('.save-bar').boundingBox();
+    for (const way of ['courses.choiceAi', 'courses.choiceDiagram'] as const) {
+      const choice = editor.getByRole('button', { name: t(way) });
+      await expect(choice).toBeVisible();
+      const box = await choice.boundingBox();
+      expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(bar?.y ?? 0);
+    }
+    expect(await axe(page)).toEqual([]);
+    await fitsPhone(page);
+    await shot(page, `course-choices-${locale}`);
     await editor
-      .getByLabel(t('courses.addUpload'))
+      .getByLabel(t('courses.choiceUpload'))
       .setInputFiles({ name: 'halves.png', mimeType: 'image/png', buffer: png });
     const photo = editor.getByRole('group', { name: t('courses.picture', { n: 2 }) });
     // Every picture needs its description, for students who can't see it.
@@ -240,7 +260,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(
       student.getByRole('img', { name: 'A circle in 4 equal parts, 3 of them shaded' }),
     ).toBeVisible();
-    const seen = student.getByRole('img', { name: 'Two friends share a pizza' });
+    const seen = student.getByRole('img', { name: 'A fair slice for everyone' });
     await seen.scrollIntoViewIfNeeded();
     await expect
       .poll(() => seen.evaluate((img: HTMLImageElement) => img.naturalWidth))
@@ -335,13 +355,26 @@ test('a course outlined by hand opens a presentation, and hides from students ag
   const editor = page.getByRole('form', { name: t('courses.editor') });
   await editor.getByLabel(t('courses.material')).selectOption({ label: 'Water slides' });
   await editor.getByRole('button', { name: t('courses.addMaterial') }).click();
-  await editor.getByRole('button', { name: t('courses.addDiagram') }).click();
+  await editor.getByRole('button', { name: t('courses.addPicture') }).click();
+  await editor.getByRole('button', { name: t('courses.choiceDiagram') }).click();
   await editor.getByLabel(t('courses.diagramKind')).selectOption('cycle');
   await editor.getByLabel(t('courses.stepLines')).fill('Sun warms water\nClouds form\nRain falls');
   await editor.getByLabel(t('courses.alt')).fill('The water cycle in three steps');
   await expect(editor.getByRole('img', { name: 'The water cycle in three steps' })).toBeVisible();
+  // A picture from AI: choose it, say what it shows, make it. Its description comes with it.
+  await editor.getByRole('button', { name: t('courses.addPicture') }).click();
+  await editor.getByRole('button', { name: t('courses.choiceAi') }).click();
+  const scene = editor.getByLabel(t('courses.scene'));
+  await expect(scene).toBeFocused();
+  await expect(editor.getByRole('button', { name: t('courses.make'), exact: true })).toBeDisabled();
+  await page.keyboard.type('A girl walking a dog');
+  await editor.getByRole('button', { name: t('courses.make'), exact: true }).click();
+  await expect(editor.getByRole('img', { name: 'A girl walking a dog' })).toBeVisible({
+    timeout: 60_000,
+  });
   await editor.getByRole('button', { name: t('courses.saveReady') }).click();
   await expect(editor.getByText(t('courses.readyNow'))).toBeVisible();
+  await shot(page, 'course-picture-from-ai');
 
   await page.getByRole('link', { name: '← Water' }).click();
   const share = page.getByRole('form', { name: t('courses.share') });

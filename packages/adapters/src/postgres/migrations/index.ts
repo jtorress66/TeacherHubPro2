@@ -101,6 +101,7 @@ import * as curriculumMaps from './0100_curriculum_maps.ts';
 import * as standardsSchedules from './0101_standards_schedules.ts';
 import * as presentationStandards from './0102_presentation_standards.ts';
 import * as courses from './0103_courses.ts';
+import * as practicePictures from './0104_practice_pictures.ts';
 import * as previewForAll from './0094_preview_for_all.ts';
 
 /** Ordered list of migrations, bundled with the code (no filesystem lookups at runtime). */
@@ -208,6 +209,7 @@ const migrations: Readonly<Record<string, Migration>> = {
   '0101_standards_schedules': standardsSchedules,
   '0102_presentation_standards': presentationStandards,
   '0103_courses': courses,
+  '0104_practice_pictures': practicePictures,
 };
 
 export const migrationProvider: MigrationProvider = {

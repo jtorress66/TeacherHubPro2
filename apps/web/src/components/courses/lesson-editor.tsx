@@ -5,7 +5,6 @@ import {
   courseLimits,
   type CourseCheck,
   type CourseItem,
-  type CoursePicture,
   type LessonContent,
   type LessonPart,
 } from '@thp/domain';
@@ -19,14 +18,8 @@ import { Field } from '../forms.tsx';
 import { MoreOptions } from '../more-options.tsx';
 import { ListChoice, nameOfSubject } from '../plan-standards.tsx';
 import { chosenOf, chooseList } from '../standards-selection.ts';
-import {
-  newId,
-  newPicture,
-  PictureEditor,
-  UploadPicture,
-  type PictureContext,
-} from './picture-editor.tsx';
-import { newDiagramText, diagramFromText } from '../../server/diagram-text.ts';
+import { AddPicture, newId } from './picture-choices.tsx';
+import { PictureEditor, type PictureContext } from './picture-editor.tsx';
 
 /** Something of the teacher's a lesson can open. */
 export interface EditorMaterial {
@@ -176,16 +169,14 @@ function Question(props: {
       )}
       <div className="button-row">
         {check.picture === null ? (
-          <button
-            type="button"
+          <AddPicture
+            locale={context.locale}
+            label={t('courses.questionPicture')}
             className="button secondary small"
-            onClick={() => {
-              const diagram = diagramFromText({ ...newDiagramText('fraction'), lines: '1/2' });
-              onChange((now) => ({ ...now, picture: newPicture({ kind: 'diagram', diagram }) }));
+            onAdd={(picture) => {
+              onChange((now) => ({ ...now, picture }));
             }}
-          >
-            {t('courses.questionPicture')}
-          </button>
+          />
         ) : (
           <button
             type="button"
@@ -232,9 +223,19 @@ export function LessonEditor(props: {
   const [state, setState] = useState<LessonSaveState>({});
   const [pending, startTransition] = useTransition();
   const [picked, setPicked] = useState('');
-  const [uploading, setUploading] = useState(false);
+  const [added, setAdded] = useState<string | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const changed = JSON.stringify(content) !== JSON.stringify(kept);
+
+  // A new part opens where it can be seen, ready to type in.
+  useEffect(() => {
+    if (added === null) return;
+    const part = document.getElementById(`part-${added}`);
+    part?.scrollIntoView({ block: 'center' });
+    part
+      ?.querySelector<HTMLElement>('textarea, [role="textbox"], input:not([type="file"])')
+      ?.focus();
+  }, [added]);
 
   // Leaving with changes that are not saved asks first.
   useEffect(() => {
@@ -263,13 +264,6 @@ export function LessonEditor(props: {
       checks: now.checks.map((check, i) => (i === at ? change(check) : check)),
     }));
   };
-  const addPicture = (figure: CoursePicture['figure']) => {
-    setContent((now) => ({
-      ...now,
-      parts: [...now.parts, { id: newId(), kind: 'picture', picture: newPicture(figure) }],
-    }));
-  };
-
   const save = (nextReady: boolean | null) => {
     const sent = content;
     startTransition(async () => {
@@ -379,7 +373,7 @@ export function LessonEditor(props: {
         const name = t(part.kind === 'text' ? 'courses.text' : 'courses.picture', { n: i + 1 });
         const partError = errorAt('part', i);
         return (
-          <fieldset key={part.id} className="card stack course-part">
+          <fieldset key={part.id} id={`part-${part.id}`} className="card stack course-part">
             <legend>{name}</legend>
             <div className="part-tools">
               <button
@@ -451,53 +445,24 @@ export function LessonEditor(props: {
               type="button"
               className="button secondary"
               onClick={() => {
-                set({ parts: [...content.parts, { id: newId(), kind: 'text', text: '' }] });
+                const id = newId();
+                set({ parts: [...content.parts, { id, kind: 'text', text: '' }] });
+                setAdded(id);
               }}
             >
               {t('courses.addText')}
             </button>
-            <button
-              type="button"
-              className="button secondary"
-              onClick={() => {
-                addPicture({
-                  kind: 'diagram',
-                  diagram: diagramFromText({ ...newDiagramText('fraction'), lines: '1/2' }),
-                });
-              }}
-            >
-              {t('courses.addDiagram')}
-            </button>
-            <button
-              type="button"
-              className="button secondary"
-              aria-expanded={uploading}
-              onClick={() => {
-                setUploading(!uploading);
-              }}
-            >
-              {t('courses.addUpload')}
-            </button>
-            <button
-              type="button"
-              className="button secondary"
-              onClick={() => {
-                addPicture({ kind: 'wanted', scene: '' });
-              }}
-            >
-              {t('courses.addIllustration')}
-            </button>
           </div>
-          {uploading ? (
-            <UploadPicture
-              locale={locale}
-              label={t('courses.addUpload')}
-              onUploaded={(fileId) => {
-                setUploading(false);
-                addPicture({ kind: 'image', fileId, madeBy: 'teacher' });
-              }}
-            />
-          ) : null}
+          <AddPicture
+            locale={locale}
+            label={t('courses.addPicture')}
+            className="button secondary"
+            onAdd={(picture) => {
+              const part: LessonPart = { id: newId(), kind: 'picture', picture };
+              setContent((now) => ({ ...now, parts: [...now.parts, part] }));
+              setAdded(part.id);
+            }}
+          />
         </div>
       )}
 

@@ -89,18 +89,24 @@ export function parseTtsConfig(
 }
 
 export type PictureConfig =
+  /** A free practice picture for tests and local runs, never on the live site. */
   | { readonly provider: 'local' }
+  /** The live site without a picture service: pictures wait, and nothing stands in for them. */
+  | { readonly provider: 'none' }
   | { readonly provider: 'openai'; readonly apiKey: string; readonly model?: string };
 
 /**
- * Which service draws the illustrations of course lessons. `PICTURE_PROVIDER=local` is a free
- * stand-in; without the setting, pictures follow read-aloud: OpenAI where it reads aloud.
+ * Which service draws the illustrations of course lessons: OpenAI wherever it reads aloud, or
+ * where `PICTURE_PROVIDER=openai`. Anything else is the free stand-in, except on the live site,
+ * where a practice picture must never pass for a real one.
  */
 export function parsePictureConfig(
   env: Readonly<Record<string, string | undefined>>,
 ): Result<PictureConfig, string> {
+  const isLive = env.APP_ENV?.trim().toLowerCase() === 'production';
+  const standIn: PictureConfig = { provider: isLive ? 'none' : 'local' };
   const chosen = env.PICTURE_PROVIDER?.trim().toLowerCase() ?? '';
-  if (chosen === 'local') return ok({ provider: 'local' });
+  if (chosen === 'local') return ok(standIn);
   if (chosen !== '' && chosen !== 'openai') {
     return err('PICTURE_PROVIDER must be "openai" or "local".');
   }
@@ -110,7 +116,7 @@ export function parsePictureConfig(
       chosen === '' ? tts.error : 'OPENAI_API_KEY is required when PICTURE_PROVIDER is "openai".',
     );
   }
-  if (tts.value.provider === 'local') return ok({ provider: 'local' });
+  if (tts.value.provider === 'local') return ok(standIn);
   const model = env.OPENAI_PICTURE_MODEL?.trim() ?? '';
   return ok({
     provider: 'openai',
