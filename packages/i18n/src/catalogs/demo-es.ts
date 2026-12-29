@@ -113,6 +113,7 @@ export const demoEs: DemoMessages = {
       connections: '¿Ya usa Google, Microsoft o Canva?',
       schools: '¿Qué está pasando de verdad en su escuela?',
       growth: '¿Quién ayuda a crecer al docente?',
+      courses: '¿Y si un curso completo empezara con un título?',
     },
     chapters: {
       start: {
@@ -196,6 +197,11 @@ export const demoEs: DemoMessages = {
         title: 'Crezca como docente',
         intro:
           'Un coach privado y una biblioteca compartida entre docentes le ayudan a seguir mejorando.',
+      },
+      courses: {
+        title: 'Cursos',
+        intro:
+          'Cree un curso completo con estándares, imágenes y preguntas de práctica, y compártalo con un enlace privado.',
       },
     },
     steps: {
@@ -643,6 +649,25 @@ export const demoEs: DemoMessages = {
         title: 'Comparta con otros docentes',
         text: 'Comparta rúbricas y planes con su escuela o con todos los docentes. Lo compartido se revisa primero y puede copiar lo que otros comparten.',
         alt: 'La biblioteca compartida con rúbricas y planes de docentes.',
+      },
+      courseOutline: {
+        title: 'Un curso completo a partir de un título',
+        text:
+          'Escriba un título y elija la materia y el grado. La IA sugiere las unidades y lecciones con estándares de su lista, y usted cambia lo que quiera.',
+        alt: 'Un curso con sus unidades y lecciones, cada una con sus estándares.',
+      },
+      courseLesson: {
+        title: 'Lecciones que ya traen imágenes',
+        text:
+          'La IA escribe la lectura, una ilustración y preguntas de práctica. Haga otra imagen con IA, dibuje un diagrama o suba la suya. Los estudiantes no ven nada hasta que usted diga que está lista.',
+        alt:
+          'Una lección de un curso abierta en el editor, con una ilustración hecha con IA y los botones para cambiarla.',
+      },
+      courseStudent: {
+        title: 'Los estudiantes aprenden desde un enlace privado',
+        text:
+          'Leen, miran las imágenes y responden preguntas de práctica en cualquier dispositivo, sin cuenta. Usted ve quién terminó cada lección.',
+        alt: 'Una lección de un curso con una ilustración en el teléfono de un estudiante.',
       },
     },
   },

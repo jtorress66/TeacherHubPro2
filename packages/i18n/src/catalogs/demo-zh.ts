@@ -103,6 +103,7 @@ export const demoZh: DemoMessages = {
       connections: '已经在用 Google、Microsoft 或 Canva？',
       schools: '您的学校里到底在发生什么？',
       growth: '谁来帮助老师成长？',
+      courses: '如果一门完整的课程只需从一个标题开始呢？',
     },
     chapters: {
       start: {
@@ -172,6 +173,10 @@ export const demoZh: DemoMessages = {
       growth: {
         title: '作为教师不断成长',
         intro: '私人成长教练和教师共享资源库，帮助您不断进步。',
+      },
+      courses: {
+        title: '课程',
+        intro: '创建包含标准、图片和练习题的完整课程，并通过私人链接分享。',
       },
     },
     steps: {
@@ -619,6 +624,21 @@ export const demoZh: DemoMessages = {
         title: '与其他教师分享',
         text: '与本校或所有教师分享评分量表和计划。分享内容会先经过审核，您也可以复制他人分享的内容。',
         alt: '共享资源库，包含教师分享的评分量表和计划。',
+      },
+      courseOutline: {
+        title: '一个标题，一门完整的课程',
+        text: '输入标题，选择学科和年级。AI 会根据您的标准列表建议单元和课时，您可以随意修改。',
+        alt: '一门课程的单元和课时，每个课时都有对应的标准。',
+      },
+      courseLesson: {
+        title: '自带图片的课时',
+        text: 'AI 会撰写阅读内容、制作插图并编写练习题。您可以用 AI 重新制作图片、绘制图表或上传自己的图片。在您确认准备好之前，学生什么也看不到。',
+        alt: '编辑器中打开的一个课时，带有 AI 制作的插图和更换图片的按钮。',
+      },
+      courseStudent: {
+        title: '学生通过私人链接学习',
+        text: '学生可以在任何设备上阅读、看图并回答练习题，无需账户。您可以看到谁完成了每个课时。',
+        alt: '学生手机上带有插图的课时。',
       },
     },
   },

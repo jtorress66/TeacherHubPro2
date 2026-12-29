@@ -1,6 +1,6 @@
 import { createTranslator, type Locale } from '@thp/i18n';
 import type { VideoChapter } from '../components/video-player-logic.ts';
-import { tourChapters } from './demo-tour.ts';
+import { filmedChapters } from './demo-tour.ts';
 import { demoVideo, publishedDemoVideos, type DemoVideo } from './demo-videos.ts';
 
 // The full tour: the overview's story, then every chapter, in one video.
@@ -82,7 +82,7 @@ export function fullTour(
   const t = createTranslator(locale);
   const titles = [
     t('demo.video.introTitle'),
-    ...tourChapters.map((chapter) => t(`demo.chapters.${chapter.id}.title`)),
+    ...filmedChapters.map((chapter) => t(`demo.chapters.${chapter.id}.title`)),
   ];
   return {
     video,

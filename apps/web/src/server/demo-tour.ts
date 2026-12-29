@@ -13,6 +13,11 @@ interface ChapterDefinition {
   readonly steps: readonly (string | { readonly id: string; readonly device: TourDevice })[];
   /** The one screen that stands for the chapter in the short overview video. */
   readonly hero: string;
+  /**
+   * False until its narrated video is published. Films show their chapter's number, so a chapter
+   * without one goes last, and the page shows its screens only.
+   */
+  readonly filmed?: false;
 }
 
 const phone = <const I extends string>(id: I) => ({ id, device: 'phone' as const });
@@ -142,6 +147,12 @@ const chapters = [
     hero: 'schoolOverview',
   },
   { id: 'growth', steps: ['growthCoach', 'sharedLibrary'], hero: 'growthCoach' },
+  {
+    id: 'courses',
+    steps: ['courseOutline', 'courseLesson', phone('courseStudent')],
+    hero: 'courseLesson',
+    filmed: false,
+  },
 ] as const satisfies readonly ChapterDefinition[];
 
 export type TourChapterId = (typeof chapters)[number]['id'];
@@ -160,12 +171,18 @@ export interface TourStep {
 export interface TourChapter {
   readonly id: TourChapterId;
   readonly hero: TourStepId;
+  /** Whether its narrated video is published. */
+  readonly filmed: boolean;
 }
 
-export const tourChapters: readonly TourChapter[] = chapters.map(({ id, hero }) => ({
-  id,
-  hero,
+export const tourChapters: readonly TourChapter[] = chapters.map((chapter) => ({
+  id: chapter.id,
+  hero: chapter.hero,
+  filmed: !('filmed' in chapter),
 }));
+
+/** The chapters with a narrated video, in the order the full tour plays them. */
+export const filmedChapters: readonly TourChapter[] = tourChapters.filter((c) => c.filmed);
 
 export const tourSteps: readonly TourStep[] = chapters
   .flatMap((chapter) =>

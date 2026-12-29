@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { tourChapters, tourSteps } from '../src/server/demo-tour.ts';
+import { filmedChapters, tourChapters, tourSteps } from '../src/server/demo-tour.ts';
 import { demoVideo } from '../src/server/demo-videos.ts';
 import { socialLinks } from '../src/server/social-links.ts';
 import { structuredData } from './helpers.ts';
@@ -24,8 +24,8 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(page).toHaveURL(/#live$/u);
     // Each video carries its details for search engines, so it can be listed as a video.
     const videos = (await structuredData(page)).filter((item) => item['@type'] === 'VideoObject');
-    // The overview, the full tour and one for each chapter.
-    expect(videos).toHaveLength(tourChapters.length + 2);
+    // The overview, the full tour and one for each filmed chapter.
+    expect(videos).toHaveLength(filmedChapters.length + 2);
     expect(videos[0]).toMatchObject({
       '@type': 'VideoObject',
       name: t('demo.video.introTitle'),
@@ -44,6 +44,23 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       .poll(() => reveal.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
 
+    // Courses has its own chapter: a computer's screens and a student's phone.
+    await contents
+      .getByRole('link', { name: t('demo.chapters.courses.title'), exact: true })
+      .click();
+    const courses = page.getByRole('region', {
+      name: t('demo.chapters.courses.title'),
+      exact: true,
+    });
+    await expect(courses.getByRole('heading', { level: 3 })).toHaveCount(3);
+    for (const step of ['courseOutline', 'courseLesson', 'courseStudent'] as const) {
+      const screen = courses.getByRole('img', { name: t(`demo.steps.${step}.alt`) });
+      await screen.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => screen.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+
     const violations = (
       await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze()
     ).violations;
@@ -61,7 +78,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await expect(players).toHaveCount(0);
       return;
     }
-    await expect(players).toHaveCount(tourChapters.length + 2);
+    await expect(players).toHaveCount(filmedChapters.length + 2);
     const label = t('demo.player.label', { title: t('demo.video.introTitle') });
     const player = page.getByRole('group', { name: label }).locator('video');
     await expect(player).toHaveAttribute('poster', overview.poster);

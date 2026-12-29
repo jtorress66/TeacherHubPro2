@@ -112,6 +112,7 @@ export const demoFr: DemoMessages = {
       connections: 'Vous utilisez déjà Google, Microsoft ou Canva ?',
       schools: 'Que se passe-t-il vraiment dans votre école ?',
       growth: 'Qui aide l’enseignant à progresser ?',
+      courses: 'Et si un cours complet commençait par un titre ?',
     },
     chapters: {
       start: {
@@ -193,6 +194,11 @@ export const demoFr: DemoMessages = {
         title: 'Progresser comme enseignant',
         intro:
           'Un coach privé et une bibliothèque partagée entre enseignants vous aident à progresser.',
+      },
+      courses: {
+        title: 'Cours',
+        intro:
+          'Créez un cours complet avec des normes, des images et des questions d’entraînement, et partagez-le par un lien privé.',
       },
     },
     steps: {
@@ -640,6 +646,25 @@ export const demoFr: DemoMessages = {
         title: 'Partager avec d’autres enseignants',
         text: 'Partagez grilles et plans avec votre école ou tous les enseignants. Le travail partagé est d’abord vérifié, et vous pouvez copier ce que d’autres partagent.',
         alt: 'La bibliothèque partagée avec des grilles et des plans d’enseignants.',
+      },
+      courseOutline: {
+        title: 'Un cours complet à partir d’un titre',
+        text:
+          'Écrivez un titre, choisissez la matière et le niveau. L’IA propose les unités et les leçons avec les normes de votre liste, et vous changez ce que vous voulez.',
+        alt: 'Un cours avec ses unités et ses leçons, chacune avec ses normes.',
+      },
+      courseLesson: {
+        title: 'Des leçons déjà illustrées',
+        text:
+          'L’IA rédige la lecture, une illustration et des questions d’entraînement. Faites une nouvelle image avec l’IA, dessinez un schéma ou importez la vôtre. Les élèves ne voient rien tant que vous n’avez pas dit que c’est prêt.',
+        alt:
+          'Une leçon ouverte dans l’éditeur, avec une illustration faite par l’IA et les boutons pour la changer.',
+      },
+      courseStudent: {
+        title: 'Les élèves apprennent depuis un lien privé',
+        text:
+          'Ils lisent, regardent les images et répondent à des questions d’entraînement sur n’importe quel appareil, sans compte. Vous voyez qui a terminé chaque leçon.',
+        alt: 'Une leçon avec une illustration sur le téléphone d’un élève.',
       },
     },
   },

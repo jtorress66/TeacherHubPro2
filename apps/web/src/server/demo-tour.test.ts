@@ -2,7 +2,8 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { catalogs, locales } from '@thp/i18n';
-import { tourChapters, tourImage, tourScreens, tourSteps } from './demo-tour.ts';
+import { filmedChapters, tourChapters, tourImage, tourScreens, tourSteps } from './demo-tour.ts';
+import { chapterVideo } from './demo-videos.ts';
 
 const publicDir = fileURLToPath(new URL('../../public', import.meta.url));
 
@@ -96,10 +97,22 @@ describe('the demo tour', () => {
     expect(tourSteps.find((s) => s.id === 'studyHelper')?.device).toBe('phone');
     expect(tourSteps.find((s) => s.id === 'familyCards')?.device).toBe('phone');
     expect(tourSteps.find((s) => s.id === 'familySupports')?.device).toBe('phone');
-    // The new chapter follows the gradebook; growing as a teacher comes last.
+    // The new chapter follows the gradebook; growing as a teacher is the last one filmed.
     const order = tourChapters.map((c) => c.id);
     expect(order.indexOf('students')).toBe(order.indexOf('gradebook') + 1);
-    expect(order.at(-1)).toBe('growth');
+    expect(filmedChapters.at(-1)?.id).toBe('growth');
+  });
+
+  it('shows Courses last, with its screens only until it is filmed', () => {
+    expect(tourSteps.filter((s) => s.chapter === 'courses').map((s) => [s.id, s.device])).toEqual([
+      ['courseOutline', 'desktop'],
+      ['courseLesson', 'desktop'],
+      ['courseStudent', 'phone'],
+    ]);
+    // Films show their chapter's number, so a chapter without one never comes before them.
+    expect(tourChapters.slice(0, filmedChapters.length)).toEqual(filmedChapters);
+    expect(chapterVideo('en', 'courses')).toBeNull();
+    expect(chapterVideo('en', 'growth')?.src).toMatch(/chapter-growth\.mp4$/u);
   });
 
   it('keeps each screenshot in its language folder, and shows students’ screens on a phone', () => {

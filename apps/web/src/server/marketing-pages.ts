@@ -26,6 +26,10 @@ export type FreeToolSlug = (typeof freeToolSlugs)[number];
 export const useCaseSlugs = ['classroom-teachers', 'homeschool', 'tutors', 'schools'] as const;
 export type UseCaseSlug = (typeof useCaseSlugs)[number];
 
+/** The audiences whose page also shows how Courses work, with their screens. */
+const withCourses: ReadonlySet<UseCaseSlug> = new Set<UseCaseSlug>(['homeschool']);
+export const showsCourses = (slug: UseCaseSlug): boolean => withCourses.has(slug);
+
 /** Each legal page's path and its key in the `legal` catalog group. */
 export const legalPages = {
   privacy: 'privacy',

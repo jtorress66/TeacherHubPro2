@@ -893,6 +893,17 @@ export const marketingPt: MarketingMessages = {
       title: 'Casos de uso',
       intro: 'O TeacherHubPro para o seu jeito de ensinar.',
     },
+    // Courses, as the homeschool page shows them.
+    homeCourses: {
+      cardTitle: 'Cursos com imagens',
+      cardText:
+        'Um curso completo para seu filho ou filha: a IA escreve as lições com imagens e perguntas de prática, e você decide o que aparece.',
+      title: 'Um curso completo para sua família, pronto para ensinar',
+      intro:
+        'Escolha um tema e a série. A IA cria o curso com padrões, imagens e perguntas de prática, e você confere cada lição.',
+      faqQ: 'Posso criar um curso completo para meus filhos?',
+      faqA: 'Sim. Escreva um título, escolha a disciplina e a série, e a IA sugere as unidades e lições. Ela escreve cada lição com uma ilustração e perguntas de prática. Você pode mudar tudo, usar suas próprias imagens, adicionar fontes e ver quais lições seus filhos terminaram.',
+    },
     useCases: {
       'classroom-teachers': {
         faq1Q: 'Meus alunos precisam de conta?',
@@ -928,7 +939,7 @@ export const marketingPt: MarketingMessages = {
           'Sim. Frequência, notas e boletins em PDF ficam em um só lugar, prontos para imprimir ou compartilhar.',
         faq2Q: 'Meus filhos precisam de conta?',
         faq2A:
-          'Não. Eles abrem lições, jogos e trilhas de aprendizagem por um link privado que você pode revogar.',
+          'Não. Eles abrem cursos, lições, jogos e trilhas de aprendizagem por um link privado que você pode revogar.',
         faq3Q: 'Posso ensinar mais de um ano escolar?',
         faq3A:
           'Sim. Crie uma turma para cada filho ou disciplina e peça à IA planos e materiais para cada ano.',
@@ -936,11 +947,11 @@ export const marketingPt: MarketingMessages = {
         faq4A:
           'Uma série de lições curtas com verificações, preparadas pela IA e revisadas por você antes de seu filho começar.',
         metaDescription:
-          'Planeje aulas, registre frequência e notas, crie trilhas de aprendizagem e acompanhe o progresso, em um espaço feito para famílias que educam em casa.',
+          'Crie cursos completos com imagens, planeje aulas, registre frequência e notas e acompanhe o progresso, em um espaço para famílias que educam em casa.',
         metaTitle: 'TeacherHubPro para famílias que educam em casa',
         title: 'Famílias que educam em casa',
         description:
-          'Planos, registros, trilhas de aprendizagem e progresso para famílias que educam em casa.',
+          'Planos, cursos com imagens, registros e progresso para famílias que educam em casa.',
         intro: 'Estrutura para a educação em casa, sem trabalho burocrático.',
         n1Title: 'Um plano para cada semana',
         n1Text: 'Planos semanais com padrões Common Core para cada disciplina e série.',

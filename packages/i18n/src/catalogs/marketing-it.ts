@@ -896,6 +896,17 @@ export const marketingIt: MarketingMessages = {
       title: "Casi d'uso",
       intro: 'TeacherHubPro per il Suo modo di insegnare.',
     },
+    // Courses, as the homeschool page shows them.
+    homeCourses: {
+      cardTitle: 'Corsi con immagini',
+      cardText:
+        'Un corso completo per Suo figlio o Sua figlia: l’IA scrive le lezioni con immagini e domande di esercizio, e Lei decide che cosa mostrare.',
+      title: 'Un corso completo per la Sua famiglia, pronto da insegnare',
+      intro:
+        'Scelga un argomento e la classe. L’IA crea il corso con standard, immagini e domande di esercizio, e Lei controlla ogni lezione.',
+      faqQ: 'Posso creare un corso completo per i miei figli?',
+      faqA: 'Sì. Scriva un titolo, scelga la materia e la classe, e l’IA propone le unità e le lezioni. Scrive ogni lezione con un’illustrazione e domande di esercizio. Lei può cambiare tutto, usare le Sue immagini, aggiungere fonti e vedere quali lezioni hanno finito i Suoi figli.',
+    },
     useCases: {
       'classroom-teachers': {
         faq1Q: 'I miei studenti hanno bisogno di un account?',
@@ -932,7 +943,7 @@ export const marketingIt: MarketingMessages = {
           'Sì. Presenze, voti e pagelle in PDF restano in un unico posto, pronti da stampare o condividere.',
         faq2Q: 'I miei figli hanno bisogno di un account?',
         faq2A:
-          'No. Aprono lezioni, giochi e percorsi di apprendimento da un link privato che Lei può revocare.',
+          'No. Aprono corsi, lezioni, giochi e percorsi di apprendimento da un link privato che Lei può revocare.',
         faq3Q: 'Posso insegnare più di una classe?',
         faq3A:
           "Sì. Crei una classe per ogni figlio o materia e chieda all'IA piani e materiali per ogni livello.",
@@ -940,11 +951,11 @@ export const marketingIt: MarketingMessages = {
         faq4A:
           "Una serie di brevi lezioni con verifiche, preparate dall'IA e riviste da Lei prima che Suo figlio inizi.",
         metaDescription:
-          "Pianifichi le lezioni, registri presenze e voti, crei percorsi di apprendimento e segua i progressi, in uno spazio pensato per l'istruzione parentale.",
+          'Crei corsi completi con immagini, pianifichi le lezioni, registri presenze e voti e segua i progressi, in uno spazio per l’istruzione parentale.',
         metaTitle: "TeacherHubPro per l'istruzione parentale",
         title: 'Famiglie con istruzione parentale',
         description:
-          "Piani, registri, percorsi di apprendimento e progressi per le famiglie che praticano l'istruzione parentale.",
+          'Piani, corsi con immagini, registri e progressi per le famiglie che praticano l’istruzione parentale.',
         intro: "Una struttura per l'istruzione parentale, senza lavoro inutile.",
         n1Title: 'Un piano per ogni settimana',
         n1Text: 'Piani settimanali con gli standard Common Core per ogni materia e classe.',

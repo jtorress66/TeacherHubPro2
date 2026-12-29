@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { tourChapters } from '../src/server/demo-tour.ts';
+import { filmedChapters } from '../src/server/demo-tour.ts';
 import { signUp } from './helpers.ts';
 
 for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
@@ -47,7 +47,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       page.getByRole('heading', { name: t('marketing.helpPage.videosTitle') }),
     ).toBeVisible();
     const links = page.getByTestId('help-videos').getByRole('link');
-    await expect(links).toHaveCount(tourChapters.length);
+    await expect(links).toHaveCount(filmedChapters.length);
     await links.filter({ hasText: t('demo.chapters.gradebook.title') }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/demo#gradebook$`, 'u'));
   });
