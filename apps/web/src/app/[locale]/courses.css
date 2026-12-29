@@ -227,6 +227,25 @@
   font-weight: 700;
 }
 
+/* A practice question sits inside its box: on the border, a long one was cut by the line. */
+.course-question {
+  padding: 1.1rem 1.15rem 1.25rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--radius-lg);
+}
+
+.course-question > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.course-question > legend + * {
+  clear: both;
+}
+
 .part-tools {
   display: flex;
   justify-content: flex-end;
