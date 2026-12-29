@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { createDatabase } from '@thp/adapters';
+import type { LessonPart } from '@thp/domain';
 
 const databaseUrl =
   process.env.DATABASE_URL ?? 'postgres://teacherhub:teacherhub@localhost:5433/teacherhub';
@@ -498,6 +499,30 @@ export async function freeSchoolName(name: string): Promise<void> {
       await db
         .updateTable('schools')
         .set({ name: renamed, name_key: schoolNameKey(renamed) })
+        .where('id', '=', row.id)
+        .execute();
+    }
+  } finally {
+    await db.destroy();
+  }
+}
+
+/** Test-only: writes these parts into every lesson of the course and says they are ready. */
+export async function fillCourseLessons(
+  courseId: string,
+  parts: readonly LessonPart[],
+): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const rows = await db
+      .selectFrom('course_lessons')
+      .select(['id', 'content'])
+      .where('course_id', '=', courseId)
+      .execute();
+    for (const row of rows) {
+      await db
+        .updateTable('course_lessons')
+        .set({ content: JSON.stringify({ ...(row.content as object), parts }), ready: true })
         .where('id', '=', row.id)
         .execute();
     }

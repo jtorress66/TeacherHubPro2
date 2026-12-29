@@ -802,6 +802,63 @@ export interface FamilyCardsTable {
   updated_at: Date;
 }
 
+export interface CoursesTable {
+  id: string;
+  school_id: string;
+  teacher_id: string;
+  title: string;
+  description: string | null;
+  subject: string;
+  grade: string;
+  language: string;
+  standards_list: string;
+  standards_course: string | null;
+  in_order: boolean;
+  units: Json;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface CourseLessonsTable {
+  id: string;
+  school_id: string;
+  course_id: string;
+  content: Json;
+  ready: boolean;
+  by_ai: boolean;
+  writing: string;
+  writing_since: Date | null;
+  source_search: string;
+  searched_at: Date | null;
+  sources: Json;
+}
+
+export interface CourseClassesTable {
+  course_id: string;
+  class_id: string;
+  school_id: string;
+}
+
+export interface CourseAttemptsTable {
+  id: string;
+  school_id: string;
+  course_id: string;
+  lesson_id: string;
+  student_id: string;
+  answers: Json;
+  score: number;
+  total: number;
+  at: Date;
+}
+
+export interface CourseAiUsesTable {
+  id: string;
+  school_id: string;
+  teacher_id: string;
+  kind: string;
+  at: Date;
+}
+
 export interface ProjectsTable {
   id: string;
   school_id: string;
@@ -1557,6 +1614,11 @@ export interface Database {
   study_helper_settings: StudyHelperSettingsTable;
   study_helper_turns: StudyHelperTurnsTable;
   projects: ProjectsTable;
+  courses: CoursesTable;
+  course_lessons: CourseLessonsTable;
+  course_classes: CourseClassesTable;
+  course_attempts: CourseAttemptsTable;
+  course_ai_uses: CourseAiUsesTable;
   growth_goals: GrowthGoalsTable;
   record_views: RecordViewsTable;
   pilots: PilotsTable;

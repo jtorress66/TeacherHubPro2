@@ -3,6 +3,7 @@ import { sampleSchoolEn } from './sample-school-en.ts';
 import { schoolNewsEn } from './school-news-en.ts';
 import { lunchMenuEn } from './lunch-menu-en.ts';
 import { homeworkEn } from './homework-en.ts';
+import { coursesEn } from './courses-en.ts';
 import { gamesGuideEn } from './games-guide-en.ts';
 import { documentsEn } from './documents-en.ts';
 import { consentEn } from './consent-en.ts';
@@ -41,6 +42,7 @@ export const en = {
   ...blogEn,
   ...lunchMenuEn,
   ...homeworkEn,
+  ...coursesEn,
   ...gamesGuideEn,
   app: {
     name: 'TeacherHubPro',
@@ -1408,6 +1410,7 @@ export const en = {
     action_ai_project_assigned: 'Assigned an AI project',
     action_ai_assignment_version_approved: 'Approved an adapted version',
     action_ai_game_version_approved: 'Approved an adapted game version',
+    action_ai_course_lesson_approved: 'Said an AI lesson is ready',
     action_support_plan_outcome_recorded: 'recorded a support plan’s outcome',
     action_student_supports_updated: 'updated a student’s supports',
     action_student_supports_shared: 'shared a student’s supports with their family',
@@ -1464,6 +1467,7 @@ export const en = {
     type_ai_project_assigned: 'AI projects',
     type_ai_assignment_version_approved: 'Adapted versions',
     type_ai_game_version_approved: 'Adapted game versions',
+    type_ai_course_lesson_approved: 'AI course lessons',
     fromDate: 'From',
     toDate: 'To',
     teacher: 'Teacher',
@@ -4384,6 +4388,7 @@ export const en = {
       'Confirm your email to use the AI tools. Use Resend in the banner at the top of the page if you need a new link.',
     resend_limit: 'You can resend the email up to 5 times a day. Please try again tomorrow.',
     sources_limit: 'You have used this month’s source searches. They come back on the 1st.',
+    pictures_limit: 'You have used this month’s AI illustrations. They come back on the 1st.',
     consent_needed: 'This student’s family has not given consent yet.',
     no_ai_permission:
       'No family permission for AI use for these students. You can still do this by hand.',

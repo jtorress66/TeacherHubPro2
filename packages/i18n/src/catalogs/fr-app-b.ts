@@ -1889,6 +1889,7 @@ export const frAppB = {
       "Vous pouvez renvoyer l'e-mail jusqu'à 5 fois par jour. Veuillez réessayer demain.",
     sources_limit:
       'Vous avez utilisé les recherches de sources de ce mois. Elles reviennent le 1er.',
+    pictures_limit: 'Vous avez utilisé les illustrations IA de ce mois. Elles reviennent le 1er.',
     consent_needed: 'La famille de cet élève n’a pas encore donné son consentement.',
     no_ai_permission:
       'Les familles de ces élèves n’ont pas autorisé l’IA. Vous pouvez le faire à la main.',

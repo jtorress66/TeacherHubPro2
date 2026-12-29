@@ -20,6 +20,7 @@ import {
   InMemoryAiGenerationRepository,
   InMemoryJobQueue,
   InMemorySourceStore,
+  InMemoryCourseAiLedger,
   InMemorySubscriptionRepository,
   SequentialIdGenerator,
   someGenerationSources,
@@ -55,6 +56,7 @@ const setup = async (finder = new FakeSourceFinder()) => {
     jobs: new InMemoryJobQueue(clock, new SequentialIdGenerator('job')),
     generations: new InMemoryAiGenerationRepository(),
     sourceStore: new InMemorySourceStore(),
+    courseAi: new InMemoryCourseAiLedger(),
     sourceFinder: finder,
     subscriptions: new InMemorySubscriptionRepository(),
   };

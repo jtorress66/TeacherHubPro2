@@ -58,7 +58,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await rubrics.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('rubrics.heading'));
     await expect(rubrics).toHaveAttribute('aria-current', 'page');
-    await expect(menu.getByRole('link')).toHaveCount(11);
+    await expect(menu.getByRole('link')).toHaveCount(12);
     expect(await axe(page)).toEqual([]);
     await menu.getByRole('link', { name: t('nav.classes'), exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('classes.title'));

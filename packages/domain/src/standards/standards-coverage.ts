@@ -39,6 +39,8 @@ export interface CoverageInput {
   readonly plannedWeeks: readonly PlannedWeek[];
   /** The standards of each presentation the teacher chose the class for. */
   readonly presentations?: readonly { readonly standards: readonly string[] }[];
+  /** The standards of each course shared with the class. */
+  readonly courses?: readonly { readonly standards: readonly string[] }[];
   readonly assignments: readonly CoverageAssignment[];
   /** Teacher-confirmed grades only: AI drafts are never Grades. */
   readonly grades: readonly CoverageGrade[];
@@ -54,6 +56,8 @@ export interface StandardCoverage {
   readonly plannedWeeks: readonly LocalDate[];
   /** How many of the class's presentations teach it. */
   readonly presentations: number;
+  /** How many of the class's courses teach it. */
+  readonly courses: number;
   readonly assignments: number;
   /** How many of the class's games practise it. */
   readonly games: number;
@@ -99,15 +103,16 @@ function orderedCodes(input: CoverageInput): string[] {
   const weeks = [...input.plannedWeeks].sort((a, b) => compareDates(a.weekStart, b.weekStart));
   const planned = weeks.flatMap((week) => week.codes);
   const presented = (input.presentations ?? []).flatMap(({ standards }) => standards);
+  const inCourses = (input.courses ?? []).flatMap(({ standards }) => standards);
   const tested = input.assignments.flatMap((assignment) => assignment.standards);
   const practised = (input.games ?? []).flatMap((game) => game.standards);
-  return [...new Set([...planned, ...presented, ...tested, ...practised])];
+  return [...new Set([...planned, ...presented, ...inCourses, ...tested, ...practised])];
 }
 
 /**
  * Per standard a class planned, tested or practised: the weeks it was planned, how many
- * presentations teach it, assignments test it and games practise it, and how the class did on the
- * assignments. Codes come in plan order, then those only presentations teach, then those only
+ * presentations and courses teach it, assignments test it and games practise it, and how the class did on the
+ * assignments. Codes come in plan order, then those only presentations or courses teach, then those only
  * assignments test, then those only games practise.
  */
 export function standardsCoverage(input: CoverageInput): StandardCoverage[] {
@@ -129,6 +134,7 @@ export function standardsCoverage(input: CoverageInput): StandardCoverage[] {
       standard: (input.describe ?? describeStandard)(code),
       plannedWeeks: [...new Set(weeks)].sort(compareDates),
       presentations: within(input.presentations),
+      courses: within(input.courses),
       assignments: testing.length,
       games,
       average,

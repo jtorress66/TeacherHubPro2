@@ -12,10 +12,12 @@ import {
   type JobFailure,
   type Result,
   type User,
+  type UserId,
 } from '@thp/domain';
 import type {
   AiGenerationRepository,
   Clock,
+  CourseAiLedger,
   GenerationSourcesRepository,
   JobQueue,
   SourceCache,
@@ -25,6 +27,7 @@ import type {
 import { fail, type UseCaseError } from '../errors.ts';
 import { checkPaidAccess, spendTrialAi } from '../accounts/ai-access.ts';
 import type { JobHandler } from '../jobs/jobs.ts';
+import { startOfMonth } from '../courses/course-ai-limits.ts';
 import { findOwned } from './owned.ts';
 
 // "Add sources (optional)" on a piece of AI Assistant content: sources found before for the same
@@ -37,7 +40,21 @@ const dayMs = 24 * 60 * 60 * 1000;
 
 type SourceStore = GenerationSourcesRepository & SourceCache;
 
-const startOfMonth = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+interface UsedDeps {
+  readonly sourceStore: SourceStore;
+  /** Searches for lessons of courses count in the same allowance. */
+  readonly courseAi: Pick<CourseAiLedger, 'countSince'>;
+}
+
+/** The teacher's searches this month, for materials and for courses. */
+async function usedThisMonth(deps: UsedDeps, teacherId: UserId, now: Date): Promise<number> {
+  const since = startOfMonth(now);
+  const [here, inCourses] = await Promise.all([
+    deps.sourceStore.countFreshSince(teacherId, since),
+    deps.courseAi.countSince(teacherId, 'sources', since),
+  ]);
+  return here + inCourses;
+}
 
 const cacheKeyOf = (generation: AiGeneration) => sourceCacheKey(generation);
 
@@ -47,6 +64,7 @@ export class RequestGenerationSources {
     private readonly deps: {
       readonly generations: Pick<AiGenerationRepository, 'findById'>;
       readonly sourceStore: SourceStore;
+      readonly courseAi: Pick<CourseAiLedger, 'countSince'>;
       readonly jobs: Pick<JobQueue, 'enqueue'>;
       readonly clock: Clock;
       readonly subscriptions: SubscriptionRepository;
@@ -90,7 +108,7 @@ export class RequestGenerationSources {
       await deps.sourceStore.save(record({ status: 'found', sources: shared }));
       return ok('found');
     }
-    const used = await deps.sourceStore.countFreshSince(input.actor.id, startOfMonth(now));
+    const used = await usedThisMonth(deps, input.actor.id, now);
     if (sourcesLeftThisMonth(used) === 0) return fail('sources_limit');
     const spent = await spendTrialAi(deps, input.actor);
     if (!spent.ok) return spent;
@@ -172,6 +190,7 @@ export class GetGenerationSources {
     private readonly deps: {
       readonly generations: Pick<AiGenerationRepository, 'findById'>;
       readonly sourceStore: SourceStore;
+      readonly courseAi: Pick<CourseAiLedger, 'countSince'>;
       readonly clock: Clock;
     },
   ) {}
@@ -184,7 +203,7 @@ export class GetGenerationSources {
     if (!generation.ok) return generation;
     const [record, used] = await Promise.all([
       this.deps.sourceStore.find(generation.value.id),
-      this.deps.sourceStore.countFreshSince(input.actor.id, startOfMonth(this.deps.clock.now())),
+      usedThisMonth(this.deps, input.actor.id, this.deps.clock.now()),
     ]);
     return ok({ record, left: sourcesLeftThisMonth(used) });
   }

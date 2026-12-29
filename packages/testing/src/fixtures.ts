@@ -1,4 +1,13 @@
 import {
+  emptyLesson,
+  type Course,
+  type CourseAttempt,
+  type CourseAttemptId,
+  type CourseId,
+  type CourseLesson,
+  type CourseLessonId,
+  type CourseUnitId,
+  type LessonWriting,
   type Observation,
   type ObservationId,
   publishImpactReport,
@@ -1101,5 +1110,100 @@ export const aGameVersion = (overrides: Partial<GameVersion> = {}): GameVersion 
   sourceKey: 'abc123',
   approvedBy: teacherId,
   approvedAt: new Date('2026-12-21T15:00:00Z'),
+  ...overrides,
+});
+
+export const aCourseLesson = (overrides: Partial<CourseLesson> = {}): CourseLesson => ({
+  ...emptyLesson('lesson-a' as CourseLessonId, {
+    title: 'What a fraction is',
+    objective: 'Name the parts of a fraction',
+    standards: ['3.NF.A.1'],
+    parts: [
+      { id: 'part-1', kind: 'text', text: 'A **fraction** names equal parts of a whole.' },
+      {
+        id: 'part-2',
+        kind: 'picture',
+        picture: {
+          id: 'picture-1',
+          figure: {
+            kind: 'diagram',
+            diagram: { kind: 'fraction', shape: 'circle', fractions: [{ shaded: 3, parts: 4 }] },
+          },
+          alt: 'A circle in 4 equal parts, 3 of them shaded',
+          caption: null,
+          credit: null,
+        },
+      },
+    ],
+    checks: [
+      { prompt: 'How much is shaded?', options: ['3/4', '1/4'], answer: 0, picture: null },
+      { prompt: 'How many equal parts are there?', options: ['3', '4'], answer: 1, picture: null },
+    ],
+  }),
+  ready: true,
+  ...overrides,
+});
+
+export const aCourse = (overrides: Partial<Course> = {}): Course => ({
+  id: 'course-1' as CourseId,
+  schoolId,
+  teacherId,
+  title: 'Fractions for grade 3',
+  description: 'Equal parts of a whole.',
+  subject: 'math',
+  grade: '3',
+  language: 'en',
+  standardsList: 'common_core',
+  standardsCourse: null,
+  inOrder: false,
+  units: [{ id: 'unit-1' as CourseUnitId, title: 'Unit 1', lessons: [aCourseLesson()] }],
+  classIds: [classId],
+  createdAt: new Date('2027-01-04T12:00:00Z'),
+  updatedAt: new Date('2027-01-05T12:00:00Z'),
+  ...overrides,
+});
+
+export const aCourseAttempt = (overrides: Partial<CourseAttempt> = {}): CourseAttempt => ({
+  id: 'attempt-1' as CourseAttemptId,
+  schoolId,
+  courseId: 'course-1' as CourseId,
+  lessonId: 'lesson-a' as CourseLessonId,
+  studentId: 'student-1' as StudentId,
+  answers: [0, 1],
+  score: 2,
+  total: 2,
+  at: new Date('2027-01-07T12:00:00Z'),
+  ...overrides,
+});
+
+/** What the AI writes for a lesson: a reading, a diagram, a scene to illustrate and questions. */
+export const someLessonWriting = (overrides: Partial<LessonWriting> = {}): LessonWriting => ({
+  parts: [
+    { kind: 'text', text: 'A fraction names equal parts of a whole.' },
+    {
+      kind: 'picture',
+      picture: {
+        figure: {
+          kind: 'diagram',
+          diagram: { kind: 'fraction', shape: 'bar', fractions: [{ shaded: 1, parts: 2 }] },
+        },
+        alt: 'A bar in 2 equal parts, 1 of them shaded',
+        caption: null,
+      },
+    },
+    {
+      kind: 'picture',
+      picture: {
+        figure: { kind: 'wanted', scene: 'Two friends sharing a pizza in equal slices' },
+        alt: 'Two friends share a pizza',
+        caption: 'Everyone gets the same amount.',
+      },
+    },
+  ],
+  checks: [
+    { prompt: 'Which one is one half?', options: ['1/2', '1/3'], answer: 0 },
+    { prompt: 'What does the bottom number count?', options: ['All the parts', 'One'], answer: 0 },
+    { prompt: 'Are the parts equal?', options: ['Yes', 'No'], answer: 0 },
+  ],
   ...overrides,
 });

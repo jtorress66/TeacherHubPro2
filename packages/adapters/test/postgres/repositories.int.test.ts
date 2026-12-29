@@ -17,6 +17,7 @@ import type {
   SubscriptionId,
   UserId,
 } from '@thp/domain';
+import { coursePictureKey } from '@thp/domain';
 import {
   aClass,
   aGame,
@@ -89,6 +90,10 @@ import {
   familyCardRepositoryContract,
   studyHelperContract,
   projectRepositoryContract,
+  courseRepositoryContract,
+  courseAiLedgerContract,
+  aCourse,
+  aCourseAttempt,
   growthRepositoryContract,
   recordViewLogContract,
   impactReportRepositoryContract,
@@ -527,6 +532,41 @@ withParents(parentsFor.grading, () => {
     turns: repos.studyHelperTurns,
   }));
   projectRepositoryContract('Postgres', () => repos.projects);
+});
+
+withParents(parentsFor.attendance, () => {
+  courseRepositoryContract('Postgres', () => ({
+    courses: repos.courses,
+    attempts: repos.courseAttempts,
+  }));
+  courseAiLedgerContract('Postgres', () => repos.courseAi);
+
+  it('takes a teacher’s courses and their pictures to a new school, and deletes them with the teacher', async () => {
+    const teacher = 'teacher-1' as UserId;
+    const course = aCourse({ schoolId: schoolA, teacherId: teacher });
+    const files = new PostgresFileStore(db);
+    const file = { bytes: new Uint8Array([1, 2, 3]), contentType: 'image/png' };
+    await repos.courses.save(course);
+    await repos.courseAttempts.save(aCourseAttempt({ schoolId: schoolA }));
+    await files.put(coursePictureKey(schoolA, teacher, 'file-1'), file);
+    // The class is archived away first: a teacher with classes cannot move.
+    await db.deleteFrom('students').execute();
+    await db.deleteFrom('classes').execute();
+
+    await repos.userDirectory.moveToSchool(teacher, schoolB);
+    expect(await repos.courses.findById(schoolA, course.id)).toBeNull();
+    expect(await repos.courses.findById(schoolB, course.id)).toEqual({
+      ...course,
+      schoolId: schoolB,
+      classIds: [],
+    });
+    expect((await files.get(coursePictureKey(schoolA, teacher, 'file-1'))).ok).toBe(false);
+    expect((await files.get(coursePictureKey(schoolB, teacher, 'file-1'))).ok).toBe(true);
+
+    expect(await repos.userDirectory.delete(teacher)).toBe('deleted');
+    expect(await repos.courses.findById(schoolB, course.id)).toBeNull();
+    expect((await files.get(coursePictureKey(schoolB, teacher, 'file-1'))).ok).toBe(false);
+  });
 });
 
 withParents(parentsFor.growth, () => {

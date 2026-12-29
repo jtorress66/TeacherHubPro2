@@ -9,6 +9,7 @@ import {
   parseSeoConfig,
   parseHealthConfig,
   parseTtsConfig,
+  parsePictureConfig,
 } from './config.ts';
 import { checkClaudeKey, createJobRunner } from './container.ts';
 import { runWorkerLoop } from './worker-loop.ts';
@@ -21,13 +22,23 @@ const mail = parseMailConfig(process.env);
 const lti = parseLtiConfig(process.env);
 const seo = parseSeoConfig(process.env);
 const health = parseHealthConfig(process.env);
-for (const config of [database, llm, tts, mail, lti, seo, health]) {
+const pictures = parsePictureConfig(process.env);
+for (const config of [database, llm, tts, mail, lti, seo, health, pictures]) {
   if (!config.ok) {
     process.stderr.write(`${config.error}\n`);
     process.exit(1);
   }
 }
-if (!database.ok || !llm.ok || !tts.ok || !mail.ok || !lti.ok || !seo.ok || !health.ok) {
+if (
+  !database.ok ||
+  !llm.ok ||
+  !tts.ok ||
+  !mail.ok ||
+  !lti.ok ||
+  !seo.ok ||
+  !health.ok ||
+  !pictures.ok
+) {
   process.exit(1);
 }
 
@@ -40,6 +51,7 @@ const runner = createJobRunner(
   businessCapCents(process.env.BUSINESS_AI_MONTHLY_CAP_CENTS),
   seo.value,
   health.value,
+  pictures.value,
 );
 let stopping = false;
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {

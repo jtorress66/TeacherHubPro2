@@ -15,6 +15,7 @@ import {
 import type {
   AssignmentRepository,
   ClassRepository,
+  CourseRepository,
   GameRepository,
   GradeRepository,
   LessonPlanRepository,
@@ -31,6 +32,7 @@ export interface StandardsCoverageDeps extends SchoolBookDeps {
   readonly classes: ClassRepository;
   readonly lessonPlans: LessonPlanRepository;
   readonly presentations: Pick<PresentationRepository, 'listByClass'>;
+  readonly courses: Pick<CourseRepository, 'standardsByClass'>;
   readonly assignments: AssignmentRepository;
   readonly grades: GradeRepository;
   readonly students: StudentRepository;
@@ -44,14 +46,15 @@ export interface ClassStandardsCoverage {
   readonly summary: CoverageSummary;
 }
 
-/** One class's plans and presentations, tagged assignments, confirmed grades and shared games. */
+/** One class's plans, presentations and courses, tagged assignments, confirmed grades and shared games. */
 export async function loadCoverage(
   deps: StandardsCoverageDeps,
   cls: Class,
 ): Promise<CoverageInput> {
-  const [plans, presentations, assignments, students, games] = await Promise.all([
+  const [plans, presentations, courses, assignments, students, games] = await Promise.all([
     deps.lessonPlans.listByClass(cls.schoolId, cls.id),
     deps.presentations.listByClass(cls.schoolId, cls.id),
+    deps.courses.standardsByClass(cls.schoolId, cls.id),
     deps.assignments.listByClass(cls.schoolId, cls.id),
     deps.students.listByClass(cls.schoolId, cls.id),
     deps.games.listByClass(cls.schoolId, cls.id),
@@ -67,6 +70,7 @@ export async function loadCoverage(
   return {
     plannedWeeks: plans.flatMap((plan) => planStandardWeeks(plan.body)),
     presentations,
+    courses,
     assignments: tagged,
     grades,
     studentIds: students.map((student) => student.id),

@@ -4,6 +4,7 @@ import { sampleSchoolEs } from './sample-school-es.ts';
 import { schoolNewsEs } from './school-news-es.ts';
 import { lunchMenuEs } from './lunch-menu-es.ts';
 import { homeworkEs } from './homework-es.ts';
+import { coursesEs } from './courses-es.ts';
 import { gamesGuideEs } from './games-guide-es.ts';
 import { documentsEs } from './documents-es.ts';
 import { consentEs } from './consent-es.ts';
@@ -42,6 +43,7 @@ export const es: Messages = {
   ...blogEs,
   ...lunchMenuEs,
   ...homeworkEs,
+  ...coursesEs,
   ...gamesGuideEs,
   app: {
     name: 'TeacherHubPro',
@@ -1425,6 +1427,7 @@ export const es: Messages = {
     action_ai_project_assigned: 'Asignó un proyecto de la IA',
     action_ai_assignment_version_approved: 'Aprobó una versión adaptada',
     action_ai_game_version_approved: 'Aprobó una versión adaptada de un juego',
+    action_ai_course_lesson_approved: 'Dijo que una lección de la IA está lista',
     action_support_plan_outcome_recorded: 'registró el resultado de un plan de apoyo',
     action_student_supports_updated: 'actualizó los apoyos de un estudiante',
     action_student_supports_shared: 'compartió los apoyos de un estudiante con su familia',
@@ -1481,6 +1484,7 @@ export const es: Messages = {
     type_ai_project_assigned: 'Proyectos de la IA',
     type_ai_assignment_version_approved: 'Versiones adaptadas',
     type_ai_game_version_approved: 'Versiones adaptadas de juegos',
+    type_ai_course_lesson_approved: 'Lecciones de cursos hechas con IA',
     fromDate: 'Desde',
     toDate: 'Hasta',
     teacher: 'Maestro',
@@ -4434,6 +4438,7 @@ export const es: Messages = {
       'Confirme su correo para usar las herramientas de IA. Use Reenviar en el aviso de la parte superior de la página si necesita un enlace nuevo.',
     resend_limit: 'Puede reenviar el correo hasta 5 veces al día. Inténtelo de nuevo mañana.',
     sources_limit: 'Ya usó las búsquedas de fuentes de este mes. Vuelven el día 1.',
+    pictures_limit: 'Ya usó las ilustraciones con IA de este mes. Vuelven el día 1.',
     consent_needed: 'La familia de este estudiante aún no ha dado su consentimiento.',
     no_ai_permission:
       'Las familias de estos estudiantes no han dado permiso para usar IA. Puede hacerlo a mano.',

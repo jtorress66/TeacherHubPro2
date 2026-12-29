@@ -365,6 +365,32 @@ import {
   DeleteMaterialReview,
   GetGrowthUsage,
   GetProject,
+  ListCourses,
+  CreateCourse,
+  GetCourse,
+  UpdateCourseDetails,
+  ChangeCourseOutline,
+  ShareCourse,
+  CopyCourse,
+  DeleteCourse,
+  UploadCoursePicture,
+  GetCoursePicture,
+  GetCourseLesson,
+  UpdateCourseLesson,
+  SetCourseLessonReady,
+  AddCourseSource,
+  RemoveCourseSource,
+  RequestCourseOutline,
+  RequestCourseLesson,
+  RequestCoursePicture,
+  RequestCourseSources,
+  GetCourseProgress,
+  ListStudentCourses,
+  OpenStudentCourse,
+  OpenStudentCourseLesson,
+  FinishCourseLesson,
+  GetStudentCoursePicture,
+  OpenStudentCourseSlides,
   UpdateProject,
   AssignProject,
   DeleteProject,
@@ -955,6 +981,32 @@ export interface AppContainer {
   readonly deleteMaterialReview: DeleteMaterialReview;
   readonly getGrowthUsage: GetGrowthUsage;
   readonly getProject: GetProject;
+  readonly listCourses: ListCourses;
+  readonly createCourse: CreateCourse;
+  readonly getCourse: GetCourse;
+  readonly updateCourseDetails: UpdateCourseDetails;
+  readonly changeCourseOutline: ChangeCourseOutline;
+  readonly shareCourse: ShareCourse;
+  readonly copyCourse: CopyCourse;
+  readonly deleteCourse: DeleteCourse;
+  readonly uploadCoursePicture: UploadCoursePicture;
+  readonly getCoursePicture: GetCoursePicture;
+  readonly getCourseLesson: GetCourseLesson;
+  readonly updateCourseLesson: UpdateCourseLesson;
+  readonly setCourseLessonReady: SetCourseLessonReady;
+  readonly addCourseSource: AddCourseSource;
+  readonly removeCourseSource: RemoveCourseSource;
+  readonly requestCourseOutline: RequestCourseOutline;
+  readonly requestCourseLesson: RequestCourseLesson;
+  readonly requestCoursePicture: RequestCoursePicture;
+  readonly requestCourseSources: RequestCourseSources;
+  readonly getCourseProgress: GetCourseProgress;
+  readonly listStudentCourses: ListStudentCourses;
+  readonly openStudentCourse: OpenStudentCourse;
+  readonly openStudentCourseLesson: OpenStudentCourseLesson;
+  readonly finishCourseLesson: FinishCourseLesson;
+  readonly getStudentCoursePicture: GetStudentCoursePicture;
+  readonly openStudentCourseSlides: OpenStudentCourseSlides;
   readonly updateProject: UpdateProject;
   readonly assignProject: AssignProject;
   readonly deleteProject: DeleteProject;
@@ -1794,6 +1846,32 @@ export function createAppContainer(
     deleteMaterialReview: new DeleteMaterialReview(deps),
     getGrowthUsage: new GetGrowthUsage(deps),
     getProject: new GetProject(deps),
+    listCourses: new ListCourses(deps),
+    createCourse: new CreateCourse(deps),
+    getCourse: new GetCourse(deps),
+    updateCourseDetails: new UpdateCourseDetails(deps),
+    changeCourseOutline: new ChangeCourseOutline(deps),
+    shareCourse: new ShareCourse(deps),
+    copyCourse: new CopyCourse(deps),
+    deleteCourse: new DeleteCourse(deps),
+    uploadCoursePicture: new UploadCoursePicture(deps),
+    getCoursePicture: new GetCoursePicture(deps),
+    getCourseLesson: new GetCourseLesson(deps),
+    updateCourseLesson: new UpdateCourseLesson(deps),
+    setCourseLessonReady: new SetCourseLessonReady(deps),
+    addCourseSource: new AddCourseSource(deps),
+    removeCourseSource: new RemoveCourseSource(deps),
+    requestCourseOutline: new RequestCourseOutline(deps),
+    requestCourseLesson: new RequestCourseLesson(deps),
+    requestCoursePicture: new RequestCoursePicture(deps),
+    requestCourseSources: new RequestCourseSources(deps),
+    getCourseProgress: new GetCourseProgress(deps),
+    listStudentCourses: new ListStudentCourses(deps),
+    openStudentCourse: new OpenStudentCourse(deps),
+    openStudentCourseLesson: new OpenStudentCourseLesson(deps),
+    finishCourseLesson: new FinishCourseLesson(deps),
+    getStudentCoursePicture: new GetStudentCoursePicture(deps),
+    openStudentCourseSlides: new OpenStudentCourseSlides(deps),
     updateProject: new UpdateProject(deps),
     assignProject: new AssignProject(deps),
     deleteProject: new DeleteProject(deps),

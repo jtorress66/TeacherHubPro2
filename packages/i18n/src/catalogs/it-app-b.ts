@@ -1868,6 +1868,7 @@ export const itAppB = {
       'Confermi la Sua email per usare gli strumenti di IA. Usi Invia di nuovo nel banner in cima alla pagina se Le serve un nuovo link.',
     resend_limit: "Può inviare di nuovo l'email fino a 5 volte al giorno. Riprovi domani.",
     sources_limit: 'Ha usato le ricerche di fonti di questo mese. Tornano il giorno 1.',
+    pictures_limit: 'Ha già usato le illustrazioni IA di questo mese. Tornano il giorno 1.',
     consent_needed: 'La famiglia di questo studente non ha ancora dato il consenso.',
     no_ai_permission:
       'Le famiglie di questi studenti non hanno dato il permesso per l’IA. Può farlo a mano.',

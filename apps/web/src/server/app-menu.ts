@@ -68,6 +68,7 @@ export function appMenu(access: MenuAccess) {
     {
       id: 'create',
       links: [
+        link('/courses', 'courses.nav', 'courses'),
         link('/presentations', 'nav.presentations', 'presentations'),
         link('/rubrics', 'nav.rubrics', 'rubrics'),
         link('/prep', 'nav.prep', 'prep', 'prep'),

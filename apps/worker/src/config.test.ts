@@ -8,6 +8,7 @@ import {
   parseHealthConfig,
   parseStripeConfig,
   parseTtsConfig,
+  parsePictureConfig,
   emailLinksLine,
 } from './config.ts';
 
@@ -76,6 +77,39 @@ describe('parseLlmConfig', () => {
       error: 'ANTHROPIC_API_KEY is required when LLM_PROVIDER is "anthropic".',
     });
     expect(parseLlmConfig({ LLM_PROVIDER: 'gpt' }).ok).toBe(false);
+  });
+});
+
+describe('parsePictureConfig', () => {
+  const local = { ok: true, value: { provider: 'local' } };
+
+  it('draws with OpenAI where OpenAI reads aloud, and with the stand-in elsewhere', () => {
+    expect(parsePictureConfig({ OPENAI_API_KEY: ' k ' })).toEqual({
+      ok: true,
+      value: { provider: 'openai', apiKey: 'k' },
+    });
+    expect(parsePictureConfig({})).toEqual(local);
+    expect(parsePictureConfig({ OPENAI_API_KEY: 'k', TTS_PROVIDER: 'local' })).toEqual(local);
+  });
+
+  it('can be chosen on its own, with another model', () => {
+    expect(parsePictureConfig({ OPENAI_API_KEY: 'k', PICTURE_PROVIDER: 'Local' })).toEqual(local);
+    expect(
+      parsePictureConfig({
+        OPENAI_API_KEY: 'k',
+        TTS_PROVIDER: 'local',
+        PICTURE_PROVIDER: 'openai',
+        OPENAI_PICTURE_MODEL: 'gpt-image-2',
+      }),
+    ).toEqual({ ok: true, value: { provider: 'openai', apiKey: 'k', model: 'gpt-image-2' } });
+  });
+
+  it('refuses an unknown service or a missing key', () => {
+    expect(parsePictureConfig({ PICTURE_PROVIDER: 'robot' }).ok).toBe(false);
+    expect(parsePictureConfig({ PICTURE_PROVIDER: 'openai' })).toEqual({
+      ok: false,
+      error: 'OPENAI_API_KEY is required when PICTURE_PROVIDER is "openai".',
+    });
   });
 });
 

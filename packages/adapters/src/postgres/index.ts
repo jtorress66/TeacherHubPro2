@@ -73,6 +73,9 @@ import type {
   StudyHelperSettingsRepository,
   StudyHelperTurnRepository,
   ProjectRepository,
+  CourseRepository,
+  CourseAttemptRepository,
+  CourseAiLedger,
   GrowthGoalRepository,
   ReflectionRepository,
   MaterialReviewRepository,
@@ -185,6 +188,11 @@ import {
   PostgresStudyHelperSettings,
   PostgresStudyHelperTurns,
 } from './repositories/postgres-study-helper.ts';
+import {
+  PostgresCourseAiLedger,
+  PostgresCourseAttemptRepository,
+  PostgresCourseRepository,
+} from './repositories/postgres-course-repositories.ts';
 import { PostgresProjectRepository } from './repositories/postgres-project-repository.ts';
 import {
   PostgresGrowthCoachUsage,
@@ -383,6 +391,9 @@ export interface PostgresRepositories {
   readonly studyHelperSettings: StudyHelperSettingsRepository;
   readonly studyHelperTurns: StudyHelperTurnRepository;
   readonly projects: ProjectRepository;
+  readonly courses: CourseRepository;
+  readonly courseAttempts: CourseAttemptRepository;
+  readonly courseAi: CourseAiLedger;
   readonly growthGoals: GrowthGoalRepository;
   readonly reflections: ReflectionRepository;
   readonly materialReviews: MaterialReviewRepository;
@@ -509,6 +520,9 @@ export function createPostgresRepositories(db: Kysely<Database>): PostgresReposi
     studyHelperSettings: new PostgresStudyHelperSettings(db),
     studyHelperTurns: new PostgresStudyHelperTurns(db),
     projects: new PostgresProjectRepository(db),
+    courses: new PostgresCourseRepository(db),
+    courseAttempts: new PostgresCourseAttemptRepository(db),
+    courseAi: new PostgresCourseAiLedger(db),
     growthGoals: new PostgresGrowthGoalRepository(db),
     reflections: new PostgresReflectionRepository(db),
     materialReviews: new PostgresMaterialReviewRepository(db),

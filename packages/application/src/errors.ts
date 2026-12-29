@@ -90,6 +90,7 @@ export type ApplicationErrorCode =
   | 'sample_ai_used_up'
   | 'sample_schools_full'
   | 'sources_limit'
+  | 'pictures_limit'
   | 'consent_needed'
   | 'no_ai_permission'
   | 'plan_ended'

@@ -17,6 +17,11 @@ import { gradingJobKind } from '../assignments/grading.ts';
 import { pdfImportJobKind } from '../assignments/pdf-import.ts';
 import { generationJobKind } from '../assistant/assistant.ts';
 import { fail, type UseCaseError } from '../errors.ts';
+import {
+  courseLessonJobKind,
+  courseOutlineJobKind,
+  coursePictureJobKind,
+} from '../courses/course-ai.ts';
 import { gameDraftJobKind } from '../games/game-drafts.ts';
 import { learningPathJobKind } from '../learning/learning-paths.ts';
 import { draftJobKind } from '../lesson-plans/drafts.ts';
@@ -37,6 +42,9 @@ export const aiDraftJobKinds: readonly string[] = [
   rubricDraftJobKind,
   gameDraftJobKind,
   learningPathJobKind,
+  courseOutlineJobKind,
+  courseLessonJobKind,
+  coursePictureJobKind,
   prepStepJobKind,
   gradingJobKind,
   pdfImportJobKind,
