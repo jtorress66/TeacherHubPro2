@@ -24,7 +24,10 @@ export const blogIt: BlogMessages = {
     metaDescription:
       'Idee pratiche su programmazione delle lezioni, valutazione, famiglie, IA in classe e standard di Porto Rico, dal team di TeacherHubPro.',
     title: 'Blog',
-    intro: 'Idee pratiche per insegnanti, scuole e famiglie che fanno istruzione parentale.',
+    headerKicker: 'Blog di TeacherHubPro',
+    headerTitle: 'Idee. Spunti.',
+    headerAccent: 'Ispirazione.',
+    intro: 'Risorse pratiche per insegnanti e famiglie che fanno istruzione parentale.',
     all: 'Tutti gli articoli',
     empty: 'Ancora nessun articolo qui.',
     by: 'Di {author}',

@@ -21,7 +21,10 @@ export const blogZh: BlogMessages = {
     metaDescription:
       'TeacherHubPro 团队分享备课、评分、家校沟通、课堂中的 AI 以及波多黎各课程标准等方面的实用想法。',
     title: '博客',
-    intro: '为教师、学校和在家教育的家庭提供的实用想法。',
+    headerKicker: 'TeacherHubPro 博客',
+    headerTitle: '想法。见解。',
+    headerAccent: '灵感。',
+    intro: '为教育工作者和在家教育的家庭提供的实用资源。',
     all: '全部文章',
     empty: '这里还没有文章。',
     by: '作者：{author}',

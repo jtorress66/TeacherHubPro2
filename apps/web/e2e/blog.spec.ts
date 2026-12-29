@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { createTranslator, localeInfo, type Locale } from '@thp/i18n';
+import { createTranslator, localeInfo, locales, type Locale } from '@thp/i18n';
 import { makeSuperAdmin } from './database.ts';
 import { signUp, structuredData, uniqueEmail } from './helpers.ts';
 
@@ -251,6 +251,9 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
 
     // The photo's credit shows under it for readers, with its link, in the reader's language
     // whatever language it was typed in.
+    // A fresh editor, so the "saved" notice below is this save's and not the first one's.
+    await page.reload();
+    await expect(write.getByRole('status')).toHaveCount(0);
     await write.getByLabel(t('blog.admin.coverAlt')).fill('A classroom with desks');
     await write
       .getByLabel(t('blog.admin.imageCredit'))
@@ -281,5 +284,31 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await signUp(page, locale, uniqueEmail('teacher'));
     const response = await page.goto(`/${locale}/app/super-admin/blog`);
     expect(response?.status()).toBe(404);
+  });
+}
+
+for (const locale of locales) {
+  const t = createTranslator(locale);
+
+  test(`the blog opens with its photo and its words as real text (${locale})`, async ({ page }) => {
+    await page.goto(`/${locale}/blog`);
+    const heading = page.getByRole('heading', { level: 1 });
+    await expect(heading).toHaveText(
+      `${t('blog.headerKicker')} ${t('blog.headerTitle')} ${t('blog.headerAccent')}`,
+    );
+    await expect(page.getByText(t('blog.intro'), { exact: true })).toBeVisible();
+    const photo = page.locator('img[src="/brand/blog-header.webp"]');
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+      .toBe(1672);
+    // On every screen size the header and its words fit inside the page.
+    for (const width of [360, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const part of [page.locator('.blog-header'), heading]) {
+        const box = await part.boundingBox();
+        expect(box === null ? width + 1 : box.x + box.width).toBeLessThanOrEqual(width);
+      }
+    }
+    expect(await axe(page)).toEqual([]);
   });
 }

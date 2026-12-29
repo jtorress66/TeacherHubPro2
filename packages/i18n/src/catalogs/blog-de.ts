@@ -26,7 +26,10 @@ export const blogDe: BlogMessages = {
     metaDescription:
       'Praktische Ideen zu Unterrichtsplanung, Bewertung, Familien, KI im Unterricht und den Standards von Puerto Rico, vom TeacherHubPro-Team.',
     title: 'Blog',
-    intro: 'Praktische Ideen für Lehrkräfte, Schulen und Familien, die zu Hause unterrichten.',
+    headerKicker: 'TeacherHubPro-Blog',
+    headerTitle: 'Ideen. Einblicke.',
+    headerAccent: 'Inspiration.',
+    intro: 'Praktische Materialien für Lehrkräfte und Familien, die zu Hause unterrichten.',
     all: 'Alle Beiträge',
     empty: 'Hier gibt es noch keine Beiträge.',
     by: 'Von {author}',

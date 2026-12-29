@@ -24,7 +24,10 @@ export const blogEn = {
     metaDescription:
       'Practical ideas on lesson planning, grading, families, AI in the classroom and Puerto Rico standards, from the TeacherHubPro team.',
     title: 'Blog',
-    intro: 'Practical ideas for teachers, schools and homeschool families.',
+    headerKicker: 'TeacherHubPro Blog',
+    headerTitle: 'Ideas. Insights.',
+    headerAccent: 'Inspiration.',
+    intro: 'Practical resources for educators and homeschool families.',
     all: 'All posts',
     empty: 'No posts here yet.',
     by: 'By {author}',
