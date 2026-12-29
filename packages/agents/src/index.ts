@@ -173,3 +173,21 @@ export {
 } from './outreach-writer/outreach-writer.ts';
 export * from './outreach-writer/outreach-scorecard.ts';
 export { SourceAgent, sourceSystemPrompt } from './source-finder/source-finder.ts';
+export {
+  courseOutlineSystemPrompt,
+  CourseOutlineWriter,
+  reviewOutline,
+} from './course-writer/course-outline-writer.ts';
+export {
+  courseLessonSystemPrompt,
+  CourseLessonWriter,
+  reviewCourseLesson,
+} from './course-writer/course-lesson-writer.ts';
+export {
+  courseLessonMetrics,
+  outlineMetrics,
+  scoreCourseLesson,
+  scoreOutline,
+  type CourseLessonMetric,
+  type OutlineMetric,
+} from './course-writer/course-scorecard.ts';

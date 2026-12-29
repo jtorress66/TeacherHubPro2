@@ -124,6 +124,12 @@ describe('a class’s curriculum map', () => {
     expect(rowOf(map, joining).plannedWeeks).toEqual([day('2026-11-02')]);
   });
 
+  it('plans a standard with the courses shared with the class, never as taught', () => {
+    const map = classMap(input({ courses: [{ standards: [compare] }, { standards: [compare] }] }));
+    expect(rowOf(map, compare)).toMatchObject({ courses: 2, planned: true, taughtOn: null });
+    expect(rowOf(map, joining)).toMatchObject({ courses: 0 });
+  });
+
   it('plans a standard with the class’s presentations too, never as taught', () => {
     const presentations = [
       { standards: [equivalence, 'CCSS.Math.Content.4.NF.B.3a'] },

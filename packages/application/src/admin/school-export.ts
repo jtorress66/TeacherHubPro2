@@ -1,4 +1,6 @@
 import {
+  findLesson,
+  lessonWords,
   byCurriculumOrder,
   canExportSchoolData,
   ok,
@@ -27,6 +29,7 @@ import {
   type Role,
   type Student,
   type User,
+  type Course,
 } from '@thp/domain';
 import type {
   AssignmentRepository,
@@ -51,6 +54,8 @@ import type {
   FamilyCardRepository,
   StudyHelperTurnRepository,
   ProjectRepository,
+  CourseRepository,
+  CourseAttemptRepository,
   FileStore,
   GradeCategoryRepository,
   GradeRepository,
@@ -140,6 +145,28 @@ export interface SchoolExport {
     title: string;
     body: string;
     emailed: boolean;
+  }[];
+  /** Every lesson of the teachers' courses, in order, with its text. */
+  readonly courses: readonly {
+    teacher: string;
+    course: string;
+    subject: AssistantSubject;
+    grade: string;
+    unit: string;
+    lesson: string;
+    standards: readonly string[];
+    ready: boolean;
+    text: string;
+  }[];
+  /** What students finished in courses, oldest first per student. */
+  readonly courseProgress: readonly {
+    className: string;
+    student: string;
+    course: string;
+    lesson: string;
+    score: number;
+    total: number;
+    finishedAt: Date;
   }[];
   /** TeacherHubPro 2.0: every real-world project, draft or assigned, newest first per class. */
   readonly projects: readonly {
@@ -312,6 +339,8 @@ export interface ExportSchoolDataDeps {
   readonly familyCards: FamilyCardRepository;
   readonly studyHelperTurns: StudyHelperTurnRepository;
   readonly projects: ProjectRepository;
+  readonly courses: CourseRepository;
+  readonly courseAttempts: CourseAttemptRepository;
   readonly files: FileStore;
   readonly auditLog: AuditLog;
   readonly ids: IdGenerator;
@@ -375,6 +404,8 @@ export class ExportSchoolData {
       familyCards: [],
       studyHelper: [],
       projects: [],
+      courses: [],
+      courseProgress: [],
       contacts: [],
       standards: (own?.standards ?? []).map((standard) => ({
         list: own?.name ?? '',
@@ -391,6 +422,7 @@ export class ExportSchoolData {
         })),
     };
     const teacherName = new Map(users.map((user) => [user.id, user.name]));
+    const courses = await this.addCourses(tables, users);
     await this.addNews(tables, actor, teacherName);
     await this.addDocuments(tables, actor, teacherName);
     for (const application of [
@@ -429,6 +461,7 @@ export class ExportSchoolData {
         archived: cls.archivedAt !== null,
       });
       await this.addClass(tables, cls);
+      await this.addCourseProgress(tables, cls, courses);
     }
     await this.deps.auditLog.record({
       id: this.deps.ids.next() as AuditEventId,
@@ -581,6 +614,59 @@ export class ExportSchoolData {
             safeName(`${title} (${short(form.id)}) ${form.fileName}`),
           ],
           bytes: file.value.bytes,
+        });
+      }
+    }
+  }
+
+  /** The teachers' courses, a row for each lesson; returned to name what students finished. */
+  private async addCourses(tables: Tables, users: readonly User[]): Promise<readonly Course[]> {
+    const courses: Course[] = [];
+    for (const user of users) {
+      for (const { id } of await this.deps.courses.listByTeacher(user.schoolId, user.id)) {
+        const course = await this.deps.courses.findById(user.schoolId, id);
+        if (course === null) continue;
+        courses.push(course);
+        for (const unit of course.units) {
+          for (const lesson of unit.lessons) {
+            tables.courses.push({
+              teacher: user.name,
+              course: course.title,
+              subject: course.subject,
+              grade: course.grade,
+              unit: unit.title,
+              lesson: lesson.title,
+              standards: lesson.standards,
+              ready: lesson.ready,
+              text: lessonWords(lesson),
+            });
+          }
+        }
+      }
+    }
+    return courses;
+  }
+
+  private async addCourseProgress(
+    tables: Tables,
+    cls: Class,
+    courses: readonly Course[],
+  ): Promise<void> {
+    if (courses.length === 0) return;
+    for (const student of await this.deps.students.listByClass(cls.schoolId, cls.id)) {
+      const attempts = await this.deps.courseAttempts.listByStudent(cls.schoolId, student.id);
+      for (const attempt of attempts) {
+        const course = courses.find(({ id }) => id === attempt.courseId);
+        const lesson = course === undefined ? null : findLesson(course, attempt.lessonId);
+        if (course === undefined || lesson === null) continue;
+        tables.courseProgress.push({
+          className: cls.name,
+          student: `${student.firstName} ${student.lastName}`,
+          course: course.title,
+          lesson: lesson.title,
+          score: attempt.score,
+          total: attempt.total,
+          finishedAt: attempt.at,
         });
       }
     }

@@ -1860,6 +1860,7 @@ export const ptAppB = {
       'Confirme seu e-mail para usar as ferramentas de IA. Use Reenviar no aviso no topo da página se precisar de um novo link.',
     resend_limit: 'Você pode reenviar o e-mail até 5 vezes por dia. Tente novamente amanhã.',
     sources_limit: 'Você já usou as buscas de fontes deste mês. Elas voltam no dia 1.',
+    pictures_limit: 'Você já usou as ilustrações com IA deste mês. Elas voltam no dia 1º.',
     consent_needed: 'A família deste aluno ainda não deu o consentimento.',
     no_ai_permission:
       'As famílias destes alunos não deram permissão para usar IA. Você ainda pode fazer isso à mão.',

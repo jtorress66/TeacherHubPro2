@@ -11,6 +11,8 @@ import type {
   GameAdaptationMetric,
   FamilyCardMetric,
   ProjectMetric,
+  CourseLessonMetric,
+  OutlineMetric,
   CoachMetric,
   ReviewMetric,
   StudyHelperMetric,
@@ -37,6 +39,12 @@ import { adaptationCases, runAdaptationEvals } from './adaptation-evals.ts';
 import { gameAdaptationCases, runGameAdaptationEvals } from './game-adaptation-evals.ts';
 import { familyCardCases, familyCardKey, runFamilyCardEvals } from './family-card-evals.ts';
 import { runStudyHelperEvals, studyHelperCases, studyHelperKey } from './study-helper-evals.ts';
+import {
+  courseLessonCases,
+  outlineCases,
+  runCourseLessonEvals,
+  runOutlineEvals,
+} from './course-evals.ts';
 import { projectCases, projectKey, runProjectEvals } from './project-evals.ts';
 import {
   coachCases,
@@ -80,6 +88,8 @@ const thresholds = JSON.parse(
   'family-card-writer': Record<FamilyCardMetric, number>;
   'study-helper': Record<StudyHelperMetric, number>;
   'project-writer': Record<ProjectMetric, number>;
+  'course-outline': Record<OutlineMetric, number>;
+  'course-lesson': Record<CourseLessonMetric, number>;
   'reflection-coach': Record<CoachMetric, number>;
   'material-reviewer': Record<ReviewMetric, number>;
   'path-writer': Record<PathMetric, number>;
@@ -253,6 +263,22 @@ describe('replay evals (saved replies, no API calls)', () => {
     );
     expect(report.failing, formatReport(report)).toEqual([]);
     expect(report.average).toEqual({ structure: 1, language: 1, focus: 1, plainWords: 1 });
+  });
+
+  it('the course writers have a saved reply for every case and meet their thresholds', async () => {
+    expect(Object.keys(loadReplays('course-outlines')).sort()).toEqual(
+      outlineCases.map(({ input }) => input.title).sort(),
+    );
+    const outlines = await runOutlineEvals(replay('course-outlines'), thresholds['course-outline']);
+    expect(outlines.failing, JSON.stringify(outlines)).toEqual([]);
+    expect(Object.keys(loadReplays('course-lessons')).sort()).toEqual(
+      courseLessonCases.map(({ request }) => request.title).sort(),
+    );
+    const lessons = await runCourseLessonEvals(
+      replay('course-lessons'),
+      thresholds['course-lesson'],
+    );
+    expect(lessons.failing, JSON.stringify(lessons)).toEqual([]);
   });
 
   it('the project writer has a saved reply for every case and meets its thresholds', async () => {

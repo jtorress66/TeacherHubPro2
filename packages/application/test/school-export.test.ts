@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { QuestionId, StudyHelperTurnId } from '@thp/domain';
-import { aFamilyCard, aHelperTurn, aProject } from '@thp/testing';
+import { aCourse, aCourseAttempt, aFamilyCard, aHelperTurn, aProject } from '@thp/testing';
 import {
   SetStudentSupports,
   AddSchoolEvent,
@@ -299,6 +299,43 @@ describe('ExportSchoolData', () => {
         status: 'draft',
         scenario: 'After the storm, the corner store needs new shelves. Plan them with fractions.',
         createdAt: new Date('2026-12-18T15:00:00Z'),
+      },
+    ]);
+  });
+
+  it('includes the teachers’ courses with their text, and what students finished', async () => {
+    const world = makeWorld();
+    const room = await gradedClass(world);
+    const { schoolId } = room.actor;
+    await world.courses.save(
+      aCourse({ schoolId, teacherId: room.actor.id, classIds: [room.cls.id] }),
+    );
+    await world.courseAttempts.save(aCourseAttempt({ schoolId, studentId: room.ana.id }));
+
+    const data = valueOf(await new ExportSchoolData(world).execute({ actor: room.actor }));
+
+    expect(data.courses).toEqual([
+      {
+        teacher: room.actor.name,
+        course: 'Fractions for grade 3',
+        subject: 'math',
+        grade: '3',
+        unit: 'Unit 1',
+        lesson: 'What a fraction is',
+        standards: ['3.NF.A.1'],
+        ready: true,
+        text: 'A **fraction** names equal parts of a whole.',
+      },
+    ]);
+    expect(data.courseProgress).toEqual([
+      {
+        className: 'Ciencias 5',
+        student: 'Ana Zayas',
+        course: 'Fractions for grade 3',
+        lesson: 'What a fraction is',
+        score: 2,
+        total: 2,
+        finishedAt: new Date('2027-01-07T12:00:00Z'),
       },
     ]);
   });

@@ -53,11 +53,16 @@ export function BoldField(props: {
   readonly text: string;
   readonly multiline?: boolean;
   readonly boldLabel?: string;
+  /** Hears the text as it changes. */
+  readonly onText?: (text: string) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [text, setText] = useState(props.text);
   const save = () => {
-    if (box.current !== null) setText(markBold(partsOf(box.current)).trim());
+    if (box.current === null) return;
+    const now = markBold(partsOf(box.current)).trim();
+    setText(now);
+    props.onText?.(now);
   };
   const bold = () => {
     if (box.current === null) return;

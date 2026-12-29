@@ -4,6 +4,7 @@ import {
   type AssignmentId,
   type AssistantSubject,
   type AuditEvent,
+  type CourseId,
   type FamilyCardId,
   type GameId,
   type LearningPathId,
@@ -16,6 +17,7 @@ import {
 } from '@thp/domain';
 import type {
   AssignmentRepository,
+  CourseRepository,
   FamilyCardRepository,
   GameRepository,
   LearningPathRepository,
@@ -42,6 +44,7 @@ export interface ApprovalItemDeps {
   readonly learningPaths: Pick<LearningPathRepository, 'findByIds'>;
   readonly familyCards: Pick<FamilyCardRepository, 'findByIds'>;
   readonly supportPlans: Pick<SupportPlanRepository, 'findByIds'>;
+  readonly courses: Pick<CourseRepository, 'findTitles'>;
 }
 
 type Items = ReadonlyMap<string, ApprovalItem>;
@@ -109,6 +112,11 @@ const resolvers: Readonly<Record<ApprovalAction, ItemResolver>> = {
   ai_standards_approved: async (deps, schoolId, events) => {
     const assignments = await deps.assignments.findByIds(schoolId, targetIds<AssignmentId>(events));
     return new Map(assignments.map((a) => [a.id, title(a.title)]));
+  },
+  // A lesson is named by its course.
+  ai_course_lesson_approved: async (deps, schoolId, events) => {
+    const courses = await deps.courses.findTitles(schoolId, targetIds<CourseId>(events));
+    return new Map(courses.map((course) => [course.id, title(course.title)]));
   },
   // An adapted version is named by its assignment: never by the students who get it.
   // An adapted game version is named by its game: never by the students who get it.

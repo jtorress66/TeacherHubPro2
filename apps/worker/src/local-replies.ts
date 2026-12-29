@@ -14,6 +14,8 @@ import {
   familyCardSystemPrompt,
   studyHelperSystemPrompt,
   projectSystemPrompt,
+  courseLessonSystemPrompt,
+  courseOutlineSystemPrompt,
   coachSystemPrompt,
   reviewSystemPrompt,
   briefSystemPrompt,
@@ -850,6 +852,52 @@ function familyCardReply(request: LlmRequest): string {
  * A real-world project (a stand-in for local runs): one step a day for the days asked, two parts
  * to hand in and a two-row rubric. Its words pass for a teacher in any language.
  */
+/** The outline asked for, each lesson with the first code of the list it was given. */
+function courseOutlineReply(request: LlmRequest): string {
+  const prompt = promptOf(request);
+  const size = /exactly (\d+) units of exactly (\d+) lessons/.exec(prompt);
+  const code = /codes for this subject and grade:\n(\S+):/.exec(prompt)?.[1];
+  const units = Array.from({ length: Number(size?.[1] ?? 1) }, (_, u) => ({
+    title: `Local unit ${nth(u)}`,
+    lessons: Array.from({ length: Number(size?.[2] ?? 1) }, (_l, l) => ({
+      title: `Local lesson ${nth(u)} ${nth(l)}`,
+      goal: 'Say what the parts of a fraction mean',
+      minutes: 30,
+      standards: code === undefined ? [] : [code],
+    })),
+  }));
+  return JSON.stringify({ description: 'A local course.', units });
+}
+
+/** A short lesson with one diagram, one scene to illustrate and three questions. */
+function courseLessonReply(): string {
+  return JSON.stringify({
+    parts: [
+      { text: 'A **fraction** names equal parts of a whole.' },
+      {
+        diagram: { kind: 'fraction', shape: 'circle', fractions: [{ shaded: 3, parts: 4 }] },
+        alt: 'A circle in 4 equal parts, 3 of them shaded',
+        caption: 'Three fourths',
+      },
+      { text: 'The bottom number counts all the parts. The top number counts the shaded ones.' },
+      {
+        illustration: 'Two friends sharing a round pizza cut in equal slices',
+        alt: 'Two friends share a pizza',
+        caption: null,
+      },
+    ],
+    questions: [
+      { prompt: 'How much of the circle is shaded?', options: ['3/4', '1/4'], correct: '3/4' },
+      {
+        prompt: 'What does the bottom number count?',
+        options: ['All parts', 'The shaded parts'],
+        correct: 'All parts',
+      },
+      { prompt: 'Are the parts equal?', options: ['Yes', 'No'], correct: 'Yes' },
+    ],
+  });
+}
+
 function projectReply(request: LlmRequest): string {
   const label = 'The project: ';
   const line =
@@ -964,6 +1012,8 @@ const repliesBySystem: ReadonlyMap<string, (request: LlmRequest) => string> = ne
   [familyCardSystemPrompt, familyCardReply],
   [studyHelperSystemPrompt, studyHelperReply],
   [projectSystemPrompt, projectReply],
+  [courseOutlineSystemPrompt, courseOutlineReply],
+  [courseLessonSystemPrompt, courseLessonReply],
   [coachSystemPrompt, coachReply],
   [reviewSystemPrompt, reviewReply],
   [pathWriterSystemPrompt, pathReply],

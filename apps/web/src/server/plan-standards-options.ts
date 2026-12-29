@@ -14,6 +14,7 @@ import {
   standardSubjects,
   stateListIds,
   stateLists,
+  type Course,
   type DraftRequest,
   type GradeLevel,
   type AssistantSubject,
@@ -226,6 +227,27 @@ export function standardsOptionsFor(input: {
     grade: focus.grade,
     described: describeCodes(codesIn(input.body), input.book),
   };
+}
+
+/** The lists for a course lesson's standards, opened on the course's own list and grade. */
+export function courseStandardsOptions(input: {
+  readonly course: Pick<Course, 'subject' | 'grade' | 'standardsList' | 'standardsCourse'>;
+  readonly standards: readonly string[];
+  readonly book: StandardsBook;
+}): StandardsOptions {
+  const { subject, grade, standardsList, standardsCourse } = input.course;
+  return standardsOptionsFor({
+    classes: [],
+    schoolList: standardsList,
+    book: input.book,
+    body: { kind: 'weekly', grade, weeks: [{ weekStart: '', standards: input.standards }] },
+    asked: {
+      standardsList,
+      subject,
+      grade,
+      ...(standardsCourse === null ? {} : { standardsCourse }),
+    },
+  });
 }
 
 /** The lists for a presentation's standards, opened on its codes or on its subject and grade. */

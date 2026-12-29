@@ -58,3 +58,7 @@ export type ChatSessionId = Id<'ChatSession'>;
 export type ChatTurnId = Id<'ChatTurn'>;
 export type LtiPlatformId = Id<'LtiPlatform'>;
 export type ReferralId = Id<'Referral'>;
+export type CourseId = Id<'Course'>;
+export type CourseUnitId = Id<'CourseUnit'>;
+export type CourseLessonId = Id<'CourseLesson'>;
+export type CourseAttemptId = Id<'CourseAttempt'>;

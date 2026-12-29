@@ -50,7 +50,7 @@ export interface LessonView {
 }
 
 /** The slide without its right answer, for students before results are shown. */
-function withoutAnswer(slide: Slide): Slide {
+export function slideForPlayer(slide: Slide): Slide {
   const activity = slide.activity;
   if (activity?.kind !== 'quick_check') return slide;
   return {
@@ -100,7 +100,7 @@ export class GetLessonView {
       pin: isHost ? session.pin : null,
       current: session.current,
       slideCount: session.slides.length,
-      slide: isHost || session.showResults ? slide : withoutAnswer(slide),
+      slide: isHost || session.showResults ? slide : slideForPlayer(slide),
       locked: session.locked,
       showResults: session.showResults,
       showNames: session.showNames,

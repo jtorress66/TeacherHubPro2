@@ -1894,6 +1894,7 @@ export const deAppB = {
       'Sie können die E-Mail bis zu 5-mal am Tag erneut senden. Bitte versuchen Sie es morgen wieder.',
     sources_limit:
       'Sie haben die Quellensuchen dieses Monats genutzt. Sie stehen ab dem 1. wieder zur Verfügung.',
+    pictures_limit: 'Sie haben die KI-Illustrationen dieses Monats verbraucht. Am 1. gibt es neue.',
     consent_needed: 'Die Familie hat noch nicht zugestimmt.',
     no_ai_permission:
       'Die Familien dieser Kinder haben der KI-Nutzung nicht zugestimmt. Sie können es von Hand erledigen.',

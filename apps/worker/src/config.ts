@@ -88,6 +88,37 @@ export function parseTtsConfig(
   return ok({ provider, apiKey, voice });
 }
 
+export type PictureConfig =
+  | { readonly provider: 'local' }
+  | { readonly provider: 'openai'; readonly apiKey: string; readonly model?: string };
+
+/**
+ * Which service draws the illustrations of course lessons. `PICTURE_PROVIDER=local` is a free
+ * stand-in; without the setting, pictures follow read-aloud: OpenAI where it reads aloud.
+ */
+export function parsePictureConfig(
+  env: Readonly<Record<string, string | undefined>>,
+): Result<PictureConfig, string> {
+  const chosen = env.PICTURE_PROVIDER?.trim().toLowerCase() ?? '';
+  if (chosen === 'local') return ok({ provider: 'local' });
+  if (chosen !== '' && chosen !== 'openai') {
+    return err('PICTURE_PROVIDER must be "openai" or "local".');
+  }
+  const tts = parseTtsConfig(chosen === 'openai' ? { ...env, TTS_PROVIDER: 'openai' } : env);
+  if (!tts.ok) {
+    return err(
+      chosen === '' ? tts.error : 'OPENAI_API_KEY is required when PICTURE_PROVIDER is "openai".',
+    );
+  }
+  if (tts.value.provider === 'local') return ok({ provider: 'local' });
+  const model = env.OPENAI_PICTURE_MODEL?.trim() ?? '';
+  return ok({
+    provider: 'openai',
+    apiKey: tts.value.apiKey,
+    ...(model === '' ? {} : { model }),
+  });
+}
+
 export type MailConfig = (
   | { readonly provider: 'local' }
   | {

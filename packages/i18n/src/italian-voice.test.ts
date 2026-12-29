@@ -18,6 +18,7 @@ const forStudents: readonly RegExp[] = [
   /^(?:student|play|gamePlay|lessons)\./u,
   /^skills\.(?:helper|speak|tools|breakTime|practiceOnly|projectYourSteps|projectHowGraded)/u,
   /^learning\.(?:your|check|score)/u,
+  /^courses\.student\./u,
   /^lti\.(?:student|askTeacher)/u,
   /^(?:consent\.studentBlocked|errors\.already_submitted|errors\.name_taken|sample\.game5)$/u,
 ];

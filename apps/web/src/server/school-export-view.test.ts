@@ -132,6 +132,30 @@ const data: SchoolExport = {
       canPickUp: null,
     },
   ],
+  courses: [
+    {
+      teacher: 'Ana López',
+      course: 'Fractions',
+      subject: 'math',
+      grade: '3',
+      unit: 'Unit 1',
+      lesson: 'Halves',
+      standards: ['3.NF.A.1', '3.NF.A.2'],
+      ready: true,
+      text: 'Two equal parts.',
+    },
+  ],
+  courseProgress: [
+    {
+      className: 'Ciencias 5',
+      student: 'Ben Acosta',
+      course: 'Fractions',
+      lesson: 'Halves',
+      score: 2,
+      total: 3,
+      finishedAt: new Date('2026-09-02T14:05:00Z'),
+    },
+  ],
   projects: [
     {
       className: 'Ciencias 5',
@@ -304,6 +328,8 @@ describe('schoolExportFiles', () => {
       'contacts.csv',
       'applications.csv',
       'projects.csv',
+      'courses.csv',
+      'course-progress.csv',
       'study-helper.csv',
       'family-cards.csv',
       'documents/Field trip (doc-1)/slip.pdf',
@@ -344,6 +370,16 @@ describe('schoolExportFiles', () => {
     expect(lines(file('projects.csv'))).toEqual([
       'Class,Title,Standards,Status,Problem,Drafted',
       'Ciencias 5,Shelves for the store,3.NF.A.1; 3.NF.A.2,Assigned,The store needs shelves.,2026-09-02 10:05',
+      '',
+    ]);
+    expect(lines(file('courses.csv'))).toEqual([
+      'Teacher,Course,Subject,Grade,Unit,Lesson,Standards,Ready,Text',
+      'Ana López,Fractions,Mathematics,3,Unit 1,Halves,3.NF.A.1; 3.NF.A.2,Yes,Two equal parts.',
+      '',
+    ]);
+    expect(lines(file('course-progress.csv'))).toEqual([
+      'Class,Student,Course,Lesson,Right,Questions,Finished on',
+      'Ciencias 5,Ben Acosta,Fractions,Halves,2,3,2026-09-02 10:05',
       '',
     ]);
     expect(lines(file('study-helper.csv'))).toEqual([

@@ -68,6 +68,17 @@ import { familyCardRepositoryContract } from '../contracts/family-cards.contract
 import { studyHelperContract } from '../contracts/study-helper.contract.ts';
 import { projectRepositoryContract } from '../contracts/projects.contract.ts';
 import { InMemoryProjectRepository } from './projects.ts';
+import {
+  courseAiLedgerContract,
+  courseRepositoryContract,
+  pictureMakerContract,
+} from '../contracts/courses.contract.ts';
+import {
+  FakePictureMaker,
+  InMemoryCourseAiLedger,
+  InMemoryCourseAttemptRepository,
+  InMemoryCourseRepository,
+} from './courses.ts';
 import { growthRepositoryContract } from '../contracts/growth.contract.ts';
 import { recordViewLogContract } from '../contracts/privacy.contract.ts';
 import { InMemoryRecordViewLog } from './privacy.ts';
@@ -411,6 +422,15 @@ marketingContract('InMemory', () => {
 });
 
 projectRepositoryContract('InMemory', () => new InMemoryProjectRepository());
+courseRepositoryContract('InMemory', () => ({
+  courses: new InMemoryCourseRepository(),
+  attempts: new InMemoryCourseAttemptRepository(),
+}));
+courseAiLedgerContract('InMemory', () => new InMemoryCourseAiLedger());
+pictureMakerContract('FakePictureMaker', {
+  working: () => new FakePictureMaker(),
+  failing: (code) => new FakePictureMaker(code),
+});
 growthRepositoryContract('InMemory', () => {
   const goals = new InMemoryGrowthGoalRepository();
   const reflections = new InMemoryReflectionRepository();

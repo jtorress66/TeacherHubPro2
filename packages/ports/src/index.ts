@@ -28,6 +28,8 @@ export type * from './ai/support-plan-writer.ts';
 export type * from './ai/family-card-writer.ts';
 export type * from './ai/study-helper-writer.ts';
 export type * from './ai/project-writer.ts';
+export type * from './ai/course-writers.ts';
+export type * from './repositories/courses.ts';
 export type * from './ai/reflection-coach.ts';
 export type * from './ai/material-reviewer.ts';
 export type * from './ai/path-writer.ts';

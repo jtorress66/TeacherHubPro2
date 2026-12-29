@@ -7,6 +7,7 @@ import '@fontsource/playfair-display/600.css';
 import '@fontsource/playfair-display/700.css';
 import './globals.css';
 import './theme.css';
+import './courses.css';
 
 interface LocaleParams {
   readonly params: Promise<{ locale: string }>;

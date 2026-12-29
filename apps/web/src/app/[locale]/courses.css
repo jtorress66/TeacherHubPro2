@@ -1,0 +1,712 @@
+/* Courses: the list, the outline, the lesson editor, the student's pages and the diagrams. */
+
+.chip-done {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.chip-help {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-list > li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.course-list h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.course-list p {
+  margin: 0;
+}
+
+.course-steps li.is-done {
+  color: var(--muted);
+}
+
+.course-steps .chip {
+  margin-inline-start: 0.6rem;
+}
+
+/* A label, a box and its button in one line; one below the other on a phone. */
+.title-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.title-form .field {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.course-unit > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.course-unit h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+
+.course-lessons {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-lesson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.course-lesson-about {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.course-lesson-about > a {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.course-lesson-about p {
+  margin: 0;
+}
+
+.course-state-ready {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.course-state-check,
+.course-state-writing {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.course-state-failed {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.course-change > summary {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  list-style: none;
+  cursor: pointer;
+}
+
+.course-change > summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-change > summary:hover {
+  background: var(--accent-soft);
+}
+
+/* Open, it takes its own line, so nothing beside it is squeezed. */
+.course-lesson > .course-change[open] {
+  flex-basis: 100%;
+}
+
+.course-unit > header:has(> .course-change[open]) {
+  flex-wrap: wrap;
+}
+
+.course-unit > header > .course-change[open] {
+  flex-basis: 100%;
+}
+
+.course-change details > summary {
+  color: var(--danger);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.course-checks {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.course-checks > * {
+  margin-block: 0.35rem;
+}
+
+/* The lesson editor */
+
+.field.narrow {
+  flex: 0 1 8rem;
+}
+
+.scroll-target {
+  scroll-margin-top: 6rem;
+}
+
+.scroll-target:empty {
+  display: none;
+}
+
+.course-part {
+  min-width: 0;
+  margin: 0;
+}
+
+.course-part > legend {
+  padding-inline: 0.4rem;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.part-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.course-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.course-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.course-option input[type='radio'] {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--accent);
+}
+
+.course-option input:not([type='radio']) {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.course-option input:not([type='radio']),
+.shape-row :is(input, select) {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+
+.course-items {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-items > li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.course-item-title {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.shape-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+
+/* Always in reach: a lesson is long. */
+.save-bar {
+  position: sticky;
+  bottom: 0.5rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.save-bar p {
+  margin: 0;
+}
+
+.course-around {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.course-preview {
+  max-width: none;
+}
+
+/* What students see */
+
+.student-course h3 {
+  font-size: 1.25rem;
+}
+
+.student-course p,
+.student-course progress {
+  margin: 0;
+}
+
+.student-page progress {
+  width: 100%;
+  accent-color: var(--green);
+}
+
+.student-lessons {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-lessons > li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.student-lessons a {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.lesson-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.is-done > .lesson-mark {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.course-goal {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.course-reading {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.course-sources {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.course-sources a {
+  overflow-wrap: anywhere;
+}
+
+.lesson-done {
+  border-color: var(--green);
+}
+
+.student-slides {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pictures */
+
+.course-picture {
+  margin: 0;
+  max-width: 44rem;
+}
+
+.course-picture img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 30rem;
+  border-radius: var(--radius-lg);
+}
+
+.course-picture figcaption {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+/* Diagrams: one color for what counts, the page's own ink for lines and words. */
+
+.diagram {
+  max-width: 44rem;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  color: var(--fg);
+}
+
+.diagram svg {
+  display: block;
+  max-width: 100%;
+}
+
+.dg-on {
+  fill: var(--accent);
+  stroke: var(--surface-2);
+  stroke-width: 2;
+}
+
+.dg-off {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.dg-shape {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.dg-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem 2rem;
+}
+
+.dg-item {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+}
+
+.dg-circle {
+  width: 8.5rem;
+}
+
+.dg-bar {
+  width: 15rem;
+}
+
+.dg-label {
+  font-weight: 700;
+  text-align: center;
+}
+
+.dg-fraction {
+  display: grid;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.dg-fraction > span:first-child {
+  padding-inline: 0.35rem;
+  border-bottom: 2px solid currentColor;
+}
+
+.dg-line {
+  width: 100%;
+}
+
+.dg-axis {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.dg-dot {
+  fill: var(--accent);
+}
+
+.dg-number,
+.dg-count {
+  fill: currentColor;
+  font-family: var(--font-body);
+  font-size: 29px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.dg-point {
+  font-size: 31px;
+  font-weight: 800;
+}
+
+.dg-count {
+  fill: var(--on-accent);
+  font-size: 19px;
+}
+
+.dg-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dg-chart {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.dg-chart-row {
+  display: grid;
+  grid-template-columns: minmax(4rem, 25%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dg-chart-label {
+  overflow-wrap: anywhere;
+}
+
+.dg-chart-track {
+  display: block;
+  border-inline-start: 2px solid var(--muted);
+}
+
+.dg-chart-bar {
+  display: block;
+  height: 1.35rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+}
+
+.dg-chart-value {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-timeline {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 0 0 1.4rem;
+  border-inline-start: 3px solid var(--accent);
+  list-style: none;
+}
+
+.dg-timeline > li {
+  position: relative;
+  display: grid;
+}
+
+.dg-timeline > li::before {
+  position: absolute;
+  top: 0.35rem;
+  left: -2.05rem;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--surface-2);
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+}
+
+.dg-cycle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+}
+
+.dg-ring {
+  width: 13rem;
+}
+
+.dg-arc {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 4;
+}
+
+.dg-tip {
+  fill: var(--muted);
+}
+
+.dg-steps {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.dg-steps > li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  counter-increment: step;
+}
+
+.dg-steps > li::before {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  content: counter(step);
+}
+
+.dg-process > li:not(:last-child)::after {
+  grid-column: 1;
+  justify-self: center;
+  color: var(--muted);
+  line-height: 1;
+  content: '↓';
+}
+
+@media (width < 30rem) {
+  .dg-row {
+    gap: 1rem;
+  }
+
+  .dg-circle {
+    width: 6.5rem;
+  }
+
+  .dg-item {
+    max-width: 8rem;
+  }
+
+  .dg-item:has(.dg-bar) {
+    max-width: 100%;
+  }
+
+  .dg-label {
+    font-size: 0.95rem;
+  }
+
+  /* The name above its bar, so a long word is never cut into pieces. */
+  .dg-chart-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+  }
+
+  .dg-chart-label {
+    grid-column: 1 / -1;
+  }
+}

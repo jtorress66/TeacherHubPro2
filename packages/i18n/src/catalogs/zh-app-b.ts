@@ -1768,6 +1768,7 @@ export const zhAppB = {
       '请确认您的邮箱后再使用 AI 工具。如需新链接，请使用页面顶部提示中的“重新发送”。',
     resend_limit: '每天最多可重新发送 5 次邮件。请明天再试。',
     sources_limit: '您已用完本月的来源查找次数。每月 1 日恢复。',
+    pictures_limit: '您已用完本月的 AI 插图，下月 1 日恢复。',
     consent_needed: '该学生的家庭尚未表示同意。',
     no_ai_permission: '这些学生的家庭没有同意使用 AI。您仍可以手动完成。',
     plan_ended: '此页面目前无法使用。请联系老师。',

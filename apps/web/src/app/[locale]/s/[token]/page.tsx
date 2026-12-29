@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createTranslator } from '@thp/i18n';
+import { StudentCourses } from '../../../../components/courses/student-courses.tsx';
 import { StudentHomeworkList } from '../../../../components/homework.tsx';
 import { ClassLiveBanner } from '../../../../components/live/class-live-banner.tsx';
 import { StudentPathFocus } from '../../../../components/learning/path-focus.tsx';
@@ -41,6 +42,7 @@ export default async function StudentPortalPage(props: Props) {
   const live = await app.findClassLive.execute({ token });
   const learning = await app.listStudentPaths.execute({ token });
   const paths = learning.ok ? learning.value : [];
+  const courses = await app.listStudentCourses.execute({ token });
   const helper = await app.openStudyHelper.execute({ token });
   const helperOpen = helper.ok && helper.value.open && helper.value.topics.length > 0;
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -58,6 +60,7 @@ export default async function StudentPortalPage(props: Props) {
         token={token}
         homework={homework}
       />
+      <StudentCourses locale={locale} token={token} courses={courses.ok ? courses.value : []} />
       <h2>{t('student.assignments')}</h2>
       {assignments.length === 0 ? (
         <p>{t('student.empty')}</p>

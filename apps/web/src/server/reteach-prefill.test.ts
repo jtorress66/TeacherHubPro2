@@ -8,6 +8,7 @@ const row = (overrides: Partial<StandardCoverage> = {}): StandardCoverage => ({
   standard: describeStandard(fractions),
   plannedWeeks: [],
   presentations: 0,
+  courses: 0,
   assignments: 2,
   games: 0,
   average: 62,

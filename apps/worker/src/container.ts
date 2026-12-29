@@ -19,6 +19,9 @@ import {
   createPostgresRepositories,
   LocalTextToSpeech,
   OpenAiTextToSpeech,
+  LocalPictureMaker,
+  OpenAiPictureMaker,
+  MetadataPictureCleaner,
   PostgresFileStore,
   UnpdfTextExtractor,
   DocxTextExtractor,
@@ -62,6 +65,8 @@ import {
   SupportPlanWriter,
   FamilyCardWriter,
   ProjectWriter,
+  CourseLessonWriter,
+  CourseOutlineWriter,
   ReflectionCoach,
   MaterialReviewer,
   StudyHelper,
@@ -96,6 +101,10 @@ import {
   SupportPlanHandler,
   FamilyCardHandler,
   ProjectHandler,
+  CourseLessonHandler,
+  CourseOutlineHandler,
+  CoursePictureHandler,
+  CourseSourcesHandler,
   ReflectionCoachHandler,
   MaterialReviewHandler,
   TranslateFamilyCardHandler,
@@ -165,6 +174,7 @@ import type {
   PageSpeedSource,
   SiteReader,
   TextToSpeech,
+  PictureMaker,
 } from '@thp/ports';
 import type {
   DatabaseConfig,
@@ -172,6 +182,7 @@ import type {
   LlmConfig,
   LtiConfig,
   MailConfig,
+  PictureConfig,
   SeoConfig,
   StripeConfig,
   TtsConfig,
@@ -244,6 +255,15 @@ function webSearchClient(config: LlmConfig): WebSearchClient {
 function textToSpeech(config: TtsConfig): TextToSpeech {
   if (config.provider === 'local') return new LocalTextToSpeech();
   return new OpenAiTextToSpeech({ apiKey: config.apiKey });
+}
+
+/** Illustrations for course lessons: OpenAI, or a free stand-in. */
+function pictureMaker(config: PictureConfig): PictureMaker {
+  if (config.provider === 'local') return new LocalPictureMaker();
+  return new OpenAiPictureMaker({
+    apiKey: config.apiKey,
+    ...(config.model === undefined ? {} : { model: config.model }),
+  });
 }
 
 /** Email wording, from the translations, branded for the site; the same templates the web app uses. */
@@ -394,6 +414,7 @@ export function createJobRunner(
   businessCapCents: number,
   seo: SeoConfig,
   health: HealthConfig = sampleHealth,
+  pictures: PictureConfig = { provider: 'local' },
 ) {
   const db = createDatabase(database.databaseUrl);
   const ids = new UuidIdGenerator();
@@ -474,6 +495,15 @@ export function createJobRunner(
   // Business health: what customers paid, the Claude and Bunny bills, read once a day or on request.
   const healthDeps = { health: repos.businessHealth, clock, ...healthSources(health) };
   const refreshHealth = new RefreshBusinessHealth(healthDeps);
+  // Lessons of courses, with their illustrations.
+  const courseDeps = {
+    ...repos,
+    ids,
+    clock,
+    files,
+    pictureMaker: pictureMaker(pictures),
+    pictureCleaner: new MetadataPictureCleaner(),
+  };
   const handlers = new JobHandlerRegistry([
     new HealthRefreshHandler(healthDeps),
     new SeoCollectHandler({ collect: collectSeo }),
@@ -575,6 +605,19 @@ export function createJobRunner(
       familyCardWriter: new FamilyCardWriter(model),
     }),
     new ProjectHandler({ ...repos, ids, clock, projectWriter: new ProjectWriter(model) }),
+    new CourseOutlineHandler({
+      ...repos,
+      ids,
+      clock,
+      courseOutlineWriter: new CourseOutlineWriter(model),
+    }),
+    new CourseLessonHandler({ ...courseDeps, courseLessonWriter: new CourseLessonWriter(model) }),
+    new CoursePictureHandler(courseDeps),
+    new CourseSourcesHandler({
+      ...repos,
+      clock,
+      sourceFinder: new SourceAgent(webSearchClient(llm)),
+    }),
     new ReflectionCoachHandler({ ...repos, clock, reflectionCoach: new ReflectionCoach(model) }),
     new MaterialReviewHandler({
       ...repos,

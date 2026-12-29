@@ -11,6 +11,8 @@ import type {
   GameAdaptationMetric,
   FamilyCardMetric,
   ProjectMetric,
+  CourseLessonMetric,
+  OutlineMetric,
   CoachMetric,
   ReviewMetric,
   StudyHelperMetric,
@@ -36,6 +38,7 @@ import { runAdaptationEvals } from './evals/adaptation-evals.ts';
 import { runGameAdaptationEvals } from './evals/game-adaptation-evals.ts';
 import { runFamilyCardEvals } from './evals/family-card-evals.ts';
 import { runStudyHelperEvals } from './evals/study-helper-evals.ts';
+import { runCourseLessonEvals, runOutlineEvals } from './evals/course-evals.ts';
 import { runProjectEvals } from './evals/project-evals.ts';
 import { runCoachEvals, runReviewEvals } from './evals/growth-evals.ts';
 import { studyHelperClaude } from './study-helper-model.ts';
@@ -81,6 +84,8 @@ const thresholds = JSON.parse(
   'family-card-writer': Record<FamilyCardMetric, number>;
   'study-helper': Record<StudyHelperMetric, number>;
   'project-writer': Record<ProjectMetric, number>;
+  'course-outline': Record<OutlineMetric, number>;
+  'course-lesson': Record<CourseLessonMetric, number>;
   'reflection-coach': Record<CoachMetric, number>;
   'material-reviewer': Record<ReviewMetric, number>;
   'path-writer': Record<PathMetric, number>;
@@ -125,6 +130,8 @@ const suites: readonly [string, () => Promise<EvalReport<string>>][] = [
   ['Game adapter evals', () => runGameAdaptationEvals(llm, thresholds['game-adapter'])],
   ['Family card writer evals', () => runFamilyCardEvals(llm, thresholds['family-card-writer'])],
   ['Study helper evals', () => runStudyHelperEvals(helperLlm, thresholds['study-helper'])],
+  ['Course outline evals', () => runOutlineEvals(llm, thresholds['course-outline'])],
+  ['Course lesson evals', () => runCourseLessonEvals(llm, thresholds['course-lesson'])],
   ['Project writer evals', () => runProjectEvals(llm, thresholds['project-writer'])],
   ['Reflection coach evals', () => runCoachEvals(llm, thresholds['reflection-coach'])],
   ['Material reviewer evals', () => runReviewEvals(llm, thresholds['material-reviewer'])],

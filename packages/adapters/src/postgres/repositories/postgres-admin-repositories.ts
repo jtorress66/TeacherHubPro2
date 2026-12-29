@@ -33,6 +33,7 @@ const ownWork = [
   'plan_folders',
   'ai_generations',
   'presentations',
+  'courses',
 ] as const;
 
 export class PostgresSchoolDirectory implements SchoolDirectory {
@@ -120,6 +121,12 @@ export class PostgresUserDirectory implements UserDirectory {
     try {
       return await this.db.transaction().execute(async (trx) => {
         await trx.deleteFrom('jobs').where('owner_id', '=', id).execute();
+        // The pictures of their courses, stored under their own name.
+        await trx
+          .deleteFrom('stored_files')
+          .where('key', 'like', 'course-pictures/%')
+          .where(sql<string>`split_part(key, '/', 3)`, '=', id)
+          .execute();
         for (const table of ownWork) {
           await trx.deleteFrom(table).where('teacher_id', '=', id).execute();
         }
@@ -150,7 +157,26 @@ export class PostgresUserDirectory implements UserDirectory {
           eb.selectFrom('presentations').select('id').where('teacher_id', '=', id),
         )
         .execute();
+      // Courses come along, with their pictures; the classes and students stay in the old school.
+      const mine = trx.selectFrom('courses').select('id').where('teacher_id', '=', id);
+      await trx.deleteFrom('course_classes').where('course_id', 'in', mine).execute();
+      await trx.deleteFrom('course_attempts').where('course_id', 'in', mine).execute();
+      await trx
+        .updateTable('course_lessons')
+        .set({ school_id: schoolId })
+        .where('course_id', 'in', mine)
+        .execute();
+      await trx
+        .updateTable('stored_files')
+        .set({
+          key: sql<string>`'course-pictures/' || ${schoolId} || '/' || split_part(key, '/', 3) || '/' || split_part(key, '/', 4)`,
+        })
+        .where('key', 'like', 'course-pictures/%')
+        .where(sql<string>`split_part(key, '/', 3)`, '=', id)
+        .execute();
       for (const table of [
+        'courses',
+        'course_ai_uses',
         'plan_templates',
         'plan_folders',
         'generation_sources',

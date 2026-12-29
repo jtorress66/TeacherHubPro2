@@ -35,6 +35,8 @@ export { formatUsage, UsageReportingLlmClient } from './ai/usage-reporting-llm-c
 export { ReportingWebSearchClient } from './ai/reporting-web-search.ts';
 export { TokenCostMeter } from './ai/token-cost-meter.ts';
 export { LocalTextToSpeech } from './ai/local-text-to-speech.ts';
+export { LocalPictureMaker } from './ai/local-picture-maker.ts';
+export { OpenAiPictureMaker } from './ai/openai-picture-maker.ts';
 export {
   OpenAiTextToSpeech,
   defaultSpeechModel,

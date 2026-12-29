@@ -97,7 +97,9 @@ export interface MapRow {
   readonly plannedWeeks: readonly LocalDate[];
   /** How many of the class's presentations teach it. */
   readonly presentations: number;
-  /** It is in a lesson plan or a presentation of the class. */
+  /** How many of the class's courses teach it. */
+  readonly courses: number;
+  /** It is in a lesson plan, a presentation or a course of the class. */
   readonly planned: boolean;
   /** The day the teacher marked it as taught; null until they do. */
   readonly taughtOn: LocalDate | null;
@@ -153,7 +155,7 @@ const isStarted = (row: MapRow) => row.planned || row.taughtOn !== null || row.a
 
 /**
  * A class's curriculum map: every standard of its grade, whether it is planned, taught, tested
- * and learned. Planned comes from the class's plans and presentations, and tested from confirmed
+ * and learned. Planned comes from the class's plans, presentations and courses, and tested from confirmed
  * results; only the teacher says a standard was taught. Lettered parts count with their standard. With the school's
  * schedule, it also says which are behind; and where the class is not on track, which standards of
  * the grade before could help.
@@ -169,6 +171,7 @@ export function classMap(input: ClassMapInput): ClassMap {
       describe: book.describe,
       plannedWeeks: input.plannedWeeks.map((week) => ({ ...week, codes: wholes(week.codes) })),
       presentations: input.presentations?.map((p) => ({ standards: wholes(p.standards) })) ?? [],
+      courses: input.courses?.map((c) => ({ standards: wholes(c.standards) })) ?? [],
       assignments: input.assignments.map((a) => ({ ...a, standards: wholes(a.standards) })),
     }).map((row) => [row.standard.code, row]),
   );
@@ -179,6 +182,7 @@ export function classMap(input: ClassMapInput): ClassMap {
     const found = coverage.get(code);
     const plannedWeeks = found?.plannedWeeks ?? [];
     const presentations = found?.presentations ?? 0;
+    const courses = found?.courses ?? 0;
     const average = found?.average ?? null;
     const learned = found?.status === 'on_track';
     const taughtOn = taught.get(code) ?? null;
@@ -187,7 +191,8 @@ export function classMap(input: ClassMapInput): ClassMap {
       standard: book.describe(code),
       plannedWeeks,
       presentations,
-      planned: plannedWeeks.length > 0 || presentations > 0,
+      courses,
+      planned: plannedWeeks.length > 0 || presentations > 0 || courses > 0,
       taughtOn,
       assignments: found?.assignments ?? 0,
       average,
@@ -212,6 +217,7 @@ export function classMap(input: ClassMapInput): ClassMap {
   const used = [
     ...input.plannedWeeks.flatMap((week) => week.codes),
     ...(input.presentations ?? []).flatMap((p) => p.standards),
+    ...(input.courses ?? []).flatMap((c) => c.standards),
     ...input.assignments.flatMap((a) => a.standards),
   ];
   return {

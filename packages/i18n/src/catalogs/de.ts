@@ -6,6 +6,7 @@ import { sampleSchoolDe } from './sample-school-de.ts';
 import { schoolNewsDe } from './school-news-de.ts';
 import { lunchMenuDe } from './lunch-menu-de.ts';
 import { homeworkDe } from './homework-de.ts';
+import { coursesDe } from './courses-de.ts';
 import { gamesGuideDe } from './games-guide-de.ts';
 import { documentsDe } from './documents-de.ts';
 import { consentDe } from './consent-de.ts';
@@ -44,6 +45,7 @@ export const de: Messages = {
   ...blogDe,
   ...lunchMenuDe,
   ...homeworkDe,
+  ...coursesDe,
   ...gamesGuideDe,
   ...deAppA,
   ...deAppB,

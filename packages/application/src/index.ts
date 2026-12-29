@@ -549,6 +549,33 @@ export * from './students/support-plans.ts';
 export * from './learning/family-cards.ts';
 export * from './learning/study-helper.ts';
 export * from './learning/projects.ts';
+export {
+  ChangeCourseOutline,
+  CopyCourse,
+  CreateCourse,
+  DeleteCourse,
+  GetCourse,
+  ListCourses,
+  ShareCourse,
+  UpdateCourseDetails,
+  type CourseChecks,
+  type CourseMaterial,
+  type CourseView,
+  type OutlineRequest,
+} from './courses/courses.ts';
+export { GetCoursePicture, UploadCoursePicture } from './courses/course-pictures.ts';
+export {
+  AddCourseSource,
+  GetCourseLesson,
+  RemoveCourseSource,
+  SetCourseLessonReady,
+  UpdateCourseLesson,
+  type CourseLessonView,
+} from './courses/course-lessons.ts';
+export type { CourseAiLeft } from './courses/course-ai-limits.ts';
+export * from './courses/course-ai.ts';
+export * from './courses/student-courses.ts';
+export * from './courses/course-progress.ts';
 export * from './growth/goals.ts';
 export * from './growth/reflections.ts';
 export * from './growth/material-reviews.ts';
