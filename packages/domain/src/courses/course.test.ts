@@ -18,7 +18,12 @@ import {
   withLesson,
   type OutlineChange,
 } from './course-outline.ts';
-import { checkCoursePicture, coursePictureKey, type CoursePicture } from './course-picture.ts';
+import {
+  checkCoursePicture,
+  coursePictureKey,
+  illustrated,
+  type CoursePicture,
+} from './course-picture.ts';
 import { courseProgress, scoreCourseChecks, type CourseAttempt } from './course-progress.ts';
 import {
   courseFromOutline,
@@ -348,6 +353,16 @@ describe('a lesson’s pictures and sources', () => {
         }),
       ).ok,
     ).toBe(false);
+  });
+
+  it('describes a new illustration with the words it was asked for with', () => {
+    const before = picture({ caption: 'At noon', credit: 'Our class' });
+    expect(illustrated(before, 'file-2', ' A girl walking a dog ')).toEqual({
+      ...before,
+      figure: { kind: 'image', fileId: 'file-2', madeBy: 'ai' },
+      alt: 'A girl walking a dog',
+    });
+    expect(illustrated(before, 'file-2', 'x'.repeat(400)).alt).toHaveLength(200);
   });
 
   it('keeps each teacher’s pictures in their school’s files', () => {

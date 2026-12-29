@@ -53,7 +53,7 @@ export const writtenWords = (writing: LessonWriting): string =>
     ...writing.checks.flatMap((check) => [check.prompt, ...check.options]),
   ].join('\n');
 
-/** Scores a lesson: it came back, in the teacher's language, on its topic, with a picture. */
+/** Scores a lesson: it came back, in the teacher's language, on its topic, illustrated. */
 export function scoreCourseLesson(
   request: CourseLessonRequest,
   mentions: readonly string[],
@@ -65,6 +65,10 @@ export function scoreCourseLesson(
     structure: 1,
     language: isIn(words, request.language),
     focus: share(words, mentions),
-    pictures: writing.parts.some((part) => part.kind === 'picture') ? 1 : 0,
+    pictures: writing.parts.some(
+      (part) => part.kind === 'picture' && part.picture.figure.kind === 'wanted',
+    )
+      ? 1
+      : 0,
   };
 }

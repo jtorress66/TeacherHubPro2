@@ -66,6 +66,20 @@ export function checkCoursePicture(field: string, picture: CoursePicture): Check
   });
 }
 
+/**
+ * The picture with its new illustration, described by the words it was asked for with: a
+ * description of the picture before it would tell students who can't see it something wrong.
+ */
+export const illustrated = (
+  picture: CoursePicture,
+  fileId: string,
+  scene: string,
+): CoursePicture => ({
+  ...picture,
+  figure: { kind: 'image', fileId, madeBy: 'ai' },
+  alt: scene.trim().slice(0, maxPictureAltLength).trim(),
+});
+
 /** Whether there is something to see: an illustration still to be made is not shown. */
 export const isShown = (picture: CoursePicture): boolean => picture.figure.kind !== 'wanted';
 

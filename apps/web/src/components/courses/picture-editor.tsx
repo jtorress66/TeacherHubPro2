@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   diagramKinds,
   diagramLimits,
   fractionShapes,
+  illustrated,
   maxCaptionLength,
   maxPictureAltLength,
-  maxPictureBytes,
   maxSceneLength,
   plainShapes,
   type CoursePicture,
@@ -23,10 +24,10 @@ import {
   newDiagramText,
   type DiagramText,
 } from '../../server/diagram-text.ts';
-import { pictureAccept } from '../../server/picture-size.ts';
-import { shrinkPicture } from '../shrink-picture.ts';
+import { MoreOptions } from '../more-options.tsx';
 import { DiagramView } from './diagram-view.tsx';
 import { teacherPictureBase } from './picture-base.ts';
+import { UploadButton } from './picture-choices.tsx';
 
 /** What a picture's editor needs to know about the lesson it is in. */
 export interface PictureContext {
@@ -35,16 +36,6 @@ export interface PictureContext {
   readonly lessonId: string;
   readonly left: { readonly pictures: number; readonly total: number };
 }
-
-export const newId = (): string => crypto.randomUUID();
-
-export const newPicture = (figure: CoursePicture['figure']): CoursePicture => ({
-  id: newId(),
-  figure,
-  alt: '',
-  caption: null,
-  credit: null,
-});
 
 const lineHints: Partial<Record<DiagramKind, MessageKey>> = {
   fraction: 'courses.fractionLines',
@@ -223,96 +214,31 @@ function DiagramFields(props: {
   );
 }
 
-const uploadErrors: Readonly<Record<string, MessageKey>> = {
-  too_large: 'courses.uploadTooLarge',
-  invalid_format: 'courses.uploadInvalid',
-};
-
-async function upload(file: File): Promise<{ fileId: string } | { error: MessageKey }> {
-  // A moving picture would stop if it were drawn again smaller.
-  const small = file.type === 'image/gif' ? file : await shrinkPicture(file, maxPictureBytes);
-  const form = new FormData();
-  form.append('picture', small, small.name);
-  const response = await fetch(teacherPictureBase, { method: 'POST', body: form }).catch(
-    () => null,
-  );
-  const body = (await response?.json().catch(() => null)) as {
-    id?: unknown;
-    error?: unknown;
-  } | null;
-  if (response?.ok === true && typeof body?.id === 'string') return { fileId: body.id };
-  return { error: uploadErrors[String(body?.error)] ?? 'courses.uploadFailed' };
-}
-
-/** Chooses a picture file; big photos are made smaller before they are sent. */
-export function UploadPicture(props: {
-  readonly locale: Locale;
-  readonly label: string;
-  readonly onUploaded: (fileId: string) => void;
-}) {
-  const t = createTranslator(props.locale);
-  const id = useId();
-  const [state, setState] = useState<'idle' | 'sending' | MessageKey>('idle');
-  return (
-    <div className="field">
-      <label htmlFor={id}>{props.label}</label>
-      <input
-        id={id}
-        type="file"
-        accept={pictureAccept}
-        disabled={state === 'sending'}
-        aria-describedby={`${id}-hint`}
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          event.target.value = '';
-          if (file === undefined) return;
-          setState('sending');
-          void upload(file).then((sent) => {
-            if ('error' in sent) {
-              setState(sent.error);
-              return;
-            }
-            setState('idle');
-            props.onUploaded(sent.fileId);
-          });
-        }}
-      />
-      <p id={`${id}-hint`} className="hint">
-        {t('courses.uploadHint')} {t('courses.privacy')}
-      </p>
-      <p aria-live="polite" className="muted">
-        {state === 'sending' ? t('courses.uploading') : null}
-      </p>
-      {state === 'idle' || state === 'sending' ? null : (
-        <p role="alert" className="field-error">
-          {t(state)}
-        </p>
-      )}
-    </div>
-  );
-}
-
 const pollMs = 2000;
 
-/** Describes a scene and asks AI for the illustration, waiting for it here. */
-function IllustrationFields(props: {
-  readonly context: PictureContext;
-  readonly pictureId: string;
-  readonly scene: string;
-  readonly again: boolean;
-  readonly onScene: (scene: string) => void;
-  readonly onMade: (fileId: string) => void;
-}) {
-  const { context, onMade } = props;
-  const { locale, courseId, lessonId, left } = context;
-  const t = createTranslator(locale);
-  const id = useId();
-  const [jobId, setJobId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [asking, setAsking] = useState(false);
+type Making =
+  | { readonly state: 'idle' }
+  | { readonly state: 'asking' }
+  | { readonly state: 'drawing'; readonly jobId: string; readonly scene: string }
+  | { readonly state: 'failed'; readonly message: string };
+
+/** Asks AI for an illustration and waits for it, wherever the page is scrolled to meanwhile. */
+function useIllustration(
+  context: PictureContext,
+  pictureId: string,
+  onMade: (fileId: string, scene: string) => void,
+) {
+  const { locale, courseId, lessonId } = context;
+  const router = useRouter();
+  const [making, setMaking] = useState<Making>({ state: 'idle' });
+  const made = useRef(onMade);
+  useEffect(() => {
+    made.current = onMade;
+  });
 
   useEffect(() => {
-    if (jobId === null) return;
+    if (making.state !== 'drawing') return;
+    const { jobId, scene } = making;
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
     const look = () => {
@@ -324,9 +250,15 @@ function IllustrationFields(props: {
               look();
               return;
             }
-            setJobId(null);
-            if (progress.status === 'done') onMade(progress.fileId);
-            else setError(createTranslator(locale)('courses.makeFailed'));
+            if (progress.status === 'done') {
+              setMaking({ state: 'idle' });
+              made.current(progress.fileId, scene);
+            } else {
+              const message = createTranslator(locale)('courses.makeFailed');
+              setMaking({ state: 'failed', message });
+            }
+            // The count of illustrations left.
+            router.refresh();
           })
           // A lost connection: look again.
           .catch(look);
@@ -337,20 +269,53 @@ function IllustrationFields(props: {
       stopped = true;
       clearTimeout(timer);
     };
-    // `onMade` is the page's own function and changes with every render.
-    // The job is what decides when to look again.
-  }, [jobId, locale, onMade]);
+  }, [making, locale, router]);
 
-  const busy = asking || jobId !== null;
+  const make = (scene: string) => {
+    setMaking({ state: 'asking' });
+    makePictureAction(locale, courseId, lessonId, pictureId, scene)
+      .then((asked) => {
+        setMaking(
+          'error' in asked
+            ? { state: 'failed', message: asked.error }
+            : { state: 'drawing', jobId: asked.jobId, scene },
+        );
+      })
+      .catch(() => {
+        const message = createTranslator(locale)('courses.makeFailed');
+        setMaking({ state: 'failed', message });
+      });
+  };
+  return { making, make };
+}
+
+/** One box and one button: what the picture should show, and making it. */
+function AskForPicture(props: {
+  readonly context: PictureContext;
+  readonly scene: string;
+  readonly error: string | null;
+  readonly onScene: (scene: string) => void;
+  readonly onMake: () => void;
+}) {
+  const { context, scene, error } = props;
+  const { left } = context;
+  const t = createTranslator(context.locale);
+  const id = useId();
+  if (left.pictures === 0) return <p className="notice">{t('courses.noneLeft')}</p>;
   return (
-    <div className="stack">
+    <div className="ask-picture stack">
+      {error === null ? null : (
+        <p role="alert" className="alert">
+          {error}
+        </p>
+      )}
       <div className="field">
         <label htmlFor={`${id}-scene`}>{t('courses.scene')}</label>
         <textarea
           id={`${id}-scene`}
           rows={2}
           maxLength={maxSceneLength}
-          value={props.scene}
+          value={scene}
           aria-describedby={`${id}-hint`}
           onChange={(event) => {
             props.onScene(event.target.value);
@@ -360,48 +325,27 @@ function IllustrationFields(props: {
           {t('courses.sceneHint')}
         </p>
       </div>
-      {error === null ? null : (
-        <p role="alert" className="alert">
-          {error}
-        </p>
-      )}
-      {jobId === null ? null : (
-        <p role="status" className="notice">
-          {t('courses.making')}
-        </p>
-      )}
-      <div>
+      <div className="button-row">
         <button
           type="button"
-          className="button secondary"
-          disabled={busy || props.scene.trim() === ''}
-          onClick={() => {
-            setAsking(true);
-            setError(null);
-            void makePictureAction(locale, courseId, lessonId, props.pictureId, props.scene)
-              .then((asked) => {
-                if ('error' in asked) setError(asked.error);
-                else setJobId(asked.jobId);
-              })
-              .catch(() => {
-                setError(t('courses.makeFailed'));
-              })
-              .finally(() => {
-                setAsking(false);
-              });
-          }}
+          className="button"
+          disabled={scene.trim() === ''}
+          onClick={props.onMake}
         >
-          {t(props.again ? 'courses.makeAgain' : 'courses.make')}
+          {t('courses.make')}
         </button>
+        <span className="hint">
+          {t('courses.picturesLeft', { left: left.pictures, total: left.total })}
+        </span>
       </div>
-      <p className="hint">
-        {t('courses.picturesLeft', { left: left.pictures, total: left.total })}
-      </p>
     </div>
   );
 }
 
-/** A picture in a lesson or on a question: what it shows, and the words that go with it. */
+/**
+ * A picture in a lesson or on a question. Under it, two choices: make a new one with AI, or
+ * upload one. The words that go with it follow it, and the optional ones wait under More options.
+ */
 export function PictureEditor(props: {
   readonly context: PictureContext;
   readonly picture: CoursePicture;
@@ -412,16 +356,22 @@ export function PictureEditor(props: {
   const t = createTranslator(locale);
   const id = useId();
   const { figure } = picture;
-  const [scene, setScene] = useState(figure.kind === 'wanted' ? figure.scene : '');
-  // A changed diagram may no longer be what its words say.
+  const isWanted = figure.kind === 'wanted';
+  const [asking, setAsking] = useState(isWanted);
+  // The description says what it shows in the course's language; AI's own notes are in English.
+  const [scene, setScene] = useState(isWanted && picture.alt === '' ? figure.scene : picture.alt);
+  // A changed picture may no longer be what its words say.
   const [recheck, setRecheck] = useState(false);
+  const hasWords = picture.caption !== null || picture.credit !== null;
   const setFigure = (next: CoursePicture['figure']) => {
     onChange((now) => ({ ...now, figure: next }));
   };
-  const [made] = useState(() => (fileId: string) => {
-    onChange((now) => ({ ...now, figure: { kind: 'image', fileId, madeBy: 'ai' } }));
+  const { making, make } = useIllustration(context, picture.id, (fileId, made) => {
+    onChange((now) => illustrated(now, fileId, made));
+    setAsking(false);
+    setRecheck(hasWords);
   });
-  const isAi = figure.kind === 'wanted' || (figure.kind === 'image' && figure.madeBy === 'ai');
+  const isMaking = making.state === 'asking' || making.state === 'drawing';
   const words = (
     name: 'alt' | 'caption' | 'credit',
     label: MessageKey,
@@ -437,7 +387,7 @@ export function PictureEditor(props: {
         aria-describedby={hint === undefined ? undefined : `${id}-${name}-hint`}
         onChange={(event) => {
           const { value } = event.target;
-          if (name === 'alt') setRecheck(false);
+          setRecheck(false);
           onChange((now) => ({ ...now, [name]: name === 'alt' ? value : value || null }));
         }}
       />
@@ -448,20 +398,42 @@ export function PictureEditor(props: {
       )}
     </div>
   );
+
+  const ask =
+    asking || isWanted || making.state === 'failed' ? (
+      <AskForPicture
+        context={context}
+        scene={scene}
+        error={making.state === 'failed' ? making.message : null}
+        onScene={(next) => {
+          setScene(next);
+          if (isWanted) setFigure({ kind: 'wanted', scene: next });
+        }}
+        onMake={() => {
+          make(scene);
+        }}
+      />
+    ) : null;
+
   return (
     <div className="stack">
-      {figure.kind === 'diagram' ? (
+      {isMaking ? (
+        <div className="picture-making" role="status">
+          <span className="picture-spinner" aria-hidden="true" />
+          <strong>{t('courses.making')}</strong>
+          <span>{t('courses.makingHint')}</span>
+        </div>
+      ) : figure.kind === 'diagram' ? (
         <DiagramFields
           locale={locale}
           diagram={figure.diagram}
           alt={picture.alt}
           onChange={(diagram) => {
             setFigure({ kind: 'diagram', diagram });
-            setRecheck(picture.alt !== '');
+            setRecheck(picture.alt !== '' || hasWords);
           }}
         />
-      ) : null}
-      {figure.kind === 'image' ? (
+      ) : figure.kind === 'image' ? (
         <div className="course-picture">
           <img
             src={`${teacherPictureBase}/${encodeURIComponent(figure.fileId)}`}
@@ -469,39 +441,65 @@ export function PictureEditor(props: {
           />
           {figure.madeBy === 'ai' ? <p className="chip">{t('courses.madeWithAi')}</p> : null}
         </div>
-      ) : null}
-      {figure.kind === 'wanted' ? <p className="notice">{t('courses.wanted')}</p> : null}
-      {isAi ? (
-        <IllustrationFields
-          context={context}
-          pictureId={picture.id}
-          scene={scene}
-          again={figure.kind === 'image'}
-          onScene={(next) => {
-            setScene(next);
-            if (figure.kind === 'wanted') setFigure({ kind: 'wanted', scene: next });
-          }}
-          onMade={made}
-        />
-      ) : null}
-      {recheck ? (
-        <p role="status" className="notice">
-          {t('courses.altCheck')}
-        </p>
-      ) : null}
-      {words('alt', 'courses.alt', maxPictureAltLength, 'courses.altHint')}
-      <div className="field-row">
-        {words('caption', 'courses.caption', maxCaptionLength)}
-        {words('credit', 'courses.credit', maxCaptionLength)}
-      </div>
-      {figure.kind === 'diagram' ? null : (
-        <UploadPicture
-          locale={locale}
-          label={t('courses.replace')}
-          onUploaded={(fileId) => {
-            setFigure({ kind: 'image', fileId, madeBy: 'teacher' });
-          }}
-        />
+      ) : (
+        <p className="picture-missing">{t('courses.wanted')}</p>
+      )}
+      {isMaking ? null : (
+        <>
+          {/* A new picture asks what it should show first; one that is there, after its buttons. */}
+          {isWanted ? ask : null}
+          <div className="button-row picture-actions">
+            {isWanted ? null : (
+              <button
+                type="button"
+                className="button secondary"
+                aria-expanded={asking}
+                onClick={() => {
+                  setScene(picture.alt);
+                  setAsking(!asking);
+                }}
+              >
+                {t('courses.newWithAi')}
+              </button>
+            )}
+            <UploadButton
+              locale={locale}
+              className="button secondary"
+              onUploaded={(fileId) => {
+                // Another picture: what was said about the one before would be wrong.
+                onChange((now) => ({
+                  ...now,
+                  figure: { kind: 'image', fileId, madeBy: 'teacher' },
+                  alt: '',
+                }));
+                setAsking(false);
+                setRecheck(true);
+              }}
+            />
+          </div>
+          <p className="hint">{t('courses.privacy')}</p>
+          {isWanted ? null : ask}
+        </>
+      )}
+      {isWanted ? null : (
+        <>
+          {recheck ? (
+            <p role="status" className="notice">
+              {t('courses.altCheck')}
+            </p>
+          ) : null}
+          {words('alt', 'courses.alt', maxPictureAltLength, 'courses.altHint')}
+          <MoreOptions
+            locale={locale}
+            contains={[t('courses.caption'), t('courses.credit')]}
+            startOpen={hasWords}
+          >
+            <div className="field-row">
+              {words('caption', 'courses.caption', maxCaptionLength)}
+              {words('credit', 'courses.credit', maxCaptionLength)}
+            </div>
+          </MoreOptions>
+        </>
       )}
     </div>
   );

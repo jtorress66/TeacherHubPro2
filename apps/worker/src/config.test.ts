@@ -104,6 +104,15 @@ describe('parsePictureConfig', () => {
     ).toEqual({ ok: true, value: { provider: 'openai', apiKey: 'k', model: 'gpt-image-2' } });
   });
 
+  it('never lets a practice picture stand in on the live site', () => {
+    const none = { ok: true, value: { provider: 'none' } };
+    expect(parsePictureConfig({ APP_ENV: 'production' })).toEqual(none);
+    expect(parsePictureConfig({ APP_ENV: 'Production', PICTURE_PROVIDER: 'local' })).toEqual(none);
+    expect(parsePictureConfig({ APP_ENV: 'production', OPENAI_API_KEY: 'k' })).toMatchObject({
+      value: { provider: 'openai' },
+    });
+  });
+
   it('refuses an unknown service or a missing key', () => {
     expect(parsePictureConfig({ PICTURE_PROVIDER: 'robot' }).ok).toBe(false);
     expect(parsePictureConfig({ PICTURE_PROVIDER: 'openai' })).toEqual({

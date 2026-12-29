@@ -20,6 +20,7 @@ import {
   LocalTextToSpeech,
   OpenAiTextToSpeech,
   LocalPictureMaker,
+  UnavailablePictureMaker,
   OpenAiPictureMaker,
   MetadataPictureCleaner,
   PostgresFileStore,
@@ -257,9 +258,10 @@ function textToSpeech(config: TtsConfig): TextToSpeech {
   return new OpenAiTextToSpeech({ apiKey: config.apiKey });
 }
 
-/** Illustrations for course lessons: OpenAI, or a free stand-in. */
+/** Illustrations for course lessons: OpenAI, a free stand-in for tests, or none on the live site. */
 function pictureMaker(config: PictureConfig): PictureMaker {
   if (config.provider === 'local') return new LocalPictureMaker();
+  if (config.provider === 'none') return new UnavailablePictureMaker();
   return new OpenAiPictureMaker({
     apiKey: config.apiKey,
     ...(config.model === undefined ? {} : { model: config.model }),

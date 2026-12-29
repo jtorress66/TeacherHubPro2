@@ -176,6 +176,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0104_practice_pictures',
           '0103_courses',
           '0102_presentation_standards',
           '0101_standards_schedules',
@@ -391,6 +392,7 @@ describe('migrations', () => {
           '0101_standards_schedules',
           '0102_presentation_standards',
           '0103_courses',
+          '0104_practice_pictures',
         ],
       },
     });

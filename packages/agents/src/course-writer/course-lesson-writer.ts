@@ -6,6 +6,7 @@ import {
   err,
   fractionShapes,
   lessonPictureLimits,
+  maxPictureAltLength,
   maxSceneLength,
   ok,
   plainShapes,
@@ -53,7 +54,7 @@ Parts:
 - { "illustration": string, "alt": string, "caption": string or null }: a scene for an artist, under ${String(maxSceneLength)} characters. It never holds words, numbers, real people, maps or anything that must be exact.
 "alt" describes the picture for a student who cannot see it, in one sentence under 200 characters.
 
-Use one or two pictures in all, right after the text they explain, and at most ${String(lessonPictureLimits.illustrations)} illustration. Choose a diagram whenever amounts, order or labels matter; choose an illustration for a story, a place or a living thing.
+Every lesson has exactly ${String(lessonPictureLimits.illustrations)} illustration, right after the text it shows, and everything in it agrees with that text. Add ${String(lessonPictureLimits.diagrams)} diagram as well when amounts, order or labels matter.
 
 Diagrams (labels up to ${String(diagramLimits.label)} characters, sentences up to ${String(diagramLimits.sentence)}):
 - { "kind": "fraction", "shape": ${fractionShapes.map((s) => `"${s}"`).join(' or ')}, "fractions": [ { "shaded": number, "parts": number } ] }: ${limit(diagramLimits.fractions)} fractions, up to ${String(diagramLimits.parts.max)} parts each.
@@ -119,8 +120,7 @@ function pictureIn(part: Json): Part | null {
 
 function partsIn(json: Json): Part[] {
   const parts: Part[] = [];
-  let pictures = 0;
-  let illustrations = 0;
+  const kept = { diagrams: 0, illustrations: 0 };
   for (const part of objects(json.parts)) {
     const words = text(part.text);
     if (words !== null) {
@@ -128,11 +128,10 @@ function partsIn(json: Json): Part[] {
       continue;
     }
     const picture = pictureIn(part);
-    if (picture?.kind !== 'picture' || pictures >= lessonPictureLimits.pictures) continue;
-    const isScene = picture.picture.figure.kind === 'wanted';
-    if (isScene && illustrations >= lessonPictureLimits.illustrations) continue;
-    pictures += 1;
-    if (isScene) illustrations += 1;
+    if (picture?.kind !== 'picture') continue;
+    const kind = picture.picture.figure.kind === 'wanted' ? 'illustrations' : 'diagrams';
+    if (kept[kind] >= lessonPictureLimits[kind]) continue;
+    kept[kind] += 1;
     parts.push(picture);
   }
   return parts;
@@ -176,6 +175,21 @@ export function reviewCourseLesson(reply: LlmResponse): Result<LessonWriting, st
   return checked.ok ? ok({ parts, checks }) : err(ruleBroken(checked.error));
 }
 
+const hasIllustration = ({ parts }: LessonWriting): boolean =>
+  parts.some((part) => part.kind === 'picture' && part.picture.figure.kind === 'wanted');
+
+/** The lesson with an illustration of what it is about, for one that came back without any. */
+function withIllustration(writing: LessonWriting, request: CourseLessonRequest): LessonWriting {
+  if (hasIllustration(writing)) return writing;
+  const about = [request.title, request.objective].filter((words) => words !== null).join('. ');
+  const picture = {
+    figure: { kind: 'wanted' as const, scene: about.slice(0, maxSceneLength) },
+    alt: request.title.slice(0, maxPictureAltLength),
+    caption: null,
+  };
+  return { ...writing, parts: [...writing.parts, { kind: 'picture', picture }] };
+}
+
 /**
  * Writes one lesson of a course for the teacher to review: the reading, the pictures it needs and
  * practice questions. It is sent the course, the lesson and its standards: never a class or a
@@ -184,15 +198,24 @@ export function reviewCourseLesson(reply: LlmResponse): Result<LessonWriting, st
 export class CourseLessonWriter implements CourseLessonWriterPort {
   constructor(private readonly llm: LlmClient) {}
 
-  write(request: CourseLessonRequest): Promise<Result<LessonWriting, DraftError>> {
-    return draftWithReview(this.llm, {
+  async write(request: CourseLessonRequest): Promise<Result<LessonWriting, DraftError>> {
+    // A lesson without an illustration is asked for once more, then given one of its topic.
+    let askedForOne = false;
+    const review = (reply: LlmResponse): Result<LessonWriting, string> => {
+      const lesson = reviewCourseLesson(reply);
+      if (!lesson.ok || askedForOne || hasIllustration(lesson.value)) return lesson;
+      askedForOne = true;
+      return err('It had no "illustration". Add one right after the text it shows.');
+    };
+    const written = await draftWithReview(this.llm, {
       system: courseLessonSystemPrompt,
       prompt: prompt(request),
       stablePrefix,
       maxTokens,
-      review: reviewCourseLesson,
+      review,
       retry: (problem) =>
         `That reply could not be used: ${problem} Reply again with only the corrected JSON object.`,
     });
+    return written.ok ? ok(withIllustration(written.value, request)) : written;
   }
 }

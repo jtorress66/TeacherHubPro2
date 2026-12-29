@@ -5,6 +5,7 @@ import {
   draftFrom,
   err,
   findLesson,
+  illustrated,
   invalid,
   lessonsOf,
   lessonWords,
@@ -398,9 +399,7 @@ export class CoursePictureHandler implements JobHandler {
     const lesson = course === null ? null : findLesson(course, lessonId);
     if (lesson !== null && !lesson.ready && lesson.writing !== 'working') {
       const changed: CourseLesson = withPictures(lesson, (picture) =>
-        picture.id === pictureId
-          ? { ...picture, figure: { kind: 'image', fileId, madeBy: 'ai' } }
-          : picture,
+        picture.id === pictureId ? illustrated(picture, fileId, scene) : picture,
       );
       await this.deps.courses.saveLesson(job.schoolId, courseId, changed);
       const kept = new Set(pictureFilesIn(changed));

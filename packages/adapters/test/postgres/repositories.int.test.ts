@@ -1,3 +1,4 @@
+import type { Kysely } from 'kysely';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import type {
   Email,
@@ -94,6 +95,7 @@ import {
   courseAiLedgerContract,
   aCourse,
   aCourseAttempt,
+  aCourseLesson,
   growthRepositoryContract,
   recordViewLogContract,
   impactReportRepositoryContract,
@@ -125,6 +127,7 @@ import {
   PostgresJobQueue,
   PostgresToolKeyStore,
 } from '../../src/postgres/index.ts';
+import { up as repairPracticePictures } from '../../src/postgres/migrations/0104_practice_pictures.ts';
 import { LocalMailer } from '../../src/mail/local-mailer.ts';
 import { connect, parentsFor, resetWith, schoolA, schoolB, type Parent } from './test-db.ts';
 
@@ -540,6 +543,69 @@ withParents(parentsFor.attendance, () => {
     attempts: repos.courseAttempts,
   }));
   courseAiLedgerContract('Postgres', () => repos.courseAi);
+
+  it('turns the practice pictures of the first day into ones still to be made', async () => {
+    const teacher = 'teacher-1' as UserId;
+    const files = new PostgresFileStore(db);
+    const image = (id: string, madeBy: 'ai' | 'teacher', alt: string) => ({
+      id,
+      kind: 'picture' as const,
+      picture: {
+        id,
+        figure: { kind: 'image' as const, fileId: id, madeBy },
+        alt,
+        caption: null,
+        credit: null,
+      },
+    });
+    const types = { practice: 'image/png', real: 'image/jpeg', own: 'image/png' };
+    for (const [id, contentType] of Object.entries(types)) {
+      await files.put(coursePictureKey(schoolA, teacher, id), {
+        bytes: new Uint8Array([1]),
+        contentType,
+      });
+    }
+    const parts = [
+      image('practice', 'ai', 'A girl by a pond'),
+      image('real', 'ai', 'A dog'),
+      image('own', 'teacher', 'Our garden'),
+    ];
+    const course = aCourse({ schoolId: schoolA, teacherId: teacher });
+    const [unit] = course.units;
+    if (unit === undefined) throw new Error('no unit');
+    await repos.courses.save({
+      ...course,
+      units: [{ ...unit, lessons: [aCourseLesson({ parts })] }],
+    });
+    await repos.courseAi.reserve({
+      id: 'use-1',
+      schoolId: schoolA,
+      teacherId: teacher,
+      kind: 'picture',
+      at: new Date(),
+      since: new Date(0),
+      max: 30,
+    });
+
+    await repairPracticePictures(db as unknown as Kysely<unknown>);
+
+    const repaired = await repos.courses.findById(schoolA, course.id);
+    expect(repaired?.units[0]?.lessons[0]?.parts).toEqual([
+      {
+        ...parts[0],
+        picture: { ...parts[0]?.picture, figure: { kind: 'wanted', scene: 'A girl by a pond' } },
+      },
+      parts[1],
+      parts[2],
+    ]);
+    const has = async (id: string) => (await files.get(coursePictureKey(schoolA, teacher, id))).ok;
+    expect([await has('practice'), await has('real'), await has('own')]).toEqual([
+      false,
+      true,
+      true,
+    ]);
+    expect(await repos.courseAi.countSince(teacher, 'picture', new Date(0))).toBe(0);
+  });
 
   it('takes a teacher’s courses and their pictures to a new school, and deletes them with the teacher', async () => {
     const teacher = 'teacher-1' as UserId;

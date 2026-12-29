@@ -423,7 +423,10 @@ describe('Courses: one illustration again', () => {
     const done = await world.jobs.findForOwner(s.actor.schoolId, s.actor.id, job.id);
     const { fileId } = done?.result as { fileId: string };
     expect((await s.lesson(0)).parts.at(-1)).toMatchObject({
-      picture: { figure: { kind: 'image', fileId, madeBy: 'ai' } },
+      picture: {
+        figure: { kind: 'image', fileId, madeBy: 'ai' },
+        alt: 'A fair slice for everyone',
+      },
     });
     expect((await new GetCoursePicture(world).execute({ actor: s.actor, fileId })).ok).toBe(true);
     expect(

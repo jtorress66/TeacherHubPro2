@@ -861,7 +861,7 @@ function courseOutlineReply(request: LlmRequest): string {
     title: `Local unit ${nth(u)}`,
     lessons: Array.from({ length: Number(size?.[2] ?? 1) }, (_l, l) => ({
       title: `Local lesson ${nth(u)} ${nth(l)}`,
-      goal: 'Say what the parts of a fraction mean',
+      goal: 'You will say what the parts of a fraction mean',
       minutes: 30,
       standards: code === undefined ? [] : [code],
     })),
