@@ -101,7 +101,7 @@ export function FinishLesson(props: {
     >
       {checks.length === 0 ? null : <h2>{t('courses.student.checkTitle')}</h2>}
       {checks.map((check, c) => (
-        <fieldset key={c} className="stack">
+        <fieldset key={c} className="stack course-question">
           <legend className="lesson-question">
             {c + 1}. {check.prompt}
           </legend>
