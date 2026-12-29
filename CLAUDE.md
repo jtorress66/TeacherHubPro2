@@ -111,7 +111,7 @@ pnpm test          # unit + contract
 pnpm test:int      # integration (needs Docker)
 pnpm test:e2e      # Playwright
 pnpm eval          # LLM evals against real Claude (only when asked: costs money)
-pnpm tour:capture  # retake the /demo tour's screenshots (TOUR_LOCALES=en for one language)
+pnpm tour:capture  # retake the /demo tour's screenshots (TOUR_LOCALES=en for one language, TOUR_CHAPTERS=courses for one chapter)
 # demo videos: TOUR_FRAMES=<folder> pnpm tour:capture, then TOUR_FRAMES=<folder> pnpm --filter @thp/tour-video make
 # (a preview with music and no voice; TOUR_ONLY=overview makes one film, TOUR_CAMERAS=6 films faster;
 #  the narrated videos: CI → Make demo videos, only when the owner OKs the cost. A new look for
