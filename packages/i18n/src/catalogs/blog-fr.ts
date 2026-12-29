@@ -25,8 +25,11 @@ export const blogFr: BlogMessages = {
     metaDescription:
       'Des idées pratiques sur la préparation des cours, l’évaluation, les familles, l’IA en classe et les normes de Porto Rico, par l’équipe TeacherHubPro.',
     title: 'Blog',
+    headerKicker: 'Blog TeacherHubPro',
+    headerTitle: 'Idées. Éclairages.',
+    headerAccent: 'Inspiration.',
     intro:
-      'Des idées pratiques pour les enseignants, les écoles et les familles qui instruisent à la maison.',
+      'Des ressources pratiques pour les enseignants et les familles qui instruisent à la maison.',
     all: 'Tous les articles',
     empty: 'Pas encore d’articles ici.',
     by: 'Par {author}',

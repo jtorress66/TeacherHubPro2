@@ -24,7 +24,10 @@ export const blogPt: BlogMessages = {
     metaDescription:
       'Ideias práticas sobre planejamento de aulas, avaliação, famílias, IA na sala de aula e os padrões de Porto Rico, da equipe do TeacherHubPro.',
     title: 'Blog',
-    intro: 'Ideias práticas para professores, escolas e famílias que educam em casa.',
+    headerKicker: 'Blog do TeacherHubPro',
+    headerTitle: 'Ideias. Reflexões.',
+    headerAccent: 'Inspiração.',
+    intro: 'Recursos práticos para educadores e famílias que educam em casa.',
     all: 'Todos os artigos',
     empty: 'Ainda não há artigos aqui.',
     by: 'Por {author}',
