@@ -269,6 +269,17 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     expect(await axe(student)).toEqual([]);
     await fitsPhone(student);
     await shot(student, `course-student-lesson-${locale}`);
+    // A question sits inside its box on a small phone, however many lines it needs.
+    await student.setViewportSize({ width: 320, height: 720 });
+    const asked = student.locator('.course-question');
+    await expect(asked).toHaveCount(3);
+    for (const box of await asked.all()) {
+      const frame = await box.boundingBox();
+      const words = await box.locator('legend').boundingBox();
+      expect(words?.y ?? 0).toBeGreaterThan(frame?.y ?? Infinity);
+    }
+    await shot(student, `course-questions-phone-${locale}`);
+    await student.setViewportSize({ width: 1280, height: 720 });
     const check = student.getByRole('button', { name: s('checkAnswers') });
     await check.click();
     await expect(student.getByText(s('chooseAll'))).toBeVisible();
