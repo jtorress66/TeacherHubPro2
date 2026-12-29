@@ -2354,10 +2354,7 @@ progress {
   list-style: none;
 }
 
-/* Long German words break instead of making a phone's page scroll sideways. */
 .m-footer-col a {
-  hyphens: auto;
-  overflow-wrap: anywhere;
   color: var(--muted);
   text-decoration: none;
 }
@@ -2513,7 +2510,7 @@ html:has(.m-chat) {
 
 @media (max-width: 56rem) {
   .m-footer {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
   }
 
   .m-footer-brand {

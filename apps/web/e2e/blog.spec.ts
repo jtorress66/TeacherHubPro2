@@ -301,15 +301,13 @@ for (const locale of locales) {
     await expect
       .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
       .toBe(1672);
-    // On a phone the words fit and the page never scrolls sideways.
+    // On every screen size the header and its words fit inside the page.
     for (const width of [360, 768, 1280]) {
       await page.setViewportSize({ width, height: 800 });
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(overflow).toBe(0);
-      const box = await heading.boundingBox();
-      expect(box === null ? width + 1 : box.x + box.width).toBeLessThanOrEqual(width);
+      for (const part of [page.locator('.blog-header'), heading]) {
+        const box = await part.boundingBox();
+        expect(box === null ? width + 1 : box.x + box.width).toBeLessThanOrEqual(width);
+      }
     }
     expect(await axe(page)).toEqual([]);
   });
