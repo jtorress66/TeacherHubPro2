@@ -49,7 +49,7 @@ describe('the demo video run', () => {
 
   it('records one language per machine, and none stops the others', () => {
     expect(workflow).toMatch(/TOUR_LOCALES: \$\{\{ matrix\.locale \}\}/u);
-    expect(workflow.match(/fail-fast: false/gu)).toHaveLength(4);
+    expect(workflow.match(/fail-fast: false/gu)).toHaveLength(5);
   });
 
   it('saves what was paid for before any filming, even when a step fails', () => {
@@ -65,6 +65,24 @@ describe('the demo video run', () => {
     expect(again).toContain('pnpm --filter @thp/tour-video speak');
     expect(again).not.toMatch(/ANTHROPIC_API_KEY|tour:capture/u);
     expect(again).toContain('name: tour-material-${{ matrix.locale }}');
+  });
+
+  it('adds a new chapter to an earlier run, recording and saying only what is new', () => {
+    const add = workflow.slice(
+      place('name: Add the new chapters'),
+      place('name: Say the changed lines'),
+    );
+    const steps = [
+      'run-id: ${{ inputs.material_run }}',
+      'name: Check the earlier recording is all here',
+      'run: pnpm tour:capture',
+      'pnpm --filter @thp/tour-video speak',
+      'name: tour-material-${{ matrix.locale }}',
+    ].map((step) => add.lastIndexOf(step));
+    expect(steps).not.toContain(-1);
+    expect(steps).toEqual([...steps].sort((a, b) => a - b));
+    expect(add).toContain('TOUR_CHAPTERS: ${{ inputs.new_chapters }}');
+    expect(add.match(/if: always\(\)/gu)).toHaveLength(2);
   });
 
   it('gives the filming machines no key, so filming again can never cost money', () => {
