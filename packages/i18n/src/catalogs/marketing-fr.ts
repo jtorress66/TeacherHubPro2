@@ -911,6 +911,17 @@ export const marketingFr: MarketingMessages = {
       title: "Cas d'usage",
       intro: "TeacherHubPro, adapté à votre façon d'enseigner.",
     },
+    // Courses, as the homeschool page shows them.
+    homeCourses: {
+      cardTitle: 'Des cours illustrés',
+      cardText:
+        'Un cours complet pour votre enfant : l’IA rédige les leçons avec des images et des questions d’entraînement, et vous décidez de ce qu’il voit.',
+      title: 'Un cours complet pour votre enfant, prêt à enseigner',
+      intro:
+        'Choisissez un sujet et le niveau de votre enfant. L’IA crée le cours avec des normes, des images et des questions d’entraînement, et vous vérifiez chaque leçon.',
+      faqQ: 'Puis-je créer un cours complet pour mon enfant ?',
+      faqA: 'Oui. Écrivez un titre, choisissez la matière et le niveau, et l’IA propose les unités et les leçons. Elle rédige chaque leçon avec une illustration et des questions d’entraînement. Vous pouvez tout changer, utiliser vos propres images, ajouter des sources et voir les leçons terminées.',
+    },
     useCases: {
       'classroom-teachers': {
         faq1Q: "Mes élèves ont-ils besoin d'un compte ?",
@@ -948,7 +959,7 @@ export const marketingFr: MarketingMessages = {
           'Oui. Les présences, les notes et les bulletins en PDF restent au même endroit, prêts à imprimer ou à partager.',
         faq2Q: "Mes enfants ont-ils besoin d'un compte ?",
         faq2A:
-          'Non. Ils ouvrent les leçons, les jeux et les parcours depuis un lien privé que vous pouvez révoquer.',
+          'Non. Ils ouvrent les cours, les leçons, les jeux et les parcours depuis un lien privé que vous pouvez révoquer.',
         faq3Q: 'Puis-je enseigner plusieurs niveaux ?',
         faq3A:
           "Oui. Créez une classe par enfant ou par matière, et demandez à l'IA des plans et du matériel pour chaque niveau.",
@@ -956,11 +967,11 @@ export const marketingFr: MarketingMessages = {
         faq4A:
           "Une série de courtes leçons avec des vérifications, préparées par l'IA et relues par vous avant que votre enfant commence.",
         metaDescription:
-          "Planifiez les cours, tenez les présences et les notes, créez des parcours d'apprentissage et suivez les progrès, dans un espace pensé pour l'école à la maison.",
+          'Créez des cours complets et illustrés, planifiez, tenez les présences et les notes et suivez les progrès, dans un espace pour l’école à la maison.',
         metaTitle: "TeacherHubPro pour l'école à la maison",
         title: "Familles qui font l'école à la maison",
         description:
-          "Plans, dossiers, parcours d'apprentissage et suivi des progrès pour les familles qui font l'école à la maison.",
+          'Plans, cours illustrés, dossiers et suivi des progrès pour les familles qui font l’école à la maison.',
         intro: "Une structure pour l'école à la maison, sans les tâches fastidieuses.",
         n1Title: 'Un plan pour chaque semaine',
         n1Text:

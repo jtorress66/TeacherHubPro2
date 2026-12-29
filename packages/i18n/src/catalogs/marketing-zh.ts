@@ -788,6 +788,15 @@ export const marketingZh: MarketingMessages = {
       title: '使用场景',
       intro: '适合您教学方式的 TeacherHubPro。',
     },
+    // Courses, as the homeschool page shows them.
+    homeCourses: {
+      cardTitle: '带图片的课程',
+      cardText: '为孩子准备一门完整的课程：AI 撰写带有图片和练习题的课时，由您决定孩子看到什么。',
+      title: '为孩子准备的完整课程，随时可以开始教学',
+      intro: '选择主题和孩子的年级。AI 会创建包含标准、图片和练习题的课程，每个课时都由您检查。',
+      faqQ: '可以为孩子创建一门完整的课程吗？',
+      faqA: '可以。输入标题，选择学科和年级，AI 会建议单元和课时，并为每个课时撰写内容、制作插图和编写练习题。您可以修改任何内容、使用自己的图片、添加资料来源，并查看孩子完成了哪些课时。',
+    },
     useCases: {
       'classroom-teachers': {
         faq1Q: '学生需要账户吗？',
@@ -817,16 +826,16 @@ export const marketingZh: MarketingMessages = {
         faq1Q: '可以保存在家教育的记录吗？',
         faq1A: '可以。出勤、成绩和 PDF 成绩单都集中在一个地方，随时可以打印或分享。',
         faq2Q: '孩子需要账户吗？',
-        faq2A: '不需要。他们通过您可以随时撤销的私人链接打开课程、游戏和学习路径。',
+        faq2A: '不需要。他们通过您可以随时撤销的私人链接打开课程、课时、游戏和学习路径。',
         faq3Q: '可以同时教多个年级吗？',
         faq3A: '可以。为每个孩子或学科创建一个班级，并让 AI 按各个年级准备教案和材料。',
         faq4Q: '什么是学习路径？',
         faq4A: '一系列带有检测的简短课程，由 AI 起草，在孩子开始之前由您审核。',
         metaDescription:
-          '为在家教育家庭准备的工作空间：备课、记录考勤和成绩、创建学习路径并跟踪学习进度。',
+          '为在家教育家庭准备的工作空间：创建带图片的完整课程、备课、记录考勤和成绩，并跟踪学习进度。',
         metaTitle: '适合在家教育家庭的 TeacherHubPro',
         title: '在家教育家庭',
-        description: '为在家教育家庭提供计划、记录、学习路径和进度。',
+        description: '为在家教育家庭提供计划、带图片的课程、记录和进度。',
         intro: '为您的在家教育提供条理，免去繁琐事务。',
         n1Title: '每周都有计划',
         n1Text: '每个科目和年级都有包含 Common Core 标准的每周计划。',

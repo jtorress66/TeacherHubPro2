@@ -12,6 +12,10 @@ on:
         description: 'Only these languages (e.g. "en es"); empty takes all seven'
         required: false
         default: ''
+      chapters:
+        description: 'Only these chapters (e.g. "courses"), which costs much less; empty takes the whole tour'
+        required: false
+        default: ''
   pull_request:
     types: [labeled]
 
@@ -30,7 +34,10 @@ jobs:
       DATABASE_URL: postgres://teacherhub:teacherhub@localhost:5432/teacherhub
       TOUR_AI: claude
       TOUR_LOCALES: ${{ inputs.locales }}
+      TOUR_CHAPTERS: ${{ inputs.chapters }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Draws the illustrations of the course lesson.
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     services:
       postgres:
         image: postgres:16-alpine
@@ -43,10 +50,10 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U teacherhub" --health-interval 5s --health-retries 10
     steps:
-      - name: Require the Claude key
-        if: env.ANTHROPIC_API_KEY == ''
+      - name: Require the Claude and OpenAI keys
+        if: env.ANTHROPIC_API_KEY == '' || env.OPENAI_API_KEY == ''
         run: |
-          echo "::error::Add the ANTHROPIC_API_KEY repository secret to retake the tour."
+          echo "::error::Add the ANTHROPIC_API_KEY and OPENAI_API_KEY repository secrets to retake the tour."
           exit 1
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

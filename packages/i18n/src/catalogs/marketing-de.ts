@@ -904,6 +904,17 @@ export const marketingDe: MarketingMessages = {
       title: 'Anwendungsfälle',
       intro: 'TeacherHubPro für die Art, wie Sie unterrichten.',
     },
+    // Courses, as the homeschool page shows them.
+    homeCourses: {
+      cardTitle: 'Kurse mit Bildern',
+      cardText:
+        'Ein ganzer Kurs für Ihr Kind: Die KI schreibt die Lektionen mit Bildern und Übungsfragen, und Sie entscheiden, was Ihr Kind sieht.',
+      title: 'Ein ganzer Kurs für Ihr Kind, bereit zum Unterrichten',
+      intro:
+        'Wählen Sie ein Thema und die Klassenstufe Ihres Kindes. Die KI erstellt den Kurs mit Standards, Bildern und Übungsfragen, und Sie prüfen jede Lektion.',
+      faqQ: 'Kann ich einen ganzen Kurs für mein Kind erstellen?',
+      faqA: 'Ja. Geben Sie einen Titel ein, wählen Sie Fach und Klassenstufe, und die KI schlägt Einheiten und Lektionen vor. Sie schreibt jede Lektion mit einer Illustration und Übungsfragen. Sie können alles ändern, eigene Bilder verwenden, Quellen hinzufügen und sehen, welche Lektionen Ihr Kind beendet hat.',
+    },
     useCases: {
       'classroom-teachers': {
         faq1Q: 'Brauchen meine Lernenden ein Konto?',
@@ -940,7 +951,7 @@ export const marketingDe: MarketingMessages = {
           'Ja. Anwesenheit, Noten und Zeugnisse als PDF bleiben an einem Ort, bereit zum Drucken oder Teilen.',
         faq2Q: 'Brauchen meine Kinder ein Konto?',
         faq2A:
-          'Nein. Sie öffnen Lektionen, Spiele und Lernpfade über einen privaten Link, den Sie widerrufen können.',
+          'Nein. Sie öffnen Kurse, Lektionen, Spiele und Lernpfade über einen privaten Link, den Sie widerrufen können.',
         faq3Q: 'Kann ich mehrere Klassenstufen unterrichten?',
         faq3A:
           'Ja. Legen Sie für jedes Kind oder Fach eine Klasse an und lassen Sie die KI Pläne und Material für jede Klassenstufe erstellen.',
@@ -948,10 +959,11 @@ export const marketingDe: MarketingMessages = {
         faq4A:
           'Eine Reihe kurzer Lektionen mit Überprüfungen, von der KI entworfen und von Ihnen geprüft, bevor Ihr Kind beginnt.',
         metaDescription:
-          'Unterricht planen, Anwesenheit und Noten festhalten, Lernpfade erstellen und Fortschritte verfolgen – in einem Arbeitsbereich für Homeschooling-Familien.',
+          'Ganze Kurse mit Bildern erstellen, Unterricht planen, Anwesenheit und Noten festhalten und Fortschritte verfolgen – für Homeschooling-Familien.',
         metaTitle: 'TeacherHubPro für Homeschooling-Familien',
         title: 'Homeschooling-Familien',
-        description: 'Pläne, Nachweise, Lernpfade und Fortschritt für Homeschooling-Familien.',
+        description:
+          'Pläne, Kurse mit Bildern, Nachweise und Fortschritt für Homeschooling-Familien.',
         intro: 'Struktur für Ihr Homeschooling, ohne Fleißarbeit.',
         n1Title: 'Ein Plan für jede Woche',
         n1Text: 'Wochenpläne mit Common-Core-Standards für jedes Fach und jede Klassenstufe.',

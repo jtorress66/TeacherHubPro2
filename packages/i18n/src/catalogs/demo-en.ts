@@ -111,6 +111,7 @@ export const demoEn = {
       connections: 'Already using Google, Microsoft or Canva?',
       schools: 'What is really happening across your school?',
       growth: 'Who helps the teacher grow?',
+      courses: 'What if a whole course started with one title?',
     },
     chapters: {
       start: {
@@ -185,6 +186,11 @@ export const demoEn = {
       growth: {
         title: 'Grow as a teacher',
         intro: 'A private coach and a library shared by teachers help you keep getting better.',
+      },
+      courses: {
+        title: 'Courses',
+        intro:
+          'Build a whole course with standards, pictures and practice questions, and share it with a private link.',
       },
     },
     steps: {
@@ -632,6 +638,25 @@ export const demoEn = {
         title: 'Share with other teachers',
         text: 'Share rubrics and plans with your school or every teacher. Shared work is reviewed first, and you can copy what others share.',
         alt: 'The shared library with rubrics and plans from teachers.',
+      },
+      courseOutline: {
+        title: 'A whole course from one title',
+        text:
+          'Type a title and choose the subject and grade. AI suggests the units and lessons with standards from your list, and you change anything you like.',
+        alt: 'A course with its units and lessons, each with its standards.',
+      },
+      courseLesson: {
+        title: 'Lessons that come with pictures',
+        text:
+          'AI writes the reading, an illustration and practice questions. Make a new picture with AI, draw a diagram or upload your own. Students see nothing until you say it is ready.',
+        alt:
+          'A course lesson open in the editor, with an illustration made by AI and the buttons to change it.',
+      },
+      courseStudent: {
+        title: 'Students learn from a private link',
+        text:
+          'They read, look at the pictures and answer practice questions on any device, with no account. You see who finished each lesson.',
+        alt: 'A course lesson with an illustration on a student’s phone.',
       },
     },
   },

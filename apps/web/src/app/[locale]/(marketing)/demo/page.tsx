@@ -5,8 +5,14 @@ import { TrialCta } from '../../../../components/marketing-sections.tsx';
 import { DemoVideoPlayer } from '../../../../components/demo-video.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { YouTubeChannelLink } from '../../../../components/social-links.tsx';
-import { tourChapters, tourImage, tourScreens, tourSteps } from '../../../../server/demo-tour.ts';
-import { demoVideo } from '../../../../server/demo-videos.ts';
+import {
+  filmedChapters,
+  tourChapters,
+  tourImage,
+  tourScreens,
+  tourSteps,
+} from '../../../../server/demo-tour.ts';
+import { chapterVideo, demoVideo } from '../../../../server/demo-videos.ts';
 import { fullTour } from '../../../../server/full-tour.ts';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
@@ -55,7 +61,7 @@ export default async function DemoPage(props: LocaleParams) {
       {full && (
         <section className="demo-tour-overview demo-tour-full" aria-labelledby="demo-tour-full">
           <h2 id="demo-tour-full">{t('demo.video.fullTitle')}</h2>
-          <p>{t('demo.video.fullText', { count: tourChapters.length, minutes: full.minutes })}</p>
+          <p>{t('demo.video.fullText', { count: filmedChapters.length, minutes: full.minutes })}</p>
           <DemoVideoPlayer
             video={full.video}
             locale={locale}
@@ -81,7 +87,7 @@ export default async function DemoPage(props: LocaleParams) {
         <div className="demo-tour-chapters">
           {tourChapters.map((chapter, index) => {
             const title = t(`demo.chapters.${chapter.id}.title`);
-            const video = demoVideo(locale, `chapter-${chapter.id}`);
+            const video = chapterVideo(locale, chapter.id);
             return (
               <section key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-heading`}>
                 <p className="demo-tour-kicker">{t('demo.chapterNumber', { n: index + 1 })}</p>

@@ -236,7 +236,7 @@ jobs:
           - name: second
             only: chapter-prep chapter-assignments chapter-gradebook chapter-students chapter-games chapter-live
           - name: third
-            only: chapter-learning chapter-families chapter-substitutes chapter-connections chapter-schools chapter-growth
+            only: chapter-learning chapter-families chapter-substitutes chapter-connections chapter-schools chapter-growth chapter-courses
           - name: full
             only: full
     timeout-minutes: 290

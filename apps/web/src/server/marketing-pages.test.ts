@@ -12,6 +12,7 @@ import {
   legalUpdatedOn,
   marketingPaths,
   pageMetadata,
+  showsCourses,
   robotsRules,
   sitemapEntries,
   useCaseSlugs,
@@ -47,6 +48,10 @@ describe('the marketing pages', () => {
     expect(isFeatureSlug('sso')).toBe(false);
     expect(isUseCaseSlug('tutors')).toBe(true);
     expect(isLegalSlug('soc-2')).toBe(false);
+  });
+
+  it('shows Courses to homeschool families', () => {
+    expect(useCaseSlugs.filter(showsCourses)).toEqual(['homeschool']);
   });
 
   it('lists every public page', () => {

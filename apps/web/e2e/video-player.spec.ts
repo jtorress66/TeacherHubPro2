@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page, type Route } from '@playwright/test';
 import { createTranslator, type Locale } from '@thp/i18n';
-import { tourChapters } from '../src/server/demo-tour.ts';
+import { filmedChapters } from '../src/server/demo-tour.ts';
 import { demoVideosHost } from '../src/server/demo-videos.ts';
 import { fullTour } from '../src/server/full-tour.ts';
 
@@ -120,17 +120,17 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     const section = page.getByRole('region', { name: t('demo.video.fullTitle') });
     await expect(
       section.getByText(
-        t('demo.video.fullText', { count: tourChapters.length, minutes: tour.minutes }),
+        t('demo.video.fullText', { count: filmedChapters.length, minutes: tour.minutes }),
       ),
     ).toBeVisible();
     const chapters = section.getByRole('list', { name: t('demo.contents') });
-    await expect(chapters.getByRole('button')).toHaveCount(tourChapters.length + 1);
+    await expect(chapters.getByRole('button')).toHaveCount(filmedChapters.length + 1);
 
     // Choosing a chapter plays the video from there, and the list and the bar say where it is.
     const video = section.locator('video');
     const at = () => video.evaluate((v: HTMLVideoElement) => v.currentTime);
     const opens = (id: 'live' | 'gradebook') =>
-      tour.chapters[tourChapters.findIndex((chapter) => chapter.id === id) + 1]?.start ?? 0;
+      tour.chapters[filmedChapters.findIndex((chapter) => chapter.id === id) + 1]?.start ?? 0;
     const live = chapters.getByRole('button', { name: t('demo.chapters.live.title') });
     await live.click();
     await expect.poll(at).toBeGreaterThan(opens('live') + 0.2);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tourChapters } from './demo-tour.ts';
+import { filmedChapters } from './demo-tour.ts';
 import { chapterForPath, helpVideoChapters } from './help-videos.ts';
 
 describe('chapterForPath', () => {
@@ -67,7 +67,7 @@ describe('chapterForPath', () => {
   });
 
   it('only points at chapters the /demo tour has videos for', () => {
-    const tour = new Set<string>(tourChapters.map((chapter) => chapter.id));
+    const tour = new Set<string>(filmedChapters.map((chapter) => chapter.id));
     for (const chapter of helpVideoChapters) expect(tour.has(chapter)).toBe(true);
   });
 });

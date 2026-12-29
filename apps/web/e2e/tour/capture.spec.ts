@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { createTranslator, locales } from '@thp/i18n';
-import { tourChapters, tourSteps } from '../../src/server/demo-tour.ts';
+import { tourChapters, tourSteps, type TourChapterId } from '../../src/server/demo-tour.ts';
 import {
   freeSchoolName,
   makeSchoolAdmin,
@@ -27,13 +27,22 @@ import { riversideCrest } from './tour-logo.ts';
 import { scrollTo, windowFor, writeManifest } from './tour-kit.ts';
 import { tourWords, type TourWords } from './tour-words.ts';
 import { answerRequest, askFamilies } from '../consent-helpers.ts';
-import { jobResult, reveal, take, worker, type Tour } from './tour-state.ts';
+import {
+  isWholeTour,
+  jobResult,
+  reveal,
+  take,
+  takesChapter,
+  worker,
+  type Tour,
+} from './tour-state.ts';
+import { courses } from './tour-courses.ts';
 import { students } from './tour-students.ts';
 import { familyCards, project, studyHelper } from './tour-two.ts';
 import { growth, leaders } from './tour-leaders.ts';
 
 // Retakes every screenshot of the /demo tour: `pnpm tour:capture` (all languages) or
-// `TOUR_LOCALES=en pnpm tour:capture`. One teacher per language walks through the app with the
+// `TOUR_LOCALES=en pnpm tour:capture`; `TOUR_CHAPTERS=courses` takes one chapter. One teacher per language walks through the app with the
 // sample class and a few made-up students; nothing here is a real person.
 
 const chosen = (process.env.TOUR_LOCALES ?? '').split(/[\s,]+/u).filter(Boolean);
@@ -53,6 +62,27 @@ const rosterOf = (words: TourWords) =>
     'Ethan,Morales,morales.family@example.com,',
   ].join('\n');
 
+/** The chapters after the first, in the order they build on each other. */
+const chapters: readonly (readonly [TourChapterId, (tour: Tour) => Promise<void>])[] = [
+  ['classes', classes],
+  ['planning', planning],
+  ['assistant', assistant],
+  ['presentations', presentations],
+  ['prep', prep],
+  ['assignments', assignments],
+  ['gradebook', gradebook],
+  ['students', students],
+  ['games', games],
+  ['live', live],
+  ['learning', learning],
+  ['families', families],
+  ['substitutes', substitutes],
+  ['connections', connections],
+  ['schools', schools],
+  ['growth', growth],
+  ['courses', courses],
+];
+
 for (const locale of tourLocales) {
   test(`tour screenshots (${locale})`, async ({ browser }) => {
     test.setTimeout(30 * 60_000);
@@ -69,30 +99,21 @@ for (const locale of tourLocales) {
       links: new Map(),
     };
 
+    // Every chapter needs the first one's account and sample class.
     await test.step('getting started', () => gettingStarted(tour));
-    await test.step('classes', () => classes(tour));
-    await test.step('planning', () => planning(tour));
-    await test.step('assistant', () => assistant(tour));
-    await test.step('presentations', () => presentations(tour));
-    await test.step('prep', () => prep(tour));
-    await test.step('assignments', () => assignments(tour));
-    await test.step('gradebook', () => gradebook(tour));
-    await test.step('students', () => students(tour));
-    await test.step('games', () => games(tour));
-    await test.step('live', () => live(tour));
-    await test.step('learning', () => learning(tour));
-    await test.step('families', () => families(tour));
-    await test.step('substitutes', () => substitutes(tour));
-    await test.step('connections', () => connections(tour));
-    await test.step('schools', () => schools(tour));
-    await test.step('growth', () => growth(tour));
+    for (const [chapter, takeIt] of chapters) {
+      if (takesChapter(chapter)) await test.step(chapter, () => takeIt(tour));
+    }
 
-    expect(tourSteps.map((s) => s.id).filter((id) => !tour.taken.has(id))).toEqual([]);
-    writeManifest(locale, {
-      locale,
-      chapters: tourChapters,
-      steps: tourSteps.map((s) => ({ ...tour.taken.get(s.id), chapter: s.chapter })),
-    });
+    const wanted = tourSteps.filter((s) => takesChapter(s.chapter)).map((s) => s.id);
+    expect(wanted.length).toBeGreaterThan(0);
+    expect(wanted.filter((id) => !tour.taken.has(id))).toEqual([]);
+    if (isWholeTour)
+      writeManifest(locale, {
+        locale,
+        chapters: tourChapters,
+        steps: tourSteps.map((s) => ({ ...tour.taken.get(s.id), chapter: s.chapter })),
+      });
     await context.close();
   });
 }

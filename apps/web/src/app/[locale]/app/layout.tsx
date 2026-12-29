@@ -18,7 +18,7 @@ import {
   type MenuLink,
 } from '../../../server/app-menu.ts';
 import { tourChapters, type TourChapterId } from '../../../server/demo-tour.ts';
-import { demoVideo } from '../../../server/demo-videos.ts';
+import { chapterVideo } from '../../../server/demo-videos.ts';
 import { requireUser } from '../../_lib/auth.ts';
 import { teacherTimeZone } from '../../_lib/time-zone.ts';
 import { localeFrom, type LocaleParams } from '../locale-param.ts';
@@ -87,7 +87,7 @@ export default async function AppLayout(props: LocaleParams & { readonly childre
   // "Watch how" videos for the pages a teacher can open (none once the plan has ended).
   const watchHow: Partial<Record<TourChapterId, WatchHowVideo>> = {};
   for (const chapter of access.hasAccess ? tourChapters : []) {
-    const video = demoVideo(locale, `chapter-${chapter.id}`);
+    const video = chapterVideo(locale, chapter.id);
     const title = t(`demo.chapters.${chapter.id}.title`);
     if (video !== null)
       watchHow[chapter.id] = {

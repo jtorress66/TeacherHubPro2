@@ -113,6 +113,7 @@ export const demoIt: DemoMessages = {
       connections: 'Usa già Google, Microsoft o Canva?',
       schools: 'Che cosa succede davvero nella Sua scuola?',
       growth: 'Chi aiuta l’insegnante a crescere?',
+      courses: 'E se un corso intero iniziasse da un titolo?',
     },
     chapters: {
       start: {
@@ -193,6 +194,11 @@ export const demoIt: DemoMessages = {
         title: 'Crescere come insegnante',
         intro:
           'Un coach privato e una biblioteca condivisa tra insegnanti La aiutano a migliorare sempre.',
+      },
+      courses: {
+        title: 'Corsi',
+        intro:
+          'Crei un corso completo con standard, immagini e domande di esercizio, e lo condivida con un link privato.',
       },
     },
     steps: {
@@ -640,6 +646,25 @@ export const demoIt: DemoMessages = {
         title: 'Condivida con altri insegnanti',
         text: 'Condivida rubriche e piani con la Sua scuola o con tutti gli insegnanti. Il materiale condiviso viene prima controllato e può copiare ciò che condividono gli altri.',
         alt: 'La biblioteca condivisa con rubriche e piani degli insegnanti.',
+      },
+      courseOutline: {
+        title: 'Un corso completo da un titolo',
+        text:
+          'Scriva un titolo e scelga la materia e la classe. L’IA propone le unità e le lezioni con gli standard del Suo elenco, e Lei cambia ciò che vuole.',
+        alt: 'Un corso con le sue unità e lezioni, ognuna con i suoi standard.',
+      },
+      courseLesson: {
+        title: 'Lezioni che arrivano già con le immagini',
+        text:
+          'L’IA scrive la lettura, un’illustrazione e le domande di esercizio. Crei una nuova immagine con l’IA, disegni un diagramma o carichi la Sua. Gli studenti non vedono nulla finché Lei non dice che è pronta.',
+        alt:
+          'Una lezione di un corso aperta nell’editor, con un’illustrazione creata dall’IA e i pulsanti per cambiarla.',
+      },
+      courseStudent: {
+        title: 'Gli studenti imparano da un link privato',
+        text:
+          'Leggono, guardano le immagini e rispondono alle domande di esercizio su qualsiasi dispositivo, senza account. Lei vede chi ha finito ogni lezione.',
+        alt: 'Una lezione di un corso con un’illustrazione sul telefono di uno studente.',
       },
     },
   },

@@ -51,6 +51,8 @@ export interface TourWords {
   /** A real-world project: its angle, and the title the teacher gives it. */
   readonly projectAngle: string;
   readonly projectTitle: string;
+  /** The course AI outlines. */
+  readonly courseTitle: string;
   /** The family card's title, as the teacher checks it. */
   readonly familyCardTitle: string;
   /** A verified impact report and a pilot. */
@@ -125,6 +127,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     helperQuestion: 'Why is it day here when it is night in Australia?',
     projectAngle: 'a shadow clock for our school garden',
     projectTitle: 'Build a shadow clock',
+    courseTitle: 'Fractions in everyday life',
     familyCardTitle: 'Why we have day and night',
     impactTitle: 'Fall attendance report',
     pilotName: 'Winter pilot',
@@ -201,6 +204,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     helperQuestion: '¿Por qué es de día aquí cuando es de noche en Australia?',
     projectAngle: 'un reloj de sombra para el huerto de la escuela',
     projectTitle: 'Construye un reloj de sombra',
+    courseTitle: 'Fracciones en la vida diaria',
     familyCardTitle: 'Por qué hay día y noche',
     impactTitle: 'Informe de asistencia de otoño',
     pilotName: 'Piloto de invierno',
@@ -278,6 +282,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     helperQuestion: 'Pourquoi fait-il jour ici quand il fait nuit en Australie ?',
     projectAngle: 'un cadran solaire pour le jardin de l’école',
     projectTitle: 'Construire un cadran solaire',
+    courseTitle: 'Les fractions au quotidien',
     familyCardTitle: 'Pourquoi il y a le jour et la nuit',
     impactTitle: 'Rapport d’assiduité de l’automne',
     pilotName: 'Pilote d’hiver',
@@ -355,6 +360,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     helperQuestion: 'Por que é dia aqui quando é noite na Austrália?',
     projectAngle: 'um relógio de sol para a horta da escola',
     projectTitle: 'Construa um relógio de sol',
+    courseTitle: 'Frações no dia a dia',
     familyCardTitle: 'Por que existem o dia e a noite',
     impactTitle: 'Relatório de frequência do outono',
     pilotName: 'Piloto de inverno',
@@ -432,6 +438,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     helperQuestion: 'Warum ist es hier Tag, wenn in Australien Nacht ist?',
     projectAngle: 'eine Schattenuhr für unseren Schulgarten',
     projectTitle: 'Baut eine Schattenuhr',
+    courseTitle: 'Brüche im Alltag',
     familyCardTitle: 'Warum es Tag und Nacht gibt',
     impactTitle: 'Anwesenheitsbericht Herbst',
     pilotName: 'Winterpilot',
@@ -509,6 +516,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     helperQuestion: 'Perché qui è giorno quando in Australia è notte?',
     projectAngle: 'una meridiana per l’orto della scuola',
     projectTitle: 'Costruiamo una meridiana',
+    courseTitle: 'Le frazioni nella vita di ogni giorno',
     familyCardTitle: 'Perché ci sono il giorno e la notte',
     impactTitle: 'Rapporto sulle presenze d’autunno',
     pilotName: 'Progetto pilota invernale',
@@ -577,6 +585,7 @@ export const tourWords: Readonly<Record<Locale, TourWords>> = {
     helperQuestion: '为什么我们这里是白天时，澳大利亚是黑夜？',
     projectAngle: '为学校花园做一个影子钟',
     projectTitle: '制作影子钟',
+    courseTitle: '生活中的分数',
     familyCardTitle: '为什么会有白天和黑夜',
     impactTitle: '秋季出勤报告',
     pilotName: '冬季试点',

@@ -25,6 +25,16 @@ describe('the paid tour retake', () => {
     expect(uploadCondition('tour-report')).toBe('${{ always() }}');
   });
 
+  it('can take one chapter again, so a new screen does not pay for the whole tour', () => {
+    expect(workflow).toContain('TOUR_CHAPTERS: ${{ inputs.chapters }}');
+  });
+
+  it('has what real illustrations need, and stops before paying when it does not', () => {
+    expect(workflow).toContain('OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}');
+    expect(workflow).toContain("env.ANTHROPIC_API_KEY == '' || env.OPENAI_API_KEY == ''");
+    expect(config).toContain("PICTURE_PROVIDER: 'openai'");
+  });
+
   it('does not pay to retry a language with real Claude, and stops when two languages fail', () => {
     expect(config).toMatch(/retries: claude \? 0 : 1,/u);
     expect(config).toMatch(/maxFailures: claude \? 2 : 0,/u);

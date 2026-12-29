@@ -1,4 +1,5 @@
 import type { Locale } from '@thp/i18n';
+import { filmedChapters, type TourChapterId } from './demo-tour.ts';
 
 // The narrated /demo videos, stored on Bunny.net. CI → "Make demo videos" (or "Publish demo
 // videos") prints each language's folder; list it here and the /demo page plays that set. A
@@ -37,6 +38,10 @@ export function demoVideo(
   const base = `${demoVideosHost}/${folder}/${id}`;
   return { src: `${base}.mp4`, captions: `${base}.vtt`, poster: `${base}.jpg` };
 }
+
+/** A chapter's narrated video; null until it is filmed. */
+export const chapterVideo = (locale: Locale, chapter: TourChapterId): DemoVideo | null =>
+  filmedChapters.some(({ id }) => id === chapter) ? demoVideo(locale, `chapter-${chapter}`) : null;
 
 /** A video's details as schema.org VideoObject, so search engines can list it as a video. */
 export function videoObjectData(

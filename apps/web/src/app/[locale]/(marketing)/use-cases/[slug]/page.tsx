@@ -5,8 +5,14 @@ import { createTranslator } from '@thp/i18n';
 import type { ArtName } from '../../../../../components/marketing-art.tsx';
 import { Faq, PageIntro, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../../components/marketing-shell.tsx';
+import { TourWalkthrough } from '../../../../../components/tour-walkthrough.tsx';
+import { stepsOf } from '../../../../../server/feature-pages.ts';
 import { marketingMetadata } from '../../../../../server/marketing-metadata.ts';
-import { isUseCaseSlug, useCaseSlugs } from '../../../../../server/marketing-pages.ts';
+import {
+  isUseCaseSlug,
+  showsCourses,
+  useCaseSlugs,
+} from '../../../../../server/marketing-pages.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; slug: string }> };
@@ -38,6 +44,7 @@ export default async function UseCasePage(props: Props) {
   const { slug } = await props.params;
   if (!isUseCaseSlug(slug)) notFound();
   const t = createTranslator(locale);
+  const hasCourses = showsCourses(slug);
   return (
     <MarketingShell locale={locale} path={`/use-cases/${slug}`}>
       <p className="m-breadcrumb">
@@ -49,19 +56,47 @@ export default async function UseCasePage(props: Props) {
       />
       <section className="m-section">
         <Points
-          items={needs.map((n) => ({
-            title: t(`marketing.useCases.${slug}.n${n}Title`),
-            text: t(`marketing.useCases.${slug}.n${n}Text`),
-            art: art[Number(n) - 1] ?? 'check',
-          }))}
+          {...(hasCourses ? { columns: 4 as const } : {})}
+          items={[
+            ...needs.map((n) => ({
+              title: t(`marketing.useCases.${slug}.n${n}Title`),
+              text: t(`marketing.useCases.${slug}.n${n}Text`),
+              art: art[Number(n) - 1] ?? 'check',
+            })),
+            ...(hasCourses
+              ? [
+                  {
+                    title: t('marketing.homeCourses.cardTitle'),
+                    text: t('marketing.homeCourses.cardText'),
+                    art: 'presentations' as const,
+                  },
+                ]
+              : []),
+          ]}
         />
       </section>
+      {hasCourses ? (
+        <TourWalkthrough
+          locale={locale}
+          chapters={['courses']}
+          steps={stepsOf(['courses'])}
+          heading={{
+            title: t('marketing.homeCourses.title'),
+            intro: t('marketing.homeCourses.intro'),
+          }}
+        />
+      ) : null}
       <Faq
         title={t('marketing.useCasesPage.faqTitle')}
-        items={questions.map((n) => ({
-          q: t(`marketing.useCases.${slug}.faq${n}Q`),
-          a: t(`marketing.useCases.${slug}.faq${n}A`),
-        }))}
+        items={[
+          ...(hasCourses
+            ? [{ q: t('marketing.homeCourses.faqQ'), a: t('marketing.homeCourses.faqA') }]
+            : []),
+          ...questions.map((n) => ({
+            q: t(`marketing.useCases.${slug}.faq${n}Q`),
+            a: t(`marketing.useCases.${slug}.faq${n}A`),
+          })),
+        ]}
       />
       <TrialCta locale={locale} />
     </MarketingShell>

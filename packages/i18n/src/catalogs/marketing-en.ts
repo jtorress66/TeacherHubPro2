@@ -871,6 +871,17 @@ export const marketingEn = {
       title: 'Use cases',
       intro: 'TeacherHubPro for the way you teach.',
     },
+    // Courses, as the homeschool page shows them.
+    homeCourses: {
+      cardTitle: 'Courses with pictures',
+      cardText:
+        'A whole course for your child: AI writes the lessons with pictures and practice questions, and you decide what they see.',
+      title: 'A whole course for your child, ready to teach',
+      intro:
+        'Choose a topic and your child’s grade. AI builds the course with standards, pictures and practice questions, and you check every lesson.',
+      faqQ: 'Can I build a whole course for my child?',
+      faqA: 'Yes. Type a title and choose the subject and grade, and AI suggests the units and lessons. It writes each lesson with an illustration and practice questions. You can change anything, use your own pictures, add sources, and see which lessons your child finished.',
+    },
     useCases: {
       'classroom-teachers': {
         faq1Q: 'Do my students need accounts?',
@@ -905,7 +916,7 @@ export const marketingEn = {
           'Yes. Attendance, grades and report card PDFs stay in one place, ready to print or share.',
         faq2Q: 'Do my children need accounts?',
         faq2A:
-          'No. They open lessons, games and learning paths from a private link that you can revoke.',
+          'No. They open courses, lessons, games and learning paths from a private link that you can revoke.',
         faq3Q: 'Can I teach more than one grade?',
         faq3A:
           'Yes. Make a class for each child or subject, and ask the AI for plans and materials at each grade level.',
@@ -913,10 +924,10 @@ export const marketingEn = {
         faq4A:
           'A series of short lessons with checks, drafted by the AI and reviewed by you before your child starts.',
         metaDescription:
-          'Plan lessons, keep attendance and grade records, build learning paths and follow progress, in one workspace made for homeschool families.',
+          'Build whole courses with pictures, plan lessons, keep attendance and grades, and follow progress, in one workspace made for homeschool families.',
         metaTitle: 'TeacherHubPro for homeschool families',
         title: 'Homeschool families',
-        description: 'Plans, records, learning paths and progress for homeschool families.',
+        description: 'Plans, courses with pictures, records and progress for homeschool families.',
         intro: 'Structure for your homeschool, without the busywork.',
         n1Title: 'A plan for every week',
         n1Text: 'Weekly plans with Common Core standards for each subject and grade.',

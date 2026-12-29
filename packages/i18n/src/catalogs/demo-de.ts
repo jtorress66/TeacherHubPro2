@@ -111,6 +111,7 @@ export const demoDe: DemoMessages = {
       connections: 'Nutzen Sie schon Google, Microsoft oder Canva?',
       schools: 'Was passiert wirklich an Ihrer Schule?',
       growth: 'Wer hilft der Lehrkraft beim Wachsen?',
+      courses: 'Und wenn ein ganzer Kurs mit einem Titel beginnt?',
     },
     chapters: {
       start: {
@@ -191,6 +192,11 @@ export const demoDe: DemoMessages = {
         title: 'Als Lehrkraft wachsen',
         intro:
           'Ein privater Coach und eine Bibliothek, die Lehrkräfte teilen, helfen Ihnen, immer besser zu werden.',
+      },
+      courses: {
+        title: 'Kurse',
+        intro:
+          'Erstellen Sie einen ganzen Kurs mit Standards, Bildern und Übungsfragen und teilen Sie ihn über einen privaten Link.',
       },
     },
     steps: {
@@ -638,6 +644,25 @@ export const demoDe: DemoMessages = {
         title: 'Mit anderen Lehrkräften teilen',
         text: 'Teilen Sie Bewertungsraster und Pläne mit Ihrer Schule oder allen Lehrkräften. Geteiltes wird zuerst geprüft, und Sie können übernehmen, was andere teilen.',
         alt: 'Die gemeinsame Bibliothek mit Bewertungsrastern und Plänen von Lehrkräften.',
+      },
+      courseOutline: {
+        title: 'Ein ganzer Kurs aus einem Titel',
+        text:
+          'Geben Sie einen Titel ein und wählen Sie Fach und Klassenstufe. Die KI schlägt Einheiten und Lektionen mit Standards aus Ihrer Liste vor, und Sie ändern, was Sie möchten.',
+        alt: 'Ein Kurs mit seinen Einheiten und Lektionen, jede mit ihren Standards.',
+      },
+      courseLesson: {
+        title: 'Lektionen, die schon Bilder haben',
+        text:
+          'Die KI schreibt den Lesetext, eine Illustration und Übungsfragen. Machen Sie ein neues Bild mit KI, zeichnen Sie ein Diagramm oder laden Sie Ihr eigenes hoch. Die Lernenden sehen nichts, bis Sie sagen, dass die Lektion fertig ist.',
+        alt:
+          'Eine Kurslektion im Editor, mit einer von der KI gemachten Illustration und den Knöpfen zum Ändern.',
+      },
+      courseStudent: {
+        title: 'Lernende öffnen den Kurs über einen privaten Link',
+        text:
+          'Sie lesen, sehen die Bilder an und beantworten Übungsfragen auf jedem Gerät, ohne Konto. Sie als Lehrkraft sehen, wer jede Lektion beendet hat.',
+        alt: 'Eine Kurslektion mit einer Illustration auf dem Handy eines Kindes.',
       },
     },
   },

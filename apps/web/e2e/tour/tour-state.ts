@@ -37,13 +37,22 @@ export interface Tour {
   readonly links: Map<string, string>;
 }
 
+/** `TOUR_CHAPTERS=courses` takes only those chapters again; empty takes them all. */
+const chosen = (process.env.TOUR_CHAPTERS ?? '').split(/[\s,]+/u).filter(Boolean);
+export const isWholeTour = chosen.length === 0;
+export const takesChapter = (chapter: string): boolean => isWholeTour || chosen.includes(chapter);
+
 /** Screenshots a step; `focus` is what the video pops out of the screen. */
 export const take = async (
   tour: Tour,
   step: TourStepId,
   { page = tour.page, focus }: { readonly page?: Page; readonly focus?: Locator } = {},
 ) => {
-  const device = tourSteps.find((s) => s.id === step)?.device ?? 'desktop';
+  const { device, chapter } = tourSteps.find((s) => s.id === step) ?? {
+    device: 'desktop' as const,
+    chapter: '',
+  };
+  if (!takesChapter(chapter)) return;
   tour.taken.set(step, await shot(page, tour.locale, step, device, focus));
 };
 

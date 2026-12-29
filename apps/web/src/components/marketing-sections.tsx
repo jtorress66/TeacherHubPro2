@@ -149,8 +149,9 @@ export function PageIntro(props: { readonly title: string; readonly intro: strin
   );
 }
 
-/** Numbered titled points, as on feature and use-case pages. */
+/** Numbered titled points, as on feature and use-case pages; four share one line on a computer. */
 export function Points(props: {
+  readonly columns?: 4;
   readonly items: readonly {
     readonly title: string;
     readonly text: string;
@@ -160,7 +161,7 @@ export function Points(props: {
   }[];
 }) {
   return (
-    <ul className="m-grid m-grid-2">
+    <ul className={`m-grid ${props.columns === 4 ? 'm-grid-4' : 'm-grid-2'}`}>
       {props.items.map((item) => (
         <li key={item.title} className="card m-card">
           <MarketingArt name={item.art} />

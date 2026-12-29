@@ -7,17 +7,19 @@ import {
   type TourChapterId,
   type TourStepId,
 } from '../server/demo-tour.ts';
-import { demoVideo } from '../server/demo-videos.ts';
+import { chapterVideo } from '../server/demo-videos.ts';
 import { DemoVideoPlayer } from './demo-video.tsx';
 
 /**
  * A feature shown for real: the product tour's narrated video for each chapter, then its
- * screens one by one with what each does, and a link to the full tour.
+ * screens one by one with what each does, and a link to the full tour. Its heading says how it
+ * works, unless the page has its own words for it.
  */
 export function TourWalkthrough(props: {
   readonly locale: Locale;
   readonly chapters: readonly TourChapterId[];
   readonly steps: readonly TourStepId[];
+  readonly heading?: { readonly title: string; readonly intro: string };
 }) {
   const { locale } = props;
   const t = createTranslator(locale);
@@ -25,7 +27,7 @@ export function TourWalkthrough(props: {
   return (
     <>
       {props.chapters.map((chapter) => {
-        const video = demoVideo(locale, `chapter-${chapter}`);
+        const video = chapterVideo(locale, chapter);
         const chapterTitle = t(`demo.chapters.${chapter}.title`);
         return video === null ? null : (
           <section key={chapter} className="m-section feature-video">
@@ -44,7 +46,8 @@ export function TourWalkthrough(props: {
       })}
 
       <section className="m-section" aria-labelledby="feature-how">
-        <h2 id="feature-how">{t('marketing.featuresPage.howTitle')}</h2>
+        <h2 id="feature-how">{props.heading?.title ?? t('marketing.featuresPage.howTitle')}</h2>
+        {props.heading === undefined ? null : <p className="tagline">{props.heading.intro}</p>}
         <ol className="demo-tour-steps feature-steps">
           {steps.map((step, index) => {
             const src = tourImage(locale, step.id);

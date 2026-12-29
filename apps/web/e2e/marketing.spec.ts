@@ -199,6 +199,21 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     await expect(
       page.getByRole('region', { name: t('marketing.useCasesPage.faqTitle') }),
     ).toContainText(t('marketing.useCases.schools.faq3Q'));
+    // Homeschool families see how a course works, with its real screens.
+    await page.goto(`/${locale}/use-cases/homeschool`);
+    await expect(
+      page.getByRole('heading', { name: t('marketing.homeCourses.cardTitle'), exact: true }),
+    ).toBeVisible();
+    const courses = page.getByRole('region', { name: t('marketing.homeCourses.title') });
+    await expect(courses.getByRole('img')).toHaveCount(3);
+    await expect(
+      page.getByRole('region', { name: t('marketing.useCasesPage.faqTitle') }),
+    ).toContainText(t('marketing.homeCourses.faqQ'));
+    expect(await axe(page)).toEqual([]);
+    await expect(courses.getByRole('link').last()).toHaveAttribute(
+      'href',
+      `/${locale}/demo#courses`,
+    );
     await page.goto(`/${locale}/use-cases`);
     await expect(
       page.getByRole('region', { name: t('marketing.useCasesPage.faqTitle') }),
