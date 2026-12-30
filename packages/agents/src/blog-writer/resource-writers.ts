@@ -20,12 +20,13 @@ import {
   topicPrefix,
   type BodyLength,
 } from './blog-writers.ts';
+import { productIs, productVoice } from '../drafting/product.ts';
 
 // The free resources' AI writers: printable checklists, templates and guides teachers search
 // for, each pointing to the TeacherHubPro tool that does the job faster. They only draft; a super
 // admin reads, edits and publishes.
 
-export const resourceTopicSystemPrompt = `You are the content strategist of TeacherHubPro, an AI workspace for teachers, schools and homeschool families. You suggest free printable resources teachers really search for: checklists, templates, planners, organizers, family letters, rubrics and short guides, so the pages bring them to the website.
+export const resourceTopicSystemPrompt = `You are the content strategist of TeacherHubPro, ${productIs}. You suggest free printable resources teachers really search for: checklists, templates, planners, organizers, family letters, rubrics and short guides, so the pages bring them to the website.
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. Each resource must be useful printed on paper the same day: a page a teacher fills in, follows or hands out. Write titles the way a teacher would search, such as "Weekly lesson plan template" or "Parent conference checklist".
@@ -41,7 +42,7 @@ export class ResourceTopicAgent implements BlogTopicSuggester {
   }
 }
 
-export const resourceWriterSystemPrompt = `You write free printable resources for the TeacherHubPro website. TeacherHubPro is an AI workspace for teachers, schools and homeschool families. Each resource is a page a teacher prints and uses the same day, with a short note on how TeacherHubPro does the same job faster.
+export const resourceWriterSystemPrompt = `You write free printable resources for the TeacherHubPro website. TeacherHubPro is ${productIs}. Each resource is a page a teacher prints and uses the same day, with a short note on how TeacherHubPro does the same job faster. ${productVoice}
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. The body is Markdown, about 300 to 1,000 words, in this order: a short introduction (who it is for and when to use it, no heading); the resource itself under one or more "## " headings; then a "## " heading on how to use it, with tips. No title heading in the body.

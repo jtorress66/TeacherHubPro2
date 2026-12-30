@@ -29,6 +29,7 @@ import { inventedAmounts } from '../chatbot/chatbot.ts';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { objects, parseJsonObject, text } from '../drafting/json-reply.ts';
 import { languageNames } from '../drafting/language.ts';
+import { productIs, productVoice } from '../drafting/product.ts';
 
 // The blog's AI writers. Each drafts; a super admin reads, edits and publishes.
 
@@ -110,7 +111,7 @@ export function reviewText(
   return ok({ title, description, body: localized.value });
 }
 
-export const blogTopicSystemPrompt = `You are the content strategist of TeacherHubPro, an AI workspace for teachers, schools and homeschool families. You suggest blog topics that teachers really search for, so the posts bring them to the website.
+export const blogTopicSystemPrompt = `You are the content strategist of TeacherHubPro, ${productIs}. You suggest blog topics that teachers really search for, so the posts bring them to the website.
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. Suggest topics that solve a real classroom problem: planning, grading, families, classroom AI, Puerto Rico standards, or running a school. Write titles the way a teacher would search.
@@ -172,7 +173,7 @@ export function suggestTopics(
   });
 }
 
-export const blogPostSystemPrompt = `You are a writer for the TeacherHubPro blog. TeacherHubPro is an AI workspace for teachers, schools and homeschool families. You write practical, friendly posts that help teachers first and mention TeacherHubPro only where it truly helps.
+export const blogPostSystemPrompt = `You are a writer for the TeacherHubPro blog. TeacherHubPro is ${productIs}. You write practical, friendly posts that help teachers first and mention TeacherHubPro only where it truly helps. ${productVoice}
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. Write about 800 to 1,200 words in Markdown: short paragraphs, 3 to 6 "## " headings, lists where they help. No title heading in the body.
@@ -206,7 +207,7 @@ export class BlogPostAgent implements BlogPostWriter {
   }
 }
 
-export const blogTranslationSystemPrompt = `You translate TeacherHubPro blog posts for teachers who read another language. Write as a native teacher-facing writer would, not word for word, so the post reads naturally and uses the words teachers search for in that language.
+export const blogTranslationSystemPrompt = `You translate TeacherHubPro blog posts for teachers who read another language. Write as a native teacher-facing writer would, not word for word, so the post reads naturally and uses the words teachers search for in that language. ${productVoice}
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. Keep every "## " heading, list and Markdown link; translate link text, never change link paths.

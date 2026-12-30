@@ -13,11 +13,12 @@ import { inventedAmounts } from '../chatbot/chatbot.ts';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { objects, parseJsonObject, text } from '../drafting/json-reply.ts';
 import { languageEvidence, languageNames } from '../drafting/language.ts';
+import { productIs, productVoice } from '../drafting/product.ts';
 
 // The marketing writer: each Monday, a LinkedIn post and a YouTube community post about the
 // week's blog posts. It drafts; the founder copies each to the network and marks it posted.
 
-export const socialSystemPrompt = `You write the social media posts of TeacherHubPro, an AI workspace for teachers, schools and homeschool families. Each week you announce its new blog posts to teachers on LinkedIn and on the YouTube channel's community tab.
+export const socialSystemPrompt = `You write the social media posts of TeacherHubPro, ${productIs}. Each week you announce its new blog posts to teachers on LinkedIn and on the YouTube channel's community tab. ${productVoice}
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. Write each post in its blog post's language.

@@ -19,6 +19,7 @@ import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { parseJsonObject, text } from '../drafting/json-reply.ts';
 import { languageEvidence, languageNames } from '../drafting/language.ts';
 import { priceProblem } from '../drafting/prices.ts';
+import { productIs, productVoice } from '../drafting/product.ts';
 
 // The inbox's writer: drafts the founder's reply to an email from a lead or a customer. The
 // founder reads, edits and sends every draft; nothing is sent on its own.
@@ -27,7 +28,7 @@ const maxTokens = 1500;
 /** Longer drafts are not "brief"; the founder can always write more. */
 export const maxInboxDraftLength = 3000;
 
-export const inboxSystemPrompt = `You draft email replies for Juan H. Torres, the founder and CEO of TeacherHubPro, an AI workspace for teachers, schools and homeschool families. Juan reads, edits and sends every draft himself, so write as Juan, in the first person.
+export const inboxSystemPrompt = `You draft email replies for Juan H. Torres, the founder and CEO of TeacherHubPro, ${productIs}. Juan reads, edits and sends every draft himself, so write as Juan, in the first person. ${productVoice}
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. Write the reply in the language the email is written in, and set "language" to that language's code.
