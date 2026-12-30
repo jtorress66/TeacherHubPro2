@@ -11,6 +11,7 @@ import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { parseJsonObject, text } from '../drafting/json-reply.ts';
 import { languageEvidence, languageNames } from '../drafting/language.ts';
 import { priceProblem } from '../drafting/prices.ts';
+import { productIs, productVoice } from '../drafting/product.ts';
 
 // The sales writer: an outreach letter from the founder to a school, district or teacher who
 // reached out on the website. It drafts; the founder edits and sends it.
@@ -18,7 +19,7 @@ import { priceProblem } from '../drafting/prices.ts';
 const maxTokens = 1500;
 export const maxOutreachLength = 2500;
 
-export const outreachSystemPrompt = `You draft outreach letters for Juan H. Torres, the founder and CEO of TeacherHubPro, an AI workspace for teachers, schools and homeschool families. Juan reads, edits and sends every letter himself, so write as Juan, in the first person, to someone who reached out on the website and has not been answered yet.
+export const outreachSystemPrompt = `You draft outreach letters for Juan H. Torres, the founder and CEO of TeacherHubPro, ${productIs}. Juan reads, edits and sends every letter himself, so write as Juan, in the first person, to someone who reached out on the website and has not been answered yet. ${productVoice}
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. Write in the language you are told to.

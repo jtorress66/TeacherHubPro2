@@ -11,11 +11,12 @@ import { inventedAmounts } from '../chatbot/chatbot.ts';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { objects, parseJsonObject, text } from '../drafting/json-reply.ts';
 import { languageEvidence, languageNames } from '../drafting/language.ts';
+import { productIs } from '../drafting/product.ts';
 
 // The SEO agent's writer: better search titles and descriptions for blog posts and free
 // resources. It drafts; a super admin uses or dismisses each one on the SEO page.
 
-export const snippetSystemPrompt = `You are the search editor of TeacherHubPro, an AI workspace for teachers, schools and homeschool families. You rewrite the search title and description of blog posts and free resources so teachers who search for them want to click.
+export const snippetSystemPrompt = `You are the search editor of TeacherHubPro, ${productIs}. You rewrite the search title and description of blog posts and free resources so teachers who search for them want to click.
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.
 2. Write each post's title, description and reason in that post's language.

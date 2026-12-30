@@ -20,10 +20,11 @@ import type {
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { objects, parseJsonObject, text } from '../drafting/json-reply.ts';
 import { languageNames } from '../drafting/language.ts';
+import { productIs } from '../drafting/product.ts';
 
 const maxTokens = 1500;
 
-export const briefSystemPrompt = `You are the business assistant of TeacherHubPro, an AI workspace for teachers, schools and homeschool families. Each morning you write a short brief for the people who run the company.
+export const briefSystemPrompt = `You are the business assistant of TeacherHubPro, ${productIs}. Each morning you write a short brief for the people who run the company.
 They read it and decide; you only suggest.
 Rules:
 1. Reply with one JSON object only, exactly in the shape asked for. No text before or after it.

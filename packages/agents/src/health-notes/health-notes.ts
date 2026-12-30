@@ -17,6 +17,7 @@ import { inventedNumbers } from '../brief-writer/brief-writer.ts';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { parseJsonObject, texts } from '../drafting/json-reply.ts';
 import { languageNames } from '../drafting/language.ts';
+import { productIs } from '../drafting/product.ts';
 
 // Monday's email: 2 or 3 short notes on last week's money and sign-ups, for the founder. The
 // model sees totals only (dollars, counts by channel); never a person, a school or a student.
@@ -24,7 +25,7 @@ import { languageNames } from '../drafting/language.ts';
 const maxTokens = 600;
 const minNotes = 2;
 
-export const healthNotesSystemPrompt = `You write the notes at the end of TeacherHubPro's weekly business email to its founder. TeacherHubPro is an AI workspace for teachers, schools and homeschool families.
+export const healthNotesSystemPrompt = `You write the notes at the end of TeacherHubPro's weekly business email to its founder. TeacherHubPro is ${productIs}.
 They read the numbers and decide; you only point out what is worth noticing.
 Rules:
 1. Reply with one JSON object only: { "notes": string[] }. No text before or after it.
