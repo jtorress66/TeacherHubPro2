@@ -1900,6 +1900,8 @@ progress {
 }
 
 .m-intro h1 {
+  hyphens: auto;
+  overflow-wrap: anywhere;
   font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem);
 }
 
@@ -1997,6 +1999,24 @@ progress {
 
 .m-trust p {
   color: var(--fg);
+}
+
+/* On a phone a titled card puts its text under the title: side by side, long words ran off it. */
+@media (max-width: 40rem) {
+  .m-trust:has(h3) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .m-trust:has(h3) p {
+    grid-column: 1 / -1;
+  }
+
+  .m-trust p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }
 
 .m-price {
@@ -2159,7 +2179,10 @@ progress {
   list-style: none;
 }
 
+/* Long German words break instead of making a phone's page scroll sideways. */
 .m-footer-col a {
+  hyphens: auto;
+  overflow-wrap: anywhere;
   color: var(--muted);
   text-decoration: none;
 }
@@ -2315,7 +2338,7 @@ html:has(.m-chat) {
 
 @media (max-width: 56rem) {
   .m-footer {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .m-footer-brand {

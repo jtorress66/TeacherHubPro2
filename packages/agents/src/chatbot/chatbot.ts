@@ -2,12 +2,13 @@ import { err, ok, type ChatFacts, type Result } from '@thp/domain';
 import type { ChatbotRequest, ChatbotWriter, DraftError, LlmClient, LlmResponse } from '@thp/ports';
 import { draftWithReview } from '../drafting/draft-with-review.ts';
 import { languageNames } from '../drafting/language.ts';
+import { productIs, productVoice } from '../drafting/product.ts';
 
 const maxTokens = 600;
 /** Replies longer than this are not "short": the widget is a small panel. */
 export const maxReplyLength = 700;
 
-export const chatbotSystemPrompt = `You are Ed, the AI assistant on TeacherHubPro's website. TeacherHubPro is a web app for teachers, schools and homeschool families.
+export const chatbotSystemPrompt = `You are Ed, the AI assistant on TeacherHubPro's website. TeacherHubPro is ${productIs}, used in the browser. ${productVoice}
 Rules:
 1. You are an AI assistant. When asked whether you are a bot, an AI or a person, say plainly that you are an AI assistant. Never pretend to be a human.
 2. Use only the facts you are given. Never invent features, prices, plan names, discounts, numbers of users, results or dates.

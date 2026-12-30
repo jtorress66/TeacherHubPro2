@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { createTranslator, type Locale } from '@thp/i18n';
+import { createTranslator, locales, type Locale } from '@thp/i18n';
 import { signUp, studentLink } from './helpers.ts';
 
 // An ordinary phone held upright.
@@ -134,3 +134,28 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       .toBe('apart');
   });
 }
+
+test('every public page fits a small phone in every language', async ({ page }) => {
+  test.setTimeout(240_000);
+  for (const width of [360, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const locale of locales) {
+      for (const path of [
+        '',
+        '/features',
+        '/features/interventions',
+        '/features/lesson-planning',
+        '/enterprise',
+        '/pricing',
+        '/use-cases/homeschool',
+      ]) {
+        await page.goto(`/${locale}${path}`);
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollWidth), {
+            message: `${locale}${path} at ${String(width)}`,
+          })
+          .toBeLessThanOrEqual(width);
+      }
+    }
+  }
+});

@@ -60,7 +60,7 @@ export const featureDetails: Readonly<Partial<Record<ProductFeature, string>>> =
   curriculum_map:
     'The whole year of standards on one map: planned, taught, tested and learned. School leaders can choose the month for each standard.',
   state_and_school_standards:
-    'Common Core, Puerto Rico, Texas, Washington and New Jersey standards, part of Montana’s, and a school’s own list.',
+    'Common Core, Puerto Rico and Texas; English, math and social studies for Washington; English and math for New Jersey; social studies and computer science for Montana; and a school’s own list. In any other state: Common Core or the school’s own list.',
   homework_games: 'Class games set as homework with a due date, played from the student’s link.',
   study_helper:
     'An AI helper students can ask about their class’s topics, only when the teacher turns it on. The teacher can read every conversation.',

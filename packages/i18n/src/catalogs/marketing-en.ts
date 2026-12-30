@@ -341,7 +341,7 @@ export const marketingEn = {
     feature: {
       lesson_planner: {
         title: 'Lesson planner',
-        text: 'Weekly plans with Common Core standards, drafted by AI and edited by you.',
+        text: 'Weekly plans that follow the standards you choose, drafted by AI and edited by you.',
       },
       courses: {
         title: 'Courses',
@@ -416,7 +416,7 @@ export const marketingEn = {
       prepAgent:
         'Prep Agent: one sentence becomes a week of lesson plans, slides, worksheets, a Friday quiz and a parent email, ready for you to review',
       planner:
-        'AI lesson planner with Common Core and Puerto Rico standards, in a simple or classic plan layout',
+        'AI lesson planner with Common Core, Puerto Rico and Texas standards, the lists available for Washington, New Jersey and Montana, or your school’s own, in a simple or classic plan layout',
       courses:
         'Courses: whole courses with units and lessons that follow your standards, with AI-drafted readings, pictures and practice questions, shared through private student links',
       assistant:
@@ -723,7 +723,7 @@ export const marketingEn = {
       'lesson-planning': {
         faq1Q: 'Which standards can I use?',
         faq1A:
-          'Common Core and the Puerto Rico standards. Codes come from the official lists for the subject and grade, and the AI never invents a code.',
+          'Common Core, Puerto Rico and Texas. Also English, math and social studies for Washington; English and math for New Jersey; and social studies and computer science for Montana. In any other state, use Common Core or add your school’s own list. Codes come from the official lists, and the AI never invents one.',
         faq2Q: 'Can I print my plans?',
         faq2A:
           'Yes. Choose a simple or classic plan layout, then print it or save it as a PDF. You can also save your own templates and duplicate a week.',
@@ -734,11 +734,11 @@ export const marketingEn = {
         faq4A:
           'Yes. The Prep Agent turns one sentence about next week into plans, slides, worksheets, a Friday quiz and a parent email, all as drafts for you to review.',
         metaDescription:
-          'Weekly lesson plans with Common Core standards, drafted by AI and edited by you.',
+          'Weekly lesson plans with Common Core, Puerto Rico, Texas, Washington, New Jersey or Montana standards, drafted by AI and edited by you.',
         metaTitle: 'AI lesson planner with Common Core standards',
         title: 'Lesson planning',
         description:
-          'Weekly lesson plans with Common Core standards, drafted by AI and edited by you.',
+          'Weekly lesson plans with Common Core, Puerto Rico, Texas, Washington, New Jersey or Montana standards, drafted by AI and edited by you.',
         intro:
           'Plan a week in minutes, follow your standards, and see the whole year on one map: planned, taught, tested and learned.',
         p1Title: 'Weekly and Conversational English plans',
@@ -747,9 +747,9 @@ export const marketingEn = {
         p2Title: 'AI drafts, you decide',
         p2Text:
           'Ask for a draft for your subject, grade and topic; nothing is saved until you edit and save it.',
-        p3Title: 'Real Common Core codes',
+        p3Title: 'Real standards codes',
         p3Text:
-          'Standards come from the official Common Core list for the subject and grade; codes are checked, never invented.',
+          'Codes come from the official list you choose, or from your school’s own list. They are checked, never invented.',
         p4Title: 'Templates, folders and printing',
         p4Text:
           'Save templates, organize plans in folders, duplicate a week, see a calendar, and print or save as PDF.',
@@ -915,7 +915,7 @@ export const marketingEn = {
       intro:
         'Every AI feature in TeacherHubPro makes a draft. You review, edit and approve before anything reaches students or families.',
       listTitle: 'What the AI can draft',
-      planner: 'Weekly lesson plans with Common Core codes',
+      planner: 'Weekly lesson plans with codes from the standards you choose',
       assistant: 'Worksheets, quizzes, summaries and activities',
       slides: 'Presentation slides',
       extractor: 'Online test questions from a PDF',
@@ -1014,7 +1014,7 @@ export const marketingEn = {
         intro:
           'The intelligent education operating system for your homeschool: courses, plans, records and progress, all connected.',
         n1Title: 'A plan for every week',
-        n1Text: 'Weekly plans with Common Core standards for each subject and grade.',
+        n1Text: 'Weekly plans for each subject and grade, with the standards you choose.',
         n2Title: 'Records you can show',
         n2Text: 'Attendance, grades and report cards kept in one place.',
         n3Title: 'Learning at their pace',

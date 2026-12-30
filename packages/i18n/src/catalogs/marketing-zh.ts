@@ -321,7 +321,7 @@ export const marketingZh: MarketingMessages = {
     feature: {
       lesson_planner: {
         title: '备课计划',
-        text: '包含 Common Core 标准的每周计划，由 AI 起草，由您修改。',
+        text: '遵循您所选标准的每周计划，由 AI 起草，由您修改。',
       },
       courses: {
         title: '课程',
@@ -394,7 +394,8 @@ export const marketingZh: MarketingMessages = {
       title: '全部包含',
       intro: 'TeacherHubPro 现有的全部功能，一览无余。',
       prepAgent: '备课助手：一句话生成一周的教案、幻灯片、练习单、周五小测和家长邮件，供您审阅',
-      planner: 'AI 教案规划，支持共同核心标准（Common Core）和波多黎各标准，提供简洁或经典版式',
+      planner:
+        'AI 教案规划，支持共同核心标准（Common Core）、波多黎各和得克萨斯州标准，华盛顿州、新泽西州和蒙大拿州的可用列表，或贵校自己的列表，提供简洁或经典版式',
       courses:
         '课程：按照您的标准创建包含单元和课时的完整课程，由 AI 起草阅读内容、图片和练习题，并通过学生私人链接分享',
       assistant: 'AI 助手：生成练习单、测验、摘要和活动，并支持英语学习者（ESL）',
@@ -662,7 +663,8 @@ export const marketingZh: MarketingMessages = {
       },
       'lesson-planning': {
         faq1Q: '可以使用哪些课程标准？',
-        faq1A: 'Common Core 和波多黎各课程标准。代码来自各学科和年级的官方列表，AI 从不编造代码。',
+        faq1A:
+          'Common Core、波多黎各和得克萨斯州标准；还有华盛顿州的英语、数学和社会研究，新泽西州的英语和数学，以及蒙大拿州的社会研究和计算机科学。在其他州，可使用 Common Core 或添加贵校自己的列表。代码来自官方列表，AI 从不编造代码。',
         faq2Q: '可以打印我的教案吗？',
         faq2A:
           '可以。选择简洁或经典的教案版式，然后打印或保存为 PDF。您还可以保存自己的模板并复制一整周。',
@@ -671,18 +673,20 @@ export const marketingZh: MarketingMessages = {
         faq4Q: '它能帮我规划一整周吗？',
         faq4A:
           '能。备课助手会把一句关于下周的话变成教案、幻灯片、练习题、周五测验和给家长的邮件，全部作为草稿供您审核。',
-        metaDescription: '包含 Common Core 标准的每周教案，由 AI 起草，由您修改。',
+        metaDescription:
+          '支持 Common Core、波多黎各、得克萨斯、华盛顿、新泽西或蒙大拿标准的每周教案，由 AI 起草，由您修改。',
         metaTitle: 'AI 备课与课程标准',
         title: '备课',
-        description: '包含 Common Core 标准的每周教案，由 AI 起草，由您修改。',
+        description:
+          '支持 Common Core、波多黎各、得克萨斯、华盛顿、新泽西或蒙大拿标准的每周教案，由 AI 起草，由您修改。',
         intro:
           '几分钟内规划一周，遵循您的标准，并在一张地图上查看全年：已计划、已教授、已测试、已掌握。',
         p1Title: '每周计划和英语会话计划',
         p1Text: '目标、技能、标准和每日活动，采用教师已经在用的格式。',
         p2Title: 'AI 起草，您来决定',
         p2Text: '根据您的科目、年级和主题请求草稿；在您修改并保存之前，不会保存任何内容。',
-        p3Title: '真实的 Common Core 代码',
-        p3Text: '标准来自该科目和年级的官方 Common Core 列表；代码都经过核对，绝不凭空编造。',
+        p3Title: '真实的标准代码',
+        p3Text: '代码来自您选择的官方列表，或贵校自己的列表；都经过核对，绝不凭空编造。',
         p4Title: '模板、文件夹和打印',
         p4Text: '保存模板、用文件夹整理计划、复制一周、查看日历，以及打印或另存为 PDF。',
       },
@@ -822,7 +826,7 @@ export const marketingZh: MarketingMessages = {
       intro:
         'TeacherHubPro 中的每项 AI 功能都只生成草稿。在任何内容发送给学生或家庭之前，由您审阅、修改和批准。',
       listTitle: 'AI 可以起草的内容',
-      planner: '带有 Common Core 代码的每周教案',
+      planner: '带有您所选标准代码的每周教案',
       assistant: '练习题、测验、摘要和活动',
       slides: '演示幻灯片',
       extractor: '从 PDF 提取在线测试题目',
@@ -909,7 +913,7 @@ export const marketingZh: MarketingMessages = {
         description: '为在家教育家庭提供计划、带图片的课程、记录和进度。',
         intro: '适合在家教育的智能教育操作系统：课程、教案、记录和进度，全部互联。',
         n1Title: '每周都有计划',
-        n1Text: '每个科目和年级都有包含 Common Core 标准的每周计划。',
+        n1Text: '每个科目和年级的每周计划，使用您选择的标准。',
         n2Title: '可以出示的记录',
         n2Text: '考勤、成绩和成绩单保存在同一个地方。',
         n3Title: '按孩子的节奏学习',

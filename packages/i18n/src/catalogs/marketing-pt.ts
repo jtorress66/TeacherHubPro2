@@ -351,7 +351,7 @@ export const marketingPt: MarketingMessages = {
     feature: {
       lesson_planner: {
         title: 'Planejador de aulas',
-        text: 'Planos semanais com padrões Common Core, rascunhados pela IA e editados por você.',
+        text: 'Planos semanais que seguem os padrões que você escolher, rascunhados pela IA e editados por você.',
       },
       courses: {
         title: 'Cursos',
@@ -426,7 +426,7 @@ export const marketingPt: MarketingMessages = {
       prepAgent:
         'Agente de preparação: uma frase vira uma semana de planos de aula, slides, fichas, um quiz de sexta-feira e um e-mail para as famílias, prontos para você revisar',
       planner:
-        'Planejador de aulas com IA e padrões Common Core e de Porto Rico, em layout simples ou clássico',
+        'Planejador de aulas com IA e padrões Common Core, de Porto Rico e do Texas, as listas disponíveis de Washington, Nova Jersey e Montana, ou a da sua escola, em layout simples ou clássico',
       courses:
         'Cursos: cursos completos com unidades e lições que seguem seus padrões, com leituras, imagens e perguntas de prática rascunhadas pela IA, compartilhados por links privados',
       assistant:
@@ -737,7 +737,7 @@ export const marketingPt: MarketingMessages = {
       'lesson-planning': {
         faq1Q: 'Quais padrões posso usar?',
         faq1A:
-          'Common Core e os padrões de Porto Rico. Os códigos vêm das listas oficiais de cada disciplina e ano, e a IA nunca inventa um código.',
+          'Common Core, Porto Rico e Texas. Também inglês, matemática e estudos sociais de Washington; inglês e matemática de Nova Jersey; e estudos sociais e computação de Montana. Em qualquer outro estado, use o Common Core ou adicione a lista da sua escola. Os códigos vêm das listas oficiais, e a IA nunca inventa um.',
         faq2Q: 'Posso imprimir meus planos?',
         faq2A:
           'Sim. Escolha um formato de plano simples ou clássico e depois imprima ou salve como PDF. Você também pode salvar seus próprios modelos e duplicar uma semana.',
@@ -748,11 +748,11 @@ export const marketingPt: MarketingMessages = {
         faq4A:
           'Sim. O Agente de Preparação transforma uma frase sobre a próxima semana em planos, slides, folhas de atividades, um quiz de sexta-feira e um e-mail para as famílias, tudo como rascunho para você revisar.',
         metaDescription:
-          'Planos de aula semanais com padrões Common Core, rascunhados pela IA e editados por você.',
+          'Planos de aula semanais com padrões Common Core, de Porto Rico, Texas, Washington, Nova Jersey ou Montana, rascunhados pela IA e editados por você.',
         metaTitle: 'Planejamento de aulas com IA e padrões',
         title: 'Planejamento de aulas',
         description:
-          'Planos de aula semanais com padrões Common Core, rascunhados pela IA e editados por você.',
+          'Planos de aula semanais com padrões Common Core, de Porto Rico, Texas, Washington, Nova Jersey ou Montana, rascunhados pela IA e editados por você.',
         intro:
           'Planeje uma semana em minutos, siga seus padrões e veja o ano inteiro em um mapa: planejado, ensinado, avaliado e aprendido.',
         p1Title: 'Planos semanais e de Inglês Conversacional',
@@ -761,9 +761,9 @@ export const marketingPt: MarketingMessages = {
         p2Title: 'A IA faz o rascunho, você decide',
         p2Text:
           'Peça um rascunho para sua disciplina, série e tema; nada é salvo até você editar e salvar.',
-        p3Title: 'Códigos Common Core reais',
+        p3Title: 'Códigos de padrões reais',
         p3Text:
-          'Os padrões vêm da lista oficial do Common Core para a disciplina e a série; os códigos são verificados, nunca inventados.',
+          'Os códigos vêm da lista oficial que você escolher ou da lista da sua escola. São verificados, nunca inventados.',
         p4Title: 'Modelos, pastas e impressão',
         p4Text:
           'Salve modelos, organize planos em pastas, duplique uma semana, veja um calendário e imprima ou salve em PDF.',
@@ -937,7 +937,7 @@ export const marketingPt: MarketingMessages = {
       intro:
         'Todo recurso de IA do TeacherHubPro cria um rascunho. Você revisa, edita e aprova antes que algo chegue aos alunos ou às famílias.',
       listTitle: 'O que a IA pode rascunhar',
-      planner: 'Planos de aula semanais com códigos Common Core',
+      planner: 'Planos de aula semanais com códigos dos padrões que você escolher',
       assistant: 'Folhas de atividades, quizzes, resumos e atividades',
       slides: 'Slides de apresentação',
       extractor: 'Questões de provas on-line a partir de um PDF',
@@ -1038,7 +1038,7 @@ export const marketingPt: MarketingMessages = {
         intro:
           'O sistema operacional inteligente da educação para quem educa em casa: cursos, planos, registros e progresso, tudo conectado.',
         n1Title: 'Um plano para cada semana',
-        n1Text: 'Planos semanais com padrões Common Core para cada disciplina e série.',
+        n1Text: 'Planos semanais para cada disciplina e série, com os padrões que você escolher.',
         n2Title: 'Registros que você pode mostrar',
         n2Text: 'Frequência, notas e boletins guardados em um só lugar.',
         n3Title: 'Aprendendo no ritmo deles',

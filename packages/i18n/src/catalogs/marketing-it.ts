@@ -351,7 +351,7 @@ export const marketingIt: MarketingMessages = {
     feature: {
       lesson_planner: {
         title: 'Pianificatore di lezioni',
-        text: "Piani settimanali con gli standard Common Core, abbozzati dall'IA e modificati da Lei.",
+        text: 'Piani settimanali che seguono gli standard scelti da Lei, preparati dall’IA e modificati da Lei.',
       },
       courses: {
         title: 'Corsi',
@@ -426,7 +426,7 @@ export const marketingIt: MarketingMessages = {
       prepAgent:
         'Agente di preparazione: una frase diventa una settimana di piani di lezione, slide, schede, un quiz del venerdì e un’email per le famiglie, pronti da rivedere',
       planner:
-        'Pianificatore di lezioni con IA e standard Common Core e di Porto Rico, in layout semplice o classico',
+        'Pianificatore di lezioni con IA e standard Common Core, di Porto Rico e del Texas, gli elenchi disponibili per Washington, New Jersey e Montana, o quello della Sua scuola, in layout semplice o classico',
       courses:
         'Corsi: corsi completi con unità e lezioni secondo i Suoi standard, con letture, immagini e domande di esercizio preparate dall’IA, condivisi con link privati',
       assistant:
@@ -739,7 +739,7 @@ export const marketingIt: MarketingMessages = {
       'lesson-planning': {
         faq1Q: 'Quali standard posso usare?',
         faq1A:
-          "Il Common Core e gli standard di Porto Rico. I codici provengono dagli elenchi ufficiali per ogni materia e classe, e l'IA non inventa mai un codice.",
+          'Common Core, Porto Rico e Texas. Anche inglese, matematica e studi sociali per Washington; inglese e matematica per il New Jersey; studi sociali e informatica per il Montana. In ogni altro Stato, usi il Common Core o aggiunga l’elenco della Sua scuola. I codici provengono dagli elenchi ufficiali, e l’IA non ne inventa mai uno.',
         faq2Q: 'Posso stampare i miei piani?',
         faq2A:
           'Sì. Scelga un formato di piano semplice o classico, poi lo stampi o lo salvi in PDF. Può anche salvare i Suoi modelli e duplicare una settimana.',
@@ -750,11 +750,11 @@ export const marketingIt: MarketingMessages = {
         faq4A:
           "Sì. L'Agente di preparazione trasforma una frase sulla prossima settimana in piani, diapositive, schede, un quiz del venerdì e un'email per le famiglie, tutto in bozza da rivedere.",
         metaDescription:
-          "Piani di lezione settimanali con gli standard Common Core, abbozzati dall'IA e modificati da Lei.",
+          'Piani settimanali con gli standard Common Core, di Porto Rico, Texas, Washington, New Jersey o Montana, preparati dall’IA e modificati da Lei.',
         metaTitle: "Pianificazione delle lezioni con l'IA",
         title: 'Pianificazione delle lezioni',
         description:
-          "Piani di lezione settimanali con gli standard Common Core, abbozzati dall'IA e modificati da Lei.",
+          'Piani settimanali con gli standard Common Core, di Porto Rico, Texas, Washington, New Jersey o Montana, preparati dall’IA e modificati da Lei.',
         intro:
           'Pianifichi una settimana in pochi minuti, segua i Suoi standard e veda tutto l’anno in una mappa: pianificato, insegnato, verificato e appreso.',
         p1Title: 'Piani settimanali e di inglese conversazionale',
@@ -763,9 +763,9 @@ export const marketingIt: MarketingMessages = {
         p2Title: "L'IA abbozza, Lei decide",
         p2Text:
           'Chieda una bozza per la Sua materia, classe e argomento; nulla viene salvato finché Lei non lo modifica e lo salva.',
-        p3Title: 'Codici Common Core reali',
+        p3Title: 'Codici di standard reali',
         p3Text:
-          "Gli standard provengono dall'elenco ufficiale Common Core per la materia e la classe; i codici sono verificati, mai inventati.",
+          'I codici provengono dall’elenco ufficiale che Lei sceglie o da quello della Sua scuola. Sono verificati, mai inventati.',
         p4Title: 'Modelli, cartelle e stampa',
         p4Text:
           'Salvi modelli, organizzi i piani in cartelle, duplichi una settimana, consulti un calendario e stampi o salvi in PDF.',
@@ -939,7 +939,7 @@ export const marketingIt: MarketingMessages = {
       intro:
         'Ogni funzionalità di IA in TeacherHubPro produce una bozza. Lei rivede, modifica e approva prima che qualcosa raggiunga studenti o famiglie.',
       listTitle: "Cosa può abbozzare l'IA",
-      planner: 'Piani di lezione settimanali con codici Common Core',
+      planner: 'Piani di lezione settimanali con i codici degli standard scelti da Lei',
       assistant: 'Schede di esercizi, quiz, riassunti e attività',
       slides: 'Diapositive di presentazione',
       extractor: 'Domande di verifiche online da un PDF',
@@ -1041,7 +1041,7 @@ export const marketingIt: MarketingMessages = {
         intro:
           'Il sistema operativo educativo intelligente per l’istruzione parentale: corsi, piani, registri e progressi, tutto connesso.',
         n1Title: 'Un piano per ogni settimana',
-        n1Text: 'Piani settimanali con gli standard Common Core per ogni materia e classe.',
+        n1Text: 'Piani settimanali per ogni materia e classe, con gli standard scelti da Lei.',
         n2Title: 'Registri da poter mostrare',
         n2Text: 'Presenze, voti e pagelle conservati in un unico posto.',
         n3Title: 'Imparare al proprio ritmo',
