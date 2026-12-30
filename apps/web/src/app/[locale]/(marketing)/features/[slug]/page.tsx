@@ -50,6 +50,7 @@ export default async function FeaturePage(props: Props) {
         <Link href={`/${locale}/features`}>← {t('marketing.featuresPage.allFeatures')}</Link>
       </p>
       <section className="m-section m-intro">
+        <p className="m-position">{t(`positioning.${page.position}Title`)}</p>
         <h1>{title}</h1>
         <p className="tagline">{t(`marketing.features.${slug}.intro`)}</p>
         <p>

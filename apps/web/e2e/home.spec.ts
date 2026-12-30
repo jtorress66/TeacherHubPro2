@@ -61,12 +61,12 @@ test.describe('home page languages', () => {
     page,
   }) => {
     for (const locale of ['en', 'es'] as const) {
-      const home = catalogs[locale].home;
+      const { positioning } = catalogs[locale];
       await page.goto(`/${locale}`);
       await expect(page.locator('.hero-phrase')).toHaveText([
-        home.phraseLessons,
-        home.phraseAi,
-        home.phraseWorkflow,
+        positioning.phrasePlanning,
+        positioning.phraseSupport,
+        positioning.phraseFamily,
       ]);
     }
   });
@@ -179,6 +179,24 @@ for (const locale of ['en', 'es'] as const) {
       await expect(page.locator('.hero-facts')).toContainText(
         text.factTrial.replace('{days}', '7'),
       );
+    });
+
+    test('the hero says what TeacherHubPro is, and each of its six parts opens its page', async ({
+      page,
+    }) => {
+      const t = createTranslator(locale);
+      await page.goto(`/${locale}`);
+      await expect(page.locator('#hero')).toContainText(t('positioning.name'));
+      await expect(page.locator('#hero')).toContainText(t('positioning.lead'));
+      const system = page.getByRole('region', { name: t('positioning.title') });
+      await expect(system.getByRole('heading', { level: 3 })).toHaveCount(6);
+      await expect(system.getByRole('link')).toHaveCount(6);
+      await system.getByRole('link', { name: t('marketing.features.interventions.title') }).click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/features/interventions$`, 'u'));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        t('marketing.features.interventions.title'),
+      );
+      await expect(page.getByText(t('positioning.interventionsTitle'))).toBeVisible();
     });
 
     test('the features come as three pillars, each with a real screen and its features', async ({

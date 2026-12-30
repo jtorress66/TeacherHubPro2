@@ -4,6 +4,7 @@ import { schoolNewsEn } from './school-news-en.ts';
 import { lunchMenuEn } from './lunch-menu-en.ts';
 import { homeworkEn } from './homework-en.ts';
 import { coursesEn } from './courses-en.ts';
+import { positioningEn } from './positioning-en.ts';
 import { gamesGuideEn } from './games-guide-en.ts';
 import { documentsEn } from './documents-en.ts';
 import { consentEn } from './consent-en.ts';
@@ -43,6 +44,7 @@ export const en = {
   ...lunchMenuEn,
   ...homeworkEn,
   ...coursesEn,
+  ...positioningEn,
   ...gamesGuideEn,
   app: {
     name: 'TeacherHubPro',
@@ -53,9 +55,6 @@ export const en = {
       'TeacherHubPro drafts the lesson plans, slides, worksheets, Friday quiz and parent note, and nothing reaches students or families until you approve it.',
     getStarted: 'Start your free trial',
     logIn: 'Log in',
-    phraseLessons: 'Lesson Planning',
-    phraseAi: 'AI Teaching Tools',
-    phraseWorkflow: 'Teacher-Friendly Workflow',
   },
   language: {
     label: 'Language',

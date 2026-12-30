@@ -20,7 +20,8 @@ export const marketingEn = {
       startTrial: 'Start free trial',
     },
     footer: {
-      tagline: 'The AI teaching workspace for teachers, schools and homeschool families.',
+      tagline:
+        'The intelligent education operating system for teachers, schools and homeschool families.',
       product: 'Product',
       useCases: 'Use cases',
       company: 'Company',
@@ -57,11 +58,11 @@ export const marketingEn = {
       testimonialsTitle: 'What teachers say',
       translatedNote: 'Translated from English',
       teacherRole: 'Teacher',
-      metaTitle: 'TeacherHubPro: your AI teaching workspace',
+      metaTitle: 'TeacherHubPro: intelligent education operating system',
       metaDescription:
-        'Plan lessons, take attendance, grade, make slides, games and quizzes, and share progress with families, with AI that drafts and you decide. Free 7-day trial.',
+        'Plan lessons, grade, support each student and partner with families in one intelligent education operating system. AI drafts, you decide. Free 7-day trial.',
       featuresTitle: 'Everything a teaching week needs',
-      featuresIntro: 'One workspace for planning, teaching, grading and families.',
+      featuresIntro: 'One connected system for planning, teaching, grading and families.',
       howTitle: 'How it works',
       how1Title: 'Set up your classes',
       how1Text: 'Add a class and import your roster from a spreadsheet, or from Google Classroom.',
@@ -370,6 +371,10 @@ export const marketingEn = {
         title: 'Learning paths',
         text: 'AI-drafted lessons with checks, assigned to students through private links.',
       },
+      interventions: {
+        title: 'Student support and interventions',
+        text: 'See who needs help, approve a support plan, and check whether it worked.',
+      },
       families: {
         title: 'Family portal',
         text: 'Each family gets a private, read-only link to confirmed grades and attendance.',
@@ -395,9 +400,9 @@ export const marketingEn = {
       faqTitle: 'Common questions',
       metaTitle: 'Features: lesson plans, grading and AI | TeacherHubPro',
       metaDescription:
-        'Lesson planning, AI tools, gradebook, attendance, presentations and a teacher-friendly workflow in one workspace.',
+        'Lesson planning, AI tools, gradebook, interventions, attendance, presentations and families, in one intelligent education operating system.',
       title: 'Features',
-      intro: 'What you can do with TeacherHubPro today.',
+      intro: 'Everything works together, from the first lesson plan to the family at home.',
       learnMore: 'Learn more about {feature}',
       allFeatures: 'All features',
     },
@@ -422,6 +427,8 @@ export const marketingEn = {
         'Learning paths: AI-drafted lessons with checks, assigned through private student links',
       families:
         'Family portal: a private, read-only link to confirmed grades and attendance, plus weekly parent updates by email',
+      interventions:
+        'Student support and interventions: groups by level on each standard, AI-drafted support plans you approve, and follow-up checks with scores before and after',
       commandCenter:
         'Command Center: today’s classes, what to grade, and students who may need help',
       subPacket: 'Substitute teacher packets',
@@ -560,7 +567,7 @@ export const marketingEn = {
         title: 'Command Center',
         description: 'Today’s classes, what to grade, students who may need help, and suggestions.',
         intro:
-          'Start each morning knowing what needs you today, without opening five different pages.',
+          'Start each morning knowing what needs you today: your classes, your grading, and how each class is doing on its standards.',
         p1Title: 'Today’s classes',
         p1Text:
           'Each class that meets today, with its period, its number of students and whether attendance is done, plus a button to take it.',
@@ -607,6 +614,40 @@ export const marketingEn = {
         p4Text:
           'Choice questions score themselves. For written answers the AI suggests a score and feedback, and nothing counts until you confirm or change it.',
       },
+      interventions: {
+        faq1Q: 'How does it know who needs help?',
+        faq1A:
+          'With fixed rules, not AI. Add standards to your questions and confirm the grades. The latest assignments on a standard decide each level: 80% or more is demonstrated, 70 to 79% needs practice, and under 70% needs reteaching.',
+        faq2Q: 'Does the AI see my students’ names?',
+        faq2A:
+          'No. To draft a support plan it sees the standard, the size of the group, its score range, the questions it missed most and the areas where someone has supports, never names.',
+        faq3Q: 'What if there is not enough information about a student?',
+        faq3A:
+          'The student is listed under “Not enough evidence yet” until you confirm more grades on that standard. TeacherHubPro never guesses a level.',
+        faq4Q: 'Does TeacherHubPro diagnose students?',
+        faq4A:
+          'No. You choose what helps a student and note what you see. It never gives a diagnosis or a label, and every decision is yours.',
+        metaDescription:
+          'See who needs help on each standard, approve an AI-drafted support plan, and compare scores before and after to check whether it worked.',
+        metaTitle: 'Student interventions and support plans',
+        title: 'Student support and interventions',
+        description:
+          'Groups by level, support plans you approve, and a check that shows whether they worked.',
+        intro:
+          'See which students need help, act on it with a plan you approve, and check whether it worked.',
+        p1Title: 'See who needs what',
+        p1Text:
+          'Confirmed grades group the class for every standard: targeted support, reinforcement or enrichment, with the evidence behind each level.',
+        p2Title: 'A plan ready to use',
+        p2Text:
+          'The AI drafts a goal, a strategy and timed activities for the group. You edit and approve it, then make its worksheet, quiz or game.',
+        p3Title: 'Supports, not labels',
+        p3Text:
+          'Turn on tools a student needs, such as easy-to-read letters, one question at a time and read-aloud, or give an adapted version of an assignment or game.',
+        p4Title: 'Check whether it worked',
+        p4Text:
+          'Choose a follow-up check to compare each student’s score before and after the plan, then record the outcome.',
+      },
       'family-portal': {
         faq1Q: 'Do families need an account?',
         faq1A:
@@ -626,7 +667,7 @@ export const marketingEn = {
         description:
           'Each family gets a private, read-only link to confirmed grades and attendance.',
         intro:
-          'Keep families informed through one private link, in their own language, with no accounts or passwords.',
+          'Make families part of the learning: confirmed grades, school news, messages and ideas to try at home, in their own language and with no accounts.',
         p1Title: 'Grades and attendance',
         p1Text:
           'Each family sees their child’s confirmed grades and attendance. AI-suggested grades never appear until you confirm them.',
@@ -659,7 +700,8 @@ export const marketingEn = {
         title: 'Lesson planning',
         description:
           'Weekly lesson plans with Common Core standards, drafted by AI and edited by you.',
-        intro: 'Plan a week in minutes and keep every plan in one place.',
+        intro:
+          'Plan a week in minutes, follow your standards, and see the whole year on one map: planned, taught, tested and learned.',
         p1Title: 'Weekly and Conversational English plans',
         p1Text:
           'Objectives, skills, standards and day-by-day activities, in the format teachers already use.',
@@ -691,7 +733,8 @@ export const marketingEn = {
         metaTitle: 'Gradebook and report cards for teachers',
         title: 'Gradebook and report cards',
         description: 'Weighted categories, assignments, grades and report card PDFs.',
-        intro: 'Grades that add up the way your school counts them.',
+        intro:
+          'Grades that add up the way your school counts them, and show how each student is progressing on every standard you test.',
         p1Title: 'Weighted categories',
         p1Text: 'Set categories and weights per class, or start from the standard ones.',
         p2Title: 'Real points, real averages',
@@ -748,7 +791,8 @@ export const marketingEn = {
         title: 'AI tools',
         description:
           'Worksheets, quizzes, summaries, activities, slides, games and grading suggestions.',
-        intro: 'AI that saves you drafting time and leaves every decision to you.',
+        intro:
+          'AI that starts from your topic, grade and standards, and leaves every decision to you.',
         p1Title: 'AI assistant',
         p1Text:
           'Worksheets, quizzes, topic summaries, activities and lesson plans in the language you choose. Back any worksheet with trusted sources in one click.',
@@ -924,11 +968,12 @@ export const marketingEn = {
         faq4A:
           'A series of short lessons with checks, drafted by the AI and reviewed by you before your child starts.',
         metaDescription:
-          'Build whole courses with pictures, plan lessons, keep attendance and grades, and follow progress, in one workspace made for homeschool families.',
+          'The intelligent education operating system for homeschool families: courses with pictures, lesson plans, attendance, grades and progress, all connected.',
         metaTitle: 'TeacherHubPro for homeschool families',
         title: 'Homeschool families',
         description: 'Plans, courses with pictures, records and progress for homeschool families.',
-        intro: 'Structure for your homeschool, without the busywork.',
+        intro:
+          'The intelligent education operating system for your homeschool: courses, plans, records and progress, all connected.',
         n1Title: 'A plan for every week',
         n1Text: 'Weekly plans with Common Core standards for each subject and grade.',
         n2Title: 'Records you can show',
@@ -975,11 +1020,13 @@ export const marketingEn = {
         faq4A:
           'It only drafts, and it gets only the fields a task needs. Prompts and student work are not written to logs, and teachers approve every draft.',
         metaDescription:
-          'One workspace for every teacher, with admin pages, bulk import, per-teacher plans and school data export when you need it.',
+          'One intelligent education operating system for the whole school: admin pages, bulk import, learning progress across classes and school data export.',
         metaTitle: 'TeacherHubPro for schools and districts',
         title: 'Schools',
-        description: 'One workspace for every teacher, with admin pages and bulk import.',
-        intro: 'Give every teacher the same tools, and keep student data in one school.',
+        description:
+          'One connected system for every teacher, with admin pages and learning progress across the school.',
+        intro:
+          'One intelligent education operating system for the whole school, with student data kept inside it.',
         n1Title: 'Admin pages',
         n1Text:
           'School admins see their users, change roles and hand classes from one teacher to another.',
@@ -1039,9 +1086,10 @@ export const marketingEn = {
         'Yes. School admins can download all school data as spreadsheets in one ZIP, or delete all of it after a 30-day hold that can be canceled.',
       metaTitle: 'Schools and districts | TeacherHubPro',
       metaDescription:
-        'TeacherHubPro for schools and districts: admin pages, bulk import and per-teacher plans.',
+        'The intelligent education operating system for schools and districts: admin pages, bulk import, learning progress across classes and per-teacher plans.',
       title: 'For schools and districts',
-      intro: 'Give every teacher the same workspace, with student data kept inside your school.',
+      intro:
+        'Every teacher connected, learning progress across classes, and student data kept inside your school.',
       p1Title: 'Admin pages',
       p1Text:
         'See every user of your school, change roles, send password links and hand classes over.',

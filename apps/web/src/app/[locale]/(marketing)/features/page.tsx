@@ -25,6 +25,7 @@ export default async function FeaturesPage(props: LocaleParams) {
     <MarketingShell locale={locale} path="/features">
       <StructuredData locale={locale} />
       <PageIntro
+        above={t('positioning.name')}
         title={t('marketing.featuresPage.title')}
         intro={t('marketing.featuresPage.intro')}
       />

@@ -23,7 +23,7 @@ export const marketingIt: MarketingMessages = {
     },
     footer: {
       tagline:
-        "Lo spazio di lavoro con IA per docenti, scuole e famiglie che praticano l'istruzione parentale.",
+        'Il sistema operativo educativo intelligente per docenti, scuole e famiglie che praticano l’istruzione parentale.',
       product: 'Prodotto',
       useCases: "Casi d'uso",
       company: 'Azienda',
@@ -60,12 +60,12 @@ export const marketingIt: MarketingMessages = {
       testimonialsTitle: 'Cosa dicono gli insegnanti',
       translatedNote: 'Tradotto dall’inglese',
       teacherRole: 'Docente',
-      metaTitle: 'TeacherHubPro: il Suo spazio di lavoro didattico con IA',
+      metaTitle: 'TeacherHubPro: sistema operativo educativo intelligente',
       metaDescription:
-        "Pianifichi lezioni, registri presenze, valuti, crei diapositive, giochi e quiz e condivida i progressi con le famiglie. L'IA prepara, Lei decide.",
+        'Pianifichi lezioni, valuti, aiuti ogni studente e coinvolga le famiglie in un sistema operativo educativo intelligente. L’IA prepara, Lei decide.',
       featuresTitle: 'Tutto ciò che serve per una settimana di insegnamento',
       featuresIntro:
-        'Un unico spazio per pianificare, insegnare, valutare e comunicare con le famiglie.',
+        'Un unico sistema connesso per pianificare, insegnare, valutare e comunicare con le famiglie.',
       howTitle: 'Come funziona',
       how1Title: 'Configuri le Sue classi',
       how1Text:
@@ -381,6 +381,10 @@ export const marketingIt: MarketingMessages = {
         title: 'Percorsi di apprendimento',
         text: "Lezioni abbozzate dall'IA con verifiche di comprensione, assegnate agli studenti tramite link privati.",
       },
+      interventions: {
+        title: 'Supporto e interventi',
+        text: 'Veda chi ha bisogno di aiuto, approvi un piano di supporto e verifichi se ha funzionato.',
+      },
       families: {
         title: 'Portale per le famiglie',
         text: 'Ogni famiglia riceve un link privato, in sola lettura, ai voti confermati e alle presenze.',
@@ -406,9 +410,9 @@ export const marketingIt: MarketingMessages = {
       faqTitle: 'Domande frequenti',
       metaTitle: 'Funzionalità: piani, voti e IA | TeacherHubPro',
       metaDescription:
-        'Pianificazione delle lezioni, strumenti di IA, registro dei voti, presenze, presentazioni e un flusso di lavoro pensato per i docenti, in un unico spazio.',
+        'Pianificazione delle lezioni, strumenti di IA, voti, interventi, presenze e famiglie, in un sistema operativo educativo intelligente.',
       title: 'Funzionalità',
-      intro: 'Cosa può fare oggi con TeacherHubPro.',
+      intro: 'Tutto funziona insieme, dal primo piano di lezione alla famiglia a casa.',
       learnMore: 'Scopra di più su {feature}',
       allFeatures: 'Tutte le funzionalità',
     },
@@ -435,6 +439,8 @@ export const marketingIt: MarketingMessages = {
         'Percorsi di apprendimento: lezioni scritte dall’IA con verifiche, assegnate tramite link privati',
       families:
         'Portale famiglie: un link privato di sola lettura con voti confermati e presenze, più aggiornamenti settimanali via email',
+      interventions:
+        'Supporto e interventi: gruppi in base al livello su ogni standard, piani di supporto preparati dall’IA che Lei approva e verifiche di controllo con i punteggi prima e dopo',
       commandCenter:
         'Centro di comando: le lezioni di oggi, cosa correggere e gli studenti che potrebbero aver bisogno di aiuto',
       subPacket: 'Pacchetti per i supplenti',
@@ -577,7 +583,7 @@ export const marketingIt: MarketingMessages = {
         description:
           'Le lezioni di oggi, cosa valutare, gli studenti che potrebbero aver bisogno di aiuto e suggerimenti.',
         intro:
-          'Inizi ogni mattina sapendo cosa La aspetta oggi, senza aprire cinque pagine diverse.',
+          'Inizi ogni mattina sapendo cosa La aspetta oggi: le Sue classi, le correzioni e a che punto è ogni classe sui suoi standard.',
         p1Title: 'Le lezioni di oggi',
         p1Text:
           'Ogni classe che ha lezione oggi, con l’ora, il numero di studenti e se l’appello è già stato fatto, più un pulsante per farlo.',
@@ -624,6 +630,40 @@ export const marketingIt: MarketingMessages = {
         p4Text:
           'Le domande a scelta si correggono da sole. Per le risposte scritte l’IA suggerisce un punteggio e un commento, e nulla conta finché Lei non lo conferma o lo modifica.',
       },
+      interventions: {
+        faq1Q: 'Come fa a sapere chi ha bisogno di aiuto?',
+        faq1A:
+          'Con regole fisse, non con l’IA. Aggiunga gli standard alle Sue domande e confermi i voti. I compiti più recenti su uno standard decidono ogni livello: dall’80% in su è acquisito, dal 70 al 79% è da esercitare e sotto il 70% è da rispiegare.',
+        faq2Q: 'L’IA vede i nomi dei miei studenti?',
+        faq2A:
+          'No. Per preparare un piano di supporto vede lo standard, la dimensione del gruppo, l’intervallo dei punteggi, le domande più sbagliate e le aree in cui qualcuno ha dei supporti, mai i nomi.',
+        faq3Q: 'E se non ci sono abbastanza informazioni su uno studente?',
+        faq3A:
+          'Lo studente risulta senza prove sufficienti finché Lei non conferma altri voti su quello standard. TeacherHubPro non tira mai a indovinare un livello.',
+        faq4Q: 'TeacherHubPro fa diagnosi sugli studenti?',
+        faq4A:
+          'No. È Lei a scegliere ciò che aiuta uno studente e ad annotare ciò che osserva. Non dà mai una diagnosi né un’etichetta, e ogni decisione è Sua.',
+        metaDescription:
+          'Veda chi ha bisogno di aiuto su ogni standard, approvi un piano di supporto preparato dall’IA e confronti i punteggi prima e dopo.',
+        metaTitle: 'Interventi e piani di supporto per gli studenti',
+        title: 'Supporto e interventi',
+        description:
+          'Gruppi per livello, piani di supporto che Lei approva e una verifica che mostra se hanno funzionato.',
+        intro:
+          'Veda quali studenti hanno bisogno di aiuto, intervenga con un piano che Lei approva e verifichi se ha funzionato.',
+        p1Title: 'Veda chi ha bisogno di cosa',
+        p1Text:
+          'I voti confermati raggruppano la classe per ogni standard: supporto mirato, rinforzo o potenziamento, con le prove di ogni livello.',
+        p2Title: 'Un piano pronto da usare',
+        p2Text:
+          'L’IA prepara un obiettivo, una strategia e attività a tempo per il gruppo. Lei lo modifica e lo approva, poi crea la sua scheda, il suo quiz o il suo gioco.',
+        p3Title: 'Supporti, non etichette',
+        p3Text:
+          'Attivi gli strumenti di cui uno studente ha bisogno, come lettere facili da leggere, una domanda alla volta e lettura ad alta voce, oppure dia una versione adattata di un compito o di un gioco.',
+        p4Title: 'Verifichi se ha funzionato',
+        p4Text:
+          'Scelga una verifica di controllo per confrontare il punteggio di ogni studente prima e dopo il piano, poi registri l’esito.',
+      },
       'family-portal': {
         faq1Q: 'Le famiglie hanno bisogno di un account?',
         faq1A:
@@ -643,7 +683,7 @@ export const marketingIt: MarketingMessages = {
         description:
           'Ogni famiglia riceve un link privato, in sola lettura, ai voti confermati e alle presenze.',
         intro:
-          'Tenga informate le famiglie con un unico link privato, nella loro lingua, senza account né password.',
+          'Renda le famiglie parte dell’apprendimento: voti confermati, notizie della scuola, messaggi e idee da provare a casa, nella loro lingua e senza account.',
         p1Title: 'Voti e presenze',
         p1Text:
           'Ogni famiglia vede i voti confermati e le presenze dei propri figli. I voti suggeriti dall’IA non compaiono mai finché Lei non li conferma.',
@@ -676,7 +716,8 @@ export const marketingIt: MarketingMessages = {
         title: 'Pianificazione delle lezioni',
         description:
           "Piani di lezione settimanali con gli standard Common Core, abbozzati dall'IA e modificati da Lei.",
-        intro: 'Pianifichi una settimana in pochi minuti e tenga tutti i piani in un unico posto.',
+        intro:
+          'Pianifichi una settimana in pochi minuti, segua i Suoi standard e veda tutto l’anno in una mappa: pianificato, insegnato, verificato e appreso.',
         p1Title: 'Piani settimanali e di inglese conversazionale',
         p1Text:
           'Obiettivi, competenze, standard e attività giorno per giorno, nel formato che i docenti già usano.',
@@ -708,7 +749,8 @@ export const marketingIt: MarketingMessages = {
         metaTitle: 'Registro dei voti e pagelle per docenti',
         title: 'Registro dei voti e pagelle',
         description: 'Categorie ponderate, compiti, voti e pagelle in PDF.',
-        intro: 'Voti che si sommano nel modo in cui li calcola la Sua scuola.',
+        intro:
+          'Voti che si sommano nel modo in cui li calcola la Sua scuola e che mostrano come progredisce ogni studente su ogni standard verificato.',
         p1Title: 'Categorie ponderate',
         p1Text: 'Imposti categorie e pesi per ogni classe, oppure parta da quelli standard.',
         p2Title: 'Punti reali, medie reali',
@@ -770,7 +812,8 @@ export const marketingIt: MarketingMessages = {
         title: 'Strumenti di IA',
         description:
           'Schede di esercizi, quiz, riassunti, attività, diapositive, giochi e suggerimenti di valutazione.',
-        intro: "Un'IA che Le fa risparmiare tempo nelle bozze e lascia a Lei ogni decisione.",
+        intro:
+          'Un’IA che parte dal Suo argomento, dalla Sua classe e dai Suoi standard, e lascia a Lei ogni decisione.',
         p1Title: 'Assistente IA',
         p1Text:
           'Schede di esercizi, quiz, riassunti di argomenti, attività e piani di lezione nella lingua che sceglie. Supporti qualsiasi scheda con fonti affidabili in un clic.',
@@ -951,12 +994,13 @@ export const marketingIt: MarketingMessages = {
         faq4A:
           "Una serie di brevi lezioni con verifiche, preparate dall'IA e riviste da Lei prima che Suo figlio inizi.",
         metaDescription:
-          'Crei corsi completi con immagini, pianifichi le lezioni, registri presenze e voti e segua i progressi, in uno spazio per l’istruzione parentale.',
+          'Il sistema operativo educativo intelligente per l’istruzione parentale: corsi con immagini, piani, presenze, voti e progressi, tutto connesso.',
         metaTitle: "TeacherHubPro per l'istruzione parentale",
         title: 'Famiglie con istruzione parentale',
         description:
           'Piani, corsi con immagini, registri e progressi per le famiglie che praticano l’istruzione parentale.',
-        intro: "Una struttura per l'istruzione parentale, senza lavoro inutile.",
+        intro:
+          'Il sistema operativo educativo intelligente per l’istruzione parentale: corsi, piani, registri e progressi, tutto connesso.',
         n1Title: 'Un piano per ogni settimana',
         n1Text: 'Piani settimanali con gli standard Common Core per ogni materia e classe.',
         n2Title: 'Registri da poter mostrare',
@@ -1006,13 +1050,13 @@ export const marketingIt: MarketingMessages = {
         faq4A:
           'Prepara solo bozze e riceve solo i campi necessari al compito. Le richieste e i lavori degli studenti non vengono registrati nei log, e i docenti approvano ogni bozza.',
         metaDescription:
-          'Uno spazio per tutti i docenti, con pagine di amministrazione, importazione in blocco, piani per docente ed esportazione dei dati della scuola.',
+          'Un sistema operativo educativo intelligente per tutta la scuola: amministrazione, importazione in blocco, progressi delle classi ed esportazione dei dati.',
         metaTitle: 'TeacherHubPro per scuole e distretti',
         title: 'Scuole',
         description:
-          'Un unico spazio per ogni docente, con pagine di amministrazione e importazione in blocco.',
+          'Un unico sistema connesso per ogni docente, con pagine di amministrazione e i progressi di tutta la scuola.',
         intro:
-          'Dia a ogni docente gli stessi strumenti e mantenga i dati degli studenti in una sola scuola.',
+          'Un sistema operativo educativo intelligente per tutta la scuola, con i dati degli studenti sempre al suo interno.',
         n1Title: 'Pagine di amministrazione',
         n1Text:
           'Gli amministratori scolastici vedono i propri utenti, cambiano i ruoli e passano le classi da un docente a un altro.',
@@ -1074,10 +1118,10 @@ export const marketingIt: MarketingMessages = {
         "Sì. Gli amministratori possono scaricare tutti i dati della scuola come fogli di calcolo in un unico ZIP, oppure eliminarli tutti dopo un'attesa di 30 giorni che può essere annullata.",
       metaTitle: 'Scuole e distretti | TeacherHubPro',
       metaDescription:
-        'TeacherHubPro per scuole e distretti: pagine di amministrazione, importazione in blocco e piani per docente.',
+        'Il sistema operativo educativo intelligente per scuole e distretti: amministrazione, importazione in blocco, progressi delle classi e piani per docente.',
       title: 'Per scuole e distretti',
       intro:
-        "Dia a ogni docente lo stesso spazio di lavoro, con i dati degli studenti conservati all'interno della Sua scuola.",
+        'Tutti i docenti connessi, i progressi di ogni classe e i dati degli studenti all’interno della Sua scuola.',
       p1Title: 'Pagine di amministrazione',
       p1Text:
         'Veda ogni utente della Sua scuola, cambi i ruoli, invii link per la password e trasferisca le classi.',

@@ -10,9 +10,6 @@ export const frAppA = {
       'TeacherHubPro rédige les plans de cours, les diapositives, les fiches d’exercices, le quiz du vendredi et le mot aux familles, et rien n’arrive aux élèves ni aux familles avant votre approbation.',
     getStarted: 'Commencer votre essai gratuit',
     logIn: 'Se connecter',
-    phraseLessons: 'Planification des cours',
-    phraseAi: "Outils pédagogiques d'IA",
-    phraseWorkflow: 'Un flux de travail pensé pour les enseignants',
   },
   language: {
     label: 'Langue',

@@ -10,9 +10,6 @@ export const itAppA = {
       'TeacherHubPro prepara la bozza dei piani di lezione, delle diapositive, delle schede, del quiz del venerdì e del messaggio alle famiglie, e nulla arriva a studenti o famiglie finché Lei non lo approva.',
     getStarted: 'Inizi la prova gratuita',
     logIn: 'Accedi',
-    phraseLessons: 'Pianificazione delle lezioni',
-    phraseAi: 'Strumenti didattici con IA',
-    phraseWorkflow: 'Flusso di lavoro pensato per i docenti',
   },
   language: {
     label: 'Lingua',

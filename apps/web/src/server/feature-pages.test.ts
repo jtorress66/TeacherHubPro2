@@ -5,6 +5,7 @@ import { tourSteps } from './demo-tour.ts';
 import { demoVideo } from './demo-videos.ts';
 import { featurePage, featurePoints, featureQuestions } from './feature-pages.ts';
 import { featureSlugs } from './marketing-pages.ts';
+import { positions } from './positioning.ts';
 
 describe('feature pages', () => {
   it('give every feature on the home page its own page (schools have the Schools page)', () => {
@@ -33,6 +34,11 @@ describe('feature pages', () => {
         }
       }
     }
+  });
+
+  it('say which part of the whole system they belong to, and every part has a page', () => {
+    const used = new Set(featureSlugs.map((slug) => featurePage(slug).position));
+    expect([...used].sort()).toEqual(positions.map((position) => position.id).sort());
   });
 
   it('link three other features, never the page itself', () => {

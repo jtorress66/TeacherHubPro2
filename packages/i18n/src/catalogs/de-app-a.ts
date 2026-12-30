@@ -10,9 +10,6 @@ export const deAppA = {
       'TeacherHubPro entwirft Unterrichtspläne, Folien, Arbeitsblätter, das Freitagsquiz und die Nachricht an die Familien, und nichts erreicht Schüler oder Familien, bevor Sie es freigeben.',
     getStarted: 'Kostenlos testen',
     logIn: 'Anmelden',
-    phraseLessons: 'Unterrichtsplanung',
-    phraseAi: 'KI-Werkzeuge für den Unterricht',
-    phraseWorkflow: 'Abläufe für Lehrkräfte',
   },
   language: {
     label: 'Sprache',

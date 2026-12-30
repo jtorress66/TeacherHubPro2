@@ -137,7 +137,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       t('marketing.featuresPage.title'),
     );
     const included = page.getByRole('region', { name: t('marketing.included.title') });
-    await expect(included.getByRole('listitem')).toHaveCount(23);
+    await expect(included.getByRole('listitem')).toHaveCount(24);
     await expect(included).toContainText(t('marketing.included.prepAgent'));
     await expect(included).toContainText(t('marketing.included.canva'));
     await expect(included).toContainText(t('marketing.included.microsoft'));

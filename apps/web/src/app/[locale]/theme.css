@@ -2111,6 +2111,15 @@ progress {
   font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem);
 }
 
+/* What TeacherHubPro is, or the part of it a page belongs to: the line above the title. */
+.m-position {
+  margin: 0 0 0.6rem;
+  color: var(--green-text);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
 .m-breadcrumb {
   max-width: 76rem;
   margin: 1rem auto 0;
@@ -2128,6 +2137,10 @@ progress {
 
 .m-grid-2 {
   grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+}
+
+.m-grid-3 {
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
 }
 
 .m-grid-4 {

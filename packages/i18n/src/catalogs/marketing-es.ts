@@ -23,7 +23,7 @@ export const marketingEs: MarketingMessages = {
     },
     footer: {
       tagline:
-        'El espacio de enseñanza con IA para maestros, escuelas y familias que educan en casa.',
+        'El sistema operativo educativo inteligente para maestros, escuelas y familias que educan en casa.',
       product: 'Producto',
       useCases: 'Para quién',
       company: 'Empresa',
@@ -60,12 +60,12 @@ export const marketingEs: MarketingMessages = {
       testimonialsTitle: 'Lo que dicen los maestros',
       translatedNote: 'Traducido del inglés',
       teacherRole: 'Docente',
-      metaTitle: 'TeacherHubPro: tu espacio de enseñanza con IA',
+      metaTitle: 'TeacherHubPro: sistema operativo educativo inteligente',
       metaDescription:
-        'Planifique clases, tome asistencia, califique, cree diapositivas, juegos y pruebas, y comparta el progreso con las familias. La IA prepara, usted decide.',
+        'Planifique clases, califique, apoye a cada estudiante y colabore con las familias en un sistema operativo educativo inteligente. La IA prepara, usted decide.',
       featuresTitle: 'Todo lo que necesita una semana de clases',
       featuresIntro:
-        'Un solo espacio para planificar, enseñar, calificar y comunicarse con las familias.',
+        'Un solo sistema conectado para planificar, enseñar, calificar y comunicarse con las familias.',
       howTitle: 'Cómo funciona',
       how1Title: 'Prepare sus clases',
       how1Text:
@@ -380,6 +380,10 @@ export const marketingEs: MarketingMessages = {
         title: 'Rutas de aprendizaje',
         text: 'Lecciones con preguntas de comprobación preparadas por la IA, asignadas con enlaces privados.',
       },
+      interventions: {
+        title: 'Apoyo e intervenciones',
+        text: 'Vea quién necesita ayuda, apruebe un plan de apoyo y compruebe si funcionó.',
+      },
       families: {
         title: 'Portal familiar',
         text: 'Cada familia recibe un enlace privado, solo de lectura, con notas confirmadas y asistencia.',
@@ -405,9 +409,9 @@ export const marketingEs: MarketingMessages = {
       faqTitle: 'Preguntas frecuentes',
       metaTitle: 'Funciones: planes, notas e IA | TeacherHubPro',
       metaDescription:
-        'Planificación de clases, herramientas de IA, registro de notas, asistencia, presentaciones y un flujo de trabajo pensado para maestros.',
+        'Planificación de clases, herramientas de IA, notas, intervenciones, asistencia y familias, en un sistema operativo educativo inteligente.',
       title: 'Funciones',
-      intro: 'Lo que puede hacer con TeacherHubPro hoy.',
+      intro: 'Todo funciona en conjunto, desde el primer plan de clase hasta la familia en casa.',
       learnMore: 'Más sobre {feature}',
       allFeatures: 'Todas las funciones',
     },
@@ -435,6 +439,8 @@ export const marketingEs: MarketingMessages = {
         'Rutas de aprendizaje: lecciones redactadas por IA con comprobaciones, asignadas con enlaces privados',
       families:
         'Portal familiar: un enlace privado de solo lectura con notas confirmadas y asistencia, además de resúmenes semanales por correo',
+      interventions:
+        'Apoyo e intervenciones: grupos según el nivel en cada estándar, planes de apoyo preparados por la IA que usted aprueba y pruebas de seguimiento con la puntuación antes y después',
       commandCenter:
         'Centro de mando: las clases de hoy, lo que falta corregir y los estudiantes que pueden necesitar ayuda',
       subPacket: 'Paquetes para maestros sustitutos',
@@ -577,7 +583,7 @@ export const marketingEs: MarketingMessages = {
         description:
           'Las clases de hoy, lo que falta por calificar, estudiantes que pueden necesitar ayuda y sugerencias.',
         intro:
-          'Empiece cada mañana sabiendo qué necesita de usted el día de hoy, sin abrir cinco páginas distintas.',
+          'Empiece cada mañana sabiendo qué necesita de usted hoy: sus clases, lo que falta por calificar y cómo va cada clase en sus estándares.',
         p1Title: 'Las clases de hoy',
         p1Text:
           'Cada clase que se reúne hoy, con su período, su número de estudiantes y si ya se tomó la asistencia, además de un botón para tomarla.',
@@ -624,6 +630,40 @@ export const marketingEs: MarketingMessages = {
         p4Text:
           'Las preguntas de selección se califican solas. Para las respuestas escritas, la IA sugiere una puntuación y comentarios, y nada cuenta hasta que usted lo confirme o lo cambie.',
       },
+      interventions: {
+        faq1Q: '¿Cómo sabe quién necesita ayuda?',
+        faq1A:
+          'Con reglas fijas, no con IA. Añada estándares a sus preguntas y confirme las notas. Las asignaciones más recientes de un estándar deciden cada nivel: 80 % o más es dominado, de 70 a 79 % necesita práctica y menos de 70 % necesita volver a enseñarse.',
+        faq2Q: '¿Ve la IA los nombres de mis estudiantes?',
+        faq2A:
+          'No. Para preparar un plan de apoyo ve el estándar, el tamaño del grupo, su rango de puntuación, las preguntas que más falló y las áreas en las que alguien tiene apoyos, nunca los nombres.',
+        faq3Q: '¿Y si no hay suficiente información sobre un estudiante?',
+        faq3A:
+          'El estudiante aparece como sin evidencia suficiente hasta que usted confirme más notas de ese estándar. TeacherHubPro nunca adivina un nivel.',
+        faq4Q: '¿TeacherHubPro diagnostica a los estudiantes?',
+        faq4A:
+          'No. Usted elige lo que ayuda a un estudiante y anota lo que observa. Nunca da un diagnóstico ni una etiqueta, y cada decisión es suya.',
+        metaDescription:
+          'Vea quién necesita ayuda en cada estándar, apruebe un plan de apoyo preparado por la IA y compare la puntuación antes y después para ver si funcionó.',
+        metaTitle: 'Intervenciones y planes de apoyo para estudiantes',
+        title: 'Apoyo e intervenciones',
+        description:
+          'Grupos por nivel, planes de apoyo que usted aprueba y una prueba que muestra si funcionaron.',
+        intro:
+          'Vea qué estudiantes necesitan ayuda, actúe con un plan que usted aprueba y compruebe si funcionó.',
+        p1Title: 'Vea quién necesita qué',
+        p1Text:
+          'Las notas confirmadas agrupan la clase en cada estándar: apoyo focalizado, refuerzo o enriquecimiento, con la evidencia de cada nivel.',
+        p2Title: 'Un plan listo para usar',
+        p2Text:
+          'La IA prepara una meta, una estrategia y actividades con su tiempo para el grupo. Usted lo edita y aprueba, y luego crea su hoja de trabajo, prueba o juego.',
+        p3Title: 'Apoyos, no etiquetas',
+        p3Text:
+          'Active las herramientas que un estudiante necesita, como letras fáciles de leer, una pregunta a la vez y lectura en voz alta, o dé una versión adaptada de una asignación o un juego.',
+        p4Title: 'Compruebe si funcionó',
+        p4Text:
+          'Elija una prueba de seguimiento para comparar la puntuación de cada estudiante antes y después del plan, y anote el resultado.',
+      },
       'family-portal': {
         faq1Q: '¿Las familias necesitan una cuenta?',
         faq1A:
@@ -643,7 +683,7 @@ export const marketingEs: MarketingMessages = {
         description:
           'Cada familia recibe un enlace privado, solo de lectura, con notas confirmadas y asistencia.',
         intro:
-          'Mantenga informadas a las familias con un solo enlace privado, en su propio idioma, sin cuentas ni contraseñas.',
+          'Haga a las familias parte del aprendizaje: notas confirmadas, noticias de la escuela, mensajes e ideas para probar en casa, en su propio idioma y sin cuentas.',
         p1Title: 'Notas y asistencia',
         p1Text:
           'Cada familia ve las notas confirmadas y la asistencia de su hijo. Las notas sugeridas por la IA nunca aparecen hasta que usted las confirma.',
@@ -676,7 +716,8 @@ export const marketingEs: MarketingMessages = {
         title: 'Planificación de clases',
         description:
           'Planes semanales con estándares Common Core, preparados por la IA y editados por usted.',
-        intro: 'Planifique una semana en minutos y tenga todos sus planes en un solo lugar.',
+        intro:
+          'Planifique una semana en minutos, siga sus estándares y vea todo el año en un mapa: planificado, enseñado, evaluado y aprendido.',
         p1Title: 'Planes semanales y de inglés conversacional',
         p1Text:
           'Objetivos, destrezas, estándares y actividades día a día, en el formato que los maestros ya usan.',
@@ -708,7 +749,8 @@ export const marketingEs: MarketingMessages = {
         metaTitle: 'Registro de notas y boletas para maestros',
         title: 'Registro de notas y boletas',
         description: 'Categorías con peso, tareas, notas y boletas en PDF.',
-        intro: 'Notas que se calculan como su escuela las cuenta.',
+        intro:
+          'Notas que se calculan como su escuela las cuenta y que muestran cómo progresa cada estudiante en cada estándar que evalúa.',
         p1Title: 'Categorías con peso',
         p1Text: 'Defina categorías y pesos por clase, o empiece con las categorías estándar.',
         p2Title: 'Puntos y promedios reales',
@@ -772,7 +814,7 @@ export const marketingEs: MarketingMessages = {
         description:
           'Hojas de trabajo, pruebas, resúmenes, actividades, diapositivas, juegos y sugerencias de calificación.',
         intro:
-          'Una IA que le ahorra tiempo preparando borradores y le deja todas las decisiones a usted.',
+          'Una IA que parte de su tema, su grado y sus estándares, y le deja todas las decisiones a usted.',
         p1Title: 'Asistente de IA',
         p1Text:
           'Hojas de trabajo, pruebas, resúmenes, actividades y planes de clase en el idioma que elija. Respalde cualquier hoja de trabajo con fuentes confiables en un clic.',
@@ -951,12 +993,13 @@ export const marketingEs: MarketingMessages = {
         faq4A:
           'Una serie de lecciones cortas con comprobaciones, preparadas por la IA y revisadas por usted antes de que su hijo empiece.',
         metaDescription:
-          'Cree cursos completos con imágenes, planifique clases, lleve asistencia y notas, y siga el progreso, en un espacio pensado para educar en casa.',
+          'El sistema operativo educativo inteligente para educar en casa: cursos con imágenes, planes de clase, asistencia, notas y progreso, todo conectado.',
         metaTitle: 'TeacherHubPro para la educación en casa',
         title: 'Educación en casa',
         description:
           'Planes, cursos con imágenes, registros y progreso para familias que educan en casa.',
-        intro: 'Estructura para su educación en casa, sin el trabajo pesado.',
+        intro:
+          'El sistema operativo educativo inteligente para educar en casa: cursos, planes, registros y progreso, todo conectado.',
         n1Title: 'Un plan para cada semana',
         n1Text: 'Planes semanales con estándares Common Core para cada materia y grado.',
         n2Title: 'Registros que puede mostrar',
@@ -1006,13 +1049,13 @@ export const marketingEs: MarketingMessages = {
         faq4A:
           'Solo prepara borradores y recibe solo los campos que la tarea necesita. Las instrucciones y los trabajos de los estudiantes no se guardan en registros, y los maestros aprueban cada borrador.',
         metaDescription:
-          'Un espacio para todos los maestros, con páginas de administración, importación masiva, planes por maestro y exportación de los datos de la escuela.',
+          'Un sistema operativo educativo inteligente para toda la escuela: administración, importación masiva, progreso de las clases y exportación de datos.',
         metaTitle: 'TeacherHubPro para escuelas y distritos',
         title: 'Escuelas',
         description:
-          'Un solo espacio para todos los maestros, con páginas de administración e importación masiva.',
+          'Un solo sistema conectado para todos los maestros, con páginas de administración y el progreso de toda la escuela.',
         intro:
-          'Dé a cada maestro las mismas herramientas y mantenga los datos de estudiantes dentro de la escuela.',
+          'Un sistema operativo educativo inteligente para toda la escuela, con los datos de los estudiantes siempre dentro de ella.',
         n1Title: 'Páginas de administración',
         n1Text:
           'Los administradores ven a sus usuarios, cambian roles y pasan clases de un maestro a otro.',
@@ -1075,10 +1118,10 @@ export const marketingEs: MarketingMessages = {
         'Sí. Los administradores pueden descargar todos los datos de la escuela como hojas de cálculo en un ZIP, o borrarlos todos tras una espera de 30 días que se puede cancelar.',
       metaTitle: 'Escuelas y distritos | TeacherHubPro',
       metaDescription:
-        'TeacherHubPro para escuelas y distritos: páginas de administración, importación masiva y planes por maestro.',
+        'El sistema operativo educativo inteligente para escuelas y distritos: administración, importación masiva, progreso de las clases y planes por maestro.',
       title: 'Para escuelas y distritos',
       intro:
-        'Dé a cada maestro el mismo espacio de trabajo, con los datos de los estudiantes dentro de su escuela.',
+        'Todos los maestros conectados, el progreso de cada clase y los datos de los estudiantes dentro de su escuela.',
       p1Title: 'Páginas de administración',
       p1Text:
         'Vea a todos los usuarios de su escuela, cambie roles, envíe enlaces de contraseña y pase clases de un maestro a otro.',

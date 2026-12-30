@@ -29,6 +29,7 @@ export default async function EnterprisePage(props: LocaleParams) {
   return (
     <MarketingShell locale={locale} path="/enterprise">
       <PageIntro
+        above={t('positioning.name')}
         title={t('marketing.enterprisePage.title')}
         intro={t('marketing.enterprisePage.intro')}
       />

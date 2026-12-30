@@ -39,6 +39,7 @@ describe('the marketing pages', () => {
       'command-center',
       'online-tests',
       'gradebook',
+      'interventions',
       'family-portal',
       'workflow',
     ]);

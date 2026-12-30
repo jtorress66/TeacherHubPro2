@@ -140,9 +140,15 @@ export function TrialCta({ locale }: { readonly locale: Locale }) {
 }
 
 /** A simple page with a title, an introduction and the page's content below. */
-export function PageIntro(props: { readonly title: string; readonly intro: string }) {
+export function PageIntro(props: {
+  /** A short line above the title, such as what TeacherHubPro is. */
+  readonly above?: string;
+  readonly title: string;
+  readonly intro: string;
+}) {
   return (
     <section className="m-section m-intro">
+      {props.above === undefined ? null : <p className="m-position">{props.above}</p>}
       <h1>{props.title}</h1>
       <p className="tagline">{props.intro}</p>
     </section>
