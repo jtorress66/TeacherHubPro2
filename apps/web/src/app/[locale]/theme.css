@@ -1888,6 +1888,13 @@ progress {
   white-space: nowrap;
 }
 
+/* On the smallest phones the two buttons are a little narrower, so long words still fit. */
+@media (max-width: 22rem) {
+  .m-header-actions .button {
+    padding-inline: 0.7rem;
+  }
+}
+
 .m-section {
   max-width: 76rem;
   margin: 0 auto;
