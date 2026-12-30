@@ -355,6 +355,10 @@ export const marketingDe: MarketingMessages = {
         title: 'Unterrichtsplaner',
         text: 'Wochenpläne mit Common-Core-Standards, von der KI entworfen und von Ihnen bearbeitet.',
       },
+      courses: {
+        title: 'Kurse',
+        text: 'Ganze Kurse mit Einheiten, Lektionen, Bildern und Übungsfragen, von der KI entworfen und von Ihnen geprüft.',
+      },
       ai_assistant: {
         title: 'KI-Assistent',
         text: 'Arbeitsblätter, Quizze, Zusammenfassungen und Aktivitäten in Ihrer Sprache.',
@@ -425,6 +429,8 @@ export const marketingDe: MarketingMessages = {
         'Vorbereitungsagent: Aus einem Satz wird eine Woche mit Unterrichtsplänen, Folien, Arbeitsblättern, einem Freitagsquiz und einer Elternmail, bereit zur Durchsicht',
       planner:
         'KI-Unterrichtsplaner mit Common-Core- und Puerto-Rico-Standards, im einfachen oder klassischen Layout',
+      courses:
+        'Kurse: ganze Kurse mit Einheiten und Lektionen nach Ihren Standards, mit von der KI entworfenen Lesetexten, Bildern und Übungsfragen, geteilt über private Links',
       assistant:
         'KI-Assistent für Arbeitsblätter, Quizze, Zusammenfassungen und Aktivitäten, mit Unterstützung für Englischlernende (ESL)',
       presentations:
@@ -698,6 +704,39 @@ export const marketingDe: MarketingMessages = {
         p4Title: 'Nachrichten an die Lehrkraft',
         p4Text:
           'Familien schreiben der Lehrkraft ihres Kindes aus dem Portal, und die Lehrkraft antwortet in der App. E-Mails melden nur, dass eine Nachricht wartet, nie ihren Inhalt.',
+      },
+      courses: {
+        faq1Q: 'Kann ich meine eigenen Standards verwenden?',
+        faq1A:
+          'Ja. Wählen Sie die Standardliste für den Kurs, auch die Ihrer eigenen Schule. Die KI verwendet nur echte Codes aus dieser Liste.',
+        faq2Q: 'Zählen die Übungsfragen als Note?',
+        faq2A:
+          'Nein. Sie dienen nur zum Üben, und die richtigen Antworten erscheinen nach dem Ende der Lektion.',
+        faq3Q: 'Wie viele Bilder kann die KI erstellen?',
+        faq3A:
+          'Bis zu 30 Illustrationen pro Lehrkraft im Monat. Für Diagramme und eigene Bilder gibt es kein Monatslimit.',
+        faq4Q: 'Kann ich einen Kurs im nächsten Jahr wieder verwenden?',
+        faq4A:
+          'Ja. Kopieren Sie den Kurs für eine andere Klasse oder ein anderes Jahr und ändern Sie, was Sie möchten.',
+        metaDescription:
+          'Aus einem Titel wird ein ganzer Kurs: Die KI entwirft Einheiten, Lektionen, Bilder und Übungsfragen nach Ihren Standards, und Sie prüfen alles.',
+        metaTitle: 'KI-Kurse erstellen für Lehrkräfte',
+        title: 'Kurse',
+        description: 'Ganze Kurse mit Bildern und Übungsfragen, geteilt über einen privaten Link.',
+        intro:
+          'Erstellen Sie aus einem einzigen Titel einen ganzen Kurs. Die KI schlägt Einheiten und Lektionen vor, und Sie entscheiden, was Ihre Klasse sieht.',
+        p1Title: 'Ein ganzer Kurs aus einem Titel',
+        p1Text:
+          'Geben Sie einen Titel ein und wählen Sie Fach und Klassenstufe. Die KI schlägt Einheiten und Lektionen mit Standards aus Ihrer Liste vor, oder Sie schreiben eigene.',
+        p2Title: 'Lektionen mit Bildern und Übungen',
+        p2Text:
+          'Die KI schreibt den Lesetext, eine Illustration und Übungsfragen. Sie können auch ein Diagramm zeichnen, ein eigenes Bild hochladen und Ihre Präsentationen, Aufgaben und Spiele hinzufügen.',
+        p3Title: 'Sie prüfen zuerst',
+        p3Text:
+          'Eine von der KI geschriebene Lektion bleibt verborgen, bis Sie sie freigeben. Fügen Sie mit einem Klick verlässliche Quellen hinzu, oder Ihre eigenen.',
+        p4Title: 'Sehen, wer fertig ist',
+        p4Text:
+          'Die Klasse öffnet den Kurs über einen privaten Link und geht Lektion für Lektion vor. Sie sehen, wer jede beendet hat und wer Hilfe brauchen könnte.',
       },
       'lesson-planning': {
         faq1Q: 'Welche Standards kann ich verwenden?',

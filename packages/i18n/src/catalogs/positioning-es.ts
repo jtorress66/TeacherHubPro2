@@ -7,9 +7,17 @@ export const positioningEs: PositioningMessages = {
     title: 'Un solo sistema conectado para enseñar y aprender',
     intro:
       'Cada parte se apoya en las demás: lo que descubre sobre sus estudiantes guía lo próximo que enseña.',
-    phrasePlanning: 'Planificación inteligente',
-    phraseSupport: 'Apoyo para cada estudiante',
-    phraseFamily: 'Alianza con las familias',
+    // The home page picture: a teacher, with what the app did for her around her.
+    sceneAlt: 'Una maestra en su salón de clases, sonriendo y con una tableta en la mano.',
+    scenePlan: 'Semana de fracciones',
+    scenePlanText: 'Lista para revisar',
+    scenePractice: '6 estudiantes necesitan práctica',
+    scenePracticeText: 'Fracciones equivalentes',
+    sceneApproved: 'Plan de apoyo aprobado',
+    sceneApprovedText: 'La decisión final es suya',
+    sceneFamily: 'Noticia enviada a la familia',
+    sceneFamilyText: 'En su propio idioma',
+    sceneNote: 'Las personas de estas imágenes se generaron con IA para TeacherHubPro.',
     planningTitle: 'Planificación inteligente del currículo y la enseñanza',
     planningText:
       'Planifique clases y cursos con sus estándares, y vea en un solo mapa lo planificado, enseñado, evaluado y aprendido.',

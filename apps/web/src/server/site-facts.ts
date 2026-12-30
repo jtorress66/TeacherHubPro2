@@ -11,6 +11,7 @@ import { socialLinks } from './social-links.ts';
 export const includedFeatures = [
   'prepAgent',
   'planner',
+  'courses',
   'assistant',
   'presentations',
   'tests',

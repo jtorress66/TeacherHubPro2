@@ -30,6 +30,12 @@ const pages: Readonly<Record<FeatureSlug, FeaturePageDefinition>> = {
     art: ['lesson_planner', 'ai_assistant', 'check', 'command_center'],
     related: ['prep-agent', 'presentations', 'ai-tools'],
   },
+  courses: {
+    position: 'planning',
+    chapters: ['courses'],
+    art: ['courses', 'presentations', 'check', 'command_center'],
+    related: ['lesson-planning', 'presentations', 'learning-paths'],
+  },
   presentations: {
     position: 'planning',
     chapters: ['presentations'],

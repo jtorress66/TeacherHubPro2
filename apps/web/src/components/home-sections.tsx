@@ -60,7 +60,7 @@ export const pillars: readonly {
   {
     id: 'plan',
     shot: 'prepReview',
-    features: ['prep_agent', 'lesson_planner', 'presentations', 'ai_assistant'],
+    features: ['prep_agent', 'lesson_planner', 'courses', 'presentations', 'ai_assistant'],
   },
   {
     id: 'teach',

@@ -31,6 +31,7 @@ describe('the marketing pages', () => {
     expect(featureSlugs).toEqual([
       'prep-agent',
       'lesson-planning',
+      'courses',
       'presentations',
       'ai-tools',
       'games',
