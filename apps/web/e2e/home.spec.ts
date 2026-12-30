@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { catalogs, createTranslator } from '@thp/i18n';
+import { catalogs, createTranslator, locales } from '@thp/i18n';
 
 test.describe('home page languages', () => {
   test('/es renders the Spanish title and html lang=es', async ({ page }) => {
@@ -57,29 +57,60 @@ test.describe('home page languages', () => {
     await expect(page).toHaveURL(/\/es\/login/);
   });
 
-  test('the workspace drawing shows the three feature phrases in the page’s language', async ({
+  test('the picture shows a teacher and what the app did, and says the people are AI-generated', async ({
     page,
   }) => {
     for (const locale of ['en', 'es'] as const) {
       const { positioning } = catalogs[locale];
       await page.goto(`/${locale}`);
-      await expect(page.locator('.hero-phrase')).toHaveText([
-        positioning.phrasePlanning,
-        positioning.phraseSupport,
-        positioning.phraseFamily,
-      ]);
+      const scene = page.locator('#hero').getByRole('figure');
+      const teacher = scene.getByRole('img', { name: positioning.sceneAlt });
+      await expect(teacher).toBeVisible();
+      await expect
+        .poll(() => teacher.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await expect(scene.getByRole('listitem')).toHaveCount(4);
+      for (const note of [
+        positioning.scenePlan,
+        positioning.scenePractice,
+        positioning.sceneApproved,
+        positioning.sceneFamily,
+      ]) {
+        await expect(scene.getByText(note)).toBeVisible();
+      }
+      await expect(scene.getByText(positioning.sceneNote)).toBeVisible();
     }
   });
 
-  test('the drawing’s three cards show a lesson plan, a class and a parent portal', async ({
+  test('the picture’s notes never cover each other or leave the page, in any language or size', async ({
     page,
   }) => {
-    await page.goto('/en');
-    await expect(page.locator('.hero-tile svg')).toHaveCount(3);
-    const shown = await page
-      .locator('.hero-tile')
-      .evaluateAll((tiles) => tiles.map((tile) => tile.getAttribute('data-illustration')));
-    expect(shown).toEqual(['lesson-plan', 'classroom', 'parent-portal']);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [320, 768, 1024, 1366]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const locale of locales) {
+        await page.goto(`/${locale}`);
+        const problems = await page.locator('.hero-note').evaluateAll((notes) => {
+          const boxes = notes
+            .map((note) => note.getBoundingClientRect())
+            .filter((b) => b.width > 0);
+          const out = boxes.filter((b) => b.left < 0 || b.right > window.innerWidth).length;
+          const covered = boxes.filter((a, i) =>
+            boxes.some(
+              (b, j) =>
+                j > i &&
+                a.left < b.right &&
+                b.left < a.right &&
+                a.top < b.bottom &&
+                b.top < a.bottom,
+            ),
+          ).length;
+          return { shown: boxes.length, out, covered };
+        });
+        const shown = width < 896 ? 2 : 4;
+        expect(problems, `${locale} ${String(width)}`).toEqual({ shown, out: 0, covered: 0 });
+      }
+    }
   });
 
   test('the language picker switches between /en and /es', async ({ page }) => {
@@ -212,7 +243,7 @@ for (const locale of ['en', 'es'] as const) {
         const pillar = page.getByTestId(`pillar-${id}`);
         await expect(pillar.getByRole('heading', { level: 3, name: title })).toBeVisible();
         await expect(pillar.locator('img')).toHaveAttribute('src', new RegExp(`^/tour/${locale}/`));
-        await expect(pillar.getByRole('link')).toHaveCount(4);
+        await expect(pillar.getByRole('link')).toHaveCount(id === 'plan' ? 5 : 4);
       }
       await expect(
         page

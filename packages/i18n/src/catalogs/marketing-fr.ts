@@ -358,6 +358,10 @@ export const marketingFr: MarketingMessages = {
         title: 'Planificateur de cours',
         text: "Des plans hebdomadaires avec les normes Common Core, rédigés par l'IA et modifiés par vous.",
       },
+      courses: {
+        title: 'Cours',
+        text: 'Des cours complets avec unités, leçons, images et questions d’entraînement, rédigés par l’IA et vérifiés par vous.',
+      },
       ai_assistant: {
         title: 'Assistant IA',
         text: "Fiches d'exercices, quiz, résumés et activités dans votre langue.",
@@ -428,6 +432,8 @@ export const marketingFr: MarketingMessages = {
         'Agent de préparation : une phrase devient une semaine de plans de cours, diaporamas, fiches d’exercices, un quiz du vendredi et un e-mail aux parents, prêts à être relus',
       planner:
         'Planificateur de cours IA avec les normes Common Core et de Porto Rico, en présentation simple ou classique',
+      courses:
+        'Cours : des cours complets avec unités et leçons selon vos normes, avec lectures, images et questions d’entraînement rédigées par l’IA, partagés par des liens privés',
       assistant:
         'Assistant IA pour fiches d’exercices, quiz, résumés et activités, avec un soutien pour les élèves allophones (ESL)',
       presentations:
@@ -703,6 +709,40 @@ export const marketingFr: MarketingMessages = {
         p4Title: 'Messages avec l’enseignant',
         p4Text:
           'Les familles écrivent à l’enseignant de leur enfant depuis le portail, et l’enseignant répond dans l’application. Les e-mails indiquent seulement qu’un message attend, jamais son contenu.',
+      },
+      courses: {
+        faq1Q: 'Puis-je utiliser mes propres normes ?',
+        faq1A:
+          'Oui. Choisissez la liste de normes du cours, y compris celle de votre école. L’IA n’utilise que de vrais codes de cette liste.',
+        faq2Q: 'Les questions d’entraînement comptent-elles dans la note ?',
+        faq2A:
+          'Non. C’est seulement de l’entraînement, et les élèves voient les bonnes réponses après avoir terminé la leçon.',
+        faq3Q: 'Combien d’images l’IA peut-elle créer ?',
+        faq3A:
+          'Jusqu’à 30 illustrations par enseignant chaque mois. Les schémas et vos propres images n’ont pas de limite mensuelle.',
+        faq4Q: 'Puis-je réutiliser un cours l’année prochaine ?',
+        faq4A:
+          'Oui. Copiez le cours pour une autre classe ou une autre année, puis changez ce que vous voulez.',
+        metaDescription:
+          'Créez un cours complet à partir d’un titre : l’IA prépare unités, leçons, images et questions d’entraînement selon vos normes, et vous vérifiez tout.',
+        metaTitle: 'Créateur de cours avec IA pour enseignants',
+        title: 'Cours',
+        description:
+          'Des cours complets avec images et questions d’entraînement, partagés par lien privé.',
+        intro:
+          'Créez un cours complet à partir d’un seul titre. L’IA propose les unités et les leçons, et vous décidez de ce que voient les élèves.',
+        p1Title: 'Un cours complet à partir d’un titre',
+        p1Text:
+          'Écrivez un titre et choisissez la matière et le niveau. L’IA propose les unités et les leçons avec les normes de votre liste, ou vous écrivez les vôtres.',
+        p2Title: 'Des leçons avec images et entraînement',
+        p2Text:
+          'L’IA rédige la lecture, une illustration et des questions d’entraînement. Vous pouvez aussi dessiner un schéma, importer votre image et ajouter vos présentations, devoirs et jeux.',
+        p3Title: 'Vous vérifiez d’abord',
+        p3Text:
+          'Une leçon rédigée par l’IA reste masquée jusqu’à ce que vous disiez qu’elle est prête. Ajoutez des sources fiables en un clic, ou les vôtres.',
+        p4Title: 'Voyez qui a terminé',
+        p4Text:
+          'Les élèves ouvrent le cours par un lien privé et avancent leçon par leçon. Vous voyez qui a terminé chacune et qui peut avoir besoin d’aide.',
       },
       'lesson-planning': {
         faq1Q: 'Quelles normes puis-je utiliser ?',

@@ -353,6 +353,10 @@ export const marketingIt: MarketingMessages = {
         title: 'Pianificatore di lezioni',
         text: "Piani settimanali con gli standard Common Core, abbozzati dall'IA e modificati da Lei.",
       },
+      courses: {
+        title: 'Corsi',
+        text: 'Corsi completi con unità, lezioni, immagini e domande di esercizio, preparati dall’IA e controllati da Lei.',
+      },
       ai_assistant: {
         title: 'Assistente IA',
         text: 'Schede di esercizi, quiz, riassunti e attività nella Sua lingua.',
@@ -423,6 +427,8 @@ export const marketingIt: MarketingMessages = {
         'Agente di preparazione: una frase diventa una settimana di piani di lezione, slide, schede, un quiz del venerdì e un’email per le famiglie, pronti da rivedere',
       planner:
         'Pianificatore di lezioni con IA e standard Common Core e di Porto Rico, in layout semplice o classico',
+      courses:
+        'Corsi: corsi completi con unità e lezioni secondo i Suoi standard, con letture, immagini e domande di esercizio preparate dall’IA, condivisi con link privati',
       assistant:
         'Assistente IA per schede, quiz, riassunti e attività, con supporto per chi impara l’inglese (ESL)',
       presentations:
@@ -696,6 +702,39 @@ export const marketingIt: MarketingMessages = {
         p4Title: 'Messaggi con l’insegnante',
         p4Text:
           'Le famiglie scrivono all’insegnante dei propri figli dal portale e l’insegnante risponde nell’app. Le email avvisano solo che c’è un messaggio in attesa, mai cosa dice.',
+      },
+      courses: {
+        faq1Q: 'Posso usare i miei standard?',
+        faq1A:
+          'Sì. Scelga la lista di standard del corso, anche quella della Sua scuola. L’IA usa solo codici reali di quella lista.',
+        faq2Q: 'Le domande di esercizio fanno media?',
+        faq2A:
+          'No. Sono solo esercizio, e gli studenti vedono le risposte giuste dopo aver finito la lezione.',
+        faq3Q: 'Quante immagini può creare l’IA?',
+        faq3A:
+          'Fino a 30 illustrazioni per docente ogni mese. I diagrammi e le Sue immagini non hanno un limite mensile.',
+        faq4Q: 'Posso riutilizzare un corso l’anno prossimo?',
+        faq4A: 'Sì. Copi il corso per un’altra classe o un altro anno e cambi ciò che desidera.',
+        metaDescription:
+          'Crei un corso completo da un titolo: l’IA prepara unità, lezioni, immagini e domande di esercizio secondo i Suoi standard, e Lei controlla tutto.',
+        metaTitle: 'Creazione di corsi con IA per docenti',
+        title: 'Corsi',
+        description:
+          'Corsi completi con immagini e domande di esercizio, condivisi con un link privato.',
+        intro:
+          'Crei un corso completo da un solo titolo. L’IA propone le unità e le lezioni, e Lei decide che cosa vedono gli studenti.',
+        p1Title: 'Un corso completo da un titolo',
+        p1Text:
+          'Scriva un titolo e scelga la materia e la classe. L’IA propone le unità e le lezioni con gli standard della Sua lista, oppure Lei scrive le Sue.',
+        p2Title: 'Lezioni con immagini ed esercizi',
+        p2Text:
+          'L’IA scrive la lettura, un’illustrazione e domande di esercizio. Può anche disegnare un diagramma, caricare una Sua immagine e aggiungere le Sue presentazioni, i compiti e i giochi.',
+        p3Title: 'Prima controlla Lei',
+        p3Text:
+          'Una lezione scritta dall’IA resta nascosta finché Lei non dice che è pronta. Aggiunga fonti affidabili con un clic, oppure le Sue.',
+        p4Title: 'Veda chi ha finito',
+        p4Text:
+          'Gli studenti aprono il corso da un link privato e procedono lezione per lezione. Lei vede chi ha finito ognuna e chi potrebbe avere bisogno di aiuto.',
       },
       'lesson-planning': {
         faq1Q: 'Quali standard posso usare?',

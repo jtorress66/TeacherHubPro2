@@ -14,7 +14,7 @@ async function violations(page: Page) {
   }));
 }
 
-test('the home page drawing moves, and stays still for people who ask for reduced motion', async ({
+test('the home page picture moves, and stays still for people who ask for reduced motion', async ({
   browser,
 }) => {
   const animationOf = async (reducedMotion: 'reduce' | 'no-preference') => {
@@ -22,7 +22,7 @@ test('the home page drawing moves, and stays still for people who ask for reduce
     const page = await context.newPage();
     await page.goto('/en');
     const names = await page
-      .locator('.hero-art .hero-window, .hero-art .hero-phrase')
+      .locator('.hero-art .hero-photo, .hero-art .hero-note')
       .evaluateAll((elements) => elements.map((e) => getComputedStyle(e).animationName));
     await context.close();
     return names;
@@ -74,7 +74,7 @@ for (const locale of ['en', 'es'] as const) {
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} theme`, () => {
-    // Contrast is read from text at rest: a fading-in hero phrase is briefly lighter mid-animation.
+    // Contrast is read from text at rest: a fading-in hero note is briefly lighter mid-animation.
     test.beforeEach(async ({ page }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     });

@@ -6,6 +6,7 @@ import { locales, type Locale } from '@thp/i18n';
 export const featureSlugs = [
   'prep-agent',
   'lesson-planning',
+  'courses',
   'presentations',
   'ai-tools',
   'games',

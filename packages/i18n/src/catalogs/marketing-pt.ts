@@ -353,6 +353,10 @@ export const marketingPt: MarketingMessages = {
         title: 'Planejador de aulas',
         text: 'Planos semanais com padrões Common Core, rascunhados pela IA e editados por você.',
       },
+      courses: {
+        title: 'Cursos',
+        text: 'Cursos completos com unidades, lições, imagens e perguntas de prática, rascunhados pela IA e conferidos por você.',
+      },
       ai_assistant: {
         title: 'Assistente de IA',
         text: 'Folhas de atividades, quizzes, resumos e atividades no seu idioma.',
@@ -423,6 +427,8 @@ export const marketingPt: MarketingMessages = {
         'Agente de preparação: uma frase vira uma semana de planos de aula, slides, fichas, um quiz de sexta-feira e um e-mail para as famílias, prontos para você revisar',
       planner:
         'Planejador de aulas com IA e padrões Common Core e de Porto Rico, em layout simples ou clássico',
+      courses:
+        'Cursos: cursos completos com unidades e lições que seguem seus padrões, com leituras, imagens e perguntas de prática rascunhadas pela IA, compartilhados por links privados',
       assistant:
         'Assistente de IA para fichas, quizzes, resumos e atividades, com apoio a alunos de inglês (ESL)',
       presentations:
@@ -694,6 +700,39 @@ export const marketingPt: MarketingMessages = {
         p4Title: 'Mensagens com o professor',
         p4Text:
           'As famílias escrevem ao professor do filho pelo portal, e o professor responde no app. Os e-mails só avisam que há uma mensagem esperando, nunca o que ela diz.',
+      },
+      courses: {
+        faq1Q: 'Posso usar meus próprios padrões?',
+        faq1A:
+          'Sim. Escolha a lista de padrões do curso, inclusive a da sua escola. A IA usa só códigos reais dessa lista.',
+        faq2Q: 'As perguntas de prática valem nota?',
+        faq2A:
+          'Não. São só prática, e os alunos veem as respostas certas depois de terminar a lição.',
+        faq3Q: 'Quantas imagens a IA pode criar?',
+        faq3A:
+          'Até 30 ilustrações por professor a cada mês. Diagramas e suas próprias imagens não têm limite mensal.',
+        faq4Q: 'Posso usar o curso de novo no próximo ano?',
+        faq4A: 'Sim. Copie o curso para outra turma ou outro ano e mude o que quiser.',
+        metaDescription:
+          'Crie um curso completo a partir de um título: a IA prepara unidades, lições, imagens e perguntas de prática com seus padrões, e você confere tudo.',
+        metaTitle: 'Criador de cursos com IA para professores',
+        title: 'Cursos',
+        description:
+          'Cursos completos com imagens e perguntas de prática, compartilhados por link privado.',
+        intro:
+          'Crie um curso completo a partir de um só título. A IA sugere as unidades e lições, e você decide o que os alunos veem.',
+        p1Title: 'Um curso completo a partir de um título',
+        p1Text:
+          'Escreva um título e escolha a disciplina e a série. A IA sugere as unidades e lições com padrões da sua lista, ou você escreve as suas.',
+        p2Title: 'Lições com imagens e prática',
+        p2Text:
+          'A IA escreve a leitura, uma ilustração e perguntas de prática. Você também pode desenhar um diagrama, enviar sua imagem e adicionar suas apresentações, tarefas e jogos.',
+        p3Title: 'Você confere primeiro',
+        p3Text:
+          'Uma lição escrita pela IA fica oculta até você dizer que está pronta. Adicione fontes confiáveis com um clique, ou as suas.',
+        p4Title: 'Veja quem terminou',
+        p4Text:
+          'Os alunos abrem o curso por um link privado e avançam lição por lição. Você vê quem terminou cada uma e quem pode precisar de ajuda.',
       },
       'lesson-planning': {
         faq1Q: 'Quais padrões posso usar?',

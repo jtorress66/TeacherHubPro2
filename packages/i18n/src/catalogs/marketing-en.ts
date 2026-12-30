@@ -343,6 +343,10 @@ export const marketingEn = {
         title: 'Lesson planner',
         text: 'Weekly plans with Common Core standards, drafted by AI and edited by you.',
       },
+      courses: {
+        title: 'Courses',
+        text: 'Whole courses with units, lessons, pictures and practice questions, drafted by AI and checked by you.',
+      },
       ai_assistant: {
         title: 'AI assistant',
         text: 'Worksheets, quizzes, summaries and activities in your language.',
@@ -413,6 +417,8 @@ export const marketingEn = {
         'Prep Agent: one sentence becomes a week of lesson plans, slides, worksheets, a Friday quiz and a parent email, ready for you to review',
       planner:
         'AI lesson planner with Common Core and Puerto Rico standards, in a simple or classic plan layout',
+      courses:
+        'Courses: whole courses with units and lessons that follow your standards, with AI-drafted readings, pictures and practice questions, shared through private student links',
       assistant:
         'AI assistant for worksheets, quizzes, summaries and activities, with English-learner (ESL) support',
       presentations:
@@ -680,6 +686,39 @@ export const marketingEn = {
         p4Title: 'Messages with the teacher',
         p4Text:
           'Families write to their child’s teacher from the portal and the teacher replies in the app. Emails only say a message is waiting, never what it says.',
+      },
+      courses: {
+        faq1Q: 'Can I use my own standards?',
+        faq1A:
+          'Yes. Choose the standards list for the course, your school’s own list included. AI uses only real codes from that list.',
+        faq2Q: 'Do the practice questions count as grades?',
+        faq2A:
+          'No. They are practice only, and students see the right answers after they finish a lesson.',
+        faq3Q: 'How many pictures can AI make?',
+        faq3A:
+          'Up to 30 illustrations for each teacher every month. Diagrams and your own pictures have no monthly limit.',
+        faq4Q: 'Can I use a course again next year?',
+        faq4A:
+          'Yes. Copy the course for another class or another year, then change anything you like.',
+        metaDescription:
+          'Create a whole course from one title: AI drafts units, lessons, pictures and practice questions that follow your standards, and you check everything.',
+        metaTitle: 'AI course creator for teachers',
+        title: 'Courses',
+        description: 'Whole courses with pictures and practice questions, shared by private link.',
+        intro:
+          'Create a whole course from one title. AI suggests the units and lessons, and you decide what students see.',
+        p1Title: 'A whole course from one title',
+        p1Text:
+          'Type a title and choose the subject and grade. AI suggests the units and lessons with standards from your list, or you write your own.',
+        p2Title: 'Lessons with pictures and practice',
+        p2Text:
+          'AI writes the reading, an illustration and practice questions. You can also draw a diagram, upload your own picture, and add your presentations, assignments and games.',
+        p3Title: 'You check it first',
+        p3Text:
+          'A lesson AI wrote stays hidden until you say it is ready. Add trusted sources with one click, or add your own.',
+        p4Title: 'See who finished',
+        p4Text:
+          'Students open the course from a private link and go lesson by lesson. You see who finished each one and who may need help.',
       },
       'lesson-planning': {
         faq1Q: 'Which standards can I use?',

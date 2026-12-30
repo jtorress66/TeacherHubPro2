@@ -3,6 +3,7 @@ import type { ArtName } from '../components/marketing-art.tsx';
 /** The features the site shows as cards, each with a page to read more. */
 export const featureCards: readonly { key: ArtName; href: string }[] = [
   { key: 'lesson_planner', href: '/features/lesson-planning' },
+  { key: 'courses', href: '/features/courses' },
   { key: 'ai_assistant', href: '/features/ai-tools' },
   { key: 'presentations', href: '/features/presentations' },
   { key: 'gradebook', href: '/features/gradebook' },
@@ -19,6 +20,7 @@ export const featureCards: readonly { key: ArtName; href: string }[] = [
 
 export type FeatureKey =
   | 'lesson_planner'
+  | 'courses'
   | 'ai_assistant'
   | 'presentations'
   | 'gradebook'

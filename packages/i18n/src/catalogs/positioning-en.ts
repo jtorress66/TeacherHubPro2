@@ -8,9 +8,17 @@ export const positioningEn = {
     title: 'One connected system for teaching and learning',
     intro:
       'Each part builds on the others, so what you learn about your students shapes what you teach next.',
-    phrasePlanning: 'Intelligent planning',
-    phraseSupport: 'Support for every student',
-    phraseFamily: 'Family partnership',
+    // The home page picture: a teacher, with what the app did for her around her.
+    sceneAlt: 'A teacher in her classroom, smiling and holding a tablet.',
+    scenePlan: 'Fractions week',
+    scenePlanText: 'Ready for you to review',
+    scenePractice: '6 students need practice',
+    scenePracticeText: 'Equivalent fractions',
+    sceneApproved: 'Support plan approved',
+    sceneApprovedText: 'You have the final say',
+    sceneFamily: 'Family update shared',
+    sceneFamilyText: 'In their own language',
+    sceneNote: 'The people in these images were generated with AI for TeacherHubPro.',
     planningTitle: 'Intelligent curriculum and instructional planning',
     planningText:
       'Plan lessons and courses with your standards, and see on one map what is planned, taught, tested and learned.',
