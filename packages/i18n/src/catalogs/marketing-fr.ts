@@ -356,7 +356,7 @@ export const marketingFr: MarketingMessages = {
     feature: {
       lesson_planner: {
         title: 'Planificateur de cours',
-        text: "Des plans hebdomadaires avec les normes Common Core, rédigés par l'IA et modifiés par vous.",
+        text: 'Des plans hebdomadaires qui suivent les normes de votre choix, rédigés par l’IA et modifiés par vous.',
       },
       courses: {
         title: 'Cours',
@@ -431,7 +431,7 @@ export const marketingFr: MarketingMessages = {
       prepAgent:
         'Agent de préparation : une phrase devient une semaine de plans de cours, diaporamas, fiches d’exercices, un quiz du vendredi et un e-mail aux parents, prêts à être relus',
       planner:
-        'Planificateur de cours IA avec les normes Common Core et de Porto Rico, en présentation simple ou classique',
+        'Planificateur de cours IA avec les normes Common Core, de Porto Rico et du Texas, les listes disponibles pour le Washington, le New Jersey et le Montana, ou celle de votre école, en présentation simple ou classique',
       courses:
         'Cours : des cours complets avec unités et leçons selon vos normes, avec lectures, images et questions d’entraînement rédigées par l’IA, partagés par des liens privés',
       assistant:
@@ -747,7 +747,7 @@ export const marketingFr: MarketingMessages = {
       'lesson-planning': {
         faq1Q: 'Quelles normes puis-je utiliser ?',
         faq1A:
-          "Le Common Core et les normes de Porto Rico. Les codes viennent des listes officielles pour chaque matière et niveau, et l'IA n'invente jamais un code.",
+          'Le Common Core, Porto Rico et le Texas. Aussi l’anglais, les mathématiques et les études sociales pour le Washington ; l’anglais et les mathématiques pour le New Jersey ; et les études sociales et l’informatique pour le Montana. Dans tout autre État, utilisez le Common Core ou ajoutez la liste de votre école. Les codes viennent des listes officielles, et l’IA n’en invente jamais.',
         faq2Q: 'Puis-je imprimer mes plans ?',
         faq2A:
           'Oui. Choisissez une présentation de plan simple ou classique, puis imprimez-la ou enregistrez-la en PDF. Vous pouvez aussi enregistrer vos propres modèles et dupliquer une semaine.',
@@ -758,11 +758,11 @@ export const marketingFr: MarketingMessages = {
         faq4A:
           "Oui. L'Agent de préparation transforme une phrase sur la semaine prochaine en plans, diapositives, fiches, un quiz du vendredi et un e-mail aux familles, le tout en brouillons à relire.",
         metaDescription:
-          "Des plans de cours hebdomadaires avec les normes Common Core, rédigés par l'IA et modifiés par vous.",
+          'Des plans hebdomadaires avec les normes Common Core, de Porto Rico, du Texas, du Washington, du New Jersey ou du Montana, rédigés par l’IA.',
         metaTitle: "Planification des cours avec l'IA et les normes",
         title: 'Planification des cours',
         description:
-          "Des plans de cours hebdomadaires avec les normes Common Core, rédigés par l'IA et modifiés par vous.",
+          'Des plans hebdomadaires avec les normes Common Core, de Porto Rico, du Texas, du Washington, du New Jersey ou du Montana, rédigés par l’IA.',
         intro:
           'Planifiez une semaine en quelques minutes, suivez vos normes et voyez toute l’année sur une carte : planifié, enseigné, évalué et acquis.',
         p1Title: "Plans hebdomadaires et plans d'anglais conversationnel",
@@ -771,9 +771,9 @@ export const marketingFr: MarketingMessages = {
         p2Title: "L'IA propose, vous décidez",
         p2Text:
           "Demandez un brouillon pour votre matière, votre niveau et votre thème ; rien n'est enregistré tant que vous ne l'avez pas modifié et enregistré.",
-        p3Title: 'De vrais codes Common Core',
+        p3Title: 'De vrais codes de normes',
         p3Text:
-          'Les normes proviennent de la liste officielle Common Core pour la matière et le niveau ; les codes sont vérifiés, jamais inventés.',
+          'Les codes viennent de la liste officielle que vous choisissez ou de celle de votre école. Ils sont vérifiés, jamais inventés.',
         p4Title: 'Modèles, dossiers et impression',
         p4Text:
           'Enregistrez des modèles, rangez vos plans dans des dossiers, dupliquez une semaine, consultez un calendrier, et imprimez ou enregistrez en PDF.',
@@ -951,7 +951,7 @@ export const marketingFr: MarketingMessages = {
       intro:
         "Chaque fonctionnalité d'IA de TeacherHubPro produit un brouillon. Vous relisez, modifiez et approuvez avant que quoi que ce soit n'arrive aux élèves ou aux familles.",
       listTitle: "Ce que l'IA peut rédiger",
-      planner: 'Des plans de cours hebdomadaires avec les codes Common Core',
+      planner: 'Des plans de cours hebdomadaires avec les codes des normes de votre choix',
       assistant: "Fiches d'exercices, quiz, résumés et activités",
       slides: 'Des diapositives de présentation',
       extractor: "Des questions d'évaluation en ligne à partir d'un PDF",
@@ -1057,7 +1057,7 @@ export const marketingFr: MarketingMessages = {
           'Le système d’exploitation éducatif intelligent pour l’école à la maison : cours, plans, dossiers et progrès, tout est connecté.',
         n1Title: 'Un plan pour chaque semaine',
         n1Text:
-          'Des plans hebdomadaires avec les normes Common Core pour chaque matière et chaque niveau.',
+          'Des plans hebdomadaires pour chaque matière et chaque niveau, avec les normes de votre choix.',
         n2Title: 'Des dossiers que vous pouvez présenter',
         n2Text: 'Présences, notes et bulletins réunis au même endroit.',
         n3Title: 'Apprendre à leur rythme',

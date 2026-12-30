@@ -4,6 +4,7 @@ import {
   blogPostSystemPrompt,
   blogTopicSystemPrompt,
   blogTranslationSystemPrompt,
+  chatbotSystemPrompt,
   resourceTopicSystemPrompt,
   resourceWriterSystemPrompt,
 } from '../index.ts';
@@ -16,6 +17,7 @@ import { socialSystemPrompt } from '../social-writer/social-writer.ts';
 import { productIs, productNames, productVoice } from './product.ts';
 
 const about = {
+  chatbotSystemPrompt,
   blogTopicSystemPrompt,
   blogPostSystemPrompt,
   resourceTopicSystemPrompt,
@@ -30,6 +32,7 @@ const about = {
 
 /** Text other people read, so it must describe TeacherHubPro in the website's words. */
 const published = {
+  chatbotSystemPrompt,
   blogPostSystemPrompt,
   blogTranslationSystemPrompt,
   resourceWriterSystemPrompt,

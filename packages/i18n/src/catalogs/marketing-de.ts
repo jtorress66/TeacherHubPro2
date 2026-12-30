@@ -353,7 +353,7 @@ export const marketingDe: MarketingMessages = {
     feature: {
       lesson_planner: {
         title: 'Unterrichtsplaner',
-        text: 'Wochenpläne mit Common-Core-Standards, von der KI entworfen und von Ihnen bearbeitet.',
+        text: 'Wochenpläne nach den Standards Ihrer Wahl, von der KI entworfen und von Ihnen bearbeitet.',
       },
       courses: {
         title: 'Kurse',
@@ -428,7 +428,7 @@ export const marketingDe: MarketingMessages = {
       prepAgent:
         'Vorbereitungsagent: Aus einem Satz wird eine Woche mit Unterrichtsplänen, Folien, Arbeitsblättern, einem Freitagsquiz und einer Elternmail, bereit zur Durchsicht',
       planner:
-        'KI-Unterrichtsplaner mit Common-Core- und Puerto-Rico-Standards, im einfachen oder klassischen Layout',
+        'KI-Unterrichtsplaner mit den Standards von Common Core, Puerto Rico und Texas, den verfügbaren Listen für Washington, New Jersey und Montana oder der Liste Ihrer Schule, im einfachen oder klassischen Layout',
       courses:
         'Kurse: ganze Kurse mit Einheiten und Lektionen nach Ihren Standards, mit von der KI entworfenen Lesetexten, Bildern und Übungsfragen, geteilt über private Links',
       assistant:
@@ -741,7 +741,7 @@ export const marketingDe: MarketingMessages = {
       'lesson-planning': {
         faq1Q: 'Welche Standards kann ich verwenden?',
         faq1A:
-          'Common Core und die Standards von Puerto Rico. Die Codes stammen aus den offiziellen Listen für jedes Fach und jede Klassenstufe, und die KI erfindet nie einen Code.',
+          'Common Core, Puerto Rico und Texas. Dazu Englisch, Mathematik und Sozialkunde für Washington, Englisch und Mathematik für New Jersey sowie Sozialkunde und Informatik für Montana. In jedem anderen Staat nutzen Sie Common Core oder fügen die Liste Ihrer Schule hinzu. Die Codes stammen aus den offiziellen Listen, und die KI erfindet nie einen.',
         faq2Q: 'Kann ich meine Pläne drucken?',
         faq2A:
           'Ja. Wählen Sie ein einfaches oder klassisches Planlayout und drucken Sie es oder speichern Sie es als PDF. Sie können auch eigene Vorlagen speichern und eine Woche kopieren.',
@@ -752,11 +752,11 @@ export const marketingDe: MarketingMessages = {
         faq4A:
           'Ja. Der Vorbereitungsagent macht aus einem Satz über die nächste Woche Pläne, Folien, Arbeitsblätter, ein Freitagsquiz und eine E-Mail an die Familien, alles als Entwürfe zur Prüfung.',
         metaDescription:
-          'Wöchentliche Unterrichtspläne mit Common-Core-Standards, von der KI entworfen und von Ihnen bearbeitet.',
+          'Wochenpläne nach Common Core oder den Standards von Puerto Rico, Texas, Washington, New Jersey oder Montana, von der KI entworfen und von Ihnen bearbeitet.',
         metaTitle: 'Unterrichtsplanung mit KI und Standards',
         title: 'Unterrichtsplanung',
         description:
-          'Wöchentliche Unterrichtspläne mit Common-Core-Standards, von der KI entworfen und von Ihnen bearbeitet.',
+          'Wochenpläne nach Common Core oder den Standards von Puerto Rico, Texas, Washington, New Jersey oder Montana, von der KI entworfen und von Ihnen bearbeitet.',
         intro:
           'Planen Sie eine Woche in Minuten, folgen Sie Ihren Standards und sehen Sie das ganze Jahr auf einer Karte: geplant, unterrichtet, geprüft und gelernt.',
         p1Title: 'Wochenpläne und Pläne für Conversational English',
@@ -765,9 +765,9 @@ export const marketingDe: MarketingMessages = {
         p2Title: 'Die KI entwirft, Sie entscheiden',
         p2Text:
           'Fordern Sie einen Entwurf für Ihr Fach, Ihre Klassenstufe und Ihr Thema an; nichts wird gespeichert, bis Sie es bearbeiten und speichern.',
-        p3Title: 'Echte Common-Core-Codes',
+        p3Title: 'Echte Standardcodes',
         p3Text:
-          'Die Standards stammen aus der offiziellen Common-Core-Liste für Fach und Klassenstufe; die Codes werden geprüft, nie erfunden.',
+          'Die Codes stammen aus der offiziellen Liste, die Sie wählen, oder aus der Liste Ihrer Schule. Sie werden geprüft, nie erfunden.',
         p4Title: 'Vorlagen, Ordner und Drucken',
         p4Text:
           'Speichern Sie Vorlagen, ordnen Sie Pläne in Ordnern, duplizieren Sie eine Woche, sehen Sie einen Kalender und drucken Sie oder speichern Sie als PDF.',
@@ -945,7 +945,7 @@ export const marketingDe: MarketingMessages = {
       intro:
         'Jede KI-Funktion in TeacherHubPro erstellt einen Entwurf. Sie prüfen, bearbeiten und geben frei, bevor irgendetwas Schülerinnen und Schüler oder Familien erreicht.',
       listTitle: 'Was die KI entwerfen kann',
-      planner: 'Wöchentliche Unterrichtspläne mit Common-Core-Codes',
+      planner: 'Wöchentliche Unterrichtspläne mit Codes aus den Standards Ihrer Wahl',
       assistant: 'Arbeitsblätter, Quizze, Zusammenfassungen und Aktivitäten',
       slides: 'Präsentationsfolien',
       extractor: 'Fragen für Online-Tests aus einem PDF',
@@ -1049,7 +1049,7 @@ export const marketingDe: MarketingMessages = {
         intro:
           'Das intelligente Betriebssystem für Ihr Homeschooling: Kurse, Pläne, Nachweise und Fortschritt, alles verbunden.',
         n1Title: 'Ein Plan für jede Woche',
-        n1Text: 'Wochenpläne mit Common-Core-Standards für jedes Fach und jede Klassenstufe.',
+        n1Text: 'Wochenpläne für jedes Fach und jede Klassenstufe, mit den Standards Ihrer Wahl.',
         n2Title: 'Nachweise, die Sie vorzeigen können',
         n2Text: 'Anwesenheit, Noten und Zeugnisse an einem Ort.',
         n3Title: 'Lernen im eigenen Tempo',
