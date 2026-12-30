@@ -1,14 +1,22 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Browser, BrowserContext, Locator, Page } from '@playwright/test';
 import type { Locale } from '@thp/i18n';
 import {
+  tourChapters,
   tourImage,
   tourScreens,
+  tourSteps,
   type TourDevice,
   type TourStepId,
 } from '../../src/server/demo-tour.ts';
+import {
+  tourManifest,
+  type FrameEntry,
+  type FrameFocus,
+  type TourManifest,
+} from '../../src/server/tour-manifest.ts';
 
 const publicDir = fileURLToPath(new URL('../../public', import.meta.url));
 
@@ -21,21 +29,6 @@ export const framesDir = framesSetting === '' ? null : framesSetting;
 
 /** Laptop screens are drawn at 2× so they stay sharp when a film's camera comes close. */
 const desktopScale = 2;
-
-/** A highlighted area of a screen, in its own CSS pixels. */
-export interface FrameFocus {
-  readonly x: number;
-  readonly y: number;
-  readonly width: number;
-  readonly height: number;
-}
-
-/** One screen of the tour, as the video tool reads it from the frames' manifest. */
-export interface FrameEntry {
-  readonly id: TourStepId;
-  readonly device: TourDevice;
-  readonly focus: FrameFocus | null;
-}
 
 async function tidy(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
@@ -117,10 +110,25 @@ const mainPart = (page: Page): Promise<FrameFocus | null> =>
     return null;
   });
 
-/** Writes what the video tool needs to know about a language's frames. */
-export function writeManifest(locale: Locale, manifest: unknown): void {
+/**
+ * Writes what the video tool needs to know about a language's frames. When only some chapters
+ * were taken, the others come from the recording already in the folder.
+ */
+export function writeManifest(locale: Locale, taken: ReadonlyMap<TourStepId, FrameEntry>): void {
   if (framesDir === null) return;
   const path = join(framesDir, 'frames', locale, 'manifest.json');
+  const earlier = existsSync(path)
+    ? (JSON.parse(readFileSync(path, 'utf8')) as TourManifest)
+    : null;
+  const manifest = tourManifest(
+    locale,
+    { chapters: tourChapters, steps: tourSteps },
+    taken,
+    earlier,
+  );
+  if ('missing' in manifest) {
+    throw new Error(`No recording of these screens: ${manifest.missing.join(', ')}`);
+  }
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${JSON.stringify(manifest, null, 2)}\n`);
 }

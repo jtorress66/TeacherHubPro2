@@ -12,6 +12,8 @@ name: Make demo videos
 # "material_run": stages 2 and 3 run again from its recordings, and nothing is paid for.
 # When a few spoken lines changed as well, tick "changed_words": only those lines are said (about a
 # cent each at most), and the app is not recorded again.
+# When the tour got a new chapter, name it in "new_chapters": only its screens are recorded and only
+# its lines are said (about ten cents a language), and the rest comes from the earlier run.
 #
 # Paid work is never thrown away by a time limit:
 # - every language runs on its own machines, with its own limits, so languages never add up;
@@ -35,6 +37,10 @@ on:
         type: boolean
         required: false
         default: false
+      new_chapters:
+        description: 'With material_run: record only these chapters (e.g. "courses") and add them'
+        required: false
+        default: ''
       voice:
         description: 'OpenAI voice'
         required: false
@@ -171,10 +177,89 @@ jobs:
           path: apps/web/test-results/
           retention-days: 7
 
+  add:
+    name: Add the new chapters (${{ matrix.locale }})
+    needs: languages
+    if: inputs.material_run != '' && inputs.new_chapters != ''
+    # Playwright cannot install its fonts on ubuntu-26.04 yet (tests/browser-jobs.test.ts).
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        locale: ${{ fromJSON(needs.languages.outputs.locales) }}
+    timeout-minutes: 60
+    env:
+      DATABASE_URL: postgres://teacherhub:teacherhub@localhost:5432/teacherhub
+      TOUR_AI: claude
+      TOUR_LOCALES: ${{ matrix.locale }}
+      TOUR_CHAPTERS: ${{ inputs.new_chapters }}
+      TOUR_VOICE: ${{ inputs.voice }}
+      TOUR_FRAMES: ${{ github.workspace }}/tour-work
+      TTS_PROVIDER: openai
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: teacherhub
+          POSTGRES_PASSWORD: teacherhub
+          POSTGRES_DB: teacherhub
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U teacherhub" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: tour-material-${{ matrix.locale }}
+          run-id: ${{ inputs.material_run }}
+          github-token: ${{ github.token }}
+          path: tour-work
+      - name: Check the earlier recording is all here
+        run: |
+          lines="$(find tour-work/videos/voice -type f | wc -l)"
+          if [ "$lines" -lt 50 ]; then
+            echo "::error::Only $lines saved lines were found, so nearly all would be paid for again."
+            exit 1
+          fi
+          echo "LINES_BEFORE=$lines" >> "$GITHUB_ENV"
+      - run: pnpm --filter @thp/web exec playwright install --with-deps chromium
+      - run: pnpm db:migrate
+      - name: Record only the new chapters
+        timeout-minutes: 30
+        run: pnpm tour:capture
+      - name: Say only the new lines
+        timeout-minutes: 10
+        run: |
+          pnpm --filter @thp/tour-video speak
+          echo "Lines said now: $(( $(find tour-work/videos/voice -type f | wc -l) - LINES_BEFORE ))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tour-material-${{ matrix.locale }}
+          path: tour-work/
+          if-no-files-found: ignore
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tour-screenshots-${{ matrix.locale }}
+          path: apps/web/public/tour/
+          retention-days: 14
+
   respeak:
     name: Say the changed lines (${{ matrix.locale }})
     needs: languages
-    if: inputs.material_run != '' && inputs.changed_words
+    if: inputs.material_run != '' && inputs.changed_words && inputs.new_chapters == ''
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -222,9 +307,9 @@ jobs:
 
   film:
     name: Film (${{ matrix.locale }}, ${{ matrix.part.name }})
-    needs: [languages, record, respeak]
+    needs: [languages, record, respeak, add]
     # Films whatever was recorded; a language that was not recorded stops at its download.
-    if: ${{ !cancelled() && needs.languages.result == 'success' && (inputs.material_run != '' || needs.record.result != 'skipped') && needs.respeak.result != 'failure' }}
+    if: ${{ !cancelled() && needs.languages.result == 'success' && (inputs.material_run != '' || needs.record.result != 'skipped') && needs.respeak.result != 'failure' && needs.add.result != 'failure' }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -260,7 +345,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: tour-material-${{ matrix.locale }}
-          run-id: ${{ (!inputs.changed_words && inputs.material_run) || github.run_id }}
+          run-id: ${{ (!inputs.changed_words && inputs.new_chapters == '' && inputs.material_run) || github.run_id }}
           github-token: ${{ github.token }}
           path: tour-work
       - name: Make the videos

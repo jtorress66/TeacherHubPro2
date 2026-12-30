@@ -43,7 +43,9 @@ export async function courses(tour: Tour) {
   const firstLesson = lessons.first().getByRole('link').first();
   const lessonTitle = (await firstLesson.textContent())?.trim() ?? '';
   await reveal(page.getByRole('heading', { name: t('courses.outline'), exact: true }));
-  await take(tour, 'courseOutline', { focus: lessons.first() });
+  // The whole first unit, so a film's camera cuts none of its words.
+  const unit = page.locator('main .card').filter({ has: lessons }).first();
+  await take(tour, 'courseOutline', { focus: unit });
 
   await lessons
     .first()

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { createTranslator, locales } from '@thp/i18n';
-import { tourChapters, tourSteps, type TourChapterId } from '../../src/server/demo-tour.ts';
+import { tourSteps, type TourChapterId } from '../../src/server/demo-tour.ts';
 import {
   freeSchoolName,
   makeSchoolAdmin,
@@ -27,15 +27,7 @@ import { riversideCrest } from './tour-logo.ts';
 import { scrollTo, windowFor, writeManifest } from './tour-kit.ts';
 import { tourWords, type TourWords } from './tour-words.ts';
 import { answerRequest, askFamilies } from '../consent-helpers.ts';
-import {
-  isWholeTour,
-  jobResult,
-  reveal,
-  take,
-  takesChapter,
-  worker,
-  type Tour,
-} from './tour-state.ts';
+import { jobResult, reveal, take, takesChapter, worker, type Tour } from './tour-state.ts';
 import { courses } from './tour-courses.ts';
 import { students } from './tour-students.ts';
 import { familyCards, project, studyHelper } from './tour-two.ts';
@@ -108,12 +100,7 @@ for (const locale of tourLocales) {
     const wanted = tourSteps.filter((s) => takesChapter(s.chapter)).map((s) => s.id);
     expect(wanted.length).toBeGreaterThan(0);
     expect(wanted.filter((id) => !tour.taken.has(id))).toEqual([]);
-    if (isWholeTour)
-      writeManifest(locale, {
-        locale,
-        chapters: tourChapters,
-        steps: tourSteps.map((s) => ({ ...tour.taken.get(s.id), chapter: s.chapter })),
-      });
+    writeManifest(locale, tour.taken);
     await context.close();
   });
 }

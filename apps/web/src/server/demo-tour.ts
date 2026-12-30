@@ -151,7 +151,6 @@ const chapters = [
     id: 'courses',
     steps: ['courseOutline', 'courseLesson', phone('courseStudent')],
     hero: 'courseLesson',
-    filmed: false,
   },
 ] as const satisfies readonly ChapterDefinition[];
 

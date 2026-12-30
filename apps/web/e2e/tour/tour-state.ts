@@ -1,7 +1,8 @@
 import { expect, type Browser, type Locator, type Page } from '@playwright/test';
 import type { Locale, Translate } from '@thp/i18n';
 import { tourSteps, type TourStepId } from '../../src/server/demo-tour.ts';
-import { shot, type FrameEntry } from './tour-kit.ts';
+import type { FrameEntry } from '../../src/server/tour-manifest.ts';
+import { shot } from './tour-kit.ts';
 import type { TourWords } from './tour-words.ts';
 
 /** How long an AI job may take: real Claude drafting a whole week takes minutes. */
@@ -39,8 +40,8 @@ export interface Tour {
 
 /** `TOUR_CHAPTERS=courses` takes only those chapters again; empty takes them all. */
 const chosen = (process.env.TOUR_CHAPTERS ?? '').split(/[\s,]+/u).filter(Boolean);
-export const isWholeTour = chosen.length === 0;
-export const takesChapter = (chapter: string): boolean => isWholeTour || chosen.includes(chapter);
+export const takesChapter = (chapter: string): boolean =>
+  chosen.length === 0 || chosen.includes(chapter);
 
 /** Screenshots a step; `focus` is what the video pops out of the screen. */
 export const take = async (
