@@ -26,11 +26,55 @@ export const productFeatures = [
   'prep_agent',
   /** One click backs up a worksheet with links to trusted, child-safe websites. */
   'trusted_sources',
+  'courses',
+  'student_support_and_interventions',
+  'learning_supports',
+  'curriculum_map',
+  'state_and_school_standards',
+  'rubrics',
+  'homework_games',
+  'study_helper',
+  'real_world_projects',
+  'family_learning_cards',
+  'growth_coach',
+  'shared_library',
+  'school_learning_dashboard',
+  'impact_reports',
   'school_admin',
   'languages',
 ] as const;
 
 export type ProductFeature = (typeof productFeatures)[number];
+
+/**
+ * What a feature's name alone does not say. The writers may state no more than this, so they have
+ * no gap to fill with guesses.
+ */
+export const featureDetails: Readonly<Partial<Record<ProductFeature, string>>> = {
+  courses:
+    'Whole courses from one title: AI suggests units and lessons that follow the chosen standards, and drafts readings, pictures and practice questions. The teacher checks each lesson before students see it. Students open the course from a private link; the teacher sees who finished. Practice never counts as a grade.',
+  student_support_and_interventions:
+    'Grades the teacher confirms show each student’s level on each standard, by fixed rules, not AI. The class is grouped by who needs help, practice or enrichment. AI drafts a support plan for a group, without student names; the teacher edits and approves it, then compares scores before and after with a follow-up check.',
+  learning_supports:
+    'Tools a teacher turns on for a student, such as easy-to-read letters, one question at a time and read-aloud, and adapted versions of assignments and games. Never a diagnosis or a label.',
+  curriculum_map:
+    'The whole year of standards on one map: planned, taught, tested and learned. School leaders can choose the month for each standard.',
+  state_and_school_standards:
+    'Common Core, Puerto Rico, Texas, Washington and New Jersey standards, part of Montana’s, and a school’s own list.',
+  homework_games: 'Class games set as homework with a due date, played from the student’s link.',
+  study_helper:
+    'An AI helper students can ask about their class’s topics, only when the teacher turns it on. The teacher can read every conversation.',
+  real_world_projects: 'AI-drafted projects with a rubric that the teacher edits and assigns.',
+  family_learning_cards:
+    'Cards that explain a skill in the family’s language, shared only after the teacher checks them.',
+  growth_coach: 'A private place for a teacher’s goals and reflections; only that teacher sees it.',
+  shared_library:
+    'Teachers share plans, games, rubrics and projects with their school or, after review, with every teacher.',
+  school_learning_dashboard:
+    'Skill levels across a school’s classes from confirmed grades, with no student names, for school leaders.',
+  impact_reports:
+    'Reports a school makes from its own confirmed records, comparing two periods. TeacherHubPro never promises better grades or results.',
+};
 
 export interface PlanFact {
   readonly id: PlanId;
@@ -48,6 +92,8 @@ export interface ChatFacts {
   readonly trialNeedsCard: false;
   readonly plans: readonly PlanFact[];
   readonly features: readonly ProductFeature[];
+  /** What the newer features do, in the only words anything may state about them. */
+  readonly featureDetails: Readonly<Partial<Record<ProductFeature, string>>>;
   /** Interface languages, every one fully translated. */
   readonly languages: readonly string[];
 }
@@ -68,5 +114,6 @@ export const chatFacts = (): ChatFacts => ({
     };
   }),
   features: productFeatures,
+  featureDetails,
   languages: ['English', 'Spanish', 'French', 'Portuguese', 'German', 'Italian', 'Chinese'],
 });

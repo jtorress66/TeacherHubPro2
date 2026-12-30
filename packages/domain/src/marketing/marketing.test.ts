@@ -179,4 +179,23 @@ describe('chatFacts', () => {
     expect(productFeatures).not.toContain('sso');
     expect(chatFacts().features).toEqual(productFeatures);
   });
+
+  it('knows courses, student support and the year map, and says what they do', () => {
+    const { features, featureDetails } = chatFacts();
+    for (const feature of [
+      'courses',
+      'student_support_and_interventions',
+      'curriculum_map',
+      'state_and_school_standards',
+    ] as const) {
+      expect(features).toContain(feature);
+      expect(featureDetails[feature], feature).toBeTruthy();
+    }
+    for (const feature of Object.keys(featureDetails)) expect(features).toContain(feature);
+  });
+
+  it('never promises better grades', () => {
+    const said = Object.values(chatFacts().featureDetails).join(' ');
+    expect(said).not.toMatch(/guarantee|proven|(raise|improve|boost)s? (grades|scores|results)/iu);
+  });
 });

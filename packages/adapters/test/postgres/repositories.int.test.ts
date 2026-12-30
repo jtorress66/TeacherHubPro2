@@ -128,6 +128,7 @@ import {
   PostgresToolKeyStore,
 } from '../../src/postgres/index.ts';
 import { up as repairPracticePictures } from '../../src/postgres/migrations/0104_practice_pictures.ts';
+import { up as correctBlogPositioning } from '../../src/postgres/migrations/0105_blog_positioning.ts';
 import { LocalMailer } from '../../src/mail/local-mailer.ts';
 import { connect, parentsFor, resetWith, schoolA, schoolB, type Parent } from './test-db.ts';
 
@@ -605,6 +606,61 @@ withParents(parentsFor.attendance, () => {
       true,
     ]);
     expect(await repos.courseAi.countSince(teacher, 'picture', new Date(0))).toBe(0);
+  });
+
+  it('says what TeacherHubPro is now in the posts already published, and changes nothing else', async () => {
+    const at = new Date('2026-12-01T12:00:00Z');
+    await db
+      .insertInto('blog_posts')
+      .values({
+        id: 'post-1',
+        category: 'blog',
+        cover_key: null,
+        author: 'TeacherHubPro',
+        created_at: at,
+        scheduled_for: null,
+      })
+      .execute();
+    const version = (locale: string, body: string) => ({
+      post_id: 'post-1',
+      locale,
+      slug: `post-${locale}`,
+      title: 'One workspace',
+      description: 'Plan in one workspace.',
+      body,
+      cover_alt: '',
+      status: 'published' as const,
+      published_at: at,
+      updated_at: at,
+    });
+    await db
+      .insertInto('blog_translations')
+      .values([
+        version(
+          'en',
+          'One workspace helps. [TeacherHubPro](/en) is an AI workspace for teachers, schools and homeschool families. It is an AI workspace for teachers that includes a planner, one of the tools in an AI workspace built for teachers, schools and homeschool families.',
+        ),
+        version(
+          'es',
+          'Un espacio de trabajo ayuda. [TeacherHubPro](/es) es un espacio de trabajo con IA para docentes, escuelas y familias. Es un espacio de trabajo con IA para docentes que incluye un planificador, una de las herramientas de un espacio de trabajo con IA pensado para docentes, escuelas y familias.',
+        ),
+      ])
+      .execute();
+
+    await correctBlogPositioning(db as unknown as Kysely<unknown>);
+
+    const rows = await db.selectFrom('blog_translations').selectAll().orderBy('locale').execute();
+    expect(rows).toEqual([
+      version(
+        'en',
+        'One workspace helps. [TeacherHubPro](/en) is the intelligent education operating system for teachers, schools and homeschool families. It is an intelligent education operating system for teachers that includes a planner, one of the tools in the intelligent education operating system for teachers, schools and homeschool families.',
+      ),
+      version(
+        'es',
+        'Un espacio de trabajo ayuda. [TeacherHubPro](/es) es el sistema operativo educativo inteligente para docentes, escuelas y familias. Es un sistema operativo educativo inteligente para docentes que incluye un planificador, una de las herramientas del sistema operativo educativo inteligente pensado para docentes, escuelas y familias.',
+      ),
+    ]);
+    await db.deleteFrom('blog_posts').where('id', '=', 'post-1').execute();
   });
 
   it('takes a teacher’s courses and their pictures to a new school, and deletes them with the teacher', async () => {
