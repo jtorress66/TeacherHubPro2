@@ -10,9 +10,6 @@ export const ptAppA = {
       'O TeacherHubPro redige os planos de aula, os slides, as folhas de exercícios, o teste de sexta-feira e o recado para as famílias, e nada chega aos alunos ou às famílias até você aprovar.',
     getStarted: 'Comece seu teste grátis',
     logIn: 'Entrar',
-    phraseLessons: 'Planejamento de aulas',
-    phraseAi: 'Ferramentas de ensino com IA',
-    phraseWorkflow: 'Fluxo de trabalho pensado para professores',
   },
   language: {
     label: 'Idioma',

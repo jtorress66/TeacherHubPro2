@@ -10,9 +10,6 @@ export const zhAppA = {
       'TeacherHubPro 起草教案、幻灯片、练习单、周五小测和给家长的通知；在您批准之前，任何内容都不会发给学生或家长。',
     getStarted: '开始免费试用',
     logIn: '登录',
-    phraseLessons: '教案规划',
-    phraseAi: 'AI 教学工具',
-    phraseWorkflow: '贴合教师的工作流程',
   },
   language: {
     label: '语言',

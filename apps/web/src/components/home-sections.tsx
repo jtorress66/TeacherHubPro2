@@ -3,6 +3,7 @@ import { trialDays } from '@thp/domain';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { onRequest, tools } from '../server/connected-tools.ts';
 import { tourImage, tourScreens, type TourStepId } from '../server/demo-tour.ts';
+import { positions } from '../server/positioning.ts';
 import { testimonialsFor } from '../server/testimonials.ts';
 import { MarketingArt, type ArtName } from './marketing-art.tsx';
 import { featureCards, type FeatureKey } from '../server/feature-cards.ts';
@@ -72,6 +73,25 @@ export const pillars: readonly {
     features: ['assignments', 'gradebook', 'families', 'schools'],
   },
 ];
+
+/** The parts of the one connected system, each leading to the page that shows it for real. */
+export function Positions({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
+  return (
+    <ul className="m-grid m-grid-3" data-testid="positions">
+      {positions.map(({ id, art, href, page }) => (
+        <li key={id} className="card m-card">
+          <MarketingArt name={art} />
+          <h3>{t(`positioning.${id}Title`)}</h3>
+          <p>{t(`positioning.${id}Text`)}</p>
+          <Link href={`/${locale}${href}`}>
+            {t('marketing.featuresPage.learnMore', { feature: t(page) })}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const pillarKeys = {
   plan: { title: 'marketing.landing.pillarPlanTitle', text: 'marketing.landing.pillarPlanText' },

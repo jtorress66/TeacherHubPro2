@@ -10,6 +10,7 @@ export const featureCards: readonly { key: ArtName; href: string }[] = [
   { key: 'assignments', href: '/features/online-tests' },
   { key: 'games', href: '/features/games' },
   { key: 'learning', href: '/features/learning-paths' },
+  { key: 'interventions', href: '/features/interventions' },
   { key: 'families', href: '/features/family-portal' },
   { key: 'command_center', href: '/features/command-center' },
   { key: 'prep_agent', href: '/features/prep-agent' },
@@ -25,6 +26,7 @@ export type FeatureKey =
   | 'assignments'
   | 'games'
   | 'learning'
+  | 'interventions'
   | 'families'
   | 'command_center'
   | 'prep_agent'

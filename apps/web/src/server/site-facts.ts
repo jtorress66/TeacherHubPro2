@@ -20,6 +20,7 @@ export const includedFeatures = [
   'games',
   'learning',
   'families',
+  'interventions',
   'commandCenter',
   'subPacket',
   'listen',
@@ -49,7 +50,7 @@ export function softwareApplicationData(site: string, locale: Locale) {
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web',
     url: `${site}/${locale}`,
-    description: t('marketing.landing.metaDescription'),
+    description: `${t('positioning.name')}. ${t('positioning.lead')}`,
     inLanguage: [...locales],
     featureList: included(locale),
     offers: planIds.map((id) => ({
@@ -91,7 +92,7 @@ export function llmsText(site: string): string {
   return [
     '# TeacherHubPro',
     '',
-    `> ${t('marketing.landing.metaDescription')}`,
+    `> ${t('positioning.name')}. ${t('positioning.lead')}`,
     '',
     `## ${t('marketing.included.title')}`,
     '',

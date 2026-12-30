@@ -16,6 +16,7 @@ import {
   ApprovalPath,
   FeaturePillars,
   HeroFacts,
+  Positions,
   SourcesBadge,
   Testimonials,
   ToolGroups,
@@ -136,8 +137,9 @@ export default async function HomePage({
         <section className="hero" id="hero">
           <div className="hero-copy">
             <SourcesBadge locale={locale} />
+            <p className="m-position">{t('positioning.name')}</p>
             <h1>{t('home.title')}</h1>
-            <p className="tagline">{t('home.tagline')}</p>
+            <p className="tagline">{t('positioning.lead')}</p>
             <p className="actions">
               <Link href={`/${locale}/signup`} className="button accent large">
                 {t('home.getStarted')}
@@ -160,7 +162,11 @@ export default async function HomePage({
             />
           </div>
           <HeroArt
-            phrases={[t('home.phraseLessons'), t('home.phraseAi'), t('home.phraseWorkflow')]}
+            phrases={[
+              t('positioning.phrasePlanning'),
+              t('positioning.phraseSupport'),
+              t('positioning.phraseFamily'),
+            ]}
           />
         </section>
       </div>
@@ -178,6 +184,12 @@ export default async function HomePage({
       </section>
 
       <IntroVideo locale={locale} />
+
+      <section className="m-section" aria-labelledby="system-heading">
+        <h2 id="system-heading">{t('positioning.title')}</h2>
+        <p className="tagline">{t('positioning.intro')}</p>
+        <Positions locale={locale} />
+      </section>
 
       <section className="m-section" aria-labelledby="features-heading">
         <h2 id="features-heading">{t('marketing.landing.featuresTitle')}</h2>

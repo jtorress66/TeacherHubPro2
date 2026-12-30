@@ -14,6 +14,7 @@ export const featureSlugs = [
   'command-center',
   'online-tests',
   'gradebook',
+  'interventions',
   'family-portal',
   'workflow',
 ] as const;

@@ -5,6 +5,7 @@ import { schoolNewsEs } from './school-news-es.ts';
 import { lunchMenuEs } from './lunch-menu-es.ts';
 import { homeworkEs } from './homework-es.ts';
 import { coursesEs } from './courses-es.ts';
+import { positioningEs } from './positioning-es.ts';
 import { gamesGuideEs } from './games-guide-es.ts';
 import { documentsEs } from './documents-es.ts';
 import { consentEs } from './consent-es.ts';
@@ -44,6 +45,7 @@ export const es: Messages = {
   ...lunchMenuEs,
   ...homeworkEs,
   ...coursesEs,
+  ...positioningEs,
   ...gamesGuideEs,
   app: {
     name: 'TeacherHubPro',
@@ -54,9 +56,6 @@ export const es: Messages = {
       'TeacherHubPro redacta los planes de clase, las diapositivas, las hojas de trabajo, la prueba del viernes y la nota para las familias, y nada llega a los estudiantes ni a las familias hasta que tú lo apruebes.',
     getStarted: 'Empieza tu prueba gratis',
     logIn: 'Iniciar sesión',
-    phraseLessons: 'Planificación de clases',
-    phraseAi: 'Herramientas de IA para enseñar',
-    phraseWorkflow: 'Flujo de trabajo pensado para docentes',
   },
   language: {
     label: 'Idioma',

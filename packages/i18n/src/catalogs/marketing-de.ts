@@ -23,7 +23,7 @@ export const marketingDe: MarketingMessages = {
     },
     footer: {
       tagline:
-        'Der KI-Arbeitsbereich für den Unterricht – für Lehrkräfte, Schulen und Familien mit Homeschooling.',
+        'Das intelligente Betriebssystem für Bildung – für Lehrkräfte, Schulen und Familien mit Homeschooling.',
       product: 'Produkt',
       useCases: 'Anwendungsfälle',
       company: 'Unternehmen',
@@ -60,11 +60,11 @@ export const marketingDe: MarketingMessages = {
       testimonialsTitle: 'Was Lehrkräfte sagen',
       translatedNote: 'Aus dem Englischen übersetzt',
       teacherRole: 'Lehrkraft',
-      metaTitle: 'TeacherHubPro: Ihr KI-Arbeitsbereich für den Unterricht',
+      metaTitle: 'TeacherHubPro: intelligentes Betriebssystem für Bildung',
       metaDescription:
-        'Unterricht planen, Anwesenheit erfassen, bewerten, Folien, Spiele und Quizze erstellen und Fortschritte mit Familien teilen. Die KI entwirft, Sie entscheiden.',
+        'Unterricht planen, bewerten, jedes Kind fördern und Familien einbeziehen, im intelligenten Betriebssystem für Bildung. Die KI entwirft, Sie entscheiden.',
       featuresTitle: 'Alles, was eine Unterrichtswoche braucht',
-      featuresIntro: 'Ein Arbeitsbereich für Planung, Unterricht, Bewertung und Familien.',
+      featuresIntro: 'Ein verbundenes System für Planung, Unterricht, Bewertung und Familien.',
       howTitle: 'So funktioniert es',
       how1Title: 'Richten Sie Ihre Klassen ein',
       how1Text:
@@ -383,6 +383,10 @@ export const marketingDe: MarketingMessages = {
         title: 'Lernpfade',
         text: 'Von der KI entworfene Lektionen mit Lernkontrollen, über private Links an Schülerinnen und Schüler zugewiesen.',
       },
+      interventions: {
+        title: 'Förderung und Fördermaßnahmen',
+        text: 'Sehen Sie, wer Hilfe braucht, geben Sie einen Förderplan frei und prüfen Sie, ob er gewirkt hat.',
+      },
       families: {
         title: 'Familienportal',
         text: 'Jede Familie erhält einen privaten Link mit Lesezugriff auf bestätigte Noten und die Anwesenheit.',
@@ -408,9 +412,9 @@ export const marketingDe: MarketingMessages = {
       faqTitle: 'Häufige Fragen',
       metaTitle: 'Funktionen: Planung, Noten und KI | TeacherHubPro',
       metaDescription:
-        'Unterrichtsplanung, KI-Werkzeuge, Notenbuch, Anwesenheit, Präsentationen und ein lehrkraftfreundlicher Arbeitsablauf in einem Arbeitsbereich.',
+        'Unterrichtsplanung, KI-Werkzeuge, Notenbuch, Förderung, Anwesenheit und Familien, im intelligenten Betriebssystem für Bildung.',
       title: 'Funktionen',
-      intro: 'Was Sie heute mit TeacherHubPro tun können.',
+      intro: 'Alles arbeitet zusammen, vom ersten Unterrichtsplan bis zur Familie zu Hause.',
       learnMore: 'Mehr erfahren über {feature}',
       allFeatures: 'Alle Funktionen',
     },
@@ -436,6 +440,8 @@ export const marketingDe: MarketingMessages = {
         'Lernpfade: von der KI entworfene Lektionen mit Lernkontrollen, über private Schülerlinks zugewiesen',
       families:
         'Elternportal: ein privater Link nur zum Lesen mit bestätigten Noten und Anwesenheit, dazu wöchentliche Updates per E-Mail',
+      interventions:
+        'Förderung: Gruppen nach Stufe bei jedem Standard, von der KI entworfene Förderpläne, die Sie freigeben, und Folgeprüfungen mit Ergebnissen vorher und nachher',
       commandCenter:
         'Kommandozentrale: die heutigen Stunden, was zu bewerten ist und welche Schüler Hilfe brauchen könnten',
       subPacket: 'Mappen für Vertretungslehrkräfte',
@@ -579,7 +585,7 @@ export const marketingDe: MarketingMessages = {
         description:
           'Die heutigen Klassen, was zu bewerten ist, Schülerinnen und Schüler, die Hilfe brauchen könnten, und Vorschläge.',
         intro:
-          'Wissen Sie jeden Morgen, was heute Ihre Aufmerksamkeit braucht, ohne fünf verschiedene Seiten zu öffnen.',
+          'Wissen Sie jeden Morgen, was heute ansteht: Ihre Klassen, Ihre Korrekturen und wo jede Klasse bei ihren Standards steht.',
         p1Title: 'Die heutigen Klassen',
         p1Text:
           'Jede Klasse, die heute Unterricht hat, mit Stunde, Anzahl der Schülerinnen und Schüler und dem Stand der Anwesenheit, dazu eine Schaltfläche, um sie zu erfassen.',
@@ -626,6 +632,40 @@ export const marketingDe: MarketingMessages = {
         p4Text:
           'Auswahlfragen werden automatisch bewertet. Bei schriftlichen Antworten schlägt die KI Punkte und Feedback vor, und nichts zählt, bevor Sie es bestätigen oder ändern.',
       },
+      interventions: {
+        faq1Q: 'Woher weiß es, wer Hilfe braucht?',
+        faq1A:
+          'Durch feste Regeln, nicht durch KI. Ordnen Sie Ihren Fragen Standards zu und bestätigen Sie die Noten. Die neuesten Aufgaben zu einem Standard bestimmen jede Stufe: ab 80 % beherrscht, 70 bis 79 % üben, unter 70 % neu erklären.',
+        faq2Q: 'Sieht die KI die Namen meiner Schüler?',
+        faq2A:
+          'Nein. Für einen Förderplan sieht sie den Standard, die Größe der Gruppe, die Spanne der Ergebnisse, die am häufigsten falsch beantworteten Fragen und die Bereiche, in denen jemand Hilfen hat, nie Namen.',
+        faq3Q: 'Was, wenn es zu wenig Informationen über ein Kind gibt?',
+        faq3A:
+          'Das Kind wird unter „Noch nicht genug Nachweise“ geführt, bis Sie weitere Noten zu diesem Standard bestätigen. TeacherHubPro rät nie eine Stufe.',
+        faq4Q: 'Stellt TeacherHubPro Diagnosen?',
+        faq4A:
+          'Nein. Sie wählen, was einem Kind hilft, und notieren, was Sie beobachten. Es gibt nie eine Diagnose oder ein Etikett, und jede Entscheidung liegt bei Ihnen.',
+        metaDescription:
+          'Sehen Sie bei jedem Standard, wer Hilfe braucht, geben Sie einen KI-Förderplan frei und vergleichen Sie die Ergebnisse vorher und nachher.',
+        metaTitle: 'Förderpläne und Fördermaßnahmen für die Klasse',
+        title: 'Förderung und Fördermaßnahmen',
+        description:
+          'Gruppen nach Stufe, Förderpläne, die Sie freigeben, und eine Prüfung, ob sie gewirkt haben.',
+        intro:
+          'Sehen Sie, welche Kinder Hilfe brauchen, handeln Sie mit einem Plan, den Sie freigeben, und prüfen Sie, ob er gewirkt hat.',
+        p1Title: 'Sehen, wer was braucht',
+        p1Text:
+          'Bestätigte Noten teilen die Klasse bei jedem Standard ein: gezielte Förderung, Festigung oder Vertiefung, mit den Belegen für jede Stufe.',
+        p2Title: 'Ein Plan, der sofort nutzbar ist',
+        p2Text:
+          'Die KI entwirft ein Ziel, eine Strategie und Aktivitäten mit Zeitangaben für die Gruppe. Sie bearbeiten und geben ihn frei und erstellen dann Arbeitsblatt, Quiz oder Spiel.',
+        p3Title: 'Hilfen statt Etiketten',
+        p3Text:
+          'Schalten Sie Werkzeuge ein, die ein Kind braucht, etwa gut lesbare Schrift, eine Frage nach der anderen und Vorlesen, oder geben Sie eine angepasste Version einer Aufgabe oder eines Spiels.',
+        p4Title: 'Prüfen, ob es gewirkt hat',
+        p4Text:
+          'Wählen Sie eine Folgeprüfung, vergleichen Sie das Ergebnis jedes Kindes vor und nach dem Plan und halten Sie fest, wie es gelaufen ist.',
+      },
       'family-portal': {
         faq1Q: 'Brauchen Familien ein Konto?',
         faq1A:
@@ -645,7 +685,7 @@ export const marketingDe: MarketingMessages = {
         description:
           'Jede Familie erhält einen privaten Link mit Lesezugriff auf bestätigte Noten und die Anwesenheit.',
         intro:
-          'Halten Sie Familien über einen einzigen privaten Link auf dem Laufenden, in ihrer eigenen Sprache und ohne Konten oder Passwörter.',
+          'Machen Sie Familien zum Teil des Lernens: bestätigte Noten, Neues aus der Schule, Nachrichten und Ideen für zu Hause, in ihrer Sprache und ohne Konten.',
         p1Title: 'Noten und Anwesenheit',
         p1Text:
           'Jede Familie sieht die bestätigten Noten und die Anwesenheit ihres Kindes. Von der KI vorgeschlagene Noten erscheinen erst, wenn Sie sie bestätigen.',
@@ -678,7 +718,8 @@ export const marketingDe: MarketingMessages = {
         title: 'Unterrichtsplanung',
         description:
           'Wöchentliche Unterrichtspläne mit Common-Core-Standards, von der KI entworfen und von Ihnen bearbeitet.',
-        intro: 'Planen Sie eine Woche in Minuten und behalten Sie alle Pläne an einem Ort.',
+        intro:
+          'Planen Sie eine Woche in Minuten, folgen Sie Ihren Standards und sehen Sie das ganze Jahr auf einer Karte: geplant, unterrichtet, geprüft und gelernt.',
         p1Title: 'Wochenpläne und Pläne für Conversational English',
         p1Text:
           'Lernziele, Kompetenzen, Standards und Aktivitäten Tag für Tag, im Format, das Lehrkräfte bereits verwenden.',
@@ -710,7 +751,8 @@ export const marketingDe: MarketingMessages = {
         metaTitle: 'Notenbuch und Zeugnisse für Lehrkräfte',
         title: 'Notenbuch und Zeugnisse',
         description: 'Gewichtete Kategorien, Aufgaben, Noten und Zeugnisse als PDF.',
-        intro: 'Noten, die so zusammengerechnet werden, wie Ihre Schule sie zählt.',
+        intro:
+          'Noten, die so zusammengerechnet werden, wie Ihre Schule sie zählt, und die zeigen, wie jedes Kind bei jedem geprüften Standard vorankommt.',
         p1Title: 'Gewichtete Kategorien',
         p1Text:
           'Legen Sie Kategorien und Gewichtungen pro Klasse fest, oder beginnen Sie mit den Standardkategorien.',
@@ -775,7 +817,8 @@ export const marketingDe: MarketingMessages = {
         title: 'KI-Werkzeuge',
         description:
           'Arbeitsblätter, Quizze, Zusammenfassungen, Aktivitäten, Folien, Spiele und Bewertungsvorschläge.',
-        intro: 'KI, die Ihnen Zeit beim Entwerfen spart und jede Entscheidung Ihnen überlässt.',
+        intro:
+          'KI, die von Ihrem Thema, Ihrer Klassenstufe und Ihren Standards ausgeht und jede Entscheidung Ihnen überlässt.',
         p1Title: 'KI-Assistent',
         p1Text:
           'Arbeitsblätter, Quizze, Themenzusammenfassungen, Aktivitäten und Unterrichtspläne in der Sprache Ihrer Wahl. Belegen Sie jedes Arbeitsblatt mit einem Klick durch vertrauenswürdige Quellen.',
@@ -959,12 +1002,13 @@ export const marketingDe: MarketingMessages = {
         faq4A:
           'Eine Reihe kurzer Lektionen mit Überprüfungen, von der KI entworfen und von Ihnen geprüft, bevor Ihr Kind beginnt.',
         metaDescription:
-          'Ganze Kurse mit Bildern erstellen, Unterricht planen, Anwesenheit und Noten festhalten und Fortschritte verfolgen – für Homeschooling-Familien.',
+          'Das intelligente Betriebssystem für Bildung zu Hause: Kurse mit Bildern, Unterrichtspläne, Anwesenheit, Noten und Fortschritt, alles verbunden.',
         metaTitle: 'TeacherHubPro für Homeschooling-Familien',
         title: 'Homeschooling-Familien',
         description:
           'Pläne, Kurse mit Bildern, Nachweise und Fortschritt für Homeschooling-Familien.',
-        intro: 'Struktur für Ihr Homeschooling, ohne Fleißarbeit.',
+        intro:
+          'Das intelligente Betriebssystem für Ihr Homeschooling: Kurse, Pläne, Nachweise und Fortschritt, alles verbunden.',
         n1Title: 'Ein Plan für jede Woche',
         n1Text: 'Wochenpläne mit Common-Core-Standards für jedes Fach und jede Klassenstufe.',
         n2Title: 'Nachweise, die Sie vorzeigen können',
@@ -1013,13 +1057,13 @@ export const marketingDe: MarketingMessages = {
         faq4A:
           'Sie erstellt nur Entwürfe und erhält nur die Felder, die die Aufgabe braucht. Eingaben und Arbeiten der Lernenden werden nicht protokolliert, und Lehrkräfte geben jeden Entwurf frei.',
         metaDescription:
-          'Ein Arbeitsbereich für alle Lehrkräfte, mit Verwaltungsseiten, Massenimport, Tarifen pro Lehrkraft und Export der Schuldaten.',
+          'Ein intelligentes Betriebssystem für die ganze Schule: Verwaltung, Massenimport, Lernfortschritt aller Klassen und Export der Schuldaten.',
         metaTitle: 'TeacherHubPro für Schulen und Schulbezirke',
         title: 'Schulen',
         description:
-          'Ein Arbeitsbereich für alle Lehrkräfte, mit Verwaltungsseiten und Massenimport.',
+          'Ein verbundenes System für alle Lehrkräfte, mit Verwaltungsseiten und dem Lernfortschritt der ganzen Schule.',
         intro:
-          'Geben Sie allen Lehrkräften dieselben Werkzeuge, und halten Sie Schülerdaten innerhalb einer Schule.',
+          'Ein intelligentes Betriebssystem für die ganze Schule, in dem Schülerdaten an der Schule bleiben.',
         n1Title: 'Verwaltungsseiten',
         n1Text:
           'Schuladministratoren sehen ihre Benutzer, ändern Rollen und übergeben Klassen von einer Lehrkraft an eine andere.',
@@ -1082,10 +1126,10 @@ export const marketingDe: MarketingMessages = {
         'Ja. Schuladmins können alle Schuldaten als Tabellen in einer ZIP-Datei herunterladen oder alles nach einer Wartezeit von 30 Tagen löschen, die abgebrochen werden kann.',
       metaTitle: 'Schulen und Bezirke | TeacherHubPro',
       metaDescription:
-        'TeacherHubPro für Schulen und Bezirke: Verwaltungsseiten, Massenimport und Tarife pro Lehrkraft.',
+        'Das intelligente Betriebssystem für Schulen und Bezirke: Verwaltung, Massenimport, Lernfortschritt aller Klassen und Tarife pro Lehrkraft.',
       title: 'Für Schulen und Bezirke',
       intro:
-        'Geben Sie allen Lehrkräften denselben Arbeitsbereich, und halten Sie Schülerdaten innerhalb Ihrer Schule.',
+        'Alle Lehrkräfte verbunden, der Lernfortschritt jeder Klasse im Blick, und Schülerdaten bleiben in Ihrer Schule.',
       p1Title: 'Verwaltungsseiten',
       p1Text:
         'Sehen Sie alle Benutzer Ihrer Schule, ändern Sie Rollen, senden Sie Passwort-Links und übergeben Sie Klassen.',

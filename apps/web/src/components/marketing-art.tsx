@@ -13,6 +13,9 @@ const paths = {
   games:
     'M6 12h4M8 10v4M15 13h.01M18 11h.01M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.2 2.1L9 15h6l1.8 2.1A3 3 0 0 0 22 15l-.7-6.4A4 4 0 0 0 17.3 5z',
   learning: 'M3 19l9-14 9 14M7 13h10M12 5v14',
+  // Hands holding a heart: help that reaches a student.
+  interventions:
+    'M12 12.5S7.5 9.8 7.5 6.7A2.5 2.5 0 0 1 12 5.2a2.5 2.5 0 0 1 4.5 1.5c0 3.1-4.5 5.8-4.5 5.8zM2 15h4l4 2h4a1.5 1.5 0 0 1 0 3h-4M14 19l5.5-2.6a1.7 1.7 0 0 1 1.5 3L14 22.5 6 20.5H2',
   families:
     'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
   command_center: 'M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z',

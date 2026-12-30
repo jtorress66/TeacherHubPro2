@@ -21,7 +21,7 @@ export const marketingZh: MarketingMessages = {
       startTrial: '开始免费试用',
     },
     footer: {
-      tagline: '面向教师、学校和在家教育家庭的 AI 教学工作空间。',
+      tagline: '面向教师、学校和在家教育家庭的智能教育操作系统。',
       product: '产品',
       useCases: '使用场景',
       company: '公司',
@@ -56,11 +56,11 @@ export const marketingZh: MarketingMessages = {
       testimonialsTitle: '教师怎么说',
       translatedNote: '译自英文',
       teacherRole: '教师',
-      metaTitle: 'TeacherHubPro：您的 AI 教学工作空间',
+      metaTitle: 'TeacherHubPro：智能教育操作系统',
       metaDescription:
-        '备课、考勤、评分，制作幻灯片、游戏和测验，并与家庭分享学习进度。AI 负责起草，由您做决定。免费试用 7 天。',
+        '在一个智能教育操作系统中备课、评分、支持每位学生，并与家庭携手合作。AI 负责起草，由您做决定。免费试用 7 天。',
       featuresTitle: '一周教学所需的一切',
-      featuresIntro: '一个工作空间，涵盖备课、教学、评分和家校沟通。',
+      featuresIntro: '一个互联的系统，涵盖备课、教学、评分和家校沟通。',
       howTitle: '使用方式',
       how1Title: '设置您的班级',
       how1Text: '添加班级，并从电子表格或 Google Classroom 导入学生名单。',
@@ -351,6 +351,10 @@ export const marketingZh: MarketingMessages = {
         title: '学习路径',
         text: '由 AI 起草、带有检测题的课程，通过私人链接分配给学生。',
       },
+      interventions: {
+        title: '学生支持与干预',
+        text: '看清谁需要帮助，批准支持计划，并检验是否有效。',
+      },
       families: {
         title: '家庭门户',
         text: '每个家庭都会获得一个私人只读链接，可查看已确认的成绩和考勤。',
@@ -376,9 +380,9 @@ export const marketingZh: MarketingMessages = {
       faqTitle: '常见问题',
       metaTitle: '功能 | TeacherHubPro',
       metaDescription:
-        '备课、AI 工具、成绩册、考勤、演示文稿和教师友好的工作流程，尽在一个工作空间。',
+        '备课、AI 工具、成绩册、学生干预、考勤、演示文稿和家校合作，尽在一个智能教育操作系统。',
       title: '功能',
-      intro: '您现在可以用 TeacherHubPro 做的事。',
+      intro: '从第一份教案到学生的家庭，一切协同运作。',
       learnMore: '进一步了解{feature}',
       allFeatures: '所有功能',
     },
@@ -396,6 +400,8 @@ export const marketingZh: MarketingMessages = {
       games: '多种模式的教育游戏，以及学生用 PIN 加入的课堂实时游戏',
       learning: '学习路径：AI 起草的课程和检测，通过私密学生链接布置',
       families: '家长门户：只读私密链接，查看已确认的成绩和考勤，并每周通过邮件收到更新',
+      interventions:
+        '学生支持与干预：按每项标准的水平分组，由 AI 起草、您批准的支持计划，以及对比前后分数的跟进测验',
       commandCenter: '指挥中心：今天的课程、待批改的作业，以及可能需要帮助的学生',
       subPacket: '代课教师资料包',
       listen: '朗读：教案和材料可朗读出来',
@@ -521,7 +527,8 @@ export const marketingZh: MarketingMessages = {
         metaTitle: '指挥中心：一屏掌握您的教学日',
         title: '指挥中心',
         description: '今天的课程、待评分的内容、可能需要帮助的学生以及建议。',
-        intro: '每天早上一开始就知道今天有哪些事需要您处理，无需打开五个不同的页面。',
+        intro:
+          '每天早上一开始就知道今天有哪些事需要您处理：您的班级、待评分的作业，以及每个班在各项标准上的情况。',
         p1Title: '今天的课程',
         p1Text: '今天上课的每个班级，显示节次、学生人数和是否已完成考勤，并附有点名按钮。',
         p2Title: '待批改的内容',
@@ -561,6 +568,35 @@ export const marketingZh: MarketingMessages = {
         p4Title: 'AI 建议，您来决定',
         p4Text: '选择题自动评分。对于书面回答，AI 会建议分数和反馈，在您确认或修改之前都不计分。',
       },
+      interventions: {
+        faq1Q: '系统如何知道谁需要帮助？',
+        faq1A:
+          '依靠固定规则，而不是 AI。为题目添加标准并确认成绩，该标准最近的作业会决定水平：80% 或以上为已掌握，70% 至 79% 为需要练习，低于 70% 为需要重新教学。',
+        faq2Q: 'AI 能看到我学生的姓名吗？',
+        faq2A:
+          '不能。起草支持计划时，它只看到标准、小组人数、分数范围、错得最多的题目，以及组内有人获得支持的领域，绝不会看到姓名。',
+        faq3Q: '如果某位学生的信息不足怎么办？',
+        faq3A: '在您确认更多该标准的成绩之前，该学生会显示为依据不足。TeacherHubPro 绝不猜测水平。',
+        faq4Q: 'TeacherHubPro 会给学生下诊断吗？',
+        faq4A:
+          '不会。由您选择对学生有帮助的支持，并记录您观察到的情况。它绝不下诊断或贴标签，每个决定都由您做出。',
+        metaDescription:
+          '看清每项标准上谁需要帮助，批准 AI 起草的支持计划，并对比前后分数，检验支持是否真正有效。',
+        metaTitle: '学生干预与支持计划',
+        title: '学生支持与干预',
+        description: '按水平分组、由您批准的支持计划，以及检验是否有效的测验。',
+        intro: '看清哪些学生需要帮助，用您批准的计划采取行动，并检验是否有效。',
+        p1Title: '看清谁需要什么',
+        p1Text:
+          '已确认的成绩按每项标准为全班分组：重点支持、巩固练习或拓展提升，并附上每个水平的依据。',
+        p2Title: '可直接使用的计划',
+        p2Text:
+          'AI 为小组起草目标、策略和计时活动。您编辑并批准后，即可生成相应的练习单、测验或游戏。',
+        p3Title: '提供支持，而非贴标签',
+        p3Text: '开启学生需要的工具，例如易读字体、一次一题和朗读，或提供作业或游戏的调整版本。',
+        p4Title: '检验是否有效',
+        p4Text: '选择一次跟进测验，对比每位学生在计划前后的分数，然后记录结果。',
+      },
       'family-portal': {
         faq1Q: '家庭需要账户吗？',
         faq1A: '不需要。每个家庭都会获得一个私人链接，您可以随时更换或关闭它。',
@@ -577,7 +613,8 @@ export const marketingZh: MarketingMessages = {
         metaTitle: '家长门户：成绩、考勤和学校新闻',
         title: '家庭门户',
         description: '每个家庭都会获得一个私人只读链接，可查看已确认的成绩和考勤。',
-        intro: '通过一个私人链接，用家庭自己的语言让他们随时了解情况，无需账户或密码。',
+        intro:
+          '让家庭参与学习：已确认的成绩、学校新闻、消息和在家可尝试的建议，使用家庭自己的语言，无需账户。',
         p1Title: '成绩和考勤',
         p1Text: '每个家庭都能看到孩子已确认的成绩和考勤。AI 建议的成绩在您确认之前绝不会显示。',
         p2Title: '学校新闻集中一处',
@@ -605,7 +642,8 @@ export const marketingZh: MarketingMessages = {
         metaTitle: 'AI 备课与课程标准',
         title: '备课',
         description: '包含 Common Core 标准的每周教案，由 AI 起草，由您修改。',
-        intro: '几分钟内规划一周，并把所有计划放在同一个地方。',
+        intro:
+          '几分钟内规划一周，遵循您的标准，并在一张地图上查看全年：已计划、已教授、已测试、已掌握。',
         p1Title: '每周计划和英语会话计划',
         p1Text: '目标、技能、标准和每日活动，采用教师已经在用的格式。',
         p2Title: 'AI 起草，您来决定',
@@ -629,7 +667,7 @@ export const marketingZh: MarketingMessages = {
         metaTitle: '成绩册和成绩单',
         title: '成绩册和成绩单',
         description: '加权类别、作业、成绩和成绩单 PDF。',
-        intro: '成绩按照您学校的计算方式累计。',
+        intro: '成绩按照您学校的计算方式累计，并显示每位学生在您测试的每项标准上的进步。',
         p1Title: '加权类别',
         p1Text: '为每个班级设置类别和权重，或从标准类别开始。',
         p2Title: '真实的分数，真实的平均分',
@@ -679,7 +717,7 @@ export const marketingZh: MarketingMessages = {
         metaTitle: 'AI 工具：练习题、测验和幻灯片',
         title: 'AI 工具',
         description: '练习题、测验、摘要、活动、幻灯片、游戏和评分建议。',
-        intro: 'AI 为您节省起草时间，并把每个决定都留给您。',
+        intro: 'AI 从您的主题、年级和标准出发，并把每个决定都留给您。',
         p1Title: 'AI 助手',
         p1Text:
           '用您选择的语言生成练习题、测验、主题摘要、活动和教案。一键为任何练习单添加可信来源支持。',
@@ -832,11 +870,11 @@ export const marketingZh: MarketingMessages = {
         faq4Q: '什么是学习路径？',
         faq4A: '一系列带有检测的简短课程，由 AI 起草，在孩子开始之前由您审核。',
         metaDescription:
-          '为在家教育家庭准备的工作空间：创建带图片的完整课程、备课、记录考勤和成绩，并跟踪学习进度。',
+          '适合在家教育家庭的智能教育操作系统：带图片的课程、教案、考勤、成绩和学习进度，全部互联。',
         metaTitle: '适合在家教育家庭的 TeacherHubPro',
         title: '在家教育家庭',
         description: '为在家教育家庭提供计划、带图片的课程、记录和进度。',
-        intro: '为您的在家教育提供条理，免去繁琐事务。',
+        intro: '适合在家教育的智能教育操作系统：课程、教案、记录和进度，全部互联。',
         n1Title: '每周都有计划',
         n1Text: '每个科目和年级都有包含 Common Core 标准的每周计划。',
         n2Title: '可以出示的记录',
@@ -877,11 +915,11 @@ export const marketingZh: MarketingMessages = {
         faq4A:
           'AI 只起草内容，只接收任务所需的字段。提示内容和学生作业不会写入日志，每份草稿都由教师批准。',
         metaDescription:
-          '为全校教师提供同一个工作空间，配有管理页面、批量导入、按教师计费的方案和学校数据导出。',
+          '面向全校的智能教育操作系统：管理页面、批量导入、各班学习进度和学校数据导出。',
         metaTitle: '适合学校和学区的 TeacherHubPro',
         title: '学校',
-        description: '为每位教师提供同一个工作空间，并配有管理页面和批量导入。',
-        intro: '为每位教师提供相同的工具，并将学生数据保留在一所学校内。',
+        description: '为每位教师提供同一个互联系统，配有管理页面和全校学习进度。',
+        intro: '面向全校的智能教育操作系统，学生数据保留在学校内。',
         n1Title: '管理页面',
         n1Text: '学校管理员可以查看本校用户、更改角色，并将班级从一位教师移交给另一位教师。',
         n2Title: '批量导入',
@@ -936,9 +974,10 @@ export const marketingZh: MarketingMessages = {
       faq4A:
         '可以。学校管理员可以把全部学校数据下载为一个包含电子表格的 ZIP 文件，或在 30 天等待期后删除全部数据，等待期内可以取消。',
       metaTitle: '学校和学区 | TeacherHubPro',
-      metaDescription: '面向学校和学区的 TeacherHubPro：管理页面、批量导入和按教师计价的方案。',
+      metaDescription:
+        '面向学校和学区的智能教育操作系统：管理页面、批量导入、各班学习进度和按教师计价的方案。',
       title: '面向学校和学区',
-      intro: '为每位教师提供同一个工作空间，学生数据保留在您的学校内。',
+      intro: '连接每位教师，查看各班的学习进度，学生数据保留在您的学校内。',
       p1Title: '管理页面',
       p1Text: '查看本校的每位用户、更改角色、发送密码链接以及移交班级。',
       p2Title: '批量导入',

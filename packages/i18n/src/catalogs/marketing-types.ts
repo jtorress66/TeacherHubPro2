@@ -14,6 +14,7 @@ import type { lunchMenuEn } from './lunch-menu-en.ts';
 import type { followUpsEn } from './follow-ups-en.ts';
 import type { homeworkEn } from './homework-en.ts';
 import type { coursesEn } from './courses-en.ts';
+import type { positioningEn } from './positioning-en.ts';
 import type { gamesGuideEn } from './games-guide-en.ts';
 
 type Strings<T> = { readonly [K in keyof T]: T[K] extends string ? string : Strings<T[K]> };
@@ -66,3 +67,6 @@ export type CoursesMessages = Strings<typeof coursesEn>;
 
 /** The games guide; English defines it, every language must match. */
 export type GamesGuideMessages = Strings<typeof gamesGuideEn>;
+
+/** How the site presents TeacherHubPro; English defines it, every language must match. */
+export type PositioningMessages = Strings<typeof positioningEn>;
