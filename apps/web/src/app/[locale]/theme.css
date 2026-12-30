@@ -1118,26 +1118,26 @@ input[type='radio'] {
 }
 
 .hero-note-plan {
-  top: 5%;
+  top: 4%;
   left: -3.5rem;
 }
 
 .hero-note-practice {
-  top: 47%;
+  top: 41%;
   right: -2.75rem;
   padding-left: 0.95rem;
   animation-direction: normal, reverse;
 }
 
 .hero-note-approved {
-  bottom: 23%;
+  bottom: 21%;
   left: -3rem;
   animation-direction: normal, reverse;
 }
 
 .hero-note-family {
   right: -1.75rem;
-  bottom: 5%;
+  bottom: 2.5%;
 }
 
 .hero-bar {
