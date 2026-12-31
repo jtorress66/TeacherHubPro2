@@ -148,11 +148,71 @@ async function gettingStarted(tour: Tour) {
   await take(tour, 'sampleClass');
   await trySample(tour);
 
+  await busyMorning(tour);
+}
+
+/**
+ * The Command Center on a real morning: another teacher, in a window of their own, with two
+ * classes today besides the sample one, and attendance taken in one of them.
+ */
+async function busyMorning(tour: Tour) {
+  const { t, locale, words } = tour;
+  const context = await windowFor(tour.browser, locale, 'desktop');
+  const page = await context.newPage();
+  const email = `maria.rivera+${randomUUID().slice(0, 8)}@school.edu`;
+  await page.goto(`/${locale}/signup`);
+  await page.getByLabel(t('auth.name'), { exact: true }).fill('María Rivera');
+  await page.getByLabel(t('auth.email'), { exact: true }).fill(email);
+  await page.getByLabel(t('auth.password'), { exact: true }).fill(password);
+  await page.getByLabel(t('auth.adultConfirm')).check();
+  await page.getByRole('button', { name: t('auth.createAccount') }).click();
+  await nameSchool(page, locale, `${words.schoolName} ${randomUUID().slice(0, 4)}`);
+  await confirmEmail(page, locale, email);
   await page.goto(`/${locale}/app`);
-  await expect(page.getByRole('list', { name: t('commandCenter.atRisk') })).toBeVisible();
-  await take(tour, 'commandCenter', {
-    focus: page.getByRole('list', { name: t('commandCenter.atRisk') }),
-  });
+  await page.getByRole('button', { name: t('sample.add') }).click();
+  await expect(page.getByTestId('sample-notice')).toBeVisible();
+  await page.goto(`${new URL(page.url()).pathname}/attendance`);
+  await page.getByRole('button', { name: t('attendance.submit'), exact: true }).click();
+  await expect(page.getByTestId('day-status')).toHaveText(t('attendance.dayStatus_submitted'));
+
+  const classes = [
+    { name: t('morning.class1'), period: '2', from: '09:00', to: '09:50' },
+    { name: t('morning.class2'), period: '3', from: '10:15', to: '11:05' },
+  ];
+  for (const { name, period, from, to } of classes) {
+    await page.goto(`/${locale}/app/classes`);
+    const form = page.getByRole('form', { name: t('classes.newClass') });
+    await form.getByLabel(t('classes.name')).fill(name);
+    await form.getByLabel(t('classes.period')).fill(period);
+    await form.getByLabel(t('classes.startTime')).fill(from);
+    await form.getByLabel(t('classes.endTime')).fill(to);
+    await form.getByRole('button', { name: t('classes.create') }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+    const roster = page.getByRole('form', { name: t('students.importTitle') });
+    await roster.getByLabel(t('students.file')).setInputFiles({
+      name: 'roster.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(`${rosterOf(words)}\n`, 'utf8'),
+    });
+    await roster.getByRole('button', { name: t('students.import') }).click();
+    await expect(page.getByRole('status')).toHaveText(t('students.imported', { count: 8 }));
+  }
+
+  await page.goto(`/${locale}/app`);
+  const checklist = page.getByRole('button', { name: t('onboarding.dismiss') });
+  if (await checklist.isVisible()) {
+    await checklist.click();
+    await expect(checklist).toHaveCount(0);
+  }
+  const help = page.getByRole('list', { name: t('commandCenter.atRisk') });
+  await expect(help).toBeVisible();
+  // The tour's own school has the tidy name; this one needed a name of its own.
+  await page.getByTestId('school-name').evaluate((element, name) => {
+    element.textContent = name;
+  }, words.schoolName);
+  await reveal(page.getByRole('main').locator('dl.stats'));
+  await take(tour, 'commandCenter', { page, focus: help });
+  await context.close();
 }
 
 async function classes(tour: Tour) {

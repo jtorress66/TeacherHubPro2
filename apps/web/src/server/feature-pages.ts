@@ -1,3 +1,4 @@
+import type { MessageKey } from '@thp/i18n';
 import type { ArtName } from '../components/marketing-art.tsx';
 import { tourSteps, type TourChapterId, type TourStepId } from './demo-tour.ts';
 import type { FeatureSlug } from './marketing-pages.ts';
@@ -9,6 +10,8 @@ import type { PositionId } from './positioning.ts';
 interface FeaturePageDefinition {
   /** The part of the whole system this feature belongs to, shown above its name. */
   readonly position: PositionId;
+  /** What the page opens with, when that is more than the feature's name. */
+  readonly headline?: MessageKey;
   /** The tour chapters whose videos play on the page, in order. */
   readonly chapters: readonly TourChapterId[];
   /** The screenshots to walk through; every step of the chapters when left out. */
@@ -68,6 +71,7 @@ const pages: Readonly<Record<FeatureSlug, FeaturePageDefinition>> = {
   },
   'command-center': {
     position: 'intelligence',
+    headline: 'morning.headline',
     chapters: ['start'],
     steps: ['commandCenter', 'insights'],
     art: ['command_center', 'assignments', 'shield', 'lesson_planner'],
@@ -107,6 +111,7 @@ const pages: Readonly<Record<FeatureSlug, FeaturePageDefinition>> = {
 
 export interface FeaturePage {
   readonly position: PositionId;
+  readonly headline?: MessageKey;
   readonly chapters: readonly TourChapterId[];
   readonly steps: readonly TourStepId[];
   readonly art: readonly [ArtName, ArtName, ArtName, ArtName];
@@ -123,6 +128,7 @@ export function featurePage(slug: FeatureSlug): FeaturePage {
   const steps = page.steps ?? stepsOf(page.chapters);
   return {
     position: page.position,
+    ...(page.headline === undefined ? {} : { headline: page.headline }),
     chapters: page.chapters,
     steps,
     art: page.art,

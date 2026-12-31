@@ -51,6 +51,33 @@ export function SourcesBadge({ locale }: { readonly locale: Locale }) {
   );
 }
 
+/** Where a teacher's day begins: the Command Center's real screen, and a morning to try. */
+export function DayStart({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
+  return (
+    <section className="m-section day-start" aria-labelledby="day-start-heading">
+      <div>
+        <p className="home-eyebrow">{t('marketing.features.command-center.title')}</p>
+        <h2 id="day-start-heading">{t('morning.headline')}</h2>
+        <p className="tagline">{t('morning.homeText')}</p>
+        <p>
+          <Link href={`/${locale}/features/command-center#morning`} className="button large ghost">
+            {t('morning.homeLink')}
+          </Link>
+        </p>
+      </div>
+      <img
+        src={tourImage(locale, 'commandCenter')}
+        alt={t('demo.steps.commandCenter.alt')}
+        width={tourScreens.desktop.width}
+        height={tourScreens.desktop.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </section>
+  );
+}
+
 /** The three things TeacherHubPro does, each shown with a real screen from the product tour. */
 export const pillars: readonly {
   readonly id: 'plan' | 'teach' | 'grade';

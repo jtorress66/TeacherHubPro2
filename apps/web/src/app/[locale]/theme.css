@@ -1918,6 +1918,8 @@ progress {
 
 .m-intro h1 {
   hyphens: auto;
+  /* Only long words, such as German ones, may be split. */
+  hyphenate-limit-chars: 13 5 5;
   overflow-wrap: anywhere;
   font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem);
 }

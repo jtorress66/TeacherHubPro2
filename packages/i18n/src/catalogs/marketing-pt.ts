@@ -587,7 +587,7 @@ export const marketingPt: MarketingMessages = {
         description:
           'As turmas de hoje, o que falta corrigir, alunos que podem precisar de ajuda e sugestões.',
         intro:
-          'Comece cada manhã sabendo o que precisa de você hoje: suas turmas, suas correções e como cada turma está em seus padrões.',
+          'As turmas de hoje, a chamada, o que corrigir, os alunos que podem precisar de ajuda e suas próximas aulas, juntos em uma só tela.',
         p1Title: 'As turmas de hoje',
         p1Text:
           'Cada turma que tem aula hoje, com o período, o número de alunos e se a chamada já foi feita, além de um botão para fazê-la.',

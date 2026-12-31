@@ -4,6 +4,7 @@ import { schoolNewsEn } from './school-news-en.ts';
 import { lunchMenuEn } from './lunch-menu-en.ts';
 import { homeworkEn } from './homework-en.ts';
 import { coursesEn } from './courses-en.ts';
+import { morningEn } from './morning-en.ts';
 import { positioningEn } from './positioning-en.ts';
 import { gamesGuideEn } from './games-guide-en.ts';
 import { documentsEn } from './documents-en.ts';
@@ -44,6 +45,7 @@ export const en = {
   ...lunchMenuEn,
   ...homeworkEn,
   ...coursesEn,
+  ...morningEn,
   ...positioningEn,
   ...gamesGuideEn,
   app: {

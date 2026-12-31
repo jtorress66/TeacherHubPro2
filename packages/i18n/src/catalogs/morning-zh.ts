@@ -1,0 +1,38 @@
+import type { MorningMessages } from './marketing-types.ts';
+
+export const morningZh: MorningMessages = {
+  morning: {
+    headline: '每个上学日一开始，就清楚知道哪里最需要您的关注。',
+    homeText:
+      '打开 TeacherHubPro，指挥中心会显示今天的课程、待评分的作业、可能需要帮助的学生以及接下来的安排。',
+    homeLink: '体验指挥中心的一个早晨',
+    title: '指挥中心的一个早晨',
+    intro: '跟随一位教师，从打开 TeacherHubPro 到第一声上课铃。点击每一步亲自试试。',
+    stepsLabel: '早晨的步骤',
+    s1Title: '查看今天',
+    s1Text: '今天的课程按顺序排列，显示每个班的学生人数以及考勤是否已完成。',
+    s2Title: '查看待评分内容',
+    s2Text: '已提交、等待您处理的作业，逾期的会标出来。',
+    s3Title: '留意谁可能需要帮助',
+    s3Text: '名单来自成绩、缺交作业和考勤。学生和家长永远看不到。',
+    s4Title: '打开 Student 360',
+    s4Text: '一个页面汇集平均分、出勤率、缺交作业和您的私人笔记，让您知道从哪里开始。',
+    s5Title: '看看接下来',
+    s5Text: '未来 7 天的课程，以及一份等您审阅的每周备课。',
+    s6Title: '上课铃响时点名',
+    s6Text: '在课堂上完成考勤，指挥中心会标记为已完成。',
+    class1: '四年级数学',
+    class2: '四年级科学',
+    class3: '五年级数学',
+    work1: '分数测验',
+    work2: '水循环报告',
+    lesson1: '等值分数',
+    lesson2: '水循环',
+    lesson3: '比较分数',
+    note: '周四小组课上和 Mateo 一起练习等值分数。',
+    next: '下一步：{step}',
+    again: '重新开始这个早晨',
+    done: '新的一天已经开始，您清楚知道哪里最需要关注。',
+    sample: '教师、班级和学生均为虚构，仅作示例。',
+  },
+};

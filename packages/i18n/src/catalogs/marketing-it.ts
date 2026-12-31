@@ -589,7 +589,7 @@ export const marketingIt: MarketingMessages = {
         description:
           'Le lezioni di oggi, cosa valutare, gli studenti che potrebbero aver bisogno di aiuto e suggerimenti.',
         intro:
-          'Inizi ogni mattina sapendo cosa La aspetta oggi: le Sue classi, le correzioni e a che punto è ogni classe sui suoi standard.',
+          'Le classi di oggi, le presenze, i lavori da valutare, gli studenti che potrebbero aver bisogno di aiuto e le Sue prossime lezioni, insieme in un’unica schermata.',
         p1Title: 'Le lezioni di oggi',
         p1Text:
           'Ogni classe che ha lezione oggi, con l’ora, il numero di studenti e se l’appello è già stato fatto, più un pulsante per farlo.',

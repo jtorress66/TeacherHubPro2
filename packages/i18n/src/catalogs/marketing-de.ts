@@ -591,7 +591,7 @@ export const marketingDe: MarketingMessages = {
         description:
           'Die heutigen Klassen, was zu bewerten ist, Schülerinnen und Schüler, die Hilfe brauchen könnten, und Vorschläge.',
         intro:
-          'Wissen Sie jeden Morgen, was heute ansteht: Ihre Klassen, Ihre Korrekturen und wo jede Klasse bei ihren Standards steht.',
+          'Die heutigen Klassen, Anwesenheit, Arbeiten zum Bewerten, Kinder, die Hilfe brauchen könnten, und Ihre nächsten Stunden, zusammen auf einem Bildschirm.',
         p1Title: 'Die heutigen Klassen',
         p1Text:
           'Jede Klasse, die heute Unterricht hat, mit Stunde, Anzahl der Schülerinnen und Schüler und dem Stand der Anwesenheit, dazu eine Schaltfläche, um sie zu erfassen.',
