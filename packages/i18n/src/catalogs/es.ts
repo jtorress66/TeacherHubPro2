@@ -5,6 +5,7 @@ import { schoolNewsEs } from './school-news-es.ts';
 import { lunchMenuEs } from './lunch-menu-es.ts';
 import { homeworkEs } from './homework-es.ts';
 import { coursesEs } from './courses-es.ts';
+import { homeLearningEs } from './home-learning-es.ts';
 import { morningEs } from './morning-es.ts';
 import { positioningEs } from './positioning-es.ts';
 import { gamesGuideEs } from './games-guide-es.ts';
@@ -46,6 +47,7 @@ export const es: Messages = {
   ...lunchMenuEs,
   ...homeworkEs,
   ...coursesEs,
+  ...homeLearningEs,
   ...morningEs,
   ...positioningEs,
   ...gamesGuideEs,

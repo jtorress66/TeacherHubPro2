@@ -5,6 +5,7 @@ import { schoolNewsZh } from './school-news-zh.ts';
 import { lunchMenuZh } from './lunch-menu-zh.ts';
 import { homeworkZh } from './homework-zh.ts';
 import { coursesZh } from './courses-zh.ts';
+import { homeLearningZh } from './home-learning-zh.ts';
 import { morningZh } from './morning-zh.ts';
 import { positioningZh } from './positioning-zh.ts';
 import { gamesGuideZh } from './games-guide-zh.ts';
@@ -48,6 +49,7 @@ export const zh: Messages = {
   ...lunchMenuZh,
   ...homeworkZh,
   ...coursesZh,
+  ...homeLearningZh,
   ...morningZh,
   ...positioningZh,
   ...gamesGuideZh,

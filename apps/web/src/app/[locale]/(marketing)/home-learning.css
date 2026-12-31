@@ -1,0 +1,275 @@
+/* The homeschool page: words beside a family picture, a week for two children, and records. */
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.home-split-flip > :first-child {
+  order: 1;
+}
+
+.home-split-flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.home-split :is(h1, h2) {
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.home-split h2 {
+  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.5rem);
+}
+
+.home-split .tagline {
+  margin-bottom: 1.5rem;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.home-picture {
+  margin: 0;
+}
+
+.home-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 2rem;
+  box-shadow: 0 2.5rem 5rem -2rem rgb(0 0 0 / 70%);
+}
+
+.home-split-flip .home-picture img {
+  max-height: 30rem;
+  object-fit: cover;
+}
+
+.home-picture figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.home-week {
+  margin-top: 1.75rem;
+}
+
+.home-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-width: 36rem;
+  margin-bottom: 1rem;
+}
+
+.home-days button {
+  padding: 0.7rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-days button:hover {
+  border-color: var(--border-strong);
+}
+
+.home-days button[aria-selected='true'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.home-children {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.home-child {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.home-child h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-variant-numeric: lining-nums;
+}
+
+.home-child ol {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: home-day-in 0.3s ease-out both;
+}
+
+@keyframes home-day-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+.home-child li {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.home-time {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.home-child li b {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--heading);
+}
+
+.home-kind {
+  display: inline-block;
+  width: fit-content;
+  margin: 0;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.home-kind-path {
+  background: rgb(196 181 253 / 16%);
+  color: #c4b5fd;
+}
+
+.home-kind-game {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+.home-progress p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  justify-content: space-between;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+}
+
+.home-progress b {
+  color: var(--heading);
+}
+
+.home-bar {
+  display: block;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.home-bar::before {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--green));
+  content: '';
+}
+
+.home-tip {
+  margin: 1.25rem 0 0.25rem;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.home-rule {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.home-records {
+  margin-top: 2rem;
+}
+
+.home-record-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.home-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 60rem) {
+  .home-split,
+  .home-split-flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .home-split-flip > :first-child {
+    order: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .home-children {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-child {
+    padding: 1.1rem;
+  }
+
+  .home-picture img {
+    border-radius: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-child ol {
+    animation: none;
+  }
+}
+
+:root[data-motion='paused'] .home-child ol {
+  animation: none;
+}

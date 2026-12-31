@@ -1,12 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { createTranslator } from '@thp/i18n';
+import { createTranslator, type Locale } from '@thp/i18n';
+import {
+  HomeIntro,
+  HomePace,
+  HomeReading,
+  HomeRecords,
+  HomeWeekSection,
+} from '../../../../../components/home-learning.tsx';
 import type { ArtName } from '../../../../../components/marketing-art.tsx';
 import { Faq, PageIntro, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../../components/marketing-shell.tsx';
 import { TourWalkthrough } from '../../../../../components/tour-walkthrough.tsx';
+import { getAppContainer } from '../../../../../container.ts';
 import { stepsOf } from '../../../../../server/feature-pages.ts';
+import { homeReading } from '../../../../../server/home-learning.ts';
 import { marketingMetadata } from '../../../../../server/marketing-metadata.ts';
 import {
   isUseCaseSlug,
@@ -14,6 +23,7 @@ import {
   useCaseSlugs,
 } from '../../../../../server/marketing-pages.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
+import '../../home-learning.css';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; slug: string }> };
 
@@ -38,6 +48,23 @@ const needs = ['1', '2', '3'] as const;
 const questions = ['1', '2', '3', '4'] as const;
 const art: readonly ArtName[] = ['lesson_planner', 'assignments', 'families'];
 
+/** The homeschool posts in the page's language, or in English while it has none. */
+async function homePosts(locale: Locale) {
+  const { listPublished } = getAppContainer().blog;
+  const inLanguage = async (language: Locale) => {
+    const lists = await Promise.all(
+      (['resource', 'article'] as const).map((kind) =>
+        listPublished.execute({ locale: language, kind }),
+      ),
+    );
+    return homeReading(lists.flatMap((list) => (list.ok ? list.value : [])));
+  };
+  const own = await inLanguage(locale);
+  return own.length > 0 || locale === 'en'
+    ? { language: locale, items: own }
+    : { language: 'en' as const, items: await inLanguage('en') };
+}
+
 /** One audience: what it needs, how the app helps, and the questions it asks. */
 export default async function UseCasePage(props: Props) {
   const locale = await localeFrom(props);
@@ -45,15 +72,23 @@ export default async function UseCasePage(props: Props) {
   if (!isUseCaseSlug(slug)) notFound();
   const t = createTranslator(locale);
   const hasCourses = showsCourses(slug);
+  const atHome = slug === 'homeschool';
   return (
     <MarketingShell locale={locale} path={`/use-cases/${slug}`}>
       <p className="m-breadcrumb">
         <Link href={`/${locale}/use-cases`}>← {t('marketing.useCasesPage.title')}</Link>
       </p>
-      <PageIntro
-        title={t(`marketing.useCases.${slug}.title`)}
-        intro={t(`marketing.useCases.${slug}.intro`)}
-      />
+      {atHome ? (
+        <>
+          <HomeIntro locale={locale} />
+          <HomeWeekSection locale={locale} />
+        </>
+      ) : (
+        <PageIntro
+          title={t(`marketing.useCases.${slug}.title`)}
+          intro={t(`marketing.useCases.${slug}.intro`)}
+        />
+      )}
       <section className="m-section">
         <Points
           {...(hasCourses ? { columns: 4 as const } : {})}
@@ -85,6 +120,13 @@ export default async function UseCasePage(props: Props) {
             intro: t('marketing.homeCourses.intro'),
           }}
         />
+      ) : null}
+      {atHome ? (
+        <>
+          <HomePace locale={locale} />
+          <HomeRecords locale={locale} />
+          <HomeReading locale={locale} {...await homePosts(locale)} />
+        </>
       ) : null}
       <Faq
         title={t('marketing.useCasesPage.faqTitle')}

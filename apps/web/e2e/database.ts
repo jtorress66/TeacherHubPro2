@@ -530,3 +530,52 @@ export async function fillCourseLessons(
     await db.destroy();
   }
 }
+
+/**
+ * Test-only: publishes the homeschool page's posts, or takes them down: a printable and an
+ * article, in the languages given. Their English addresses are the ones the page looks for.
+ */
+export async function homeschoolPosts(
+  posts: readonly { readonly kind: 'article' | 'resource'; readonly slug: string }[],
+  versions: Readonly<Record<string, string>>,
+): Promise<void> {
+  const db = createDatabase(databaseUrl);
+  try {
+    const now = new Date();
+    for (const { kind, slug } of posts) {
+      const id = `e2e-home-${slug.slice(0, 40)}`;
+      await db.deleteFrom('blog_posts').where('id', '=', id).execute();
+      if (Object.keys(versions).length === 0) continue;
+      await db
+        .insertInto('blog_posts')
+        .values({
+          id,
+          kind,
+          category: 'lesson-planning',
+          cover_key: null,
+          author: 'E2E',
+          created_at: now,
+        })
+        .execute();
+      for (const [locale, title] of Object.entries(versions)) {
+        await db
+          .insertInto('blog_translations')
+          .values({
+            post_id: id,
+            locale,
+            slug: locale === 'en' ? slug : `${locale}-${slug}`,
+            title: `${title} (${kind})`,
+            description: `${title}.`,
+            body: `${title}.`,
+            cover_alt: '',
+            status: 'published',
+            published_at: now,
+            updated_at: now,
+          })
+          .execute();
+      }
+    }
+  } finally {
+    await db.destroy();
+  }
+}
