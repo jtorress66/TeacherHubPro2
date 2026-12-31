@@ -14,6 +14,7 @@ import type { lunchMenuEn } from './lunch-menu-en.ts';
 import type { followUpsEn } from './follow-ups-en.ts';
 import type { homeworkEn } from './homework-en.ts';
 import type { coursesEn } from './courses-en.ts';
+import type { homeLearningEn } from './home-learning-en.ts';
 import type { morningEn } from './morning-en.ts';
 import type { positioningEn } from './positioning-en.ts';
 import type { gamesGuideEn } from './games-guide-en.ts';
@@ -70,5 +71,6 @@ export type CoursesMessages = Strings<typeof coursesEn>;
 export type GamesGuideMessages = Strings<typeof gamesGuideEn>;
 
 /** How the site presents TeacherHubPro; English defines it, every language must match. */
+export type HomeLearningMessages = Strings<typeof homeLearningEn>;
 export type MorningMessages = Strings<typeof morningEn>;
 export type PositioningMessages = Strings<typeof positioningEn>;
