@@ -1024,7 +1024,6 @@ export const marketingZh: MarketingMessages = {
         '按学校隔离的数据、经过哈希处理的学生和家庭链接、加密的 Google 令牌，以及只负责起草的 AI。',
       p4Title: '按教师计价的方案',
       p4Text: '学校方案 10 位教师起，学区方案 100 位教师起，按年计费。',
-      cta: '与我们谈谈您的学校',
     },
     contactPage: {
       pilotMessage: '我们希望在学校试用 TeacherHubPro，请告诉我们学校试点的相关信息。',

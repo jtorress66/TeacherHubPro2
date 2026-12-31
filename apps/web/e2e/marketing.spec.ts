@@ -193,9 +193,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
     ).toHaveAttribute('href', `/${locale}/contact?tool=tuition`);
     await expect(tool(t('connectedTools.tool.canva.name'))).toHaveCount(0);
     await page.goto(`/${locale}/use-cases/schools`);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      t('marketing.useCases.schools.title'),
-    );
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('schoolLeaders.headline'));
     await expect(
       page.getByRole('region', { name: t('marketing.useCasesPage.faqTitle') }),
     ).toContainText(t('marketing.useCases.schools.faq3Q'));

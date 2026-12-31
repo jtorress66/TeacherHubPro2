@@ -1169,7 +1169,6 @@ export const marketingPt: MarketingMessages = {
         'Dados restritos a cada escola, links de alunos e famílias guardados como hashes, tokens do Google criptografados e uma IA que apenas faz rascunhos.',
       p4Title: 'Planos por professor',
       p4Text: 'Escola a partir de 10 professores e Rede a partir de 100, com cobrança anual.',
-      cta: 'Fale conosco sobre a sua escola',
     },
     contactPage: {
       pilotMessage:

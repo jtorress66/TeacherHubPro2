@@ -1172,7 +1172,6 @@ export const marketingEs: MarketingMessages = {
         'Datos separados por escuela, enlaces de estudiantes y familias guardados como hash, tokens de Google cifrados y una IA que solo prepara borradores.',
       p4Title: 'Planes por maestro',
       p4Text: 'Escuela desde 10 maestros y Distrito desde 100, facturados anualmente.',
-      cta: 'Hable con nosotros sobre su escuela',
     },
     contactPage: {
       pilotMessage:

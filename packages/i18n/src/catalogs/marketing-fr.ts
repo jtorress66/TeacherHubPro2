@@ -1191,7 +1191,6 @@ export const marketingFr: MarketingMessages = {
       p4Title: 'Formules par enseignant',
       p4Text:
         'École à partir de 10 enseignants et District à partir de 100, avec facturation annuelle.',
-      cta: 'Parlez-nous de votre école',
     },
     contactPage: {
       pilotMessage:
