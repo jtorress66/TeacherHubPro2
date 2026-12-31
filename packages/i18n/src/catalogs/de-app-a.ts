@@ -5,7 +5,7 @@ export const deAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Planen Sie Ihre ganze Woche mit einem einzigen Satz.',
+    title: 'Jeden Schüler kennen. Jede Lehrkraft stärken. Jedes Klassenzimmer verändern.',
     tagline:
       'TeacherHubPro entwirft Unterrichtspläne, Folien, Arbeitsblätter, das Freitagsquiz und die Nachricht an die Familien, und nichts erreicht Schüler oder Familien, bevor Sie es freigeben.',
     getStarted: 'Kostenlos testen',

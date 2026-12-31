@@ -49,3 +49,7 @@ export const positions: readonly Position[] = [
   },
   { id: 'growth', art: 'learning', href: '/demo#growth', page: 'demo.chapters.growth.title' },
 ];
+
+/** The headline's sentences, each shown on its own line. Joined, they are the same text. */
+export const sentences = (text: string): readonly string[] =>
+  text.split(/(?<=[.。]\s*)(?=[^\s.。])/u);

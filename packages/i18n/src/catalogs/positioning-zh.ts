@@ -4,6 +4,8 @@ export const positioningZh: PositioningMessages = {
   positioning: {
     name: '智能教育操作系统',
     lead: 'TeacherHubPro 把备课、教学、评分、学生支持和家庭连接在一处。AI 负责起草；在您批准之前，任何内容都不会发给学生或家长。',
+    // Under the home page headline.
+    support: '智能教育操作系统，把课程、教学、评估、学生支持和家庭连接成一个连贯的学习体验。',
     title: '一个互联的教与学系统',
     intro: '每个部分都相互支撑：您对学生的了解，会指引您接下来教什么。',
     // The home page picture: a teacher, with what the app did for her around her.

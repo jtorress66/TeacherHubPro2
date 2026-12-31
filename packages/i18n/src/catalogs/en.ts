@@ -50,7 +50,7 @@ export const en = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Plan your whole week from one sentence.',
+    title: 'Know Every Student. Empower Every Teacher. Transform Every Classroom.',
     tagline:
       'TeacherHubPro drafts the lesson plans, slides, worksheets, Friday quiz and parent note, and nothing reaches students or families until you approve it.',
     getStarted: 'Start your free trial',

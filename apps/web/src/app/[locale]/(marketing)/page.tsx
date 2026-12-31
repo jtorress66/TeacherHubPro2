@@ -23,6 +23,7 @@ import { IntroVideo } from '../../../components/intro-video.tsx';
 import { MarketingArt } from '../../../components/marketing-art.tsx';
 import { MarketplaceBadge } from '../../../components/marketplace-badge.tsx';
 import { Faq, PlanCards, TrialCta, UseCaseCards } from '../../../components/marketing-sections.tsx';
+import { Statement } from '../../../components/statement.tsx';
 import { StructuredData } from '../../../components/site-facts.tsx';
 import { MarketingShell } from '../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../server/marketing-metadata.ts';
@@ -92,8 +93,10 @@ export default async function HomePage({
           <div className="hero-copy">
             <SourcesBadge locale={locale} />
             <p className="m-position">{t('positioning.name')}</p>
-            <h1>{t('home.title')}</h1>
-            <p className="tagline">{t('positioning.lead')}</p>
+            <h1>
+              <Statement text={t('home.title')} />
+            </h1>
+            <p className="tagline">{t('positioning.support')}</p>
             <p className="actions">
               <Link href={`/${locale}/signup`} className="button accent large">
                 {t('home.getStarted')}

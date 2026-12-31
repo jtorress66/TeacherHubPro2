@@ -4,7 +4,7 @@ import type { SampleSchoolMessages } from './marketing-types.ts';
 export const sampleSchoolIt: SampleSchoolMessages = {
   sampleSchool: {
     navLink: 'Prova subito',
-    tryButton: 'Prova una scuola di esempio (senza account)',
+    tryButton: 'Esplora la scuola di esempio',
     schoolName: 'Scuola Riverside',
     teacherName: 'Insegnante di esempio',
     metaTitle: 'Provi TeacherHubPro subito, senza registrarsi',

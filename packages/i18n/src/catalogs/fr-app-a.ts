@@ -5,7 +5,7 @@ export const frAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Planifiez toute votre semaine à partir d’une seule phrase.',
+    title: 'Connaître chaque élève. Soutenir chaque enseignant. Transformer chaque classe.',
     tagline:
       'TeacherHubPro rédige les plans de cours, les diapositives, les fiches d’exercices, le quiz du vendredi et le mot aux familles, et rien n’arrive aux élèves ni aux familles avant votre approbation.',
     getStarted: 'Commencer votre essai gratuit',

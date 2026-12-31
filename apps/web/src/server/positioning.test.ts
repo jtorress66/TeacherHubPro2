@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { catalogs, createTranslator, locales } from '@thp/i18n';
 import { tourChapters } from './demo-tour.ts';
 import { marketingPaths } from './marketing-pages.ts';
-import { positions } from './positioning.ts';
+import { positions, sentences } from './positioning.ts';
 
 describe('how the site presents TeacherHubPro', () => {
   it('names the six parts of one intelligent education operating system', () => {
@@ -16,6 +16,20 @@ describe('how the site presents TeacherHubPro', () => {
       'Connected educational intelligence',
       'Teacher empowerment and educational improvement',
     ]);
+  });
+
+  it('opens the home page with educational intelligence, not lesson planning', () => {
+    const t = createTranslator('en');
+    expect(t('home.title')).toBe(
+      'Know Every Student. Empower Every Teacher. Transform Every Classroom.',
+    );
+    expect(t('positioning.support')).toBe(
+      'The intelligent education operating system that connects curriculum, instruction, assessment, student support and families into one continuous learning experience.',
+    );
+    expect(t('sampleSchool.tryButton')).toBe('Explore the sample school');
+    for (const locale of locales) {
+      expect(sentences(createTranslator(locale)('home.title')), locale).toHaveLength(3);
+    }
   });
 
   it('leads each part to a page, or a tour chapter, that exists', () => {

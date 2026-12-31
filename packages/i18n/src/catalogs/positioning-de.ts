@@ -4,6 +4,8 @@ export const positioningDe: PositioningMessages = {
   positioning: {
     name: 'Das intelligente Betriebssystem für Bildung',
     lead: 'TeacherHubPro verbindet Planung, Unterricht, Noten, Förderung und Familien an einem Ort. Die KI entwirft, und nichts erreicht Schüler oder Familien, bevor Sie es freigeben.',
+    // Under the home page headline.
+    support: 'Das intelligente Betriebssystem für Bildung, das Lehrplan, Unterricht, Leistungsbewertung, Förderung und Familien zu einem durchgehenden Lernerlebnis verbindet.',
     title: 'Ein verbundenes System für Lehren und Lernen',
     intro:
       'Jeder Teil baut auf den anderen auf: Was Sie über Ihre Klasse erfahren, bestimmt, was Sie als Nächstes unterrichten.',

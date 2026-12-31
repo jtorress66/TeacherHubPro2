@@ -218,7 +218,7 @@ for (const locale of ['en', 'es'] as const) {
       const t = createTranslator(locale);
       await page.goto(`/${locale}`);
       await expect(page.locator('#hero')).toContainText(t('positioning.name'));
-      await expect(page.locator('#hero')).toContainText(t('positioning.lead'));
+      await expect(page.locator('#hero')).toContainText(t('positioning.support'));
       const system = page.getByRole('region', { name: t('positioning.title') });
       await expect(system.getByRole('heading', { level: 3 })).toHaveCount(6);
       await expect(system.getByRole('link')).toHaveCount(6);
