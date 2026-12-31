@@ -1134,9 +1134,9 @@ export const marketingFr: MarketingMessages = {
       metaTitle: 'Tarifs pour enseignants et écoles | TeacherHubPro',
       metaDescription:
         'Formules Individuelle, École et District, avec un essai gratuit de 7 jours et sans carte de paiement.',
-      title: 'Tarifs',
+      title: 'Chaque formule inclut toutes les fonctionnalités.',
       intro:
-        'Chaque formule inclut toutes les fonctionnalités. Commencez par un essai gratuit de {days} jours ; aucune carte de paiement requise.',
+        'Commencez gratuitement pendant {days} jours, sans carte de paiement. Les élèves et les familles ne paient jamais.',
       minimum: 'À partir de {count} enseignants',
       start: "Commencer l'essai gratuit",
       contactSales: 'Nous contacter',

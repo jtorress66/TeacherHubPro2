@@ -30,6 +30,22 @@ export function planPrice(planId: PlanId, locale: Locale): string {
   return plan.pricePer === 'month' ? t('plans.perMonth', { price }) : t('plans.perYear', { price });
 }
 
+/**
+ * The same price in parts, so a card can show the amount large: "$6.00", then "per teacher per
+ * month, billed yearly". Some languages say part of it before the amount.
+ */
+export function planPriceParts(
+  planId: PlanId,
+  locale: Locale,
+): { readonly before: string; readonly amount: string; readonly after: string } {
+  const amount = money(planCatalog[planId].priceCents, locale);
+  const [before = '', after = ''] = planPrice(planId, locale).split(amount);
+  return { before: before.trim(), amount, after: after.replace(/^[ ,，]+/u, '').trim() };
+}
+
+/** US dollars in the page's language, as on the plan cards. */
+export const dollars = (cents: number, locale: Locale): string => money(cents, locale);
+
 /** What one invoice costs for the seats chosen. */
 export const totalPrice = (planId: PlanId, quantity: number, locale: Locale): string =>
   money(chargePerBillingPeriodCents(planId, quantity), locale);

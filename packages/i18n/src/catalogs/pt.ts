@@ -8,6 +8,7 @@ import { coursesPt } from './courses-pt.ts';
 import { homeLearningPt } from './home-learning-pt.ts';
 import { morningPt } from './morning-pt.ts';
 import { positioningPt } from './positioning-pt.ts';
+import { pricingGuidePt } from './pricing-guide-pt.ts';
 import { schoolLeadersPt } from './school-leaders-pt.ts';
 import { gamesGuidePt } from './games-guide-pt.ts';
 import { documentsPt } from './documents-pt.ts';
@@ -53,6 +54,7 @@ export const pt: Messages = {
   ...homeLearningPt,
   ...morningPt,
   ...positioningPt,
+  ...pricingGuidePt,
   ...schoolLeadersPt,
   ...gamesGuidePt,
   ...ptAppA,

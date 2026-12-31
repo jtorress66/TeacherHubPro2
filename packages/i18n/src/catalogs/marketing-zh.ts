@@ -976,8 +976,9 @@ export const marketingZh: MarketingMessages = {
       metaTitle: '价格 | TeacherHubPro',
       metaDescription:
         '个人、学校和学区方案，学校和学区按教师计费，提供 7 天免费试用，无需支付卡。',
-      title: '价格',
-      intro: '每个方案都包含全部功能。从 {days} 天免费试用开始；无需支付卡。',
+      title: '每个方案都包含全部功能。',
+      intro:
+        '免费试用 {days} 天，无需支付卡。学生和家庭永不付费。',
       minimum: '{count} 位教师起',
       start: '开始免费试用',
       contactSales: '联系我们',

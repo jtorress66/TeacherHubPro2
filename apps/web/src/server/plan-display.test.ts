@@ -3,6 +3,7 @@ import { activateSubscription } from '@thp/domain';
 import { aSubscription, unwrap } from '@thp/testing';
 import {
   planBadge,
+  planPriceParts,
   trialAiLabel,
   trialAiNotice,
   planPrice as rawPlanPrice,
@@ -30,6 +31,21 @@ describe('planPrice', () => {
   it('writes Spanish prices as Puerto Rico does, and keeps the usual decimal comma in French', () => {
     expect(planPrice('individual_monthly', 'es')).toBe('$9.99 al mes');
     expect(planPrice('individual_monthly', 'fr')).toBe('9,99 $US par mois');
+  });
+});
+
+describe('planPriceParts', () => {
+  it('splits a price so its amount can be shown large, whatever the word order', () => {
+    expect(planPriceParts('school', 'en')).toEqual({
+      before: '',
+      amount: '$6.00',
+      after: 'per teacher per month, billed yearly',
+    });
+    expect(planPriceParts('school', 'zh')).toEqual({
+      before: '每位教师每月',
+      amount: 'US$6.00',
+      after: '按年计费',
+    });
   });
 });
 

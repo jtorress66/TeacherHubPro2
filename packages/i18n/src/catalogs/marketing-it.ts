@@ -1117,9 +1117,9 @@ export const marketingIt: MarketingMessages = {
       metaTitle: 'Prezzi per docenti e scuole | TeacherHubPro',
       metaDescription:
         'Piani Individuale, Scuola e Distretto, con una prova gratuita di 7 giorni senza bisogno di una carta di pagamento.',
-      title: 'Prezzi',
+      title: 'Ogni piano include tutte le funzionalità.',
       intro:
-        'Ogni piano include tutte le funzionalità. Inizi con una prova gratuita di {days} giorni; non serve una carta di pagamento.',
+        'Inizi gratis per {days} giorni, senza carta di pagamento. Studenti e famiglie non pagano mai.',
       minimum: 'Da {count} docenti',
       start: 'Prova gratuita',
       contactSales: 'Ci contatti',

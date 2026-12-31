@@ -8,6 +8,7 @@ import { coursesZh } from './courses-zh.ts';
 import { homeLearningZh } from './home-learning-zh.ts';
 import { morningZh } from './morning-zh.ts';
 import { positioningZh } from './positioning-zh.ts';
+import { pricingGuideZh } from './pricing-guide-zh.ts';
 import { schoolLeadersZh } from './school-leaders-zh.ts';
 import { gamesGuideZh } from './games-guide-zh.ts';
 import { documentsZh } from './documents-zh.ts';
@@ -53,6 +54,7 @@ export const zh: Messages = {
   ...homeLearningZh,
   ...morningZh,
   ...positioningZh,
+  ...pricingGuideZh,
   ...schoolLeadersZh,
   ...gamesGuideZh,
   ...zhAppA,
