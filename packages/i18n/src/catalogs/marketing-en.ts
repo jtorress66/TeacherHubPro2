@@ -573,7 +573,7 @@ export const marketingEn = {
         title: 'Command Center',
         description: 'Today’s classes, what to grade, students who may need help, and suggestions.',
         intro:
-          'Start each morning knowing what needs you today: your classes, your grading, and how each class is doing on its standards.',
+          'Today’s classes, attendance, work to grade, students who may need help and your next lessons, together on one screen.',
         p1Title: 'Today’s classes',
         p1Text:
           'Each class that meets today, with its period, its number of students and whether attendance is done, plus a button to take it.',

@@ -589,7 +589,7 @@ export const marketingEs: MarketingMessages = {
         description:
           'Las clases de hoy, lo que falta por calificar, estudiantes que pueden necesitar ayuda y sugerencias.',
         intro:
-          'Empiece cada mañana sabiendo qué necesita de usted hoy: sus clases, lo que falta por calificar y cómo va cada clase en sus estándares.',
+          'Las clases de hoy, la asistencia, lo que falta por calificar, los estudiantes que podrían necesitar ayuda y sus próximas clases, juntos en una sola pantalla.',
         p1Title: 'Las clases de hoy',
         p1Text:
           'Cada clase que se reúne hoy, con su período, su número de estudiantes y si ya se tomó la asistencia, además de un botón para tomarla.',

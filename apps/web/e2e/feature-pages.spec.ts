@@ -46,7 +46,7 @@ for (const locale of ['en', 'es'] as const) {
     for (const slug of featureSlugs) {
       await page.goto(`/${locale}/features/${slug}`);
       await expect(page.getByRole('heading', { level: 1 }), slug).toHaveText(
-        t(`marketing.features.${slug}.title`),
+        t(featurePage(slug).headline ?? `marketing.features.${slug}.title`),
       );
       await expect(page.locator('video'), slug).toHaveCount(featurePage(slug).chapters.length);
       const how = page.getByRole('region', { name: t('marketing.featuresPage.howTitle') });

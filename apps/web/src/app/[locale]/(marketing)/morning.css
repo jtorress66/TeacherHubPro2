@@ -1,0 +1,334 @@
+/* One morning in the Command Center: the day's steps on the left, the screen on the right. */
+.morning {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.morning-steps {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.morning-step {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.morning-step:hover {
+  border-color: var(--border-strong);
+}
+
+.morning-step[aria-selected='true'] {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 14%, var(--surface));
+}
+
+.morning-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.morning-step[aria-selected='true'] .morning-time,
+.morning-step.is-past .morning-time {
+  color: var(--green-text);
+}
+
+.morning-step-title {
+  color: var(--heading);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.morning-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  min-height: 33rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 2.5rem 5rem -2rem rgb(0 0 0 / 70%);
+}
+
+.morning-screen:focus {
+  outline: none;
+}
+
+.morning-screen :is(p, h3, h4, dl, dd, ul) {
+  margin: 0;
+}
+
+/* The open step's name, for screens too small to show it beside its time. */
+.morning-now {
+  display: none;
+  color: var(--green-text);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.morning-say {
+  color: var(--muted);
+}
+
+.morning-view {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 1rem;
+  animation: morning-in 0.35s ease-out both;
+}
+
+@keyframes morning-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.morning-welcome {
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.morning-view h3 {
+  font-size: 1.15rem;
+}
+
+.morning-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.morning-stats > div,
+.morning-list li,
+.morning-note,
+.morning-ready {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.morning-stats dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.morning-stats dd {
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-variant-numeric: lining-nums;
+  font-weight: 700;
+}
+
+.morning-list {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.morning-list li,
+.morning-ready {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+}
+
+.morning-list li > span:not(.morning-chip, .morning-day),
+.morning-ready > span:first-child {
+  flex: 1 1 12rem;
+}
+
+.morning-list b,
+.morning-ready {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.morning-list small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.morning-list .morning-why {
+  color: var(--fg);
+}
+
+.morning-day {
+  min-width: 3rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.morning-chip {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.morning-chip.ok {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+.morning-chip.late {
+  background: rgb(251 113 133 / 16%);
+  color: #fda4af;
+}
+
+.morning-note {
+  border-left: 3px solid var(--accent);
+}
+
+.morning-note h4 {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+}
+
+.morning-done {
+  color: var(--green-text);
+  font-weight: 800;
+}
+
+.morning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.morning-sample {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* The home page's way in: what the Command Center is for, beside the real screen. */
+.day-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.day-start h2 {
+  margin: 0.6rem 0 0.9rem;
+  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.5rem);
+  text-wrap: balance;
+}
+
+.day-start .tagline {
+  margin-bottom: 1.5rem;
+}
+
+.day-start img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2.5rem 5rem -2rem rgb(0 0 0 / 70%);
+}
+
+@media (max-width: 60rem) {
+  .morning,
+  .day-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .day-start {
+    gap: 1.5rem;
+  }
+
+  /* On a phone the steps are one row of times; the screen says the open one's name. */
+  .morning-steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .morning-step {
+    display: block;
+    padding: 0.7rem 0.2rem;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  .morning-step-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .morning-now {
+    display: block;
+  }
+
+  .morning-screen {
+    min-height: 0;
+    padding: 1.1rem;
+  }
+}
+
+/* On a phone each number sits beside its name, so no name is split. */
+@media (max-width: 40rem) {
+  .morning-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .morning-stats > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 1rem;
+  }
+
+  .morning-stats dd {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morning-view {
+    animation: none;
+  }
+}
+
+:root[data-motion='paused'] .morning-view {
+  animation: none;
+}

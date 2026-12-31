@@ -596,7 +596,7 @@ export const marketingFr: MarketingMessages = {
         description:
           'Les classes du jour, ce qu’il reste à corriger, les élèves qui pourraient avoir besoin d’aide, et des suggestions.',
         intro:
-          'Commencez chaque matinée en sachant ce qui vous attend : vos classes, vos corrections et où en est chaque classe sur ses normes.',
+          'Les classes du jour, l’appel, les travaux à noter, les élèves qui pourraient avoir besoin d’aide et vos prochaines leçons, réunis sur un seul écran.',
         p1Title: 'Les classes du jour',
         p1Text:
           'Chaque classe qui a cours aujourd’hui, avec son créneau, son nombre d’élèves et l’état de l’appel, plus un bouton pour le faire.',

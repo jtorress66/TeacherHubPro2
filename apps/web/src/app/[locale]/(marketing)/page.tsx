@@ -10,6 +10,7 @@ import { HomeLanguages } from '../../../components/home-languages.tsx';
 import { MotionToggle } from '../../../components/motion-toggle.tsx';
 import {
   ApprovalPath,
+  DayStart,
   FeaturePillars,
   HeroFacts,
   Positions,
@@ -29,6 +30,7 @@ import { MarketingShell } from '../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../server/marketing-metadata.ts';
 import { LanguagePicker } from '../language-picker.tsx';
 import './home.css';
+import './morning.css';
 
 export async function generateMetadata({
   params,
@@ -120,6 +122,8 @@ export default async function HomePage({
           <HeroScene locale={locale} />
         </section>
       </div>
+
+      <DayStart locale={locale} />
 
       <section className="m-section home-demo" id="demo" aria-labelledby="demo-heading">
         <p className="home-eyebrow">{t('marketing.home.demoEyebrow')}</p>

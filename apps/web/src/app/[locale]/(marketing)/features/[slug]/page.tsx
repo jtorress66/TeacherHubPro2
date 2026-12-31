@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { createTranslator } from '@thp/i18n';
 import { Faq, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../../components/marketing-shell.tsx';
+import { MorningDemo } from '../../../../../components/morning-demo.tsx';
 import { TourWalkthrough } from '../../../../../components/tour-walkthrough.tsx';
 import {
   featurePage,
@@ -12,7 +13,9 @@ import {
 } from '../../../../../server/feature-pages.ts';
 import { marketingMetadata } from '../../../../../server/marketing-metadata.ts';
 import { featureSlugs, isFeatureSlug } from '../../../../../server/marketing-pages.ts';
+import { morningText } from '../../../../../server/morning-text.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
+import '../../morning.css';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; slug: string }> };
 
@@ -50,8 +53,10 @@ export default async function FeaturePage(props: Props) {
         <Link href={`/${locale}/features`}>← {t('marketing.featuresPage.allFeatures')}</Link>
       </p>
       <section className="m-section m-intro">
-        <p className="m-position">{t(`positioning.${page.position}Title`)}</p>
-        <h1>{title}</h1>
+        <p className="m-position">
+          {page.headline === undefined ? t(`positioning.${page.position}Title`) : title}
+        </p>
+        <h1>{page.headline === undefined ? title : t(page.headline)}</h1>
         <p className="tagline">{t(`marketing.features.${slug}.intro`)}</p>
         <p>
           <Link href={`/${locale}/signup`} className="button accent large">
@@ -62,6 +67,14 @@ export default async function FeaturePage(props: Props) {
           </Link>
         </p>
       </section>
+
+      {slug === 'command-center' ? (
+        <section className="m-section" aria-labelledby="morning">
+          <h2 id="morning">{t('morning.title')}</h2>
+          <p className="tagline">{t('morning.intro')}</p>
+          <MorningDemo text={morningText(locale)} />
+        </section>
+      ) : null}
 
       <TourWalkthrough locale={locale} chapters={page.chapters} steps={page.steps} />
 
