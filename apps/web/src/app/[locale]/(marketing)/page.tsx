@@ -92,7 +92,6 @@ export default async function HomePage({
         <section className="hero" id="hero">
           <div className="hero-copy">
             <SourcesBadge locale={locale} />
-            <p className="m-position">{t('positioning.name')}</p>
             <h1>
               <Statement text={t('home.title')} />
             </h1>
