@@ -5,7 +5,7 @@ export const itAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Pianifichi tutta la settimana da una sola frase.',
+    title: 'Conoscere ogni studente. Valorizzare ogni insegnante. Trasformare ogni classe.',
     tagline:
       'TeacherHubPro prepara la bozza dei piani di lezione, delle diapositive, delle schede, del quiz del venerdì e del messaggio alle famiglie, e nulla arriva a studenti o famiglie finché Lei non lo approva.',
     getStarted: 'Inizi la prova gratuita',

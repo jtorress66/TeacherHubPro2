@@ -5,7 +5,7 @@ export const ptAppA = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Planeje a semana inteira com uma única frase.',
+    title: 'Conheça cada aluno. Fortaleça cada professor. Transforme cada sala de aula.',
     tagline:
       'O TeacherHubPro redige os planos de aula, os slides, as folhas de exercícios, o teste de sexta-feira e o recado para as famílias, e nada chega aos alunos ou às famílias até você aprovar.',
     getStarted: 'Comece seu teste grátis',

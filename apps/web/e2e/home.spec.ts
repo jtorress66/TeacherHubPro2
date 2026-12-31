@@ -217,8 +217,9 @@ for (const locale of ['en', 'es'] as const) {
     }) => {
       const t = createTranslator(locale);
       await page.goto(`/${locale}`);
-      await expect(page.locator('#hero')).toContainText(t('positioning.name'));
-      await expect(page.locator('#hero')).toContainText(t('positioning.lead'));
+      // Its name opens the supporting text, so no line above the headline repeats it.
+      await expect(page.locator('#hero .m-position')).toHaveCount(0);
+      await expect(page.locator('#hero')).toContainText(t('positioning.support'));
       const system = page.getByRole('region', { name: t('positioning.title') });
       await expect(system.getByRole('heading', { level: 3 })).toHaveCount(6);
       await expect(system.getByRole('link')).toHaveCount(6);

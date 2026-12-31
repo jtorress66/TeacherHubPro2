@@ -5,6 +5,8 @@ export const positioningEn = {
   positioning: {
     name: 'The intelligent education operating system',
     lead: 'TeacherHubPro connects planning, teaching, grading, student support and families in one place. AI drafts, and nothing reaches students or families until you approve it.',
+    // Under the home page headline.
+    support: 'The intelligent education operating system that connects curriculum, instruction, assessment, student support and families into one continuous learning experience.',
     title: 'One connected system for teaching and learning',
     intro:
       'Each part builds on the others, so what you learn about your students shapes what you teach next.',

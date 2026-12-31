@@ -740,6 +740,16 @@ input[type='radio'] {
   font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
 }
 
+/* The headline, one sentence per line: the home page, sign-up and log-in. */
+.statement-line {
+  display: block;
+  text-wrap: balance;
+}
+
+.statement-line + .statement-line {
+  margin-top: 0.1em;
+}
+
 .hero .actions {
   margin: 0;
 }
@@ -813,10 +823,10 @@ input[type='radio'] {
 }
 
 .auth-brand-title {
-  max-width: 28rem;
+  max-width: 34rem;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3rem);
+  font-size: clamp(1.6rem, 0.9rem + 1.7vw, 2.5rem);
   font-weight: 700;
   line-height: 1.1;
 }

@@ -39,6 +39,12 @@
   }
 }
 
+/* The headline's three sentences, one per line; sized so each fits its line on a laptop. */
+.hero h1 {
+  font-size: clamp(2.1rem, 1.2rem + 2.5vw, 3.1rem);
+  line-height: 1.14;
+}
+
 /* The two buttons keep one layout in every language: side by side on a laptop, one under the
    other on a tablet or phone. A label wraps inside its button only when it cannot fit. "See it
    work" is a link below them. */

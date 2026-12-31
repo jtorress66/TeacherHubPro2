@@ -4,6 +4,8 @@ export const positioningIt: PositioningMessages = {
   positioning: {
     name: 'Il sistema operativo educativo intelligente',
     lead: 'TeacherHubPro collega pianificazione, insegnamento, voti, supporto agli studenti e famiglie in un unico posto. L’IA prepara bozze, e nulla arriva a studenti o famiglie finché Lei non lo approva.',
+    // Under the home page headline.
+    support: 'Il sistema operativo educativo intelligente che collega curricolo, insegnamento, valutazione, supporto agli studenti e famiglie in un’unica esperienza di apprendimento continua.',
     title: 'Un unico sistema connesso per insegnare e imparare',
     intro:
       'Ogni parte si appoggia alle altre: ciò che scopre sui Suoi studenti guida ciò che insegnerà dopo.',

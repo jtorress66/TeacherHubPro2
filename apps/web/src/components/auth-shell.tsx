@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { createTranslator, type Locale } from '@thp/i18n';
 import { Logo } from './logo.tsx';
+import { Statement } from './statement.tsx';
 
 /** The frame around sign-up and login: a brand panel, a card, and the Google option. */
 export function AuthShell(props: {
@@ -19,7 +20,9 @@ export function AuthShell(props: {
         <Link href={`/${props.locale}`} className="brand">
           <Logo size={40} />
         </Link>
-        <p className="auth-brand-title">{t('home.title')}</p>
+        <p className="auth-brand-title">
+          <Statement text={t('home.title')} />
+        </p>
         <p className="auth-brand-tagline">{t('home.tagline')}</p>
       </aside>
       <main className="auth">

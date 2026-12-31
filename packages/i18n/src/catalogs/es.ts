@@ -51,7 +51,7 @@ export const es: Messages = {
     name: 'TeacherHubPro',
   },
   home: {
-    title: 'Planifica toda tu semana con una sola oración.',
+    title: 'Conoce a cada estudiante. Empodera a cada docente. Transforma cada aula.',
     tagline:
       'TeacherHubPro redacta los planes de clase, las diapositivas, las hojas de trabajo, la prueba del viernes y la nota para las familias, y nada llega a los estudiantes ni a las familias hasta que tú lo apruebes.',
     getStarted: 'Empieza tu prueba gratis',
