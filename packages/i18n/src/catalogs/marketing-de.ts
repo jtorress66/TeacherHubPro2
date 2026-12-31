@@ -1124,9 +1124,9 @@ export const marketingDe: MarketingMessages = {
       metaTitle: 'Preise für Lehrkräfte und Schulen | TeacherHubPro',
       metaDescription:
         'Tarife „Einzelperson“, „Schule“ und „Bezirk“, mit einer kostenlosen 7-tägigen Testphase und ohne Zahlungskarte.',
-      title: 'Preise',
+      title: 'Jeder Tarif enthält alle Funktionen.',
       intro:
-        'Jeder Tarif enthält alle Funktionen. Beginnen Sie mit einer kostenlosen {days}-tägigen Testphase; keine Zahlungskarte nötig.',
+        'Starten Sie {days} Tage kostenlos, ohne Zahlungskarte. Lernende und Familien zahlen nie.',
       minimum: 'Ab {count} Lehrkräften',
       start: 'Kostenlos testen',
       contactSales: 'Kontakt aufnehmen',

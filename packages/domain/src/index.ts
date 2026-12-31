@@ -139,6 +139,7 @@ export * from './games/modes/word-search.ts';
 export * from './games/modes/crossword.ts';
 export * from './games/modes/order-modes.ts';
 export * from './billing/plan-catalog.ts';
+export * from './billing/plan-cost.ts';
 export * from './billing/subscription.ts';
 
 export * from './assistant/content-request.ts';

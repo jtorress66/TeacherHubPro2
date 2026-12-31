@@ -7,6 +7,7 @@ import { coursesEn } from './courses-en.ts';
 import { homeLearningEn } from './home-learning-en.ts';
 import { morningEn } from './morning-en.ts';
 import { positioningEn } from './positioning-en.ts';
+import { pricingGuideEn } from './pricing-guide-en.ts';
 import { schoolLeadersEn } from './school-leaders-en.ts';
 import { gamesGuideEn } from './games-guide-en.ts';
 import { documentsEn } from './documents-en.ts';
@@ -50,6 +51,7 @@ export const en = {
   ...homeLearningEn,
   ...morningEn,
   ...positioningEn,
+  ...pricingGuideEn,
   ...schoolLeadersEn,
   ...gamesGuideEn,
   app: {

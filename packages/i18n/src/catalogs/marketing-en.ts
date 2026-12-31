@@ -1087,9 +1087,9 @@ export const marketingEn = {
       metaTitle: 'Pricing: plans for teachers and schools | TeacherHubPro',
       metaDescription:
         'Individual, School and District plans, with a free 7-day trial and no payment card needed.',
-      title: 'Pricing',
+      title: 'Every plan includes every feature.',
       intro:
-        'Every plan includes every feature. Start with a free {days}-day trial; no payment card needed.',
+        'Start free for {days} days, with no payment card. Students and families never pay.',
       minimum: 'From {count} teachers',
       start: 'Start free trial',
       contactSales: 'Contact us',

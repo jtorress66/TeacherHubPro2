@@ -17,6 +17,7 @@ import type { coursesEn } from './courses-en.ts';
 import type { homeLearningEn } from './home-learning-en.ts';
 import type { morningEn } from './morning-en.ts';
 import type { positioningEn } from './positioning-en.ts';
+import type { pricingGuideEn } from './pricing-guide-en.ts';
 import type { schoolLeadersEn } from './school-leaders-en.ts';
 import type { gamesGuideEn } from './games-guide-en.ts';
 
@@ -74,5 +75,8 @@ export type GamesGuideMessages = Strings<typeof gamesGuideEn>;
 /** How the site presents TeacherHubPro; English defines it, every language must match. */
 export type HomeLearningMessages = Strings<typeof homeLearningEn>;
 export type MorningMessages = Strings<typeof morningEn>;
+export type PricingGuideMessages = Strings<typeof pricingGuideEn>;
+
+/** The school and district pages; English defines it, every language must match. */
 export type SchoolLeadersMessages = Strings<typeof schoolLeadersEn>;
 export type PositioningMessages = Strings<typeof positioningEn>;

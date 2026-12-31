@@ -1117,9 +1117,9 @@ export const marketingEs: MarketingMessages = {
       metaTitle: 'Precios para maestros y escuelas | TeacherHubPro',
       metaDescription:
         'Planes Individual, Escuela y Distrito, con una prueba gratis de 7 días y sin tarjeta.',
-      title: 'Precios',
+      title: 'Cada plan incluye todas las funciones.',
       intro:
-        'Cada plan incluye todas las funciones. Empiece con una prueba gratis de {days} días; no necesita tarjeta.',
+        'Empiece gratis por {days} días, sin tarjeta. Los estudiantes y las familias nunca pagan.',
       minimum: 'Desde {count} maestros',
       start: 'Prueba gratis',
       contactSales: 'Contáctenos',
