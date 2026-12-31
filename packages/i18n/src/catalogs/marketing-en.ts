@@ -1140,7 +1140,6 @@ export const marketingEn = {
         'School-scoped data, hashed student and family links, encrypted Google tokens, and AI that only drafts.',
       p4Title: 'Per-teacher plans',
       p4Text: 'School from 10 teachers and District from 100, billed yearly.',
-      cta: 'Talk to us about your school',
     },
     contactPage: {
       pilotMessage:

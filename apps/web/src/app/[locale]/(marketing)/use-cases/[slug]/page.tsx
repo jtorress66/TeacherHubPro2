@@ -12,6 +12,11 @@ import {
 import type { ArtName } from '../../../../../components/marketing-art.tsx';
 import { Faq, PageIntro, Points, TrialCta } from '../../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../../components/marketing-shell.tsx';
+import {
+  LeadersCalculator,
+  LeadersIntro,
+  LeadersPriorities,
+} from '../../../../../components/school-leaders.tsx';
 import { TourWalkthrough } from '../../../../../components/tour-walkthrough.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { stepsOf } from '../../../../../server/feature-pages.ts';
@@ -24,6 +29,7 @@ import {
 } from '../../../../../server/marketing-pages.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 import '../../home-learning.css';
+import '../../schools.css';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; slug: string }> };
 
@@ -73,6 +79,7 @@ export default async function UseCasePage(props: Props) {
   const t = createTranslator(locale);
   const hasCourses = showsCourses(slug);
   const atHome = slug === 'homeschool';
+  const forLeaders = slug === 'schools';
   return (
     <MarketingShell locale={locale} path={`/use-cases/${slug}`}>
       <p className="m-breadcrumb">
@@ -82,6 +89,12 @@ export default async function UseCasePage(props: Props) {
         <>
           <HomeIntro locale={locale} />
           <HomeWeekSection locale={locale} />
+        </>
+      ) : forLeaders ? (
+        <>
+          <LeadersIntro locale={locale} />
+          <LeadersPriorities locale={locale} />
+          <LeadersCalculator locale={locale} />
         </>
       ) : (
         <PageIntro
@@ -127,6 +140,13 @@ export default async function UseCasePage(props: Props) {
           <HomeRecords locale={locale} />
           <HomeReading locale={locale} {...await homePosts(locale)} />
         </>
+      ) : null}
+      {forLeaders ? (
+        <p className="m-section">
+          <Link href={`/${locale}/enterprise`} className="button large secondary">
+            {t('schoolLeaders.toStart')}
+          </Link>
+        </p>
       ) : null}
       <Faq
         title={t('marketing.useCasesPage.faqTitle')}

@@ -1180,7 +1180,6 @@ export const marketingDe: MarketingMessages = {
         'Daten pro Schule getrennt, gehashte Schüler- und Familienlinks, verschlüsselte Google-Tokens und eine KI, die nur entwirft.',
       p4Title: 'Tarife pro Lehrkraft',
       p4Text: '„Schule“ ab 10 Lehrkräften und „Bezirk“ ab 100, jährlich abgerechnet.',
-      cta: 'Sprechen Sie mit uns über Ihre Schule',
     },
     contactPage: {
       pilotMessage:

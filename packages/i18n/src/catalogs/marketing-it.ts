@@ -1172,7 +1172,6 @@ export const marketingIt: MarketingMessages = {
         "Dati circoscritti alla scuola, link per studenti e famiglie conservati come hash, token Google cifrati e un'IA che si limita a preparare bozze.",
       p4Title: 'Piani per docente',
       p4Text: 'Scuola da 10 docenti e Distretto da 100, con fatturazione annuale.',
-      cta: 'Ci parli della Sua scuola',
     },
     contactPage: {
       pilotMessage:

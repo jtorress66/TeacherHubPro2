@@ -1,0 +1,256 @@
+/* The pages for school leaders: priorities on real screens, the calculator, and the documents. */
+.leaders-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.leaders-intro h1 {
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.leaders-intro .tagline {
+  margin-bottom: 1.5rem;
+}
+
+.leaders-intro > img,
+.priority-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2.5rem 5rem -2rem rgb(0 0 0 / 70%);
+}
+
+.leaders-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Right under a page's introduction. */
+.m-section.leaders-actions {
+  padding-top: 0;
+}
+
+.priorities {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 1.75rem 0 1rem;
+}
+
+.priority-tabs {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.priority-tabs button {
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--heading);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.priority-tabs button:hover {
+  border-color: var(--border-strong);
+}
+
+.priority-tabs button[aria-selected='true'] {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 14%, var(--surface));
+}
+
+.priority-panel {
+  min-width: 0;
+}
+
+.priority-panel p {
+  min-height: 3.2em;
+  margin: 0 0 1rem;
+  color: var(--fg);
+  font-size: 1.1rem;
+}
+
+.priority-panel img {
+  animation: priority-in 0.35s ease-out both;
+}
+
+@keyframes priority-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+#calculator,
+#documents,
+#demo {
+  scroll-margin-top: 2rem;
+}
+
+.school-calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.75rem;
+}
+
+.school-calculator form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.school-calculator input {
+  max-width: 11rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.school-result {
+  border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--green) 12%, var(--surface)),
+    var(--surface) 60%
+  );
+}
+
+.school-result h3 {
+  margin: 0;
+}
+
+.school-result dl {
+  display: grid;
+  margin: 1rem 0;
+}
+
+.school-result dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.school-result dt {
+  flex: 1 1 13rem;
+  color: var(--fg);
+}
+
+.school-result dt small {
+  display: block;
+  color: var(--muted);
+}
+
+.school-result dd {
+  margin: 0;
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-variant-numeric: lining-nums;
+  font-weight: 700;
+}
+
+.school-result .school-result-main dd {
+  color: var(--green-text);
+  font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.school-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pilot-measures {
+  display: grid;
+  gap: 0;
+  margin: 1.5rem 0 0;
+  padding-block: 0.5rem;
+}
+
+.pilot-measures > div {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0;
+}
+
+.pilot-measures > div + div {
+  border-top: 1px solid var(--border);
+}
+
+.pilot-measures dt {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.pilot-measures dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.school-agreement {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.school-demo form {
+  max-width: 52rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 60rem) {
+  .leaders-intro,
+  .priorities,
+  .school-calculator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .leaders-intro {
+    gap: 1.75rem;
+  }
+
+  .priority-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .priority-tabs button {
+    padding: 0.6rem 0.9rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pilot-measures > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .priority-panel img {
+    animation: none;
+  }
+}
+
+:root[data-motion='paused'] .priority-panel img {
+  animation: none;
+}

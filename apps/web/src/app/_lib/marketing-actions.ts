@@ -3,7 +3,14 @@
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { decodeArrival, leadStatuses, type LeadId, type LeadStatus } from '@thp/domain';
+import {
+  decodeArrival,
+  demoRequest,
+  leadStatuses,
+  localDateIn,
+  type LeadId,
+  type LeadStatus,
+} from '@thp/domain';
 import { isLocale, type Locale } from '@thp/i18n';
 import { callerAddress, throttle } from './limits.ts';
 import type { SubmittedValues } from '../../server/form-values.ts';
@@ -51,6 +58,41 @@ export async function captureLeadAction(
     interest: text(data, 'interest') || 'other',
     source: text(data, 'source') === 'chat' ? 'chat' : 'contact',
     message: optional(data, 'message'),
+    locale,
+    page: optional(data, 'page'),
+    arrival: decodeArrival((await cookies()).get(ARRIVAL_COOKIE)?.value),
+  });
+  if (!captured.ok) return rejectedForm(captured.error, locale, data);
+  return { sent: true };
+}
+
+/** A school asks for a demonstration on a day it prefers: a lead for the team to answer. */
+export async function requestDemoAction(
+  _state: LeadFormState,
+  data: FormData,
+): Promise<LeadFormState> {
+  const locale = localeOf(data);
+  const limited = await throttle([['contact', await callerAddress()]]);
+  if (limited !== null) return rejectedForm(limited, locale, data);
+  const request = demoRequest({
+    organization: text(data, 'organization'),
+    day: text(data, 'day'),
+    time: text(data, 'time'),
+    teachers: text(data, 'teachers'),
+    place: text(data, 'place'),
+    notes: text(data, 'notes'),
+    today: localDateIn(new Date(), 'UTC'),
+  });
+  if (!request.ok) return rejectedForm(request.error, locale, data);
+  const captured = await getAppContainer().captureLead.execute({
+    name: text(data, 'name'),
+    email: text(data, 'email'),
+    organization: text(data, 'organization'),
+    role: text(data, 'role') || 'other',
+    phone: null,
+    interest: 'demo',
+    source: 'contact',
+    message: request.value,
     locale,
     page: optional(data, 'page'),
     arrival: decodeArrival((await cookies()).get(ARRIVAL_COOKIE)?.value),

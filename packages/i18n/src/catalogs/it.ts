@@ -10,6 +10,7 @@ import { coursesIt } from './courses-it.ts';
 import { homeLearningIt } from './home-learning-it.ts';
 import { morningIt } from './morning-it.ts';
 import { positioningIt } from './positioning-it.ts';
+import { schoolLeadersIt } from './school-leaders-it.ts';
 import { gamesGuideIt } from './games-guide-it.ts';
 import { documentsIt } from './documents-it.ts';
 import { consentIt } from './consent-it.ts';
@@ -52,6 +53,7 @@ export const it: Messages = {
   ...homeLearningIt,
   ...morningIt,
   ...positioningIt,
+  ...schoolLeadersIt,
   ...gamesGuideIt,
   ...itAppA,
   ...itAppB,

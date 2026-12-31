@@ -8,6 +8,7 @@ import { coursesEs } from './courses-es.ts';
 import { homeLearningEs } from './home-learning-es.ts';
 import { morningEs } from './morning-es.ts';
 import { positioningEs } from './positioning-es.ts';
+import { schoolLeadersEs } from './school-leaders-es.ts';
 import { gamesGuideEs } from './games-guide-es.ts';
 import { documentsEs } from './documents-es.ts';
 import { consentEs } from './consent-es.ts';
@@ -50,6 +51,7 @@ export const es: Messages = {
   ...homeLearningEs,
   ...morningEs,
   ...positioningEs,
+  ...schoolLeadersEs,
   ...gamesGuideEs,
   app: {
     name: 'TeacherHubPro',
