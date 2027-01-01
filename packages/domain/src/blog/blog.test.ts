@@ -101,6 +101,7 @@ describe('blog categories', () => {
     expect(blogCategories).toEqual([
       'lesson-planning',
       'grading',
+      'homeschooling',
       'families',
       'puerto-rico',
       'ai-classroom',

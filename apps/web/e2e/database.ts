@@ -536,13 +536,18 @@ export async function fillCourseLessons(
  * article, in the languages given. Their English addresses are the ones the page looks for.
  */
 export async function homeschoolPosts(
-  posts: readonly { readonly kind: 'article' | 'resource'; readonly slug: string }[],
+  posts: readonly {
+    readonly kind: 'article' | 'resource';
+    readonly slug: string;
+    readonly category?: string;
+    readonly author?: string;
+  }[],
   versions: Readonly<Record<string, string>>,
 ): Promise<void> {
   const db = createDatabase(databaseUrl);
   try {
     const now = new Date();
-    for (const { kind, slug } of posts) {
+    for (const { kind, slug, category = 'homeschooling', author = 'E2E' } of posts) {
       const id = `e2e-home-${slug.slice(0, 40)}`;
       await db.deleteFrom('blog_posts').where('id', '=', id).execute();
       if (Object.keys(versions).length === 0) continue;
@@ -551,9 +556,9 @@ export async function homeschoolPosts(
         .values({
           id,
           kind,
-          category: 'lesson-planning',
+          category,
           cover_key: null,
-          author: 'E2E',
+          author,
           created_at: now,
         })
         .execute();

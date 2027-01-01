@@ -55,7 +55,7 @@ describe('a blog post for search engines', () => {
       datePublished: '2026-12-03T12:00:00.000Z',
       dateModified: '2026-12-04T12:00:00.000Z',
       inLanguage: 'en',
-      author: { '@type': 'Person', name: 'Juan Torres' },
+      author: { '@type': 'Person', name: 'Juan Torres', url: `${site}/en/about` },
       publisher: { '@type': 'Organization', name: 'TeacherHubPro' },
       image: [`${site}${blogCoverPath(post.id)}`],
       mainEntityOfPage: `${site}/en/blog/lesson-plans-in-spanish`,

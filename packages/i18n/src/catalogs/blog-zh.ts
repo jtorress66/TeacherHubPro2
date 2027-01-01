@@ -9,7 +9,7 @@ export const blogZh: BlogMessages = {
     faqTitle: '常见问题',
     faq1Q: '博客写些什么？',
     faq1A:
-      '备课、评分与反馈、家校沟通、课堂中的 AI、波多黎各课程标准以及学校管理。选择上方的主题，只看相关文章。',
+      '备课、评分与反馈、家校沟通、在家教育、课堂中的 AI、波多黎各课程标准以及学校管理。选择上方的主题，只看相关文章。',
     faq2Q: '文章由谁撰写？',
     faq2A: 'TeacherHubPro 团队。每篇文章发布前我们都会阅读和修改。',
     faq3Q: '如何获取新文章？',
@@ -45,6 +45,7 @@ export const blogZh: BlogMessages = {
     categories: {
       'lesson-planning': '备课',
       grading: '评分与反馈',
+      homeschooling: '在家教育',
       families: '家庭',
       'puerto-rico': '波多黎各',
       'ai-classroom': '课堂中的 AI',

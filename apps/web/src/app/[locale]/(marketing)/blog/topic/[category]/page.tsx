@@ -9,6 +9,7 @@ import { getAppContainer } from '../../../../../../container.ts';
 import { pageMetadata } from '../../../../../../server/marketing-pages.ts';
 import { localeFrom, type LocaleParams } from '../../../../locale-param.ts';
 import '../../blog.css';
+import '../../reading.css';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; category: string }> };
 

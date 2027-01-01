@@ -8,6 +8,7 @@ import { getAppContainer } from '../../../../../container.ts';
 import { articleData, blogPostMetadata } from '../../../../../server/blog.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 import '../../blog/blog.css';
+import '../../blog/reading.css';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; slug: string }> };
 

@@ -9,6 +9,7 @@ import { invalid, type ValidationError } from '../shared/validation.ts';
 export const blogCategories = [
   'lesson-planning',
   'grading',
+  'homeschooling',
   'families',
   'puerto-rico',
   'ai-classroom',
