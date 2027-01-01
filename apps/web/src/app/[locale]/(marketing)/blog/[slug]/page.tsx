@@ -6,8 +6,10 @@ import { JsonLd } from '../../../../../components/json-ld.tsx';
 import { MarketingShell } from '../../../../../components/marketing-shell.tsx';
 import { getAppContainer } from '../../../../../container.ts';
 import { articleData, blogPostMetadata } from '../../../../../server/blog.ts';
+import { printableFor } from '../../../../../server/reading.ts';
 import { localeFrom, type LocaleParams } from '../../../locale-param.ts';
 import '../blog.css';
+import '../reading.css';
 
 type Props = LocaleParams & { readonly params: Promise<{ locale: string; slug: string }> };
 
@@ -29,10 +31,19 @@ export default async function BlogPostPage(props: Props) {
   const { locale, page } = await load(props);
   if (page === null) notFound();
   const t = createTranslator(locale);
+  const resources = await getAppContainer().blog.listPublished.execute({
+    locale,
+    kind: 'resource',
+  });
   return (
     <MarketingShell locale={locale} path="/blog">
       <JsonLd data={articleData(getAppContainer().appUrl, page)} />
-      <BlogArticle locale={locale} post={page.post} translation={page.translation} />
+      <BlogArticle
+        locale={locale}
+        post={page.post}
+        translation={page.translation}
+        printable={printableFor(page.post, resources.ok ? resources.value : [])}
+      />
       {page.related.length === 0 ? null : (
         <section className="m-section" aria-labelledby="related-posts">
           <h2 id="related-posts">{t('blog.related')}</h2>

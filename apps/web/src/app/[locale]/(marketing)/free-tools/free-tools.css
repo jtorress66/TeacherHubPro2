@@ -121,6 +121,26 @@
   display: none;
 }
 
+/* The boxes to type in, in the site's own style on every screen. */
+:is(.free-tool, .free-category) :is(input:not([type='radio']), textarea, select) {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+
+.free-tool .rubric-grid thead th {
+  background: color-mix(in srgb, var(--green) 8%, var(--surface));
+}
+
+.free-tool .rubric-grid .link-button {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+
 @media (max-width: 760px) {
   .grade-calculator {
     grid-template-columns: 1fr;

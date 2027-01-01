@@ -129,6 +129,7 @@ import {
 } from '../../src/postgres/index.ts';
 import { up as repairPracticePictures } from '../../src/postgres/migrations/0104_practice_pictures.ts';
 import { up as correctBlogPositioning } from '../../src/postgres/migrations/0105_blog_positioning.ts';
+import { up as moveHomeschoolPosts } from '../../src/postgres/migrations/0106_blog_homeschooling.ts';
 import { LocalMailer } from '../../src/mail/local-mailer.ts';
 import { connect, parentsFor, resetWith, schoolA, schoolB, type Parent } from './test-db.ts';
 
@@ -661,6 +662,57 @@ withParents(parentsFor.attendance, () => {
       ),
     ]);
     await db.deleteFrom('blog_posts').where('id', '=', 'post-1').execute();
+  });
+
+  it('moves the homeschool posts already published to their own topic, and no others', async () => {
+    const at = new Date('2026-12-01T12:00:00Z');
+    const posts = [
+      { id: 'home', category: 'families', slug: 'homeschool-daily-learning-log-printable' },
+      { id: 'home-2', category: 'lesson-planning', slug: 'how-to-homeschool-with-a-planner' },
+      { id: 'parents', category: 'families', slug: 'how-to-keep-parents-informed' },
+    ];
+    for (const { id, category, slug } of posts) {
+      await db
+        .insertInto('blog_posts')
+        .values({
+          id,
+          category,
+          cover_key: null,
+          author: 'TeacherHubPro',
+          created_at: at,
+          scheduled_for: null,
+        })
+        .execute();
+      await db
+        .insertInto('blog_translations')
+        .values({
+          post_id: id,
+          locale: 'en',
+          slug,
+          title: slug,
+          description: '',
+          body: '',
+          cover_alt: '',
+          status: 'published',
+          published_at: at,
+          updated_at: at,
+        })
+        .execute();
+    }
+
+    await moveHomeschoolPosts(db as unknown as Kysely<unknown>);
+
+    const rows = await db
+      .selectFrom('blog_posts')
+      .select(['id', 'category'])
+      .orderBy('id')
+      .execute();
+    expect(rows).toEqual([
+      { id: 'home', category: 'homeschooling' },
+      { id: 'home-2', category: 'homeschooling' },
+      { id: 'parents', category: 'families' },
+    ]);
+    await db.deleteFrom('blog_posts').execute();
   });
 
   it('takes a teacher’s courses and their pictures to a new school, and deletes them with the teacher', async () => {

@@ -12,8 +12,10 @@ import {
 import { createTranslator, type Locale } from '@thp/i18n';
 import type { PublishedPostItem } from '@thp/application';
 import { postCoverPath, postPath } from '../server/blog.ts';
+import { isByFounder, sourcesFor } from '../server/reading.ts';
 import { Inlines, Markdown } from './markdown.tsx';
 import { PrintButton } from './print-button.tsx';
+import { AboutAuthor, ArticlePrintable, ArticleSources } from './reading.tsx';
 
 /**
  * The cover's credit in the reader's language: "Photo by" or "Image by" (as typed in any
@@ -111,8 +113,11 @@ export function BlogArticle(props: {
   readonly locale: Locale;
   readonly post: BlogPost;
   readonly translation: BlogTranslation;
+  /** A free printable to go with an article. */
+  readonly printable?: PublishedPostItem | null;
 }) {
   const { post, translation, locale } = props;
+  const sources = sourcesFor(post);
   const t = createTranslator(locale);
   const date = dateOf(translation.publishedAt, locale);
   return (
@@ -150,6 +155,9 @@ export function BlogArticle(props: {
       ) : null}
       {post.kind === 'resource' ? <PrintButton label={t('blog.resources.print')} /> : null}
       <Markdown source={translation.body} locale={locale} variant="article" />
+      {props.printable == null ? null : <ArticlePrintable locale={locale} item={props.printable} />}
+      {sources.length === 0 ? null : <ArticleSources locale={locale} sources={sources} />}
+      {isByFounder(post) ? <AboutAuthor locale={locale} /> : null}
       <aside className="m-cta card no-print" aria-labelledby="blog-cta">
         <h2 id="blog-cta">{t('marketing.landing.ctaTitle')}</h2>
         <p className="actions">

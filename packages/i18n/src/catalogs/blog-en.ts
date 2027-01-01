@@ -10,7 +10,7 @@ export const blogEn = {
     faqTitle: 'Common questions',
     faq1Q: 'What does the blog cover?',
     faq1A:
-      'Lesson planning, grading and feedback, working with families, AI in the classroom, Puerto Rico standards and running a school. Pick a topic above to see only those posts.',
+      'Lesson planning, grading and feedback, working with families, homeschooling, AI in the classroom, Puerto Rico standards and running a school. Pick a topic above to see only those posts.',
     faq2Q: 'Who writes the posts?',
     faq2A: 'The TeacherHubPro team. We read and edit every post before it goes up.',
     faq3Q: 'How do I get new posts?',
@@ -48,6 +48,7 @@ export const blogEn = {
     categories: {
       'lesson-planning': 'Lesson planning',
       grading: 'Grading and feedback',
+      homeschooling: 'Homeschooling',
       families: 'Families',
       'puerto-rico': 'Puerto Rico',
       'ai-classroom': 'AI in the classroom',

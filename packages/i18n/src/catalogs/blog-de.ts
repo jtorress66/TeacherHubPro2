@@ -11,7 +11,7 @@ export const blogDe: BlogMessages = {
     faqTitle: 'Häufige Fragen',
     faq1Q: 'Worum geht es im Blog?',
     faq1A:
-      'Um Unterrichtsplanung, Bewertung und Feedback, die Zusammenarbeit mit Familien, KI im Unterricht, die Standards von Puerto Rico und die Leitung einer Schule. Wählen Sie oben ein Thema, um nur diese Beiträge zu sehen.',
+      'Um Unterrichtsplanung, Bewertung und Feedback, die Zusammenarbeit mit Familien, Hausunterricht, KI im Unterricht, die Standards von Puerto Rico und die Leitung einer Schule. Wählen Sie oben ein Thema, um nur diese Beiträge zu sehen.',
     faq2Q: 'Wer schreibt die Beiträge?',
     faq2A:
       'Das Team von TeacherHubPro. Wir lesen und überarbeiten jeden Beitrag, bevor er erscheint.',
@@ -50,6 +50,7 @@ export const blogDe: BlogMessages = {
     categories: {
       'lesson-planning': 'Unterrichtsplanung',
       grading: 'Bewertung und Feedback',
+      homeschooling: 'Hausunterricht',
       families: 'Familien',
       'puerto-rico': 'Puerto Rico',
       'ai-classroom': 'KI im Unterricht',

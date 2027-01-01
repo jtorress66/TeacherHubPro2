@@ -16,6 +16,7 @@ const background = '#0e131d';
 const accents: Readonly<Record<BlogCategory, string>> = {
   'lesson-planning': '#8db1ff',
   grading: '#a3e635',
+  homeschooling: '#f472b6',
   families: '#fbbf24',
   'puerto-rico': '#f87171',
   'ai-classroom': '#c084fc',

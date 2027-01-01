@@ -10,7 +10,7 @@ export const blogPt: BlogMessages = {
     faqTitle: 'Perguntas frequentes',
     faq1Q: 'Sobre o que é o blog?',
     faq1A:
-      'Planejamento de aulas, avaliação e feedback, trabalho com as famílias, IA na sala de aula, padrões de Porto Rico e gestão escolar. Escolha um tema acima para ver só essas publicações.',
+      'Planejamento de aulas, avaliação e feedback, trabalho com as famílias, ensino em casa, IA na sala de aula, padrões de Porto Rico e gestão escolar. Escolha um tema acima para ver só essas publicações.',
     faq2Q: 'Quem escreve as publicações?',
     faq2A: 'A equipe do TeacherHubPro. Lemos e editamos cada publicação antes de ela ir ao ar.',
     faq3Q: 'Como recebo as novas publicações?',
@@ -48,6 +48,7 @@ export const blogPt: BlogMessages = {
     categories: {
       'lesson-planning': 'Planejamento de aulas',
       grading: 'Avaliação e feedback',
+      homeschooling: 'Ensino em casa',
       families: 'Famílias',
       'puerto-rico': 'Porto Rico',
       'ai-classroom': 'IA na sala de aula',

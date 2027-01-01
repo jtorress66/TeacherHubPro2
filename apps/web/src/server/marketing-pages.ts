@@ -25,6 +25,10 @@ export type FeatureSlug = (typeof featureSlugs)[number];
 export const freeToolSlugs = ['grade-calculator', 'group-maker', 'rubric-maker'] as const;
 export type FreeToolSlug = (typeof freeToolSlugs)[number];
 
+/** A real screen of each tool in use, with made-up names (e2e/tour/free-tools.spec.ts). */
+export const toolImage = (locale: Locale, slug: FreeToolSlug): string =>
+  `/free-tools/${locale}/${slug}.jpg`;
+
 export const useCaseSlugs = ['classroom-teachers', 'homeschool', 'tutors', 'schools'] as const;
 export type UseCaseSlug = (typeof useCaseSlugs)[number];
 

@@ -11,6 +11,7 @@ import { homeLearningDe } from './home-learning-de.ts';
 import { morningDe } from './morning-de.ts';
 import { positioningDe } from './positioning-de.ts';
 import { pricingGuideDe } from './pricing-guide-de.ts';
+import { readingDe } from './reading-de.ts';
 import { schoolLeadersDe } from './school-leaders-de.ts';
 import { gamesGuideDe } from './games-guide-de.ts';
 import { documentsDe } from './documents-de.ts';
@@ -55,6 +56,7 @@ export const de: Messages = {
   ...morningDe,
   ...positioningDe,
   ...pricingGuideDe,
+  ...readingDe,
   ...schoolLeadersDe,
   ...gamesGuideDe,
   ...deAppA,

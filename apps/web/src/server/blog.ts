@@ -6,6 +6,7 @@ import {
   type Language,
 } from '@thp/domain';
 import type { PublishedPostItem } from '@thp/application';
+import { isByFounder } from './reading.ts';
 
 // What the blog tells search engines and feed readers about a post.
 
@@ -88,7 +89,11 @@ export function articleData(site: string, item: PublishedPostItem) {
     datePublished: translation.publishedAt?.toISOString(),
     dateModified: translation.updatedAt.toISOString(),
     inLanguage: translation.locale,
-    author: { '@type': 'Person', name: post.author },
+    author: {
+      '@type': 'Person',
+      name: post.author,
+      ...(isByFounder(post) ? { url: `${site}/${translation.locale}/about` } : {}),
+    },
     publisher: {
       '@type': 'Organization',
       name: 'TeacherHubPro',

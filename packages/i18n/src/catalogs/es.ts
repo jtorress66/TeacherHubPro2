@@ -9,6 +9,7 @@ import { homeLearningEs } from './home-learning-es.ts';
 import { morningEs } from './morning-es.ts';
 import { positioningEs } from './positioning-es.ts';
 import { pricingGuideEs } from './pricing-guide-es.ts';
+import { readingEs } from './reading-es.ts';
 import { schoolLeadersEs } from './school-leaders-es.ts';
 import { gamesGuideEs } from './games-guide-es.ts';
 import { documentsEs } from './documents-es.ts';
@@ -53,6 +54,7 @@ export const es: Messages = {
   ...morningEs,
   ...positioningEs,
   ...pricingGuideEs,
+  ...readingEs,
   ...schoolLeadersEs,
   ...gamesGuideEs,
   app: {

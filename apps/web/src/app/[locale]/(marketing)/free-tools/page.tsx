@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { createTranslator } from '@thp/i18n';
-import { FreeToolList } from '../../../../components/free-tool-list.tsx';
+import { FreeToolCards } from '../../../../components/free-tool-cards.tsx';
+import { FreeBand } from '../../../../components/reading.tsx';
 import { Faq, PageIntro, TrialCta } from '../../../../components/marketing-sections.tsx';
 import { MarketingShell } from '../../../../components/marketing-shell.tsx';
 import { marketingMetadata } from '../../../../server/marketing-metadata.ts';
 import { localeFrom, type LocaleParams } from '../../locale-param.ts';
+import '../blog/reading.css';
 
 export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
   return marketingMetadata(
@@ -24,8 +26,9 @@ export default async function FreeToolsPage(props: LocaleParams) {
       <PageIntro title={t('marketing.freeTools.title')} intro={t('marketing.freeTools.intro')} />
       <section className="m-section" aria-label={t('marketing.freeTools.title')}>
         <p className="notice">{t('marketing.freeTools.privacy')}</p>
-        <FreeToolList locale={locale} level="h2" />
+        <FreeToolCards locale={locale} />
       </section>
+      <FreeBand locale={locale} tools={false} />
       <Faq
         title={t('marketing.freeTools.faqTitle')}
         items={(['1', '2', '3', '4'] as const).map((n) => ({

@@ -176,6 +176,7 @@ describe('migrations', () => {
       ok: true,
       value: {
         applied: [
+          '0106_blog_homeschooling',
           '0105_blog_positioning',
           '0104_practice_pictures',
           '0103_courses',
@@ -395,6 +396,7 @@ describe('migrations', () => {
           '0103_courses',
           '0104_practice_pictures',
           '0105_blog_positioning',
+          '0106_blog_homeschooling',
         ],
       },
     });
